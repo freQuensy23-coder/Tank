@@ -18,7 +18,7 @@ from tank.util import iso, parse_time, utcnow
 NOW = parse_time("2026-10-27T03:00:00Z")
 
 
-async def deferred_turn(repo, key, waiting_since, *, now=NOW):
+async def deferred_turn(repo, key, waiting_since):
     """An AGENT_MESSAGE the running-session cap keeps deferring, as runtime.AdmissionDeferred leaves it."""
     job = await repo.enqueue("AGENT_MESSAGE", {"kind": "NEW_ITEM", "item_id": key}, key)
     await repo.put(
@@ -28,7 +28,7 @@ async def deferred_turn(repo, key, waiting_since, *, now=NOW):
             **job,
             "created_at": iso(waiting_since),
             "slot_waiting_since": iso(waiting_since),
-            "run_after": iso(now + timedelta(seconds=60)),
+            "run_after": job["expires_at"],
         },
     )
     return job
@@ -111,7 +111,7 @@ async def test_alarm_rearms_after_the_queue_recovers():
     assert len(await stall_notices(repo)) == 1
 
     later = NOW + timedelta(hours=1)
-    await deferred_turn(repo, "item-2", later - timedelta(minutes=30), now=later)
+    await deferred_turn(repo, "item-2", later - timedelta(minutes=30))
     await scheduler.agent_stall(later)
 
     notices = await stall_notices(repo)

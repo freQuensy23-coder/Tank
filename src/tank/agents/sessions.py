@@ -51,8 +51,6 @@ DEFAULT_MAX_RUNNING_SESSIONS = 2
 DEFAULT_COMPLETION_REMINDERS = 20
 ADMITTED_JOB_TYPES = ("AGENT_MESSAGE", "SCOUT_REVIEW")
 
-ADMISSION_SLEEP_S = 60
-
 
 MATERIAL_EVENT_TYPES = {
     "agent.custom_tool_use",
@@ -104,10 +102,12 @@ BUSY_RUNTIME_STATES = {"PENDING", "RUNNING", "REQUIRES_ACTION"}
 
 
 class AdmissionDeferred(Exception):
-    """The running-session cap is full: the message waits in order, no attempt is spent."""
+    """The running-session cap is full: the message waits in order, no attempt is spent.
 
-    def __init__(self, not_before):
-        self.not_before = not_before
+    Its job stays QUEUED with run_after at its expiry, so no worker claims it again until
+    SessionService.wake_waiting() schedules it."""
+
+    def __init__(self):
         super().__init__("Running-session cap reached; the message waits for a free slot")
 
 
@@ -2781,9 +2781,7 @@ class SessionService:
             running, waiting = await self.slot_state(exclude_job=job["job_id"])
             older = any((row["priority"], row["slot_waiting_since"]) < own for row in waiting)
             if older or len(running) >= cap:
-                raise AdmissionDeferred(
-                    offset_schedule(collection_clock(), timedelta(seconds=ADMISSION_SLEEP_S))
-                )
+                raise AdmissionDeferred()
             current = await self.repo.get("ops.jobs", job["job_id"])
             await self.repo.put("ops.jobs", job["job_id"], {**current, "slot_admitted": True})
 
