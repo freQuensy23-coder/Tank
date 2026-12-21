@@ -27,6 +27,7 @@ from tank.agents.wire import tool_wire_result
 from tank.delivery import DeliveryDeferred
 from tank.openma_sync import agent_tools
 from tank.ops_progress import SOURCE_MESSAGE_KINDS, item_progress, session_progress
+from tank.search import SearchError
 from tank.settings import threshold
 from tank.sources.capture_fetch import CaptureRateLimited
 from tank.telegram_inbox import DOCUMENT_LIMIT, closed_reason, question_message, record_answer
@@ -1648,6 +1649,8 @@ class SessionService:
                 f"; Retry-After {retry_after} s" if retry_after.isdigit() else ""
             )
             category = "SOURCE_RATE_LIMITED"
+        elif isinstance(error, SearchError):
+            reason, category = str(error), error.category
         elif isinstance(error, httpx.HTTPStatusError):
             status = error.response.status_code
             if status in {401, 403}:

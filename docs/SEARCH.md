@@ -28,11 +28,19 @@ accounting callback; EventToolService appends an immutable `ops.llm_usage` row
 with `call=WEB_SEARCH`, `web_searches=1`, `cost_usd=0`, and `billing_basis=FREE`.
 Token fields are zero. No paid search cost or API credential is involved.
 
-After the fourth retryable failure, or the first nonretryable failure, the agent
-receives a structured error. `SearchError.as_dict()` identifies DuckDuckGo,
-the error code and attempt count, with `verification=UNCONFIRMED` and
-`certainty=MEDIUM`. A failed search produces no evidence and cannot upgrade a
-fact. Error messages omit queries and vendor exception details.
+After the fourth retryable failure, or the first nonretryable failure, the
+search has failed. `web_search` raises the `SearchError`; the call is recorded in
+`ops.tool_calls` with status `ERROR` and the agent receives the error message
+with `is_error` and a category, classified like a failed `fetch_page`:
+`SOURCE_RATE_LIMITED` (rate limit), `SOURCE_ACCESS_DENIED` (block or challenge),
+`SOURCE_TIMEOUT`, `SOURCE_HTTP` (another HTTP status), `SOURCE_TRANSPORT`
+(request failure), otherwise `TOOL_EXECUTION`. A failed search produces no
+evidence and cannot upgrade a fact. Error messages omit queries and vendor
+exception details.
+
+An empty result page is not a failure. The call is `DONE` with no items, and
+`search` in its result is `SearchError.as_dict()`: DuckDuckGo, `NO_RESULTS` and
+the attempt count, with `verification=UNCONFIRMED` and `certainty=MEDIUM`.
 
 ## Why the backend argument needs enforcement
 

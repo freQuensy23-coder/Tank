@@ -1,6 +1,7 @@
 """Offline search contract, including the actual pinned DDGS engine/parser."""
 
 import asyncio
+import json
 import threading
 from importlib.metadata import version
 from itertools import pairwise
@@ -9,9 +10,14 @@ import httpx
 import pytest
 from ddgs.ddgs import ENGINES
 from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
+from test_agents import seed_session, settings
 
 from tank import search
+from tank.agents.sessions import SessionService
+from tank.event_tools import EventToolService
 from tank.search import DuckDuckGoSearchService, SearchError, SearchLimiter
+from tank.settings import Settings
+from tank.storage import MemoryRepository
 
 USER_AGENT = "TankV0/search-test (offline fixture)"
 RESULT = {"title": "Official announcement", "href": "https://example.test/official", "body": "A fact."}
@@ -337,3 +343,53 @@ async def test_linkless_result_bodies_are_dropped_beside_real_results(monkeypatc
     adapter, _ = service(search._search_sync)
     result = await adapter.search("official announcement")
     assert result.results == [RESULT]
+
+
+@pytest.mark.parametrize(
+    "answer,attempts,status,category",
+    [
+        (httpx.Response(429), 4, "ERROR", "SOURCE_RATE_LIMITED"),
+        (httpx.Response(403), 4, "ERROR", "SOURCE_ACCESS_DENIED"),
+        (httpx.ReadTimeout("slow"), 4, "ERROR", "SOURCE_TIMEOUT"),
+        (httpx.Response(500), 1, "ERROR", "SOURCE_HTTP"),
+        (httpx.ConnectError("down"), 1, "ERROR", "SOURCE_TRANSPORT"),
+        (httpx.Response(200, text=DDG_NO_RESULTS_HTML), 1, "DONE", None),
+    ],
+)
+async def test_only_a_failed_search_is_stored_and_answered_as_a_failed_call(
+    monkeypatch, tmp_path, answer, attempts, status, category
+):
+    def respond(request):
+        if isinstance(answer, Exception):
+            raise answer
+        return httpx.Response(answer.status_code, text=answer.text)
+
+    posts = []
+
+    def openma(request):
+        posts.append(json.loads(request.content)["events"][0])
+        return httpx.Response(200, json={"data": [{"id": "ack"}]})
+
+    install_http(monkeypatch, respond)
+    repo, (options, _) = MemoryRepository(), settings()
+    await seed_session(repo)
+    tools = EventToolService(
+        repo, Settings(data_dir=tmp_path), None, None, search=service(search._search_sync)[0]
+    )
+    async with httpx.AsyncClient(transport=httpx.MockTransport(openma)) as http:
+        await SessionService(repo, options, tools.dispatch, http=http).process_event(
+            "ses_1",
+            {
+                "id": "call",
+                "type": "agent.custom_tool_use",
+                "name": "web_search",
+                "input": {"query": "official"},
+            },
+        )
+
+    call = await repo.get("ops.tool_calls", "ses_1:call")
+    assert call["status"] == status and call["is_error"] is (status == "ERROR")
+    assert call["result"].get("error", {}).get("category") == category
+    assert [post.get("is_error", False) for post in posts] == [status == "ERROR"]
+    assert len(await repo.list("ops.llm_usage")) == attempts
+    assert await repo.list("ingest.source_items") == []
