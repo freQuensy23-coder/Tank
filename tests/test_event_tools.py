@@ -3,7 +3,7 @@ from datetime import timedelta
 import pytest
 
 from tank.agents.context import CONTEXT_VERSION
-from tank.event_tools import EventToolService, freshness, validate_schema
+from tank.event_tools import EventToolService, freshness, schema_violations, validate_schema
 from tank.settings import Settings
 from tank.storage import MemoryRepository
 from tank.telegram_rich import score_summary
@@ -243,6 +243,41 @@ async def test_fetched_page_retains_original_bytes_before_parse(service):
 
 def test_nullable_scores_skip_numeric_constraints():
     validate_schema(None, {"type": ["number", "null"], "minimum": 0, "maximum": 10})
+
+
+def test_a_schema_refusal_names_every_violation_at_once():
+    measure = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            "value": {"type": ["number", "null"]},
+            "unit": {"type": "string"},
+            "window": {"type": ["string", "null"]},
+        },
+        "required": ["value", "unit", "window"],
+    }
+    schema = {
+        "type": "object",
+        "properties": {
+            "fees": measure,
+            "flow": measure,
+            "source": {"anyOf": [{"required": ["claim_id"]}, {"required": ["item_id"]}]},
+        },
+        "required": ["fees", "flow", "source"],
+    }
+    complete = {"value": 1, "unit": "USD", "window": None}
+    assert schema_violations({"fees": complete, "flow": complete, "source": {"item_id": "I"}}, schema) == []
+    broken = {"fees": {"value": 1}, "flow": {**complete, "value": "many", "quote": "x"}, "source": {}}
+    violations = [
+        "$.fees: missing unit, window",
+        "$.flow: unknown fields ['quote']",
+        "$.flow.value: invalid type",
+        "$.source: matches none of the allowed forms: missing claim_id | missing item_id",
+    ]
+    assert schema_violations(broken, schema) == violations
+    with pytest.raises(ValueError) as refused:
+        validate_schema(broken, schema)
+    assert str(refused.value).splitlines() == violations
 
 
 @pytest.mark.parametrize(
