@@ -5,7 +5,7 @@ import copy
 import json
 import re
 
-from tank.event_tools import SCOPED_TOOLS, absent_optionals, registry_key_for, validate_schema
+from tank.event_tools import SCOPED_TOOLS, absent_optionals, registry_key_for, schema_violations
 
 CONTEXT_VERSION = 3
 AGENT_SKILLS = {False: "tank-event-analyst", True: "tank-scout-reviewer"}
@@ -861,17 +861,19 @@ class ModelContext:
                 f"{legacy[0]} is no longer accepted: pass {legacy[1]}, the record's ID. "
                 f"Look IDs up with read-only SQL: {ID_LOOKUP[self.scout]}."
             )
-        try:
-            validate_schema(arguments, schema)
-        except ValueError as error:
-            text = str(error)
-            path = text.split(":", 1)[0]
-            if "unknown fields" in text or re.search(r"(_id|_ids|evidence|duplicate_of)(\[\d+\])*$", path):
+        found = schema_violations(arguments, schema)
+        if found:
+            text = "\n".join(found)
+            if any(
+                "unknown fields" in problem
+                or re.search(r"(_id|_ids|evidence|duplicate_of)(\[\d+\])*$", problem.split(":", 1)[0])
+                for problem in found
+            ):
                 text += (
                     ". Arguments name records only by their IDs (see the tool definition); "
                     f"look IDs up with read-only SQL: {ID_LOOKUP[self.scout]}."
                 )
-            raise ValueError(text) from None
+            raise ValueError(text)
 
     def trigger(self):
         active = next(
