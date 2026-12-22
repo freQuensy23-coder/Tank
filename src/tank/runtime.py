@@ -271,9 +271,7 @@ class Runtime:
                     async with asyncio.timeout(ADMISSION_TIMEOUT_S):
                         await self.sessions.admit(job)
                 except TimeoutError as slow:
-                    raise AdmissionDeferred(
-                        offset_schedule(collection_clock(utcnow()), timedelta(seconds=5))
-                    ) from slow
+                    raise AdmissionDeferred() from slow
             timing.phase("handler")
             async with asyncio.timeout(TIMEOUTS[kind]):
                 result = await self.handlers[kind](job["payload"])
@@ -298,7 +296,7 @@ class Runtime:
                         },
                     )
             return "delivery_deferred" if isinstance(deferred, DeliveryDeferred) else "routing_deferred"
-        except AdmissionDeferred as deferred:
+        except AdmissionDeferred:
             timing.phase("settle")
             async with self.repo.transaction():
                 current = await self.repo.get("ops.jobs", job["job_id"])
@@ -311,7 +309,7 @@ class Runtime:
                             "status": "QUEUED",
                             "attempts": max(0, current["attempts"] - 1),
                             "slot_waiting_since": current.get("slot_waiting_since") or current["created_at"],
-                            **deferred.not_before.fields("run_after"),
+                            **propagate_timestamp(current, "expires_at").fields("run_after"),
                         },
                     )
             return "admission_deferred"
