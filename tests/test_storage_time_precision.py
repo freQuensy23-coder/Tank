@@ -103,7 +103,7 @@ async def test_fresh_sql_lifecycle_clock_and_retry_precision(disposable_pg):
     assert job["created_at_prec_reason"] is None
     claimed = await repo.claim_job()
     assert claimed["job_id"] == job["job_id"]
-    await repo.fail_job(job["job_id"], "retryable", retry_after=0)
+    await repo.fail_job(claimed, "retryable", retry_after=0)
     retried = await repo.get("ops.jobs", job["job_id"])
     assert retried["run_after_prec"] == "COLLECTION_ONLY" and retried["finished_at"] is None
     assert (await repo.claim_job())["attempts"] == 2

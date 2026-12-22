@@ -5,6 +5,7 @@ import contextlib
 import logging
 import traceback
 from datetime import timedelta
+from functools import partial
 
 from tank.agents.pipeline import RoutingDeferred
 from tank.agents.sessions import ADMITTED_JOB_TYPES, AdmissionDeferred
@@ -231,7 +232,8 @@ class Runtime:
                 timing.end_claim(outcome)
                 self.active_jobs.discard(job["job_id"])
 
-    async def _run_claim(self, job, timing, stop):
+    async def _attempt(self, job, timing):
+        """Run a claimed job once and record its result, expiry or deferral."""
         try:
             if job.get("expires_at") and parse_time(job["expires_at"]) <= utcnow():
                 timing.phase("settle")
@@ -313,6 +315,13 @@ class Runtime:
                         },
                     )
             return "admission_deferred"
+
+    async def _run_claim(self, job, timing, stop):
+        """Settle a claimed job. Any error, also from writing the outcome, is a failed attempt, and
+        the worker keeps the job until that failure is stored: nothing else takes a RUNNING job
+        back before the next start."""
+        try:
+            return await self._attempt(job, timing)
         except Exception as exc:
             timing.phase("settle")
             outcome = "timeout" if isinstance(exc, TimeoutError) else "error"
@@ -323,18 +332,28 @@ class Runtime:
             )
 
             log.error("Job %s (%s) failed: %s [%s]", job["job_id"], job["type"], type(exc).__name__, frames)
+            while True:
+                try:
+                    await self.repo.fail_job(
+                        job,
+                        type(exc).__name__,
+                        retry_after=getattr(
+                            exc, "retry_after", retry_delay(job["type"], job.get("attempts", 1))
+                        ),
+                    )
+                    break
+                except Exception:
+                    log.exception("Could not persist job failure: %s", job["job_id"])
+                    await self.pause(stop, 1)
+                    if stop.is_set():
+                        return "failure_record_error"
             try:
-                await self.repo.fail_job(
-                    job["job_id"],
-                    type(exc).__name__,
-                    retry_after=getattr(exc, "retry_after", retry_delay(job["type"], job.get("attempts", 1))),
-                )
                 current = await self.repo.get("ops.jobs", job["job_id"])
                 if current and current["status"] in {"FAILED", "EXPIRED"}:
                     await self.terminal_delivery_failure(current, type(exc).__name__)
             except Exception:
                 outcome = "failure_record_error"
-                log.exception("Could not persist job failure: %s", job["job_id"])
+                log.exception("Could not report job failure: %s", job["job_id"])
                 await self.pause(stop, 1)
             return outcome
 
@@ -398,10 +417,10 @@ class Runtime:
         with contextlib.suppress(TimeoutError):
             await asyncio.wait_for(stop.wait(), seconds)
 
-    async def supervise(self, name, service, stop):
+    async def supervise(self, name, run, stop):
         while not stop.is_set():
             try:
-                await service.run(stop)
+                await run(stop)
                 if not stop.is_set():
                     raise RuntimeError("Long-lived service returned unexpectedly")
             except asyncio.CancelledError:
@@ -432,7 +451,7 @@ class Runtime:
         self.request_ledger = shared_request_budgets.configure(self.repo, self.settings)
         intake_stop, market_stop, sessions_stop, workers_stop = [asyncio.Event() for _ in range(4)]
         producers = [
-            asyncio.create_task(self.supervise(name, service, intake_stop), name=name)
+            asyncio.create_task(self.supervise(name, service.run, intake_stop), name=name)
             for name, service in [
                 ("sources", self.sources),
                 ("scheduler", self.scheduler),
@@ -440,13 +459,19 @@ class Runtime:
             ]
         ]
         support = [
-            asyncio.create_task(self.supervise(name, service, flag), name=name)
+            asyncio.create_task(self.supervise(name, service.run, flag), name=name)
             for name, service, flag in [
                 ("market", self.market, market_stop),
                 ("sessions", self.sessions, sessions_stop),
             ]
         ]
-        workers = [asyncio.create_task(self.worker(workers_stop, n), name=f"worker-{n}") for n in range(8)]
+        workers = [
+            asyncio.create_task(
+                self.supervise(f"worker-{n}", partial(self.worker, number=n), workers_stop),
+                name=f"worker-{n}",
+            )
+            for n in range(8)
+        ]
         tasks = producers + support + workers
         try:
             await stop.wait()
