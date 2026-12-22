@@ -1907,16 +1907,13 @@ async def test_search_failure_does_not_mutate_medium_event_certainty(service):
             raise SearchError("BLOCKED", "DuckDuckGo blocked request", retryable=True, attempts=1)
 
     service.search_service = Search()
-    result = await service.dispatch(
-        "web_search", {"query": "official confirmation"}, {"event_id": created["event_id"]}
-    )
-    assert (
-        result["items"] == []
-        and result["search"]["certainty"] == "MEDIUM"
-        and result["search"]["verification"] == "UNCONFIRMED"
-    )
+    with pytest.raises(SearchError, match="DuckDuckGo blocked request"):
+        await service.dispatch(
+            "web_search", {"query": "official confirmation"}, {"event_id": created["event_id"]}
+        )
     assert await service.repo.get("evt.events", created["event_id"]) == event
     assert len(await service.repo.list("evt.event_observations")) == 1
+    assert await service.repo.list("ingest.source_items", filters={"source_id": "WEB"}) == []
 
 
 def unknown_assessment(klass="MAJOR"):

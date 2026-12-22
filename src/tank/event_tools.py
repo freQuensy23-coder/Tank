@@ -1284,6 +1284,8 @@ class EventToolService:
         try:
             response = await self.search_service.search(a["query"], on_attempt=count_attempt)
         except SearchError as error:
+            if error.code != "NO_RESULTS":
+                raise
             return {"items": [], "search": error.as_dict()}
         items = []
         for result in response.results:
