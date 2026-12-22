@@ -1,6 +1,7 @@
 """A database error costs a job one attempt, never a worker and never the job itself."""
 
 import asyncio
+from contextlib import asynccontextmanager
 from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -131,3 +132,53 @@ async def test_workers_outlive_failing_idle_checks():
     finally:
         stop.set()
         await service
+
+
+class ForgetfulRepository(MemoryRepository):
+    """Commits the next transaction that puts a RUNNING job back, then loses the answer."""
+
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.forget = False
+
+    @asynccontextmanager
+    async def transaction(self):
+        self.depth += 1
+        try:
+            async with super().transaction():
+                yield self
+        finally:
+            self.depth -= 1
+        if self.forget and not self.depth:
+            self.forget = False
+            raise ConnectionError("database connection lost")
+
+
+@pytest.mark.parametrize("outcome", ["failed", "put back"])
+async def test_a_repeated_failure_write_leaves_a_newer_run_alone(outcome):
+    class Failure(Exception):
+        retry_after = 0
+
+    repo = ForgetfulRepository()
+    job = await repo.enqueue("DELIVER", {}, "delivery", max_attempts=5)
+    due = collection_clock(utcnow())
+    stop = asyncio.Event()
+    newer = []
+
+    async def handler(payload):
+        repo.forget = True
+        raise Failure if outcome == "failed" else DeliveryDeferred(due)
+
+    fail_job = repo.fail_job
+
+    async def fail_after_another_worker_claimed(*args, **kwargs):
+        if not newer and not repo.forget:
+            newer.append(await repo.claim_job())
+            stop.set()
+        await fail_job(*args, **kwargs)
+
+    repo.fail_job = fail_after_another_worker_claimed
+    await asyncio.wait_for(worker_runtime(repo, DELIVER=handler).worker(stop), 2)
+    assert newer[0]["job_id"] == job["job_id"]
+    assert await repo.get("ops.jobs", job["job_id"]) == newer[0]

@@ -337,7 +337,7 @@ class Runtime:
             while True:
                 try:
                     await self.repo.fail_job(
-                        job["job_id"],
+                        job,
                         type(exc).__name__,
                         retry_after=getattr(
                             exc, "retry_after", retry_delay(job["type"], job.get("attempts", 1))

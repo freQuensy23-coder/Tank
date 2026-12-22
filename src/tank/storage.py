@@ -138,7 +138,7 @@ class Repository(Protocol):
     ) -> Record: ...
     async def claim_job(self) -> Record | None: ...
     async def finish_job(self, job_id: str) -> None: ...
-    async def fail_job(self, job_id: str, error: object, *, retry_after: float = 1) -> None: ...
+    async def fail_job(self, claimed: Record, error: object, *, retry_after: float = 1) -> None: ...
     async def recover_jobs(self) -> int: ...
     async def prune_market(
         self,
@@ -658,12 +658,17 @@ class QueueMixin(RepositoryQueries):
     async def finish_job(self, job_id):
         await self._transition_job(job_id, "DONE")
 
-    async def fail_job(self, job_id, error, *, retry_after=1):
+    async def fail_job(self, claimed, error, *, retry_after=1):
+        """Record a failed attempt of the job as claim_job returned it.
+
+        Every return to the queue moves run_after and a claim does not, so a job that no longer has the
+        claimed run_after was already settled and may be running for another worker: it is left alone."""
+        job_id = claimed["job_id"]
         async with self.lock(f"job:{job_id}"):
             job = await self.get("ops.jobs", job_id)
             if job is None:
                 raise KeyError(job_id)
-            if job["status"] != "RUNNING":
+            if job["status"] != "RUNNING" or job["run_after"] != claimed["run_after"]:
                 return
             job["last_error"] = str(error)
             expired = job.get("expires_at") and parse_time(job["expires_at"]) <= utcnow()

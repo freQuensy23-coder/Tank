@@ -4854,7 +4854,7 @@ async def test_live_update_survives_restart_and_delivers_at_boundary_with_retry(
             with pytest.raises(DeliveryError) as rejected:
                 await DeliveryService(repo, service.settings, http=http).deliver(job["payload"])
             assert rejected.value.retry_after == 1
-            await repo.fail_job(job["job_id"], rejected.value, retry_after=1)
+            await repo.fail_job(job, rejected.value, retry_after=1)
             repeated_after_failure = await service.dispatch("publish_card", args, {})
             assert repeated_after_failure["version"] == 2
             assert repeated_after_failure["reason"] == "IDENTICAL_PENDING"
