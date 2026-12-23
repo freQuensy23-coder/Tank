@@ -67,10 +67,13 @@ func (q *Queue) Defer(ctx context.Context, claimed Job, d *Deferred) error {
 	if d.NotBefore.Value == nil {
 		return fault.Value("run_after requires a non-null timestamp")
 	}
-	_, err := q.settle(ctx, claimed, func(job Job, _ timeprec.Timestamp) error {
+	_, err := change(ctx, q.store, claimed.ID(), func(job Job) (bool, error) {
+		if !heldBy(job, claimed) {
+			return false, nil
+		}
 		requeue(job, d.NotBefore)
 		maps.Copy(job.Doc, d.Set)
-		return nil
+		return true, nil
 	})
 	return err
 }
