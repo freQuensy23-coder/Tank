@@ -137,11 +137,11 @@ Retained verification trees also contain historical unittest.TestCase checks and
 
 The cleanup establishes commands and conventions. A green result from the current CI qualifies its collected Python, Go and Node checks. Historical upstream checks, native VM verification and production acceptance are separate qualifications; historical assets may retain different styles.
 
-## CI images and manual deployment
+## CI images and deployment
 
 The pinned CI environment uses uv 0.11.7, Python 3.13.13, Node 24.22.0 and Go 1.25.14. Ruff, mypy and test tools are pinned in pyproject.toml and uv.lock; golangci-lint 2.5.0 is verified against its release archive SHA256. The source comment scanner checks Python tokens and Go lexical comments while preserving semantic directives. It excludes immutable history, upstream/vendor trees and retained fixture assets.
 
-Every push to main builds and pushes the five images ([DOCKER_BUILDS.md](DOCKER_BUILDS.md)), tagged by the full commit SHA, in parallel with the test lanes; `publish` adds the `main` tag after all of them pass. deploy.yml is workflow_dispatch only, runs only on main (any other branch, or a commit not on main, fails) and uses the production environment with the secrets PROD_SSH_USER, PROD_SSH_HOST, PROD_SSH_KEY and PROD_SSH_KNOWN_HOSTS. It waits for the commit's CI run, then runs `scripts/deploy/deploy.sh` on the host ([OPERATIONS.md](OPERATIONS.md#deployment)). CI work does not execute deployment.
+Every push to main builds and pushes the five images ([DOCKER_BUILDS.md](DOCKER_BUILDS.md)), tagged by the full commit SHA, in parallel with the test lanes; `publish` adds the `main` tag after all of them pass. deploy.yml starts when ci.yml succeeds for a push to main and deploys that commit while it is still the head of main; workflow_dispatch deploys a chosen commit of main. It runs only on main (any other branch, or a commit not on main, fails) and uses the production environment with the secrets PROD_SSH_USER, PROD_SSH_HOST, PROD_SSH_KEY and PROD_SSH_KNOWN_HOSTS. It waits for the commit's CI run, then runs `scripts/deploy/deploy.sh` on the host ([OPERATIONS.md](OPERATIONS.md#deployment)). The CI workflow itself does not execute deployment. `tests/test_deploy_gate.py` runs the host's SSH gate with stubbed system tools against the commands that deploy.yml sends.
 
 ## ClickHouse integration contracts
 

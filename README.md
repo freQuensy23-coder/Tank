@@ -1,6 +1,6 @@
 # Tank V0 — Major Event Hunter
 
-The main branch contains the specifications and production code together. CI builds images from main; the manual Deploy workflow deploys a qualified commit from that branch.
+The main branch contains the specifications and production code together. CI builds images from main; the Deploy workflow deploys each merged commit after its CI passes.
 
 Tank collects public information and market data, maintains one OpenMA analysis session per event, computes market assessments and long-position guidance in Python, and delivers evidence-backed decision cards to Telegram. It has no exchange trading credentials or order execution path. The deployment runs five Docker Compose services on one Linux host: Tank, tank-capture (the Go exchange capture), ClickHouse (exchange market history), PostgreSQL 16 and OpenMA. Tank's internal Codex gateway connects OpenMA to the operator's ChatGPT subscription; there are no local token or spending caps.
 
