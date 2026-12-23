@@ -1244,12 +1244,14 @@ class EventToolService:
         return row
 
     async def web_search(self, a, c):
-        from tank.search import DuckDuckGoSearchService, SearchError
+        from tank.search import PROVIDER, FirecrawlSearchService, SearchError
 
         if self.search_service is None:
-            self.search_service = DuckDuckGoSearchService(user_agent=self.settings.user_agent)
+            self.search_service = FirecrawlSearchService(
+                api_key=self.settings.firecrawl_api_key, user_agent=self.settings.user_agent
+            )
 
-        async def count_attempt(attempt):
+        async def count_attempt(attempt, credits_used):
             key = new_id("search-usage")
             await self.repo.put(
                 "ops.llm_usage",
@@ -1257,17 +1259,17 @@ class EventToolService:
                 dict(
                     usage_id=key,
                     call="WEB_SEARCH",
-                    provider="duckduckgo",
+                    provider=PROVIDER,
                     session_id=c.get("session_id"),
                     event_id=c.get("event_id"),
                     call_id=c.get("call_id"),
                     attempt=attempt,
                     web_searches=1,
-                    usage={"web_searches": 1},
+                    usage={"web_searches": 1, "credits_used": credits_used},
                     cost_usd="0",
-                    billing_basis="FREE",
+                    billing_basis="FIRECRAWL_CREDITS",
                     **collection_clock().fields("at"),
-                    model="duckduckgo",
+                    model=PROVIDER,
                     effort="none",
                     input_tokens=0,
                     cache_read_tokens=0,
@@ -1301,9 +1303,9 @@ class EventToolService:
             items.append(item)
         return {
             "items": items,
-            "provider": "duckduckgo",
+            "provider": PROVIDER,
             "attempts": response.attempts,
-            "billing_basis": "FREE",
+            "billing_basis": "FIRECRAWL_CREDITS",
         }
 
     async def fetch_page(self, a, c):

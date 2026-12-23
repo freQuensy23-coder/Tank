@@ -60,6 +60,7 @@ def test_secrets_come_from_the_environment_names_of_the_env_file(monkeypatch):
         "OMA_API_KEY": "FAKE-oma-key",
         "ETHERSCAN_API_KEY": "FAKE-etherscan",
         "APIFY_API_TOKEN": "FAKE-apify-token",
+        "FIRECRAWL_API_KEY": "FAKE-firecrawl",
         "TANK_DB_PASSWORD": "FAKE tank/pass",
         "OMA_DB_PASSWORD": "FAKE-oma-db",
     }
@@ -71,6 +72,7 @@ def test_secrets_come_from_the_environment_names_of_the_env_file(monkeypatch):
     assert settings.openma_api_key == "FAKE-oma-key"
     assert settings.etherscan_api_key == "FAKE-etherscan"
     assert settings.apify_api_token == "FAKE-apify-token"
+    assert settings.firecrawl_api_key == "FAKE-firecrawl"
     assert settings.database_url == "postgresql://tank:FAKE%20tank%2Fpass@postgres:5432/tank"
     assert settings.openma_database_url == "postgresql://oma:FAKE-oma-db@postgres:5432/oma"
     assert not any(value in repr(settings) for value in values.values())
@@ -225,11 +227,12 @@ def test_configured_secrets_cover_api_keys_and_database_passwords():
     settings = Settings(
         _env_file=None,
         apify_api_token="FAKE-apify",
+        firecrawl_api_key="FAKE-firecrawl",
         database_url="postgresql://tank:FAKE%20p%40ss@postgres:5432/tank",
         openma_database_url="postgresql:///oma",
     )
     secrets = settings.configured_secrets()
-    assert {"FAKE-apify", "FAKE%20p%40ss", "FAKE p@ss"} <= set(secrets)
+    assert {"FAKE-apify", "FAKE-firecrawl", "FAKE%20p%40ss", "FAKE p@ss"} <= set(secrets)
     assert "" not in secrets and None not in secrets
 
 

@@ -246,6 +246,12 @@ class Settings(BaseSettings):
         exclude=True,
         validation_alias=AliasChoices("TANK_APIFY_API_TOKEN", "APIFY_API_TOKEN", "apify_api_token"),
     )
+    firecrawl_api_key: str | None = Field(
+        default=None,
+        repr=False,
+        exclude=True,
+        validation_alias=AliasChoices("TANK_FIRECRAWL_API_KEY", "FIRECRAWL_API_KEY", "firecrawl_api_key"),
+    )
     config_version: str = "unversioned"
     build_sha: str | None = None
     code_version: str = "0.1.0"
@@ -282,6 +288,7 @@ class Settings(BaseSettings):
                 self.etherscan_api_key,
                 self.codex_gateway_key,
                 self.apify_api_token,
+                self.firecrawl_api_key,
             )
             if value
         ]

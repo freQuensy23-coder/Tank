@@ -509,6 +509,7 @@ def readiness_checks(settings):
         "openma_api_key",
         "codex_gateway_key",
         "etherscan_api_key",
+        "firecrawl_api_key",
         "telegram_token",
         "telegram_alerts_chat",
         "telegram_ops_chat",
