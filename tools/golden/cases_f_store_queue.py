@@ -24,7 +24,7 @@ def project(collection, record):
 
 def market_row(collection, record):
     row = encode(collection, record)
-    return {"row": jsonable(row), "fingerprint": semantic_fingerprint(row, collection)}
+    return {"row": dict(sorted(jsonable(row).items())), "fingerprint": semantic_fingerprint(row, collection)}
 
 
 def job(kind, payload, priority, run_after, expires_at, max_attempts):
