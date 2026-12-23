@@ -16,22 +16,35 @@ permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: >-
-    ${{ (github.event_name == 'workflow_dispatch' ||
-    (github.event.workflow_run.conclusion == 'success' &&
-    github.event.workflow_run.event == 'push' &&
-    github.event.workflow_run.head_repository.full_name == github.repository)) &&
-    'deploy-prod' || format('deploy-skipped-{0}', github.run_id) }}
-  cancel-in-progress: false
-
 jobs:
-  deploy:
+  select:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.current.outputs.deploy }}
+    steps:
+      - name: Skip an automatic deploy that a newer commit replaced
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" -q .object.sha)
+            [ "$SHA" = "$head" ] || { echo "$SHA is no longer the head of main ($head); nothing to deploy"; exit 0; }
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: select
+    if: needs.select.outputs.deploy == 'true'
+    concurrency:
+      group: ${{ needs.select.outputs.deploy == 'true' && 'deploy-prod' || format('deploy-skipped-{0}', github.run_id) }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 30
@@ -39,22 +52,11 @@ jobs:
       - name: Deploy only from main
         run: |
           [ "$GITHUB_REF" = refs/heads/main ] || { echo "deploy runs only from main, not $GITHUB_REF"; exit 1; }
-      - name: Skip an automatic deploy that a newer commit replaced
-        id: current
-        if: github.event_name == 'workflow_run'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" -q .object.sha)
-          [ "$SHA" = "$head" ] || { echo "$SHA is no longer the head of main ($head); nothing to deploy"; echo "superseded=true" >> "$GITHUB_OUTPUT"; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: steps.current.outputs.superseded != 'true'
         with:
           persist-credentials: false
           fetch-depth: 0
       - id: target
-        if: steps.current.outputs.superseded != 'true'
         env:
           INPUT_SHA: ${{ github.event.workflow_run.head_sha || inputs.sha }}
         run: |
@@ -65,7 +67,6 @@ jobs:
           git checkout -q "$sha"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Wait for the CI images of the commit
-        if: steps.current.outputs.superseded != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.target.outputs.sha }}
@@ -82,7 +83,7 @@ jobs:
           echo "CI of ${SHA} did not finish"; exit 1
       - name: Check again that the automatic target is the head of main
         id: recheck
-        if: github.event_name == 'workflow_run' && steps.current.outputs.superseded != 'true'
+        if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}
@@ -90,7 +91,7 @@ jobs:
           head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" -q .object.sha)
           [ "$SHA" = "$head" ] || { echo "$SHA is no longer the head of main ($head); nothing to deploy"; echo "superseded=true" >> "$GITHUB_OUTPUT"; }
       - name: Deploy on the production host
-        if: steps.current.outputs.superseded != 'true' && steps.recheck.outputs.superseded != 'true'
+        if: steps.recheck.outputs.superseded != 'true'
         env:
           SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
           SSH_USER: ${{ secrets.PROD_SSH_USER }}

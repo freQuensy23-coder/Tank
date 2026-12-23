@@ -12,6 +12,7 @@ ROOT = Path(__file__).parents[1]
 GATE = (ROOT / "scripts/deploy/actions-production-gate").read_text()
 WORKFLOW = yaml.safe_load((ROOT / ".github/workflows/deploy.yml").read_text())
 JOB = WORKFLOW["jobs"]["deploy"]
+SELECT = WORKFLOW["jobs"]["select"]
 SHA = "a" * 40
 OTHER = "b" * 40
 RUN = {"head_sha": SHA, "event": "push", "head_branch": "main", "conclusion": "success"}
@@ -273,21 +274,41 @@ def test_workflow_starts_only_for_green_pushes_to_main_of_this_repository():
     triggers = WORKFLOW[True]
     assert triggers["workflow_run"] == {"workflows": ["ci"], "types": ["completed"], "branches": ["main"]}
     assert set(triggers) == {"workflow_dispatch", "workflow_run"}
-    condition = " ".join(JOB["if"].split())
-    assert condition == (
+    assert " ".join(SELECT["if"].split()) == (
         "github.event_name == 'workflow_dispatch' || "
         "(github.event.workflow_run.conclusion == 'success' && "
         "github.event.workflow_run.event == 'push' && "
         "github.event.workflow_run.head_repository.full_name == github.repository)"
     )
-    group = " ".join(WORKFLOW["concurrency"]["group"].split())
-    assert group.startswith(f"${{{{ ({condition}) && 'deploy-prod' || ")
 
 
-@pytest.mark.parametrize("step_id", ["current", "recheck"])
-@pytest.mark.parametrize("head,output", [(SHA, ""), (OTHER, "superseded=true\n")])
-def test_automatic_deploy_stops_when_main_moved_on(tmp_path, step_id, head, output):
-    script = next(step["run"] for step in JOB["steps"] if step.get("id") == step_id)
+def test_only_a_selected_deploy_enters_the_production_queue():
+    """GitHub keeps one waiting run per group: a skipped or superseded run there would evict the newest deploy."""
+    assert "concurrency" not in WORKFLOW
+    assert "concurrency" not in SELECT
+    assert "environment" not in SELECT
+    assert SELECT["outputs"] == {"deploy": "${{ steps.current.outputs.deploy }}"}
+    assert JOB["needs"] == "select"
+    assert JOB["if"] == "needs.select.outputs.deploy == 'true'"
+    assert JOB["concurrency"] == {
+        "group": "${{ needs.select.outputs.deploy == 'true' && 'deploy-prod' || "
+        "format('deploy-skipped-{0}', github.run_id) }}",
+        "cancel-in-progress": False,
+    }
+
+
+@pytest.mark.parametrize(
+    "job,step_id,event,head,output",
+    [
+        (SELECT, "current", "workflow_run", SHA, "deploy=true\n"),
+        (SELECT, "current", "workflow_run", OTHER, ""),
+        (SELECT, "current", "workflow_dispatch", OTHER, "deploy=true\n"),
+        (JOB, "recheck", "workflow_run", SHA, ""),
+        (JOB, "recheck", "workflow_run", OTHER, "superseded=true\n"),
+    ],
+)
+def test_automatic_deploy_stops_when_main_moved_on(tmp_path, job, step_id, event, head, output):
+    script = next(step["run"] for step in job["steps"] if step.get("id") == step_id)
     outputs = tmp_path / "output"
     outputs.touch()
     subprocess.run(
@@ -295,7 +316,13 @@ def test_automatic_deploy_stops_when_main_moved_on(tmp_path, step_id, head, outp
         check=True,
         capture_output=True,
         timeout=3,
-        env={**os.environ, "SHA": SHA, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": str(outputs)},
+        env={
+            **os.environ,
+            "SHA": SHA,
+            "GITHUB_EVENT_NAME": event,
+            "GITHUB_REPOSITORY": "o/r",
+            "GITHUB_OUTPUT": str(outputs),
+        },
     )
     assert outputs.read_text() == output
 
@@ -304,7 +331,6 @@ def test_superseded_automatic_deploy_never_reaches_production():
     steps = JOB["steps"]
     deploy = next(index for index, step in enumerate(steps) if "SSH_HOST" in step.get("env", {}))
     assert steps[deploy - 1]["id"] == "recheck"
-    assert steps[deploy]["if"] == (
-        "steps.current.outputs.superseded != 'true' && steps.recheck.outputs.superseded != 'true'"
-    )
-    assert all("${{" not in step.get("run", "") for step in steps)
+    assert steps[deploy - 1]["if"] == "github.event_name == 'workflow_run'"
+    assert steps[deploy]["if"] == "steps.recheck.outputs.superseded != 'true'"
+    assert all("${{" not in step.get("run", "") for step in SELECT["steps"] + steps)

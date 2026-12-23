@@ -11,7 +11,7 @@ There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.y
 - **Automatically**, when CI (`ci.yml`) of a push to `main` succeeds. It deploys the commit that CI tested, and only while that commit is still the head of `main`; this is checked at the start and again right before the first SSH command. If `main` has moved on, the run finishes successfully without deploying, and the newer commit's own CI deploys it.
 - **By hand** on `main`, with an optional commit SHA of `main` (default: its head), to repeat a deploy or roll back. It fails for any other branch or for a commit that is not on `main`. A rollback lasts until the next merge to `main` deploys automatically.
 
-Deploys run one at a time. GitHub keeps only one waiting run: a newer one replaces it.
+Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one replaces it, also when the waiting one is a manual rollback. A run for a commit that is no longer the head of `main` ends before it enters this queue, so it cannot replace the newest deploy.
 
 1. CI (`ci.yml`) has already built and pushed every image of that commit to GHCR as `ghcr.io/frequensy23-coder/tank/<service>:<sha>`: `tank`, `tank-capture`, `tank-openma` (with the sandbox OCI layout baked in), `tank-postgres` and `tank-clickhouse`. The images contain all code, config, migrations, DDL, OpenMA agent definitions, skills and the PostgreSQL HBA rules. Grafana uses a digest-pinned upstream image with release-owned provisioning.
 2. Before selecting the requested commit, the workflow saves the trusted `main` orchestration helpers in `scripts/deploy/`. It waits for the selected commit's CI run to succeed, uses noninteractive `sudo` to stage the selected Compose files, X worker and Grafana assets under `/srv/tank-deploy/releases/<sha>/stack/`, install the saved helpers in `/srv/tank-deploy/` and run `deploy.sh <sha>` as root there. Historical targets never select their obsolete Apify-coupled deployment helper.
@@ -37,12 +37,12 @@ The workflow never installs or changes the gate, so a merged change of the gate 
 ```sh
 cd /srv/tank-nexus/tools
 cp -p actions-production-gate "actions-production-gate.$(date -u +%Y%m%dT%H%M%SZ)"
-install -o root -g root -m 755 /root/actions-production-gate actions-production-gate.next
-SSH_ORIGINAL_COMMAND="sudo -n /srv/tank-deploy/deploy.sh <full sha of main with passed CI>" ./actions-production-gate.next --check-only
-mv -T actions-production-gate.next actions-production-gate
+install -o root -g root -m 700 /root/actions-production-gate actions-production-gate.next
+SSH_ORIGINAL_COMMAND="sudo -n /srv/tank-deploy/deploy.sh <full sha of main with passed CI>" ./actions-production-gate.next --check-only &&
+  mv -T actions-production-gate.next actions-production-gate
 ```
 
-Rename only after `--check-only` prints `Actions production admission prerequisites verified; no command executed.` To go back, rename the saved copy over the gate the same way. If the live file has another owner or mode, keep those instead of `root:root 755`.
+The rename happens only if the check passes and prints `Actions production admission prerequisites verified; no command executed.` To go back, rename the saved copy over the gate the same way. If the live file has another owner or mode, keep those instead of `root:root 700`.
 
 ## Configuration and secrets
 
