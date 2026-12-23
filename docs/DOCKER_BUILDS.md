@@ -38,7 +38,16 @@ native architecture.
 
 ## Sandbox OCI
 
-The `tank-openma` build first builds `deploy/sandbox.Dockerfile` as an OCI layout and passes it as build context `sandbox`. The OpenMA Dockerfile copies it to `/opt/tank-sandbox-oci`, and BoxLite boots each session from it (`SANDBOX_ROOTFS_PATH`). A Docker image tag alone is insufficient for BoxLite. The sandbox, native BoxLite bundle and host must have the same architecture; ARM qualification does not qualify an amd64 deployment. Follow the guarded [native build procedure](../deploy/boxlite/v0.10.6/INSTALL_LINUX.md) when rebuilding BoxLite. Keep its source pins and verification receipts.
+The `tank-openma` build first takes the sandbox image (`deploy/sandbox.Dockerfile`) as an OCI layout and passes it as build context `sandbox`. The OpenMA Dockerfile copies it to `/opt/tank-sandbox-oci`, and BoxLite boots each session from it (`SANDBOX_ROOTFS_PATH`). A Docker image tag alone is insufficient for BoxLite. The sandbox, native BoxLite bundle and host must have the same architecture; ARM qualification does not qualify an amd64 deployment. Follow the guarded [native build procedure](../deploy/boxlite/v0.10.6/INSTALL_LINUX.md) when rebuilding BoxLite. Keep its source pins and verification receipts.
+
+CI keeps the sandbox image in GHCR as `tank-openma:sandbox-<hash>`. The hash covers `deploy/sandbox.Dockerfile`, its ignore file and `deploy/openma_browser`, computed like the `org.tank.content` label. The digest therefore stays the same until one of them changes; a rebuild would install newer apt and pip packages, add another disk image on the production host and replace the runtime of every open session.
+
+- The tag exists: CI copies the image to the OCI layout with its digests preserved and builds nothing.
+- The tag is missing on `main`: CI builds the image, pushes it by digest and tags it unless a parallel build was first, then reads the tag back, so parallel builds bake the same image. A registry error other than "not found" fails the job instead of rebuilding.
+- The tag is missing in a pull request: CI builds the image locally and pushes nothing, so a fork needs no package access.
+- The tag of the source that production ran when the tags were introduced is filled from the released `tank-openma` image that contains it, not from a build.
+
+New Debian or Python packages reach the sandbox only through a change of its source. Do not delete the `sandbox-*` tags.
 
 The sandbox browser installation precedes the scientific Python installation,
 so changing analysis packages keeps the pinned browser layer. Worker changes

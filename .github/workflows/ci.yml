@@ -131,6 +131,7 @@ jobs:
             file: vendor/openma/Dockerfile
             build_args: SKIP_CONSOLE=1
             content: vendor/openma deploy/sandbox.Dockerfile deploy/sandbox.Dockerfile.dockerignore deploy/openma_browser
+            sandbox: deploy/sandbox.Dockerfile deploy/sandbox.Dockerfile.dockerignore deploy/openma_browser
           - image: tank-postgres
             context: ./deploy/postgres
             file: deploy/postgres/Dockerfile
@@ -154,29 +155,67 @@ jobs:
         env:
           IMAGE_NAME: ${{ matrix.image }}
           CONTENT: ${{ matrix.content }}
+          SANDBOX: ${{ matrix.sandbox }}
         run: |
+          content() { for path in "$@"; do echo "$path $(git rev-parse "HEAD:$path" 2>/dev/null || echo missing)"; done | sha256sum | cut -d' ' -f1; }
           image="ghcr.io/${GITHUB_REPOSITORY,,}/$IMAGE_NAME"
           echo "image=$image" >> "$GITHUB_OUTPUT"
-          content=$(for path in $CONTENT; do echo "$path $(git rev-parse "HEAD:$path" 2>/dev/null || echo missing)"; done | sha256sum | cut -d' ' -f1)
-          echo "content=$content" >> "$GITHUB_OUTPUT"
-      - name: Build the sandbox rootfs baked into OpenMA
-        if: matrix.image == 'tank-openma'
+          echo "content=$(content $CONTENT)" >> "$GITHUB_OUTPUT"
+          echo "sandbox=$image:sandbox-$(content $SANDBOX)" >> "$GITHUB_OUTPUT"
+      - name: Find the sandbox image of this source in GHCR
+        id: sandbox
+        if: matrix.sandbox
+        env:
+          SANDBOX: ${{ steps.name.outputs.sandbox }}
+        run: |
+          if result=$(docker buildx imagetools inspect "$SANDBOX" 2>&1); then
+            state=published
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [[ "$result" != *": not found"* ]]; then
+            echo "$result"; exit 1
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [[ "$SANDBOX" = *:sandbox-e1ca462f50d6c7223f9e778b4e1eb5a19a3dc5fe47cb412c5cf153cd5f9a1ad6 ]]; then
+            state=seed
+          else
+            state=build
+          fi
+          echo "$result"
+          echo "state=$state" | tee -a "$GITHUB_OUTPUT"
+      - name: Publish the sandbox image that production already runs
+        if: steps.sandbox.outputs.state == 'seed'
+        env:
+          SANDBOX: ${{ steps.name.outputs.sandbox }}
+          RELEASE: ghcr.io/frequensy23-coder/tank/tank-openma@sha256:85134449f538d8dd962946d8f24cd35f039226c4632bdfc9f261f73d928ce394
+        run: |
+          printf 'FROM scratch\nCOPY --from=%s /opt/tank-sandbox-oci /\n' "$RELEASE" |
+            docker buildx build --provenance=false --output "type=local,dest=$RUNNER_TEMP/sandbox-seed" -
+          skopeo copy --all --preserve-digests "oci:$RUNNER_TEMP/sandbox-seed:server-amd64" "docker://$SANDBOX"
+          rm -rf "$RUNNER_TEMP/sandbox-seed"
+      - name: Build the sandbox image
+        id: build-sandbox
+        if: steps.sandbox.outputs.state == 'build'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: .
           file: deploy/sandbox.Dockerfile
           platforms: linux/amd64
-          outputs: type=oci,dest=${{ runner.temp }}/sandbox.tar,name=tank-analysis:server-amd64
+          outputs: ${{ github.event_name == 'push' && format('type=image,name={0},push-by-digest=true,name-canonical=true,push=true,oci-mediatypes=true', steps.name.outputs.image) || format('type=oci,tar=false,dest={0}/sandbox-oci,name=tank-analysis:server-amd64', runner.temp) }}
           cache-from: type=gha,scope=tank-sandbox
           cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max,scope=tank-sandbox' || '' }}
-      - name: Unpack the sandbox OCI layout
-        if: matrix.image == 'tank-openma'
+      - name: Publish the built sandbox unless a parallel build was first
+        if: github.event_name == 'push' && steps.sandbox.outputs.state == 'build'
+        env:
+          SANDBOX: ${{ steps.name.outputs.sandbox }}
+          BUILT: ${{ steps.name.outputs.image }}@${{ steps.build-sandbox.outputs.digest }}
+        run: docker buildx imagetools inspect "$SANDBOX" || docker buildx imagetools create -t "$SANDBOX" "$BUILT"
+      - name: Copy the published sandbox to an OCI layout
+        if: matrix.sandbox && (github.event_name == 'push' || steps.sandbox.outputs.state == 'published')
+        env:
+          SANDBOX: ${{ steps.name.outputs.sandbox }}
+        run: skopeo copy --all --preserve-digests "docker://$SANDBOX" "oci:$RUNNER_TEMP/sandbox-oci:server-amd64"
+      - name: Check the sandbox OCI layout
+        if: matrix.sandbox
         run: |
-          mkdir -p "$RUNNER_TEMP/sandbox-oci"
-          tar -xf "$RUNNER_TEMP/sandbox.tar" -C "$RUNNER_TEMP/sandbox-oci"
-          test "$(cat "$RUNNER_TEMP/sandbox-oci/oci-layout")" = '{"imageLayoutVersion":"1.0.0"}'
+          jq -e '.imageLayoutVersion == "1.0.0"' "$RUNNER_TEMP/sandbox-oci/oci-layout"
           test -f "$RUNNER_TEMP/sandbox-oci/index.json"
-          rm "$RUNNER_TEMP/sandbox.tar"
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: ${{ matrix.context }}
