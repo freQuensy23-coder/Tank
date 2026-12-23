@@ -1634,11 +1634,37 @@ async def _iter_range(self, collection, time_field, *, start=None, end=None, fil
         after = page[-1][1]
 
 
+PRUNE_JOBS_SQL = """
+WITH aged AS MATERIALIZED (
+    SELECT job_id FROM ops.jobs
+    WHERE status IN ('DONE','FAILED','EXPIRED') AND finished_at < %(cutoff)s
+), referenced AS MATERIALIZED (
+    SELECT DISTINCT reference FROM (
+        SELECT value #>> '{}' AS reference
+        FROM ops.jobs, jsonb_each(document - 'result') AS field(key, content),
+            jsonb_path_query(content, 'strict $.** ? (@.type() == "string")') AS value
+        WHERE key IN ('payload','depends_on','dependencies','parent_job_id','job_ids')
+        UNION ALL
+        SELECT value #>> '{}'
+        FROM (SELECT document FROM ops.agent_sessions UNION ALL SELECT document FROM ops.tool_calls) AS state,
+            jsonb_path_query(document, 'strict $.** ? (@.type() == "string")') AS value
+    ) AS found
+    WHERE (reference IN (SELECT job_id FROM aged)) IS TRUE
+)
+DELETE FROM ops.jobs USING aged
+WHERE jobs.job_id = aged.job_id AND NOT jobs.immutable
+    AND jobs.status IN ('DONE','FAILED','EXPIRED') AND jobs.finished_at < %(cutoff)s
+    AND NOT EXISTS (SELECT FROM referenced WHERE reference = aged.job_id)
+"""
+
+
 async def _prune_jobs(self, before):
     """Prune aged terminal jobs; retain references needed by jobs, sessions or tool recovery.
 
     Missing terminal timestamps are preserved. Queue payloads and persisted session/tool state
     are searched recursively for exact job IDs, including custom dependency field names.
+    PostgreSQL does the whole search itself: aged jobs hold gigabytes of results that must not
+    be loaded into the service.
     """
     cutoff = parse_time(before)
 
@@ -1654,6 +1680,9 @@ async def _prune_jobs(self, before):
 
     async with self.lock("tank:job_retention"):
         await _prune_expired_escalations(self, cutoff)
+        if isinstance(self, PostgresRepository):
+            cursor = await self._conn().execute(PRUNE_JOBS_SQL, {"cutoff": cutoff})
+            return cursor.rowcount
         candidates_by_id = set()
         for status in ("DONE", "FAILED", "EXPIRED"):
             async for job in self.iter_range(
@@ -1673,13 +1702,6 @@ async def _prune_jobs(self, before):
         candidates = list(candidates_by_id - references)
         if not candidates:
             return 0
-        if isinstance(self, PostgresRepository):
-            cursor = await self._conn().execute(
-                """DELETE FROM ops.jobs WHERE job_id=ANY(%s)
-                AND status IN ('DONE','FAILED','EXPIRED') AND finished_at<%s AND NOT immutable""",
-                (candidates, cutoff),
-            )
-            return cursor.rowcount
         count = 0
         for job_id in candidates:
             if ("ops.jobs", job_id) not in self._immutable:
