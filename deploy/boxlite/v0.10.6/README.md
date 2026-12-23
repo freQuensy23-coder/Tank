@@ -28,8 +28,6 @@ changed by this build.
 
 The official static shim fails to load its original firmware on Bookworm
 glibc 2.36 with the captured error `undefined symbol: _dl_var_init`.
-The dated loader evidence is in
-`docs/verification/boxlite-official-0.10.6-loader-2026-10-18`.
 
 `Dockerfile` pins Rust 1.90.0 by image digest, Debian snapshot
 `20261018T000000Z` and direct package versions, Go 1.25.14 by archive SHA,

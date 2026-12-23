@@ -152,8 +152,7 @@ timeout. Export `progress-*.json` and any `preparation-*-timeout.json` as well.
 ## Revised post-v6 diagnostic invocation — NOT RUN, requires new GO
 
 The single v6 attempt failed before browser/observer startup because official SDK
-copyIn/copyOut does not operate beneath native mounts. Its exact failed helper and
-actual receipts remain under `docs/verification/native-browser-retained-2026-10-18-v6/`.
+copyIn/copyOut does not operate beneath native mounts.
 This is not a new browser-startup failure. The revised diagnostic uses normal
 guest exec with base64 bytes and a5s budget only for the mounted output nonce;
 root/workspace file APIs are unchanged. No product code/image/runtime identity

@@ -26,8 +26,7 @@ The explicit -m expression overrides the default unit selection. Normal pytest d
 Resource markers allow narrower integration runs:
 
     uv run pytest -q -m 'integration and postgres' --timeout=300
-    uv run pytest -q -m 'integration and browser' --timeout=300
-    uv run pytest -q -m 'integration and not postgres and not browser and not node and not historical' --timeout=300
+    uv run pytest -q -m 'integration and not postgres and not node and not historical' --timeout=300
 
 The postgres marker requires caller-owned disposable PostgreSQL 16 databases and explicit TANK_TEST_DATABASE_URL, TANK_E2E_DATABASE_URL, or TANK_SOURCE_TEST_DATABASE_URL as used by the selected fixtures. Each database name must start with tank_test. The shared lazy PostgresTemplate helper migrates a template once per worker and opens a fresh cloned database for each non-migration repository context. Migration regressions request a blank database explicitly. Pools close before clone cleanup; the descriptor holds no live pool across event loops. Keep the credential/database safety checks intact. CI additionally prepares one immutable, UUID-named schema seed through prepare_schema_template and passes --postgres-schema-template to collection and execution. The helper verifies the tank_test_ prefix, disabled connections, zero active sessions and the exact SQL/Python fingerprint before cloning. Every case still gets a fresh database; migrated=False remains blank, and tests never drop the caller-owned seed. Without the option, the lazy per-worker migration behavior is unchanged.
 
@@ -75,12 +74,12 @@ The local unit lane also includes `tests/openma/events/stream-release.test.mjs`.
 
 Prepared upstream TypeScript suites use Vitest 4.1.4 and Node 24.22.0. All eight prepared suites passed 71 cases with zero skips: serial wall time 22.459s, case p90 0.567288s, maximum 2.064464s. The run preserved all 75 original source hashes and used 1 CPU, 1.5 GiB, no swap, and an isolated network namespace. These package contracts do not qualify a VM.
 
-Reproduction requires an isolated pinned OpenMA workcopy with the actual frozen dependencies and public package exports. Set OPENMA_ROOT to that tree, TARGET_TEST to one staged test path from node-lane-upstream-test-assets.json, AUDIT_CONFIG to the matching workspace-specific Vitest configuration, and REPORT to an owned output path. The verified invocation pattern is:
+Reproduction requires an isolated pinned OpenMA workcopy with the actual frozen dependencies and public package exports. Set OPENMA_ROOT to that tree, TARGET_TEST to one staged upstream test path, AUDIT_CONFIG to the matching workspace-specific Vitest configuration, and REPORT to an owned output path. The verified invocation pattern is:
 
     cd "$OPENMA_ROOT"
     node "$OPENMA_ROOT/node_modules/vitest/vitest.mjs" run "$TARGET_TEST" --config "$AUDIT_CONFIG" --configLoader runner --reporter json --outputFile "$REPORT"
 
-Run staged targets serially. The audit configuration uses absolute paths for its private workspace, so prepare a matching configuration for the new workcopy. The existing macOS Docker manifest is not a portable Linux staging command. Exact timings and frozen-source checks are retained in node-lane-upstream-final-timings.json and node-lane-upstream-final-results.json.
+Run staged targets serially. The audit configuration uses absolute paths for its private workspace, so prepare a matching configuration for the new workcopy. The existing macOS Docker manifest is not a portable Linux staging command.
 
 ## Go assets
 
@@ -98,7 +97,7 @@ Explicit cache paths survive pytest's synthetic HOME/XDG settings. The Go child 
 
 Historical bridge audit:
 
-The Go lane uses the standard testing package. All five top-level tests and ten table subtests passed offline with Go 1.25.14 and pinned gvisor-tap-vsock 0.8.7; every individual test took less than one second. The two package commands took 75.81s and 42.18s including initial compilation, separate from individual test timing. The reproducible receipt is evidence/go-lane-review.json. Running again requires an isolated prepared bridge, its pinned dependency tree, that Go toolchain, and a complete offline module cache.
+The Go lane uses the standard testing package. All five top-level tests and ten table subtests passed offline with Go 1.25.14 and pinned gvisor-tap-vsock 0.8.7; every individual test took less than one second. The two package commands took 75.81s and 42.18s including initial compilation, separate from individual test timing. Running again requires an isolated prepared bridge, its pinned dependency tree, that Go toolchain, and a complete offline module cache.
 
 In the prepared bridge:
 
