@@ -69,7 +69,7 @@ install_host_files() {
     install -D -m "$mode" "$file" "$target.next" &&
       { [ ! -e "$target" ] || ln -f "$target" "$target.previous"; } &&
       mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
-    echo "installed $target; it takes effect at the next boot"
+    echo "installed $target; it takes effect at the next start of Docker"
   done
   if [ "$reload" = yes ]; then systemctl daemon-reload || failed=yes; fi
   [ "$failed" = no ]
