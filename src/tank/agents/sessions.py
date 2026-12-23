@@ -27,6 +27,7 @@ from tank.agents.wire import tool_wire_result
 from tank.delivery import DeliveryDeferred
 from tank.openma_sync import agent_tools
 from tank.ops_progress import SOURCE_MESSAGE_KINDS, item_progress, session_progress
+from tank.search import SearchError
 from tank.settings import threshold
 from tank.sources.capture_fetch import CaptureRateLimited
 from tank.telegram_inbox import DOCUMENT_LIMIT, closed_reason, question_message, record_answer
@@ -50,8 +51,6 @@ MARKET_TRUTH_HEADLINE = (
 DEFAULT_MAX_RUNNING_SESSIONS = 2
 DEFAULT_COMPLETION_REMINDERS = 20
 ADMITTED_JOB_TYPES = ("AGENT_MESSAGE", "SCOUT_REVIEW")
-
-ADMISSION_SLEEP_S = 60
 
 
 MATERIAL_EVENT_TYPES = {
@@ -104,10 +103,12 @@ BUSY_RUNTIME_STATES = {"PENDING", "RUNNING", "REQUIRES_ACTION"}
 
 
 class AdmissionDeferred(Exception):
-    """The running-session cap is full: the message waits in order, no attempt is spent."""
+    """The running-session cap is full: the message waits in order, no attempt is spent.
 
-    def __init__(self, not_before):
-        self.not_before = not_before
+    Its job stays QUEUED with run_after at its expiry, so no worker claims it again until
+    SessionService.wake_waiting() schedules it."""
+
+    def __init__(self):
         super().__init__("Running-session cap reached; the message waits for a free slot")
 
 
@@ -1648,6 +1649,8 @@ class SessionService:
                 f"; Retry-After {retry_after} s" if retry_after.isdigit() else ""
             )
             category = "SOURCE_RATE_LIMITED"
+        elif isinstance(error, SearchError):
+            reason, category = str(error), error.category
         elif isinstance(error, httpx.HTTPStatusError):
             status = error.response.status_code
             if status in {401, 403}:
@@ -2781,9 +2784,7 @@ class SessionService:
             running, waiting = await self.slot_state(exclude_job=job["job_id"])
             older = any((row["priority"], row["slot_waiting_since"]) < own for row in waiting)
             if older or len(running) >= cap:
-                raise AdmissionDeferred(
-                    offset_schedule(collection_clock(), timedelta(seconds=ADMISSION_SLEEP_S))
-                )
+                raise AdmissionDeferred()
             current = await self.repo.get("ops.jobs", job["job_id"])
             await self.repo.put("ops.jobs", job["job_id"], {**current, "slot_admitted": True})
 

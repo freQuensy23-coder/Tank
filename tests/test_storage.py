@@ -201,13 +201,15 @@ async def test_queue_expiry_retry_recovery(repo):
     delayed = await repo.enqueue("X", {}, "delayed", run_after=iso(utcnow() + timedelta(hours=1)))
     retry = await repo.enqueue("X", {}, "retry", max_attempts=2)
     assert (await repo.claim_job())["job_id"] == retry["job_id"]
-    await repo.fail_job(retry["job_id"], "temporary", retry_after=0)
+    await repo.fail_job(retry, "temporary", retry_after=0)
     assert (await repo.claim_job())["attempts"] == 2
     await repo.recover_jobs()
     assert (await repo.get("ops.jobs", retry["job_id"]))["status"] == "QUEUED"
     recovered = await repo.claim_job()
     assert recovered["attempts"] == 2
-    await repo.fail_job(retry["job_id"], "actual final failure")
+    await repo.fail_job(retry, "a late write of the first attempt")
+    assert await repo.get("ops.jobs", retry["job_id"]) == recovered
+    await repo.fail_job(recovered, "actual final failure")
     assert (await repo.get("ops.jobs", retry["job_id"]))["status"] == "FAILED"
     assert (await repo.get("ops.jobs", expired["job_id"]))["status"] == "EXPIRED"
     assert (await repo.get("ops.jobs", delayed["job_id"]))["status"] == "QUEUED"

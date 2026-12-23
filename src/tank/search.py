@@ -20,6 +20,13 @@ from ddgs.results import TextResult
 DDGS_VERSION = "9.16.0"
 SEARCH_URL = "https://html.duckduckgo.com/html/"
 RETRY_DELAYS = (5, 15, 45)
+FAILURE_CATEGORIES = {
+    "RATE_LIMIT": "SOURCE_RATE_LIMITED",
+    "BLOCKED": "SOURCE_ACCESS_DENIED",
+    "TIMEOUT": "SOURCE_TIMEOUT",
+    "HTTP_ERROR": "SOURCE_HTTP",
+    "REQUEST_FAILED": "SOURCE_TRANSPORT",
+}
 
 
 class SearchError(Exception):
@@ -28,6 +35,11 @@ class SearchError(Exception):
     def __init__(self, code: str, message: str, *, retryable: bool = False, attempts: int = 0):
         super().__init__(message)
         self.code, self.retryable, self.attempts = code, retryable, attempts
+
+    @property
+    def category(self) -> str:
+        """The category of the failed tool call, from the same set as a failed fetch_page."""
+        return FAILURE_CATEGORIES.get(self.code, "TOOL_EXECUTION")
 
     def as_dict(self) -> dict[str, Any]:
         return {

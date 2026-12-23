@@ -26,7 +26,7 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 ## Deployment
 
 - Production is `oracle-vps` ([docs/OPERATIONS.md](docs/OPERATIONS.md)).
-- Deploy only with the GitHub Actions `deploy` workflow (`.github/workflows/deploy.yml`), started by hand from `main`. Do not start it during CI maintenance.
+- Deploy only with the GitHub Actions `deploy` workflow (`.github/workflows/deploy.yml`). It starts by itself when CI passes for a commit merged to `main`, so merging is deploying: do not merge what must not reach production yet. Start it by hand from `main` only to repeat a deploy or roll back to an older commit of `main`, and not during CI maintenance.
 - Never deploy over SSH: no `git clone`, `pull` or `checkout` on a server, no copying code, compose files or images to it, no manual `docker compose` up/pull/restart.
 - SSH to production is for read-only diagnostics. The only host-side change is the deployment owner editing secrets in `/srv/tank-deploy/.env`.
 

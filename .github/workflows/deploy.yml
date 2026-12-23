@@ -7,17 +7,44 @@ on:
         description: Commit of main to deploy; empty deploys the head of main
         required: false
         type: string
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: deploy-prod
-  cancel-in-progress: false
-
 jobs:
+  select:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.current.outputs.deploy }}
+    steps:
+      - name: Skip an automatic deploy that a newer commit replaced
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" -q .object.sha)
+            [ "$SHA" = "$head" ] || { echo "$SHA is no longer the head of main ($head); nothing to deploy"; exit 0; }
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
   deploy:
+    needs: select
+    if: needs.select.outputs.deploy == 'true'
+    concurrency:
+      group: ${{ needs.select.outputs.deploy == 'true' && 'deploy-prod' || format('deploy-skipped-{0}', github.run_id) }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 30
@@ -31,7 +58,7 @@ jobs:
           fetch-depth: 0
       - id: target
         env:
-          INPUT_SHA: ${{ inputs.sha }}
+          INPUT_SHA: ${{ github.event.workflow_run.head_sha || inputs.sha }}
         run: |
           sha=$(git rev-parse --verify "${INPUT_SHA:-HEAD}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "$sha is not a commit of main"; exit 1; }
@@ -54,7 +81,17 @@ jobs:
             sleep 20
           done
           echo "CI of ${SHA} did not finish"; exit 1
+      - name: Check again that the automatic target is the head of main
+        id: recheck
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" -q .object.sha)
+          [ "$SHA" = "$head" ] || { echo "$SHA is no longer the head of main ($head); nothing to deploy"; echo "superseded=true" >> "$GITHUB_OUTPUT"; }
       - name: Deploy on the production host
+        if: steps.recheck.outputs.superseded != 'true'
         env:
           SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
           SSH_USER: ${{ secrets.PROD_SSH_USER }}

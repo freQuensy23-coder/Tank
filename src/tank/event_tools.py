@@ -1284,6 +1284,8 @@ class EventToolService:
         try:
             response = await self.search_service.search(a["query"], on_attempt=count_attempt)
         except SearchError as error:
+            if error.code != "NO_RESULTS":
+                raise
             return {"items": [], "search": error.as_dict()}
         items = []
         for result in response.results:
@@ -3630,8 +3632,8 @@ def absent_optionals(value, schema):
     return value
 
 
-def validate_schema(value, schema, path="$"):
-    """Validate the JSON-schema subset used by the checked-in tool declarations."""
+def schema_violations(value, schema, path="$"):
+    """Every way a value breaks the JSON-schema subset used by the checked-in tool declarations."""
     kinds = {
         "object": dict,
         "array": list,
@@ -3647,50 +3649,48 @@ def validate_schema(value, schema, path="$"):
         isinstance(value, kinds[t]) and not (t in {"integer", "number"} and isinstance(value, bool))
         for t in declared
     ):
-        raise ValueError(f"{path}: invalid type")
+        return [f"{path}: invalid type"]
+    found = []
     if "enum" in schema and value not in schema["enum"]:
-        raise ValueError(f"{path}: invalid enum; allowed: {schema['enum']}")
+        found.append(f"{path}: invalid enum; allowed: {schema['enum']}")
     if "anyOf" in schema:
-        errors = []
-        for option in schema["anyOf"]:
-            try:
-                validate_schema(value, option, path)
-                break
-            except ValueError as exc:
-                errors.append(str(exc).removeprefix(path + ": "))
-        else:
-            raise ValueError(f"{path}: matches none of the allowed forms: " + " | ".join(errors))
+        forms = [schema_violations(value, option, path) for option in schema["anyOf"]]
+        if all(forms):
+            found.append(
+                f"{path}: matches none of the allowed forms: "
+                + " | ".join("; ".join(text.removeprefix(path + ": ") for text in form) for form in forms)
+            )
     if isinstance(value, str):
         import re
 
         if "pattern" in schema and not re.search(schema["pattern"], value):
-            raise ValueError(f"{path}: does not match pattern {schema['pattern']}")
+            found.append(f"{path}: does not match pattern {schema['pattern']}")
         if len(value) < schema.get("minLength", 0):
-            raise ValueError(f"{path}: shorter than {schema['minLength']}")
+            found.append(f"{path}: shorter than {schema['minLength']}")
         if "maxLength" in schema and len(value) > schema["maxLength"]:
-            raise ValueError(f"{path}: {len(value)} characters, at most {schema['maxLength']}")
+            found.append(f"{path}: {len(value)} characters, at most {schema['maxLength']}")
     if isinstance(value, list) and len(value) < schema.get("minItems", 0):
-        raise ValueError(f"{path}: fewer than {schema['minItems']} items")
+        found.append(f"{path}: fewer than {schema['minItems']} items")
     if (
         "exclusiveMinimum" in schema
         and isinstance(value, (int, float))
         and not isinstance(value, bool)
         and value <= schema["exclusiveMinimum"]
     ):
-        raise ValueError(f"{path}: must be greater than {schema['exclusiveMinimum']}")
+        found.append(f"{path}: must be greater than {schema['exclusiveMinimum']}")
     if isinstance(value, dict):
-        for key in schema.get("required", []):
-            if key not in value:
-                raise ValueError(f"{path}: missing {key}")
+        missing = [key for key in schema.get("required", []) if key not in value]
+        if missing:
+            found.append(f"{path}: missing {', '.join(missing)}")
         props = schema.get("properties", {})
         if schema.get("additionalProperties") is False and set(value) - set(props):
-            raise ValueError(f"{path}: unknown fields {sorted(set(value) - set(props))}")
+            found.append(f"{path}: unknown fields {sorted(set(value) - set(props))}")
         for key, item in value.items():
             if key in props:
-                validate_schema(item, props[key], path + "." + key)
+                found.extend(schema_violations(item, props[key], path + "." + key))
     if isinstance(value, list):
         for n, item in enumerate(value):
-            validate_schema(item, schema.get("items", {}), f"{path}[{n}]")
+            found.extend(schema_violations(item, schema.get("items", {}), f"{path}[{n}]"))
     for key, op in [("minimum", lambda a, b: a < b), ("maximum", lambda a, b: a > b)]:
         if (
             key in schema
@@ -3698,4 +3698,12 @@ def validate_schema(value, schema, path="$"):
             and not isinstance(value, bool)
             and op(value, schema[key])
         ):
-            raise ValueError(f"{path}: violates {key}")
+            found.append(f"{path}: violates {key}")
+    return found
+
+
+def validate_schema(value, schema, path="$"):
+    """Refuse a value that breaks its tool schema, naming every violation in one error."""
+    found = schema_violations(value, schema, path)
+    if found:
+        raise ValueError("\n".join(found))

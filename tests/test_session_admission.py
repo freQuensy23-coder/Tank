@@ -16,6 +16,7 @@ import httpx
 import pytest
 
 from tank.agents import SessionService
+from tank.agents.sessions import ADMITTED_JOB_TYPES, AdmissionDeferred
 from tank.runtime import Runtime
 from tank.storage import MemoryRepository
 from tank.time_precision import collection_clock
@@ -214,8 +215,7 @@ async def test_cap_queues_turns_in_order_never_drops_and_running_session_bypasse
                     job = await repo.get("ops.jobs", jobs[name])
                     assert job["status"] == "QUEUED" and job["attempts"] == 0 and job["last_error"] is None
                     assert job["expires_at"] == expiries[name]
-
-                    assert parse_time(job["run_after"]) > utcnow() + timedelta(seconds=30)
+                    assert job["run_after"] == expiries[name]
 
                 await release(repo, "s1")
                 await sessions.wake_waiting()
@@ -248,37 +248,61 @@ async def _waiting(repo, jobs, *names):
     return all(row["status"] == "QUEUED" and row.get("slot_waiting_since") for row in rows)
 
 
-@pytest.mark.integration
-@pytest.mark.asyncio
-async def test_slow_admission_check_waits_without_spending_an_attempt(monkeypatch):
-    repo = MemoryRepository()
-    job = await repo.enqueue("AGENT_MESSAGE", {"kind": "NEW_ITEM", "item_id": "i"}, "slow", priority=1)
-    expiry = (await repo.get("ops.jobs", job["job_id"]))["expires_at"]
-    monkeypatch.setattr("tank.runtime.ADMISSION_TIMEOUT_S", 0.05)
+async def hold_back(repo, sessions, job):
+    """Run one worker until its admission check has put the job back in the queue."""
     handled = []
-
-    class SlowSessions:
-        async def admit(self, job):
-            await asyncio.Event().wait()
 
     async def handler(payload):
         handled.append(payload)
 
-    runtime = object.__new__(Runtime)
-    runtime.repo, runtime.sessions, runtime.active_jobs = repo, SlowSessions(), set()
-    runtime.handlers = {"AGENT_MESSAGE": handler}
-
     async def no_delivery():
         return None
 
+    runtime = object.__new__(Runtime)
+    runtime.repo, runtime.sessions, runtime.active_jobs = repo, sessions, set()
+    runtime.handlers = {job["type"]: handler}
     runtime.reconcile_delivery_failures = no_delivery
     stop = asyncio.Event()
     worker = asyncio.create_task(runtime.worker(stop))
     try:
-        await until(lambda: _waiting(repo, {"slow": job["job_id"]}, "slow"))
+        await until(lambda: _waiting(repo, {"held": job["job_id"]}, "held"))
     finally:
         stop.set()
         await asyncio.wait_for(worker, timeout=1)
-    row = await repo.get("ops.jobs", job["job_id"])
+    assert handled == []
+    return await repo.get("ops.jobs", job["job_id"])
+
+
+@pytest.mark.parametrize("kind", ADMITTED_JOB_TYPES)
+async def test_no_worker_claims_a_held_back_turn_before_its_expiry(kind, monkeypatch):
+    class FullSlots:
+        async def admit(self, job):
+            raise AdmissionDeferred()
+
+    repo = MemoryRepository()
+    job = await repo.enqueue(kind, {}, "held")
+    held = await hold_back(repo, FullSlots(), job)
+    assert held["attempts"] == 0 and held["expires_at"] == job["expires_at"]
+
+    expiry = parse_time(job["expires_at"])
+    monkeypatch.setattr("tank.storage.utcnow", lambda: expiry - timedelta(seconds=1))
+    assert await repo.claim_job() is None
+    assert (await repo.get("ops.jobs", job["job_id"]))["status"] == "QUEUED"
+    monkeypatch.setattr("tank.storage.utcnow", lambda: expiry)
+    assert await repo.claim_job() is None
+    assert (await repo.get("ops.jobs", job["job_id"]))["status"] == "EXPIRED"
+
+
+@pytest.mark.integration
+@pytest.mark.asyncio
+async def test_slow_admission_check_waits_without_spending_an_attempt(monkeypatch):
+    class SlowSessions:
+        async def admit(self, job):
+            await asyncio.Event().wait()
+
+    repo = MemoryRepository()
+    job = await repo.enqueue("AGENT_MESSAGE", {"kind": "NEW_ITEM", "item_id": "i"}, "slow", priority=1)
+    monkeypatch.setattr("tank.runtime.ADMISSION_TIMEOUT_S", 0.05)
+    row = await hold_back(repo, SlowSessions(), job)
     assert row["status"] == "QUEUED" and row["attempts"] == 0 and row["last_error"] is None
-    assert row["expires_at"] == expiry and handled == []
+    assert row["expires_at"] == job["expires_at"] and row["run_after"] == job["expires_at"]

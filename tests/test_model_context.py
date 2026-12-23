@@ -321,6 +321,17 @@ async def test_old_description_references_are_refused_and_name_the_id_field(
     assert "read-only SQL" in str(refused.value)
 
 
+async def test_a_shape_refusal_names_every_violation_and_gives_the_id_hint_once(context):
+    repo, settings, session, _ = context
+    with pytest.raises(ValueError) as refused:
+        await ModelContext(repo, settings, session).arguments(
+            "publish_card", {"kind": "FULL", "verdict": "v", "why": ["w"], "headline": "x"}
+        )
+    missing, unknown = str(refused.value).splitlines()
+    assert missing == "$: missing what"
+    assert unknown.startswith("$: unknown fields ['headline']. Arguments name records only by their IDs")
+
+
 @pytest.mark.parametrize("path", [["dims", "magnitude", "evidence"]])
 async def test_claim_descriptions_in_assessment_evidence_are_refused(context, path):
     repo, settings, session, _ = context

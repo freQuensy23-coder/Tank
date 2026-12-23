@@ -3,7 +3,7 @@ from datetime import timedelta
 import pytest
 
 from tank.agents.context import CONTEXT_VERSION
-from tank.event_tools import EventToolService, freshness, validate_schema
+from tank.event_tools import EventToolService, freshness, schema_violations, validate_schema
 from tank.settings import Settings
 from tank.storage import MemoryRepository
 from tank.telegram_rich import score_summary
@@ -243,6 +243,41 @@ async def test_fetched_page_retains_original_bytes_before_parse(service):
 
 def test_nullable_scores_skip_numeric_constraints():
     validate_schema(None, {"type": ["number", "null"], "minimum": 0, "maximum": 10})
+
+
+def test_a_schema_refusal_names_every_violation_at_once():
+    measure = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            "value": {"type": ["number", "null"]},
+            "unit": {"type": "string"},
+            "window": {"type": ["string", "null"]},
+        },
+        "required": ["value", "unit", "window"],
+    }
+    schema = {
+        "type": "object",
+        "properties": {
+            "fees": measure,
+            "flow": measure,
+            "source": {"anyOf": [{"required": ["claim_id"]}, {"required": ["item_id"]}]},
+        },
+        "required": ["fees", "flow", "source"],
+    }
+    complete = {"value": 1, "unit": "USD", "window": None}
+    assert schema_violations({"fees": complete, "flow": complete, "source": {"item_id": "I"}}, schema) == []
+    broken = {"fees": {"value": 1}, "flow": {**complete, "value": "many", "quote": "x"}, "source": {}}
+    violations = [
+        "$.fees: missing unit, window",
+        "$.flow: unknown fields ['quote']",
+        "$.flow.value: invalid type",
+        "$.source: matches none of the allowed forms: missing claim_id | missing item_id",
+    ]
+    assert schema_violations(broken, schema) == violations
+    with pytest.raises(ValueError) as refused:
+        validate_schema(broken, schema)
+    assert str(refused.value).splitlines() == violations
 
 
 @pytest.mark.parametrize(
@@ -1872,16 +1907,13 @@ async def test_search_failure_does_not_mutate_medium_event_certainty(service):
             raise SearchError("BLOCKED", "DuckDuckGo blocked request", retryable=True, attempts=1)
 
     service.search_service = Search()
-    result = await service.dispatch(
-        "web_search", {"query": "official confirmation"}, {"event_id": created["event_id"]}
-    )
-    assert (
-        result["items"] == []
-        and result["search"]["certainty"] == "MEDIUM"
-        and result["search"]["verification"] == "UNCONFIRMED"
-    )
+    with pytest.raises(SearchError, match="DuckDuckGo blocked request"):
+        await service.dispatch(
+            "web_search", {"query": "official confirmation"}, {"event_id": created["event_id"]}
+        )
     assert await service.repo.get("evt.events", created["event_id"]) == event
     assert len(await service.repo.list("evt.event_observations")) == 1
+    assert await service.repo.list("ingest.source_items", filters={"source_id": "WEB"}) == []
 
 
 def unknown_assessment(klass="MAJOR"):
@@ -4854,7 +4886,7 @@ async def test_live_update_survives_restart_and_delivers_at_boundary_with_retry(
             with pytest.raises(DeliveryError) as rejected:
                 await DeliveryService(repo, service.settings, http=http).deliver(job["payload"])
             assert rejected.value.retry_after == 1
-            await repo.fail_job(job["job_id"], rejected.value, retry_after=1)
+            await repo.fail_job(job, rejected.value, retry_after=1)
             repeated_after_failure = await service.dispatch("publish_card", args, {})
             assert repeated_after_failure["version"] == 2
             assert repeated_after_failure["reason"] == "IDENTICAL_PENDING"
