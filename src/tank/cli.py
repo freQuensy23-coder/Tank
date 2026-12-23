@@ -76,8 +76,7 @@ def serve():
 
         await repo.migrate()
         if getattr(repo, "clickhouse", None) is not None:
-            for statement in clickhouse_market.ddl():
-                await repo.clickhouse.execute(statement)
+            await clickhouse_market.apply_schema(repo.clickhouse, settings)
         stop = asyncio.Event()
         reload_requested = asyncio.Event()
         loop = asyncio.get_running_loop()
@@ -104,10 +103,9 @@ def migrate():
     async def command(repo, settings):
         await repo.migrate()
         if getattr(repo, "clickhouse", None) is not None:
-            from tank.clickhouse_market import ddl
+            from tank.clickhouse_market import apply_schema
 
-            for statement in ddl():
-                await repo.clickhouse.execute(statement)
+            await apply_schema(repo.clickhouse, settings)
         return {"status": "migrated"}
 
     run_db(command)
@@ -115,16 +113,15 @@ def migrate():
 
 @db.command("clickhouse")
 def clickhouse_schema():
-    """Create the ClickHouse market tables (idempotent; HLD §7.1)."""
+    """Create the ClickHouse market tables and set their retention (idempotent; HLD §7.1)."""
 
     async def command(repo, settings):
         if getattr(repo, "clickhouse", None) is None:
             raise click.ClickException("TANK_CLICKHOUSE_URL is not set")
-        from tank.clickhouse_market import ddl
+        from tank.clickhouse_market import apply_schema
 
-        for statement in ddl():
-            await repo.clickhouse.execute(statement)
-        return {"status": "clickhouse schema applied", "statements": len(ddl())}
+        started = await apply_schema(repo.clickhouse, settings)
+        return {"status": "clickhouse schema applied", "ttl_computation_started": started}
 
     run_db(command)
 
@@ -512,7 +509,6 @@ def readiness_checks(settings):
         "telegram_token",
         "telegram_alerts_chat",
         "telegram_ops_chat",
-        "backup_dir",
     ):
         checks.append({"check": name, "ok": configured(getattr(settings, name, None))})
     auth_path = getattr(settings, "codex_auth_path", None)
@@ -613,27 +609,6 @@ def calibrate(input_path, output_dir):
             + type(exc).__name__
             + "); completed usage and failures are retained in the output directory"
         ) from None
-
-
-@main.command()
-@click.option(
-    "--force",
-    is_flag=True,
-    help="Run before the configured backup hour; existing daily backups are verified.",
-)
-@click.option(
-    "--prune", is_flag=True, help="Apply retention only after the complete backup passes verification."
-)
-def backup(force, prune):
-    """Create and verify the canonical Tank/OpenMA/evidence recovery snapshot."""
-
-    async def command(repo, settings):
-        from tank.scheduler import Scheduler
-        from tank.util import utcnow
-
-        return await Scheduler(repo, settings, None, None).maintenance(utcnow(), force=force, prune=prune)
-
-    run_db(command)
 
 
 @main.command()

@@ -228,40 +228,6 @@ async def test_same_batch_point_fold_memory(reverse):
     await test_same_batch_funding_and_ticker_equal_sequential(MemoryRepository(), reverse)
 
 
-async def test_typed_retention_preserves_major_day_and_prunes_expired(typed_repo):
-    from datetime import timedelta
-
-    from test_storage import complete_fixture_record
-
-    from tank.util import iso, utcnow
-
-    repo = typed_repo
-    await repo.migrate()
-    old = utcnow() - timedelta(days=120)
-    event = complete_fixture_record(
-        "evt.events", {"event_id": "protected-event", "public_at": iso(old), "tokens_mentioned": ["BTC"]}
-    )
-    await repo.put("evt.events", "protected-event", event)
-    ems = complete_fixture_record(
-        "evt.ems_assessments",
-        {
-            "ems_id": "protected-major",
-            "event_id": "protected-event",
-            "version": 1,
-            "class": "STRUCTURAL_SHOCK",
-        },
-    )
-    await repo.put("evt.ems_assessments", "protected-major", ems)
-    preserved = flow(iso(old.replace(hour=23)))
-    expired = flow(iso(old - timedelta(days=10)))
-    await repo.put_market_batch("mkt.flow_bars_1m", [preserved, expired], keys=["protected", "expired"])
-    assert any(token == "BTC" for token, _, _ in await repo.preserved_market_windows())
-    counts = await repo.prune_market(utcnow() - timedelta(days=90))
-    assert counts["clickhouse_partitions_dropped"]["mkt.flow_bars_1m"] == 1
-    assert await repo.get("mkt.flow_bars_1m", "protected") is not None
-    assert await repo.get("mkt.flow_bars_1m", "expired") is None
-
-
 def test_typed_timestamp_alias_validation_and_unknown_policy():
     from tank.market_storage import decode, encode
 

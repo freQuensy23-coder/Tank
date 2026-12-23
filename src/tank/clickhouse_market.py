@@ -82,11 +82,16 @@ TIME_CODEC = "CODEC(DoubleDelta, ZSTD(3))"
 VERSION_CODEC = "CODEC(Delta, ZSTD(3))"
 CODECS = {"timestamptz": TIME_CODEC, "boolean": "", "bigint": "CODEC(Delta, ZSTD(3))"}
 
-TRADES_TTL_DAYS = 30
+PRESERVED_DAYS = "mkt.preserved_days"
+PRESERVED_SOURCE = "postgresql(tank_postgres, schema = 'evt', `table` = 'preserved_market_days')"
+PRESERVED_REFRESH = "5 MINUTE"
+PRESERVED_MAX_AGE_HOURS = 1
+BOOKS = "mkt.book_summaries"
 
 
 def ddl():
-    """Idempotent statements creating the mkt database and its tables."""
+    """Idempotent statements creating the mkt database and its tables, without retention:
+    replay and test databases hold historical timestamps (apply_retention adds the TTLs)."""
     statements = ["CREATE DATABASE IF NOT EXISTS mkt"]
     for collection, part in MARKET_TABLES.items():
         identity = MARKET_IDENTITIES[collection]
@@ -675,30 +680,110 @@ async def range_by_instrument_page(
     ]
 
 
-async def prune(ch, cutoff, preserved_days, *, book_cutoff=None, trades_cutoff=None):
-    """Drop whole daily partitions older than the cutoffs, except preserved (MAJOR+) days;
-    book summaries go at their own cutoff with no exception."""
-    cutoffs = {collection: cutoff for collection in MARKET_TABLES}
-    if book_cutoff is not None:
-        cutoffs["mkt.book_summaries"] = book_cutoff
-    if trades_cutoff is not None:
-        cutoffs[TRADES] = trades_cutoff
-    rows = await ch.rows(
-        "SELECT DISTINCT database, table, partition FROM system.parts WHERE database = 'mkt' AND active"
+def retention_ttls(*, base_days, trades_days, book_hours):
+    """The TTL of every table: a UTC day expires as a whole, once its last moment is old enough.
+
+    Book summaries have no exception. For the others ClickHouse evaluates the expression again
+    when it is about to delete, so a day that joined the preserved list after its rows were
+    written is kept; its new expiry is stored in the part, which is then never rewritten for TTL
+    again. The WHERE clause deletes nothing while the list is empty or was not refreshed lately."""
+    ttls = {}
+    for table, column in {**MARKET_TABLES, TRADES: "ts"}.items():
+        hours = int(book_hours) if table == BOOKS else 24 * int(trades_days if table == TRADES else base_days)
+        expiry = f"toDateTime(toStartOfDay(`{column}`)) + toIntervalHour({hours + 24})"
+        if table != BOOKS:
+            expiry = (
+                f"if(toDate(`{column}`) IN (SELECT day FROM {PRESERVED_DAYS}), "
+                f"toDateTime('2100-01-01 00:00:00', 'UTC'), {expiry}) "
+                f"WHERE 1 IN (SELECT max(checked_at) > now() - toIntervalHour({PRESERVED_MAX_AGE_HOURS}) "
+                f"FROM {PRESERVED_DAYS})"
+            )
+        ttls[table] = expiry
+    return ttls
+
+
+async def apply_retention(
+    ch, *, base_days, trades_days, book_hours, source=PRESERVED_SOURCE, refresh=PRESERVED_REFRESH
+):
+    """Set the table TTLs (idempotent); return the tables whose stored expiry is being computed.
+
+    ClickHouse itself reads the preserved days from PostgreSQL into mkt.preserved_days, which only
+    grows. The view is created only once, because creating it needs PostgreSQL and a later start
+    must not. Parts written without this TTL get their expiry in a background mutation that hard-links
+    the data files; on a table that already has the TTL and no such part nothing is executed."""
+    await ch.execute(
+        f"CREATE TABLE IF NOT EXISTS {PRESERVED_DAYS} (day Date, checked_at DateTime('UTC')) "
+        "ENGINE = ReplacingMergeTree(checked_at) ORDER BY day"
     )
-    keep = {day.strftime("%Y%m%d") for day in preserved_days}
-    dropped = {}
-    for row in rows:
-        collection = "mkt." + row["table"]
-        limit = cutoffs.get(collection)
-        if limit is None:
+    exists = await ch.rows(f"EXISTS TABLE {PRESERVED_DAYS}_refresh")
+    if not exists[0]["result"]:
+        await ch.execute(
+            f"CREATE MATERIALIZED VIEW IF NOT EXISTS {PRESERVED_DAYS}_refresh REFRESH EVERY {refresh} "
+            f"APPEND TO {PRESERVED_DAYS} AS SELECT assumeNotNull(day) AS day, now('UTC') AS checked_at FROM {source} "
+            "WHERE day BETWEEN '1970-01-01' AND '2149-06-06'"
+        )
+    started, waited = [], False
+    ttls = retention_ttls(base_days=base_days, trades_days=trades_days, book_hours=book_hours)
+    for table, ttl in ttls.items():
+        if not await _ttl_is_set(ch, table, ttl):
+            if not waited:
+                await ch.execute(f"SYSTEM WAIT VIEW {PRESERVED_DAYS}_refresh")
+                waited = True
+            await ch.execute(f"ALTER TABLE {table} MODIFY SETTING materialize_ttl_recalculate_only = 1")
+            await ch.execute(
+                f"ALTER TABLE {table} MODIFY TTL {ttl} SETTINGS materialize_ttl_after_modify = 1, mutations_sync = 0"
+            )
+        elif await _parts_without_ttl(ch, table):
+            await ch.execute(f"ALTER TABLE {table} MATERIALIZE TTL SETTINGS mutations_sync = 0")
+        else:
             continue
-        day = datetime.strptime(row["partition"], "%Y%m%d").replace(tzinfo=UTC)
-        exempt = collection != "mkt.book_summaries" and row["partition"] in keep
-        if day + timedelta(days=1) <= limit and not exempt:
-            await ch.execute(f"ALTER TABLE {collection} DROP PARTITION {int(row['partition'])}")
-            dropped[collection] = dropped.get(collection, 0) + 1
-    return dropped
+        started.append(table)
+    return started
+
+
+async def _ttl_is_set(ch, table, ttl):
+    """Whether the table definition holds exactly this TTL, compared as ClickHouse formats it."""
+    q = Query()
+    q.where(f"database = {q.param(ch.database, 'String')}")
+    q.where(f"name = {q.param(table.removeprefix('mkt.'), 'String')}")
+    statement = f"$ttl$CREATE TABLE t (a Int8) ENGINE = MergeTree ORDER BY a TTL {ttl}$ttl$"
+    wanted = f"splitByString(' ORDER BY a ', formatQuerySingleLine({statement}))[2]"
+    rows = await ch.rows(
+        f"SELECT position(concat(engine_full, ' SETTINGS '), concat({wanted}, ' SETTINGS ')) > 0 AS same "
+        f"FROM system.tables WHERE {q.predicate()}",
+        q.params,
+    )
+    return bool(rows and rows[0]["same"])
+
+
+async def _parts_without_ttl(ch, table):
+    """Whether some part has no stored expiry and no mutation is computing it."""
+    q = Query()
+    q.where(f"database = {q.param(ch.database, 'String')}")
+    q.where(f"table = {q.param(table.removeprefix('mkt.'), 'String')}")
+    missing = "delete_ttl_info_max = toDateTime(0)" if table == BOOKS else "empty(rows_where_ttl_info.max)"
+    rows = await ch.rows(
+        f"SELECT (SELECT count() FROM system.parts WHERE {q.predicate()} AND active AND rows > 0 AND {missing}) > 0 "
+        f"AND (SELECT count() FROM system.mutations WHERE {q.predicate()} AND NOT is_done "
+        "AND command LIKE '%MATERIALIZE TTL%') = 0 AS missing",
+        q.params,
+    )
+    return bool(rows[0]["missing"])
+
+
+async def apply_schema(ch, settings):
+    """Create the production tables and set their retention (config/thresholds.yaml)."""
+    await create_database(ch)
+    if ch.database != "mkt":
+        return []
+    from tank.settings import threshold
+
+    return await apply_retention(
+        ch,
+        base_days=threshold(settings, "base_retention_days", 90),
+        trades_days=threshold(settings, "trades_retention_days", 30),
+        book_hours=threshold(settings, "book_summary_retention_hours", 72),
+    )
 
 
 def install(repo, settings):

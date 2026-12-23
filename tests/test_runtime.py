@@ -134,30 +134,6 @@ def test_source_check_network_probes_are_explicit(monkeypatch):
     assert calls[-1] == {"probe": True, "check_accounts": True}
 
 
-def test_manual_backup_defaults_to_no_retention_and_forwards_force(monkeypatch):
-    from click.testing import CliRunner
-
-    import tank.scheduler
-    from tank import cli
-
-    calls = []
-
-    class Scheduler:
-        def __init__(self, *args):
-            pass
-
-        async def maintenance(self, now, **kwargs):
-            calls.append(kwargs)
-            return {"status": "created"}
-
-    monkeypatch.setattr(tank.scheduler, "Scheduler", Scheduler)
-    monkeypatch.setattr(cli, "run_db", lambda fn: asyncio.run(fn(None, None)))
-    assert CliRunner().invoke(cli.main, ["backup", "--force"]).exit_code == 0
-    assert calls[-1] == {"force": True, "prune": False}
-    assert CliRunner().invoke(cli.main, ["backup", "--prune"]).exit_code == 0
-    assert calls[-1] == {"force": False, "prune": True}
-
-
 @pytest.mark.asyncio
 async def test_reload_rejects_candidate_then_drains_old_generation_before_swap():
     from tank.runtime import RuntimeSupervisor
@@ -458,8 +434,6 @@ async def test_reload_uses_real_immutable_settings_snapshot_and_rejects_malforme
 
     config = tmp_path / "config"
     config.mkdir()
-    backup = tmp_path / "backup"
-    backup.mkdir()
     for name in ("sources", "registry", "semantics", "dependency_map", "exchange_addresses"):
         (config / f"{name}.yaml").write_text("{}\n")
     thresholds = config / "thresholds.yaml"
@@ -467,7 +441,6 @@ async def test_reload_uses_real_immutable_settings_snapshot_and_rejects_malforme
     base = Settings(
         config_dir=config,
         data_dir=tmp_path / "data",
-        backup_dir=backup,
         telegram_token="test-secret",
         telegram_alerts_chat="1",
         telegram_ops_chat="2",
