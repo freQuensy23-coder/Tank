@@ -374,6 +374,87 @@ async def test_terminal_job_retention_keeps_dependencies_and_pending(repo):
     assert (await repo.get("ops.jobs", active["job_id"]))["status"] == "QUEUED"
 
 
+async def test_job_retention_finds_every_reference_and_ignores_results(repo):
+    old, cutoff = iso(utcnow() - timedelta(days=40)), utcnow() - timedelta(days=30)
+    names = (
+        "nested",
+        "listed",
+        "parent",
+        "session",
+        "tool",
+        "in_result",
+        "unreferenced",
+        "immutable",
+        "recent",
+    )
+    jobs = {name: await repo.enqueue("RETENTION_TEST", {}, new_id("idem")) for name in names}
+    ids = {name: job["job_id"] for name, job in jobs.items()}
+    for name, job in jobs.items():
+        job.update(status="EXPIRED" if name == "nested" else "DONE", finished_at=old)
+        if name == "recent":
+            job["finished_at"] = iso()
+        await repo.put("ops.jobs", ids[name], job)
+    await repo.put("ops.jobs", ids["immutable"], jobs["immutable"], immutable=True)
+    holder = await repo.enqueue("RETENTION_TEST", {"steps": [{"after": ids["nested"]}]}, new_id("idem"))
+    holder.update(
+        job_ids=[ids["listed"]],
+        parent_job_id=ids["parent"],
+        result={"job_id": ids["in_result"], "n": [1, None]},
+    )
+    await repo.put("ops.jobs", holder["job_id"], holder)
+    session = new_id("ses")
+    await repo.put("ingest.source_items", "item", {"item_id": "item", "extraction_status": "DONE"})
+    await repo.put(
+        "ops.agent_sessions",
+        session,
+        {
+            "session_id": session,
+            "openma_session_id": "remote",
+            "agent_name": "tank-event-analyst",
+            "agent_version": 1,
+            "status": "OPEN",
+            "last_event_seq": 0,
+            "opened_at": iso(),
+            "opened_by_item": "item",
+            "last_item_at": iso(),
+            "state": {"waits": [ids["session"]]},
+        },
+    )
+    await repo.put(
+        "ops.tool_calls",
+        f"{session}:call",
+        {
+            "call_id": "call",
+            "session_id": session,
+            "tool": "get_market_truth",
+            "input": {},
+            "status": "DONE",
+            "requested_at": iso(),
+            "result": {"job": {"id": ids["tool"]}},
+        },
+    )
+    assert await repo.prune_jobs(cutoff) == 2
+    left = {name for name in names if await repo.get("ops.jobs", ids[name])}
+    assert left == set(names) - {"in_result", "unreferenced"}
+    assert await repo.prune_jobs(cutoff) == 0
+
+
+@pytest.mark.integration
+@pytest.mark.postgres
+@pytest.mark.parametrize("repo", [pytest.param("postgres_fresh", id="postgres")], indirect=True)
+async def test_postgres_job_retention_never_loads_jobs_into_the_service(repo, monkeypatch):
+    job = await repo.enqueue("RETENTION_TEST", {}, new_id("idem"))
+    job.update(status="DONE", finished_at=iso(utcnow() - timedelta(days=40)), result={"text": "x" * 1000})
+    await repo.put("ops.jobs", job["job_id"], job)
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("job retention read documents into the service")
+
+    monkeypatch.setattr(repo, "iter_all", refuse)
+    monkeypatch.setattr(repo, "iter_range", refuse)
+    assert await repo.prune_jobs(utcnow() - timedelta(days=30)) == 1
+
+
 async def test_postgres_cleanup_checkpoint_survives_a_scheduler_restart(repo):
     from types import SimpleNamespace
 
