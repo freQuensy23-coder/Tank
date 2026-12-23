@@ -430,14 +430,6 @@ class Pipeline:
                 events.append(event)
         return events
 
-    async def candidate_events(self, item):
-        """The exact online candidate builder, also used by isolated calibration."""
-        now = utcnow()
-        since = iso(
-            now - timedelta(days=self.settings.load_config("thresholds").get("routing_window_days", 3))
-        )
-        return await self._candidate_events(self.identities(item), since, now)
-
     async def pending_sibling(self, item, related, now):
         """A related NEW_SESSION item of the same source, observed within the wait, whose turn is unsettled."""
         wait = timedelta(seconds=self.settings.load_config("thresholds").get("release_sibling_wait_s", 300))

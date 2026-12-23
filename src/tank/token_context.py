@@ -177,27 +177,6 @@ class TokenContextService:
             result[filename(token_id)] = (await self.read(token_id))["markdown"]
         return result
 
-    async def import_text(self, token_id, markdown):
-        markdown = check_markdown(markdown)
-        if token_id not in registry_tokens(self.settings):
-            raise ValueError("Unknown registry token")
-        async with self.repo.lock("token-context:" + token_id), self.repo.transaction():
-            old = await self.read(token_id)
-            if old["markdown"] == markdown:
-                return {"token_id": token_id, "changed": False, "revision": old["revision"]}
-            await self.repo.put(
-                "reg.token_context",
-                token_id,
-                {
-                    "token_id": token_id,
-                    "markdown": markdown,
-                    "revision": revision(markdown),
-                    **collection_clock(utcnow()).fields("updated_at"),
-                    "updated_by": "operator-import",
-                },
-            )
-            return {"token_id": token_id, "changed": True, "revision": revision(markdown)}
-
     async def propose(self, arguments, context):
         if context.get("role") != "analyst" or not context.get("session_id"):
             raise ValueError("Only an analyst with an active event can propose a token edit")

@@ -30,25 +30,32 @@ def settings():
     )
 
 
+async def store_context(repo, markdown):
+    await repo.put(
+        "reg.token_context",
+        "uniswap:UNI",
+        {"token_id": "uniswap:UNI", "markdown": markdown, "revision": revision(markdown)},
+    )
+
+
 @pytest.mark.asyncio
-async def test_token_context_empty_snapshot_and_import():
+async def test_token_context_snapshot_before_and_after_stored_text():
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
     current = await service.read("uniswap:UNI")
     assert current["markdown"] == ""
     assert current["revision"] == revision("")
     assert (await service.snapshot()) == {filename("uniswap:UNI"): ""}
-    imported = await service.import_text("uniswap:UNI", "## Fees\nOld facts.\n")
-    assert imported["changed"]
+    await store_context(repo, "## Fees\nOld facts.\n")
     assert (await service.read("uniswap:UNI"))["markdown"] == "## Fees\nOld facts.\n"
-    assert (await service.import_text("uniswap:UNI", "## Fees\nOld facts.\n"))["changed"] is False
+    assert (await service.snapshot()) == {filename("uniswap:UNI"): "## Fees\nOld facts.\n"}
 
 
 @pytest.mark.asyncio
 async def test_edit_replaces_stale_facts_only_after_approval():
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
-    await service.import_text("uniswap:UNI", "## Fees\nOld.\n")
+    await store_context(repo, "## Fees\nOld.\n")
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims",
@@ -90,7 +97,7 @@ async def test_edit_replaces_stale_facts_only_after_approval():
 async def test_stale_proposal_is_rejected_without_partial_write():
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
-    await service.import_text("uniswap:UNI", "## Fees\nOld.\n")
+    await store_context(repo, "## Fees\nOld.\n")
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims", "CLM-1", {"claim_id": "CLM-1", "event_id": "EVT-1", "accepted": True, "verified": True}
@@ -119,7 +126,7 @@ async def test_stale_proposal_is_rejected_without_partial_write():
 async def test_no_unverified_or_extra_sections_in_automatic_edits():
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
-    await service.import_text("uniswap:UNI", "## Fees\nOld.\n")
+    await store_context(repo, "## Fees\nOld.\n")
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims", "CLM-1", {"claim_id": "CLM-1", "event_id": "EVT-1", "accepted": True, "verified": False}
@@ -154,7 +161,7 @@ async def test_no_unverified_or_extra_sections_in_automatic_edits():
 async def test_callback_requires_ops_administrator():
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
-    await service.import_text("uniswap:UNI", "## Fees\nOld.\n")
+    await store_context(repo, "## Fees\nOld.\n")
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims", "CLM-1", {"claim_id": "CLM-1", "event_id": "EVT-1", "accepted": True, "verified": True}
@@ -369,7 +376,7 @@ def test_migration_seed_is_byte_identical_to_google_docs_plain_text_exports():
 
 
 async def pending_proposal(repo, service):
-    await service.import_text("uniswap:UNI", "## Fees\nOld.\n")
+    await store_context(repo, "## Fees\nOld.\n")
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims", "CLM-1", {"claim_id": "CLM-1", "event_id": "EVT-1", "accepted": True, "verified": True}
@@ -464,7 +471,7 @@ def seeded_document(symbol):
 async def proposing_service(markdown):
     repo = MemoryRepository()
     service = TokenContextService(repo, settings())
-    await service.import_text("uniswap:UNI", markdown)
+    await store_context(repo, markdown)
     await repo.put("evt.events", "EVT-1", {"event_id": "EVT-1", "tokens_mentioned": ["uniswap:UNI"]})
     await repo.put(
         "evt.claims", "CLM-1", {"claim_id": "CLM-1", "event_id": "EVT-1", "accepted": True, "verified": True}

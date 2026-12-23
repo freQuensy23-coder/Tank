@@ -526,10 +526,6 @@ class SourceService:
             for row in rows
         )
 
-    async def control_once(self, source_id):
-        """Re-read durable controls independently of the normal HTTP poll cadence."""
-        return await self.poll_once(source_id, due_only=True, escalated=await self.is_escalated(source_id))
-
     async def run(self, stop):
         tasks = [asyncio.create_task(self.poller.run(stop))]
         try:

@@ -127,17 +127,6 @@ class Repository(Protocol):
         start: TimeInput | None = None,
         end: TimeInput | None = None,
     ) -> Records: ...
-    async def list_range(
-        self,
-        collection: str,
-        time_field: str,
-        *,
-        start: TimeInput | None = None,
-        end: TimeInput | None = None,
-        filters: Record | None = None,
-        limit: int = 1000,
-        after: RangeCursor | None = None,
-    ) -> Records: ...
     async def page_range(
         self,
         collection: str,
@@ -456,21 +445,6 @@ class RepositoryQueries:
     ) -> Records:
         return await _list_latest(
             self, collection, time_field, filters=filters, limit=limit, start=start, end=end
-        )
-
-    async def list_range(
-        self,
-        collection: str,
-        time_field: str,
-        *,
-        start: TimeInput | None = None,
-        end: TimeInput | None = None,
-        filters: Record | None = None,
-        limit: int = 1000,
-        after: RangeCursor | None = None,
-    ) -> Records:
-        return await _list_range(
-            self, collection, time_field, start=start, end=end, filters=filters, limit=limit, after=after
         )
 
     async def page_range(
@@ -1482,17 +1456,6 @@ async def _range_page(
                 matches.append((copy.deepcopy(document), (iso(timestamp), key)))
         matches.sort(key=lambda r: (parse_time(r[1][0]), r[1][1]))
         return matches[:limit]
-
-
-async def _list_range(
-    self, collection, time_field, *, start=None, end=None, filters=None, limit=1000, after=None
-):
-    return [
-        r[0]
-        for r in await _range_page(
-            self, collection, time_field, start=start, end=end, filters=filters, limit=limit, after=after
-        )
-    ]
 
 
 async def _iter_range(self, collection, time_field, *, start=None, end=None, filters=None, batch_size=10000):
