@@ -16,6 +16,10 @@ const lanes = {
     "tests/openma/lifecycle/custom-tool-validation.test.mjs",
     "tests/openma/events/span-finish-reason.test.mjs",
     "tests/openma/events/stream-release.test.mjs",
+    "tests/openma/execution/test-history.mjs",
+    "tests/openma/execution/test-status.mjs",
+    "tests/openma/file-io/file-io.test.mjs",
+    "tests/openma/file-io/provider-regression.test.mjs",
   ],
   "local-contract": [
     "deploy/openma_lifecycle/native-qualification.test.mjs",
@@ -27,7 +31,7 @@ const lane = process.argv[2];
 if (process.argv.length !== 3 || !Object.hasOwn(lanes, lane)) {
   console.error(
     "Usage: node scripts/test-node.mjs <local-unit|local-contract>\n" +
-      "These dependency-free lanes exclude upstream Vitest/SQLite, file-worker, " +
+      "These dependency-free lanes exclude upstream Vitest/SQLite, " +
       "Chromium and native qualification tests.",
   );
   process.exit(2);

@@ -61,8 +61,11 @@ The node marker may require a prepared upstream package tree. The historical mar
 
 The standalone local lanes require Node 24 or later:
 
+    export TANK_FILE_IO_TEST_PYTHON="$(uv python find --managed-python 3.13.13)"
     node scripts/test-node.mjs local-unit
     node scripts/test-node.mjs local-contract
+
+`TANK_FILE_IO_TEST_PYTHON` names the Python that stands in for the guest interpreter. The provider and file I/O tests in the local unit lane run the real guest file worker with it and fail without it. The lane also checks the session history codec and the execution status store in `tests/openma/execution`.
 
 The runner stages generated fixtures in an owned temporary directory. The contract lane is separate from the local unit lane. On Node 24.22.0, the local unit lane passed all 43 cases in 1.134s (p90 0.012735s, maximum 0.131806s); the local contract lane passed all 21 cases in 0.566s. Historical frozen test assets are evidence, not duplicate current unit runs.
 
