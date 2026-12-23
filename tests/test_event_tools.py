@@ -1863,6 +1863,27 @@ async def test_search_results_are_durable_evidence_with_their_credits(service):
     assert {row["attempt"]: row["usage"]["credits_used"] for row in usage} == {1: None, 2: 2}
 
 
+async def test_search_results_containing_the_search_key_are_refused(service):
+    from tank.search import SearchResponse
+
+    key = "FAKE-firecrawl-key"
+    service.settings = service.settings.model_copy(update={"firecrawl_api_key": key})
+    result = {"title": "Echo", "href": "https://example.test/echo", "body": f"Bearer {key}"}
+
+    class Search:
+        async def search(self, query, *, on_attempt):
+            await on_attempt(1, 2)
+            return SearchResponse([result], 1)
+
+    service.search_service = Search()
+    with pytest.raises(ValueError, match="Credential-bearing content"):
+        await service.dispatch("web_search", {"query": "official"}, {"session_id": "search-session"})
+    result |= {"href": f"https://example.test/{key}", "body": "A fact."}
+    with pytest.raises(ValueError, match="Credential-bearing URLs"):
+        await service.dispatch("web_search", {"query": "official"}, {"session_id": "search-session"})
+    assert await service.repo.list("ingest.source_items") == []
+
+
 async def test_search_failure_does_not_mutate_medium_event_certainty(service):
     from tank.search import SearchError
 

@@ -1132,6 +1132,7 @@ class EventToolService:
             getattr(self.settings, name, None)
             for name in [
                 "etherscan_api_key",
+                "firecrawl_api_key",
                 "foundry_api_key",
                 "openma_api_key",
                 "telegram_token",
@@ -1147,6 +1148,7 @@ class EventToolService:
             getattr(self.settings, name, None)
             for name in [
                 "etherscan_api_key",
+                "firecrawl_api_key",
                 "foundry_api_key",
                 "openma_api_key",
                 "telegram_token",
