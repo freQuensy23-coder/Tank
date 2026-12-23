@@ -26,6 +26,12 @@ The shim crate selects upstream `gvproxy,krun` features with core default
 features disabled. No guest, firmware, SDK, security policy or deadline is
 changed by this build.
 
+`vendor/openma/tank-overlay.json` is an unchanged provenance record. It names
+`openma-pnpm-lock.yaml`, the lockfile of the earlier generated OpenMA source, by
+SHA256. That file was in this directory and is now only in git history
+(`git show 2be71f92:deploy/boxlite/v0.10.6/openma-pnpm-lock.yaml`). The image
+builds from `vendor/openma/pnpm-lock.yaml`, which has other content.
+
 The official static shim fails to load its original firmware on Bookworm
 glibc 2.36 with the captured error `undefined symbol: _dl_var_init`.
 
