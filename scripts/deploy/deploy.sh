@@ -259,12 +259,12 @@ host_started=no
 host_replaced=()
 host_added=()
 host_next=""
-worker_previous=""
-worker_current=""
+worker=""
 recover() {
-  local status=$?
+  local status=$? worker_previous worker_current
   trap '' HUP PIPE
   trap - EXIT INT TERM
+  read -r worker_previous worker_current <<< "$worker"
   if [ "$status" -ne 0 ]; then exec > >(exec tee -p /dev/null 9>&-) 2>&1; fi
   if [ "$status" -ne 0 ] && [ "$host_started" = yes ]; then
     undo_host_files || { echo "host file restore failed"; status=1; }
@@ -322,7 +322,6 @@ worker_source="releases/$SHA/x-reader"
 if [ -d "releases/$SHA/stack" ]; then worker_source="releases/$SHA/stack/apify/x-reader"; fi
 if [ -d "$worker_source" ]; then
   worker=$(python3 apify_worker.py publish "$worker_source" "$SHA") || { echo "X worker publication failed; Tank unchanged"; exit 1; }
-  read -r worker_previous worker_current <<< "$worker"
 fi
 start=$(date +%s)
 since=$(date -u +%FT%TZ)

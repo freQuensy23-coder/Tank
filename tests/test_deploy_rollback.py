@@ -388,6 +388,9 @@ mv() {
         ("pipe", 141, False),
         ("hangup", 129, False),
         ("failed", 1, False),
+        ("publish_pipe", 141, False),
+        ("publish_hangup", 129, False),
+        ("publish_terminated", 143, False),
         ("verified_pipe", 0, True),
         ("verified_signals", 0, True),
     ],
@@ -395,8 +398,8 @@ mv() {
 def test_lost_connection_recovers_like_a_failure_and_keeps_a_verified_deploy(
     tmp_path, mode, expected_status, verified
 ):
-    """Nobody reads the output any more: host files and Tank still return to the previous commit,
-    although the recovery and its helpers write to it, unless the deploy was already verified."""
+    """Nobody reads the output any more: host files, the X worker and Tank still return to the previous
+    commit, although the recovery and its helpers write to it, unless the deploy was already verified."""
     source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
     stage_base(tmp_path)
     host = tmp_path / "host"
@@ -404,7 +407,39 @@ def test_lost_connection_recovers_like_a_failure_and_keeps_a_verified_deploy(
         (root / CHECK).parent.mkdir(parents=True)
         (root / CHECK).write_text(value)
         (root / CHECK).chmod(0o755)
-    hook = """lose_connection() {
+    publishing = mode.startswith("publish_")
+    if publishing:
+        (tmp_path / "releases" / CANDIDATE / "stack/apify/x-reader").mkdir(parents=True)
+        (tmp_path / ".env").write_text("APIFY_API_TOKEN=fixture\n")
+        publisher = (Path(__file__).parents[1] / "scripts/deploy/apify_worker.py").read_text()
+        guard = 'if __name__ == "__main__":'
+        assert publisher.count(guard) == 1
+        fake = """import os
+import signal
+
+
+class Worker:
+    def __init__(self, api):
+        pass
+
+    def tag(self, build_id):
+        Path("direct").write_text(build_id)
+
+    def publish(self, root, sha):
+        self.tag("NewBuild000000002")
+        Path("waiting").touch()
+        while not Path("lost").exists():
+            time.sleep(0.02)
+        signals = {"publish_hangup": signal.SIGHUP, "publish_terminated": signal.SIGTERM}
+        if os.environ["MODE"] in signals:
+            os.kill(int(os.environ["DEPLOY_PID"]), signals[os.environ["MODE"]])
+        return "OldBuild000000001", "NewBuild000000002"
+
+
+"""
+        (tmp_path / "apify_worker.py").write_text(publisher.replace(guard, fake + guard))
+    hook = """export DEPLOY_PID=$$
+lose_connection() {
   touch waiting
   while [ ! -e lost ]; do sleep 0.02; done
 }
@@ -457,5 +492,7 @@ systemctl() { return 0; }
     assert (host / CHECK).read_text() == ("new" if verified else "old")
     rolled_back = tmp_path / "rolled-back"
     assert (rolled_back.read_text() if rolled_back.exists() else None) == (
-        None if verified else PREVIOUS + "\n"
+        None if verified or publishing else PREVIOUS + "\n"
     )
+    if publishing:
+        assert (tmp_path / "direct").read_text() == "OldBuild000000001"
