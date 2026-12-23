@@ -101,7 +101,7 @@ async function sandboxImage(root, marker) {
 }
 
 function boxHost() {
-  const boxes = new Map(), host = {boxes, removed: [], dieInCreate: null, dieInReap: null};
+  const boxes = new Map(), host = {boxes, removed: [], dieInCreate: null, dieInReap: null, reaping: false};
   let next = 0;
   const named = name => [...boxes.values()].find(box => box.name === name) ?? null;
   const info = box => ({id: box.id, name: box.name, state: {status: box.running ? 'Running' : 'Stopped', running: box.running}});
@@ -145,6 +145,7 @@ function boxHost() {
       const box = boxes.get(lease.runtimeId);
       if (!box) return;
       assert.equal(box.name, nameOf(options, {sessionId: owner.sessionId}));
+      host.reaping = true;
       if (host.dieInReap === 'before') await new Promise(() => {});
       boxes.delete(box.id); host.removed.push(box.id);
       if (host.dieInReap === 'after') await new Promise(() => {});
@@ -336,6 +337,17 @@ for (const [name, dieInReap, leftover] of [['after its removal', 'after', 0], ['
     await t.waitFor(() => { assert.equal(reached, true); assert.equal(state.host.boxes.size, leftover); });
     await new Promise(resolve => setTimeout(resolve, 50));
     await continues(state, restart(state, await state.image('v1')), {gone: old});
+  });
+}
+
+for (const [name, dieInReap, leftover] of [['after the removal', 'after', 0], ['before the removal', 'before', 1]]) {
+  test(`a replacement interrupted ${name} of the old runtime is finished under a rollback to its image and the model still receives the earlier conversation`, async t => {
+    const state = await conversation(t), old = [...state.host.boxes.keys()], interrupted = restart(state, await state.image('v2'));
+    state.host.dieInReap = dieInReap;
+    const pending = await interrupted.send('what was the plan?');
+    void interrupted.execute(pending);
+    await t.waitFor(() => { assert.equal(state.host.reaping, true); assert.equal(state.host.boxes.size, leftover); });
+    await continues(state, restart(state, await state.image('v1')), {pending, gone: old});
   });
 }
 

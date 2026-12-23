@@ -57,7 +57,7 @@ test('schema1 fingerprint change retires the old runtime and starts a fresh one 
   await changed.idle(permitted);
   assert.equal(s.disks.has('box_1'),false);assert.equal(s.calls.some(x=>x[0]==='fresh-get'),false);
   assert.deepEqual(s.calls.filter(x=>x[0]==='remove-owned').map(x=>x[1]),['box_1']);
-  assert.deepEqual(states,[[1,'aborted'],[1,'allocating'],[1,'retained'],[1,'retained']]);
+  assert.deepEqual(states,[[1,'retained'],[1,'aborted'],[1,'allocating'],[1,'retained'],[1,'retained']]);
   const next=s.controller({fingerprint:'sha256:'+'b'.repeat(64)});await next.begin(permitted,signal());
   assert.equal(next.takeRuntimeReplaced(),false);await next.idle(permitted);assert.equal(s.creates,2);
 });
@@ -349,6 +349,40 @@ test('replacement retries after a lost reap acknowledgement without resuming the
   const retry=s.controller({identity});await retry.begin(permitted,signal());
   assert.equal(retry.takeRuntimeReplaced(),true);await retry.idle(permitted);
   assert.deepEqual([...s.disks.keys()],['box_2']);assert.equal(s.calls.some(call=>call[0]==='fresh-get'),false);
+});
+for(const schema of [1,2])for(const gone of [true,false])test(`schema${schema} replacement interrupted during its removal is finished under the original configuration (runtime gone=${gone})`,async()=>{
+  const {s,manifest,save}=await schema2Fixture(),reap=s.provider.reap.bind(s.provider),scope=s.disks.get('box_1').scope;
+  const original=schema===2?{identity:schema2Identity}:{},changed=schema===2?{identity:changedIdentity}:{fingerprint:'sha256:'+'b'.repeat(64)};
+  if(schema===1){s.disks.clear();s.rows.clear();const c=s.controller();await c.begin(permitted,signal());await c.idle(permitted);}
+  else{s.disks.set('retired_1',{id:'retired_1',scope,files:{},profile:{},running:false});manifest.retired=[{provider:'litebox',runtimeId:'retired_1'}];save();}
+  const old=schema===2?['retired_1','box_1']:['box_2'],before=published(s);
+  s.provider.reap=async(...args)=>{if(gone)await reap(...args);if(!gone||args[0].runtimeId===old.at(-1))throw Error('removal interrupted');};
+  await assert.rejects(s.controller(changed).begin(permitted,signal()),/removal interrupted/);
+  assert.equal(published(s).metadata.state,'retained');assert.equal(published(s).metadata.runtimeId,before.metadata.runtimeId);
+  assert.equal(s.disks.size,gone?0:old.length);
+  const reaped=[];s.provider.reap=async(handle,...args)=>{reaped.push([handle.runtimeId,handle.ownershipName]);return reap(handle,...args);};
+  const next=s.controller(original);await next.begin(permitted,signal());
+  assert.equal(next.takeRuntimeReplaced(),true);await next.idle(permitted);
+  assert.deepEqual(reaped,schema===2?[['retired_1',undefined],['box_1','recorded-owner']]:[['box_2',undefined]]);
+  assert.equal(s.calls.some(call=>call[0]==='fresh-get'),false);assert.equal(s.disks.size,1);
+});
+test('a schema1 replacement refuses a lost execution before changing anything',async()=>{
+  const s=setup(),c=s.controller();await c.begin(permitted,signal());await c.idle(permitted);
+  const before=JSON.stringify(published(s));let checks=0;
+  await assert.rejects(s.controller({fingerprint:'sha256:'+'b'.repeat(64)}).begin(async()=>{if(++checks>1)throw Error('execution_lost');},signal()),/execution_lost/);
+  assert.equal(JSON.stringify(published(s)),before);assert.deepEqual(removed(s),[]);
+});
+test('a replacement that cannot publish leaves the old runtime usable',async()=>{
+  const {s}=await schema2Fixture(),publish=s.fences.publish;
+  s.fences.publish=async()=>{throw Error('publication failed');};
+  await assert.rejects(s.controller({identity:changedIdentity}).begin(permitted,signal()),/publication failed/);
+  s.fences.publish=publish;
+  const next=s.controller({identity:schema2Identity});await next.begin(permitted,signal());
+  assert.equal(next.takeRuntimeReplaced(),false);await next.idle(permitted);assert.deepEqual([...s.disks.keys()],['box_1']);
+});
+test('schema2 missing runtime of an unchanged publication still fails without allocation',async()=>{
+  const {s}=await schema2Fixture();s.disks.clear();
+  await assert.rejects(s.controller({identity:schema2Identity}).begin(permitted,signal()),/owned retained disk missing/);assert.equal(s.creates,1);
 });
 test('new allocations with an identity publish schema2 from the first intent',async()=>{
   const s=setup(),schemas=[],publish=s.fences.publish.bind(s.fences);

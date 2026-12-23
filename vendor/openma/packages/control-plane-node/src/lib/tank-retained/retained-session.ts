@@ -44,6 +44,7 @@ export class RetainedLifecycleError extends Error {
 }
 function fail(code: string): never { throw new RetainedLifecycleError(code); }
 const digest = (value: unknown) => 'sha256:' + createHash('sha256').update(JSON.stringify(value)).digest('hex');
+export const retiredFingerprint = 'sha256:' + createHash('sha256').update('runtime-retired').digest('hex');
 
 export class RetainedSessionLifecycle<R extends RetainedRuntime> {
   readonly scope: Scope;
@@ -142,7 +143,12 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
     return manifest.identity ? stableDigest(manifest.identity) !== stableDigest(this.options.identity)
       : manifest.fingerprint !== this.options.fingerprint;
   }
-  private async publish(state: 'allocating' | 'aborted' | 'retained' | 'archived'): Promise<void> {
+  private async publishRetiring(manifest: Manifest): Promise<void> {
+    this.handle = manifest.handle;
+    this.manifest = manifest.identity ? { ...manifest, identity: { ...manifest.identity, image: retiredFingerprint } } : null;
+    await this.publish('retained', retiredFingerprint);
+  }
+  private async publish(state: 'allocating' | 'aborted' | 'retained' | 'archived', fingerprint = this.options.fingerprint): Promise<void> {
     if (this.manifest?.identity) {
       const manifest = { ...this.manifest, handle: this.handle!, state, archived: state === 'archived',
         ...(state === 'archived' ? { retired: [], upgrade: undefined } : {}) };
@@ -159,11 +165,11 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
     const fence = await this.current();
     const handle = this.handle!;
     const identity = { scope: this.scope, provider: handle.provider, runtimeId: handle.runtimeId,
-      fingerprint: this.options.fingerprint, state };
+      fingerprint, state };
     const result = await this.options.fences.publish({ fence,
       workspaceCandidate: { id: `retained-${handle.runtimeId}`, contentHash: digest(identity),
         metadata: { schema: 1, scope: JSON.stringify(this.scope), provider: handle.provider,
-          runtimeId: handle.runtimeId, fingerprint: this.options.fingerprint, state } }, outputCandidate: null });
+          runtimeId: handle.runtimeId, fingerprint, state } }, outputCandidate: null });
     if (result.type === 'lost') { this.lost = true; fail('retained_fence_lost'); }
   }
   async begin(assertExecutionCurrent: () => Promise<void>, signal: AbortSignal): Promise<void> {
@@ -193,6 +199,7 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
         }
         for (const handle of stale) {
           signal.throwIfAborted(); await assertExecutionCurrent();
+          if (manifest?.state === 'retained' && handle === stale[0]) await this.publishRetiring(manifest);
           await this.options.provider.reap(handle, this.scope, await this.current(), signal);
         }
         if (manifest && stale.length) {
@@ -339,10 +346,7 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       const manifest = acquired.publication ? this.decode(acquired.publication.workspaceCandidate) : null;
       const retire = manifest?.state === 'retained' && replaceable(manifest);
       if (retire) {
-        this.handle = manifest.handle;
-        this.manifest = manifest.identity
-          ? { ...manifest, identity: { ...manifest.identity, image: this.options.fingerprint } } : null;
-        await this.publish('retained');
+        await this.publishRetiring(manifest);
         for (const handle of [...manifest.retired ?? [], manifest.handle]) {
           await this.options.provider.reap(handle, this.scope, await this.current(), signal);
         }
