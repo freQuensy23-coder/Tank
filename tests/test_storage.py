@@ -2,7 +2,7 @@ import asyncio
 import os
 import re
 from contextlib import AsyncExitStack, asynccontextmanager
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 import pytest_asyncio
@@ -251,36 +251,19 @@ async def test_postgres_reopen_keeps_jobs_and_typed_columns(repo):
     assert len(rows) >= 45
 
 
-async def test_market_projection_update_and_retention(repo):
-    token, instrument = new_id("tok"), new_id("ins")
-    await repo.put("reg.instruments", instrument, {"instrument_id": instrument, "token_id": token})
-    event = new_id("evt")
-    old = utcnow() - timedelta(days=120)
-    await repo.put("evt.events", event, {"event_id": event, "public_at": iso(old)})
-    ems = new_id("ems")
-    await repo.put(
-        "evt.ems_assessments",
-        ems,
-        {"ems_id": ems, "event_id": event, "version": 1, "class": "STRUCTURAL_SHOCK"},
-    )
-    mta = new_id("mta")
-    await repo.put("ana.market_truth", mta, {"mta_id": mta, "token_id": token, "event_id": event})
-    key = instrument + ":protected"
+async def test_market_projection_update(repo):
+    instrument = new_id("ins")
     row = {
         "instrument_id": instrument,
-        "minute_start": iso(old),
+        "minute_start": iso(),
         "buy_qty": "12.3",
         "buy_notional": "24.6",
         "complete": True,
     }
-    await repo.put("mkt.flow_bars_1m", key, row)
-    await repo.put("mkt.flow_bars_1m", key, {**row, "buy_qty": "13.3"})
-    stale_key = instrument + ":stale"
-    await repo.put("mkt.flow_bars_1m", stale_key, {**row, "minute_start": iso(old - timedelta(days=10))})
-    await repo.prune_market(utcnow() - timedelta(days=90))
-    assert (await repo.get("mkt.flow_bars_1m", key))["buy_qty"] == "13.3"
-    assert await repo.get("mkt.flow_bars_1m", stale_key) is None
-    assert (await repo.get("mkt.flow_bars_1m", key))["buy_usd"] == "24.6"
+    await repo.put("mkt.flow_bars_1m", instrument, row)
+    await repo.put("mkt.flow_bars_1m", instrument, {**row, "buy_qty": "13.3"})
+    stored = await repo.get("mkt.flow_bars_1m", instrument)
+    assert stored["buy_qty"] == "13.3" and stored["buy_usd"] == "24.6"
 
 
 async def test_indexed_range_pages_equal_timestamps_exclusive_end(repo):
@@ -391,7 +374,7 @@ async def test_terminal_job_retention_keeps_dependencies_and_pending(repo):
     assert (await repo.get("ops.jobs", active["job_id"]))["status"] == "QUEUED"
 
 
-async def test_daily_retention_checkpoint_survives_a_scheduler_restart(repo):
+async def test_postgres_cleanup_checkpoint_survives_a_scheduler_restart(repo):
     from types import SimpleNamespace
 
     from tank.scheduler import Scheduler
@@ -404,27 +387,35 @@ async def test_daily_retention_checkpoint_survives_a_scheduler_restart(repo):
 
     now = utcnow().replace(hour=2, minute=0, second=0, microsecond=0)
     first = await finished_job()
-    await Scheduler(repo, SimpleNamespace(), None, None).retention(now)
+    await Scheduler(repo, SimpleNamespace(), None, None).postgres_cleanup(now)
     assert await repo.get("ops.jobs", first) is None
     second = await finished_job()
     restarted = Scheduler(repo, SimpleNamespace(), None, None)
-    await restarted.retention(now + timedelta(hours=1))
+    await restarted.postgres_cleanup(now + timedelta(hours=1))
     assert await repo.get("ops.jobs", second)
-    await restarted.retention(now + timedelta(days=1))
+    await restarted.postgres_cleanup(now + timedelta(days=1))
     assert await repo.get("ops.jobs", second) is None
 
 
-async def test_preservation_before_market_truth_includes_beneficiary_and_benchmarks(repo):
-    eid = new_id("evt")
-    now = iso()
-    await repo.put("evt.events", eid, {"event_id": eid, "public_at": now, "tokens_mentioned": ["world:WLD"]})
-    ems = new_id("ems")
-    await repo.put("evt.ems_assessments", ems, {"ems_id": ems, "event_id": eid, "class": "MAJOR"})
-    await repo.put(
-        "evt.beneficiary_maps", eid + ":1", {"event_id": eid, "map_version": 1, "analysis_set": ["ondo:ONDO"]}
-    )
-    tokens = {row[0] for row in await repo.preserved_market_windows()}
-    assert {"world:WLD", "ondo:ONDO", "bitcoin:BTC", "ethereum:ETH"} <= tokens
+async def test_preserved_days_are_every_utc_day_of_a_major_event_window(repo):
+    before = await repo.preserved_market_days()
+    events = {
+        "MAJOR": {"public_at": "2031-03-10T23:30:00Z", "known_to_us_at": "2031-03-12T00:10:00Z"},
+        "STRUCTURAL": {
+            "event_time": "2032-06-10T00:00:00Z",
+            "public_at": "2032-06-11T00:00:00Z",
+            "known_to_us_at": "2032-06-11T00:00:00Z",
+        },
+        "STRUCTURAL_SHOCK": {"public_at": "2033-01-01T12:00:00Z", "known_to_us_at": "2033-01-01T12:00:00Z"},
+        "MATERIAL": {"public_at": "2034-01-01T12:00:00Z", "known_to_us_at": "2034-01-01T12:00:00Z"},
+    }
+    for grade, clocks in events.items():
+        event, ems = new_id("evt"), new_id("ems")
+        await repo.put("evt.events", event, {"event_id": event, **clocks})
+        await repo.put("evt.ems_assessments", ems, {"ems_id": ems, "event_id": event, "class": grade})
+    spans = [("2031-03-09", 7), ("2032-06-09", 6), ("2032-12-31", 5)]
+    expected = {date.fromisoformat(first) + timedelta(days=n) for first, count in spans for n in range(count)}
+    assert await repo.preserved_market_days() - before == expected
 
 
 @pytest.mark.integration
@@ -561,19 +552,19 @@ async def test_normalized_retention_keeps_whole_event_day(repo):
         },
     )
     await repo.put("evt.ems_assessments", ems, {"ems_id": ems, "event_id": event, "class": "MAJOR"})
-    expired, preserved, current = new_id("bar"), new_id("bar"), new_id("bar")
+    expired, preserved, current = new_id("sup"), new_id("sup"), new_id("sup")
     for key, at in [
         (expired, old - timedelta(days=10)),
         (preserved, old.replace(hour=23)),
         (current, utcnow()),
     ]:
         await repo.put(
-            "mkt.flow_bars_1m", key, {"instrument_id": "retention:" + key, "minute_start": iso(at)}
+            "mkt.supply_obs", key, {"token_id": "retention:" + key, "kind": "SUPPLY", "ts": iso(at)}
         )
     await repo.prune_market(utcnow() - timedelta(days=90))
-    assert await repo.get("mkt.flow_bars_1m", expired) is None
-    assert await repo.get("mkt.flow_bars_1m", preserved)
-    assert await repo.get("mkt.flow_bars_1m", current)
+    assert await repo.get("mkt.supply_obs", expired) is None
+    assert await repo.get("mkt.supply_obs", preserved)
+    assert await repo.get("mkt.supply_obs", current)
 
 
 @pytest.mark.integration

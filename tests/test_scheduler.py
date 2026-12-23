@@ -583,7 +583,7 @@ async def test_heartbeat_reports_actual_queued_and_running_analysis_backlog(tmp_
 
 
 @pytest.mark.asyncio
-async def test_tick_does_not_wait_for_retention():
+async def test_tick_does_not_wait_for_the_postgres_cleanup():
     import asyncio
 
     repo = MemoryRepository()
@@ -595,7 +595,7 @@ async def test_tick_does_not_wait_for_retention():
         entered.set()
         await release.wait()
 
-    scheduler.retention = blocked
+    scheduler.postgres_cleanup = blocked
     scheduler.detect_scout_hooks = AsyncMock()
     scheduler.heartbeat = AsyncMock()
     try:
@@ -603,7 +603,7 @@ async def test_tick_does_not_wait_for_retention():
         await asyncio.wait_for(entered.wait(), 0.5)
         await asyncio.sleep(0)
         await asyncio.wait_for(scheduler.tick(), 0.5)
-        assert not scheduler.background["retention"].done()
+        assert not scheduler.background["postgres_cleanup"].done()
     finally:
         release.set()
         await scheduler.close()

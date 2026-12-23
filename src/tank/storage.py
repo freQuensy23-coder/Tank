@@ -11,7 +11,7 @@ import weakref
 from collections.abc import AsyncIterator, Collection, Iterable, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager, suppress
 from contextvars import ContextVar
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Protocol, Self, overload
@@ -45,10 +45,7 @@ type TimeInput = datetime | str | int | float | Decimal
 type Records = list[Record]
 type RangeCursor = tuple[TimeInput, str]
 type RangePage = list[tuple[Record, tuple[str, str]]]
-type RetainedWindow = tuple[str, datetime, datetime]
-type RetainedWindows = list[RetainedWindow]
 type HeadMap = dict[str, Record | None]
-type MarketPruneCounts = dict[str, int | dict[str, int]]
 
 
 class Repository(Protocol):
@@ -140,15 +137,9 @@ class Repository(Protocol):
     async def finish_job(self, job_id: str) -> None: ...
     async def fail_job(self, claimed: Record, error: object, *, retry_after: float = 1) -> None: ...
     async def recover_jobs(self) -> int: ...
-    async def prune_market(
-        self,
-        before: TimeInput,
-        *,
-        book_before: TimeInput | None = None,
-        trades_before: TimeInput | None = None,
-    ) -> MarketPruneCounts: ...
+    async def prune_market(self, before: TimeInput) -> dict[str, int]: ...
     async def prune_jobs(self, before: TimeInput) -> int: ...
-    async def preserved_market_windows(self) -> RetainedWindows: ...
+    async def preserved_market_days(self) -> set[date]: ...
     async def latest_before(
         self, collection: str, time_field: str, cutoff: TimeInput, *, filters: Record | None = None
     ) -> Record | None: ...
@@ -531,20 +522,14 @@ class RepositoryQueries:
     ) -> dict[str, int]:
         return await market_series_counts(self, instrument_ids, start, cutoff, assembled_at)
 
-    async def prune_market(
-        self,
-        before: TimeInput,
-        *,
-        book_before: TimeInput | None = None,
-        trades_before: TimeInput | None = None,
-    ) -> MarketPruneCounts:
-        return await _prune_market(self, before, book_before=book_before, trades_before=trades_before)
+    async def prune_market(self, before: TimeInput) -> dict[str, int]:
+        return await _prune_market(self, before)
 
     async def prune_jobs(self, before: TimeInput) -> int:
         return await _prune_jobs(self, before)
 
-    async def preserved_market_windows(self) -> RetainedWindows:
-        return await _preserved_windows(self)
+    async def preserved_market_days(self) -> set[date]:
+        return await _preserved_days(self)
 
     async def latest_before(
         self, collection: str, time_field: str, cutoff: TimeInput, *, filters: Record | None = None
@@ -1487,143 +1472,71 @@ class PostgresRepository(QueueMixin):
             return cursor.rowcount
 
 
-async def _preserved_windows(repo):
-    """Permanent MAJOR+ windows, including pre-truth beneficiaries and benchmarks."""
-    major_ids = set()
+async def _preserved_days(repo):
+    """UTC days overlapping a MAJOR+ event window, kept forever (HLD §7.1).
+
+    PostgreSQL computes them in the view evt.preserved_market_days, which ClickHouse reads too."""
+    if isinstance(repo, PostgresRepository):
+        async with repo.transaction():
+            cursor = await repo._conn().execute("SELECT day FROM evt.preserved_market_days")
+            return {row["day"] for row in await cursor.fetchall()}
+    days = set()
     for grade in ("MAJOR", "STRUCTURAL", "STRUCTURAL_SHOCK"):
         async for row in repo.iter_all("evt.ems_assessments", filters={"class": grade}):
-            major_ids.add(row["event_id"])
-    benchmarks = {"bitcoin:BTC", "ethereum:ETH", "BTC", "ETH"}
-    for symbol in ("BTC", "ETH"):
-        async for row in repo.iter_all("reg.tokens", filters={"symbol": symbol}):
-            benchmarks.add(row["token_id"])
-    windows = []
-    for eid in major_ids:
-        event = await repo.get("evt.events", eid)
-        if event is None:
-            continue
-        projected = _projection("evt.events", event)
-        anchors = [
-            parse_time(projected[k])
-            for k in ("event_time", "public_at", "known_to_us_at")
-            if projected.get(k)
-        ]
-        if not anchors:
-            continue
-        tokens = set(benchmarks)
-        for item in event.get("tokens_mentioned", event.get("tokens", [])):
-            token = item.get("token_id") if isinstance(item, dict) else item
-            if token:
-                tokens.add(token)
-        for collection in ("ana.market_truth", "evt.beneficiary_edges", "evt.capture_chains"):
-            async for row in repo.iter_all(collection, filters={"event_id": eid}):
-                if row.get("token_id"):
-                    tokens.add(row["token_id"])
-        async for row in repo.iter_all("evt.beneficiary_maps", filters={"event_id": eid}):
-            tokens.update(row.get("analysis_set") or [])
-        windows.extend(
-            (token, min(anchors) - timedelta(hours=24), max(anchors) + timedelta(hours=72))
-            for token in tokens
-        )
-    return windows
+            event = _projection("evt.events", await repo.get("evt.events", row["event_id"]) or {})
+            anchors = [
+                parse_time(event[k]) for k in ("event_time", "public_at", "known_to_us_at") if event.get(k)
+            ]
+            if anchors:
+                day = (min(anchors) - timedelta(hours=24)).date()
+                while day <= (max(anchors) + timedelta(hours=72)).date():
+                    days.add(day)
+                    day += timedelta(days=1)
+    return days
 
 
-async def _prune_market(self, before, *, book_before=None, trades_before=None):
-    """Prune capture, preserving whole UTC days overlapping MAJOR+ windows.
+PRUNED_MARKET_TABLES = {
+    "mkt.supply_obs": "ts",
+    "mkt.capture_gaps": "observed_at",
+    "ops.capture_tier_transitions": "effective_at",
+}
 
-    ClickHouse drops whole daily partitions of the exchange series: the caller's cutoff
-    (normally 90 days), book summaries at `book_before` (72 h, 03 §14, no event-window
-    exception) and prints at `trades_before`. PostgreSQL keeps only supply observations,
-    capture gaps and tier transitions, deleted by the same cutoff and preserved days.
-    """
+
+async def _prune_market(self, before):
+    """Delete aged PostgreSQL capture records outside the preserved days.
+
+    The exchange series and prints are not touched: their ClickHouse tables have a TTL
+    (clickhouse_market.apply_retention)."""
     cutoff = parse_time(before)
-    temporal = {
-        "mkt.supply_obs": "ts",
-        "mkt.capture_gaps": "observed_at",
-        "ops.capture_tier_transitions": "effective_at",
-    }
-    if isinstance(self, MemoryRepository):
-        temporal.update(
-            {
-                "mkt.klines_1m": "open_time",
-                "mkt.flow_bars_1m": "minute_start",
-                "mkt.book_summaries": "exchange_ts",
-                "mkt.oi_obs": "ts",
-                "mkt.funding_obs": "as_of",
-                "mkt.liq_obs": "ts",
-                "mkt.tickers_24h": "ts",
-            }
-        )
     counts = {}
     async with self.lock("tank:market_retention"):
-        days = set()
-        for _, start, end in await _preserved_windows(self):
-            day = start.replace(hour=0, minute=0, second=0, microsecond=0)
-            last = end.replace(hour=0, minute=0, second=0, microsecond=0)
-            while day <= last:
-                days.add(day)
-                day += timedelta(days=1)
-        spans = []
-        for day in sorted(days):
-            if spans and spans[-1][1] == day:
-                spans[-1] = (spans[-1][0], day + timedelta(days=1))
-            else:
-                spans.append((day, day + timedelta(days=1)))
         if isinstance(self, PostgresRepository):
             from psycopg import sql
 
-            for collection, ts in temporal.items():
-                args = [cutoff]
-                clauses = []
-                for start, end in spans:
-                    clauses.append(
-                        sql.SQL("({} >= %s AND {} < %s)").format(sql.Identifier(ts), sql.Identifier(ts))
-                    )
-                    args.extend([start, end])
-                protect = sql.SQL(" OR ").join(clauses) if clauses else sql.SQL("FALSE")
+            for collection, ts in PRUNED_MARKET_TABLES.items():
                 cursor = await self._conn().execute(
-                    sql.SQL("DELETE FROM {} WHERE {} < %s AND NOT ({})").format(
-                        sql.Identifier(*collection.split(".")), sql.Identifier(ts), protect
-                    ),
-                    args,
+                    sql.SQL(
+                        "DELETE FROM {table} WHERE {ts} < %s AND ({ts} AT TIME ZONE 'UTC')::date "
+                        "NOT IN (SELECT day FROM evt.preserved_market_days)"
+                    ).format(table=sql.Identifier(*collection.split(".")), ts=sql.Identifier(ts)),
+                    (cutoff,),
                 )
                 counts[collection] = cursor.rowcount
-        else:
-            if book_before is not None:
-                book_cutoff = parse_time(book_before)
-                for key, row in list(self._data.get("mkt.book_summaries", {}).items()):
-                    if row.get("exchange_ts") and parse_time(row["exchange_ts"]) < book_cutoff:
-                        del self._data["mkt.book_summaries"][key]
-                        self._immutable.discard(("mkt.book_summaries", key))
-            for collection, ts in temporal.items():
-                deleted = 0
-                for key, row in list(self._data.get(collection, {}).items()):
-                    if not row.get(ts):
-                        continue
-                    at = parse_time(row[ts])
-                    protected = any(start <= at < end for start, end in spans)
-                    if at < cutoff and not protected and (collection, key) not in self._immutable:
-                        del self._data[collection][key]
-                        self._immutable.discard((collection, key))
-                        deleted += 1
-                counts[collection] = deleted
-    ch = getattr(self, "clickhouse", None)
-    if ch is not None:
-        from tank import clickhouse_market as chm
-
-        preserved = set()
-        for start, end in spans:
-            day = start
-            while day < end:
-                preserved.add(day)
-                day += timedelta(days=1)
-        counts["clickhouse_partitions_dropped"] = await chm.prune(
-            ch,
-            cutoff,
-            preserved,
-            book_cutoff=parse_time(book_before) if book_before is not None else None,
-            trades_cutoff=parse_time(trades_before) if trades_before is not None else None,
-        )
+            return counts
+        preserved = await _preserved_days(self)
+        for collection, ts in PRUNED_MARKET_TABLES.items():
+            rows = self._data.get(collection, {})
+            aged = [
+                key
+                for key, row in rows.items()
+                if row.get(ts)
+                and parse_time(row[ts]) < cutoff
+                and parse_time(row[ts]).date() not in preserved
+                and (collection, key) not in self._immutable
+            ]
+            for key in aged:
+                del rows[key]
+            counts[collection] = len(aged)
     return counts
 
 

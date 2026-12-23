@@ -25,7 +25,7 @@ BENCHMARK_TOKENS = frozenset({"bitcoin:BTC", "ethereum:ETH"})
 
 
 AGENT_STALL_CHECKPOINT = "agent_stall"
-RETENTION_CHECKPOINT = "retention"
+POSTGRES_CLEANUP = "postgres_cleanup"
 REACTION_MEASUREMENT_SLOTS = 2
 
 
@@ -222,7 +222,7 @@ class Scheduler:
         heartbeat_hour, heartbeat_minute = map(int, str(self.threshold("heartbeat_utc", "08:00")).split(":"))
         if (now.hour, now.minute) >= (heartbeat_hour, heartbeat_minute):
             await self.heartbeat(now)
-        self.launch("retention", lambda: self.retention(now))
+        self.launch(POSTGRES_CLEANUP, lambda: self.postgres_cleanup(now))
 
     async def ensure_reactions(self, event, *, now=None):
         """Open the pack outside the analyst transaction; only POST windows are jobs.
@@ -1909,36 +1909,22 @@ class Scheduler:
                 },
             )
 
-    async def retention(self, now):
-        """Prune aged market data and jobs once per UTC day, from ⚙`retention_hour_utc`.
+    async def postgres_cleanup(self, now):
+        """Delete aged PostgreSQL rows once per UTC day, from ⚙`retention_hour_utc`.
 
-        The `retention` scheduler checkpoint records the finished day, so a restart does not
-        repeat it. It is written only after both prunes succeed; until then the next tick retries."""
+        PostgreSQL has no TTL; the ClickHouse tables expire by their own TTL without this task.
+        The checkpoint is written only after both deletions succeed; until then the next tick retries."""
         if now.hour < getattr(self.settings, "retention_hour_utc", 2):
             return
-        checkpoint = await self.repo.get("ops.scheduler_checkpoints", RETENTION_CHECKPOINT)
+        checkpoint = await self.repo.get("ops.scheduler_checkpoints", POSTGRES_CLEANUP)
         if checkpoint and parse_time(checkpoint["at"]).date() == now.date():
             return
-        stamp = collection_clock(now)
-        market_cutoff = offset_schedule(stamp, -timedelta(days=self.threshold("base_retention_days", 90)))
-        jobs_cutoff = offset_schedule(stamp, -timedelta(days=self.threshold("jobs_retention_days", 30)))
-        book_cutoff = parse_time(now) - timedelta(hours=self.threshold("book_summary_retention_hours", 72))
-        trades_cutoff = parse_time(now) - timedelta(days=self.threshold("trades_retention_days", 30))
-        await self.repo.prune_market(
-            market_cutoff.value, book_before=book_cutoff, trades_before=trades_cutoff
-        )
-        await self.repo.prune_jobs(jobs_cutoff.value)
+        await self.repo.prune_market(now - timedelta(days=self.threshold("base_retention_days", 90)))
+        await self.repo.prune_jobs(now - timedelta(days=self.threshold("jobs_retention_days", 30)))
         await self.repo.put(
             "ops.scheduler_checkpoints",
-            RETENTION_CHECKPOINT,
-            {
-                "checkpoint_id": RETENTION_CHECKPOINT,
-                **stamp.fields("at"),
-                "state": {
-                    **market_cutoff.fields("market_cutoff"),
-                    **jobs_cutoff.fields("jobs_cutoff"),
-                },
-            },
+            POSTGRES_CLEANUP,
+            {"checkpoint_id": POSTGRES_CLEANUP, **collection_clock(now).fields("at"), "state": {}},
         )
 
     async def lifecycle(self, now):

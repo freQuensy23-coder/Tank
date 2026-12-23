@@ -934,9 +934,9 @@ async def test_runtime_autonomous_source_to_telegram(tmp_path, monkeypatch, capl
     retention_checkpoints = []
 
     class FixtureScheduler(Scheduler):
-        async def retention(self, now):
-            await super().retention(before_retention)
-            retention_checkpoints.append(await self.repo.get("ops.scheduler_checkpoints", "retention"))
+        async def postgres_cleanup(self, now):
+            await super().postgres_cleanup(before_retention)
+            retention_checkpoints.append(await self.repo.get("ops.scheduler_checkpoints", "postgres_cleanup"))
 
     text = "Binance approved the synthetic autonomous $T listing."
     timestamp = iso(clock - __import__("datetime").timedelta(minutes=1))

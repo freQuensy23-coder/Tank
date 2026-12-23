@@ -404,7 +404,6 @@ def ch_model(root):
             "ZSTD",
             "TIME_CODEC",
             "VERSION_CODEC",
-            "TRADES_TTL_DAYS",
         },
     )
     codec_of = {"timestamptz": chm["TIME_CODEC"], "boolean": "", "bigint": "CODEC(Delta, ZSTD(3))"}
@@ -1230,8 +1229,8 @@ CH_COLUMNS = [
     ["mkt.oi_obs", "mkt.tickers_24h"],
 ]
 CH_RETENTION = {
-    "mkt.book_summaries": "kept 72 h (book_summary_retention_hours), no exceptions",
-    "mkt.trades": "kept 30 days (trades_retention_days); MAJOR+ event days preserved",
+    "mkt.book_summaries": "TTL 72 h (book_summary_retention_hours), no exceptions",
+    "mkt.trades": "TTL 30 days (trades_retention_days); MAJOR+ event days preserved",
 }
 CH_WRITER = {"mkt.trades": "written by tank-capture · capture/internal/rawstore/trades.go"}
 
@@ -1293,7 +1292,7 @@ def ch_table(t, x, y, w, mx, retention):
         ("ORDER BY", f"({', '.join(t['order'])})"),
         (
             "RETENTION",
-            retention.get(t["name"], "kept 90 days (base_retention_days); MAJOR+ event days preserved"),
+            retention.get(t["name"], "TTL 90 days (base_retention_days); MAJOR+ event days preserved"),
         ),
     ]
     for n, col, k, g in t["indexes"]:
@@ -1388,8 +1387,9 @@ def render_ch(root):
         ("", "series: capture/internal/store, prints: rawstore/trades.go"),
         ("Reads", "Tank core and tank-capture: SELECT … FROM t FINAL"),
         ("", "(per ORDER BY key, the row with max _version wins)"),
-        ("Cleanup", "no TTL in the DDL: the scheduler runs prune() once a day"),
-        ("", "ALTER TABLE … DROP PARTITION per day"),
+        ("Cleanup", "table TTL per UTC day (apply_retention()), production only"),
+        ("", "mkt.preserved_days (day, checked_at): days of MAJOR+ events, read"),
+        ("", "every 5 min from PostgreSQL evt.preserved_market_days"),
         ("DDL", "src/tank/clickhouse_market.py ddl(), idempotent"),
         ("Agent", "user tank_agent: readonly=1,"),
         ("", "max_execution_time=120 s, max_memory_usage=1.5 GB"),
