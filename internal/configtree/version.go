@@ -101,8 +101,12 @@ func ConfigVersion(root, build string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	return Version(captured, build), nil
+}
+
+func Version(captured map[string][]byte, build string) string {
 	if fullCommit(build) {
-		return build, nil
+		return build
 	}
-	return "dev." + Digest(captured), nil
+	return "dev." + Digest(captured)
 }
