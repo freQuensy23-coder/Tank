@@ -22,27 +22,7 @@ Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one rep
 
 A config change is a commit and a deploy. No manual host-side provisioning step is required.
 
-### SSH gate
-
-On the Nexus host the SSH key of GitHub Actions can run one program only: the forced command `/srv/tank-nexus/tools/actions-production-gate`. Its source is `scripts/deploy/actions-production-gate`. It refuses with exit 75 and `HOLD: Actions production admission rejected (<reason>)` unless all of this holds:
-
-1. The command is exactly one of the three that `deploy.yml` sends: stage a release, install the helpers, run `deploy.sh <sha>`. A change to these commands in `deploy.yml` needs the same change in the gate; `tests/test_deploy_gate.py` fails when they differ.
-2. For the two commands that name a commit, the public GitHub API, asked from the host without credentials, confirms that the commit is on `main` and that `ci.yml` succeeded for its push to `main`. No answer or an unreadable answer is a refusal. Without credentials GitHub allows 60 requests an hour per address; a deploy uses four.
-3. The production ticket and its signed ownership record, the storage, the Docker engine and the volume mapping are the expected ones.
-
-The gate does not check the content of the helpers or of the staged release; it relies on the workflow for that.
-
-The workflow never installs or changes the gate, so a merged change of the gate has no effect until the deployment owner installs it by hand, as root, from a checkout of `main` copied to the host as `/root/actions-production-gate`. Run it when no deploy is running:
-
-```sh
-cd /srv/tank-nexus/tools
-cp -p actions-production-gate "actions-production-gate.$(date -u +%Y%m%dT%H%M%SZ)"
-install -o root -g root -m 700 /root/actions-production-gate actions-production-gate.next
-SSH_ORIGINAL_COMMAND="sudo -n /srv/tank-deploy/deploy.sh <full sha of main with passed CI>" ./actions-production-gate.next --check-only &&
-  mv -T actions-production-gate.next actions-production-gate
-```
-
-The rename happens only if the check passes and prints `Actions production admission prerequisites verified; no command executed.` To go back, rename the saved copy over the gate the same way. If the live file has another owner or mode, keep those instead of `root:root 700`.
+The workflow brings everything it runs from this repository on every deploy, so nothing is installed on the host by hand. The SSH key of GitHub Actions logs in as root and has no forced command; the checks of the commit (it is on `main`, its CI passed) are steps of the workflow. On the Nexus host Docker itself does not start unless the encrypted data disk and its mounts are in place.
 
 ## Configuration and secrets
 
