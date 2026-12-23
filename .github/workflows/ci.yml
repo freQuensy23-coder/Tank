@@ -205,7 +205,14 @@ jobs:
         env:
           SANDBOX: ${{ steps.name.outputs.sandbox }}
           BUILT: ${{ steps.name.outputs.image }}@${{ steps.build-sandbox.outputs.digest }}
-        run: docker buildx imagetools inspect "$SANDBOX" || docker buildx imagetools create -t "$SANDBOX" "$BUILT"
+        run: |
+          if result=$(docker buildx imagetools inspect "$SANDBOX" 2>&1); then
+            echo "$result"
+          elif [[ "$result" == *": not found"* ]]; then
+            docker buildx imagetools create -t "$SANDBOX" "$BUILT"
+          else
+            echo "$result"; exit 1
+          fi
       - name: Copy the published sandbox to an OCI layout
         if: matrix.sandbox && (github.event_name == 'push' || steps.sandbox.outputs.state == 'published')
         env:

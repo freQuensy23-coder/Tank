@@ -106,16 +106,23 @@ def test_sandbox_is_built_only_when_its_tag_is_missing(tmp_path, event, source, 
     assert outputs.get("state") == state
 
 
-@pytest.mark.parametrize("published_meanwhile", [True, False])
-def test_built_sandbox_takes_the_tag_only_while_it_is_free(tmp_path, published_meanwhile):
+@pytest.mark.parametrize(
+    "answer,creates,returncode",
+    [
+        ("exit 0", False, 0),
+        ("echo 'ERROR: ghcr.io/x: not found' >&2; exit 1", True, 0),
+        ("echo 'ERROR: unexpected status: 503 Service Unavailable' >&2; exit 1", False, 1),
+    ],
+)
+def test_built_sandbox_takes_the_tag_only_while_it_is_free(tmp_path, answer, creates, returncode):
     calls = tmp_path / "calls"
-    docker = f"""echo "$*" >> "{calls}"; [ "$3" = create ] || {str(published_meanwhile).lower()}"""
+    docker = f"""echo "$*" >> "{calls}"; [ "$3" = create ] || {{ {answer}; }}"""
     built = f"{IMAGE}@sha256:{'b' * 64}"
     name = "Publish the built sandbox unless a parallel build was first"
     result, _ = run_step(name, tmp_path, docker, SANDBOX=f"{IMAGE}:sandbox-x", BUILT=built)
-    assert result.returncode == 0, result.stderr
+    assert result.returncode == returncode, result.stderr
     created = f"buildx imagetools create -t {IMAGE}:sandbox-x {built}"
-    assert (created in calls.read_text().splitlines()) == (not published_meanwhile)
+    assert (created in calls.read_text().splitlines()) == creates
 
 
 def test_pull_requests_never_write_the_sandbox_and_main_reads_back_the_published_one():
