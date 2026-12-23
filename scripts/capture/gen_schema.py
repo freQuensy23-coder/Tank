@@ -1,4 +1,4 @@
-"""Export tank.market_schema to capture/internal/schema/market_schema.json.
+"""Export tank.market_schema to internal/schema/market_schema.json.
 
 tank-capture embeds this file, so its writer encodes exactly the typed market columns
 the Python service writes; tests/test_capture_parity.py fails when the file is stale.
@@ -16,7 +16,7 @@ from tank.market_schema import (
     MARKET_REQUIRED,
 )
 
-OUT = Path(__file__).resolve().parents[2] / "capture" / "internal" / "schema" / "market_schema.json"
+OUT = Path(__file__).resolve().parents[2] / "internal" / "schema" / "market_schema.json"
 
 
 def render():

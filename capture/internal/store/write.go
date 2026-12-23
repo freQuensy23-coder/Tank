@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/schema"
+	"github.com/freQuensy23-coder/Tank/internal/schema"
 )
 
 const WriteChunk = 500

@@ -15,15 +15,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
 	"github.com/freQuensy23-coder/Tank/capture/internal/capture"
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
 	"github.com/freQuensy23-coder/Tank/capture/internal/parity"
 	"github.com/freQuensy23-coder/Tank/capture/internal/points"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rest"
-	"github.com/freQuensy23-coder/Tank/capture/internal/schema"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/schema"
 )
 
 type Exchange struct {

@@ -1,6 +1,14 @@
-module github.com/freQuensy23-coder/Tank/capture
+module github.com/freQuensy23-coder/Tank
 
-go 1.25.0
+go 1.25.7
+
+ignore (
+	./apify
+	./deploy
+	./src
+	./tests
+	./vendor
+)
 
 require (
 	github.com/gorilla/websocket v1.5.3

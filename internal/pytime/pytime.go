@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
 )
 
 var ErrTime = errors.New("unparseable timestamp")

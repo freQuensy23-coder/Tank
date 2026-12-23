@@ -11,10 +11,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rest"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 var FetchHosts = map[string]bool{

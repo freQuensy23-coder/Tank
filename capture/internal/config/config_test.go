@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
-func repoConfig() string { return filepath.Join(testutil.Root(), "..", "config") }
+func repoConfig() string { return filepath.Join(testutil.Root(), "config") }
 
-func repoRoot() string { return filepath.Join(testutil.Root(), "..") }
+func repoRoot() string { return testutil.Root() }
 
 func python(t *testing.T, script string, args ...string) string {
 	t.Helper()

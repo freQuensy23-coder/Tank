@@ -7,9 +7,9 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/flow"
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 func TestHyperliquidLatePrintRevisesWithoutDowngrade(t *testing.T) {

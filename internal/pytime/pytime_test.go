@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
 type timeVectors struct {

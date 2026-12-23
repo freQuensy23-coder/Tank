@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/capture/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
 )
 
 func print(id string, ts time.Time) *normalize.Trade {

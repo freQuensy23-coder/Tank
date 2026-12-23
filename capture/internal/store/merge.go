@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 var strippedPrefixes = []string{"received_ts", "recorded_at", "updated_at", "observed_at"}

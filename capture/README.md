@@ -105,16 +105,18 @@ host for every process for `Retry-After`; a 418 closes it and is never retried; 
 | `internal/config` | configuration, settings and versions |
 | `internal/store` | typed market writes and reads in ClickHouse with `tank.market_storage` semantics; PostgreSQL requests, gaps, streams, lock, notifications |
 | `internal/rawstore` | every print into `mkt.trades` |
-| `internal/budget` | the shared request ledger, per-host admission and venue request weights |
+| `../internal/budget` | the shared request ledger, per-host admission and venue request weights |
 | `internal/rest` | the venue REST adapters (`tank.market.adapters`) |
 | `internal/capture` | hot set, stream groups, the flow sealer, repairs, obligations, pollers, stream state |
 | `internal/stream`, `internal/pipeline`, `internal/points`, `internal/flow`, `internal/books`, `internal/normalize` | ports of `tank.market.{streams,service,flow,books,normalize}` |
-| `internal/pydec`, `internal/pytime`, `internal/pyjson`, `internal/pyval`, `internal/schema` | exact Python decimal, time, JSON and typed-schema semantics |
+| `../internal/pydec`, `../internal/pytime`, `../internal/pyjson`, `../internal/pyval`, `../internal/schema`, `../internal/configtree` | exact Python decimal, time, JSON and typed-schema semantics, and the configuration tree digest and YAML reader; shared with the core |
 
 ## Tests
 
 ```
-cd capture && go vet ./... && go test ./...
+export GOFLAGS=-mod=readonly
+go vet ./capture/... ./internal/...
+go test ./capture/... ./internal/...
 uv run python scripts/capture/parity.py --check --go capture/bin/capture-parity
 ```
 

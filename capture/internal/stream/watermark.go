@@ -4,8 +4,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
 const WatermarkS = 0.25

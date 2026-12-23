@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/schema"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/schema"
 	"github.com/jackc/pgx/v5"
 )
 

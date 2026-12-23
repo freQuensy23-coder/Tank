@@ -17,7 +17,7 @@ func Root() string {
 }
 
 func Path(parts ...string) string {
-	return filepath.Join(append([]string{Root(), "testdata"}, parts...)...)
+	return filepath.Join(append([]string{Root(), "capture", "testdata"}, parts...)...)
 }
 
 func Open(t testing.TB, parts ...string) []byte {

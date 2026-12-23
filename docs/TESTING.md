@@ -81,15 +81,18 @@ Run staged targets serially. The audit configuration uses absolute paths for its
 
 ## Go assets
 
-The active exchange collector is the Go module in capture/ (Go 1.25 or later in that release line). .github/workflows/capture.yml is its authoritative CI: go vet, go test -race with a migrated disposable PostgreSQL 16 database, recorded-frame/REST parity, generated-schema drift checks, and the selected Python reader suites. The ci.yml orchestrator calls capture.yml and test-suite.yml on every pull request and main push; the reusable workflows have no duplicate direct triggers. All Python, Node and Go lanes, source lint, format and mypy must pass before either SHA-tagged image is published.
+The active exchange collector is tank-capture in capture/, part of the Go module at the repository root (Go 1.25.7 or later in that release line). .github/workflows/capture.yml is its authoritative CI: go vet, go test -race with a migrated disposable PostgreSQL 16 database, recorded-frame/REST parity, generated-schema drift checks, and the selected Python reader suites. The ci.yml orchestrator calls capture.yml and test-suite.yml on every pull request and main push; the reusable workflows have no duplicate direct triggers. All Python, Node and Go lanes, source lint, format and mypy must pass before either SHA-tagged image is published.
 
-The Python integration job also prepares Go and an offline module/build cache for the actual parity and PostgreSQL wrapper tests. Before a local full integration run, install the Go version required by capture/go.mod and prepare those caches once:
+The Python integration job also prepares Go and an offline module/build cache for the actual parity and PostgreSQL wrapper tests. Before a local full integration run, install the Go version required by go.mod and prepare those caches once:
 
     export GOENV=off GOTOOLCHAIN=local
     export GOMODCACHE="$(go env GOMODCACHE)" GOCACHE="$(go env GOCACHE)" GOPATH="$(go env GOPATH)"
-    mkdir -p capture/bin
-    (cd capture && go mod download && CGO_ENABLED=0 go build -mod=readonly -o bin/capture-parity ./cmd/capture-parity)
-    export GOPROXY=off GOSUMDB=off GOFLAGS=-mod=readonly
+    export GOFLAGS=-mod=readonly
+    go mod download
+    CGO_ENABLED=0 go build -o capture/bin/capture-parity ./capture/cmd/capture-parity
+    export GOPROXY=off GOSUMDB=off
+
+GOFLAGS=-mod=readonly is needed for every Go command in this repository: the vendor/ directory holds OpenMA, not Go modules.
 
 Explicit cache paths survive pytest's synthetic HOME/XDG settings. The Go child tests run without module or toolchain downloads. The parity subprocess is marked integration/process; the pure generated-schema comparison stays a unit. Missing Go/cache prerequisites fail the selected integration run.
 
@@ -119,11 +122,11 @@ Run this lane with no external network and the normal available CPU and memory. 
 
 Ruff owns Python formatting and imports:
 
-    uv run --frozen --extra dev python scripts/ci/no_comments.py src tests scripts deploy capture
+    uv run --frozen --extra dev python scripts/ci/no_comments.py src tests scripts deploy capture internal
     uv run --frozen --extra dev ruff check src tests scripts deploy
     uv run --frozen --extra dev ruff format --check src tests scripts deploy
     uv run --frozen --extra dev mypy
-    (cd capture && golangci-lint run ./...)
+    GOFLAGS=-mod=readonly golangci-lint run ./...
 
 Retained verification trees also contain historical unittest.TestCase checks and before/after test copies. They are immutable QA evidence outside the active default suite; do not relabel them as fresh runs or rewrite those artifacts for style consistency.
 

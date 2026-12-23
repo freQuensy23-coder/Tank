@@ -6,8 +6,8 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 type Bucket struct {

@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/parity"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
 type lockedClock struct {

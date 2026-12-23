@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
 type vectors struct {

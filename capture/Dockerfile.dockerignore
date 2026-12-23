@@ -1,6 +1,8 @@
 **
-!capture/go.mod
-!capture/go.sum
+!go.mod
+!go.sum
+!internal/
+!internal/**
 !capture/cmd/
 !capture/cmd/**
 !capture/internal/

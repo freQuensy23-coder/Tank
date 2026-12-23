@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 )
 
 const vectorsFile = "testdata/prepare_vectors.json"

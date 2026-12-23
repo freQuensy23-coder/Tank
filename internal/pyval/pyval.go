@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 )
 
 var ErrSemantic = errors.New("semantic error")

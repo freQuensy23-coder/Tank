@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 )
 
 const Table = "mkt.trades"

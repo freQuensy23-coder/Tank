@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
 func TestRecordedFramesMatchPython(t *testing.T) {

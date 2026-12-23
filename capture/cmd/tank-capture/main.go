@@ -21,12 +21,12 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
 	"github.com/freQuensy23-coder/Tank/capture/internal/capture"
 	"github.com/freQuensy23-coder/Tank/capture/internal/config"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rawstore"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rest"
 	"github.com/freQuensy23-coder/Tank/capture/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
 )
 
 const healthStale = 30 * time.Second

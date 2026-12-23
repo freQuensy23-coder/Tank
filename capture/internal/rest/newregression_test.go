@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 type observedWaitingLedger struct {

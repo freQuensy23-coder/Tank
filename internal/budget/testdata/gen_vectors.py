@@ -1,7 +1,7 @@
 """Request budget vectors from the Python reference (tank.market.rate_gate and the
 admit_budget plan of MarketService._request_once).
 
-    uv run python capture/internal/budget/testdata/gen_vectors.py > capture/internal/budget/testdata/vectors.json
+    uv run python internal/budget/testdata/gen_vectors.py > internal/budget/testdata/vectors.json
 """
 
 import json

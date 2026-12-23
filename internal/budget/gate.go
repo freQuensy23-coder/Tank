@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
 const HostInFlight = 4
