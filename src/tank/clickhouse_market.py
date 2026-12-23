@@ -757,7 +757,7 @@ async def put_batch(ch, collection, records, keys=None):
     merge into the stored row, and an unchanged fingerprint is not written again."""
     from tank.market_storage import _prepare_records, _unproves, decode, merge_point
 
-    unique = _prepare_records(collection, records, keys, MARKET_COLUMNS[collection], False)
+    unique = _prepare_records(collection, records, keys)
     if not unique:
         return []
     identity = MARKET_IDENTITIES[collection]

@@ -7,7 +7,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from tank.market_schema import MARKET_ALIASES, MARKET_COLUMNS, MARKET_IDENTITIES
-from tank.util import iso, jsonable, parse_time, utcnow
+from tank.util import iso, jsonable, parse_time
 
 
 def encode(collection, record):
@@ -197,7 +197,6 @@ async def put_market_batch(self, collection, records, *, keys=None):
         for at in range(0, len(records), WRITE_CHUNK):
             part = None if keys is None else keys[at : at + WRITE_CHUNK]
             changed += await chm.put_batch(ch, collection, records[at : at + WRITE_CHUNK], part)
-        _note_writes(self, collection, changed)
         return changed
     if not hasattr(self, "_conn") or len(records) <= WRITE_CHUNK:
         return await _put_market_batch(self, collection, records, keys=keys)
@@ -224,28 +223,9 @@ def _unproves(collection, old, new):
 WRITE_CHUNK = 500
 
 
-def _note_writes(self, collection, rows):
-    """When rows of a scope last changed: a dependency head that saw every row recorded by
-    its assembly clock stays valid for a later clock until its scope is written again."""
-    if not rows:
-        return
-    clock = self.__dict__.setdefault("_market_write_clock", {})
-    now = utcnow()
-    clock[collection, None, None] = now
-    for row in rows:
-        for scope in ("instrument_id", "token_id"):
-            if row.get(scope) is not None:
-                clock[collection, scope, row[scope]] = now
-
-
-def _prepare_records(collection, records, keys, columns, migration_target):
+def _prepare_records(collection, records, keys):
     """Encoded, de-duplicated and fingerprinted batch records by storage key (no I/O)."""
     encoded = [encode(collection, r) for r in records]
-    if migration_target:
-        for row in encoded:
-            unsupported = [name for name, value in row.items() if name not in columns and value is not None]
-            if unsupported:
-                raise ValueError(f"Non-null fields unavailable in migration target: {unsupported}")
     if keys is None:
         keys = [":".join(str(r.get(k, "")) for k in MARKET_IDENTITIES[collection]) for r in encoded]
     keys = list(keys)
@@ -287,16 +267,15 @@ def _load_json(collection, row):
     return row
 
 
-async def _put_market_batch(self, collection, records, *, keys=None, _columns=None):
-
-    columns = MARKET_COLUMNS[collection] if _columns is None else _columns
+async def _put_market_batch(self, collection, records, *, keys=None):
     from psycopg import sql
 
+    columns = MARKET_COLUMNS[collection]
     records = list(records)
     if not records:
         return []
     if not hasattr(self, "_conn"):
-        unique = _prepare_records(collection, records, keys, columns, _columns is not None)
+        unique = _prepare_records(collection, records, keys)
         changed = []
         async with self.transaction():
             rows = self._data.setdefault(collection, {})
@@ -327,13 +306,12 @@ async def _put_market_batch(self, collection, records, *, keys=None, _columns=No
                         rows.pop(previous)
                     rows[key] = value
                     changed.append(value.copy())
-        _note_writes(self, collection, changed)
         return changed
     names = ["storage_key", *columns]
 
     def prepare():
 
-        unique = _prepare_records(collection, records, keys, columns, _columns is not None)
+        unique = _prepare_records(collection, records, keys)
         arrays = []
         for name in names:
             kind = "text" if name == "storage_key" else columns[name]
@@ -385,7 +363,6 @@ async def _put_market_batch(self, collection, records, *, keys=None, _columns=No
         await cursor.execute(query, arrays)
         rows = await cursor.fetchall()
     changed = await asyncio.to_thread(lambda: [decode(collection, _load_json(collection, r)) for r in rows])
-    _note_writes(self, collection, changed)
     return changed
 
 
