@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { assertCompatible, stableDigest, validateRuntimeIdentity, type RuntimeIdentity } from './runtime-identity.js';
-type Manifest = { handle: Handle; state: string; archived: boolean; fingerprint?: string; identity?: RuntimeIdentity; retired?: Handle[]; upgrade?: { source: Handle; target: Handle; owner: string; identity: RuntimeIdentity } };
+export type Manifest = { handle: Handle; state: string; archived: boolean; fingerprint?: string; identity?: RuntimeIdentity; retired?: Handle[]; upgrade?: { source: Handle; target: Handle; owner: string; identity: RuntimeIdentity } };
 
 export type Scope = { workspaceId: string; environmentId: string; sessionId: string; workId: string };
 export type Handle = { provider: string; runtimeId: string; ownershipName?: string };
@@ -322,6 +322,31 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       this.runtime = null; this.handle = null; this.phase = 'idle';
       await this.release('lease_lost', false);
     }
+  }
+  /**
+   * Removes a stopped runtime this session can only replace. The aborted publication carries this controller's
+   * fingerprint and no image, so whichever image runs next allocates a fresh runtime and reminds the agent.
+   */
+  async retire(replaceable: (manifest: Manifest) => boolean, signal: AbortSignal): Promise<boolean> {
+    if (this.phase !== 'idle') fail('retained_already_active');
+    this.phase = 'starting';
+    try {
+      const acquired = await this.options.fences.acquire({ scope: this.scope, ownerId: this.ownerId, ttlMs: this.options.leaseTtlMs });
+      if (acquired.type !== 'acquired') return false;
+      this.fence = acquired.fence; this.lost = false; this.startHeartbeat();
+      const manifest = acquired.publication ? this.decode(acquired.publication.workspaceCandidate) : null;
+      const retire = manifest?.state === 'retained' && replaceable(manifest);
+      if (retire) {
+        for (const handle of [...manifest.retired ?? [], manifest.handle]) {
+          await this.options.provider.reap(handle, this.scope, await this.current(), signal);
+        }
+        this.handle = manifest.handle;
+        await this.publish('aborted');
+      }
+      await this.release('completed');
+      return retire;
+    } catch (error) { await this.release(this.lost ? 'lease_lost' : 'failed'); throw error; }
+    finally { this.phase = 'idle'; this.handle = null; }
   }
   async archive(assertArchiveAuthorized: () => Promise<void>, signal: AbortSignal): Promise<void> {
     if (this.phase !== 'idle') fail('retained_archive_while_active');

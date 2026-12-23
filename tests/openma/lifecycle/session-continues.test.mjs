@@ -277,7 +277,7 @@ function node(state, rootfsPath) {
     assert.equal(appended.type, 'appended');
     return event;
   };
-  return {send, execute, turn: async text => execute(await send(text))};
+  return {lifecycle, send, execute, turn: async text => execute(await send(text))};
 }
 
 const restart = (state, rootfsPath) => { state.elapsedMs += 31000; state.host.dieInCreate = null; return node(state, rootfsPath); };
@@ -314,6 +314,16 @@ test('a retained runtime of an older image is replaced and the model still recei
   const state = await conversation(t), old = [...state.host.boxes.keys()];
   await continues(state, restart(state, await state.image('v2')), {gone: old});
 });
+
+for (const [name, next] of [['a newer image', 'v2'], ['a rollback to the image it was created from', 'v1']]) {
+  test(`a runtime removed at start as unused is replaced under ${name} and the model still receives the earlier conversation`, async t => {
+    const state = await conversation(t), old = [...state.host.boxes.keys()];
+    assert.equal(await restart(state, await state.image('v2')).lifecycle.retire({workspaceId, environmentId, sessionId}, () => true), true);
+    assert.equal(state.host.boxes.size, 0);
+    assert.equal(state.publication().metadata.state, 'aborted');
+    await continues(state, restart(state, await state.image(next)), {gone: old});
+  });
+}
 
 for (const [name, dieInCreate, leftover] of [['after its runtime was created', 'after', 1], ['before its runtime was created', 'before', 0]]) {
   test(`an allocation of an older image interrupted ${name} is replaced and the model still receives the earlier conversation`, async t => {
