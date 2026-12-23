@@ -391,6 +391,29 @@ async def test_terminal_job_retention_keeps_dependencies_and_pending(repo):
     assert (await repo.get("ops.jobs", active["job_id"]))["status"] == "QUEUED"
 
 
+async def test_daily_retention_checkpoint_survives_a_scheduler_restart(repo):
+    from types import SimpleNamespace
+
+    from tank.scheduler import Scheduler
+
+    async def finished_job():
+        job = await repo.enqueue("RETENTION_TEST", {}, new_id("idem"))
+        job.update(status="DONE", finished_at=iso(now - timedelta(days=31)))
+        await repo.put("ops.jobs", job["job_id"], job)
+        return job["job_id"]
+
+    now = utcnow().replace(hour=2, minute=0, second=0, microsecond=0)
+    first = await finished_job()
+    await Scheduler(repo, SimpleNamespace(), None, None).retention(now)
+    assert await repo.get("ops.jobs", first) is None
+    second = await finished_job()
+    restarted = Scheduler(repo, SimpleNamespace(), None, None)
+    await restarted.retention(now + timedelta(hours=1))
+    assert await repo.get("ops.jobs", second)
+    await restarted.retention(now + timedelta(days=1))
+    assert await repo.get("ops.jobs", second) is None
+
+
 async def test_preservation_before_market_truth_includes_beneficiary_and_benchmarks(repo):
     eid = new_id("evt")
     now = iso()

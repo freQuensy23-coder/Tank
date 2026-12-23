@@ -1529,7 +1529,7 @@ async def _preserved_windows(repo):
 
 
 async def _prune_market(self, before, *, book_before=None, trades_before=None):
-    """Prune capture after backup, preserving whole UTC days overlapping MAJOR+ windows.
+    """Prune capture, preserving whole UTC days overlapping MAJOR+ windows.
 
     ClickHouse drops whole daily partitions of the exchange series: the caller's cutoff
     (normally 90 days), book summaries at `book_before` (72 h, 03 §14, no event-window

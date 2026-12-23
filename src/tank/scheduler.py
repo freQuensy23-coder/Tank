@@ -25,6 +25,7 @@ BENCHMARK_TOKENS = frozenset({"bitcoin:BTC", "ethereum:ETH"})
 
 
 AGENT_STALL_CHECKPOINT = "agent_stall"
+RETENTION_CHECKPOINT = "retention"
 REACTION_MEASUREMENT_SLOTS = 2
 
 
@@ -105,7 +106,6 @@ class Scheduler:
         self.repo, self.settings, self.market, self.truth = repo, settings, market, truth
         self.background = {}
         self.closing = False
-        self._verified_backups = {}
         self._reaction_slots = asyncio.Semaphore(REACTION_MEASUREMENT_SLOTS)
         self._condition_reads = {}
 
@@ -222,7 +222,7 @@ class Scheduler:
         heartbeat_hour, heartbeat_minute = map(int, str(self.threshold("heartbeat_utc", "08:00")).split(":"))
         if (now.hour, now.minute) >= (heartbeat_hour, heartbeat_minute):
             await self.heartbeat(now)
-        self.launch("backup", lambda: self.maintenance(now))
+        self.launch("retention", lambda: self.retention(now))
 
     async def ensure_reactions(self, event, *, now=None):
         """Open the pack outside the analyst transaction; only POST windows are jobs.
@@ -1909,206 +1909,37 @@ class Scheduler:
                 },
             )
 
-    @staticmethod
-    def backup_identity(directory, day):
-        from pathlib import Path
+    async def retention(self, now):
+        """Prune aged market data and jobs once per UTC day, from ⚙`retention_hour_utc`.
 
-        directory = Path(directory).resolve()
-
-        def identity(name):
-            try:
-                stat = (directory / name).stat()
-            except FileNotFoundError:
-                return None
-            return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
-
-        return (str(directory), day, identity("manifest.json"), identity("COMPLETE"))
-
-    async def maintenance(self, now, *, force=False, prune=True):
-        import os
-        import shutil
-        from pathlib import Path
-        from urllib.parse import unquote, urlsplit
-
-        backup_dir = getattr(self.settings, "backup_dir", None)
-        if backup_dir is None:
-            raise ValueError("TANK_BACKUP_DIR must point to the operator external backup disk")
-        if not force and now.hour < getattr(self.settings, "backup_hour_utc", 2):
-            return {"status": "deferred", "reason": "before configured backup hour"}
-        target = Path(backup_dir)
-        if not target.is_dir():
-            raise ValueError("Configured external backup directory is unavailable")
-        final = target / f"tank-{now.date()}"
-        cache_key = self.backup_identity(final, now.date())
-        self._verified_backups = {
-            key: manifest for key, manifest in self._verified_backups.items() if key[1] == now.date()
-        }
-        if (final / "COMPLETE").exists():
-            if force or cache_key not in self._verified_backups:
-                self._verified_backups[cache_key] = await asyncio.to_thread(
-                    verify_backup, final, protected=protected_evidence_paths(self.settings)
-                )
-            if prune:
-                await self.retention(now, final)
-            await self.prune_snapshots(target)
-            return {"status": "verified", "path": str(final), "retention": prune}
-        staging = target / f".tank-{now.date()}.partial"
-        if staging.exists():
-            await asyncio.to_thread(shutil.rmtree, staging)
-        staging.mkdir(exist_ok=True)
-        import json
-
-        async def dump_database(url, name):
-            connection = urlsplit(url)
-            env = os.environ.copy()
-            for key, value in {
-                "PGHOST": connection.hostname,
-                "PGPORT": connection.port,
-                "PGUSER": unquote(connection.username or ""),
-                "PGPASSWORD": unquote(connection.password or ""),
-                "PGDATABASE": unquote(connection.path.lstrip("/")),
-            }.items():
-                if value:
-                    env[key] = str(value)
-                else:
-                    env.pop(key, None)
-            proc = await asyncio.create_subprocess_exec(
-                "pg_dump",
-                "--format=custom",
-                "--file",
-                str(staging / name),
-                env=env,
-                stdout=asyncio.subprocess.DEVNULL,
-                stderr=asyncio.subprocess.PIPE,
-            )
-            try:
-                async with asyncio.timeout(600):
-                    await proc.communicate()
-            except (asyncio.CancelledError, TimeoutError):
-                proc.terminate()
-                await proc.wait()
-                raise
-            if proc.returncode:
-                raise RuntimeError(f"Nightly pg_dump failed with status {proc.returncode}")
-
-        await dump_database(self.settings.database_url, "tank.dump")
-        await dump_database(getattr(self.settings, "openma_database_url", "postgresql:///oma"), "oma.dump")
-        data_root = Path(self.settings.data_dir).resolve()
-        if target.resolve().is_relative_to(data_root):
-            raise ValueError("Backup destination must be outside live data directory")
-
-        roots = {"bundles": data_root / "bundles"}
-        protected = protected_evidence_paths(self.settings)
-        import threading
-
-        cancelled = threading.Event()
-
-        def copy_evidence():
-            import hashlib
-
-            files = {
-                name: file_digest(staging / name, cancelled=cancelled) for name in ("tank.dump", "oma.dump")
-            }
-            for label, root in roots.items():
-                if not root.exists():
-                    continue
-                if root.is_symlink() or not root.is_dir():
-                    raise ValueError(f"Required backup input is not a directory: {label}")
-                destination = staging / label
-                for source in sorted(root.rglob("*")):
-                    if cancelled.is_set():
-                        raise RuntimeError("Backup interrupted before completion")
-                    if is_protected_evidence_path(source, protected):
-                        continue
-                    if source.is_symlink():
-                        raise ValueError("Backup evidence roots must not contain symlinks")
-                    if source.is_file():
-                        output = destination / source.relative_to(root)
-                        output.parent.mkdir(parents=True, exist_ok=True)
-                        digest = hashlib.sha256()
-                        with source.open("rb") as source_file, output.open("wb") as destination_file:
-                            while chunk := source_file.read(1024 * 1024):
-                                if cancelled.is_set():
-                                    raise RuntimeError("Backup interrupted before completion")
-                                destination_file.write(chunk)
-                                digest.update(chunk)
-                        shutil.copystat(source, output)
-                        files[output.relative_to(staging).as_posix()] = digest.hexdigest()
-            manifest = {
-                "version": 1,
-                **collection_clock(now).fields("created_at"),
-                "reference_base": str(Path.cwd()),
-                "roots": {label: str(root) for label, root in roots.items()},
-                "files": files,
-                "database_dumps": ["tank.dump", "oma.dump"],
-                "scope": "pg_dump and bundles/ (HLD §§5,8)",
-                "excluded": sorted(protected),
-                "restore": "Restore bundles to the recorded root or resolve historical file references with resolve_backup_reference. Restore tank/oma dumps into isolated databases; preserve OpenMA root secrets separately.",
-            }
-            (staging / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2))
-            verify_backup(staging, require_complete=False, protected=protected, cancelled=cancelled)
-            return manifest
-
-        copy_task = asyncio.create_task(asyncio.to_thread(copy_evidence))
-        try:
-            manifest = await asyncio.shield(copy_task)
-        except asyncio.CancelledError:
-            cancelled.set()
-            await asyncio.gather(copy_task, return_exceptions=True)
-            raise
-        (staging / "COMPLETE").write_text(iso(now) + "\n")
-        (staging / "COMPLETE.json").write_text(json.dumps(collection_clock(now).fields("completed_at")))
-        if final.exists():
-            raise RuntimeError("Incomplete backup destination already exists")
-        staging.rename(final)
-        self._verified_backups[self.backup_identity(final, now.date())] = manifest
-        if prune:
-            await self.retention(now, final)
-        await self.prune_snapshots(target)
-        return {"status": "created", "path": str(final), "retention": prune}
-
-    async def prune_snapshots(self, target):
-        """Keep the newest verified snapshots only (lead ruling 2026-10-20, thresholds)."""
-        from tank.backup import prune_backup_snapshots
-
-        removed = await asyncio.to_thread(
-            prune_backup_snapshots, target, int(self.threshold("backup_snapshots_kept", 3))
-        )
-        if removed:
-            log.info("Removed old backup snapshots: %s", ", ".join(removed))
-        return removed
-
-    async def retention(self, now, backup):
-        from pathlib import Path
-
-        marker = Path(backup) / "RETENTION_COMPLETE"
-        if marker.exists():
-            return []
-        import json
-
-        market_cutoff = offset_schedule(
-            collection_clock(now), -timedelta(days=self.threshold("base_retention_days", 90))
-        )
-        jobs_cutoff = offset_schedule(
-            collection_clock(now), -timedelta(days=self.threshold("jobs_retention_days", 30))
-        )
+        The `retention` scheduler checkpoint records the finished day, so a restart does not
+        repeat it. It is written only after both prunes succeed; until then the next tick retries."""
+        if now.hour < getattr(self.settings, "retention_hour_utc", 2):
+            return
+        checkpoint = await self.repo.get("ops.scheduler_checkpoints", RETENTION_CHECKPOINT)
+        if checkpoint and parse_time(checkpoint["at"]).date() == now.date():
+            return
+        stamp = collection_clock(now)
+        market_cutoff = offset_schedule(stamp, -timedelta(days=self.threshold("base_retention_days", 90)))
+        jobs_cutoff = offset_schedule(stamp, -timedelta(days=self.threshold("jobs_retention_days", 30)))
         book_cutoff = parse_time(now) - timedelta(hours=self.threshold("book_summary_retention_hours", 72))
         trades_cutoff = parse_time(now) - timedelta(days=self.threshold("trades_retention_days", 30))
         await self.repo.prune_market(
             market_cutoff.value, book_before=book_cutoff, trades_before=trades_cutoff
         )
         await self.repo.prune_jobs(jobs_cutoff.value)
-        marker.with_suffix(".json").write_text(
-            json.dumps(
-                {
-                    **collection_clock(now).fields("completed_at"),
+        await self.repo.put(
+            "ops.scheduler_checkpoints",
+            RETENTION_CHECKPOINT,
+            {
+                "checkpoint_id": RETENTION_CHECKPOINT,
+                **stamp.fields("at"),
+                "state": {
                     **market_cutoff.fields("market_cutoff"),
                     **jobs_cutoff.fields("jobs_cutoff"),
-                }
-            )
+                },
+            },
         )
-        marker.write_text(iso(now) + "\n")
-        return []
 
     async def lifecycle(self, now):
         async for candidate in self.active_events(
@@ -2268,84 +2099,3 @@ def funding_state(derivatives):
     if not values or any(v is None for v in values):
         return None
     return "ABOVE" if "ABOVE" in values else "BELOW" if all(v == "BELOW" for v in values) else "WITHIN"
-
-
-def file_digest(path, *, cancelled=None):
-    import hashlib
-
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while chunk := handle.read(1024 * 1024):
-            if cancelled is not None and cancelled.is_set():
-                raise RuntimeError("Backup interrupted before completion")
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def verify_backup(directory, *, require_complete=True, protected=None, cancelled=None):
-    """Verify the relative-path recovery manifest before restoring evidence."""
-    import json
-    from pathlib import Path
-
-    root = Path(directory).resolve()
-    if require_complete and not (root / "COMPLETE").is_file():
-        raise ValueError("Backup is incomplete")
-    manifest = json.loads((root / "manifest.json").read_text())
-    if protected:
-        for relative in manifest["files"]:
-            parts = Path(relative).parts
-            if parts and parts[0] in manifest.get("roots", {}):
-                original = Path(manifest["roots"][parts[0]]).joinpath(*parts[1:])
-                if is_protected_evidence_path(original, protected):
-                    raise ValueError(
-                        "Backup contains a protected credential path and cannot be used as ordinary evidence"
-                    )
-    for relative, digest in manifest["files"].items():
-        path = (root / relative).resolve()
-        if not path.is_relative_to(root) or not path.is_file():
-            raise ValueError("Backup file is missing or outside backup root")
-        if file_digest(path, cancelled=cancelled) != digest:
-            raise ValueError("Backup file checksum mismatch")
-    if not all(name in manifest["files"] for name in ("tank.dump", "oma.dump")):
-        raise ValueError("Backup requires both Tank and OpenMA database dumps")
-    return manifest
-
-
-def resolve_backup_reference(directory, reference, *, manifest=None):
-    """Map an original absolute/relative evidence path into a relocated backup."""
-    import json
-    from pathlib import Path
-
-    root = Path(directory).resolve()
-    manifest = manifest or json.loads((root / "manifest.json").read_text())
-    original = Path(reference)
-    if not original.is_absolute():
-        original = Path(manifest["reference_base"]) / original
-    original = original.resolve()
-    for label, source_root in manifest["roots"].items():
-        source = Path(source_root)
-        if original.is_relative_to(source):
-            relative = (Path(label) / original.relative_to(source)).as_posix()
-            path = (root / relative).resolve()
-            if relative not in manifest["files"] or not path.is_file():
-                raise ValueError("Evidence reference is missing from backup")
-            return path
-    raise ValueError("Evidence reference is outside backed-up roots")
-
-
-def protected_evidence_paths(settings):
-    """Credentials are never ordinary evidence/retention inputs."""
-    from pathlib import Path
-
-    paths = {}
-    auth = getattr(settings, "codex_auth_path", None)
-    if auth is not None:
-        paths["subscription sign-in directory"] = Path(auth).resolve().parent
-    return paths
-
-
-def is_protected_evidence_path(path, protected):
-    from pathlib import Path
-
-    resolved = Path(path).resolve()
-    return any(resolved.is_relative_to(root) for root in protected.values())

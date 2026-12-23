@@ -65,7 +65,7 @@
 <text x="1855.7" y="1086.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#975A16" font-weight="700"></text>
 <text x="1915.7" y="1086.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#1A202C">(per ORDER BY key, the row with max _version wins)</text>
 <text x="1855.7" y="1101.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#975A16" font-weight="700">Cleanup</text>
-<text x="1915.7" y="1101.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#1A202C">no TTL in the DDL: after the backup, prune() runs</text>
+<text x="1915.7" y="1101.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#1A202C">no TTL in the DDL: the scheduler runs prune() once a day</text>
 <text x="1855.7" y="1116.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#975A16" font-weight="700"></text>
 <text x="1915.7" y="1116.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#1A202C">ALTER TABLE … DROP PARTITION per day</text>
 <text x="1855.7" y="1131.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.6" fill="#975A16" font-weight="700">DDL</text>

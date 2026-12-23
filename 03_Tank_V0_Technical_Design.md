@@ -1837,6 +1837,7 @@ Every number the rules use, with its basis. A number without a basis is not used
 | | Hot-set cap | 15 | 01 FR-B-03 |
 | | Base klines; base OI/funding poll; hot OI/funding poll | 60 s; 300 s; 60 s | The kline resolution, so the latest minute of every token, the BTC and ETH benchmarks included, is stored at any cutoff, checkpoint or escalation; the venues' OI history resolution (5 min); one 1-minute bar |
 | Retention | Base-tier 1m series; prints (`mkt.trades`); book summaries | 90 d; 30 d (event windows permanent); 72 h | 01 §9 |
+| | Daily retention run (market data and finished jobs) | Once per UTC day from 02:00; a failed run is retried on the next scheduler tick | Low-traffic hour; the run does not depend on a backup: backups are made by the operator outside this repository |
 | Validation | Test cases for V0-C | F-01–F-27 | §11.3 |
 | Agents | Model | `gpt-6.1-sol` | Operator's decision |
 | | Model access | ChatGPT subscription (Codex sign-in), no API key | Operator's decision |

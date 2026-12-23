@@ -512,7 +512,6 @@ def readiness_checks(settings):
         "telegram_token",
         "telegram_alerts_chat",
         "telegram_ops_chat",
-        "backup_dir",
     ):
         checks.append({"check": name, "ok": configured(getattr(settings, name, None))})
     auth_path = getattr(settings, "codex_auth_path", None)
@@ -613,27 +612,6 @@ def calibrate(input_path, output_dir):
             + type(exc).__name__
             + "); completed usage and failures are retained in the output directory"
         ) from None
-
-
-@main.command()
-@click.option(
-    "--force",
-    is_flag=True,
-    help="Run before the configured backup hour; existing daily backups are verified.",
-)
-@click.option(
-    "--prune", is_flag=True, help="Apply retention only after the complete backup passes verification."
-)
-def backup(force, prune):
-    """Create and verify the canonical Tank/OpenMA/evidence recovery snapshot."""
-
-    async def command(repo, settings):
-        from tank.scheduler import Scheduler
-        from tank.util import utcnow
-
-        return await Scheduler(repo, settings, None, None).maintenance(utcnow(), force=force, prune=prune)
-
-    run_db(command)
 
 
 @main.command()

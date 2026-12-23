@@ -1388,7 +1388,7 @@ def render_ch(root):
         ("", "series: capture/internal/store, prints: rawstore/trades.go"),
         ("Reads", "Tank core and tank-capture: SELECT … FROM t FINAL"),
         ("", "(per ORDER BY key, the row with max _version wins)"),
-        ("Cleanup", "no TTL in the DDL: after the backup, prune() runs"),
+        ("Cleanup", "no TTL in the DDL: the scheduler runs prune() once a day"),
         ("", "ALTER TABLE … DROP PARTITION per day"),
         ("DDL", "src/tank/clickhouse_market.py ddl(), idempotent"),
         ("Agent", "user tank_agent: readonly=1,"),
