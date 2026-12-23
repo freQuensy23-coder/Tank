@@ -86,6 +86,7 @@ PRESERVED_DAYS = "mkt.preserved_days"
 PRESERVED_SOURCE = "postgresql(tank_postgres, schema = 'evt', `table` = 'preserved_market_days')"
 PRESERVED_REFRESH = "5 MINUTE"
 PRESERVED_MAX_AGE_HOURS = 1
+PRESERVED_FRESH = f"max(checked_at) > now() - toIntervalHour({PRESERVED_MAX_AGE_HOURS})"
 BOOKS = "mkt.book_summaries"
 
 
@@ -695,11 +696,19 @@ def retention_ttls(*, base_days, trades_days, book_hours):
             expiry = (
                 f"if(toDate(`{column}`) IN (SELECT day FROM {PRESERVED_DAYS}), "
                 f"toDateTime('2100-01-01 00:00:00', 'UTC'), {expiry}) "
-                f"WHERE 1 IN (SELECT max(checked_at) > now() - toIntervalHour({PRESERVED_MAX_AGE_HOURS}) "
-                f"FROM {PRESERVED_DAYS})"
+                f"WHERE 1 IN (SELECT {PRESERVED_FRESH} FROM {PRESERVED_DAYS})"
             )
         ttls[table] = expiry
     return ttls
+
+
+async def preserved_days_state(ch):
+    """Whether the table TTLs may delete now, by their own condition, and the last refresh of the list."""
+    rows = await ch.rows(
+        f"SELECT {PRESERVED_FRESH} AS fresh, count() AS days, toString(max(checked_at)) AS refreshed_at "
+        f"FROM {PRESERVED_DAYS}"
+    )
+    return bool(rows[0]["fresh"]), rows[0]["refreshed_at"] if int(rows[0]["days"]) else None
 
 
 async def apply_retention(

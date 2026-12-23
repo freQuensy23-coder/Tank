@@ -66,6 +66,7 @@ class ThresholdsConfig(TypedDict, total=False):
     agent_completion_reminders_per_session: int
     update_rate_limit_s: int
     heartbeat_utc: str
+    disk_free_low_gib: int
     agent_stall_alarm_min: int
     escalated_interval_s: int
     escalation_expiry_s: int

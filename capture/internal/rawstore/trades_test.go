@@ -3,9 +3,11 @@ package rawstore
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"os"
+	"slices"
 	"testing"
 	"time"
 
@@ -61,6 +63,48 @@ type lines struct{ got [][]byte }
 func (l *lines) Insert(_ context.Context, _ string, batch [][]byte) error {
 	l.got = append(l.got, batch...)
 	return nil
+}
+
+type refusing struct {
+	lines
+	refuse bool
+}
+
+func (r *refusing) Insert(ctx context.Context, table string, batch [][]byte) error {
+	if r.refuse {
+		return errors.New("clickhouse 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE)")
+	}
+	return r.lines.Insert(ctx, table, batch)
+}
+
+func TestRefusedInsertKeepsThePrintsInOrder(t *testing.T) {
+	sink := &refusing{refuse: true}
+	w := New(sink, "tank-capture/test", "cfg", slog.New(slog.NewTextHandler(io.Discard, nil)))
+	at := time.Date(2026, 12, 23, 19, 19, 48, 0, time.UTC)
+	for _, id := range []string{"1", "2"} {
+		w.Add(print(id, at))
+		if err := w.Flush(at); err == nil {
+			t.Fatal("a refused insert is reported")
+		}
+	}
+	sink.refuse = false
+	w.Add(print("3", at))
+	for range 2 {
+		if err := w.Flush(at); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var ids []string
+	for _, line := range sink.got {
+		var row map[string]any
+		if err := json.Unmarshal(line, &row); err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, row["trade_id"].(string))
+	}
+	if !slices.Equal(ids, []string{"1", "2", "3"}) {
+		t.Fatalf("every print is written once, in order, after the refusal ends: %v", ids)
+	}
 }
 
 func TestCoinbaseReprintKeepsTheFirstStamp(t *testing.T) {
