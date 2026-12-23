@@ -324,7 +324,9 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
     }
   }
   /**
-   * Removes a stopped runtime this session can only replace. The aborted publication carries this controller's
+   * Removes a stopped runtime this session can only replace. Before the removal the publication gets this controller's
+   * fingerprint in place of its image, so an interrupted removal is finished by the next turn under any image instead of
+   * resuming a runtime that may be gone. The aborted publication carries this controller's
    * fingerprint and no image, so whichever image runs next allocates a fresh runtime and reminds the agent.
    */
   async retire(replaceable: (manifest: Manifest) => boolean, signal: AbortSignal): Promise<boolean> {
@@ -337,16 +339,20 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       const manifest = acquired.publication ? this.decode(acquired.publication.workspaceCandidate) : null;
       const retire = manifest?.state === 'retained' && replaceable(manifest);
       if (retire) {
+        this.handle = manifest.handle;
+        this.manifest = manifest.identity
+          ? { ...manifest, identity: { ...manifest.identity, image: this.options.fingerprint } } : null;
+        await this.publish('retained');
         for (const handle of [...manifest.retired ?? [], manifest.handle]) {
           await this.options.provider.reap(handle, this.scope, await this.current(), signal);
         }
-        this.handle = manifest.handle;
+        this.manifest = null;
         await this.publish('aborted');
       }
       await this.release('completed');
       return retire;
     } catch (error) { await this.release(this.lost ? 'lease_lost' : 'failed'); throw error; }
-    finally { this.phase = 'idle'; this.handle = null; }
+    finally { this.phase = 'idle'; this.handle = null; this.manifest = null; }
   }
   async archive(assertArchiveAuthorized: () => Promise<void>, signal: AbortSignal): Promise<void> {
     if (this.phase !== 'idle') fail('retained_archive_while_active');

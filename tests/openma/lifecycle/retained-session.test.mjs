@@ -298,6 +298,26 @@ for(const change of ['image','compatibility'])test(`schema2 ${change} change rea
   const next=s.controller({identity});await next.begin(permitted,signal());
   assert.equal(next.takeRuntimeReplaced(),false);await next.idle(permitted);assert.equal(s.creates,2);
 });
+test('an interrupted retire keeps every handle and owner for the next begin under the original identity',async()=>{
+  const {s,manifest,save}=await schema2Fixture(),reap=s.provider.reap.bind(s.provider),reaped=[];
+  s.disks.set('retired_1',{id:'retired_1',scope:s.disks.get('box_1').scope,files:{},profile:{},running:false});
+  manifest.retired=[{provider:'litebox',runtimeId:'retired_1'}];save();
+  s.provider.reap=async()=>{throw Error('cleanup interrupted');};
+  const retiring=s.controller({fingerprint:'sha256:'+'c'.repeat(64)});
+  await assert.rejects(retiring.retire(()=>true,signal()),/cleanup interrupted/);
+  s.provider.reap=async(handle,...args)=>{reaped.push([handle.runtimeId,handle.ownershipName]);return reap(handle,...args);};
+  const next=s.controller({identity:schema2Identity});await next.begin(permitted,signal());
+  assert.equal(next.takeRuntimeReplaced(),true);await next.idle(permitted);
+  assert.deepEqual(reaped,[['retired_1',undefined],['box_1','recorded-owner']]);assert.deepEqual([...s.disks.keys()],['box_2']);
+});
+test('a retire that cannot publish leaves the runtime usable',async()=>{
+  const {s}=await schema2Fixture(),publish=s.fences.publish;
+  s.fences.publish=async()=>{throw Error('publication failed');};
+  await assert.rejects(s.controller().retire(()=>true,signal()),/publication failed/);
+  s.fences.publish=publish;
+  const next=s.controller({identity:schema2Identity});await next.begin(permitted,signal());
+  assert.equal(next.takeRuntimeReplaced(),false);await next.idle(permitted);assert.deepEqual([...s.disks.keys()],['box_1']);
+});
 test('aborted schema2 publication with a changed image reaps retired runtimes and allocates once',async()=>{
   const {s,manifest,save}=await schema2Fixture();
   s.disks.set('retired_1',{id:'retired_1',scope:s.disks.get('box_1').scope,files:{},profile:{},running:false});

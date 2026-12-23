@@ -101,7 +101,7 @@ async function sandboxImage(root, marker) {
 }
 
 function boxHost() {
-  const boxes = new Map(), host = {boxes, removed: [], dieInCreate: null};
+  const boxes = new Map(), host = {boxes, removed: [], dieInCreate: null, dieInReap: null};
   let next = 0;
   const named = name => [...boxes.values()].find(box => box.name === name) ?? null;
   const info = box => ({id: box.id, name: box.name, state: {status: box.running ? 'Running' : 'Stopped', running: box.running}});
@@ -145,7 +145,9 @@ function boxHost() {
       const box = boxes.get(lease.runtimeId);
       if (!box) return;
       assert.equal(box.name, nameOf(options, {sessionId: owner.sessionId}));
+      if (host.dieInReap === 'before') await new Promise(() => {});
       boxes.delete(box.id); host.removed.push(box.id);
+      if (host.dieInReap === 'after') await new Promise(() => {});
     }}}),
   };
   const handle = box => ({id: box.id, name: box.name, info: () => info(box), async start() { box.running = true; }, async stop() { box.running = false; }});
@@ -280,7 +282,7 @@ function node(state, rootfsPath) {
   return {lifecycle, send, execute, turn: async text => execute(await send(text))};
 }
 
-const restart = (state, rootfsPath) => { state.elapsedMs += 31000; state.host.dieInCreate = null; return node(state, rootfsPath); };
+const restart = (state, rootfsPath) => { state.elapsedMs += 31000; state.host.dieInCreate = null; state.host.dieInReap = null; return node(state, rootfsPath); };
 const said = request => request.messages.map(message => [message.role, message.content.map(part => part.text).join('')]);
 const earlier = [['user', 'remember the alpha plan'], ['assistant', 'answer to remember the alpha plan'],
   ['user', 'sh: printf %s alpha > /workspace/plan'], ['assistant', ''], ['user', 'sh: cat /workspace/plan'], ['assistant', 'alpha']];
@@ -322,6 +324,18 @@ for (const [name, next] of [['a newer image', 'v2'], ['a rollback to the image i
     assert.equal(state.host.boxes.size, 0);
     assert.equal(state.publication().metadata.state, 'aborted');
     await continues(state, restart(state, await state.image(next)), {gone: old});
+  });
+}
+
+for (const [name, dieInReap, leftover] of [['after its removal', 'after', 0], ['before its removal', 'before', 1]]) {
+  test(`a runtime whose removal at start was interrupted ${name} is replaced under a rollback to its image and the model still receives the earlier conversation`, async t => {
+    const state = await conversation(t), old = [...state.host.boxes.keys()], cleaning = restart(state, await state.image('v2'));
+    let reached = false;
+    state.host.dieInReap = dieInReap;
+    void cleaning.lifecycle.retire({workspaceId, environmentId, sessionId}, () => { reached = true; return true; });
+    await t.waitFor(() => { assert.equal(reached, true); assert.equal(state.host.boxes.size, leftover); });
+    await new Promise(resolve => setTimeout(resolve, 50));
+    await continues(state, restart(state, await state.image('v1')), {gone: old});
   });
 }
 
