@@ -1,8 +1,8 @@
 # Tank operations — Linux Compose / ChatGPT subscription
 
-The Grafana-enabled release runs seven Compose services on `oracle-vps`, an Oracle Cloud VM.Standard.E5.Flex in eu-amsterdam-1 at `84.235.183.96` (SSH user `ubuntu`, deployment directory `/srv/tank-deploy`; the Deploy workflow reaches it through the `production` environment secrets `PROD_SSH_HOST` and `PROD_SSH_KNOWN_HOSTS`): `tank`, `tank-capture` (exchange capture, [capture/README.md](../capture/README.md)), `openma`, PostgreSQL16 `postgres`, `clickhouse` and `grafana` plus its `grafana-edge` TLS proxy. Tank includes its Codex OAuth gateway in the same process on internal port8790; Grafana publishes its upstream on loopback and only its proxy publishes public TCP 443. Analyst model requests use the operator's ChatGPT subscription. Filtering and routing use the separately billed Foundry Decision-1 deployment. Token and spending caps and budget notices are outside V0; usage remains recorded. No actual sign-in or private browser state is needed for offline builds and synthetic tests.
+The Grafana-enabled release runs six Compose services on the Nexus host `s274159.love-is.nexus` (Ubuntu 24.04, x86-64, deployment directory `/srv/tank-deploy`; the Deploy workflow reaches it through the `production` environment secrets `PROD_SSH_HOST` and `PROD_SSH_KNOWN_HOSTS`): `tank`, `tank-capture` (exchange capture, [capture/README.md](../capture/README.md)), `openma`, PostgreSQL16 `postgres`, `clickhouse` and `grafana`. Tank includes its Codex OAuth gateway in the same process on internal port8790; Grafana publishes its upstream on loopback only; the host's nginx serves it on public TCP 443. Analyst model requests use the operator's ChatGPT subscription. Filtering and routing use the separately billed Foundry Decision-1 deployment. Token and spending caps and budget notices are outside V0; usage remains recorded. No actual sign-in or private browser state is needed for offline builds and synthetic tests.
 
-On Nexus, the [host-provisioned nginx site](../deploy/grafana/README.md#nexus-shared-nginx) selects the shared loopback overlay; Deploy never manages its certificate or starts a second public listener.
+The [host-provisioned nginx site](../deploy/grafana/README.md#nexus-shared-nginx) selects the shared loopback overlay; Deploy never manages its certificate or starts a second public listener.
 
 ## Deployment
 
@@ -14,19 +14,50 @@ There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.y
 Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one replaces it, also when the waiting one is a manual rollback. A run for a commit that is no longer the head of `main` ends before it enters this queue, so it cannot replace the newest deploy.
 
 1. CI (`ci.yml`) has already built and pushed every image of that commit to GHCR as `ghcr.io/frequensy23-coder/tank/<service>:<sha>`: `tank`, `tank-capture`, `tank-openma` (with the sandbox OCI layout baked in), `tank-postgres` and `tank-clickhouse`. The images contain all code, config, migrations, DDL, OpenMA agent definitions, skills and the PostgreSQL HBA rules. Grafana uses a digest-pinned upstream image with release-owned provisioning.
-2. Before selecting the requested commit, the workflow saves the trusted `main` orchestration helpers in `scripts/deploy/`. It waits for the selected commit's CI run to succeed, uses noninteractive `sudo` to stage the selected Compose files, X worker and Grafana assets under `/srv/tank-deploy/releases/<sha>/stack/`, install the saved helpers in `/srv/tank-deploy/` and run `deploy.sh <sha>` as root there. Historical targets never select their obsolete Apify-coupled deployment helper.
-3. `deploy.sh` pulls the images and reconciles `postgres`, `clickhouse` and `openma` with the selected release’s Compose files and the host `.env`, including on rollback. A matching `org.tank.content` build hash lets Compose keep the running release image reference. If cleanup removed that tag, Deploy restores it locally from the running image; if the tag names another image, Deploy leaves it alone and uses the selected release. A release SHA change alone does not restart unchanged backends. It starts a new `tank-capture` next to the old one, waits for `/readyz` and stops the old one 20 seconds into a minute, so no minute of prints is lost. Then it recreates `tank`.
+2. Before selecting the requested commit, the workflow saves the trusted `main` orchestration helpers in `scripts/deploy/`. It waits for the selected commit's CI run to succeed, uses noninteractive `sudo` to stage the selected Compose files, host files, X worker and Grafana assets under `/srv/tank-deploy/releases/<sha>/stack/`, install the saved helpers in `/srv/tank-deploy/` and run `deploy.sh <sha>` as root there. Historical targets never select their obsolete Apify-coupled deployment helper.
+3. `deploy.sh` installs the [host files](#host-docker-and-storage) that differ, then pulls the images and reconciles `postgres`, `clickhouse` and `openma` with the selected release’s Compose files and the host `.env`, including on rollback. A matching `org.tank.content` build hash lets Compose keep the running release image reference. If cleanup removed that tag, Deploy restores it locally from the running image; if the tag names another image, Deploy leaves it alone and uses the selected release. A release SHA change alone does not restart unchanged backends. It starts a new `tank-capture` next to the old one, waits for `/readyz` and stops the old one 20 seconds into a minute, so no minute of prints is lost. Then it recreates `tank`.
 4. On start, `tank serve` applies PostgreSQL migrations, the agent read-only grants and the ClickHouse DDL, then syncs OpenMA in the background: skills and agents from `config/openma.yaml` and `config/skills/` get a new version only when their files changed.
 5. After the required Tank migration commits, Deploy installs the Grafana roles and metric views, starts Grafana, and checks its authenticated dashboards and PostgreSQL datasource. [Grafana operations](../deploy/grafana/README.md) covers browser access, credentials and rollback.
 6. `deploy.sh` checks the live system for up to 8 minutes: one healthy capture, Tank running, a 1m kline recorded in the last 90 s, BTC perpetual OI and funding, exchange sources polled. These hold in every capture tier: prints and flow bars exist only for hot tokens (02 §4.9), so the check does not require them. If the checks do not pass, it deploys the previous commit (recorded in `/srv/tank-deploy/deployed`) the same way.
 
 A config change is a commit and a deploy. No manual host-side provisioning step is required.
 
-The workflow brings everything it runs from this repository on every deploy, so nothing is installed on the host by hand. The SSH key of GitHub Actions logs in as root and has no forced command; the checks of the commit (it is on `main`, its CI passed) are steps of the workflow. On the Nexus host Docker itself does not start unless the encrypted data disk and its mounts are in place.
+The workflow brings everything it runs from this repository on every deploy, including the files that start Docker, so nothing is installed on the host by hand. The SSH key of GitHub Actions logs in as root and has no forced command; the checks of the commit (it is on `main`, its CI passed) are steps of the workflow. Docker itself does not start unless the encrypted data disk and its mounts are in place.
+
+## Host: Docker and storage
+
+Production data, `/srv/tank-deploy` included, is on a LUKS2 disk in the file `/srv/tank-nexus/tank-nexus-data.luks`. Tank has its own Docker engine, `tank-nexus-docker.service`; the distribution's `docker.service` stays disabled. The files that start them are in `deploy/host/`, laid out as on the host:
+
+- `etc/systemd/system/`: the Docker unit and its two drop-ins (network, storage), the mount of the disk at `/srv/tank-nexus/live`, and the bind mounts of its directories to `/srv/tank-deploy`, `/var/backups/tank` and eight Docker volumes;
+- `srv/tank-nexus/`: `daemon.json`, `tools/check-production-storage`, which Docker's start requires to pass, and `tools/prepare-live-store`, which unlocks the disk.
+
+On this host only, `deploy.sh` compares these files with the installed ones before Tank changes. It replaces a file that differs atomically, keeps the old one next to it as `<file>.previous`, and runs `systemctl daemon-reload` if a unit changed. It never restarts Docker or a mount: a change acts at the next boot. A failure stops the deploy and Tank stays as it was. A failed deploy puts back the files of the previous commit, and a manual rollback installs those of the chosen commit; a commit without `deploy/host/` leaves the host files alone. Deleting a file from `deploy/host/` does not delete it on the host.
+
+systemd stops a running service on `daemon-reload` when its new `BindsTo=` names a unit that is not active, so the deploy refuses such a unit. To add a mount to Docker's requirements, use `Requires=` and `After=`.
+
+Two things needed for the start are not in the repository: the disk's UUID, which the check reads from `/srv/tank-nexus/txn/live-store.uuid`, and the disk key, which is not stored on the host.
+
+### Start after a reboot
+
+The disk is not unlocked automatically. At boot systemd waits 90 seconds for it, then the mounts and Docker fail with `dependency`, and Tank stays down until the operator, over SSH:
+
+1. Unlocks and mounts the disk. The command reads the key, one line of 96 hexadecimal digits, from standard input; typed in a terminal it is visible, and it must not get into the shell history:
+
+       sudo /srv/tank-nexus/tools/prepare-live-store open
+
+2. Starts Docker. This starts the bind mounts and runs the storage check first; the containers come back by their restart policy:
+
+       sudo systemctl start tank-nexus-docker.service
+
+3. Checks the result with `sudo docker ps`. If Docker did not start, `sudo journalctl -b -u tank-nexus-docker.service` shows the reason; a refusal by the check begins with `HOLD: production storage rejected`.
+
+### Backup path
+
+`TANK_BACKUP_PATH=/var/backups/tank` in `.env`, the directory `/var/backups/tank` and its mount must stay, whether or not backups are written there: `check-production-storage` compares both, and without them Docker does not start after the next reboot. Remove them only together with the parts of the check and the drop-in that require them. The check also requires `KVM_GID` in `.env` to be the group of `/dev/kvm`.
 
 ## Configuration and secrets
 
-All nonsecret settings are in the repository: `config/*.yaml`, the image `ENV` lines and `compose.yaml`. The host keeps exactly one file, `/srv/tank-deploy/.env` (mode 0600, owner root, deployment directory root:root 0700), with the secrets and the few host-specific values. The four Grafana credentials are generated there on first Deploy unless already set. `.env.example` lists the required Tank settings; Compose refuses to start if a required one is missing. Never put secret values in source control, build arguments, image layers, command arguments or logs.
+All nonsecret settings are in the repository: `config/*.yaml`, the image `ENV` lines, `compose.yaml` and `deploy/host/`. The host keeps exactly one file, `/srv/tank-deploy/.env` (mode 0600, owner root, deployment directory root:root 0700), with the secrets and the few host-specific values. The four Grafana credentials are generated there on first Deploy unless already set. `.env.example` lists the required Tank settings; Compose refuses to start if a required one is missing. Never put secret values in source control, build arguments, image layers, command arguments or logs.
 
 - Secrets: `POSTGRES_PASSWORD`, `TANK_DB_PASSWORD`, `OMA_DB_PASSWORD`, `TANK_AGENT_DB_PASSWORD`, `TANK_REPLAY_AGENT_DB_PASSWORD`, `OMA_API_KEY`, `OMA_ROOT_SECRET`, `OMA_AUTH_SECRET`, `OPENROUTER_API_KEY`, `TANK_FOUNDRY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `ETHERSCAN_API_KEY`, `CODEX_GATEWAY_KEY`, `APIFY_API_TOKEN`. Root, auth and internal keys are distinct random values.
 - Host values: `KVM_GID` (`stat -c %g /dev/kvm`), `TANK_SANDBOX_CPUS`, `TANK_SANDBOX_MEMORY_MIB`, `TANK_BACKUP_PATH`.

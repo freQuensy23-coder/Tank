@@ -46,6 +46,35 @@ preflight_release() {
   fi
 }
 
+binds_only_active() {
+  local unit
+  for unit in $(sed -n 's/^BindsTo=//p' "$1"); do
+    systemctl is-active --quiet "$unit" || { echo "$1 binds to $unit, which is not active: loading it would stop Docker"; return 1; }
+  done
+}
+
+install_host_files() {
+  local source="releases/$1/stack/deploy/host" file target mode files=() reload=no failed=no
+  [ "$machine" = s274159 ] && [ -d "$source" ] || return 0
+  while IFS= read -r -d '' file; do
+    target=/${file#"$source/"}
+    if cmp -s "$file" "$target"; then continue; fi
+    files+=("$file")
+    if [[ $file == */etc/systemd/system/* ]]; then binds_only_active "$file" || return 1; reload=yes; fi
+  done < <(find "$source" -type f -print0)
+  for file in "${files[@]}"; do
+    target=/${file#"$source/"}
+    mode=644
+    if [ -x "$file" ]; then mode=755; fi
+    install -D -m "$mode" "$file" "$target.next" &&
+      { [ ! -e "$target" ] || ln -f "$target" "$target.previous"; } &&
+      mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
+    echo "installed $target; it takes effect at the next boot"
+  done
+  if [ "$reload" = yes ]; then systemctl daemon-reload || failed=yes; fi
+  [ "$failed" = no ]
+}
+
 compose() {
   local v=$1 stack="releases/$1/stack" files=()
   shift
@@ -211,11 +240,15 @@ verify() {
 previous=$(cat deployed 2>/dev/null || true)
 [[ -z "$previous" || "$previous" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid previous release SHA"; exit 1; }
 tank_started=no
+host_started=no
 worker_previous=""
 worker_current=""
 recover() {
   local status=$?
   trap - EXIT INT TERM
+  if [ "$status" -ne 0 ] && [ "$host_started" = yes ] && [ -n "$previous" ]; then
+    install_host_files "$previous" || { echo "host file restore failed"; status=1; }
+  fi
   if [ "$status" -ne 0 ] && [ -n "$worker_previous" ] && [ "$worker_previous" != "$worker_current" ]; then
     python3 apify_worker.py restore "$worker_previous" || { echo "X worker restore failed"; status=1; }
   fi
@@ -261,6 +294,8 @@ compose "$SHA" config -q >/dev/null 2>&1 || { echo 'Invalid candidate Compose co
 if [ -n "$previous" ]; then
   compose "$previous" config -q >/dev/null 2>&1 || { echo 'Invalid recovery Compose configuration'; exit 1; }
 fi
+host_started=yes
+install_host_files "$SHA" || { echo "host file installation failed; Tank unchanged"; exit 1; }
 worker_source="releases/$SHA/x-reader"
 if [ -d "releases/$SHA/stack" ]; then worker_source="releases/$SHA/stack/apify/x-reader"; fi
 if [ -d "$worker_source" ]; then

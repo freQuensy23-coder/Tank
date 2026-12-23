@@ -1,0 +1,60 @@
+#!/bin/bash
+set -euo pipefail
+set +x
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+unset DOCKER_HOST DOCKER_CONTEXT DOCKER_TLS_VERIFY DOCKER_CERT_PATH
+refuse() { printf 'HOLD: production storage rejected: %s\n' "$1" >&2; exit 75; }
+[[ $(id -u) == 0 && $(hostname -f) == s274159.love-is.nexus && $# -ge 1 && $# -le 2 && $1 =~ ^[a-zA-Z0-9_-]{1,80}$ && ${2:-mounts} =~ ^(mounts|roots)$ ]] || refuse invocation
+base=/srv/tank-nexus
+store=$base/live
+cut=$store/$1
+roots=$cut/roots
+engine=$base/engine
+[[ $(findmnt -rn -M "$store" -o FSTYPE,FSROOT) == 'ext4 /' ]] || refuse live-mount
+python3 -I -c 'import os,sys; assert os.stat(sys.argv[1]).st_dev == os.stat(sys.argv[2]).st_rdev' "$store" /dev/mapper/tank-nexus-data || refuse live-device
+backing=$base/tank-nexus-data.luks
+status=$(cryptsetup status tank-nexus-data) || refuse mapper
+[[ $status =~ type:[[:space:]]+LUKS2 && $status =~ device:[[:space:]]+(/dev/loop[0-9]+) ]] || refuse mapper-type
+loop=${BASH_REMATCH[1]}
+[[ $(realpath -e "$backing") == "$backing" && $(losetup -l -n --raw -O BACK-FILE "$loop") == "$backing" && $(cryptsetup luksUUID "$loop") == "$(<"$base/txn/live-store.uuid")" ]] || refuse backing-identity
+[[ $(realpath -e "$roots") == "$roots" && $(stat -c '%u:%a' "$cut") == 0:700 ]] || refuse restore-root
+receipt=$cut/restore.receipt
+[[ -f $receipt && ! -L $receipt && $(stat -c '%u:%a' "$receipt") == 0:600 && $(<"$receipt") == "$1 12-roots-restored-engine-not-started" ]] || refuse restore-receipt
+[[ $(<"$roots/tank_pg-data/PG_VERSION") == 16 && -s $roots/tank_pg-data/global/pg_control ]] || refuse postgres-root
+[[ -d $roots/tank_clickhouse-data/store && -d $roots/tank_clickhouse-data/metadata ]] || refuse clickhouse-root
+[[ -f $roots/deploy-root/.env && ! -L $roots/deploy-root/.env && $(stat -c '%u:%a' "$roots/deploy-root/.env") == 0:600 ]] || refuse env-mode
+volumes=(tank_clickhouse-data tank_codex-auth tank_grafana-tls tank_openma-data tank_pg-data tank_sealed-replay-evidence tank_tank-browser tank_tank-data)
+for label in deploy-root tank_backup "${volumes[@]}" mutable-layers container-logs; do
+    root=$roots/$label
+    [[ -d $root && $(realpath -e "$root") == "$root" && $(findmnt -n -T "$root" -o TARGET) == "$store" ]] || refuse "$label origin"
+done
+mount_matches() {
+    local origin=$1 dest=$2 stem=${1#"$store"}
+    [[ $(realpath -e "$dest") == "$dest" ]] || return 1
+    [[ $(findmnt -rn -M "$dest" -o FSTYPE,FSROOT,MAJ:MIN) == "ext4 $stem $(findmnt -rn -M "$store" -o MAJ:MIN)" ]] || return 1
+    [[ $(stat -c '%d:%i:%u:%g:%a' "$origin") == "$(stat -c '%d:%i:%u:%g:%a' "$dest")" ]]
+}
+if [[ ${2:-mounts} == mounts ]]; then
+    mount_matches "$roots/deploy-root" /srv/tank-deploy || refuse deploy-mount
+    mount_matches "$roots/tank_backup" /var/backups/tank || refuse backup-mount
+    for name in "${volumes[@]}"; do
+        mount_matches "$roots/$name" "$engine/volumes/$name/_data" || refuse "$name mount"
+    done
+fi
+python3 -I - "$roots/deploy-root/.env" "$(stat -c %g /dev/kvm)" <<'PY'
+import re
+import sys
+from pathlib import Path
+entries = {}
+for line in Path(sys.argv[1]).read_text().splitlines():
+    m = re.fullmatch(r'\s*(?:export\s+)?(KVM_GID|TANK_BACKUP_PATH)\s*=\s*(\S+)\s*', line)
+    if m:
+        k, v = m.groups()
+        if k in entries:
+            raise SystemExit('duplicate hardware or backup configuration')
+        entries[k] = v
+if entries != {'KVM_GID': sys.argv[2], 'TANK_BACKUP_PATH': '/var/backups/tank'}:
+    raise SystemExit('target KVM or backup path mismatch')
+PY
+printf 'Encrypted production storage verified: %s mode. No containers started.\n' "${2:-mounts}"

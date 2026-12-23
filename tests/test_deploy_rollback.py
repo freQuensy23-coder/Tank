@@ -269,3 +269,94 @@ python3() {
         assert order.index(f"publish releases/{CANDIDATE}/stack/apify/x-reader") < order.index(
             f"roll {CANDIDATE}"
         )
+
+
+UNIT = "etc/systemd/system/srv-tank\\x2ddeploy.mount"
+DROPIN = "etc/systemd/system/tank-nexus-docker.service.d/50-production-storage.conf"
+CHECK = "srv/tank-nexus/tools/check-production-storage"
+
+
+@pytest.mark.parametrize(
+    "mode,machine,expected_status,expected_rolls,expected_reloads,installed",
+    [
+        ("identical", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("changed", "s274159", 0, [CANDIDATE], 1, "new"),
+        ("changed", "oracle-vps", 0, [CANDIDATE], 0, "old"),
+        ("changed_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
+        ("changed_reload_failed", "s274159", 1, [], 2, "old"),
+        ("changed_unbound", "s274159", 1, [], 0, "old"),
+        ("absent", "s274159", 0, [CANDIDATE], 0, "old"),
+    ],
+)
+def test_deploy_delivers_host_files_without_restarting_docker(
+    tmp_path, mode, machine, expected_status, expected_rolls, expected_reloads, installed
+):
+    """Only changed files are replaced, only on their own host, before Tank changes, and systemd is only reloaded."""
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+
+    def write(root, value):
+        for name in (UNIT, DROPIN, CHECK):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"BindsTo=live.mount\n{value}\n" if name == DROPIN else value)
+            path.chmod(0o755 if name == CHECK else 0o644)
+
+    host = tmp_path / "host"
+    write(host, "old")
+    write(tmp_path / "releases" / PREVIOUS / "stack/deploy/host", "old")
+    if mode != "absent":
+        value = "new" if mode.startswith("changed") else "old"
+        write(tmp_path / "releases" / CANDIDATE / "stack/deploy/host", value)
+
+    def state():
+        stats = {name: (host / name).stat() for name in (UNIT, DROPIN, CHECK)}
+        return {name: (stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns) for name, stat in stats.items()}
+
+    before = state()
+    hook = """roll() { printf '%s\\n' "$1" >> roll-calls; }
+verify() { [[ "$MODE" != *not_verified ]]; }
+docker() { return 0; }
+hostname() { printf '%s\\n' "$FIXTURE_MACHINE"; }
+systemctl() {
+  printf '%s\\n' "$*" >> systemctl-calls
+  case "$1" in
+    is-active) [[ "$MODE" != *unbound ]] ;;
+    *) [[ "$MODE" != *reload_failed ]] ;;
+  esac
+}
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    target = "target=/${file#"
+    assert source.count(marker) == 1 and source.count(target) == 2
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker).replace(target, 'target="$HOST_ROOT"/${file#'))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    result = subprocess.run(
+        ["bash", str(script), CANDIDATE],
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={
+            **os.environ,
+            "MODE": mode,
+            "FIXTURE_MACHINE": machine,
+            "HOST_ROOT": str(host),
+            "LIMIT": "0" if "not_verified" in mode else "30",
+        },
+    )
+    assert result.returncode == expected_status, result.stdout + result.stderr
+    rolls = tmp_path / "roll-calls"
+    assert (rolls.read_text().splitlines() if rolls.exists() else []) == expected_rolls
+    calls_file = tmp_path / "systemctl-calls"
+    calls = calls_file.read_text().splitlines() if calls_file.exists() else []
+    assert calls.count("daemon-reload") == expected_reloads
+    assert set(calls) <= {"daemon-reload", "is-active --quiet live.mount"}
+    assert (host / DROPIN).read_text() == f"BindsTo=live.mount\n{installed}\n"
+    assert (host / CHECK).read_text() == (host / UNIT).read_text() == installed
+    assert os.access(host / CHECK, os.X_OK)
+    if expected_reloads:
+        assert (host / f"{UNIT}.previous").read_text() == ("old" if expected_status == 0 else "new")
+    else:
+        assert state() == before
+        assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
