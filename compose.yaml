@@ -92,7 +92,6 @@ services:
     - tank-data:/data
     - sealed-replay-evidence:/data/replay/evidence
     - codex-auth:/codex-auth
-    - backup:/backup
     depends_on:
       postgres: {condition: service_healthy}
       clickhouse: {condition: service_healthy}
@@ -110,12 +109,6 @@ volumes:
   clickhouse-data: {}
   openma-data: {}
   sealed-replay-evidence: {}
-  backup:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ${TANK_BACKUP_PATH:?}
 networks:
   tank-net:
     driver: bridge

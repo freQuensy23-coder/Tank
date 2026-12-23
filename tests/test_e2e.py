@@ -852,7 +852,6 @@ async def test_runtime_autonomous_source_to_telegram(tmp_path, monkeypatch, capl
 
     async with repo.transaction():
         clock = (await (await repo._conn().execute("SELECT clock_timestamp() AS clock")).fetchone())["clock"]
-    backup_clock = clock.replace(hour=12, minute=0, second=0, microsecond=0)
     for name in (
         "tank.util",
         "tank.storage",
@@ -924,23 +923,20 @@ async def test_runtime_autonomous_source_to_telegram(tmp_path, monkeypatch, capl
         telegram_token="mock",
         telegram_alerts_chat="mock-alerts",
         telegram_ops_chat="mock-ops",
-        backup_dir=tmp_path / "backups",
-        backup_hour_utc=23,
+        retention_hour_utc=23,
         config_version="synthetic-integration-v1",
         code_version="synthetic-test",
         shutdown_grace_s=3,
     )
-    assert backup_clock.hour < settings.backup_hour_utc, "Synthetic backup clock must precede its window"
-    settings.backup_dir.mkdir()
     settings.data_dir.mkdir()
-    backup_results = []
+    before_retention = clock.replace(hour=12)
+    assert before_retention.hour < settings.retention_hour_utc
+    retention_checkpoints = []
 
     class FixtureScheduler(Scheduler):
-        async def maintenance(self, now, **kwargs):
-
-            result = await super().maintenance(backup_clock, **kwargs)
-            backup_results.append((now, result))
-            return result
+        async def postgres_cleanup(self, now):
+            await super().postgres_cleanup(before_retention)
+            retention_checkpoints.append(await self.repo.get("ops.scheduler_checkpoints", "postgres_cleanup"))
 
     text = "Binance approved the synthetic autonomous $T listing."
     timestamp = iso(clock - __import__("datetime").timedelta(minutes=1))
@@ -1320,7 +1316,7 @@ async def test_runtime_autonomous_source_to_telegram(tmp_path, monkeypatch, capl
                     await asyncio.sleep(0.01)
             stop.set()
             await asyncio.wait_for(runtime_task, 12)
-            assert backup_results and all(result["status"] == "deferred" for _, result in backup_results)
+            assert retention_checkpoints and not any(retention_checkpoints)
             assert [event["name"] for event in wire] == [
                 "record_event",
                 "set_assessment",

@@ -76,7 +76,6 @@ class ThresholdsConfig(TypedDict, total=False):
     base_retention_days: int
     trades_retention_days: int
     jobs_retention_days: int
-    backup_snapshots_kept: int
     book_summary_retention_hours: int
     hot_ticker_interval_s: int
     quiet_socket_s: int
@@ -258,9 +257,8 @@ class Settings(BaseSettings):
     workers: int = 8
     replay: bool = False
     capture_only: bool = False
-    backup_dir: Path | None = None
     logs_dir: Path | None = None
-    backup_hour_utc: int = 2
+    retention_hour_utc: int = 2
     market_retention_days: int = 90
     shutdown_grace_s: int = 10
     _config_snapshot: Mapping[str, bytes] | None = PrivateAttr(default=None)

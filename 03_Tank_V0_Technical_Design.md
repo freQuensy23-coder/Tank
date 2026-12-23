@@ -1837,6 +1837,7 @@ Every number the rules use, with its basis. A number without a basis is not used
 | | Hot-set cap | 15 | 01 FR-B-03 |
 | | Base klines; base OI/funding poll; hot OI/funding poll | 60 s; 300 s; 60 s | The kline resolution, so the latest minute of every token, the BTC and ETH benchmarks included, is stored at any cutoff, checkpoint or escalation; the venues' OI history resolution (5 min); one 1-minute bar |
 | Retention | Base-tier 1m series; prints (`mkt.trades`); book summaries | 90 d; 30 d (event windows permanent); 72 h | 01 §9 |
+| | Where retention runs | ClickHouse: table TTLs, a whole UTC day at a time. PostgreSQL (aged supply observations, capture gaps, tier transitions, finished jobs, expired escalations): once per UTC day from 02:00, retried on the next scheduler tick | ClickHouse expires its own data; PostgreSQL has no TTL. Neither depends on a backup: backups are made by the operator outside this repository |
 | Validation | Test cases for V0-C | F-01–F-27 | §11.3 |
 | Agents | Model | `gpt-6.1-sol` | Operator's decision |
 | | Model access | ChatGPT subscription (Codex sign-in), no API key | Operator's decision |
@@ -2182,7 +2183,7 @@ UPDATE ops.jobs
 RETURNING *;
 ```
 
-ClickHouse DDL (database `mkt`; `tank db clickhouse` applies it). Every series is a `ReplacingMergeTree` on its row identity: a later `_version` replaces the row, reads use `FINAL`, and a day's rows sit in that day's partition, so retention drops whole partitions. `FINAL` turns the skip indexes off, so a read that selects by `storage_key` or by `recorded_at` first finds the matching instruments and times without `FINAL` (bloom filter on `storage_key`, minmax on `recorded_at`) and then reads the rows with `FINAL` inside those bounds, pruned by partition and sort key; a read that only asks which instrument days were recorded since a time skips `FINAL`, since every version of a row lies in the same day. The availability, semantic-latest and semantic-earliest dependency heads of one scope (collection, window, instruments or token, assembly clock) are read together in one `FINAL` aggregate, never as one scan per head. Numbers keep their exact decimal text.
+ClickHouse DDL (database `mkt`; `tank db clickhouse` applies it). Every series is a `ReplacingMergeTree` on its row identity: a later `_version` replaces the row, reads use `FINAL`, and a day's rows sit in that day's partition, so a day expires as a whole. `FINAL` turns the skip indexes off, so a read that selects by `storage_key` or by `recorded_at` first finds the matching instruments and times without `FINAL` (bloom filter on `storage_key`, minmax on `recorded_at`) and then reads the rows with `FINAL` inside those bounds, pruned by partition and sort key; a read that only asks which instrument days were recorded since a time skips `FINAL`, since every version of a row lies in the same day. The availability, semantic-latest and semantic-earliest dependency heads of one scope (collection, window, instruments or token, assembly clock) are read together in one `FINAL` aggregate, never as one scan per head. Numbers keep their exact decimal text.
 
 ```sql
 CREATE TABLE mkt.flow_bars_1m (
@@ -2220,11 +2221,25 @@ CREATE TABLE mkt.trades (                                -- every print
 ) ENGINE = ReplacingMergeTree(_version)
 PARTITION BY toYYYYMMDD(ts) ORDER BY (instrument_id, ts, trade_id);
 
+-- Retention (apply_retention(), only the production database: replay and test databases have no TTL)
+CREATE TABLE mkt.preserved_days (day Date, checked_at DateTime('UTC')) ENGINE = ReplacingMergeTree(checked_at) ORDER BY day;
+CREATE MATERIALIZED VIEW mkt.preserved_days_refresh REFRESH EVERY 5 MINUTE APPEND TO mkt.preserved_days AS
+  SELECT day, now('UTC') AS checked_at FROM postgresql(tank_postgres, schema = 'evt', table = 'preserved_market_days');
+ALTER TABLE mkt.trades MODIFY TTL                        -- the other series: 91 days instead of 31
+  if(toDate(ts) IN (SELECT day FROM mkt.preserved_days), toDateTime('2100-01-01 00:00:00', 'UTC'),
+     toDateTime(toStartOfDay(ts)) + toIntervalHour(24 * 31))
+  WHERE 1 IN (SELECT max(checked_at) > now() - toIntervalHour(1) FROM mkt.preserved_days);
+ALTER TABLE mkt.book_summaries MODIFY TTL toDateTime(toStartOfDay(exchange_ts)) + toIntervalHour(24 * 4);
+
 -- Read-only user of the sandboxes: same password as the PostgreSQL role tank_agent, accepted only from their address
 CREATE USER tank_agent HOST IP '<sandbox address>' SETTINGS PROFILE 'readonly';
 GRANT SELECT ON mkt.* TO tank_agent;
 ```
 
+
+How the TTL behaves. ClickHouse stores an expiry in every part when it is written, and evaluates the expression again on the rows it is about to delete: a day that entered `mkt.preserved_days` after its rows were written is kept, and its part then stores the year 2100, so it is rewritten once at most and never again for TTL. `mkt.preserved_days` only grows: a day once listed stays kept even if the PostgreSQL list loses it. With the `WHERE` clause nothing but book summaries is deleted when the list is empty or its last successful refresh is older than 1 hour; inserts and merges of unexpired data never evaluate it. While PostgreSQL is unreachable, expired days stay and are rewritten at most once per 4 hours (`merge_with_ttl_timeout`). ClickHouse connects to PostgreSQL through the named collection `tank_postgres` of its server configuration; the password comes from the container environment and is not in any table definition. `tank serve` applies the TTLs on every start: an unchanged TTL is left alone; a new or changed one (a retention threshold of `config/thresholds.yaml` changed) is set and the expiry of the stored parts is computed in the background from the time column alone, with hard links to the unchanged data files (`materialize_ttl_recalculate_only`). ClickHouse then deletes expired days in its background merges.
+
+The view `evt.preserved_market_days` (migration 014) is the single definition of the days to keep: for every event that ever had an assessment of class MAJOR, STRUCTURAL or STRUCTURAL_SHOCK, each UTC day from 24 hours before the earliest to 72 hours after the latest of its `event_time`, `public_at` and `known_to_us_at`. The PostgreSQL cleanup uses the same view.
 
 ## 15. Token context data and update semantics
 

@@ -1413,7 +1413,7 @@ The sandbox does not call exchange APIs or WebSockets. Exchange data is in the `
 
 The seven series and every print are in ClickHouse database `mkt` (HLD §7.1); the column lists below are generated from the producer contract (`MARKET_COLUMNS`). Each series is a `ReplacingMergeTree` on its identity: read it with `FINAL` so a rewritten row (a repair, a late print) reads as its last version, and filter on `instrument_id` and the time column so only the needed daily partitions are read. Decimal values are exact decimal text: compute with `toDecimal256(x, 18)` or `toFloat64(x)`, and never turn an unavailable USD value into zero. JSON columns are text: `JSONExtractString(last_trade, 'trade_id')`.
 
-Every print is in `mkt.trades` (30 days; days of MAJOR+ events kept): per-trade questions (sizes, bursts, who traded first) read it directly, minute aggregates come from `mkt.flow_bars_1m`.
+Every print is in `mkt.trades` (30 days; days of MAJOR+ events kept, listed in `mkt.preserved_days`): per-trade questions (sizes, bursts, who traded first) read it directly, minute aggregates come from `mkt.flow_bars_1m`.
 
 ```sql
 SELECT minute_start, minute_start_prec, buy_qty, sell_qty, sum_sq_qty,
