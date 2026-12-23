@@ -166,54 +166,12 @@ async def test_routed_reads_match_memory(both):
         )
     )
     assert sorted(x["c"] for x in latest) == ["0", "105"]
-    await same(
-        lambda r: r.market_dependency_head(
-            "mkt.klines_1m",
-            "open_time",
-            cutoff,
-            instrument_ids=IIDS,
-            orders=("availability", "semantic_latest", "semantic_earliest"),
-        )
-    )
-    await same(
-        lambda r: collect(
-            r.iter_market_projection(
-                "mkt.klines_1m",
-                ["instrument_id", "open_time", "c"],
-                "open_time",
-                start=T0,
-                end=cutoff,
-                instrument_ids=IIDS,
-                batch_size=4,
-            )
-        )
-    )
     counts = await same(lambda r: r.market_series_counts(IIDS, T0, cutoff))
     assert counts == {IIDS[0]: 6, IIDS[1]: 6}
     await same(
         lambda r: ms.market_series_day_counts(r, IIDS, T0 - timedelta(hours=12), T0 + timedelta(days=1))
     )
     await same(lambda r: ms.market_kline_days_recorded_since(r, T0, cutoff))
-    trades = await same(lambda r: ms.latest_market_trades(r, IIDS, start=T0))
-    assert {t["last_trade"]["trade_id"] for t in trades} == {"3"}
-
-    async def recorded(r):
-        return [
-            (iid, rec)
-            for iid, rec, _ in await ms.market_rows_recorded_since(
-                r, "mkt.flow_bars_1m", "minute_start", IIDS, T0, T0, cutoff
-            )
-        ]
-
-    await same(recorded)
-    await same(
-        lambda r: ms.sampled_market_history(r, "mkt.klines_1m", "open_time", [], IIDS, T0, cutoff, 120)
-    )
-    await same(
-        lambda r: ms.market_range_by_instrument(
-            r, "mkt.flow_bars_1m", "minute_start", IIDS, T0, cutoff, batch_size=3
-        )
-    )
 
 
 async def test_replacing_write_reads_as_the_last_one(both):

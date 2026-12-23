@@ -14,14 +14,12 @@ from contextvars import ContextVar
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from typing import Protocol, Self, overload
+from typing import Protocol, Self
 
 from tank.market_schema import MARKET_COLUMNS
 from tank.market_storage import decode as decode_market
 from tank.market_storage import (
-    iter_market_projection,
     latest_market_records,
-    market_dependency_head,
     market_series_counts,
     put_market_batch,
 )
@@ -45,7 +43,6 @@ type TimeInput = datetime | str | int | float | Decimal
 type Records = list[Record]
 type RangeCursor = tuple[TimeInput, str]
 type RangePage = list[tuple[Record, tuple[str, str]]]
-type HeadMap = dict[str, Record | None]
 
 
 class Repository(Protocol):
@@ -69,47 +66,6 @@ class Repository(Protocol):
         start: TimeInput | None = None,
         instrument_ids: Collection[str] | None = None,
     ) -> Records: ...
-    @overload
-    async def market_dependency_head(
-        self,
-        collection: str,
-        semantic_field: str,
-        cutoff: TimeInput,
-        *,
-        start: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        order: str = "availability",
-        orders: None = None,
-    ) -> Record | None: ...
-    @overload
-    async def market_dependency_head(
-        self,
-        collection: str,
-        semantic_field: str,
-        cutoff: TimeInput,
-        *,
-        start: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        order: str = "availability",
-        orders: Collection[str],
-    ) -> HeadMap: ...
-    def iter_market_projection(
-        self,
-        collection: str,
-        fields: Sequence[str],
-        time_field: str,
-        *,
-        start: TimeInput | None = None,
-        end: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        batch_size: int = 1000,
-    ) -> AsyncIterator[Record]: ...
     async def market_series_counts(
         self,
         instrument_ids: Collection[str],
@@ -429,88 +385,6 @@ class RepositoryQueries:
             assembled_at=assembled_at,
             start=start,
             instrument_ids=instrument_ids,
-        )
-
-    @overload
-    async def market_dependency_head(
-        self,
-        collection: str,
-        semantic_field: str,
-        cutoff: TimeInput,
-        *,
-        start: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        order: str = "availability",
-        orders: None = None,
-    ) -> Record | None: ...
-
-    @overload
-    async def market_dependency_head(
-        self,
-        collection: str,
-        semantic_field: str,
-        cutoff: TimeInput,
-        *,
-        start: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        order: str = "availability",
-        orders: Collection[str],
-    ) -> HeadMap: ...
-
-    async def market_dependency_head(
-        self,
-        collection: str,
-        semantic_field: str,
-        cutoff: TimeInput,
-        *,
-        start: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        order: str = "availability",
-        orders: Collection[str] | None = None,
-    ) -> Record | HeadMap | None:
-        return await market_dependency_head(
-            self,
-            collection,
-            semantic_field,
-            cutoff,
-            start=start,
-            filters=filters,
-            instrument_ids=instrument_ids,
-            assembled_at=assembled_at,
-            order=order,
-            orders=orders,
-        )
-
-    def iter_market_projection(
-        self,
-        collection: str,
-        fields: Sequence[str],
-        time_field: str,
-        *,
-        start: TimeInput | None = None,
-        end: TimeInput | None = None,
-        filters: Record | None = None,
-        instrument_ids: Collection[str] | None = None,
-        assembled_at: TimeInput | None = None,
-        batch_size: int = 1000,
-    ) -> AsyncIterator[Record]:
-        return iter_market_projection(
-            self,
-            collection,
-            fields,
-            time_field,
-            start=start,
-            end=end,
-            filters=filters,
-            instrument_ids=instrument_ids,
-            assembled_at=assembled_at,
-            batch_size=batch_size,
         )
 
     async def market_series_counts(

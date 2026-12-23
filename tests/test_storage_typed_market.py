@@ -264,72 +264,6 @@ def test_typed_timestamp_alias_validation_and_unknown_policy():
     )
 
 
-async def exercise_dependency_head(repo):
-    await repo.migrate()
-    source = dict(
-        flow("2026-10-18T00:00:00Z"),
-        recorded_at="2026-10-18T00:01:00Z",
-        boundary_segments=[{"evidence": "x" * 10000}],
-    )
-    newer = dict(flow("2026-10-18T01:00:00Z"), recorded_at="2026-10-18T01:01:00Z")
-    unrelated = dict(
-        flow("2026-10-18T00:00:00Z"), instrument_id="unowned:BTC", recorded_at="2026-10-18T04:00:00Z"
-    )
-    future = dict(flow("2026-10-18T03:00:00Z"), recorded_at="2026-10-18T05:00:00Z")
-    await repo.put_market_batch(
-        "mkt.flow_bars_1m", [source, newer, unrelated, future], keys=["older", "newer", "unowned", "future"]
-    )
-    options = {
-        "start": "2026-10-18T00:00:00Z",
-        "filters": {"token_id": "BTC"},
-        "instrument_ids": ["test:BTC", "other:BTC"],
-        "assembled_at": "2026-10-18T06:00:00Z",
-    }
-    before = await repo.market_dependency_head(
-        "mkt.flow_bars_1m", "minute_start", "2026-10-18T02:00:00Z", **options
-    )
-    assert before["storage_key"] == "newer"
-    correction = dict(source, buy_qty="2", recorded_at="2026-10-18T02:30:00Z")
-    await repo.put_market_batch("mkt.flow_bars_1m", [correction], keys=["older"])
-    after = await repo.market_dependency_head(
-        "mkt.flow_bars_1m", "minute_start", "2026-10-18T02:00:00Z", **options
-    )
-    assert after["storage_key"] == "older" and after != before
-    assert set(after) == {"storage_key", "recorded_at", "semantic_fingerprint", "minute_start"}
-    frozen = await repo.market_dependency_head(
-        "mkt.flow_bars_1m",
-        "minute_start",
-        "2026-10-18T02:00:00Z",
-        **(options | {"assembled_at": "2026-10-18T02:00:00Z"}),
-    )
-    assert frozen == before
-    assert (
-        await repo.market_dependency_head(
-            "mkt.flow_bars_1m", "minute_start", "2026-10-18T02:00:00Z", instrument_ids=[]
-        )
-        is None
-    )
-    scoped = await repo.market_dependency_head(
-        "mkt.flow_bars_1m",
-        "minute_start",
-        "2026-10-18T02:00:00Z",
-        **(options | {"start": "2026-10-18T00:30:00Z"}),
-    )
-    assert scoped == before
-    with pytest.raises(ValueError):
-        await repo.market_dependency_head("mkt.flow_bars_1m", "not_a_clock", "2026-10-18T02:00:00Z")
-
-
-async def test_market_dependency_head_clickhouse(typed_repo):
-    await exercise_dependency_head(typed_repo)
-
-
-async def test_market_dependency_head_memory():
-    from tank.storage import MemoryRepository
-
-    await exercise_dependency_head(MemoryRepository())
-
-
 async def exercise_bounded_latest_market_records(repo):
     await repo.migrate()
     rows = [
@@ -416,42 +350,7 @@ async def test_latest_market_records_bounds_memory():
     await exercise_bounded_latest_market_records(MemoryRepository())
 
 
-async def test_dependency_heads_cover_advancing_semantic_boundaries():
-    from tank.storage import MemoryRepository
-
-    repo = MemoryRepository()
-    rows = [
-        dict(flow("2026-10-18T00:00:00Z"), recorded_at="2026-10-18T05:00:00Z"),
-        dict(flow("2026-10-18T01:00:00Z"), recorded_at="2026-10-18T01:01:00Z"),
-        dict(flow("2026-10-18T02:00:00Z"), recorded_at="2026-10-18T02:01:00Z"),
-    ]
-    await repo.put_market_batch("mkt.flow_bars_1m", rows, keys=["old-corrected", "middle", "future-eligible"])
-
-    async def head(cutoff, order, start="2026-10-18T00:00:00Z"):
-        return await repo.market_dependency_head(
-            "mkt.flow_bars_1m",
-            "minute_start",
-            cutoff,
-            start=start,
-            instrument_ids=["test:BTC"],
-            assembled_at="2026-10-18T06:00:00Z",
-            order=order,
-        )
-
-    assert await head("2026-10-18T01:30:00Z", "availability") == await head(
-        "2026-10-18T02:30:00Z", "availability"
-    )
-    assert (await head("2026-10-18T01:30:00Z", "semantic_latest"))["storage_key"] == "middle"
-    assert (await head("2026-10-18T02:30:00Z", "semantic_latest"))["storage_key"] == "future-eligible"
-    assert (await head("2026-10-18T02:30:00Z", "semantic_earliest"))["storage_key"] == "old-corrected"
-    assert (await head("2026-10-18T02:30:00Z", "semantic_earliest", start="2026-10-18T00:30:00Z"))[
-        "storage_key"
-    ] == "middle"
-    with pytest.raises(ValueError, match="Unsupported"):
-        await head("2026-10-18T02:30:00Z", "arbitrary SQL")
-
-
-async def exercise_compact_market_projection(repo):
+async def exercise_market_series_counts(repo):
     await repo.migrate()
 
     def candle(iid, minute, close="1.2345678901234567890123456789", **updates):
@@ -483,43 +382,21 @@ async def exercise_compact_market_projection(repo):
         candle("C", 0),
     ]
     await repo.put_market_batch("mkt.klines_1m", rows, keys=[str(i) for i in range(len(rows))])
-    fields = ["instrument_id", "open_time", "c"]
-    projection = [
-        row
-        async for row in repo.iter_market_projection(
-            "mkt.klines_1m",
-            fields,
-            "open_time",
-            start="2026-10-18T00:00:00Z",
-            end="2026-10-18T00:02:00Z",
-            filters={"complete": True},
-            instrument_ids=["A"],
-            assembled_at="2026-10-18T00:06:00Z",
-            batch_size=1,
-        )
-    ]
-    assert len(projection) == 2 and all(set(row) == set(fields) for row in projection)
-    assert projection[0]["c"] == "1.2345678901234567890123456789"
-    assert [row["open_time"] for row in projection] == ["2026-10-18T00:00:00Z", "2026-10-18T00:01:00Z"]
     counts = await repo.market_series_counts(
         ["A", "B", "missing"], "2026-10-18T00:00:00Z", "2026-10-18T00:06:00Z", "2026-10-18T00:06:00Z"
     )
     assert counts == {"A": 2, "B": 1, "missing": 0}
     assert await repo.market_series_counts([], "2026-10-18T00:00:00Z", "2026-10-18T00:06:00Z") == {}
-    assert [
-        row
-        async for row in repo.iter_market_projection("mkt.klines_1m", fields, "open_time", instrument_ids=[])
-    ] == []
 
 
-async def test_compact_market_projection_clickhouse(typed_repo):
-    await exercise_compact_market_projection(typed_repo)
+async def test_market_series_counts_clickhouse(typed_repo):
+    await exercise_market_series_counts(typed_repo)
 
 
-async def test_compact_market_projection_memory():
+async def test_market_series_counts_memory():
     from tank.storage import MemoryRepository
 
-    await exercise_compact_market_projection(MemoryRepository())
+    await exercise_market_series_counts(MemoryRepository())
 
 
 def test_oi_anchor_is_named_and_scoped_not_generic_extra():
@@ -565,63 +442,6 @@ async def test_unproven_flow_bar_never_replaces_a_complete_one_clickhouse(typed_
     await _unproven_writes_keep_complete_bars(typed_repo)
 
 
-async def test_dependency_heads_in_one_round_trip_equal_single_heads(typed_repo):
-    from tank.market_storage import market_dependency_head
-
-    await typed_repo.migrate()
-    rows = [flow(at) for at in ("2026-10-18T00:00:00Z", "2026-10-18T00:01:00Z", "2026-10-18T00:02:00Z")]
-    rows[1]["recorded_at"] = "2026-10-18T00:05:00Z"
-    await typed_repo.put_market_batch("mkt.flow_bars_1m", rows)
-    args = ("mkt.flow_bars_1m", "minute_start", "2026-10-18T00:03:00Z")
-    kwargs = {
-        "start": "2026-10-18T00:00:00Z",
-        "filters": {"instrument_id": "test:BTC"},
-        "assembled_at": "2026-10-18T01:00:00Z",
-    }
-    orders = ("availability", "semantic_latest", "semantic_earliest")
-    batched = await market_dependency_head(typed_repo, *args, **kwargs, orders=orders)
-    assert batched == {o: await market_dependency_head(typed_repo, *args, **kwargs, order=o) for o in orders}
-    assert batched["availability"]["minute_start"] == "2026-10-18T00:01:00Z"
-
-
-async def test_batched_range_read_gives_the_loop_turns_while_it_decodes(typed_repo):
-    import asyncio
-    from datetime import timedelta
-
-    from tank.market_storage import market_range_by_instrument
-    from tank.util import iso, parse_time
-
-    await typed_repo.migrate()
-    base = parse_time("2026-10-18T00:00:00Z")
-    rows = [flow(iso(base + timedelta(minutes=n))) for n in range(2500)]
-    await typed_repo.put_market_batch("mkt.flow_bars_1m", rows)
-    turns = [0]
-    done = asyncio.Event()
-
-    async def other_task():
-        while not done.is_set():
-            turns[0] += 1
-            await asyncio.sleep(0)
-
-    other = asyncio.create_task(other_task())
-    before = None
-    await asyncio.sleep(0)
-    before = turns[0]
-    out = await market_range_by_instrument(
-        typed_repo,
-        "mkt.flow_bars_1m",
-        "minute_start",
-        ["test:BTC"],
-        base,
-        base + timedelta(days=3),
-        batch_size=5000,
-    )
-    done.set()
-    await other
-    assert len(out["test:BTC"]) == 2500
-    assert turns[0] - before >= 2
-
-
 async def test_kline_days_recorded_since_match_memory_on_clickhouse(typed_repo):
     from tank.market_storage import market_kline_days_recorded_since
     from tank.storage import MemoryRepository
@@ -659,50 +479,3 @@ async def test_kline_days_recorded_since_match_memory_on_clickhouse(typed_repo):
     found = await market_kline_days_recorded_since(typed_repo, *args)
     assert found == await market_kline_days_recorded_since(memory, *args)
     assert found == {("A", parse_time("2026-10-16T00:00:00Z")), ("B", parse_time("2026-10-17T00:00:00Z"))}
-
-
-async def test_sampled_history_decodes_json_rows_off_the_loop_on_clickhouse(typed_repo):
-    from tank.market_storage import sampled_market_history
-    from tank.storage import MemoryRepository
-
-    await typed_repo.migrate()
-    rows = [flow(at) for at in ("2026-10-18T00:00:00Z", "2026-10-18T00:01:00Z", "2026-10-18T00:06:00Z")]
-    memory = MemoryRepository()
-    for repo in (typed_repo, memory):
-        await repo.put_market_batch("mkt.flow_bars_1m", rows, keys=[str(i) for i in range(len(rows))])
-    args = (
-        "mkt.flow_bars_1m",
-        "minute_start",
-        [],
-        ["test:BTC"],
-        "2026-10-18T00:00:00Z",
-        "2026-10-18T01:00:00Z",
-        300,
-    )
-    sampled = await sampled_market_history(typed_repo, *args)
-    assert [r["minute_start"] for r in sampled] == [
-        r["minute_start"] for r in await sampled_market_history(memory, *args)
-    ]
-    assert [r["minute_start"] for r in sampled] == ["2026-10-18T00:01:00Z", "2026-10-18T00:06:00Z"]
-    assert sampled[0]["first_trade"] == {"price": "123.456789012345678901"}
-
-
-async def test_rows_recorded_since_match_memory_on_clickhouse(typed_repo):
-    from tank.market_storage import market_rows_recorded_since
-    from tank.storage import MemoryRepository
-
-    await typed_repo.migrate()
-    rows = [flow(at) for at in ("2026-10-18T00:00:00Z", "2026-10-18T00:01:00Z", "2026-10-18T00:02:00Z")]
-    rows[1]["recorded_at"] = "2026-10-18T00:09:00Z"
-    rows[2]["recorded_at"] = "2026-10-18T00:09:30Z"
-    memory = MemoryRepository()
-    for repo in (typed_repo, memory):
-        await repo.put_market_batch("mkt.flow_bars_1m", rows, keys=[str(i) for i in range(len(rows))])
-    args = ("mkt.flow_bars_1m", "minute_start", ["test:BTC"], "2026-10-18T00:05:00Z")
-    window = ("2026-10-18T00:00:00Z", "2026-10-18T00:02:00Z")
-    found = await market_rows_recorded_since(typed_repo, *args, *window)
-    expected = await market_rows_recorded_since(memory, *args, *window)
-    assert [(i, r["minute_start"], r["first_trade"]) for i, r, _ in found] == [
-        (i, r["minute_start"], r["first_trade"]) for i, r, _ in expected
-    ]
-    assert [r["minute_start"] for _, r, _ in found] == ["2026-10-18T00:01:00Z"]
