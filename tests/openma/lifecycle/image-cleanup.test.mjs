@@ -1,7 +1,8 @@
 const openmaSource = process.env.TANK_AUDIT_OPENMA_ROOT ? pathToFileURL(process.env.TANK_AUDIT_OPENMA_ROOT.replace(/\/?$/, '/')) : new URL('../../../vendor/openma/', import.meta.url);
 import { pathToFileURL } from 'node:url';
-import { registerHooks } from 'node:module';
-import { chmod, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { registerHooks, syncBuiltinESMExports } from 'node:module';
+import { existsSync } from 'node:fs';
+import files, { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
@@ -116,6 +117,14 @@ test('stopped runtimes of older images are removed with their images while the c
   assert.deepEqual({...await state.clean({executableImage: () => assert.fail('nothing old to compare')}), freedBytes: 0}, {runtimes: 0, images: 0, layouts: 0, freedBytes: 0});
 });
 
+for (const status of ['stopped', 'Stopped', 'Exited', 'Failed']) test(`an old runtime reported as ${status} is removed`, async t => {
+  const state = await world(t);
+  await state.image('v1');
+  await state.box('A', 'v1', {status}); await state.publish('A', {image: 'v1'});
+  const removed = await state.clean();
+  assert.deepEqual([removed.runtimes, removed.images, state.boxes.size], [1, 1, 0]);
+});
+
 test('a runtime that can still be used or whose owner is unknown keeps its image', async t => {
   const state = await world(t), markers = ['running', 'same', 'held', 'unowned', 'allocating', 'broken'];
   for (const marker of [...markers, 'v3']) await state.image(marker);
@@ -169,14 +178,14 @@ test('images named by snapshots and shared bases and files of unknown names stay
   assert.deepEqual((await readdir(state.layouts)).sort(), ['11111111-22222222', 'notes']);
 });
 
-test('an interrupted layout removal leaves nothing under the name BoxLite reads and is finished at the next start', {skip: process.getuid() === 0}, async t => {
-  const state = await world(t), old = state.bundle + '-00000000', layer = join(old, 'extracted');
-  await mkdir(join(state.layouts, layer), {recursive: true});
-  await writeFile(join(state.layouts, layer, 'file'), 'content');
-  await chmod(join(state.layouts, layer), 0o500);
-  await assert.rejects(state.clean(), {code: 'EACCES'});
+test('an interrupted layout removal leaves nothing under the name BoxLite reads and is finished at the next start', async t => {
+  const state = await world(t), old = state.bundle + '-00000000';
+  await mkdir(join(state.layouts, old, 'extracted'), {recursive: true});
+  const removal = t.mock.method(files, 'rm', async path => { if (existsSync(path)) throw Object.assign(Error('cannot remove'), {code: 'EIO'}); });
+  syncBuiltinESMExports();
+  try { await assert.rejects(state.clean(), {code: 'EIO'}); }
+  finally { removal.mock.restore(); syncBuiltinESMExports(); }
   assert.deepEqual(await readdir(state.layouts), [old + '.removed']);
-  await chmod(join(state.layouts, old + '.removed', 'extracted'), 0o700);
   assert.equal((await state.clean()).layouts, 1);
   assert.deepEqual(await readdir(state.layouts), []);
 });

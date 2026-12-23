@@ -78,7 +78,7 @@ export async function removeUnusedImages(input: {
   const old = new Set(boxes.filter(box => {
     const image = backing.get(join(home, 'boxes', box.id, 'disks', 'disk.qcow2'));
     return image?.startsWith('sha256-') && !image.startsWith(current.disk)
-      && !box.state.running && ['stopped', 'failed'].includes(box.state.status);
+      && !box.state.running && ['stopped', 'exited', 'failed'].includes(box.state.status.toLowerCase());
   }).map(box => box.id));
   if (old.size) {
     const kept = new Set(boxes.filter(box => !old.has(box.id)).flatMap(box => [box.id, box.name]));
