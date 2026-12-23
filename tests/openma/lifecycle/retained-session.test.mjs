@@ -350,7 +350,7 @@ test('replacement retries after a lost reap acknowledgement without resuming the
   assert.equal(retry.takeRuntimeReplaced(),true);await retry.idle(permitted);
   assert.deepEqual([...s.disks.keys()],['box_2']);assert.equal(s.calls.some(call=>call[0]==='fresh-get'),false);
 });
-for(const schema of [1,2])for(const gone of [true,false])test(`schema${schema} replacement interrupted during its removal is finished under the original configuration (runtime gone=${gone})`,async()=>{
+for(const schema of [1,2])for(const gone of [true,false])for(const under of ['original','changed'])test(`schema${schema} replacement interrupted during its removal is finished under the ${under} configuration (runtime gone=${gone})`,async()=>{
   const {s,manifest,save}=await schema2Fixture(),reap=s.provider.reap.bind(s.provider),scope=s.disks.get('box_1').scope;
   const original=schema===2?{identity:schema2Identity}:{},changed=schema===2?{identity:changedIdentity}:{fingerprint:'sha256:'+'b'.repeat(64)};
   if(schema===1){s.disks.clear();s.rows.clear();const c=s.controller();await c.begin(permitted,signal());await c.idle(permitted);}
@@ -361,7 +361,7 @@ for(const schema of [1,2])for(const gone of [true,false])test(`schema${schema} r
   assert.equal(published(s).metadata.state,'retained');assert.equal(published(s).metadata.runtimeId,before.metadata.runtimeId);
   assert.equal(s.disks.size,gone?0:old.length);
   const reaped=[];s.provider.reap=async(handle,...args)=>{reaped.push([handle.runtimeId,handle.ownershipName]);return reap(handle,...args);};
-  const next=s.controller(original);await next.begin(permitted,signal());
+  const next=s.controller(under==='original'?original:changed);await next.begin(permitted,signal());
   assert.equal(next.takeRuntimeReplaced(),true);await next.idle(permitted);
   assert.deepEqual(reaped,schema===2?[['retired_1',undefined],['box_1','recorded-owner']]:[['box_2',undefined]]);
   assert.equal(s.calls.some(call=>call[0]==='fresh-get'),false);assert.equal(s.disks.size,1);
