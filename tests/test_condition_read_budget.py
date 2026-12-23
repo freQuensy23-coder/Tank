@@ -347,3 +347,158 @@ async def test_read_that_failed_in_the_background_is_read_again_and_does_not_fai
         assert row["counters"]["root"]["cutoff"] == iso(later)
     warnings = [r.getMessage() for r in caplog.records if "failed in the background" in r.getMessage()]
     assert len(warnings) == 2 and all("RuntimeError" in line for line in warnings)
+
+
+async def token_conditions(repo, now, tokens):
+    await repo.put("evt.events", "e", {"event_id": "e"})
+    for age, token in enumerate(reversed(tokens), start=1):
+        await repo.put(
+            "ana.watch_conditions",
+            token,
+            {
+                "cond_id": token,
+                "event_id": "e",
+                "token_id": token,
+                "status": "ARMED",
+                "last_evaluated_at": iso(now - timedelta(minutes=age)),
+                "expires_at": iso(now + timedelta(days=1)),
+                "expr": {"metric": "price.close_vs_level", "window": "W1H", "op": "<", "value": 1},
+            },
+        )
+
+
+@pytest.mark.asyncio
+async def test_unfinished_reads_of_all_batches_are_capped_and_every_condition_gets_its_turn(monkeypatch):
+    """Reads slower than a minute overlapped with those of later batches without a limit."""
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITIONS_BUDGET_S", 0.5)
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 0.01)
+    repo = MemoryRepository()
+    now = parse_time("2026-10-28T12:01:00Z")
+    tokens = ["A", "B", "C", "D", "E", "F"]
+    await token_conditions(repo, now, tokens)
+    before = {token: await repo.get("ana.watch_conditions", token) for token in tokens}
+    running, started, peak = {}, [], 0
+
+    async def condition_values(event_id, token_id, cutoff, requirements):
+        nonlocal peak
+        started.append(token_id)
+        running[token_id] = asyncio.Event()
+        peak = max(peak, len(running))
+        await running[token_id].wait()
+        del running[token_id]
+        return {"cutoff": cutoff.value}
+
+    scheduler = Scheduler(repo, SimpleNamespace(), None, SimpleNamespace(condition_values=condition_values))
+    evaluated = set()
+    try:
+        for minute in range(12):
+            cutoff = chosen_boundary(now + timedelta(minutes=minute), precision="EXACT")
+            outcomes = await scheduler.eval_conditions(cutoff.fields("cutoff"))
+            evaluated.update(outcomes["evaluated"])
+            if minute == 0:
+                assert outcomes["deferred"] == [
+                    {"cond_id": token, "reason": "READ_TIMEOUT" if token in "AB" else "READ_SLOTS"}
+                    for token in tokens
+                ]
+                for token in tokens[2:]:
+                    assert await repo.get("ana.watch_conditions", token) == before[token]
+            if minute % 2:
+                for finished in list(running.values()):
+                    finished.set()
+                await asyncio.sleep(0.005)
+    finally:
+        await scheduler.close()
+    assert peak == 2
+    assert started[:6] == tokens
+    assert evaluated == set(tokens)
+
+
+@pytest.mark.asyncio
+async def test_slot_freed_during_a_batch_is_kept_for_the_condition_that_was_deferred_first(monkeypatch):
+    """A condition behind a deferred one must not take the slot that frees later in the same batch."""
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITIONS_BUDGET_S", 5)
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 0.02)
+    repo = MemoryRepository()
+    now = parse_time("2026-10-28T12:01:00Z")
+    await token_conditions(repo, now, ["A", "B"])
+    started, release = [], asyncio.Event()
+
+    async def condition_values(event_id, token_id, cutoff, requirements):
+        started.append(token_id)
+        if token_id in "AB":
+            await release.wait()
+        return {"cutoff": cutoff.value}
+
+    scheduler = Scheduler(repo, SimpleNamespace(), None, SimpleNamespace(condition_values=condition_values))
+    try:
+        await scheduler.eval_conditions(chosen_boundary(now, precision="EXACT").fields("cutoff"))
+        assert started == ["A", "B"]
+        await token_conditions(repo, now, ["first", "A", "last"])
+        monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 2)
+        condition_read = scheduler.condition_read
+
+        async def release_when_joined(key, *args, **kwargs):
+            if key[1] == "A":
+                release.set()
+            return await condition_read(key, *args, **kwargs)
+
+        monkeypatch.setattr(scheduler, "condition_read", release_when_joined)
+        second = chosen_boundary(now + timedelta(minutes=1), precision="EXACT")
+        outcomes = await scheduler.eval_conditions(second.fields("cutoff"))
+        assert "A" in outcomes["evaluated"]
+        assert outcomes["deferred"] == [
+            {"cond_id": "first", "reason": "READ_SLOTS"},
+            {"cond_id": "last", "reason": "READ_SLOTS"},
+        ]
+        assert started == ["A", "B"]
+        third = chosen_boundary(now + timedelta(minutes=2), precision="EXACT")
+        outcomes = await scheduler.eval_conditions(third.fields("cutoff"))
+        assert started[2:4] == ["first", "last"]
+        assert {"first", "last"} <= set(outcomes["evaluated"])
+    finally:
+        await scheduler.close()
+
+
+@pytest.mark.asyncio
+async def test_window_condition_keeps_its_stored_window_when_no_slot_is_free_to_read_it_again(monkeypatch):
+    """The finished read of the newest window is used, not thrown away, when the earlier one gets no slot."""
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITIONS_BUDGET_S", 1)
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 0.02)
+    repo = MemoryRepository()
+    boundary = parse_time("2026-10-28T12:00:00Z")
+    await token_conditions(repo, boundary, ["two"])
+    row = await repo.get("ana.watch_conditions", "two")
+    row["expr"] = dict(row["expr"], persist={"count": 2})
+    await repo.put("ana.watch_conditions", "two", row)
+    release, started = asyncio.Event(), []
+
+    async def condition_values(event_id, token_id, cutoff, requirements):
+        started.append((token_id, cutoff.value))
+        if token_id != "two" or cutoff.value == iso(boundary + timedelta(hours=1)):
+            await release.wait()
+        return {"cutoff": cutoff.value}
+
+    scheduler = Scheduler(repo, SimpleNamespace(), None, SimpleNamespace(condition_values=condition_values))
+
+    async def batch(minute):
+        cutoff = chosen_boundary(boundary + timedelta(minutes=minute), precision="EXACT")
+        return await scheduler.eval_conditions(cutoff.fields("cutoff"))
+
+    try:
+        assert (await batch(0))["evaluated"] == ["two"]
+        await batch(60)
+        release.set()
+        await asyncio.sleep(0.005)
+        release.clear()
+        await token_conditions(repo, boundary, ["A", "B"])
+        outcomes = await batch(61)
+        assert outcomes["evaluated"] == ["two"]
+        row = await repo.get("ana.watch_conditions", "two")
+        assert [item["cutoff"] for item in row["counters"]["root"]["history"]] == [
+            iso(boundary),
+            iso(boundary + timedelta(hours=1)),
+        ]
+        assert started.count(("two", iso(boundary))) == 1
+        assert started.count(("two", iso(boundary + timedelta(hours=1)))) == 1
+    finally:
+        await scheduler.close()

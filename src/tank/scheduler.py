@@ -34,6 +34,7 @@ EVAL_CONDITIONS_BUDGET_S = 15
 
 EVAL_CONDITION_BUDGET_S = 8
 CONDITION_READ_KEEP_S = 600
+CONDITION_READ_SLOTS = 2
 REACTION_RETRY_S = 30
 
 
@@ -53,6 +54,10 @@ def _unfinished_backfill(truth):
 
 class _EvalBudgetSpent(Exception):
     """The EVAL_CONDITIONS batch budget ran out inside a market read."""
+
+
+class _ReadSlotsFull(Exception):
+    """A new market read is needed while CONDITION_READ_SLOTS reads are unfinished."""
 
 
 def field(record, path):
@@ -563,7 +568,7 @@ class Scheduler:
 
         return truth
 
-    async def condition_read(self, key, requirements, *, run, until, exact=True):
+    async def condition_read(self, key, requirements, *, run, limit, exact=True):
         """One market read for a condition, as (cutoff stamp, truth).
 
         A read is never cancelled when the EVAL_CONDITIONS budget runs out: it keeps
@@ -574,6 +579,10 @@ class Scheduler:
         exact=False (no persistence window) at most one read per event, token and
         requirements runs at a time, and the newest one answers at its own, possibly
         earlier, cutoff.
+
+        At most CONDITION_READ_SLOTS reads are unfinished at a time. Once a condition
+        is deferred for want of a slot, its batch starts no more reads, so a slot freed
+        later in the batch is not taken by a condition behind it.
         """
         loop = asyncio.get_running_loop()
         event_id, token_id, stamp = key
@@ -596,6 +605,9 @@ class Scheduler:
             if chosen:
                 entry = reads[chosen[0]]
         if entry is None:
+            unfinished = sum(not candidate["task"].done() for candidate in reads.values())
+            if limit["slots_full"] or unfinished >= CONDITION_READ_SLOTS:
+                raise _ReadSlotsFull
             read = self.condition_truth(event_id, token_id, stamp, requirements=requirements)
             entry = {
                 "stamp": stamp,
@@ -608,7 +620,7 @@ class Scheduler:
         entry["touched"] = loop.time()
         task = entry["task"]
         if not task.done():
-            remaining = until - loop.time()
+            remaining = limit["until"] - loop.time()
             if remaining <= 0:
                 raise _EvalBudgetSpent
             await asyncio.wait({task}, timeout=remaining)
@@ -643,7 +655,7 @@ class Scheduler:
         loop = asyncio.get_running_loop()
         started = loop.time()
         deadline = started + EVAL_CONDITIONS_BUDGET_S
-        limit = {"until": deadline}
+        limit = {"until": deadline, "slots_full": False}
         outcomes = {"evaluated": [], "fired": [], "deferred": []}
 
         run = object()
@@ -671,7 +683,7 @@ class Scheduler:
                 self._condition_reads.pop(read_key)
 
         async def bounded_truth(key, requirements, *, exact=True):
-            return await self.condition_read(key, requirements, run=run, until=limit["until"], exact=exact)
+            return await self.condition_read(key, requirements, run=run, limit=limit, exact=exact)
 
         event_cache = {}
         for position, cond in enumerate(conditions):
@@ -856,7 +868,7 @@ class Scheduler:
                                         for name, window in sorted(requirements)
                                     ],
                                 )
-                            except _EvalBudgetSpent:
+                            except (_EvalBudgetSpent, _ReadSlotsFull):
                                 continue
                         _, old_truth = cache[old_key]
                         old_value = metric_value(old_truth, event, metric, expr.get("window", "W1H"))
@@ -894,6 +906,10 @@ class Scheduler:
 
                 try:
                     fired = await evaluate(expr)
+                except _ReadSlotsFull:
+                    limit["slots_full"] = True
+                    outcomes["deferred"].append({"cond_id": cond["cond_id"], "reason": "READ_SLOTS"})
+                    continue
                 except _EvalBudgetSpent:
                     await self.repo.put(
                         "ana.watch_conditions",
@@ -939,6 +955,13 @@ class Scheduler:
                     await self.repo.put("ana.watch_conditions", cond["cond_id"], updated)
                 outcomes["fired" if fired else "evaluated"].append(cond["cond_id"])
 
+        waiting = sum(row["reason"] == "READ_SLOTS" for row in outcomes["deferred"])
+        if waiting:
+            log.warning(
+                "EVAL_CONDITIONS: %s market reads were already running; %s conditions wait for the next minute",
+                CONDITION_READ_SLOTS,
+                waiting,
+            )
         return outcomes
 
     async def eval_timed_review(self, condition, cutoff_stamp):
