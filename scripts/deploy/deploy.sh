@@ -68,6 +68,7 @@ install_host_files() {
     target=/${file#"$source/"}
     mode=644
     if [ -x "$file" ]; then mode=755; fi
+    host_next=$target.next
     install -D -m "$mode" "$file" "$target.next" &&
       if [ -e "$target" ]; then ln -f "$target" "$target.previous" && host_replaced+=("$target"); else host_added+=("$target"); fi &&
       mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
@@ -79,7 +80,11 @@ install_host_files() {
 
 undo_host_files() {
   local target failed=no
-  for target in "${host_replaced[@]}"; do mv -T "$target.previous" "$target" && echo "restored $target" || failed=yes; done
+  if [ -n "$host_next" ]; then rm -f "$host_next" || failed=yes; fi
+  for target in "${host_replaced[@]}"; do
+    if [ "$target.previous" -ef "$target" ]; then rm -f "$target.previous" || failed=yes; continue; fi
+    mv -T "$target.previous" "$target" && echo "restored $target" || failed=yes
+  done
   for target in "${host_added[@]}"; do rm -f "$target" && echo "removed $target" || failed=yes; done
   if [[ " ${host_replaced[*]} ${host_added[*]} " == */etc/systemd/system/* ]]; then systemctl daemon-reload || failed=yes; fi
   [ "$failed" = no ]
@@ -253,11 +258,14 @@ tank_started=no
 host_started=no
 host_replaced=()
 host_added=()
+host_next=""
 worker_previous=""
 worker_current=""
 recover() {
   local status=$?
+  trap '' HUP PIPE
   trap - EXIT INT TERM
+  if [ "$status" -ne 0 ]; then exec > >(exec tee -p /dev/null 9>&-) 2>&1; fi
   if [ "$status" -ne 0 ] && [ "$host_started" = yes ]; then
     undo_host_files || { echo "host file restore failed"; status=1; }
   fi
@@ -281,7 +289,9 @@ recover() {
   exit "$status"
 }
 trap recover EXIT
+trap 'exit 129' HUP
 trap 'exit 130' INT
+trap 'exit 141' PIPE
 trap 'exit 143' TERM
 preflight_release "$SHA"
 if [ -n "$previous" ]; then preflight_release "$previous"; fi
@@ -322,8 +332,9 @@ tank_started=yes
 if roll "$SHA"; then
   while [ $(( $(date +%s) - start )) -lt "$LIMIT" ]; do
     if out=$(verify "$since" 2>&1); then
+      trap '' HUP INT PIPE TERM
       printf '%s\n' "$SHA" > deployed.next && mv deployed.next deployed
-      echo "VERIFIED $SHA after $(( $(date +%s) - start ))s"
+      echo "VERIFIED $SHA after $(( $(date +%s) - start ))s" || true
       docker image ls --format '{{.Repository}}:{{.Tag}}' | grep '^ghcr.io/frequensy23-coder/tank/' \
         | grep -v -E ":(${SHA}|${previous:-none})\$" | xargs -r docker rmi >/dev/null 2>&1 || true
       exit 0

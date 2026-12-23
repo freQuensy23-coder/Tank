@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -285,6 +286,7 @@ CHECK = "srv/tank-nexus/tools/check-production-storage"
         ("changed_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
         ("changed_reload_failed", "s274159", 1, [], 2, "old"),
         ("changed_unbound", "s274159", 1, [], 0, "old"),
+        ("changed_not_moved", "s274159", 1, [], 2, "old"),
         ("absent", "s274159", 0, [CANDIDATE], 0, "old"),
         ("identical_noexec", "s274159", 0, [CANDIDATE], 0, "old"),
         ("changed_added", "s274159", 0, [CANDIDATE], 1, "new"),
@@ -333,6 +335,10 @@ systemctl() {
     *) [[ "$MODE" != *reload_failed ]] ;;
   esac
 }
+mv() {
+  if [[ "$MODE" == *not_moved && $2 == */50-production-storage.conf.next ]]; then return 1; fi
+  command mv "$@"
+}
 """
     marker = "previous=$(cat deployed 2>/dev/null || true)"
     target = "target=/${file#"
@@ -354,6 +360,7 @@ systemctl() {
         },
     )
     assert result.returncode == expected_status, result.stdout + result.stderr
+    assert ("restore failed" in result.stdout) == (mode == "changed_reload_failed")
     rolls = tmp_path / "roll-calls"
     assert (rolls.read_text().splitlines() if rolls.exists() else []) == expected_rolls
     calls_file = tmp_path / "systemctl-calls"
@@ -373,3 +380,82 @@ systemctl() {
     else:
         assert state() == before
         assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
+
+
+@pytest.mark.parametrize(
+    "mode,expected_status,verified",
+    [
+        ("pipe", 141, False),
+        ("hangup", 129, False),
+        ("failed", 1, False),
+        ("verified_pipe", 0, True),
+        ("verified_signals", 0, True),
+    ],
+)
+def test_lost_connection_recovers_like_a_failure_and_keeps_a_verified_deploy(
+    tmp_path, mode, expected_status, verified
+):
+    """Nobody reads the output any more: host files and Tank still return to the previous commit,
+    although the recovery and its helpers write to it, unless the deploy was already verified."""
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+    host = tmp_path / "host"
+    for root, value in ((host, "old"), (tmp_path / "releases" / CANDIDATE / "stack/deploy/host", "new")):
+        (root / CHECK).parent.mkdir(parents=True)
+        (root / CHECK).write_text(value)
+        (root / CHECK).chmod(0o755)
+    hook = """lose_connection() {
+  touch waiting
+  while [ ! -e lost ]; do sleep 0.02; done
+}
+roll() {
+  if [ "$1" = "$CANDIDATE" ]; then
+    case "$MODE" in
+      pipe) lose_connection; echo "candidate" ;;
+      hangup) lose_connection; kill -HUP $$ ;;
+      failed) return 1 ;;
+    esac
+    return 0
+  fi
+  if [ "$MODE" = failed ]; then lose_connection; fi
+  command python3 -c 'import sys; print("helper", flush=True); print("helper", file=sys.stderr, flush=True)' || return 1
+  env echo helper || return 1
+  printf '%s\n' "$1" >> rolled-back
+}
+verify() { if [ "$MODE" = verified_pipe ]; then lose_connection; fi; }
+docker() {
+  if [ "$MODE $1" = "verified_signals image" ]; then lose_connection; kill -HUP $$; kill -TERM $$; fi
+}
+hostname() { echo s274159; }
+systemctl() { return 0; }
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    target = "target=/${file#"
+    assert source.count(marker) == 1 and source.count(target) == 2
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker).replace(target, 'target="$HOST_ROOT"/${file#'))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    with subprocess.Popen(
+        ["bash", str(script), CANDIDATE],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        env={**os.environ, "MODE": mode, "CANDIDATE": CANDIDATE, "HOST_ROOT": str(host), "LIMIT": "30"},
+    ) as process:
+        assert process.stdout is not None
+        deadline = time.monotonic() + 4
+        while not (tmp_path / "waiting").exists() and time.monotonic() < deadline:
+            time.sleep(0.02)
+        process.stdout.close()
+        (tmp_path / "lost").touch()
+        try:
+            status = process.wait(timeout=4)
+        finally:
+            process.kill()
+    assert status == expected_status
+    assert (tmp_path / "deployed").read_text() == (CANDIDATE if verified else PREVIOUS) + "\n"
+    assert (host / CHECK).read_text() == ("new" if verified else "old")
+    rolled_back = tmp_path / "rolled-back"
+    assert (rolled_back.read_text() if rolled_back.exists() else None) == (
+        None if verified else PREVIOUS + "\n"
+    )
