@@ -1,0 +1,313 @@
+package config
+
+import (
+	"errors"
+	"io/fs"
+	"maps"
+	"math"
+	"slices"
+	"strings"
+
+	"github.com/freQuensy23-coder/Tank/internal/buildinfo"
+	"github.com/freQuensy23-coder/Tank/internal/configtree"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
+)
+
+const (
+	FileNotFoundError fault.Kind = "FileNotFoundError"
+	OSError           fault.Kind = "OSError"
+	YAMLError         fault.Kind = "YAMLError"
+)
+
+type Generation struct {
+	settings      Settings
+	configVersion string
+	codeVersion   string
+	digest        string
+	captured      map[string][]byte
+	parsed        map[string]configtree.Mapping
+}
+
+type AgentSettings struct {
+	ModelID           string
+	ReasoningEffort   string
+	PromptVersion     string
+	MaxRunning        int
+	CompactionTokens  int
+	ScoutPrompt       string
+	SandboxImageLabel string
+	Raw               record.Record
+}
+
+func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
+	captured := make(map[string][]byte, len(files))
+	for name, content := range files {
+		clean, err := configName(name)
+		if err != nil {
+			return nil, err
+		}
+		captured[clean] = slices.Clone(content)
+	}
+	return newGeneration(s, captured, configVersion, codeVersion)
+}
+
+func newGeneration(s Settings, captured map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
+	g := &Generation{
+		settings:      s,
+		configVersion: configVersion,
+		codeVersion:   codeVersion,
+		digest:        configtree.Digest(captured),
+		captured:      captured,
+		parsed:        map[string]configtree.Mapping{},
+	}
+	if g.configVersion == "" {
+		g.configVersion = "dev." + g.digest
+	}
+	if g.codeVersion == "" {
+		g.codeVersion = buildinfo.CodeVersion()
+	}
+	for _, name := range slices.Sorted(maps.Keys(captured)) {
+		if isYAML(name) {
+			mapping, err := parseMapping(name, captured[name])
+			if err != nil {
+				return nil, err
+			}
+			g.parsed[name] = mapping
+		} else if strings.HasSuffix(name, ".json") {
+			if _, err := record.Decode(captured[name]); err != nil {
+				return nil, err
+			}
+		}
+	}
+	if err := g.applyConfigured(); err != nil {
+		return nil, err
+	}
+	return g, nil
+}
+
+func isYAML(name string) bool {
+	return strings.HasSuffix(name, ".yaml") || strings.HasSuffix(name, ".yml")
+}
+
+func parseMapping(name string, content []byte) (configtree.Mapping, error) {
+	value, err := configtree.SafeLoadOrdered(content)
+	if err != nil {
+		return nil, fault.Wrap(YAMLError, err, "%s: %s", name, err.Error())
+	}
+	mapping, ok := value.(configtree.Mapping)
+	if !ok {
+		return nil, fault.Value("Configuration must be a mapping: %s", name)
+	}
+	return mapping, nil
+}
+
+func (g *Generation) applyConfigured() error {
+	if g.Has("delivery.yaml") {
+		delivery, err := g.YAML("delivery")
+		if err != nil {
+			return err
+		}
+		for key, field := range map[string]*string{
+			"alerts_chat_id": &g.settings.TelegramAlertsChat,
+			"ops_chat_id":    &g.settings.TelegramOpsChat,
+		} {
+			if value := delivery[key]; value != nil && *field == "" {
+				*field = record.PyStr(value)
+			}
+		}
+	}
+	if g.settings.UserAgent == "" {
+		g.settings.UserAgent = DefaultUserAgent
+	}
+	if g.Has("sources.yaml") && g.settings.UserAgent == DefaultUserAgent {
+		sources, err := g.YAML("sources")
+		if err != nil {
+			return err
+		}
+		if contact := sources["contact_email"]; record.Truthy(contact) {
+			g.settings.UserAgent = "TankV0/1.0 (" + record.PyStr(contact) + ")"
+		}
+	}
+	return nil
+}
+
+func configName(relative string) (string, error) {
+	if strings.HasPrefix(relative, "/") || slices.Contains(strings.Split(relative, "/"), "..") {
+		return "", fault.Value("Configuration path must be relative to config_dir")
+	}
+	return cleanPath(relative), nil
+}
+
+func (g *Generation) Settings() Settings { return g.settings }
+
+func (g *Generation) ConfigVersion() string { return g.configVersion }
+
+func (g *Generation) CodeVersion() string { return g.codeVersion }
+
+func (g *Generation) Has(rel string) bool {
+	name, err := configName(rel)
+	if err != nil {
+		return false
+	}
+	_, ok := g.captured[name]
+	return ok
+}
+
+func missing(name string) error {
+	return fault.Wrap(FileNotFoundError, fs.ErrNotExist, "Configuration snapshot has no %s", name)
+}
+
+func (g *Generation) Bytes(rel string) ([]byte, error) {
+	name, err := configName(rel)
+	if err != nil {
+		return nil, err
+	}
+	content, ok := g.captured[name]
+	if !ok {
+		return nil, missing(name)
+	}
+	return append([]byte{}, content...), nil
+}
+
+func (g *Generation) Files(prefix string) []string {
+	var out []string
+	for name := range g.captured {
+		if strings.HasPrefix(name, prefix) {
+			out = append(out, name)
+		}
+	}
+	slices.Sort(out)
+	return out
+}
+
+func (g *Generation) mapping(name string) (configtree.Mapping, error) {
+	if !isYAML(name) {
+		name += ".yaml"
+	}
+	name, err := configName(name)
+	if err != nil {
+		return nil, err
+	}
+	mapping, ok := g.parsed[name]
+	if !ok {
+		return nil, missing(name)
+	}
+	return mapping, nil
+}
+
+func (g *Generation) YAML(name string) (record.Record, error) {
+	mapping, err := g.mapping(name)
+	if err != nil {
+		return nil, err
+	}
+	return plain(mapping).(record.Record), nil
+}
+
+func (g *Generation) YAMLOrdered(name string) (any, error) {
+	mapping, err := g.mapping(name)
+	if err != nil {
+		return nil, err
+	}
+	return ordered(mapping), nil
+}
+
+func (g *Generation) JSON(rel string) (any, error) {
+	content, err := g.Bytes(rel)
+	if err != nil {
+		return nil, err
+	}
+	return record.Decode(content)
+}
+
+func (g *Generation) Thresholds() record.Record {
+	thresholds, err := g.YAML("thresholds")
+	if err != nil {
+		return record.Record{}
+	}
+	return thresholds
+}
+
+func (g *Generation) Threshold(name string) (any, error) {
+	thresholds, err := g.YAML("thresholds")
+	if err != nil {
+		return nil, err
+	}
+	value, ok := thresholds[name]
+	if !ok {
+		return nil, fault.Value("Missing threshold: %s", name)
+	}
+	return value, nil
+}
+
+func (g *Generation) ThresholdFloat(name string, fallback float64) float64 {
+	if value, ok := record.Float(g.Thresholds(), name); ok {
+		return value
+	}
+	return fallback
+}
+
+func (g *Generation) ThresholdInt(name string, fallback int) int {
+	return integerOr(g.Thresholds(), name, fallback)
+}
+
+func integerOr(values record.Record, name string, fallback int) int {
+	if value, ok := record.Int(values, name); ok {
+		return int(value)
+	}
+	if value, ok := record.Float(values, name); ok && math.Abs(value) < math.MaxInt64 {
+		return int(value)
+	}
+	return fallback
+}
+
+func (g *Generation) Agent() (AgentSettings, error) {
+	name := "openma.yaml"
+	if g.Has("agent.yaml") {
+		name = "agent.yaml"
+	}
+	raw, err := g.YAML(name)
+	if err != nil {
+		return AgentSettings{}, err
+	}
+	const contextWindow, maxOutput, reserve = 256000, 32768, 4096
+	agent := AgentSettings{
+		ModelID:           record.Str(raw, "model_id"),
+		ReasoningEffort:   "medium",
+		PromptVersion:     record.Str(raw, "prompt_version"),
+		MaxRunning:        integerOr(raw, "max_running_sessions", 2),
+		CompactionTokens:  integerOr(raw, "context_window", contextWindow) - integerOr(raw, "max_output_tokens", maxOutput) - reserve,
+		ScoutPrompt:       record.Str(raw, "scout_prompt"),
+		SandboxImageLabel: record.Str(raw, "sandbox_image_label"),
+		Raw:               raw,
+	}
+	if effort, ok := raw["reasoning_effort"]; ok {
+		agent.ReasoningEffort = record.PyStr(effort)
+	}
+	if agent.ModelID == "" {
+		return AgentSettings{}, fault.Key("model_id")
+	}
+	return agent, nil
+}
+
+func (g *Generation) Provenance() record.Record {
+	return record.Record{"config_version": g.configVersion, "code_version": g.codeVersion}
+}
+
+func captureTree(root string) (map[string][]byte, error) {
+	captured, err := configtree.CaptureTree(root)
+	var pathError *fs.PathError
+	switch {
+	case err == nil:
+		return captured, nil
+	case errors.Is(err, fs.ErrNotExist):
+		return nil, fault.Value("No versioned inputs in %s", root)
+	case errors.As(err, &pathError):
+		return nil, fault.Wrap(OSError, err, "%s", err.Error())
+	}
+	return nil, fault.Wrap(fault.ValueError, err, "%s", err.Error())
+}
+
+func equalTrees(a, b map[string][]byte) bool {
+	return maps.EqualFunc(a, b, func(x, y []byte) bool { return string(x) == string(y) })
+}
