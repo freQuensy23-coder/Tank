@@ -1,4 +1,4 @@
-# Tank data guide — current subscription/Compose/DuckDuckGo baseline
+# Tank data guide — current subscription/Compose/Firecrawl baseline
 
 
 
@@ -1232,6 +1232,7 @@ Tank's messages and tool results are text: they never show record IDs. Tool argu
 import os
 import psycopg
 
+
 def q(sql, **params):
     with psycopg.connect(os.environ["TANK_DB_URL"]) as connection:
         return connection.execute(sql, params).fetchall()
@@ -1240,8 +1241,11 @@ def q(sql, **params):
 ## Source document by URL
 
 ```python
-q("""SELECT item_id, source_id, document->>'evidence_kind' AS kind, observed_at, title
-     FROM ingest.source_items WHERE url = %(url)s ORDER BY observed_at DESC""", url="https://…")
+q(
+    """SELECT item_id, source_id, document->>'evidence_kind' AS kind, observed_at, title
+     FROM ingest.source_items WHERE url = %(url)s ORDER BY observed_at DESC""",
+    url="https://…",
+)
 ```
 
 A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`). A document without a URL: `WHERE strpos(document->>'text', %(excerpt)s) > 0`.
@@ -1249,29 +1253,38 @@ A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 
 ## The current event
 
 ```python
-q("""SELECT e.event_id, e.statement, e.public_at, e.lifecycle
+q(
+    """SELECT e.event_id, e.statement, e.public_at, e.lifecycle
      FROM evt.events e
      JOIN evt.event_observations o ON o.event_id = e.event_id
      JOIN ingest.source_items i ON i.item_id = o.item_id
-     WHERE i.url = %(url)s""", url="<URL of the incoming source>")
+     WHERE i.url = %(url)s""",
+    url="<URL of the incoming source>",
+)
 ```
 
 ## Claims of an event
 
 ```python
-q("""SELECT claim_id, claim_type, quote, subject, predicate, object, state_claim, verified
-     FROM evt.claims WHERE document->>'event_id' = %(event_id)s ORDER BY claim_id""", event_id="EVT-…")
+q(
+    """SELECT claim_id, claim_type, quote, subject, predicate, object, state_claim, verified
+     FROM evt.claims WHERE document->>'event_id' = %(event_id)s ORDER BY claim_id""",
+    event_id="EVT-…",
+)
 ```
 
 Claims of the event that contains a source URL, without its event_id first:
 
 ```python
-q("""SELECT c.claim_id, c.quote, c.subject, c.predicate, c.object, c.state_claim, c.verified
+q(
+    """SELECT c.claim_id, c.quote, c.subject, c.predicate, c.object, c.state_claim, c.verified
      FROM evt.claims c
      WHERE c.document->>'event_id' IN (
        SELECT o.event_id FROM evt.event_observations o
        JOIN ingest.source_items i ON i.item_id = o.item_id WHERE i.url = %(url)s)
-     ORDER BY c.claim_id""", url="https://…")
+     ORDER BY c.claim_id""",
+    url="https://…",
+)
 ```
 
 Narrow to one claim with `AND strpos(c.quote, %(quote)s) > 0`. Claim IDs sort in creation order. After `merge_into`, the claims belong to the surviving event.
@@ -1279,11 +1292,14 @@ Narrow to one claim with `AND strpos(c.quote, %(quote)s) > 0`. Claim IDs sort in
 ## Events by statement, time or token
 
 ```python
-q("""SELECT event_id, statement, public_at, known_to_us_at, lifecycle, event_state
+q(
+    """SELECT event_id, statement, public_at, known_to_us_at, lifecycle, event_state
      FROM evt.events
      WHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')
        AND strpos(lower(statement), lower(%(words)s)) > 0
-     ORDER BY known_to_us_at DESC LIMIT 20""", words="LIBRA")
+     ORDER BY known_to_us_at DESC LIMIT 20""",
+    words="LIBRA",
+)
 ```
 
 By public time: `AND public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz`. By token: `AND document->'tokens_mentioned' @> jsonb_build_array(%(token_id)s::text)`. By entity: `AND document->'entities' @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))`. A merged event names its survivor in `merged_into`.
@@ -1291,30 +1307,46 @@ By public time: `AND public_at BETWEEN %(start)s::timestamptz AND %(end)s::times
 ## Watch conditions of an event
 
 ```python
-q("""SELECT cond_id, token_id, status, document->>'role' AS role, document->>'human_text' AS text,
+q(
+    """SELECT cond_id, token_id, status, document->>'role' AS role, document->>'human_text' AS text,
             document->'expr' AS expr, document->>'created_at' AS created_at
      FROM ana.watch_conditions WHERE event_id = %(event_id)s AND status = 'ARMED'
-     ORDER BY document->>'created_at'""", event_id="EVT-…")
+     ORDER BY document->>'created_at'""",
+    event_id="EVT-…",
+)
 ```
 
 ## Proposals by subject
 
 ```python
-q("""SELECT prp_id, hook, concept_name, document->>'duplicate_of' AS duplicate_of,
+q(
+    """SELECT prp_id, hook, concept_name, document->>'duplicate_of' AS duplicate_of,
             document->>'occurrences' AS occurrences, document->'evidence' AS evidence
      FROM scout.expansion_proposals
      WHERE human_action IS NULL AND strpos(lower(concept_name), lower(%(subject)s)) > 0
-     ORDER BY prp_id""", subject="…")
+     ORDER BY prp_id""",
+    subject="…",
+)
 ```
 
 ## Registry keys
 
 ```python
-q("SELECT token_id, symbol, document->>'project' FROM reg.tokens WHERE upper(symbol) = upper(%(ticker)s) OR lower(document->>'project') = lower(%(name)s)", ticker="UNI", name="Uniswap")
-q("""SELECT DISTINCT e.entity_id, e.name FROM reg.entities e
+q(
+    "SELECT token_id, symbol, document->>'project' FROM reg.tokens WHERE upper(symbol) = upper(%(ticker)s) OR lower(document->>'project') = lower(%(name)s)",
+    ticker="UNI",
+    name="Uniswap",
+)
+q(
+    """SELECT DISTINCT e.entity_id, e.name FROM reg.entities e
      LEFT JOIN reg.entity_aliases a ON a.entity_id = e.entity_id
-     WHERE lower(e.name) = lower(%(name)s) OR lower(a.alias) = lower(%(name)s)""", name="Uniswap Labs")
-q("SELECT instrument_id, venue, market_type, venue_symbol FROM reg.instruments WHERE token_id = %(token_id)s ORDER BY venue, market_type", token_id="bitcoin:BTC")
+     WHERE lower(e.name) = lower(%(name)s) OR lower(a.alias) = lower(%(name)s)""",
+    name="Uniswap Labs",
+)
+q(
+    "SELECT instrument_id, venue, market_type, venue_symbol FROM reg.instruments WHERE token_id = %(token_id)s ORDER BY venue, market_type",
+    token_id="bitcoin:BTC",
+)
 q("SELECT source_id, name FROM reg.sources ORDER BY source_id")
 ```
 
@@ -1333,13 +1365,25 @@ Two read-only databases:
 
 ```python
 import os, json, urllib.parse, httpx
+
 password = urllib.parse.urlsplit(os.environ["TANK_DB_URL"]).password
+
+
 def ch(query, **params):
-    r = httpx.post("http://clickhouse:8123/", params={"query": query + " FORMAT JSONEachRow", **{"param_" + k: v for k, v in params.items()}},
-                   headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": urllib.parse.unquote(password)}, timeout=130)
+    r = httpx.post(
+        "http://clickhouse:8123/",
+        params={"query": query + " FORMAT JSONEachRow", **{"param_" + k: v for k, v in params.items()}},
+        headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": urllib.parse.unquote(password)},
+        timeout=130,
+    )
     r.raise_for_status()
     return [json.loads(line) for line in r.text.splitlines()]
-bars = ch("SELECT minute_start, buy_qty, sell_qty FROM mkt.flow_bars_1m FINAL WHERE instrument_id = {i:String} AND minute_start >= now() - INTERVAL 1 HOUR ORDER BY minute_start", i="binance:spot:BTCUSDT")
+
+
+bars = ch(
+    "SELECT minute_start, buy_qty, sell_qty FROM mkt.flow_bars_1m FINAL WHERE instrument_id = {i:String} AND minute_start >= now() - INTERVAL 1 HOUR ORDER BY minute_start",
+    i="binance:spot:BTCUSDT",
+)
 ```
 
 Connect only through the injected read-only `TANK_DB_URL`; never print that URL. PostgreSQL access is read-only as `tank_agent`. Its `search_path` covers every Tank schema (`reg, ingest, evt, mkt, ana, out, ops, scout, qa, public`), so `FROM claims` reads `evt.claims`; schema-qualified names work as well. The following examples perform reads; results from own scripts inform analysis and are not card numbers. Facts still require quotes stored through Tank tools.
@@ -1348,13 +1392,17 @@ Connect only through the injected read-only `TANK_DB_URL`; never print that URL.
 import os
 import psycopg
 import pandas as pd
+
 with psycopg.connect(os.environ["TANK_DB_URL"]) as connection:
-    recent = pd.read_sql_query("SELECT item_id,source_id,observed_at FROM ingest.source_items ORDER BY observed_at DESC LIMIT 20", connection)
+    recent = pd.read_sql_query(
+        "SELECT item_id,source_id,observed_at FROM ingest.source_items ORDER BY observed_at DESC LIMIT 20",
+        connection,
+    )
 ```
 
 Tank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded relevance, routing scores and `ops.llm_usage` provenance instead of calling a substitute classifier. Analyst/scout models use the Codex subscription gateway. There is no automatic model/provider fallback; replay only reuses an exact saved request. Historical Jev rows remain historical evidence, and the current 0.5 cutoffs are uncalibrated for Decision-1.
 
-DuckDuckGo search needs **no API key** and costs zero. Use Tank's custom `web_search(query)` for facts: it stores titles, URLs and snippets as durable evidence. It uses pinned `ddgs==9.16.0`, exact DuckDuckGo backend only, 10 results, declared source User-Agent, at least 2 seconds between requests, and retry delays 5/15/45 seconds for the specified rate-limit/block/timeout failures. Its audited transport permits one `POST https://html.duckduckgo.com/html/` per attempt, does not follow redirects and does not load ambient proxies/credentials. It prevents DDGS metasearch fallback; a generic `DDGS().text(backend="duckduckgo")` is not a safe substitute because the library can substitute engines internally. Empty/failure results return explicit errors, never a paid or alternate-engine search. Search has no credential secret.
+Use Tank's custom `web_search(query)` for facts: it searches through Firecrawl and stores titles, URLs and snippets as durable evidence. A query has at most 500 characters and returns up to 10 results. Requests start at least 12 seconds apart; rate limits, timeouts, connection failures and server errors are retried after 5, 15 and 45 seconds. A refused key or exhausted credits fail at once with an explicit error; no other search engine is used. Every search spends Firecrawl credits. The Firecrawl key belongs to the service and is not in this sandbox.
 
 Etherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ["ETHERSCAN_API_KEY"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.
 

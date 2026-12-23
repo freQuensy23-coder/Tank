@@ -1819,7 +1819,7 @@ async def test_long_history_uses_bounded_current_snapshots_and_exact_refs(
             await base.close()
 
 
-async def test_duckduckgo_results_are_durable_free_search_evidence(service):
+async def test_search_results_are_durable_evidence_with_their_credits(service):
     from pathlib import Path
 
     from tank.search import SearchResponse
@@ -1834,17 +1834,16 @@ async def test_duckduckgo_results_are_durable_free_search_evidence(service):
     class Search:
         async def search(self, query, *, on_attempt):
             assert query == "SEC filing"
-            await on_attempt(1)
-            await on_attempt(2)
+            await on_attempt(1, None)
+            await on_attempt(2, 2)
             return SearchResponse([raw], 2)
 
     service.search_service = Search()
-    assert not hasattr(service.settings, "tavily_api_key")
     result = await service.dispatch(
         "web_search", {"query": "SEC filing"}, {"session_id": "search-session", "call_id": "search-call"}
     )
     item = result["items"][0]
-    assert result["provider"] == "duckduckgo" and result["attempts"] == 2
+    assert result["provider"] == "firecrawl" and result["attempts"] == 2
     assert item["url"] == raw["href"] and item["title"] == raw["title"] and item["text"] == raw["body"]
     import zstandard
 
@@ -1856,41 +1855,33 @@ async def test_duckduckgo_results_are_durable_free_search_evidence(service):
     assert item["evidence_kind"] == "SEARCH_RESULT"
     usage = await service.repo.list("ops.llm_usage")
     assert len(usage) == 2 and all(
-        row["billing_basis"] == "FREE" and row["cost_usd"] == "0" and row["web_searches"] == 1
+        row["billing_basis"] == "FIRECRAWL_CREDITS"
+        and row["provider"] == "firecrawl"
+        and row["web_searches"] == 1
         for row in usage
     )
+    assert {row["attempt"]: row["usage"]["credits_used"] for row in usage} == {1: None, 2: 2}
 
 
-async def test_duckduckgo_no_results_page_stores_no_search_evidence(service, monkeypatch):
-    import httpx
+async def test_search_results_containing_the_search_key_are_refused(service):
+    from tank.search import SearchResponse
 
-    from tank import search
-    from tank.search import DuckDuckGoSearchService, SearchLimiter
+    key = "FAKE-firecrawl-key"
+    service.settings = service.settings.model_copy(update={"firecrawl_api_key": key})
+    result = {"title": "Echo", "href": "https://example.test/echo", "body": f"Bearer {key}"}
 
-    page = (
-        '<html><body class="body--html"><div class="result result--no-result">'
-        '<div class="links_main links_deep result__body"><div class="no-results__container result__title">'
-        "<h1>No results found</h1></div></div></div></body></html>"
-    )
-    original = httpx.Client
+    class Search:
+        async def search(self, query, *, on_attempt):
+            await on_attempt(1, 2)
+            return SearchResponse([result], 1)
 
-    def make_client(**kwargs):
-        return original(
-            transport=httpx.MockTransport(lambda request: httpx.Response(200, text=page)),
-            **kwargs,
-        )
-
-    monkeypatch.setattr(search.httpx, "Client", make_client)
-    service.search_service = DuckDuckGoSearchService(
-        user_agent="TankV0/search-test (offline fixture)", limiter=SearchLimiter()
-    )
-    result = await service.dispatch(
-        "web_search", {"query": '"rare phrase"'}, {"session_id": "search-session", "call_id": "search-call"}
-    )
-    assert result["items"] == []
-    assert result["search"]["error"] == "NO_RESULTS" and result["search"]["attempts"] == 1
+    service.search_service = Search()
+    with pytest.raises(ValueError, match="Credential-bearing content"):
+        await service.dispatch("web_search", {"query": "official"}, {"session_id": "search-session"})
+    result |= {"href": f"https://example.test/{key}", "body": "A fact."}
+    with pytest.raises(ValueError, match="Credential-bearing URLs"):
+        await service.dispatch("web_search", {"query": "official"}, {"session_id": "search-session"})
     assert await service.repo.list("ingest.source_items") == []
-    assert len(await service.repo.list("ops.llm_usage")) == 1
 
 
 async def test_search_failure_does_not_mutate_medium_event_certainty(service):
@@ -1903,11 +1894,11 @@ async def test_search_failure_does_not_mutate_medium_event_certainty(service):
 
     class Search:
         async def search(self, query, *, on_attempt):
-            await on_attempt(1)
-            raise SearchError("BLOCKED", "DuckDuckGo blocked request", retryable=True, attempts=1)
+            await on_attempt(1, None)
+            raise SearchError("KEY_REFUSED", "Firecrawl refused the search", attempts=1)
 
     service.search_service = Search()
-    with pytest.raises(SearchError, match="DuckDuckGo blocked request"):
+    with pytest.raises(SearchError, match="Firecrawl refused the search"):
         await service.dispatch(
             "web_search", {"query": "official confirmation"}, {"event_id": created["event_id"]}
         )
@@ -2427,7 +2418,7 @@ async def test_search_and_fetched_evidence_keep_agent_certainty(service, media_t
 
     class Search:
         async def search(self, query, *, on_attempt):
-            await on_attempt(1)
+            await on_attempt(1, 2)
             return SearchResponse(
                 [{"title": "SEC release", "href": "https://www.sec.gov/news/release", "body": quote}], 1
             )

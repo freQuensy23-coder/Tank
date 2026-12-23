@@ -1,28 +1,24 @@
-"""Credential-free DuckDuckGo search, isolated from DDGS's metasearch fallback.
-
-The DDGS private hooks below are deliberately tied to 9.16.0. See docs/SEARCH.md
-before upgrading: accepting ``backend='duckduckgo'`` alone is not a safety boundary.
-"""
+"""Firecrawl web search, the same provider Hermes uses. See docs/SEARCH.md."""
 
 import asyncio
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from importlib.metadata import version
 from typing import Any
 
 import httpx
-from ddgs.ddgs import DDGS
-from ddgs.engines.duckduckgo import Duckduckgo
-from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
-from ddgs.results import TextResult
 
-DDGS_VERSION = "9.16.0"
-SEARCH_URL = "https://html.duckduckgo.com/html/"
+PROVIDER = "firecrawl"
+SEARCH_URL = "https://api.firecrawl.dev/v2/search"
+MAX_RESULTS = 10
+SERVER_TIMEOUT_S = 30
+CLIENT_TIMEOUT_S = 35
+REQUEST_SPACING_S = 12
 RETRY_DELAYS = (5, 15, 45)
 FAILURE_CATEGORIES = {
     "RATE_LIMIT": "SOURCE_RATE_LIMITED",
-    "BLOCKED": "SOURCE_ACCESS_DENIED",
+    "KEY_REFUSED": "SOURCE_ACCESS_DENIED",
+    "CREDITS_EXHAUSTED": "SOURCE_ACCESS_DENIED",
     "TIMEOUT": "SOURCE_TIMEOUT",
     "HTTP_ERROR": "SOURCE_HTTP",
     "REQUEST_FAILED": "SOURCE_TRANSPORT",
@@ -43,7 +39,7 @@ class SearchError(Exception):
 
     def as_dict(self) -> dict[str, Any]:
         return {
-            "provider": "duckduckgo",
+            "provider": PROVIDER,
             "error": self.code,
             "message": str(self),
             "attempts": self.attempts,
@@ -54,16 +50,26 @@ class SearchError(Exception):
 
 
 @dataclass(frozen=True)
+class SearchPage:
+    """One successful answer; ``credits_used`` is None when Firecrawl did not report it."""
+
+    results: list[dict[str, Any]]
+    credits_used: int | None
+
+
+@dataclass(frozen=True)
 class SearchResponse:
     results: list[dict[str, Any]]
     attempts: int
 
 
-class SearchLimiter:
-    """One in-flight request and >=2 seconds between actual request starts.
+type AttemptCallback = Callable[[int, int | None], Awaitable[None]]
 
-    This object belongs to the process, not a config generation. The lock stays
-    held until a cancelled thread finishes, so cancellation cannot orphan requests.
+
+class SearchLimiter:
+    """One in-flight request and a minimum time between actual request starts.
+
+    This object belongs to the process, not a config generation.
     """
 
     def __init__(
@@ -76,180 +82,131 @@ class SearchLimiter:
         self._lock = asyncio.Lock()
         self._last_started: float | None = None
 
-    def mark_started(self) -> None:
-
-        self._last_started = self.clock()
-
-    async def run(self, attempt: Callable[[], list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    async def run(self, attempt: Callable[[], Awaitable[SearchPage]]) -> SearchPage:
         async with self._lock:
             if self._last_started is not None:
-                while (remaining := 2 - (self.clock() - self._last_started)) > 0:
+                while (remaining := REQUEST_SPACING_S - (self.clock() - self._last_started)) > 0:
                     await self.sleep(remaining)
-            task = asyncio.create_task(asyncio.to_thread(attempt))
-            try:
-                return await asyncio.shield(task)
-            except asyncio.CancelledError:
-                while not task.done():
-                    try:
-                        await asyncio.shield(task)
-                    except asyncio.CancelledError:
-                        continue
-                    except Exception:
-                        break
-                if task.done() and not task.cancelled():
-                    task.exception()
-                raise
+            self._last_started = self.clock()
+            return await attempt()
 
 
 _PROCESS_LIMITER = SearchLimiter()
 
 
-class _DuckDuckGoHTTP:
-    """Only this exact DDG endpoint; no redirects, ambient proxies or hidden retries."""
-
-    def __init__(self, client: httpx.Client, mark_started: Callable[[], None]):
-        self.client, self.mark_started = client, mark_started
-        self.requests = 0
-        self.error: SearchError | None = None
-
-    def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
-        try:
-            if method != "POST" or url != SEARCH_URL or self.requests:
-                raise SearchError("POLICY", "Unexpected DuckDuckGo request; search stopped")
-            self.requests += 1
-            self.mark_started()
-            response = self.client.request(method, url, **kwargs)
-            if response.status_code == 429:
-                raise SearchError("RATE_LIMIT", "DuckDuckGo rate limited the search", retryable=True)
-            if response.status_code in {202, 401, 403, 418, 503} or 300 <= response.status_code < 400:
-                raise SearchError("BLOCKED", "DuckDuckGo blocked the search", retryable=True)
-            if response.status_code != 200:
-                raise SearchError("HTTP_ERROR", f"DuckDuckGo returned HTTP {response.status_code}")
-            lowered = response.text.lower()
-            if any(
-                marker in lowered
-                for marker in (
-                    "anomaly-modal",
-                    "challenge-form",
-                    "bots use duckduckgo too",
-                    "unfortunately, bots",
-                    "verify you are human",
-                    'id="captcha"',
-                )
-            ):
-                raise SearchError("BLOCKED", "DuckDuckGo returned a challenge", retryable=True)
-            return response
-        except httpx.TimeoutException as exc:
-            self.error = SearchError("TIMEOUT", "DuckDuckGo search timed out", retryable=True)
-            raise self.error from exc
-        except httpx.RequestError as exc:
-            self.error = SearchError("REQUEST_FAILED", "DuckDuckGo search request failed")
-            raise self.error from exc
-        except SearchError as exc:
-            self.error = exc
-            raise
+def _status_error(status: int) -> SearchError | None:
+    if status == 200:
+        return None
+    if status == 402:
+        return SearchError("CREDITS_EXHAUSTED", "Firecrawl credits are exhausted (HTTP 402)")
+    if status in {401, 403}:
+        return SearchError("KEY_REFUSED", f"Firecrawl refused the search (HTTP {status})")
+    if status == 408:
+        return SearchError("TIMEOUT", "Firecrawl search timed out (HTTP 408)", retryable=True)
+    if status == 429:
+        return SearchError("RATE_LIMIT", "Firecrawl rate limited the search (HTTP 429)", retryable=True)
+    return SearchError("HTTP_ERROR", f"Firecrawl returned HTTP {status}", retryable=status >= 500)
 
 
-class _DuckDuckGoEngine(Duckduckgo):
-    def __init__(self, transport: _DuckDuckGoHTTP):
-
-        self.http_client = transport
-        self.results = []
-
-    def post_extract_results(self, results: list[TextResult]) -> list[TextResult]:
-        """Drop the linkless "No results found" block DuckDuckGo renders as a result body."""
-        return [result for result in super().post_extract_results(results) if result.href.strip()]
-
-
-class _DuckDuckGoOnly(DDGS):
-    def __init__(self, engine: _DuckDuckGoEngine):
-
-        self._timeout = 20
-        self.engine = engine
-
-    def _get_engines(self, category: str, backend: str) -> list[_DuckDuckGoEngine]:
-        if category != "text" or backend != "duckduckgo":
-            raise SearchError("POLICY", "Only DuckDuckGo text search is allowed")
-
-        return [self.engine]
-
-
-def _search_sync(query: str, user_agent: str, mark_started: Callable[[], None]) -> list[dict[str, Any]]:
-    if version("ddgs") != DDGS_VERSION:
-        raise SearchError("VERSION", "DuckDuckGo adapter requires ddgs 9.16.0")
-    with httpx.Client(
-        timeout=20,
-        follow_redirects=False,
-        trust_env=False,
-        headers={"User-Agent": user_agent},
-    ) as client:
-        transport = _DuckDuckGoHTTP(client, mark_started)
-        search = _DuckDuckGoOnly(_DuckDuckGoEngine(transport))
-        try:
-            results = search.text(query, backend="duckduckgo", max_results=10)
-            if transport.error is not None:
-                raise transport.error
-            return results
-        except DDGSException as exc:
-            if transport.error is not None:
-                raise transport.error from exc
-            raise
+def _parse(response: httpx.Response) -> SearchPage:
+    malformed = SearchError("SEARCH_FAILED", "Firecrawl returned an unreadable search answer")
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise malformed from exc
+    if not isinstance(payload, dict) or payload.get("success") is not True:
+        raise malformed
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        raise malformed
+    rows = data.get("web") or []
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise malformed
+    credits_used = payload.get("creditsUsed")
+    return SearchPage(
+        results=[
+            {
+                "title": str(row.get("title") or ""),
+                "href": str(row["url"]).strip(),
+                "body": str(row.get("description") or ""),
+            }
+            for row in rows
+            if str(row.get("url") or "").strip()
+        ][:MAX_RESULTS],
+        credits_used=credits_used if type(credits_used) is int else None,
+    )
 
 
-def _classify(exc: Exception) -> SearchError:
-    if isinstance(exc, SearchError):
-        return exc
-    if isinstance(exc, (TimeoutException, httpx.TimeoutException, TimeoutError)):
-        return SearchError("TIMEOUT", "DuckDuckGo search timed out", retryable=True)
-    if isinstance(exc, RatelimitException):
-        return SearchError("RATE_LIMIT", "DuckDuckGo rate limited the search", retryable=True)
-    if isinstance(exc, DDGSException) and str(exc) == "No results found.":
-        return SearchError("NO_RESULTS", "DuckDuckGo returned no search results")
-    return SearchError("SEARCH_FAILED", "DuckDuckGo search failed")
-
-
-class DuckDuckGoSearchService:
+class FirecrawlSearchService:
     def __init__(
         self,
         *,
+        api_key: str | None,
         user_agent: str,
         limiter: SearchLimiter | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
-        attempt: Callable[[str, str, Callable[[], None]], list[dict[str, Any]]] | None = None,
+        transport: httpx.AsyncBaseTransport | None = None,
     ):
-        if not user_agent.strip():
-            raise ValueError("DuckDuckGo search requires a declared User-Agent")
-        self.user_agent, self.limiter = user_agent, limiter or _PROCESS_LIMITER
-        self.sleep, self._attempt = sleep, attempt or _search_sync
+        self._api_key, self.user_agent = (api_key or "").strip(), user_agent
+        self.limiter = limiter or _PROCESS_LIMITER
+        self.sleep, self._transport = sleep, transport
 
-    async def search(
-        self, query: str, *, on_attempt: Callable[[int], Awaitable[None]] | None = None
-    ) -> SearchResponse:
+    async def _request(self, query: str) -> SearchPage:
+        try:
+            async with (
+                asyncio.timeout(CLIENT_TIMEOUT_S),
+                httpx.AsyncClient(
+                    timeout=CLIENT_TIMEOUT_S,
+                    follow_redirects=False,
+                    trust_env=False,
+                    transport=self._transport,
+                ) as client,
+            ):
+                response = await client.post(
+                    SEARCH_URL,
+                    headers={"Authorization": f"Bearer {self._api_key}", "User-Agent": self.user_agent},
+                    json={"query": query, "limit": MAX_RESULTS, "timeout": SERVER_TIMEOUT_S * 1000},
+                )
+        except (TimeoutError, httpx.TimeoutException) as exc:
+            raise SearchError("TIMEOUT", "Firecrawl search timed out", retryable=True) from exc
+        except httpx.RequestError as exc:
+            raise SearchError("REQUEST_FAILED", "Firecrawl search request failed", retryable=True) from exc
+        if error := _status_error(response.status_code):
+            raise error
+        return _parse(response)
+
+    async def search(self, query: str, *, on_attempt: AttemptCallback | None = None) -> SearchResponse:
+        """Search once, retrying only transient failures; ``on_attempt`` gets the attempt and its credits."""
         if not isinstance(query, str) or not query.strip():
             raise ValueError("Search query must not be empty")
-        for attempt_number in range(1, 5):
-            error = None
+        if not self._api_key:
+            raise SearchError("NOT_CONFIGURED", "FIRECRAWL_API_KEY is not set; web search is unavailable")
+        for attempt_number in range(1, len(RETRY_DELAYS) + 2):
             launched = False
+            error: SearchError | None = None
+            page = SearchPage([], None)
 
-            def run_attempt() -> list[dict[str, Any]]:
+            async def attempt() -> SearchPage:
                 nonlocal launched
                 launched = True
-                return self._attempt(query, self.user_agent, self.limiter.mark_started)
+                return await self._request(query)
 
             try:
-                results = await self.limiter.run(run_attempt)
+                page = await self.limiter.run(attempt)
             except asyncio.CancelledError:
                 if launched and on_attempt is not None:
-                    await on_attempt(attempt_number)
+                    await on_attempt(attempt_number, None)
                 raise
-            except Exception as exc:
-                error = _classify(exc)
-                error.attempts = attempt_number
+            except SearchError as exc:
+                error = exc
             if on_attempt is not None:
-                await on_attempt(attempt_number)
+                await on_attempt(attempt_number, page.credits_used)
+            if error is None and not page.results:
+                error = SearchError("NO_RESULTS", "Firecrawl returned no search results")
             if error is None:
-                return SearchResponse(results=results, attempts=attempt_number)
-            if not error.retryable or attempt_number == 4:
+                return SearchResponse(results=page.results, attempts=attempt_number)
+            error.attempts = attempt_number
+            if not error.retryable or attempt_number > len(RETRY_DELAYS):
                 raise error
             await self.sleep(RETRY_DELAYS[attempt_number - 1])
         raise AssertionError("unreachable")

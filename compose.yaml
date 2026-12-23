@@ -87,6 +87,7 @@ services:
       ETHERSCAN_API_KEY: ${ETHERSCAN_API_KEY:?}
       CODEX_GATEWAY_KEY: ${CODEX_GATEWAY_KEY:?}
       APIFY_API_TOKEN: ${APIFY_API_TOKEN:?}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:?}
     volumes:
     - tank-data:/data
     - sealed-replay-evidence:/data/replay/evidence

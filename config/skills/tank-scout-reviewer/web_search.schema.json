@@ -3,7 +3,8 @@
   "additionalProperties": false,
   "properties": {
     "query": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 500
     }
   },
   "required": [

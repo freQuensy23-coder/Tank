@@ -843,7 +843,7 @@ Tools, all executed by the `sessions` module; writes are validated and logged:
 | `get_event(event_id?)` | Reads the current event, or another | Claims, quotes, stages, sources, assessment |
 | `get_registry(token_id?, entity_id?, name?)` | Registry and dependency map; `name` is resolved by V3 | Identity, aliases, official accounts and sources; with `name`, the identities it resolved to (`UNRESOLVED:<name>` outside the registry) |
 | `get_token_facts(token_id)` | Stored fundamentals | Fees and revenue, supply and unlocks, venues and markets |
-| `web_search(query)` | DuckDuckGo text search through the `ddgs` library (02 §9): 10 results, DuckDuckGo only; results stored as evidence. A search that still fails after its retries is a failed call, classified like a failed `fetch_page`: `SOURCE_RATE_LIMITED`, `SOURCE_ACCESS_DENIED` (block or challenge), `SOURCE_TIMEOUT`, `SOURCE_HTTP`, `SOURCE_TRANSPORT`. An empty result page is a completed call without items | Titles, URLs and snippets |
+| `web_search(query)` | Firecrawl search (02 §9): up to 10 results for a query of at most 500 characters; results stored as evidence. A search that still fails after its retries is a failed call, classified like a failed `fetch_page`: `SOURCE_RATE_LIMITED`, `SOURCE_ACCESS_DENIED` (refused key or exhausted credits), `SOURCE_TIMEOUT`, `SOURCE_HTTP`, `SOURCE_TRANSPORT`. An empty result list is a completed call without items | Titles, URLs and snippets |
 | `fetch_page(url)` | HTTPS GET (20 s total, ≤ 2 MB). Follows up to 5 redirects; every hop must be HTTPS and pass the evidence URL checks, and a hop to an exchange host goes through tank-capture as an `HTTP_FETCH` with `redirects: manual`, so tank-capture returns a redirect with its `location` instead of following it. Headers per hop, including capture hops, follow 02 §3 (browser User-Agent `evidence_user_agent`, contact User-Agent for hosts that require it); TLS is the shared source client's. The final page is stored as evidence under its final URL. Failures are classified: `SOURCE_ACCESS_DENIED` (401/403), `SOURCE_RATE_LIMITED` (429 with `Retry-After`, also when tank-capture fails a hop as `RATE_LIMITED` with `retry_after`), `SOURCE_TIMEOUT` (the shared deadline, including a capture hop, or a capture `REQUEST_BUDGET_EXHAUSTED`/`EXPIRED`/unanswered request), `SOURCE_REDIRECT` (more than 5 redirects), `SOURCE_HTTP` (other status), `SOURCE_TRANSPORT` | Readable text and final URL |
 | `record_event(extraction)` | Entity resolution (V3); writes the event, its ORIGIN observation and the claims as the agent gives them | The recorded claims |
 | `add_observation(item_id?, link, claims)` | Entity resolution (V3); state machine §3.6 | New stage, contradictions |
@@ -923,7 +923,7 @@ Claim rules. They are written in the skill and followed by the agent; the tools 
 
 A second agent, `tank-scout-reviewer`, reviews scout proposals (§10) in one session per proposal, with `web_search`, `search_tank_items` and `record_review`, and the same full built-in sandbox toolset and unrestricted internet as the analyst; record IDs come from read-only SQL.
 
-Load and cost (estimate). `gpt-6.1-sol` runs on the operator's ChatGPT subscription: its tokens carry no per-token charge (on the API the same load would cost ≈ $16 a day at $2 per million input tokens, $0.10 cached, $10 output). Web search goes to DuckDuckGo at no charge (≈ 135 searches a day). The paid calls are Decision-1, whose cost Azure does not report, and the Apify runs that read X (one every 120 s, billed per run; 02 §3.7):
+Load and cost (estimate). `gpt-6.1-sol` runs on the operator's ChatGPT subscription: its tokens carry no per-token charge (on the API the same load would cost ≈ $16 a day at $2 per million input tokens, $0.10 cached, $10 output). Web search spends Firecrawl credits: ≈ 135 searches a day at 2 credits each ≈ 270 credits a day, ≈ 8,100 a month. The paid calls are Decision-1, whose cost Azure does not report, and the Apify runs that read X (one every 120 s, billed per run; 02 §3.7):
 
 | Work | Per day | Per unit: input / cached / output tokens; web searches | Paid calls/day |
 |---|---|---|---|
@@ -1845,7 +1845,7 @@ Every number the rules use, with its basis. A number without a basis is not used
 | | Reasoning effort of `tank-event-analyst` | Medium until calibrated | Calibrated: the lowest effort at which the agent passes V0-B, V0-C and V0-D within the speed limits of 01 §9 |
 | | Sandbox | litebox microVM per session (environment `tank-analysis`); internet unrestricted; PostgreSQL and ClickHouse read-only as `tank_agent` | Operator's decision |
 | | Statement timeout and connection limit of `tank_agent` | Set at V0-G | Calibrated: agent queries never push the service past the speed limits of 01 §9 |
-| | Web search | DuckDuckGo through `ddgs` 9.16.0; ≥ 2 s between searches; retries after 5, 15 and 45 s | No key, no cost (01 D9); DuckDuckGo publishes no rate limit, so searches are spaced and retried |
+| | Web search | Firecrawl `/v2/search`, 10 results; ≥ 12 s between searches; retries after 5, 15 and 45 s | 2 credits a search (01 D9); the free plan allows 10 searches a minute |
 | Routing | Window; cutoff | 3 d; 0.5 (uncalibrated midpoint) until set at V0-B | 01 FR-E-02; calibrated: precision and recall both ≥ 0.90 (01 V0-B, §3.1) |
 
 ---
@@ -1873,6 +1873,7 @@ Values the operator provides at installation, kept outside the repository. Every
 | ChatGPT sign-in for `gpt-6.1-sol` (the operator's subscription) | `auth.json` written by `codex login` on the operator's computer, copied once into the `tank` volume `codex-auth`; `codex_gateway` keeps it refreshed |
 | Internal key between OpenMA's Model Card and `codex_gateway` | `.env` `CODEX_GATEWAY_KEY` |
 | OpenMA root and auth secrets; OpenMA API key | `.env` `OMA_ROOT_SECRET`, `OMA_AUTH_SECRET` and `OMA_API_KEY` |
+| Firecrawl key of `web_search` | `.env` `FIRECRAWL_API_KEY`; never passed to the sandboxes |
 | Azure Foundry key of Decision-1; optionally the resource origin and the deployment name | `.env` `TANK_FOUNDRY_API_KEY`; `TANK_FOUNDRY_ENDPOINT`, `TANK_FOUNDRY_DEPLOYMENT` (defaults in `.env.example`); never passed to the sandboxes |
 | OpenRouter API key (the agents' own scripts in the sandbox) | `.env` `OPENROUTER_API_KEY`; environment `tank-analysis` (`OPENROUTER_API_KEY`) |
 | Etherscan API key | `.env` `ETHERSCAN_API_KEY`; environment `tank-analysis` (`ETHERSCAN_API_KEY`) |

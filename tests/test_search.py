@@ -1,45 +1,24 @@
-"""Offline search contract, including the actual pinned DDGS engine/parser."""
+"""Offline contract of the Firecrawl web search."""
 
 import asyncio
 import json
-import threading
-from importlib.metadata import version
 from itertools import pairwise
 
 import httpx
 import pytest
-from ddgs.ddgs import ENGINES
-from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
 from test_agents import seed_session, settings
 
 from tank import search
 from tank.agents.sessions import SessionService
 from tank.event_tools import EventToolService
-from tank.search import DuckDuckGoSearchService, SearchError, SearchLimiter
+from tank.search import FirecrawlSearchService, SearchError, SearchLimiter
 from tank.settings import Settings
 from tank.storage import MemoryRepository
 
+KEY = "FAKE-firecrawl-key"
 USER_AGENT = "TankV0/search-test (offline fixture)"
+ROW = {"title": "Official announcement", "url": "https://example.test/official", "description": "A fact."}
 RESULT = {"title": "Official announcement", "href": "https://example.test/official", "body": "A fact."}
-
-
-DDG_HTML = """<!doctype html><html><body>
-<div class="result__body"><h2><a href="https://example.test/official">Official announcement</a></h2>
-<a class="result__snippet" href="https://example.test/official">A fact.</a></div>
-<div class="result__body"><h2>Advertisement</h2>
-<a href="https://duckduckgo.com/y.js?ad=1">Ad text</a></div>
-</body></html>"""
-
-
-DDG_NO_RESULTS_HTML = """<!doctype html><html><body class="body--html">
-<div id="links" class="results">
-<div class="result results_links results_links_deep web-result result--no-result">
-<div class="links_main links_deep result__body">
-<div class="no-results__container result__title"><span class='no-results'>
-<div class="no-results__message"><h1>No results found for <strong>&quot;rare phrase&quot;</strong></h1>
-<p><strong>Suggestions</strong>:<ul><li>Check spelling</li></ul></p></div>
-</span></div><div class="clear"></div></div></div>
-</div></body></html>"""
 
 
 class Time:
@@ -56,226 +35,181 @@ class Time:
         await asyncio.sleep(0)
 
 
-def service(attempt):
+def answer(*rows, credits=2):
+    return httpx.Response(200, json={"success": True, "data": {"web": list(rows)}, "creditsUsed": credits})
+
+
+def service(respond, *, api_key=KEY):
     timer = Time()
-    limiter = SearchLimiter(clock=timer.clock, sleep=timer.sleep)
-    return DuckDuckGoSearchService(
-        user_agent=USER_AGENT, limiter=limiter, sleep=timer.sleep, attempt=attempt
+    return FirecrawlSearchService(
+        api_key=api_key,
+        user_agent=USER_AGENT,
+        limiter=SearchLimiter(clock=timer.clock, sleep=timer.sleep),
+        sleep=timer.sleep,
+        transport=httpx.MockTransport(respond),
     ), timer
 
 
-def install_http(monkeypatch, respond):
-    original = httpx.Client
-
-    def make_client(**kwargs):
-        return original(transport=httpx.MockTransport(respond), **kwargs)
-
-    monkeypatch.setattr(search.httpx, "Client", make_client)
-
-
-async def test_pinned_engine_payload_parser_and_unmodified_result(monkeypatch):
-    assert version("ddgs") == "9.16.0"
-    requests = []
-    calls = []
-    original_text = search.DDGS.text
-
-    def text(instance, query, **kwargs):
-        calls.append((query, kwargs))
-        return original_text(instance, query, **kwargs)
-
-    monkeypatch.setattr(search.DDGS, "text", text)
-
-    monkeypatch.setenv("DDGS_PROXY", "http://forbidden.test:1")
-    monkeypatch.setenv("HTTPS_PROXY", "http://forbidden.test:1")
-
-    def respond(request):
-        requests.append(request)
-        assert request.url == search.SEARCH_URL
-        assert request.method == "POST"
-        assert request.headers["User-Agent"] == USER_AGENT
-        assert b"q=official+announcement" in request.content
-        return httpx.Response(200, text=DDG_HTML)
-
-    install_http(monkeypatch, respond)
-
-    class Forbidden:
-        def __init__(self, *args, **kwargs):
-            pytest.fail("An alternate engine was instantiated")
-
-    monkeypatch.setitem(ENGINES, "text", {"forbidden": Forbidden})
-    adapter, _ = service(search._search_sync)
-    result = await adapter.search("official announcement")
-    assert result.results == [RESULT]
-    assert result.attempts == 1
-    assert len(requests) == 1
-    assert calls == [("official announcement", {"backend": "duckduckgo", "max_results": 10})]
-
-
-@pytest.mark.parametrize(
-    "status,html,code",
-    [
-        (429, "Too many requests", "RATE_LIMIT"),
-        (403, "Forbidden", "BLOCKED"),
-        (202, "Challenge", "BLOCKED"),
-        (200, '<form id="challenge-form">Challenge</form>', "BLOCKED"),
-        (302, "Redirect to another host", "BLOCKED"),
-    ],
-)
-async def test_real_ddgs_preserves_block_and_retry_contract(monkeypatch, status, html, code):
-    requests = []
-
-    def respond(request):
-        requests.append(request)
-        return httpx.Response(status, text=html, headers={"Location": "https://forbidden.test"})
-
-    install_http(monkeypatch, respond)
-    adapter, timer = service(search._search_sync)
+def recorder():
     accounted = []
 
-    async def account(number):
-        accounted.append(number)
+    async def account(number, credits_used):
+        accounted.append((number, credits_used))
 
-    with pytest.raises(SearchError) as failure:
-        await adapter.search("official", on_attempt=account)
-    assert failure.value.code == code
-    assert failure.value.attempts == 4
-    assert failure.value.as_dict()["certainty"] == "MEDIUM"
-    assert failure.value.as_dict()["verification"] == "UNCONFIRMED"
-    assert accounted == [1, 2, 3, 4]
-    assert timer.delays == [5, 15, 45]
-    assert len(requests) == 4
-    assert all(str(request.url) == search.SEARCH_URL for request in requests)
+    return accounted, account
 
 
-@pytest.mark.parametrize("exception", [TimeoutException("timed out"), RatelimitException("limit")])
-async def test_typed_library_timeout_and_ratelimit_retry_exactly(exception):
-    starts = []
+async def test_search_sends_one_authorized_request_and_maps_results(monkeypatch):
+    monkeypatch.setenv("HTTPS_PROXY", "http://forbidden.test:1")
+    requests = []
 
-    def attempt(query, user_agent, mark):
-        mark()
-        starts.append(timer.now)
-        raise exception
+    def respond(request):
+        requests.append(request)
+        return answer(ROW, {"title": "No link", "url": " "}, {"url": "https://example.test/bare"})
 
-    adapter, timer = service(attempt)
-    with pytest.raises(SearchError) as failure:
-        await adapter.search("a fact")
-    assert starts == [0, 5, 20, 65]
-    assert timer.delays == [5, 15, 45]
-    assert failure.value.attempts == 4
+    adapter, _ = service(respond)
+    accounted, account = recorder()
+    found = await adapter.search("official announcement", on_attempt=account)
+    assert found.results == [RESULT, {"title": "", "href": "https://example.test/bare", "body": ""}]
+    assert found.attempts == 1 and accounted == [(1, 2)]
+    (request,) = requests
+    assert (request.method, str(request.url)) == ("POST", "https://api.firecrawl.dev/v2/search")
+    assert request.headers["Authorization"] == f"Bearer {KEY}"
+    assert request.headers["User-Agent"] == USER_AGENT
+    assert json.loads(request.content) == {"query": "official announcement", "limit": 10, "timeout": 30000}
 
 
-async def test_actual_http_timeout_preserved_without_hidden_retry(monkeypatch):
+@pytest.mark.parametrize(
+    "reply,code",
+    [
+        (httpx.Response(429), "RATE_LIMIT"),
+        (httpx.Response(408), "TIMEOUT"),
+        (httpx.Response(503), "HTTP_ERROR"),
+        (httpx.ReadTimeout("slow"), "TIMEOUT"),
+        (httpx.ConnectError("down"), "REQUEST_FAILED"),
+    ],
+)
+async def test_transient_failures_retry_after_5_15_45_seconds(reply, code):
     starts = []
 
     def respond(request):
         starts.append(timer.now)
-        raise httpx.ReadTimeout("timeout", request=request)
+        if isinstance(reply, Exception):
+            raise reply
+        return httpx.Response(reply.status_code)
 
-    install_http(monkeypatch, respond)
-    adapter, timer = service(search._search_sync)
+    adapter, timer = service(respond)
+    accounted, account = recorder()
     with pytest.raises(SearchError) as failure:
-        await adapter.search("official")
-    assert failure.value.code == "TIMEOUT"
-    assert starts == [0, 5, 20, 65]
+        await adapter.search("official", on_attempt=account)
+    assert failure.value.code == code and failure.value.attempts == 4
+    assert starts == [0, 12, 27, 72]
+    assert accounted == [(1, None), (2, None), (3, None), (4, None)]
+    assert failure.value.as_dict()["verification"] == "UNCONFIRMED"
 
 
 @pytest.mark.parametrize(
-    "exception,code",
+    "reply,code",
     [
-        (DDGSException("No results found."), "NO_RESULTS"),
-        (RuntimeError("do not expose internals"), "SEARCH_FAILED"),
-        (SearchError("POLICY", "Unexpected request"), "POLICY"),
+        (httpx.Response(402, json={"error": f"Insufficient credits for {KEY}"}), "CREDITS_EXHAUSTED"),
+        (httpx.Response(401), "KEY_REFUSED"),
+        (httpx.Response(403), "KEY_REFUSED"),
+        (httpx.Response(400), "HTTP_ERROR"),
+        (httpx.Response(302, headers={"Location": "https://forbidden.test"}), "HTTP_ERROR"),
+        (httpx.Response(200, text="<html>"), "SEARCH_FAILED"),
+        (httpx.Response(200, json={"success": False, "data": {"web": [ROW]}}), "SEARCH_FAILED"),
+        (httpx.Response(200, json={"success": True, "data": [ROW]}), "SEARCH_FAILED"),
+        (httpx.Response(200, json={"success": True, "data": {"web": ["row"]}}), "SEARCH_FAILED"),
     ],
 )
-async def test_nonretryable_errors_return_once(exception, code):
-    def attempt(query, user_agent, mark):
-        mark()
-        raise exception
-
-    adapter, timer = service(attempt)
+async def test_permanent_failures_return_once_without_leaking_the_key(reply, code):
+    requests = []
+    adapter, timer = service(lambda request: requests.append(request) or reply)
     with pytest.raises(SearchError) as failure:
         await adapter.search("a fact")
-    assert failure.value.code == code
-    assert failure.value.attempts == 1
-    assert timer.delays == []
-    assert "do not expose internals" not in str(failure.value)
+    assert failure.value.code == code and failure.value.attempts == 1
+    assert len(requests) == 1 and timer.delays == []
+    assert KEY not in str(failure.value) and "a fact" not in str(failure.value)
 
 
-async def test_default_limiter_is_shared_across_generations_and_concurrent_calls(monkeypatch):
+async def test_search_recovers_after_a_transient_failure():
+    replies = [httpx.Response(429), answer(ROW)]
+    adapter, _ = service(lambda request: replies.pop(0))
+    accounted, account = recorder()
+    found = await adapter.search("official", on_attempt=account)
+    assert found.results == [RESULT] and found.attempts == 2
+    assert accounted == [(1, None), (2, 2)]
+
+
+async def test_missing_key_and_empty_query_make_no_request():
+    accounted, account = recorder()
+    adapter, _ = service(lambda request: pytest.fail("Request sent"), api_key=None)
+    with pytest.raises(SearchError) as failure:
+        await adapter.search("official", on_attempt=account)
+    assert failure.value.code == "NOT_CONFIGURED" and accounted == []
+    adapter, _ = service(lambda request: pytest.fail("Request sent"))
+    with pytest.raises(ValueError):
+        await adapter.search(" ")
+
+
+async def test_process_limiter_spaces_concurrent_searches_of_all_generations(monkeypatch):
     timer = Time()
     limiter = SearchLimiter(clock=timer.clock, sleep=timer.sleep)
     monkeypatch.setattr(search, "_PROCESS_LIMITER", limiter)
     starts = []
 
-    def attempt(query, user_agent, mark):
-        mark()
+    def respond(request):
         starts.append(timer.now)
-        return [dict(RESULT)]
+        return answer(ROW)
 
-    generations = [DuckDuckGoSearchService(user_agent=USER_AGENT, attempt=attempt) for _ in range(3)]
-    assert all(generation.limiter is limiter for generation in generations)
+    generations = [
+        FirecrawlSearchService(api_key=KEY, user_agent=USER_AGENT, transport=httpx.MockTransport(respond))
+        for _ in range(3)
+    ]
     await asyncio.gather(*(generation.search("official") for generation in generations))
-    assert starts == [0, 2, 4]
-    assert timer.delays == [2, 2]
+    assert starts == [0, 12, 24]
 
 
-async def test_retries_and_other_queries_share_the_same_limiter():
+async def test_retries_and_other_searches_share_the_limiter():
     starts = []
-    tries = {}
+    failed = []
 
-    def attempt(query, user_agent, mark):
-        mark()
-        starts.append((query, timer.now))
-        tries[query] = tries.get(query, 0) + 1
-        if query == "retry" and tries[query] == 1:
-            raise TimeoutException("timeout")
-        return [dict(RESULT)]
+    def respond(request):
+        starts.append(timer.now)
+        if json.loads(request.content)["query"] == "retry" and not failed:
+            failed.append(True)
+            return httpx.Response(429)
+        return answer(ROW)
 
-    adapter, timer = service(attempt)
+    adapter, timer = service(respond)
     await asyncio.gather(adapter.search("retry"), adapter.search("other"))
     assert len(starts) == 3
-    assert all(b[1] - a[1] >= 2 for a, b in pairwise(starts))
+    assert all(later - earlier >= 12 for earlier, later in pairwise(starts))
 
 
-async def test_blocking_search_does_not_block_ingestion_and_cancel_drains_worker():
-    entered, release = threading.Event(), threading.Event()
-    accounted = []
+async def test_cancelled_request_is_counted_and_frees_the_slot():
+    entered = asyncio.Event()
 
-    def attempt(query, user_agent, mark):
-        mark()
-        entered.set()
-        assert release.wait(5)
-        return [dict(RESULT)]
+    async def respond(request):
+        if json.loads(request.content)["query"] == "slow":
+            entered.set()
+            await asyncio.Event().wait()
+        return answer(ROW)
 
-    async def account(number):
-        accounted.append(number)
-
-    adapter, _ = service(attempt)
-    task = asyncio.create_task(adapter.search("official", on_attempt=account))
-    try:
-        await asyncio.wait_for(asyncio.to_thread(entered.wait, 2), timeout=3)
-
-        ticks = []
-        await asyncio.wait_for(asyncio.sleep(0), timeout=0.2)
-        ticks.append("ingestion ran")
-        task.cancel()
-        await asyncio.sleep(0)
-        assert not task.done()
-        assert ticks == ["ingestion ran"]
-    finally:
-        release.set()
+    adapter, _ = service(respond)
+    accounted, account = recorder()
+    task = asyncio.create_task(adapter.search("slow", on_attempt=account))
+    await asyncio.wait_for(entered.wait(), 2)
+    task.cancel()
     with pytest.raises(asyncio.CancelledError):
         await task
-    assert accounted == [1]
+    assert accounted == [(1, None)]
+    assert (await adapter.search("next")).results == [RESULT]
 
 
-async def test_cancel_before_request_does_not_charge_attempt():
-    adapter, _ = service(lambda *args: pytest.fail("Cancelled request executed"))
-    accounted = []
-
-    async def account(number):
-        accounted.append(number)
-
+async def test_cancel_before_the_request_counts_no_attempt():
+    adapter, _ = service(lambda request: pytest.fail("Cancelled request sent"))
+    accounted, account = recorder()
     async with adapter.limiter._lock:
         task = asyncio.create_task(adapter.search("official", on_attempt=account))
         await asyncio.sleep(0)
@@ -285,84 +219,24 @@ async def test_cancel_before_request_does_not_charge_attempt():
     assert accounted == []
 
 
-def test_transport_rejects_other_engines_redirect_target_and_second_request():
-    requests = []
-    with httpx.Client(
-        transport=httpx.MockTransport(
-            lambda request: requests.append(request) or httpx.Response(200, text=DDG_HTML)
-        )
-    ) as client:
-        for url in ("https://www.google.com/search", "https://html.duckduckgo.com.evil.test/html/"):
-            transport = search._DuckDuckGoHTTP(client, lambda: None)
-            with pytest.raises(SearchError, match="Unexpected"):
-                transport.request("POST", url)
-        transport = search._DuckDuckGoHTTP(client, lambda: None)
-        transport.request("POST", search.SEARCH_URL)
-        with pytest.raises(SearchError, match="Unexpected"):
-            transport.request("POST", search.SEARCH_URL)
-    assert len(requests) == 1
-
-
-def test_version_drift_fails_closed(monkeypatch):
-    monkeypatch.setattr(search, "version", lambda name: "9.17.0")
-    with pytest.raises(SearchError) as failure:
-        search._search_sync("official", USER_AGENT, lambda: None)
-    assert failure.value.code == "VERSION"
-
-
-async def test_no_key_needed_and_invalid_query_does_not_make_request():
-    adapter, _ = service(lambda *args: pytest.fail("Invalid query executed"))
-    with pytest.raises(ValueError):
-        await adapter.search(" ")
-    with pytest.raises(ValueError):
-        DuckDuckGoSearchService(user_agent="")
-
-
-async def test_no_results_page_is_an_explicit_error_not_an_empty_result(monkeypatch):
-    requests = []
-
-    def respond(request):
-        requests.append(request)
-        return httpx.Response(200, text=DDG_NO_RESULTS_HTML)
-
-    install_http(monkeypatch, respond)
-    adapter, timer = service(search._search_sync)
-    with pytest.raises(SearchError) as failure:
-        await adapter.search('"rare phrase"')
-    assert failure.value.code == "NO_RESULTS"
-    assert failure.value.attempts == 1
-    assert failure.value.as_dict()["verification"] == "UNCONFIRMED"
-    assert timer.delays == []
-    assert len(requests) == 1
-
-
-async def test_linkless_result_bodies_are_dropped_beside_real_results(monkeypatch):
-    page = DDG_HTML.replace("</body>", DDG_NO_RESULTS_HTML.split('<body class="body--html">')[1])
-
-    install_http(monkeypatch, lambda request: httpx.Response(200, text=page))
-    adapter, _ = service(search._search_sync)
-    result = await adapter.search("official announcement")
-    assert result.results == [RESULT]
-
-
 @pytest.mark.parametrize(
-    "answer,attempts,status,category",
+    "reply,attempts,status,category",
     [
         (httpx.Response(429), 4, "ERROR", "SOURCE_RATE_LIMITED"),
-        (httpx.Response(403), 4, "ERROR", "SOURCE_ACCESS_DENIED"),
+        (httpx.Response(402), 1, "ERROR", "SOURCE_ACCESS_DENIED"),
         (httpx.ReadTimeout("slow"), 4, "ERROR", "SOURCE_TIMEOUT"),
-        (httpx.Response(500), 1, "ERROR", "SOURCE_HTTP"),
-        (httpx.ConnectError("down"), 1, "ERROR", "SOURCE_TRANSPORT"),
-        (httpx.Response(200, text=DDG_NO_RESULTS_HTML), 1, "DONE", None),
+        (httpx.Response(500), 4, "ERROR", "SOURCE_HTTP"),
+        (httpx.ConnectError("down"), 4, "ERROR", "SOURCE_TRANSPORT"),
+        (httpx.Response(200, json={"success": True, "data": {}}), 1, "DONE", None),
     ],
 )
 async def test_only_a_failed_search_is_stored_and_answered_as_a_failed_call(
-    monkeypatch, tmp_path, answer, attempts, status, category
+    tmp_path, reply, attempts, status, category
 ):
     def respond(request):
-        if isinstance(answer, Exception):
-            raise answer
-        return httpx.Response(answer.status_code, text=answer.text)
+        if isinstance(reply, Exception):
+            raise reply
+        return httpx.Response(reply.status_code, content=reply.content)
 
     posts = []
 
@@ -370,12 +244,9 @@ async def test_only_a_failed_search_is_stored_and_answered_as_a_failed_call(
         posts.append(json.loads(request.content)["events"][0])
         return httpx.Response(200, json={"data": [{"id": "ack"}]})
 
-    install_http(monkeypatch, respond)
     repo, (options, _) = MemoryRepository(), settings()
     await seed_session(repo)
-    tools = EventToolService(
-        repo, Settings(data_dir=tmp_path), None, None, search=service(search._search_sync)[0]
-    )
+    tools = EventToolService(repo, Settings(data_dir=tmp_path), None, None, search=service(respond)[0])
     async with httpx.AsyncClient(transport=httpx.MockTransport(openma)) as http:
         await SessionService(repo, options, tools.dispatch, http=http).process_event(
             "ses_1",
