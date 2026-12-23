@@ -191,6 +191,23 @@ describe("SessionExecutionHost", () => {
     expect(persistence.settle).not.toHaveBeenCalled();
   });
 
+  it("excludes only its running attempts from the next claim", async () => {
+    const persistence = store();
+    const host = new SessionExecutionHost({
+      store: persistence,
+      scope: { workspaceId: "workspace_01", sessionId: "session_01" },
+      ownerId: "owner_01",
+      clock: { now: () => new Date(now) },
+      ids: { nextAttemptId: () => "attempt_02" },
+      timers: manualTimers().timers,
+    });
+
+    await host.runOne(async () => { await host.runOne(async () => undefined); });
+    await host.runOne(async () => undefined);
+    expect(persistence.claim.mock.calls.map(([input]) => input.excludeAttemptIds))
+      .toEqual([[], ["attempt_01"], []]);
+  });
+
   it("publishes renewed fence generations to side-effect adapters before the next call", async () => {
     const timers = manualTimers();
     const renewedFence = { ...fence(), expiresAt: "2026-09-04T00:01:10.000Z" };

@@ -26,8 +26,13 @@ const stubs = {
   croner: 'export class Cron {}',
   standardwebhooks: 'export class Webhook {}',
   fflate: 'export const zipSync = () => new Uint8Array();',
+  '@open-managed-agents/sql-client': 'export const withDbBoundary = (_, work) => work(); export const emitDbBoundaryLog = () => {};',
+  '@open-managed-agents/sql-client/db-errors': `export const withDbBoundary = (_, work) => work();
+    export const annotateDbBoundary = () => {}; export class CasConflict extends Error {}
+    export const isCasConflict = error => error instanceof CasConflict;`,
 };
 registerHooks({resolve(specifier, context, nextResolve) {
+  if (specifier === 'effect') return {url: new URL('./worker-effects.mjs', import.meta.url).href, shortCircuit: true};
   if (Object.hasOwn(stubs, specifier)) return {url: 'data:text/javascript,' + encodeURIComponent(stubs[specifier]), shortCircuit: true};
   if (specifier.startsWith('@open-managed-agents/')) {
     const name = specifier.split('/').slice(0, 2).join('/'), found = workspacePackages.get(name);
@@ -41,11 +46,14 @@ const load = path => import(new URL(path, openmaSource));
 const { NodeRetainedLifecycle } = await load('packages/control-plane-node/src/lib/tank-retained/node-lifecycle.ts');
 const { executableImageIdentity, stableDigest } = await load('packages/control-plane-node/src/lib/tank-retained/runtime-identity.ts');
 const { DefaultNodeManagedSessionRunner } = await load('packages/control-plane-node/src/lib/node-managed-session-runner.ts');
+const { NodeSessionExecutionWorker } = await load('packages/control-plane-node/src/lib/node-session-execution-worker.ts');
 const { ApplicationBackedNodeManagedSessionRuntimeEngine, DefaultNodeManagedSessionRuntimeDriver } = await load('packages/control-plane-node/src/lib/node-managed-session-runtime.ts');
 const { LiteBoxSandbox } = await load('packages/sandbox-adapter-litebox/src/litebox.ts');
 const { SqlRuntimeOrphanPort, SqlRuntimeResourceFencePort, ensureRuntimeResourceFenceSchema } = await load('packages/runtime-resource-fence-sql/src/index.ts');
 const { SqlSessionEventStore } = await load('packages/session-event-store-sql/src/index.ts');
 const { SqlSessionRuntimeHistorySource } = await load('packages/session-runtime-sql/src/history.ts');
+const { SqlSessionExecutionStore, ensureSessionExecutionClaimLockSchema } = await load('packages/session-runtime-sql/src/coordination.ts');
+const { loadSessionContinuationSnapshot } = await load('packages/session-runtime-sql/src/continuation.ts');
 const { SqlSessionRuntimeProjectionPersistence } = await load('packages/managed-agents-adapters-sql/src/session-runtime-projection-sql-persistence.ts');
 const { SessionRuntimeHistoryApplicationService } = await load('packages/managed-agents-application/src/session-execution/history-application.ts');
 const { SessionRuntimeProjectionApplicationService } = await load('packages/managed-agents-application/src/session-execution/application.ts');
@@ -157,24 +165,27 @@ function boxHost() {
   return host;
 }
 
-async function world(t) {
+async function world(t, created = Date.parse('2026-11-01T00:00:00.000Z')) {
   const root = await mkdtemp(join(tmpdir(), 'tank-session-continues-'));
   const db = new DatabaseSync(':memory:'), sql = sqlite(db), migrations = join(openmaRoot, 'apps/main-node/migrations-sqlite');
   for (const name of readdirSync(migrations).filter(name => name.endsWith('.sql')).sort())
     for (const statement of readFileSync(join(migrations, name), 'utf8').split('--> statement-breakpoint')) if (statement.trim()) db.exec(statement);
   await ensureRuntimeResourceFenceSchema(sql);
+  await ensureSessionExecutionClaimLockSchema(sql);
   const requests = [];
   const model = createServer((request, response) => {
     let body = '';
-    request.on('data', chunk => { body += chunk; }).on('end', () => {
+    request.on('data', chunk => { body += chunk; }).on('end', async () => {
       const received = JSON.parse(body), last = received.messages.at(-1).content.map(part => part.text).join('');
       requests.push(received);
+      state.freeze('model');
+      await state.answering;
       response.end(JSON.stringify(last.startsWith('sh: ') ? {run: last.slice(4)} : {text: 'answer to ' + last}));
     });
   });
   await new Promise(resolve => model.listen(0, '127.0.0.1', resolve));
   t.after(async () => { model.close(); db.close(); await rm(root, {recursive: true, force: true}); });
-  const created = Date.parse('2026-11-01T00:00:00.000Z'), iso = new Date(created).toISOString();
+  const iso = new Date(created).toISOString();
   const session = {id: sessionId, agent: {id: 'agent_A', description: null, mcpServers: [], model: {id: 'model_A'}, multiagent: null, name: 'Agent',
     skills: [], system: 'You are the trading agent.', tools: [], version: 1}, archivedAt: null, budget: null, createdAt: iso, environmentId,
     metadata: {}, outcomeEvaluations: [], resources: [], stats: {}, status: 'idle', title: null, updatedAt: iso, usage: {}, vaultIds: []};
@@ -184,6 +195,7 @@ async function world(t) {
     environment: {id: environmentId, archivedAt: null, config: {type: 'self_hosted'}, createdAt: iso, description: null, metadata: {}, name: 'tank', updatedAt: iso}};
   state.now = () => new Date(Date.now() + state.elapsedMs);
   state.tick = () => new Date(created + (++state.turn) * 1000);
+  state.freeze = step => { if (state.freezeIn === step) { state.freezeIn = null; state.elapsedMs += 31000; } };
   state.image = async marker => sandboxImage(join(root, 'image-' + marker), marker);
   state.publication = () => JSON.parse(db.prepare('SELECT publication_json FROM runtime_resource_fences WHERE scope_key = ?').get(scopeKey).publication_json).workspaceCandidate;
   state.publish = candidate => db.prepare('UPDATE runtime_resource_fences SET publication_json = ? WHERE scope_key = ?').run(JSON.stringify({outputCandidate: null, workspaceCandidate: candidate}), scopeKey);
@@ -198,7 +210,7 @@ async function world(t) {
   return state;
 }
 
-function node(state, rootfsPath) {
+function node(state, rootfsPath, maxConcurrent = 1) {
   const {sql, host} = state, ownerId = 'node_' + randomUUID();
   const executionCurrent = async fence => {
     const row = await sql.prepare(`SELECT 1 AS present FROM managed_session_executions WHERE workspace_id = ? AND id = ? AND session_id = ? AND state = 'running'
@@ -246,9 +258,9 @@ function node(state, rootfsPath) {
     clock: {now: state.tick},
     ids: {nextEventId: () => 'sevt_' + randomUUID()},
   });
-  const history = new SqlSessionRuntimeHistorySource(sql), projection = new SqlSessionRuntimeProjectionPersistence(sql), events = new SqlSessionEventStore(sql, {executionOutbox: true});
+  const history = new SqlSessionRuntimeHistorySource(sql), projection = new SqlSessionRuntimeProjectionPersistence(sql, {now: state.now}), events = new SqlSessionEventStore(sql, {executionOutbox: true});
   const driver = new DefaultNodeManagedSessionRuntimeDriver({
-    engine: new ApplicationBackedNodeManagedSessionRuntimeEngine({runner,
+    engine: new ApplicationBackedNodeManagedSessionRuntimeEngine({runner, continuationSnapshot: input => loadSessionContinuationSnapshot(sql, input),
       historyFor: workspace => new SessionRuntimeHistoryApplicationService({workspaceId: workspace, source: history})}),
     realtime: new MemorySessionRealtimeHub(),
     projectionFor: workspace => new SessionRuntimeProjectionApplicationService({workspaceId: workspace, persistence: projection}),
@@ -265,10 +277,18 @@ function node(state, rootfsPath) {
     const current = await projection.findCurrent({workspaceId, sessionId});
     await driver.accept({workspaceId, sessionId, session: current.session, environment: state.environment, events: [event],
       executionFence: {executionId: event.id, workspaceId, sessionId, attemptId, ownerId, generation: Number(claimed.generation), expiresAt: new Date(now + 30000).toISOString()}});
-    await sql.prepare(`UPDATE managed_session_executions SET state = 'succeeded', settled_at_ms = ?, revision = revision + 1 WHERE workspace_id = ? AND id = ?`)
+    await sql.prepare(`UPDATE managed_session_executions SET state = 'completed', settled_at_ms = ?, revision = revision + 1 WHERE workspace_id = ? AND id = ?`)
       .bind(state.now().getTime(), workspaceId, event.id).run();
     return state.requests.at(-1);
   };
+  const store = new SqlSessionExecutionStore(sql, {serializeSessionClaims: true, callbackContinuations: true}), claim = store.claim.bind(store);
+  store.claim = async input => { const claimed = await claim(input); state.freeze('claim'); return claimed; };
+  const worker = new NodeSessionExecutionWorker({coordinator: store, ownerId, maxConcurrent, clock: {now: state.now}, ids: {nextAttemptId: () => 'attempt_' + randomUUID()},
+    context: {find: async () => ({session: (await projection.findCurrent({workspaceId, sessionId})).session, environment: state.environment})},
+    runtime: {
+      run: ({executionId, fence, ...input}) => driver.accept({...input, executionFence: fence}),
+      cancel: async input => { driver.cancel(input); runner.cancel(input); },
+    }});
   const send = async text => {
     const current = await projection.findCurrent({workspaceId, sessionId}), processedAt = state.tick().toISOString();
     const event = {id: 'sevt_user_' + state.turn, type: 'user.message', content: [{type: 'text', text}], processedAt};
@@ -277,7 +297,7 @@ function node(state, rootfsPath) {
     assert.equal(appended.type, 'appended');
     return event;
   };
-  return {send, execute, turn: async text => execute(await send(text))};
+  return {send, execute, worker, turn: async text => execute(await send(text))};
 }
 
 const restart = (state, rootfsPath) => { state.elapsedMs += 31000; state.host.dieInCreate = null; return node(state, rootfsPath); };
@@ -359,3 +379,37 @@ for (const [name, damage] of [
     await continues(state, restart(state, await state.image('v2')), {gone: old});
   });
 }
+
+const execution = (state, id) => ({...state.db.prepare('SELECT state, generation FROM managed_session_executions WHERE id = ?').get(id)});
+
+for (const [name, step] of [['before the turn started', 'claim'], ['while the model was answering', 'model']]) {
+  test(`a turn whose lease ran out ${name} is finished by the same process`, async t => {
+    const state = await world(t, Date.now()), {send, worker} = node(state, await state.image('v1'));
+    state.freezeIn = step;
+    const {id} = await send('sh: printf %s alpha > /workspace/plan');
+    await send('sh: cat /workspace/plan');
+    await worker.waitForIdle();
+    assert.deepEqual(state.messages(), [['user.message', 'sh: printf %s alpha > /workspace/plan'], ['user.message', 'sh: cat /workspace/plan'],
+      ['agent.message', ''], ['agent.message', 'alpha']]);
+    assert.deepEqual(execution(state, id), {state: 'completed', generation: 2});
+  });
+}
+
+test('a turn whose lease ran out is not started again while it is still running', async t => {
+  const state = await world(t, Date.now()), {send, worker} = node(state, await state.image('v1'), 2);
+  const {promise, resolve: answer} = Promise.withResolvers();
+  t.after(answer);
+  state.answering = promise;
+  state.freezeIn = 'model';
+  const {id} = await send('what was the plan?');
+  await send('sh: cat /workspace/plan');
+  await worker.poll();
+  await t.waitFor(() => assert.equal(state.requests.length, 1));
+  await worker.poll();
+  assert.deepEqual(execution(state, id), {state: 'running', generation: 1});
+  assert.equal(state.requests.length, 1);
+  answer();
+  await worker.waitForIdle();
+  assert.deepEqual(execution(state, id), {state: 'completed', generation: 2});
+  assert.equal(state.requests.length, 3);
+});

@@ -54,6 +54,7 @@ function asError(error: unknown): Error {
  * authority after the store rejects the fence.
  */
 export class SessionExecutionHost {
+  readonly #liveAttemptIds = new Set<string>();
   readonly #leaseTtlMs: number;
   readonly #heartbeatIntervalMs: number;
 
@@ -75,12 +76,18 @@ export class SessionExecutionHost {
       ...this.dependencies.scope,
       ownerId: this.dependencies.ownerId,
       attemptId: this.dependencies.ids.nextAttemptId(),
+      excludeAttemptIds: [...this.#liveAttemptIds],
       claimedAt: this.dependencies.clock.now().toISOString(),
       leaseTtlMs: this.#leaseTtlMs,
     });
     if (claimed.type === "empty") return { type: "empty" };
     this.dependencies.onFenceChanged?.(claimed.fence);
-    return this.#runClaimed(claimed, run);
+    this.#liveAttemptIds.add(claimed.fence.attemptId);
+    try {
+      return await this.#runClaimed(claimed, run);
+    } finally {
+      this.#liveAttemptIds.delete(claimed.fence.attemptId);
+    }
   }
 
   async #runClaimed(

@@ -119,6 +119,53 @@ test('lost native execution finalization abandons only current resource and allo
   assert.equal(s.nativeHandles.length,2);
 });
 
+for(const [name,lose,rebuilt] of [
+  ['its lease',(s,ctx)=>{ctx.executionFence.current=false;},false],
+  ['its lease while starting',(s,ctx)=>{ctx.executionFence.current=false;},true],
+  ['the sandbox lease',s=>{[...s.rows.values()][0].active=false;},false],
+])test(`a turn takes over the sandbox an earlier turn left active when it lost ${name}`,async()=>{
+  const s=fixture(),manager=s.lifecycle(),sandbox=s.sandbox(),ctx=s.context(sandbox);
+  await manager.bind(ctx);await sandbox.exec('write','FAKE_FIRST');
+  lose(s,ctx);
+  await assert.rejects(manager.idle(ctx));
+  const next=s.context(rebuilt?s.sandbox():sandbox);
+  await manager.bind(next);
+  assert.equal(JSON.parse((await next.sandbox.exec('read','FAKE_SECOND')).stdout).workspace,'persisted');
+  await manager.idle(next);
+  assert.equal(s.disks.size,1);assert.equal([...s.disks.values()][0].running,false);
+});
+
+test('a repeated sandbox start takes over the lease a failed start could not release',async()=>{
+  const s=fixture(),manager=s.lifecycle(),ctx=s.context(s.sandbox()),{publish,release}=s.fences;
+  s.fences.publish=s.fences.release=async()=>{throw Error('database unavailable');};
+  await manager.bind(ctx);await assert.rejects(ctx.sandbox.exec('write','FAKE_FIRST'),/database unavailable/);
+  Object.assign(s.fences,{publish,release});
+  const retry={...ctx,sandbox:s.sandbox()};
+  await manager.bind(retry);assert.equal((await retry.sandbox.exec('write','FAKE_SECOND')).stdout,'FAKE_SECOND');
+  await manager.idle(retry);assert.equal(s.disks.size,1);assert.equal([...s.disks.values()][0].running,false);
+});
+
+test('a late call of a cancelled sandbox preparation does not keep the sandbox lease from the next turn',async()=>{
+  const s=fixture(),manager=s.lifecycle(),ctx=s.context(s.sandbox());
+  await manager.bind(ctx);await ctx.sandbox.exec('write','FAKE_FIRST');
+  ctx.executionFence.current=false;
+  await assert.rejects(ctx.sandbox.box.stop());ctx.sandbox.box=undefined;
+  await assert.rejects(ctx.sandbox.exec('write','FAKE_LATE'));
+  const next=s.context(s.sandbox());
+  await manager.bind(next);
+  assert.equal(JSON.parse((await next.sandbox.exec('read','FAKE_SECOND')).stdout).workspace,'persisted');
+  await manager.idle(next);assert.equal(s.disks.size,1);assert.equal([...s.disks.values()][0].running,false);
+});
+
+test('lost execution releases the lease of a sandbox start that fails while it is abandoned',async()=>{
+  const s=fixture(),manager=s.lifecycle(),ctx=s.context(s.sandbox()),{release}=s.fences,{promise,reject}=Promise.withResolvers();
+  const creating=new Promise(resolve=>{s.provider.create=()=>{resolve();return promise;};});
+  s.fences.release=async()=>{s.fences.release=release;throw Error('release unavailable');};
+  await manager.bind(ctx);const started=assert.rejects(ctx.sandbox.exec('write','FAKE_FIRST'),/release unavailable/);
+  await creating;const abandoned=manager.abandon(ctx);reject(Error('start aborted'));
+  await started;await abandoned;assert.equal([...s.rows.values()][0].active,false);
+});
+
 test('lost execution stops heartbeat even when release acknowledgement fails',async()=>{
   const s=fixture(),manager=s.lifecycle({leaseTtlMs:300}),sandbox=s.sandbox(),ctx=s.context(sandbox);
   await manager.bind(ctx);await sandbox.exec('write','FAKE_FIRST');
