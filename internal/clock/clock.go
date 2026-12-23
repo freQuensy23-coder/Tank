@@ -2,6 +2,7 @@ package clock
 
 import (
 	"context"
+	"math/rand/v2"
 	"time"
 )
 
@@ -18,30 +19,37 @@ type IDGen interface {
 
 type System struct{}
 
-func (System) Now() time.Time
-func (System) Mono() time.Duration
-func (System) Sleep(ctx context.Context, d time.Duration) error
-func (System) Jitter(low, high time.Duration) time.Duration
+var processStart = time.Now()
 
-type SystemIDs struct{ Clock Clock }
+func (System) Now() time.Time {
+	return micros(time.Now())
+}
 
-func (g SystemIDs) NewID(prefix string) string
+func (System) Mono() time.Duration {
+	return time.Since(processStart)
+}
 
-func NewIDAt(prefix string, at time.Time, entropy [10]byte) (string, error)
+func (System) Sleep(ctx context.Context, d time.Duration) error {
+	if err := ctx.Err(); err != nil || d <= 0 {
+		return err
+	}
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
 
-type Fake struct{ state *fakeState }
+func (System) Jitter(low, high time.Duration) time.Duration {
+	if high <= low {
+		return low
+	}
+	return low + rand.N(high-low+1)
+}
 
-type fakeState struct{}
-
-func NewFake(at time.Time) *Fake
-func (f *Fake) Now() time.Time
-func (f *Fake) Mono() time.Duration
-func (f *Fake) Sleep(ctx context.Context, d time.Duration) error
-func (f *Fake) Jitter(low, high time.Duration) time.Duration
-func (f *Fake) Set(at time.Time)
-func (f *Fake) Advance(d time.Duration)
-
-type SeqIDs struct{ state *fakeState }
-
-func NewSeqIDs() *SeqIDs
-func (s *SeqIDs) NewID(prefix string) string
+func micros(t time.Time) time.Time {
+	return t.UTC().Truncate(time.Microsecond)
+}
