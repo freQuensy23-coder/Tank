@@ -55,6 +55,10 @@ def _unfinished_backfill(truth):
 class _EvalBudgetSpent(Exception):
     """The EVAL_CONDITIONS batch budget ran out inside a market read."""
 
+    def __init__(self, entry):
+        super().__init__()
+        self.entry = entry
+
 
 class _ReadSlotsFull(Exception):
     """A new market read is needed while CONDITION_READ_SLOTS reads are unfinished."""
@@ -113,6 +117,7 @@ class Scheduler:
         self.closing = False
         self._reaction_slots = asyncio.Semaphore(REACTION_MEASUREMENT_SLOTS)
         self._condition_reads = {}
+        self._condition_waits = {}
 
     def threshold(self, name, fixture_default):
         from tank.settings import threshold
@@ -154,6 +159,7 @@ class Scheduler:
         await asyncio.gather(*tasks, return_exceptions=True)
         self.background.clear()
         self._condition_reads.clear()
+        self._condition_waits.clear()
 
     async def run(self, stop):
         try:
@@ -568,6 +574,26 @@ class Scheduler:
 
         return truth
 
+    @staticmethod
+    def condition_read_base(event_id, token_id, requirements):
+        return event_id, token_id, tuple(sorted((r["metric"], r["window"]) for r in requirements))
+
+    def finished_wait(self, cond_id, key, requirements, *, run, exact):
+        """The read a condition timed out on, as (cutoff stamp, truth), once an earlier batch has used it.
+
+        That batch's other conditions were served from it, so it is no longer shared:
+        only the conditions that still wait for it are evaluated from it.
+        """
+        entry = self._condition_waits.get(cond_id)
+        if entry is None or entry["run"] in (None, run):
+            return None
+        event_id, token_id, stamp = key
+        if entry["base"] != self.condition_read_base(event_id, token_id, requirements):
+            return None
+        if entry["stamp"] != stamp and (exact or parse_time(entry["stamp"].value) > parse_time(stamp.value)):
+            return None
+        return entry["stamp"], entry["task"].result()
+
     async def condition_read(self, key, requirements, *, run, limit, exact=True):
         """One market read for a condition, as (cutoff stamp, truth).
 
@@ -575,7 +601,8 @@ class Scheduler:
         running in the background and its result serves the next batch, so the
         incremental market caches it fills survive and a cold read is paid once
         instead of being restarted every minute. A result serves only the batch that
-        first uses it; later batches read again and so see late corrections. With
+        first uses it and the conditions that timed out on it (finished_wait); later
+        batches read again and so see late corrections. With
         exact=False (no persistence window) at most one read per event, token and
         requirements runs at a time, and the newest one answers at its own, possibly
         earlier, cutoff.
@@ -586,7 +613,7 @@ class Scheduler:
         """
         loop = asyncio.get_running_loop()
         event_id, token_id, stamp = key
-        base = (event_id, token_id, tuple(sorted((r["metric"], r["window"]) for r in requirements)))
+        base = self.condition_read_base(event_id, token_id, requirements)
         reads = self._condition_reads
         entry = reads.get((base, stamp))
         if entry is None and not exact:
@@ -610,6 +637,7 @@ class Scheduler:
                 raise _ReadSlotsFull
             read = self.condition_truth(event_id, token_id, stamp, requirements=requirements)
             entry = {
+                "base": base,
                 "stamp": stamp,
                 "exact": exact,
                 "run": None,
@@ -622,10 +650,10 @@ class Scheduler:
         if not task.done():
             remaining = limit["until"] - loop.time()
             if remaining <= 0:
-                raise _EvalBudgetSpent
+                raise _EvalBudgetSpent(entry)
             await asyncio.wait({task}, timeout=remaining)
             if not task.done():
-                raise _EvalBudgetSpent
+                raise _EvalBudgetSpent(entry)
         if task.cancelled() or task.exception() is not None:
             reads.pop((base, entry["stamp"]), None)
         entry["run"] = entry["run"] or run
@@ -681,6 +709,14 @@ class Scheduler:
                 or clock - entry["touched"] > CONDITION_READ_KEEP_S
             ):
                 self._condition_reads.pop(read_key)
+        for cond_id, entry in list(self._condition_waits.items()):
+            task = entry["task"]
+            if task.done() and (
+                task.cancelled()
+                or task.exception() is not None
+                or clock - entry["touched"] > CONDITION_READ_KEEP_S
+            ):
+                self._condition_waits.pop(cond_id)
 
         async def bounded_truth(key, requirements, *, exact=True):
             return await self.condition_read(key, requirements, run=run, limit=limit, exact=exact)
@@ -793,20 +829,26 @@ class Scheduler:
                     if market_metric:
                         cache_key = (cond["event_id"], cond["token_id"], evaluation_stamp)
                         entry_key = cache_key if periods else (*cache_key, "NEWEST")
-                        if entry_key not in cache:
-                            requirements = requirement_sets[(cond["event_id"], cond["token_id"])] | {
-                                (item["metric"], item["window"])
-                                for item in self.condition_requirements(cond["expr"])
-                            }
-                            cache[entry_key] = await bounded_truth(
-                                cache_key,
-                                [
-                                    {"metric": metric, "window": window}
-                                    for metric, window in sorted(requirements)
-                                ],
-                                exact=bool(periods),
+                        answer = cache.get(entry_key)
+                        if answer is None:
+                            requirements = [
+                                {"metric": metric, "window": window}
+                                for metric, window in sorted(
+                                    requirement_sets[(cond["event_id"], cond["token_id"])]
+                                    | {
+                                        (item["metric"], item["window"])
+                                        for item in self.condition_requirements(cond["expr"])
+                                    }
+                                )
+                            ]
+                            answer = self.finished_wait(
+                                cond["cond_id"], cache_key, requirements, run=run, exact=bool(periods)
                             )
-                        evaluation_stamp, truth = cache[entry_key]
+                            if answer is None:
+                                answer = cache[entry_key] = await bounded_truth(
+                                    cache_key, requirements, exact=bool(periods)
+                                )
+                        evaluation_stamp, truth = answer
                         evaluation_cutoff = evaluation_stamp.value
                         window_id = int(parse_time(evaluation_cutoff).timestamp()) // seconds
                     value = metric_value(truth, event, metric, expr.get("window", "W1H"))
@@ -910,7 +952,8 @@ class Scheduler:
                     limit["slots_full"] = True
                     outcomes["deferred"].append({"cond_id": cond["cond_id"], "reason": "READ_SLOTS"})
                     continue
-                except _EvalBudgetSpent:
+                except _EvalBudgetSpent as spent:
+                    self._condition_waits[cond["cond_id"]] = spent.entry
                     await self.repo.put(
                         "ana.watch_conditions",
                         cond["cond_id"],
@@ -928,6 +971,7 @@ class Scheduler:
                         EVAL_CONDITION_BUDGET_S,
                     )
                     continue
+                self._condition_waits.pop(cond["cond_id"], None)
                 updated = {**cond, "counters": counters, **cutoff_stamp.fields("last_evaluated_at")}
                 updated.pop("last_attempt_outcome", None)
                 if cond.get("rearmed_from") and not cond.get("cleared_at"):

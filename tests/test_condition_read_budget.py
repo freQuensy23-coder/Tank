@@ -502,3 +502,75 @@ async def test_window_condition_keeps_its_stored_window_when_no_slot_is_free_to_
         assert started.count(("two", iso(boundary + timedelta(hours=1)))) == 1
     finally:
         await scheduler.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("persist", [1, 2])
+@pytest.mark.parametrize("second_role", ["UPGRADE", "INVALIDATION"])
+@pytest.mark.parametrize("kept", [True, False])
+async def test_condition_that_timed_out_on_a_shared_read_is_evaluated_from_it_next_minute(
+    monkeypatch, persist, second_role, kept
+):
+    """A condition that joined the read later in the batch used it up, so the first one never got a result."""
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITIONS_BUDGET_S", 5)
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 0.02)
+    repo = MemoryRepository()
+    now = parse_time("2026-10-28T12:00:00Z")
+    await repo.put("evt.events", "e", {"event_id": "e"})
+    for cond_id, role, age in (("first", "UPGRADE", 2), ("second", second_role, 1)):
+        await repo.put(
+            "ana.watch_conditions",
+            cond_id,
+            {
+                "cond_id": cond_id,
+                "event_id": "e",
+                "token_id": "T",
+                "role": role,
+                "status": "ARMED",
+                "last_evaluated_at": iso(now - timedelta(minutes=age)),
+                "expires_at": iso(now + timedelta(days=1)),
+                "expr": {
+                    "metric": "price.close_vs_level",
+                    "window": "W1H",
+                    "op": "<",
+                    "value": 1,
+                    "persist": {"count": persist},
+                },
+            },
+        )
+    started, release = [], asyncio.Event()
+
+    async def condition_values(event_id, token_id, cutoff, requirements):
+        started.append(cutoff.value)
+        await release.wait()
+        return {"cutoff": cutoff.value}
+
+    scheduler = Scheduler(repo, SimpleNamespace(), None, SimpleNamespace(condition_values=condition_values))
+    condition_read = scheduler.condition_read
+    joined = []
+
+    async def finish_for_the_second(key, *args, limit, **kwargs):
+        joined.append(key)
+        if len(joined) == 2:
+            release.set()
+            limit["until"] += 5
+        return await condition_read(key, *args, limit=limit, **kwargs)
+
+    monkeypatch.setattr(scheduler, "condition_read", finish_for_the_second)
+    try:
+        outcomes = await scheduler.eval_conditions(chosen_boundary(now, precision="EXACT").fields("cutoff"))
+        assert outcomes["deferred"] == [{"cond_id": "first", "reason": "READ_TIMEOUT"}]
+        assert outcomes["evaluated"] == ["second"]
+        release.clear()
+        if not kept:
+            monkeypatch.setattr(scheduler_module, "CONDITION_READ_KEEP_S", -1)
+        later = chosen_boundary(now + timedelta(minutes=1), precision="EXACT")
+        outcomes = await scheduler.eval_conditions(later.fields("cutoff"))
+        assert outcomes["evaluated"] == (["first"] if kept else [])
+        assert {"cond_id": "second", "reason": "READ_TIMEOUT"} in outcomes["deferred"]
+        assert len(started) == 2
+        if kept:
+            row = await repo.get("ana.watch_conditions", "first")
+            assert row["counters"]["root"]["cutoff"] == iso(now)
+    finally:
+        await scheduler.close()
