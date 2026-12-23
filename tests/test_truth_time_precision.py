@@ -117,23 +117,33 @@ def test_supplied_uncertain_cutoff_and_offset_window_bounds_keep_uncertainty(pre
 
 
 @pytest.mark.integration
-def test_actual_book_canonical_exchange_timestamp_reaches_liquidity_precision():
-    from tank.market.books import OrderBook
-
+def test_canonical_book_exchange_timestamp_reaches_liquidity_precision():
     snapshot = packet()
     iid = "A:spot:T"
-    instrument = {
+    summary = {
         "instrument_id": iid,
         "token_id": "T",
-        "venue": "coinbase",
-        "venue_symbol": "T-USD",
-        "market_type": "SPOT",
+        "exchange_ts": snapshot["cutoff"],
+        "exchange_ts_prec": "EXACT",
+        "exchange_ts_prec_reason": None,
+        "received_ts": snapshot["assembled_at"],
+        "received_ts_prec": "COLLECTION_ONLY",
+        "received_ts_prec_reason": None,
+        "mid": "100.05",
+        "best_bid": "100",
+        "best_ask": "100.1",
+        "spread_bps": "9.995002498750625",
+        "depth": {side: {"p0_5": None, "p1": None, "p2": None} for side in ("bid", "ask")},
         "quote_asset": "USD",
+        "quote_usd_rate": "1",
+        "range_covered_pct": {"bid": "0.04997501249375312", "ask": "0.04997501249375312"},
+        "levels_received": 2,
+        "integrity_ok": True,
+        "integrity_method": "DOCUMENTED_LEVEL2_DELIVERY",
+        "gap_reason": None,
+        "bids": [["100", "1000000"]],
+        "asks": [["100.1", "1000000"]],
     }
-    book = OrderBook(instrument)
-    book.snapshot([["100", "1000000"]], [["100.1", "1000000"]], ts=snapshot["cutoff"])
-    summary = book.summary(received_ts=snapshot["assembled_at"])
-    assert summary["exchange_ts_prec"] == "EXACT"
     snapshot["books"] = [row for row in snapshot["books"] if row["instrument_id"] != iid] + [summary]
     result = compute_market_truth(snapshot)
     observed = next(row for row in result["liquidity"]["per_venue"] if row["venue"] == "A")

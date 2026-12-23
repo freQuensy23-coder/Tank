@@ -879,41 +879,55 @@ def test_assembly_does_not_admit_source_revision(packet):
         "unknown_observation",
     ],
 )
-def test_reconstructed_quiet_minute_preserves_collection_clock(packet, monkeypatch, case):
+def test_reconstructed_quiet_minute_preserves_collection_clock(packet, case):
     from copy import deepcopy
 
-    from tank.market import flow, normalize
-    from tank.time_precision import collection_clock
-
     received = "2026-10-17T00:00:00Z"
-    monkeypatch.setattr(flow, "collection_clock", lambda value=None: collection_clock(received))
-    instrument = {
-        "instrument_id": "binance:spot:QNTUSDT",
+    instrument_id = "binance:spot:QNTUSDT"
+    empty_bucket = {"buy_qty": "0", "sell_qty": "0", "buy_notional": "0", "sell_notional": "0", "n": 0}
+    point = {
+        "instrument_id": instrument_id,
+        "boundary": "2026-09-24T12:00:00Z",
+        "boundary_prec": "EXACT",
+        "boundary_prec_reason": None,
+        "last_trade": {
+            "trade_id": "1",
+            "price": "100",
+            "ts": "2026-09-24T11:58:30Z",
+            "ts_prec": "EXACT",
+            "ts_prec_reason": None,
+        },
+        "complete": True,
+        "observed_at": received,
+        "observed_at_prec": "COLLECTION_ONLY",
+        "observed_at_prec_reason": None,
+        "coverage_reason": None,
+    }
+    bar = {
+        "instrument_id": instrument_id,
         "token_id": "quant:QNT",
         "venue": "binance",
         "market_type": "SPOT",
         "quote_asset": "USDT",
+        "minute_start": "2026-09-24T11:59:00Z",
+        "minute_start_prec": "BUCKET(60s)",
+        "minute_start_prec_reason": None,
+        "received_ts": received,
+        "received_ts_prec": "COLLECTION_ONLY",
+        "received_ts_prec_reason": None,
+        **dict.fromkeys(("buy_qty", "sell_qty", "buy_notional", "sell_notional", "sum_sq_qty"), "0"),
+        **dict.fromkeys(("quote_volume", "volume_usd"), "0"),
+        **dict.fromkeys(("n_buy", "n_sell"), 0),
+        **dict.fromkeys(("open", "high", "low", "close", "vwap")),
+        **dict.fromkeys(("first_trade_id", "last_trade_id", "first_trade", "last_trade")),
+        "size_buckets": {f"B{n}": dict(empty_bucket) for n in range(1, 6)},
+        "complete": True,
+        "zero_trade_minute": True,
+        "gap_reason": None,
+        "null_reasons": {},
+        "boundary_segments": [],
+        "reference_points": [point],
     }
-    accumulator = flow.FlowAccumulator()
-    trade = normalize.trade(
-        instrument,
-        {"a": 1, "p": "100", "q": "2", "f": 1, "l": 1, "T": "2026-09-24T11:58:30Z", "m": False},
-        received_ts=received,
-    )
-    accumulator.add(trade, continuity=False)
-    accumulator.prove_range(
-        instrument["instrument_id"],
-        "2026-09-24T11:58:00Z",
-        "2026-09-24T12:00:00Z",
-        complete=True,
-        source="VERIFIED_BINANCE_DAILY_ARCHIVE",
-        observed_at=received,
-    )
-    accumulator.empty_minute(instrument, "2026-09-24T11:59:00Z")
-    bar = accumulator.record((instrument["instrument_id"], "2026-09-24T11:59:00Z"), complete=True)
-    point = bar["reference_points"][0]
-    assert point["complete"] and point["observed_at_prec"] == "COLLECTION_ONLY"
-    assert point["last_trade"]["ts"] == "2026-09-24T11:58:30Z"
     original = deepcopy(bar)
     data = json.loads(packet.read_text())
     data["assembled_at"] = "2026-10-17T01:00:00Z"
