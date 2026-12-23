@@ -649,8 +649,24 @@ class Scheduler:
         run = object()
         clock = loop.time()
         for read_key, entry in list(self._condition_reads.items()):
-            if entry["task"].done() and (
-                entry["run"] is not None or clock - entry["touched"] > CONDITION_READ_KEEP_S
+            task = entry["task"]
+            if not task.done():
+                continue
+            failure = None if task.cancelled() else task.exception()
+            if failure is not None:
+                (event_id, token_id, _), stamp = read_key
+                log.warning(
+                    "EVAL_CONDITIONS: market read for %s %s at %s failed in the background (%s); "
+                    "its conditions are read again",
+                    event_id,
+                    token_id,
+                    stamp.value,
+                    type(failure).__name__,
+                )
+            if (
+                failure is not None
+                or entry["run"] is not None
+                or clock - entry["touched"] > CONDITION_READ_KEEP_S
             ):
                 self._condition_reads.pop(read_key)
 

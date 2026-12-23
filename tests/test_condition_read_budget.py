@@ -292,3 +292,58 @@ async def test_window_condition_is_not_served_an_older_read_cached_for_a_one_win
         assert all(row["cutoff"] == iso(boundary) for row in two["counters"]["root"]["history"][-1:])
     finally:
         await scheduler.close()
+
+
+@pytest.mark.asyncio
+async def test_read_that_failed_in_the_background_is_read_again_and_does_not_fail_the_next_minute(
+    monkeypatch, caplog
+):
+    """Production, 2026-12-23 20:46: ClickHouse stopped the slow reads of two conditions after their batch
+    had ended, and the saved errors failed both attempts of the 20:50 job."""
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITIONS_BUDGET_S", 0.2)
+    monkeypatch.setattr(scheduler_module, "EVAL_CONDITION_BUDGET_S", 0.05)
+    repo = MemoryRepository()
+    now = parse_time("2026-12-23T20:45:00Z")
+    await repo.put("evt.events", "e", {"event_id": "e"})
+    for token in ("A", "B"):
+        await repo.put(
+            "ana.watch_conditions",
+            token,
+            {
+                "cond_id": token,
+                "event_id": "e",
+                "token_id": token,
+                "status": "ARMED",
+                "expires_at": iso(now + timedelta(days=1)),
+                "expr": {"metric": "price.close_vs_level", "window": "W1H", "op": "<", "value": 1},
+            },
+        )
+    memory_limit = asyncio.Event()
+    failed = []
+
+    async def condition_values(event_id, token_id, cutoff, requirements):
+        if cutoff.value == iso(now):
+            await memory_limit.wait()
+            failed.append(token_id)
+            raise RuntimeError("ClickHouse 500: MEMORY_LIMIT_EXCEEDED")
+        return {"cutoff": cutoff.value}
+
+    scheduler = Scheduler(repo, SimpleNamespace(), None, SimpleNamespace(condition_values=condition_values))
+    try:
+        first = chosen_boundary(now, precision="EXACT")
+        outcomes = await scheduler.eval_conditions(first.fields("cutoff"))
+        assert {row["reason"] for row in outcomes["deferred"]} == {"READ_TIMEOUT"}
+        memory_limit.set()
+        async with asyncio.timeout(3):
+            while len(failed) < 2:
+                await asyncio.sleep(0)
+        later = now + timedelta(minutes=5)
+        outcomes = await scheduler.eval_conditions(chosen_boundary(later, precision="EXACT").fields("cutoff"))
+    finally:
+        await scheduler.close()
+    assert sorted(outcomes["evaluated"]) == ["A", "B"]
+    for token in ("A", "B"):
+        row = await repo.get("ana.watch_conditions", token)
+        assert row["counters"]["root"]["cutoff"] == iso(later)
+    warnings = [r.getMessage() for r in caplog.records if "failed in the background" in r.getMessage()]
+    assert len(warnings) == 2 and all("RuntimeError" in line for line in warnings)
