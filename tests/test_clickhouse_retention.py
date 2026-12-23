@@ -214,6 +214,8 @@ async def test_second_start_changes_nothing_and_a_new_threshold_or_missing_expir
     done = await mutations(ch)
     assert await chm.apply_retention(ch, **DAYS, **SOURCE) == []
     assert await mutations(ch) == done
+    unreachable = {**SOURCE, "source": "postgresql('unreachable.invalid', 'tank', 'days', 'tank', '')"}
+    assert await chm.apply_retention(ch, **DAYS, **unreachable) == []
     assert await chm.apply_retention(ch, **{**DAYS, "trades_days": 45}, **SOURCE) == [chm.TRADES]
 
     await ch.execute("DROP TABLE mkt.trades SYNC")

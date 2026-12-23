@@ -85,7 +85,7 @@ CODECS = {"timestamptz": TIME_CODEC, "boolean": "", "bigint": "CODEC(Delta, ZSTD
 PRESERVED_DAYS = "mkt.preserved_days"
 PRESERVED_SOURCE = "postgresql(tank_postgres, schema = 'evt', `table` = 'preserved_market_days')"
 PRESERVED_REFRESH = "5 MINUTE"
-PRESERVED_MAX_AGE_HOURS = 24
+PRESERVED_MAX_AGE_HOURS = 1
 BOOKS = "mkt.book_summaries"
 
 
@@ -708,17 +708,20 @@ async def apply_retention(
     """Set the table TTLs (idempotent); return the tables whose stored expiry is being computed.
 
     ClickHouse itself reads the preserved days from PostgreSQL into mkt.preserved_days, which only
-    grows. Parts written without this TTL get their expiry in a background mutation that hard-links
+    grows. The view is created only once, because creating it needs PostgreSQL and a later start
+    must not. Parts written without this TTL get their expiry in a background mutation that hard-links
     the data files; on a table that already has the TTL and no such part nothing is executed."""
     await ch.execute(
         f"CREATE TABLE IF NOT EXISTS {PRESERVED_DAYS} (day Date, checked_at DateTime('UTC')) "
         "ENGINE = ReplacingMergeTree(checked_at) ORDER BY day"
     )
-    await ch.execute(
-        f"CREATE MATERIALIZED VIEW IF NOT EXISTS {PRESERVED_DAYS}_refresh REFRESH EVERY {refresh} "
-        f"APPEND TO {PRESERVED_DAYS} AS SELECT assumeNotNull(day) AS day, now('UTC') AS checked_at FROM {source} "
-        "WHERE day BETWEEN '1970-01-01' AND '2149-06-06'"
-    )
+    exists = await ch.rows(f"EXISTS TABLE {PRESERVED_DAYS}_refresh")
+    if not exists[0]["result"]:
+        await ch.execute(
+            f"CREATE MATERIALIZED VIEW IF NOT EXISTS {PRESERVED_DAYS}_refresh REFRESH EVERY {refresh} "
+            f"APPEND TO {PRESERVED_DAYS} AS SELECT assumeNotNull(day) AS day, now('UTC') AS checked_at FROM {source} "
+            "WHERE day BETWEEN '1970-01-01' AND '2149-06-06'"
+        )
     started, waited = [], False
     ttls = retention_ttls(base_days=base_days, trades_days=trades_days, book_hours=book_hours)
     for table, ttl in ttls.items():
