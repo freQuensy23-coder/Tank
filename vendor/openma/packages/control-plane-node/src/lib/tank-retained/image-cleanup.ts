@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { open, readFile, readdir, rm, statfs } from 'node:fs/promises';
+import { open, readFile, readdir, rename, rm, statfs } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import type { SqlClient } from '@open-managed-agents/sql-client';
 import type { NativeBoxInfo } from './boxlite-provider.js';
@@ -60,7 +60,7 @@ async function backingNames(home: string): Promise<Map<string, string>> {
   return backing;
 }
 
-/** Removes stopped runtimes of older images that can only be replaced, then the disk images and layouts nothing uses. BoxLite has no image removal of its own. */
+/** Removes stopped runtimes of older images that can only be replaced, then the disk images and layouts nothing uses. BoxLite has no image removal of its own and trusts any layout directory that exists, so a layout is renamed before its files go. */
 export async function removeUnusedImages(input: {
   home: string; rootfsPath: string; sql: SqlClient;
   client: { listInfo(): Promise<NativeBoxInfo[]> };
@@ -106,9 +106,16 @@ export async function removeUnusedImages(input: {
     await rm(join(home, 'images', 'disk-images', name));
     removed.images++;
   }
-  for (const name of await names(join(home, 'images', 'local'))) {
-    if (!/^[a-f0-9]{8}-[a-f0-9]{8}$/.test(name) || !name.startsWith(current.bundle) || name === current.layout) continue;
-    await rm(join(home, 'images', 'local', name), { recursive: true });
+  const layouts = join(home, 'images', 'local');
+  for (const name of await names(layouts)) {
+    const [layout, suffix] = name.split('.', 2);
+    if (!/^[a-f0-9]{8}-[a-f0-9]{8}(\.removed)?$/.test(name) || !name.startsWith(current.bundle) || name === current.layout) continue;
+    const unused = join(layouts, layout + '.removed');
+    if (!suffix) {
+      await rm(unused, { recursive: true, force: true });
+      await rename(join(layouts, name), unused);
+    }
+    await rm(unused, { recursive: true, force: true });
     removed.layouts++;
   }
   return { ...removed, freedBytes: Math.max(0, await available() - before) };

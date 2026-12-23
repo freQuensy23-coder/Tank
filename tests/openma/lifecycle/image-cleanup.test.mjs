@@ -1,7 +1,7 @@
 const openmaSource = process.env.TANK_AUDIT_OPENMA_ROOT ? pathToFileURL(process.env.TANK_AUDIT_OPENMA_ROOT.replace(/\/?$/, '/')) : new URL('../../../vendor/openma/', import.meta.url);
 import { pathToFileURL } from 'node:url';
 import { registerHooks } from 'node:module';
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
@@ -167,4 +167,16 @@ test('images named by snapshots and shared bases and files of unknown names stay
   assert.equal((await state.clean()).images, 1);
   assert.deepEqual(await state.left(), [...disks('snapshot', 'base'), 'operator-note.ext4'].sort());
   assert.deepEqual((await readdir(state.layouts)).sort(), ['11111111-22222222', 'notes']);
+});
+
+test('an interrupted layout removal leaves nothing under the name BoxLite reads and is finished at the next start', {skip: process.getuid() === 0}, async t => {
+  const state = await world(t), old = state.bundle + '-00000000', layer = join(old, 'extracted');
+  await mkdir(join(state.layouts, layer), {recursive: true});
+  await writeFile(join(state.layouts, layer, 'file'), 'content');
+  await chmod(join(state.layouts, layer), 0o500);
+  await assert.rejects(state.clean(), {code: 'EACCES'});
+  assert.deepEqual(await readdir(state.layouts), [old + '.removed']);
+  await chmod(join(state.layouts, old + '.removed', 'extracted'), 0o700);
+  assert.equal((await state.clean()).layouts, 1);
+  assert.deepEqual(await readdir(state.layouts), []);
 });
