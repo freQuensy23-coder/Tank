@@ -5,8 +5,11 @@ Run commands in a local development checkout with Python 3.13.13. Never use prod
 ## Commands
 
     uv sync --python 3.13.13 --frozen --extra dev
+    uv pip install --python .venv/bin/python -r apify/x-reader/requirements.txt
     uv run python scripts/ci/stage_retained_fixtures.py
     uv run pytest -q -n auto --dist loadfile
+
+The X worker tests import the worker's own requirements, which `uv.lock` does not hold.
 
 Run normal tests with the available CPUs and memory; do not add artificial CPU or memory quotas or affinity limits. pytest-xdist uses one worker per available CPU. Loadfile keeps each module on one worker, preserving module-scoped baseline reuse. In the same-source audit, all 1,671 units passed under both schedulers; loadfile took 55.395s including startup versus 72.039s for worksteal. Use `-n 0` for a serial diagnostic run.
 
@@ -64,9 +67,9 @@ The standalone local lanes require Node 24 or later:
     node scripts/test-node.mjs local-unit
     node scripts/test-node.mjs local-contract
 
-`TANK_FILE_IO_TEST_PYTHON` names the Python that stands in for the guest interpreter. The provider and file I/O tests in the local unit lane run the real guest file worker with it and fail without it. The lane also checks the session history codec and the execution status store in `tests/openma/execution`.
+`TANK_FILE_IO_TEST_PYTHON` names the Python that stands in for the guest interpreter. The provider and file I/O tests in the local unit lane run the real guest file worker with it and fail without it. The lane also checks, in `tests/openma/execution`, the session history codec, the execution status store, callback-first claiming, tool-call ownership and output writes after a lost fence; `tests/openma/lifecycle/runner-finalization.test.mjs` checks how the runner finalizes the retained runtime. `tests/openma/modules.mjs` resolves OpenMA workspace packages to their source for these tests and stubs third-party packages, including `effect` without its retries.
 
-The runner stages generated fixtures in an owned temporary directory. The contract lane is separate from the local unit lane. On Node 24.22.0, the local unit lane passed all 43 cases in 1.134s (p90 0.012735s, maximum 0.131806s); the local contract lane passed all 21 cases in 0.566s. Historical frozen test assets are evidence, not duplicate current unit runs.
+The runner stages generated fixtures in an owned temporary directory. The contract lane is separate from the local unit lane. Historical frozen test assets are evidence, not duplicate current unit runs.
 
 The local unit lane includes `tests/openma/lifecycle/session-continues.test.mjs`. It runs the managed session runner, the retained-session controller, the litebox sandbox adapter, the prompt-building code and the SQL event log, fence and projection adapters over an in-memory SQLite database with the real migrations; BoxLite and the model endpoint are in-process fakes, the agent loop is a stand-in that posts the built system prompt and messages to that endpoint, the lines of `node-managed.ts` that take the replacement reminder into the prompt are repeated inside the test, the execution is claimed with a mirrored `UPDATE`, and third-party modules are stubbed. For every state a restart can leave a runtime publication in (retained, interrupted allocation with and without a created runtime, interrupted upgrade, broken integrity hash, unknown state, unreadable manifest) the next turn must run in a fresh sandbox and the request sent to the model must carry the earlier messages and the one-time replacement reminder. It does not start a virtual machine and does not use PostgreSQL.
 

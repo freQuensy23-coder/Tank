@@ -20,6 +20,10 @@ const lanes = {
     "tests/openma/execution/test-status.mjs",
     "tests/openma/file-io/file-io.test.mjs",
     "tests/openma/file-io/provider-regression.test.mjs",
+    "tests/openma/execution/callback-priority.test.mjs",
+    "tests/openma/execution/unknown-tool.test.mjs",
+    "tests/openma/execution/output-lifetime.test.mjs",
+    "tests/openma/lifecycle/runner-finalization.test.mjs",
   ],
   "local-contract": [
     "deploy/openma_lifecycle/native-qualification.test.mjs",
