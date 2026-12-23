@@ -121,10 +121,10 @@ uv run python scripts/capture/parity.py --check --go capture/bin/capture-parity
 The parity harness feeds the recorded frames (`testdata/frames`) and REST polls
 (`testdata/rest`) through the Go port and requires the trades, rows, bars, fingerprints and
 watermarks stored in `scripts/capture/goldens`. Those goldens and the `vectors.json` files of
-`internal/rest` and `internal/budget` are frozen outputs of the retired Python capture. That
-code and the generators of these files are last present in commit `d2b9562eec`. ClickHouse tests run when `CLICKHOUSE_TEST_URL` is set
-(a disposable server with the `mkt` tables), PostgreSQL tests when `TANK_TEST_DATABASE_URL`
-is set.
+`internal/rest` and `internal/budget` are frozen outputs of the retired Python capture. Commit
+`d2b9562eec` is the last one with that code complete and the generators of these files
+runnable. ClickHouse tests run when `CLICKHOUSE_TEST_URL` is set (a disposable server with the
+`mkt` tables), PostgreSQL tests when `TANK_TEST_DATABASE_URL` is set.
 
 ## Not in tank-capture
 

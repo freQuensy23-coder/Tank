@@ -459,6 +459,26 @@ def test_scheduled_event_anchors_on_t0_only_once_t0_precedes_the_given_time():
     assert (after["type"], after["ts"]) == ("T0", "2026-10-30T06:00:00Z")
 
 
+@pytest.mark.parametrize(
+    "venue,market_type,key",
+    [
+        ("binance", "SPOT", "binance.spot"),
+        ("binance", "PERP_LINEAR", "binance.usdm"),
+        ("bybit", "SPOT", "bybit.spot"),
+        ("bybit", "PERP_LINEAR", "bybit.linear"),
+        ("okx", "SPOT", "okx.spot"),
+        ("okx", "PERP_LINEAR", "okx.swap"),
+        ("hyperliquid", "PERP_LINEAR", "hyperliquid.perp"),
+        ("coinbase", "SPOT", "coinbase.spot"),
+        ("kraken", "SPOT", "kraken.spot"),
+    ],
+)
+def test_venue_key_names_the_metric_semantics_of_every_captured_market(venue, market_type, key):
+    from tank.market.normalize import venue_key
+
+    assert venue_key({"venue": venue, "market_type": market_type}) == key
+
+
 @pytest.mark.asyncio
 async def test_capture_wait_is_bounded_and_late_completion_supersedes_timeout(setup):
     import asyncio

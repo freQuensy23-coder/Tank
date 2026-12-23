@@ -299,7 +299,7 @@ The interface between the two processes is tables; no files pass between them:
 - **Completeness.** A flow bar is sealed only when the minute's prints form one proven chain (consecutive trade IDs, or one uninterrupted connection where a venue has no consecutive IDs) and a later print or a head check proves the minute closed; a hole is repaired over REST by trade ID, and a minute REST cannot fill is sealed incomplete with its reason. A late print rewrites a sealed bar as a new revision; a complete bar is never replaced by an incomplete one.
 - **Restart.** tank-capture resumes from ClickHouse (the newest bar with a print is the trade cursor) and repairs the gap to the first print of the new socket over REST; nothing is re-parsed. A deploy replaces it make-before-break, so no minute of prints is lost (§8).
 - **Health.** `GET /healthz` on port 8791 inside the container (200 while the writer lock is held and the last flush is recent), `/readyz`, `/status`; no port is published.
-- **Parity.** Its parsing, normalization, bars and book summaries are ports of the Python reference `tank.market`; a parity harness feeds both the same recorded frames and requires identical trades, rows, bars and watermarks (`capture/README.md`).
+- **Parity.** Its parsing, normalization, bars and book summaries are ports of the retired Python capture `tank.market`; a parity harness feeds recorded frames through the Go port and requires the trades, rows, bars and watermarks stored in the frozen goldens of that reference (`capture/README.md`).
 
 ---
 
