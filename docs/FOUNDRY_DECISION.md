@@ -4,7 +4,7 @@ The 2026-10-25 operator request replaces Jev for Tank's crypto relevance filter 
 
 ## Configure before deployment
 
-The deployment owner must securely add `TANK_FOUNDRY_API_KEY` to `/srv/tank-deploy/.env` before dispatching the manual Deploy workflow from `main`. This change does not edit that production file, deploy a service, or reuse Hermes's private secret file. Compose requires the key and fails before startup if it is absent. Keep it out of Git and output. Standalone runs also accept `FOUNDRY_API_KEY`; the prefixed name takes precedence.
+The deployment owner must securely add `TANK_FOUNDRY_API_KEY` to `/srv/tank-deploy/.env` before the release is merged to `main`, because merging deploys it. This change does not edit that production file, deploy a service, or reuse Hermes's private secret file. Compose requires the key and fails before startup if it is absent. Keep it out of Git and output. Standalone runs also accept `FOUNDRY_API_KEY`; the prefixed name takes precedence.
 
 Optional settings (defaults shown in `.env.example`):
 
