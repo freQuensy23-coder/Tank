@@ -1,0 +1,13 @@
+{
+  "python_source_commit": "8c97359f0d1cd052a6b4ad2e004ad4da83d5de19",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "condexpr.jsonl.gz": {
+      "cases": 10867,
+      "sha256": "9e18d9fa33a03e6c5acbcdf944d1455f2853fe94ffbdd57ecbc0b15c8f1d518c"
+    }
+  }
+}
