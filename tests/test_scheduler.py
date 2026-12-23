@@ -166,68 +166,6 @@ async def test_cooldown_requires_all_analysis_and_benchmark_checkpoints():
 
 
 @pytest.mark.asyncio
-async def test_failed_backup_never_prunes_market(monkeypatch, tmp_path):
-    import asyncio
-
-    repo = MemoryRepository()
-    repo.prune_market = AsyncMock()
-    repo.prune_jobs = AsyncMock()
-    process = SimpleNamespace(communicate=AsyncMock(return_value=(b"", b"failure")), returncode=1)
-    monkeypatch.setattr(asyncio, "create_subprocess_exec", AsyncMock(return_value=process))
-    settings = SimpleNamespace(
-        backup_dir=tmp_path,
-        backup_hour_utc=2,
-        database_url="postgresql://u:secret@localhost/tank",
-        data_dir=tmp_path / "data",
-        market_retention_days=90,
-    )
-    scheduler = Scheduler(repo, settings, None, None)
-    with pytest.raises(RuntimeError, match="pg_dump failed"):
-        await scheduler.maintenance(utcnow().replace(hour=8))
-    repo.prune_market.assert_not_called()
-    assert not list(tmp_path.glob("*/COMPLETE"))
-
-
-@pytest.mark.asyncio
-async def test_planned_backup_copies_bundles_and_dumps_only(monkeypatch, tmp_path):
-    import asyncio
-    from pathlib import Path
-
-    from tank.scheduler import verify_backup
-
-    data, config, backup = (tmp_path / key for key in ("data", "config", "backup"))
-    for root in (data / "bundles", config, backup):
-        root.mkdir(parents=True)
-    (data / "bundles" / "hash.json.zst").write_bytes(b"fixture bundle")
-    (data / "market-cache").write_bytes(b"not selected")
-    (config / "registry.yaml").write_text("not selected")
-
-    async def dump(*args, **kwargs):
-        Path(args[args.index("--file") + 1]).write_bytes(b"fixture dump")
-        return SimpleNamespace(communicate=AsyncMock(return_value=(b"", b"")), returncode=0)
-
-    monkeypatch.setattr(asyncio, "create_subprocess_exec", dump)
-    repo = MemoryRepository()
-    await repo.put(
-        "ingest.source_items", "missing", {"item_id": "missing", "raw_ref": str(data / "absent.zst")}
-    )
-    settings = SimpleNamespace(
-        backup_dir=backup,
-        database_url="postgresql:///tank",
-        openma_database_url="postgresql:///oma",
-        data_dir=data,
-        config_dir=config,
-    )
-    result = await Scheduler(repo, settings, None, None).maintenance(utcnow(), force=True, prune=False)
-    final = Path(result["path"])
-    manifest = verify_backup(final)
-    assert set(manifest["roots"]) == {"bundles"}
-    assert set(manifest["files"]) == {"tank.dump", "oma.dump", "bundles/hash.json.zst"}
-    assert not (final / "data").exists() and not (final / "config").exists()
-    assert (data / "market-cache").exists()
-
-
-@pytest.mark.asyncio
 async def test_heartbeat_preserves_unknown_llm_cost():
     from tank.settings import Settings
 
@@ -237,81 +175,6 @@ async def test_heartbeat_preserves_unknown_llm_cost():
     await Scheduler(repo, Settings(), None, None).heartbeat(utcnow())
     notices = await repo.list("out.ops_notices")
     assert "known subtotal $1.25; unknown cost records=1" in notices[0]["text"]
-
-
-@pytest.mark.asyncio
-async def test_relocated_backup_recovers_source_web_replay_config_logs_and_both_databases(
-    monkeypatch, tmp_path
-):
-    import asyncio
-    import shutil
-    from pathlib import Path
-
-    from tank.scheduler import resolve_backup_reference, verify_backup
-
-    live = tmp_path / "live"
-    data = live / "data"
-    config = live / "config"
-    logs = live / "logs"
-    backup = tmp_path / "disk"
-    backup.mkdir()
-    contents = {
-        "raw/sources/a.gz": b"compressed-source-evidence",
-        "raw/web/a.txt": b"offical web quote",
-        "replay/bundles/hash/inputs.json": b'{"packet":"pinned"}',
-        "bundles/hash.json": b'{"claim":"frozen"}',
-    }
-    for name, body in contents.items():
-        path = data / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(body)
-    config.mkdir()
-    (config / "sources.yaml").write_text("sources: []")
-    logs.mkdir()
-    (logs / "openma.log").write_text("permanent session transcript")
-
-    async def fake_dump(*args, **kwargs):
-        Path(args[args.index("--file") + 1]).write_bytes(("dump " + kwargs["env"]["PGDATABASE"]).encode())
-        return SimpleNamespace(communicate=AsyncMock(return_value=(b"", b"")), returncode=0)
-
-    monkeypatch.setattr(asyncio, "create_subprocess_exec", fake_dump)
-    repo = MemoryRepository()
-    repo.prune_market = AsyncMock()
-    repo.prune_jobs = AsyncMock()
-    raw_ref = str(data / "raw/sources/a.gz")
-    await repo.put("ingest.source_items", "item", {"item_id": "item", "raw_ref": raw_ref})
-    settings = SimpleNamespace(
-        backup_dir=backup,
-        backup_hour_utc=2,
-        database_url="postgresql:///tank",
-        openma_database_url="postgresql:///oma",
-        data_dir=data,
-        config_dir=config,
-        logs_dir=logs,
-        market_retention_days=90,
-        load_config=lambda name: {"instruments": []},
-    )
-    now = utcnow().replace(hour=8)
-    legacy_full_backup_fixture(settings, now)
-    await Scheduler(repo, settings, None, None).maintenance(now)
-    final = backup / f"tank-{now.date()}"
-    verify_backup(final)
-    assert (final / "tank.dump").read_bytes() == b"dump tank"
-    assert (final / "oma.dump").read_bytes() == b"dump oma"
-
-    shutil.rmtree(live)
-    recovery = tmp_path / "recovery"
-    shutil.copytree(final, recovery)
-    for name, body in contents.items():
-        historical_ref = str(data / name)
-        assert resolve_backup_reference(recovery, historical_ref).read_bytes() == body
-    assert (recovery / "config/sources.yaml").read_text() == "sources: []"
-    assert (recovery / "logs/openma.log").read_text() == "permanent session transcript"
-    verify_backup(recovery)
-    (recovery / "data/raw/web/a.txt").write_text("corrupt")
-    with pytest.raises(ValueError, match="checksum"):
-        verify_backup(recovery)
-    repo.prune_market.assert_awaited_once()
 
 
 async def real_decision_watch_conditions(monkeypatch, tmp_path):
@@ -720,103 +583,7 @@ async def test_heartbeat_reports_actual_queued_and_running_analysis_backlog(tmp_
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("auth_location", ["data", "config", "logs"])
-async def test_backup_excludes_fake_auth_secrets_and_browser_state_in_every_evidence_root(
-    monkeypatch, tmp_path, auth_location
-):
-    import asyncio
-    from pathlib import Path
-
-    from tank.scheduler import verify_backup
-
-    root = tmp_path / auth_location
-    data = root / "data"
-    config = root / "config"
-    logs = root / "logs"
-    target = root / "backup"
-    for directory in (data, config, logs, target):
-        directory.mkdir(parents=True)
-    (data / "retained.txt").write_text("permanent data")
-    (config / "registry.yaml").write_text("instruments: []")
-    (logs / "service.log").write_text("redacted service log")
-    roots = {"data": data, "config": config, "logs": logs}
-    auth_dir = roots[auth_location] / "subscription-auth"
-    auth_dir.mkdir()
-    auth = auth_dir / "auth.json"
-    auth.write_text("FAKE_SUBSCRIPTION_PRIVATE_TOKEN")
-    (auth_dir / "refresh.tmp").write_text("FAKE_REFRESH_PRIVATE_TOKEN")
-    secrets = config / "docker-secrets"
-    secrets.mkdir()
-    (secrets / "gateway_key").write_text("FAKE_GATEWAY_PRIVATE_KEY")
-    now = utcnow().replace(hour=8)
-
-    stale = target / f".tank-{now.date()}.partial"
-    stale.mkdir()
-    (stale / "stale-secret.txt").write_text("FAKE_STALE_PRIVATE_SECRET")
-
-    async def dump(*args, **kwargs):
-        Path(args[args.index("--file") + 1]).write_bytes(b"fixture database dump without credentials")
-        return SimpleNamespace(communicate=AsyncMock(return_value=(b"", b"")), returncode=0)
-
-    monkeypatch.setattr(asyncio, "create_subprocess_exec", dump)
-    repo = MemoryRepository()
-    settings = SimpleNamespace(
-        backup_dir=target,
-        backup_hour_utc=2,
-        database_url="postgresql:///tank",
-        openma_database_url="postgresql:///oma",
-        data_dir=data,
-        config_dir=config,
-        logs_dir=logs,
-        codex_auth_path=auth,
-    )
-    result = await Scheduler(repo, settings, None, None).maintenance(now, force=True, prune=False)
-    backup = Path(result["path"])
-    manifest = verify_backup(backup)
-    all_bytes = b"".join(path.read_bytes() for path in backup.rglob("*") if path.is_file())
-    assert b"PRIVATE_" not in all_bytes and b"FAKE_STALE" not in all_bytes
-    assert not (backup / "data").exists()
-    assert not (backup / "config").exists() and not (backup / "logs").exists()
-    assert manifest["roots"] == {"bundles": str((data / "bundles").resolve())}
-    assert "subscription sign-in directory" in manifest["excluded"]
-    assert all(path.exists() for path in (auth, secrets / "gateway_key"))
-
-
-def test_existing_backup_with_newly_protected_credential_is_rejected_before_read(monkeypatch, tmp_path):
-    import hashlib
-    import json
-    from pathlib import Path
-
-    from tank.scheduler import protected_evidence_paths, verify_backup
-
-    data = tmp_path / "data"
-    auth = data / "auth-volume/auth.json"
-    backup = tmp_path / "backup"
-    backup.mkdir()
-    copied = backup / "data/auth-volume/auth.json"
-    copied.parent.mkdir(parents=True)
-    copied.write_text("FAKE_PRIVATE_CREDENTIAL")
-    files = {}
-    for name in ("tank.dump", "oma.dump"):
-        (backup / name).write_bytes(b"dump")
-        files[name] = hashlib.sha256(b"dump").hexdigest()
-    files["data/auth-volume/auth.json"] = hashlib.sha256(b"FAKE_PRIVATE_CREDENTIAL").hexdigest()
-    (backup / "manifest.json").write_text(json.dumps({"files": files, "roots": {"data": str(data)}}))
-    (backup / "COMPLETE").write_text("complete")
-    original = Path.read_bytes
-
-    def read(path, *args, **kwargs):
-        if path == copied:
-            raise AssertionError("Protected credentials must not be opened during verification")
-        return original(path, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "read_bytes", read)
-    with pytest.raises(ValueError, match="protected credential"):
-        verify_backup(backup, protected=protected_evidence_paths(SimpleNamespace(codex_auth_path=auth)))
-
-
-@pytest.mark.asyncio
-async def test_tick_does_not_wait_for_backup():
+async def test_tick_does_not_wait_for_the_postgres_cleanup():
     import asyncio
 
     repo = MemoryRepository()
@@ -828,7 +595,7 @@ async def test_tick_does_not_wait_for_backup():
         entered.set()
         await release.wait()
 
-    scheduler.maintenance = blocked
+    scheduler.postgres_cleanup = blocked
     scheduler.detect_scout_hooks = AsyncMock()
     scheduler.heartbeat = AsyncMock()
     try:
@@ -836,7 +603,7 @@ async def test_tick_does_not_wait_for_backup():
         await asyncio.wait_for(entered.wait(), 0.5)
         await asyncio.sleep(0)
         await asyncio.wait_for(scheduler.tick(), 0.5)
-        assert not scheduler.background["backup"].done()
+        assert not scheduler.background["postgres_cleanup"].done()
     finally:
         release.set()
         await scheduler.close()
@@ -970,38 +737,6 @@ async def test_reaction_targets_use_current_analysis_map_not_historical_edges():
     )
     await repo.put("evt.beneficiary_edges", "edge", {"event_id": "e", "map_version": 1, "token_id": "old"})
     assert await scheduler.analysis_tokens({"event_id": "e"}) == {"current", "bitcoin:BTC", "ethereum:ETH"}
-
-
-def legacy_full_backup_fixture(settings, now):
-    """Historical manifest compatibility fixture, not the current backup policy."""
-    import json
-    import shutil
-    from pathlib import Path
-
-    from tank.scheduler import file_digest, is_protected_evidence_path, protected_evidence_paths
-
-    final = Path(settings.backup_dir) / f"tank-{now.date()}"
-    final.mkdir()
-    protected = protected_evidence_paths(settings)
-    roots = {"data": Path(settings.data_dir), "config": Path(settings.config_dir)}
-    if Path(settings.logs_dir).is_dir():
-        roots["logs"] = Path(settings.logs_dir)
-    for label, root in roots.items():
-        for source in root.rglob("*"):
-            if source.is_file() and not is_protected_evidence_path(source, protected):
-                target = final / label / source.relative_to(root)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source, target)
-    for name, payload in (("tank.dump", b"dump tank"), ("oma.dump", b"dump oma")):
-        (final / name).write_bytes(payload)
-    files = {
-        path.relative_to(final).as_posix(): file_digest(path) for path in final.rglob("*") if path.is_file()
-    }
-    (final / "manifest.json").write_text(
-        json.dumps({"files": files, "roots": {label: str(root.resolve()) for label, root in roots.items()}})
-    )
-    (final / "COMPLETE").write_text(iso(now))
-    return final
 
 
 @pytest.mark.asyncio

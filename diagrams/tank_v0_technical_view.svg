@@ -77,8 +77,8 @@
 <text x="433.0" y="820.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">Creates jobs: EVAL_CONDITIONS every minute, MILESTONE_CHECK</text>
 <text x="433.0" y="835.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">at a milestone's time, REACTION_CAPTURE at each checkpoint</text>
 <text x="422.0" y="853.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="433.0" y="853.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">Hot-set demotion · heartbeat 08:00 UTC · retention · nightly backup</text>
-<text x="433.0" y="868.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">(<tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">pg_dump</tspan> and <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">bundles/</tspan> to an external disk)</text>
+<text x="433.0" y="853.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">Hot-set demotion · heartbeat 08:00 UTC · PostgreSQL cleanup</text>
+<text x="433.0" y="868.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">of market data and jobs</text>
 <rect x="410.0" y="895.0" width="404.0" height="386.0" rx="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.3"/>
 <text x="422.0" y="917.0" font-size="13" fill="#1F2933" text-anchor="start" xml:space="preserve"><tspan font-weight="700" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">analysis</tspan><tspan font-weight="700"> — plain code, no LLM</tspan></text>
 <text x="422.0" y="935.0" font-size="11.5" fill="#52606D" text-anchor="start" xml:space="preserve" data-maxw="380.0">The jobs below, and the code behind the agent's tools: outlook, thesis</text>
