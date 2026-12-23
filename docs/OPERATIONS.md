@@ -6,7 +6,12 @@ On Nexus, the [host-provisioned nginx site](../deploy/grafana/README.md#nexus-sh
 
 ## Deployment
 
-There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.yml`), started by hand on `main` with an optional commit SHA of `main` (default: its head). It fails for any other branch or for a commit that is not on `main`.
+There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.yml`). It starts in two ways:
+
+- **Automatically**, when CI (`ci.yml`) of a push to `main` succeeds. It deploys the commit that CI tested, and only while that commit is still the head of `main`; this is checked at the start and again right before the first SSH command. If `main` has moved on, the run finishes successfully without deploying, and the newer commit's own CI deploys it.
+- **By hand** on `main`, with an optional commit SHA of `main` (default: its head), to repeat a deploy or roll back. It fails for any other branch or for a commit that is not on `main`. A rollback lasts until the next merge to `main` deploys automatically.
+
+Deploys run one at a time. GitHub keeps only one waiting run: a newer one replaces it.
 
 1. CI (`ci.yml`) has already built and pushed every image of that commit to GHCR as `ghcr.io/frequensy23-coder/tank/<service>:<sha>`: `tank`, `tank-capture`, `tank-openma` (with the sandbox OCI layout baked in), `tank-postgres` and `tank-clickhouse`. The images contain all code, config, migrations, DDL, OpenMA agent definitions, skills and the PostgreSQL HBA rules. Grafana uses a digest-pinned upstream image with release-owned provisioning.
 2. Before selecting the requested commit, the workflow saves the trusted `main` orchestration helpers in `scripts/deploy/`. It waits for the selected commit's CI run to succeed, uses noninteractive `sudo` to stage the selected Compose files, X worker and Grafana assets under `/srv/tank-deploy/releases/<sha>/stack/`, install the saved helpers in `/srv/tank-deploy/` and run `deploy.sh <sha>` as root there. Historical targets never select their obsolete Apify-coupled deployment helper.
@@ -16,6 +21,28 @@ There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.y
 6. `deploy.sh` checks the live system for up to 8 minutes: one healthy capture, Tank running, a 1m kline recorded in the last 90 s, BTC perpetual OI and funding, exchange sources polled. These hold in every capture tier: prints and flow bars exist only for hot tokens (02 §4.9), so the check does not require them. If the checks do not pass, it deploys the previous commit (recorded in `/srv/tank-deploy/deployed`) the same way.
 
 A config change is a commit and a deploy. No manual host-side provisioning step is required.
+
+### SSH gate
+
+On the Nexus host the SSH key of GitHub Actions can run one program only: the forced command `/srv/tank-nexus/tools/actions-production-gate`. Its source is `scripts/deploy/actions-production-gate`. It refuses with exit 75 and `HOLD: Actions production admission rejected (<reason>)` unless all of this holds:
+
+1. The command is exactly one of the three that `deploy.yml` sends: stage a release, install the helpers, run `deploy.sh <sha>`. A change to these commands in `deploy.yml` needs the same change in the gate; `tests/test_deploy_gate.py` fails when they differ.
+2. For the two commands that name a commit, the public GitHub API, asked from the host without credentials, confirms that the commit is on `main` and that `ci.yml` succeeded for its push to `main`. No answer or an unreadable answer is a refusal. Without credentials GitHub allows 60 requests an hour per address; a deploy uses four.
+3. The production ticket and its signed ownership record, the storage, the Docker engine and the volume mapping are the expected ones.
+
+The gate does not check the content of the helpers or of the staged release; it relies on the workflow for that.
+
+The workflow never installs or changes the gate, so a merged change of the gate has no effect until the deployment owner installs it by hand, as root, from a checkout of `main` copied to the host as `/root/actions-production-gate`. Run it when no deploy is running:
+
+```sh
+cd /srv/tank-nexus/tools
+cp -p actions-production-gate "actions-production-gate.$(date -u +%Y%m%dT%H%M%SZ)"
+install -o root -g root -m 755 /root/actions-production-gate actions-production-gate.next
+SSH_ORIGINAL_COMMAND="sudo -n /srv/tank-deploy/deploy.sh <full sha of main with passed CI>" ./actions-production-gate.next --check-only
+mv -T actions-production-gate.next actions-production-gate
+```
+
+Rename only after `--check-only` prints `Actions production admission prerequisites verified; no command executed.` To go back, rename the saved copy over the gate the same way. If the live file has another owner or mode, keep those instead of `root:root 755`.
 
 ## Configuration and secrets
 
@@ -131,7 +158,7 @@ Compose fixes the subnet `172.30.60.0/24` and OpenMA's address `172.30.60.10`; t
 
 ## Decision-1 through Microsoft Foundry
 
-User decision 2026-10-25 replaces the service's Jev/OpenCode classifier. Follow [Foundry setup](FOUNDRY_DECISION.md) before the manual Deploy workflow. The existing production environment is not changed by this MR: the deployment owner must provision `TANK_FOUNDRY_API_KEY` in `/srv/tank-deploy/.env`; Compose refuses to start this release without it. Do not use Hermes's private credential file as Tank configuration.
+User decision 2026-10-25 replaces the service's Jev/OpenCode classifier. Follow [Foundry setup](FOUNDRY_DECISION.md) before the release is merged, because merging deploys it. The existing production environment is not changed by this MR: the deployment owner must provision `TANK_FOUNDRY_API_KEY` in `/srv/tank-deploy/.env`; Compose refuses to start this release without it. Do not use Hermes's private credential file as Tank configuration.
 
 `TANK_FOUNDRY_ENDPOINT` defaults to `https://alexeym-4644-resource.services.ai.azure.com` and `TANK_FOUNDRY_DEPLOYMENT` to `decision-1`. `tank doctor` checks the credential is present. The service has no free tier, Jev fallback or OpenCode credential path. Existing sandbox/OpenMA credentials are separate from this service migration.
 

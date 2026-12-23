@@ -10,7 +10,7 @@ Tank sets no card length limit of its own. The rich check includes table explana
 
 Telegram replies and forwards may carry rich_message instead of text. The inbox flattens native text, paragraphs, tables, nested blocks and lists before matching a forwarded card and composing the analyst's reference context.
 
-The main branch now contains code and specifications. CI runs for main and pull requests; deployment remains a manually invoked workflow on main.
+The main branch now contains code and specifications. CI runs for main and pull requests; a merged commit deploys automatically after its CI passes.
 
 API references, checked 23 October 2026:
 
