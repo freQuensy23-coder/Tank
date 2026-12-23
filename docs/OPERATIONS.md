@@ -22,7 +22,7 @@ Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one rep
 
 A config change is a commit and a deploy. No manual host-side provisioning step is required.
 
-The workflow brings everything it runs from this repository on every deploy, so nothing is installed on the host by hand. The SSH key of GitHub Actions logs in as root and has no forced command, so `PROD_SSH_KEY` must exist only as a secret of the `production` environment, which only `main` can use, never as a repository secret that a workflow on any branch can read. The checks of the commit (it is on `main`, its CI passed) are steps of the workflow. On the Nexus host Docker itself does not start unless the encrypted data disk and its mounts are in place.
+The workflow brings everything it runs from this repository on every deploy, so nothing is installed on the host by hand. The SSH key of GitHub Actions logs in as root and has no forced command; the checks of the commit (it is on `main`, its CI passed) are steps of the workflow. On the Nexus host Docker itself does not start unless the encrypted data disk and its mounts are in place.
 
 ## Configuration and secrets
 
