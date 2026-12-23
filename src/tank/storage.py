@@ -1653,6 +1653,7 @@ WITH aged AS MATERIALIZED (
 )
 DELETE FROM ops.jobs USING aged
 WHERE jobs.job_id = aged.job_id AND NOT jobs.immutable
+    AND jobs.status IN ('DONE','FAILED','EXPIRED') AND jobs.finished_at < %(cutoff)s
     AND NOT EXISTS (SELECT FROM referenced WHERE reference = aged.job_id)
 """
 

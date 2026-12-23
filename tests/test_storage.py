@@ -455,6 +455,36 @@ async def test_postgres_job_retention_never_loads_jobs_into_the_service(repo, mo
     assert await repo.prune_jobs(utcnow() - timedelta(days=30)) == 1
 
 
+@pytest.mark.integration
+@pytest.mark.postgres
+@pytest.mark.parametrize("repo", [pytest.param("postgres_fresh", id="postgres")], indirect=True)
+async def test_postgres_job_retention_keeps_a_job_queued_again_meanwhile(repo):
+    from psycopg.types.json import Jsonb
+
+    job = await repo.enqueue("RETENTION_TEST", {}, new_id("idem"))
+    job.update(status="DONE", finished_at=iso(utcnow() - timedelta(days=40)))
+    await repo.put("ops.jobs", job["job_id"], job)
+    async with repo.transaction():
+        await repo._conn().execute(
+            "UPDATE ops.jobs SET status='QUEUED', document=document || %s WHERE job_id=%s",
+            (Jsonb({"status": "QUEUED"}), job["job_id"]),
+        )
+        prune = asyncio.create_task(repo.prune_jobs(utcnow() - timedelta(days=30)))
+        async with asyncio.timeout(10):
+            while not (
+                await (
+                    await repo._conn().execute(
+                        "SELECT count(*) AS n FROM pg_stat_activity "
+                        "WHERE datname=current_database() AND wait_event_type='Lock'"
+                    )
+                ).fetchone()
+            )["n"]:
+                await repo._conn().execute("SELECT pg_stat_clear_snapshot()")
+                await asyncio.sleep(0.01)
+    assert await prune == 0
+    assert (await repo.get("ops.jobs", job["job_id"]))["status"] == "QUEUED"
+
+
 async def test_postgres_cleanup_checkpoint_survives_a_scheduler_restart(repo):
     from types import SimpleNamespace
 
