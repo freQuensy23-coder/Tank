@@ -58,7 +58,9 @@ install_host_files() {
   [ "$machine" = s274159 ] && [ -d "$source" ] || return 0
   while IFS= read -r -d '' file; do
     target=/${file#"$source/"}
-    if cmp -s "$file" "$target"; then continue; fi
+    mode=644
+    if [ -x "$file" ]; then mode=755; fi
+    if cmp -s "$file" "$target" && [ "$mode" = "$([ -x "$target" ] && echo 755 || echo 644)" ]; then continue; fi
     files+=("$file")
     if [[ $file == */etc/systemd/system/* ]]; then binds_only_active "$file" || return 1; reload=yes; fi
   done < <(find "$source" -type f -print0)
@@ -67,11 +69,19 @@ install_host_files() {
     mode=644
     if [ -x "$file" ]; then mode=755; fi
     install -D -m "$mode" "$file" "$target.next" &&
-      { [ ! -e "$target" ] || ln -f "$target" "$target.previous"; } &&
+      if [ -e "$target" ]; then ln -f "$target" "$target.previous" && host_replaced+=("$target"); else host_added+=("$target"); fi &&
       mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
     echo "installed $target; it takes effect at the next start of Docker"
   done
   if [ "$reload" = yes ]; then systemctl daemon-reload || failed=yes; fi
+  [ "$failed" = no ]
+}
+
+undo_host_files() {
+  local target failed=no
+  for target in "${host_replaced[@]}"; do mv -T "$target.previous" "$target" && echo "restored $target" || failed=yes; done
+  for target in "${host_added[@]}"; do rm -f "$target" && echo "removed $target" || failed=yes; done
+  if [[ " ${host_replaced[*]} ${host_added[*]} " == */etc/systemd/system/* ]]; then systemctl daemon-reload || failed=yes; fi
   [ "$failed" = no ]
 }
 
@@ -241,13 +251,15 @@ previous=$(cat deployed 2>/dev/null || true)
 [[ -z "$previous" || "$previous" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid previous release SHA"; exit 1; }
 tank_started=no
 host_started=no
+host_replaced=()
+host_added=()
 worker_previous=""
 worker_current=""
 recover() {
   local status=$?
   trap - EXIT INT TERM
-  if [ "$status" -ne 0 ] && [ "$host_started" = yes ] && [ -n "$previous" ]; then
-    install_host_files "$previous" || { echo "host file restore failed"; status=1; }
+  if [ "$status" -ne 0 ] && [ "$host_started" = yes ]; then
+    undo_host_files || { echo "host file restore failed"; status=1; }
   fi
   if [ "$status" -ne 0 ] && [ -n "$worker_previous" ] && [ "$worker_previous" != "$worker_current" ]; then
     python3 apify_worker.py restore "$worker_previous" || { echo "X worker restore failed"; status=1; }

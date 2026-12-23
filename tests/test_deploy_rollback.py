@@ -286,6 +286,9 @@ CHECK = "srv/tank-nexus/tools/check-production-storage"
         ("changed_reload_failed", "s274159", 1, [], 2, "old"),
         ("changed_unbound", "s274159", 1, [], 0, "old"),
         ("absent", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("identical_noexec", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("changed_added", "s274159", 0, [CANDIDATE], 1, "new"),
+        ("changed_added_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
     ],
 )
 def test_deploy_delivers_host_files_without_restarting_docker(
@@ -313,6 +316,11 @@ def test_deploy_delivers_host_files_without_restarting_docker(
         stats = {name: (host / name).stat() for name in (UNIT, DROPIN, CHECK)}
         return {name: (stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns) for name, stat in stats.items()}
 
+    added = "etc/systemd/system/added.mount"
+    if "added" in mode:
+        (tmp_path / "releases" / CANDIDATE / "stack/deploy/host" / added).write_text("added")
+    if mode == "identical_noexec":
+        (host / CHECK).chmod(0o600)
     before = state()
     hook = """roll() { printf '%s\\n' "$1" >> roll-calls; }
 verify() { [[ "$MODE" != *not_verified ]]; }
@@ -355,8 +363,13 @@ systemctl() {
     assert (host / DROPIN).read_text() == f"BindsTo=live.mount\n{installed}\n"
     assert (host / CHECK).read_text() == (host / UNIT).read_text() == installed
     assert os.access(host / CHECK, os.X_OK)
-    if expected_reloads:
-        assert (host / f"{UNIT}.previous").read_text() == ("old" if expected_status == 0 else "new")
+    assert (host / added).exists() == (mode == "changed_added")
+    if expected_status == 0 and expected_reloads:
+        assert (host / f"{UNIT}.previous").read_text() == "old"
+    elif mode == "identical_noexec":
+        assert (host / f"{CHECK}.previous").exists() and state()[UNIT] == before[UNIT]
+    elif expected_reloads:
+        assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
     else:
         assert state() == before
         assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
