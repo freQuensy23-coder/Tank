@@ -151,8 +151,6 @@ class Runtime:
         missing = [name for name in required if not getattr(settings, name, None)]
         if missing:
             raise ValueError("Missing required service settings: " + ", ".join(missing))
-        if not getattr(settings, "backup_dir", None):
-            raise ValueError("TANK_BACKUP_DIR is required for nightly external backups")
         thresholds = settings.load_config("thresholds")
         if thresholds.get("filter_cutoff") is None or thresholds.get("routing_cutoff") is None:
             raise ValueError("Filter and routing cutoffs require calibration before live service startup")

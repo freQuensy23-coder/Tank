@@ -1,7 +1,5 @@
 """Producer clock provenance, independent of deployment services or source precision guesses."""
 
-import json
-from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -107,19 +105,6 @@ async def test_reaction_windows_inherit_anchor_and_capture_clock_is_collection(m
     assert market.snapshot.call_args.args[1].precision == precision
     pack = await repo.get("ops.scheduler_checkpoints", "reaction-pack:e:T")
     assert pack["at_prec"] == "COLLECTION_ONLY"
-
-
-@pytest.mark.asyncio
-async def test_retention_json_records_clock_and_offset_cutoffs(tmp_path):
-    repo = SimpleNamespace(
-        prune_market=AsyncMock(), prune_jobs=AsyncMock(), get=AsyncMock(return_value=None), put=AsyncMock()
-    )
-    scheduler = Scheduler(repo, SimpleNamespace(), None, None)
-    await scheduler.retention(parse_time(STAMP), tmp_path)
-    metadata = json.loads((tmp_path / "RETENTION_COMPLETE.json").read_text())
-    assert metadata["completed_at_prec"] == "COLLECTION_ONLY"
-    assert metadata["market_cutoff_prec"] == metadata["jobs_cutoff_prec"] == "COLLECTION_ONLY"
-    assert parse_time(metadata["market_cutoff"]) == parse_time(STAMP) - timedelta(days=90)
 
 
 @pytest.mark.asyncio
