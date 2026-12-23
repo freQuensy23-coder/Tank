@@ -1,9 +1,19 @@
 <!-- Tank's ClickHouse (HLD §7.1): exchange market series and prints. The server takes at most
      40% of the host's RAM so PostgreSQL, Tank, capture and the agent sandboxes keep theirs; a query
      over its own limit fails instead of the server being killed. query_log is kept 3 days to find
-     heavy queries; the other system log tables are off. -->
+     heavy queries; the other system log tables are off. tank_postgres is how the server reads the
+     days of MAJOR+ events, which the table TTLs keep (HLD §7.1). -->
 <clickhouse>
     <max_server_memory_usage_to_ram_ratio>0.4</max_server_memory_usage_to_ram_ratio>
+    <named_collections>
+        <tank_postgres>
+            <host>postgres</host>
+            <port>5432</port>
+            <database>tank</database>
+            <user>tank</user>
+            <password from_env="TANK_DB_PASSWORD"/>
+        </tank_postgres>
+    </named_collections>
     <logger>
         <level>warning</level>
         <size>50M</size>

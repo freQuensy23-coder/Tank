@@ -27,52 +27,6 @@ def quiet_scheduler(repo):
 
 
 @pytest.mark.asyncio
-async def test_verified_backup_is_cached_per_process_day_but_force_and_restart_reverify(
-    monkeypatch, tmp_path
-):
-    final = tmp_path / f"tank-{NOW.date()}"
-    final.mkdir()
-    (final / "COMPLETE").write_text(iso(NOW))
-
-    calls = []
-    monkeypatch.setattr("tank.scheduler.verify_backup", lambda path, **kwargs: calls.append(path))
-    settings = SimpleNamespace(backup_dir=tmp_path)
-    scheduler = Scheduler(MemoryRepository(), settings, None, None)
-    scheduler.retention = AsyncMock()
-    for _ in range(3):
-        await scheduler.maintenance(NOW)
-    assert calls == [final]
-    assert scheduler.retention.await_count == 3
-    await scheduler.maintenance(NOW, force=True)
-    assert calls == [final, final]
-    restarted = Scheduler(MemoryRepository(), settings, None, None)
-    await restarted.maintenance(NOW, prune=False)
-    assert calls == [final, final, final]
-
-
-@pytest.mark.asyncio
-async def test_failed_backup_verification_never_enters_cache(monkeypatch, tmp_path):
-    final = tmp_path / f"tank-{NOW.date()}"
-    final.mkdir()
-    (final / "COMPLETE").write_text(iso(NOW))
-    count = 0
-
-    def fail(*args, **kwargs):
-        nonlocal count
-        count += 1
-        raise ValueError("checksum mismatch")
-
-    monkeypatch.setattr("tank.scheduler.verify_backup", fail)
-    scheduler = Scheduler(MemoryRepository(), SimpleNamespace(backup_dir=tmp_path), None, None)
-    scheduler.retention = AsyncMock()
-    for _ in range(2):
-        with pytest.raises(ValueError, match="checksum"):
-            await scheduler.maintenance(NOW)
-    assert count == 2
-    scheduler.retention.assert_not_awaited()
-
-
-@pytest.mark.asyncio
 async def test_expired_milestone_is_timer_missed_not_failed_source_outcome():
     repo = MemoryRepository()
     scheduler = Scheduler(repo, SimpleNamespace(), None, None)
@@ -186,28 +140,6 @@ async def test_conditions_share_truth_for_identical_event_token_cutoff():
         )
     await scheduler.eval_conditions(chosen_boundary(NOW, precision="EXACT").fields("cutoff"))
     truth.assess.assert_awaited_once()
-
-
-@pytest.mark.asyncio
-async def test_backup_cache_reverifies_replaced_manifest_identity(monkeypatch, tmp_path):
-    final = tmp_path / f"tank-{NOW.date()}"
-    final.mkdir()
-    (final / "COMPLETE").write_text(iso(NOW))
-    manifest = final / "manifest.json"
-    manifest.write_text("first manifest")
-    calls = []
-    monkeypatch.setattr(
-        "tank.scheduler.verify_backup", lambda path, **kwargs: calls.append(path) or {"files": {}}
-    )
-    scheduler = Scheduler(MemoryRepository(), SimpleNamespace(backup_dir=tmp_path), None, None)
-    await scheduler.maintenance(NOW, prune=False)
-    await scheduler.maintenance(NOW, prune=False)
-    assert len(calls) == 1
-    replacement = final / "replacement"
-    replacement.write_text("changed manifest identity")
-    replacement.replace(manifest)
-    await scheduler.maintenance(NOW, prune=False)
-    assert len(calls) == 2
 
 
 @pytest.mark.asyncio

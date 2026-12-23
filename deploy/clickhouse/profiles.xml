@@ -1,5 +1,6 @@
 <!-- Per-query memory for Tank's queries: 4 GB each, with GROUP BY and ORDER BY spilling to disk
-     past 2 GB, so one heavy query cannot take the server's whole share. -->
+     past 2 GB, so one heavy query cannot take the server's whole share. The user tank may use the
+     named collection tank_postgres (tank.xml). -->
 <clickhouse>
     <profiles>
         <default>
@@ -8,4 +9,9 @@
             <max_bytes_before_external_sort>2000000000</max_bytes_before_external_sort>
         </default>
     </profiles>
+    <users>
+        <tank>
+            <named_collection_control>1</named_collection_control>
+        </tank>
+    </users>
 </clickhouse>

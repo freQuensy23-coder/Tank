@@ -6,4 +6,4 @@ Source and BASE market collection are part of the normal service. Historical acq
 
 The previous local capture-only experiment stopped gracefully at `2026-10-18T21:51:49.898596966Z`. Its data and dated verification reports are retained as historical evidence, with interruptions preserved. They are not proof of the required full service acceptance.
 
-Backups recover PostgreSQL dumps and checksummed bundles through the documented restore procedure. See [OPERATIONS.md](OPERATIONS.md) for calibration, startup and recovery commands.
+Backups are made by the operator outside this repository. See [OPERATIONS.md](OPERATIONS.md) for calibration, startup and recovery commands.

@@ -86,7 +86,6 @@ module = [
     "tank.agents",
     "tank.agents.decision",
     "tank.agents.workflow",
-    "tank.backup",
     "tank.logging",
     "tank.market",
     "tank.market.capture",
