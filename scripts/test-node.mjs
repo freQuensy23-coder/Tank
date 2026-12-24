@@ -12,6 +12,7 @@ const lanes = {
     "tests/openma/lifecycle/runtime-identity.test.mjs",
     "tests/openma/lifecycle/node-lifecycle.test.mjs",
     "tests/openma/lifecycle/session-continues.test.mjs",
+    "tests/openma/lifecycle/image-cleanup.test.mjs",
     "tests/openma/lifecycle/replay-attachment.test.mjs",
     "tests/openma/lifecycle/custom-tool-validation.test.mjs",
     "tests/openma/events/span-finish-reason.test.mjs",

@@ -181,8 +181,8 @@ def main(argv=None, env_file=".env"):
         if len(argv) == 3 and argv[0] == "publish":
             previous, current = worker.publish(argv[1], argv[2])
             state = "unchanged" if previous == current else "published"
+            print(previous, current, flush=True)
             print(f"X worker {state}: {TAG} {previous} -> {current}", file=sys.stderr)
-            print(previous, current)
         elif len(argv) == 2 and argv[0] == "restore":
             worker.tag(argv[1])
             print(f"X worker restored: {TAG} -> {argv[1]}", file=sys.stderr)

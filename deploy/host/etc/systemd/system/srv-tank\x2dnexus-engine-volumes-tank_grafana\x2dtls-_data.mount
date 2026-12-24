@@ -1,0 +1,9 @@
+[Unit]
+BindsTo=srv-tank\x2dnexus-live.mount
+After=srv-tank\x2dnexus-live.mount
+
+[Mount]
+What=/srv/tank-nexus/live/cut-20261121T201414Z/roots/tank_grafana-tls
+Where=/srv/tank-nexus/engine/volumes/tank_grafana-tls/_data
+Type=none
+Options=bind,nosuid,nodev

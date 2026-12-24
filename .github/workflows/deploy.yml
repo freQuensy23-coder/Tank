@@ -115,6 +115,7 @@ jobs:
           fi
           if git cat-file -e "$SHA:deploy/grafana/nginx/compose.yaml" 2>/dev/null; then files+=(deploy/grafana/nginx/compose.yaml); fi
           if git cat-file -e "$SHA:apify/x-reader" 2>/dev/null; then files+=(apify/x-reader); fi
+          if git cat-file -e "$SHA:deploy/host" 2>/dev/null; then files+=(deploy/host); fi
           git archive "$SHA" "${files[@]}" | ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n bash -eu -c '
             install -d -m 700 $release
             stage=\$(mktemp -d $release/.stage.XXXXXXXX)

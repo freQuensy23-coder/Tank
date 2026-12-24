@@ -442,7 +442,8 @@ The Node coordinator guarantees:
    transaction under the Session revision CAS;
 2. strict FIFO within a Session and parallel claims across Sessions;
 3. one winning claim generation, renewable only by its owner/attempt;
-4. expired attempts may be reclaimed only by a different live owner;
+4. expired attempts may be reclaimed by any live owner, except the attempts
+   that the claiming process is still running;
 5. interrupt intent is durable, cancels queued work, and is observed through
    renewal by a running owner;
 6. every canonical runtime projection is committed with the execution fence,
