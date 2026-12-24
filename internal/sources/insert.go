@@ -3,12 +3,16 @@ package sources
 import (
 	"context"
 	"slices"
+	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 type merged struct{ externalID, original string }
@@ -64,6 +68,13 @@ func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows
 	if len(ready) == 0 {
 		return done, nil
 	}
+	diffs := f.source.id == instrumentSource
+	if diffs {
+		var err error
+		if ready, err = repeated(ctx, tx, ready); err != nil {
+			return done, err
+		}
+	}
 	known, err := newsdb.Known(ctx, tx, f.source.id, externalIDs(ready))
 	if err != nil {
 		return done, err
@@ -85,9 +96,12 @@ func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows
 	for _, item := range slices.Backward(fresh) {
 		item.NextAttemptAt = now
 		if item.Status == rows.ItemNew && item.ContentHash != nil {
-			original, found, err := items.FindOriginal(ctx, tx, item, s.SourceParser.SamePublication)
-			if err != nil {
-				return done, err
+			var original string
+			var found bool
+			if !diffs {
+				if original, found, err = items.FindOriginal(ctx, tx, item, s.SourceParser.SamePublication); err != nil {
+					return done, err
+				}
 			}
 			if found {
 				item.Status, item.DuplicateOf = rows.ItemDuplicate, &original
@@ -111,6 +125,33 @@ func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows
 		}
 	}
 	return done, nil
+}
+
+func repeated(ctx context.Context, tx store.Tx, ready []rows.Item) ([]rows.Item, error) {
+	type occurrence struct {
+		ExternalID string
+		ObservedAt time.Time
+	}
+	stored, err := store.Collect[occurrence](ctx, tx, `SELECT external_id, observed_at FROM tank.items
+		WHERE source_id = @source AND external_id = ANY(@ids::text[])`,
+		pgx.NamedArgs{"source": instrumentSource, "ids": externalIDs(ready)})
+	if err != nil {
+		return nil, err
+	}
+	first := make(map[string]time.Time, len(stored))
+	for _, one := range stored {
+		first[one.ExternalID] = one.ObservedAt
+	}
+	ready = slices.Clone(ready)
+	for i, item := range ready {
+		at, known := first[item.ExternalID]
+		if !known || at.Equal(item.ObservedAt.Truncate(time.Microsecond)) {
+			continue
+		}
+		ready[i].ExternalID = items.ExternalID(item.ExternalID + "|" + timeprec.ISO(item.ObservedAt))
+		ready[i].ItemID = items.ID(item.SourceID, ready[i].ExternalID)
+	}
+	return ready, nil
 }
 
 func (s *Service) show(ctx context.Context, tx store.Tx, itemIDs []string) error {

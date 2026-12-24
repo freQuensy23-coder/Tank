@@ -3,6 +3,7 @@
 package sources
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
@@ -289,6 +291,54 @@ func TestPort_instrument_baseline_diff_and_bybit_cursor(t *testing.T) {
 	same(t, *w.feed(0).LastError, "Repeated Bybit instrument cursor")
 	if row := w.feed(0); !row.LastOkAt.Equal(testkit.Now().Add(time.Minute)) {
 		t.Error(row.LastOkAt)
+	}
+}
+
+func TestEveryReturnOfAnInstrumentToAnEarlierStateIsNews(t *testing.T) {
+	w := newWorld(t, instrumentsFeed())
+	state := func(aaa, bbb string) {
+		w.instrumentPages(bybit("n", "AAA "+aaa), bybit("", "BBB "+bbb))
+		w.clock.Advance(time.Minute)
+		w.poll("S14", 0)
+	}
+	state("Trading", "Trading")
+	for range 3 {
+		state("Closed", "Trading")
+		state("Trading", "Trading")
+	}
+	same(t, w.list(`SELECT status || ' ' || count(*) FROM tank.items GROUP BY status`, nil), "NEW 6")
+	same(t, w.list(`SELECT count(DISTINCT body)::text FROM tank.items`, nil), "2")
+	for range 2 {
+		state("Closed", "Closed")
+		state("Trading", "Trading")
+	}
+	same(t, w.list(`SELECT status || ' ' || count(*) FROM tank.items GROUP BY status`, nil), "NEW 10")
+	same(t, w.list(`SELECT count(*)::text FROM tank.items WHERE external_id ~ '^bybit\|[^|]*\|[A-Za-z]+\|[0-9a-f]{64}$'`, nil), "4")
+	state("Trading", "Trading")
+	same(t, w.list(`SELECT count(*)::text FROM tank.items`, nil), "10")
+}
+
+func TestRepeatedStorageOfOneInstrumentChangeAddsNothing(t *testing.T) {
+	w := newWorld(t, instrumentsFeed())
+	f := feedAt(w.s, "S14", 0)
+	at := w.clock.Now()
+	halt := func(at time.Time) int {
+		ready, refused := w.s.prepare(f, []entry{{at: at, row: record.Record{
+			"external_id": "bybit|spot|AAA|x", "title": "AAA instrument change", "text": "{}",
+		}}}, false)
+		if len(ready) != 1 || len(refused) != 0 {
+			t.Fatal(ready, refused)
+		}
+		var done stored
+		must(t, w.s.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) (err error) {
+			done, err = w.s.insert(ctx, tx, f, ready)
+			return err
+		}))
+		return done.inserted
+	}
+	got := []int{halt(at), halt(at), halt(at.Add(time.Minute)), halt(at.Add(time.Minute)), halt(at.Add(time.Hour))}
+	if !slices.Equal(got, []int{1, 0, 1, 0, 1}) {
+		t.Fatal(got)
 	}
 }
 
