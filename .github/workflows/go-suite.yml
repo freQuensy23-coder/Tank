@@ -30,6 +30,10 @@ jobs:
         with:
           go-version: "1.25.14"
           cache-dependency-path: go.sum
+      - name: Install the renderer of the production image
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
       - name: Run the units with the race detector
         env:
           SHARD: ${{ matrix.shard }}
@@ -75,6 +79,10 @@ jobs:
           echo "TANK_PYTHON=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
       - name: Start the databases of this job
         run: scripts/ci/services.sh start
+      - name: Install the renderer of the production image
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
       - name: Run the integration tests on real databases
         env:
           SHARD: ${{ matrix.shard }}

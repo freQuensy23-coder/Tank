@@ -11,7 +11,7 @@ Run tests in a local checkout. Never use production credentials, production data
 
 `GOFLAGS` is needed for every Go command as long as `vendor/` holds OpenMA instead of Go modules. The Go version is the one in `go.mod`.
 
-The tests without a tag need no network, database or container. Those with a tag need something outside:
+The tests without a tag need no network, database or container. Every run needs `rsvg-convert` (package `librsvg2-bin`) on the `PATH`. Tests with a tag need something more:
 
 | Tag | Needs | Command |
 |---|---|---|
