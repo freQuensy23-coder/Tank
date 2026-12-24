@@ -49,7 +49,7 @@ func (c *Contract) Arguments(ctx context.Context, q store.Querier, call contract
 }
 
 func decodeArguments(call contracts.ToolCall) (record.Object, error) {
-	decoded, err := record.DecodeOrdered(call.Raw)
+	decoded, err := Read(call.Raw)
 	given, ok := decoded.(record.Object)
 	if err != nil || !ok {
 		return nil, fault.Value("Tool arguments must be an object")

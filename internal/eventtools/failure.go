@@ -14,6 +14,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/httpx"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/toolargs"
 )
 
 type failure struct {
@@ -34,7 +35,7 @@ func (e *credentialError) Error() string     { return e.reason }
 func (e *credentialError) ErrorKind() string { return "CredentialRejected" }
 
 func (d *Dispatcher) refuseCredentials(raw []byte) error {
-	given, err := record.Decode(raw)
+	given, err := toolargs.Read(raw)
 	if err != nil {
 		return nil
 	}
