@@ -31,9 +31,12 @@ const (
   tank-compare intake CASE OUTPUT [--config FOLDER] [--verbose]
       reads recorded source bodies with the Go code, filters and routes the news; needs ` + postgresVariable + `
   tank-compare diff [--json FILE] FOLDER...
-      compares python.json with go.json in every folder; ends with 1 when a difference is not accepted or an entry has no hit
-`
+      compares python.json with go.json in every folder; ends with 1 when a difference is not accepted or an entry has no hit`
 )
+
+type misuse struct{}
+
+func (misuse) Error() string { return usage }
 
 type variables map[string]string
 
@@ -44,7 +47,7 @@ func (v variables) Lookup(name string) (string, bool) {
 
 func Main(ctx context.Context, args []string, out, problems io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprint(problems, usage)
+		_, _ = fmt.Fprintln(problems, usage)
 		return exitFailed
 	}
 	var err error
@@ -57,10 +60,10 @@ func Main(ctx context.Context, args []string, out, problems io.Writer) int {
 	case "diff":
 		code, err = diffCommand(args[1:], out, problems)
 	default:
-		err = errors.New(usage)
+		err = misuse{}
 	}
 	if err != nil {
-		fmt.Fprintln(problems, err)
+		_, _ = fmt.Fprintln(problems, err)
 		return exitFailed
 	}
 	return code
@@ -79,7 +82,7 @@ func runCommand(ctx context.Context, args []string, problems io.Writer, play wor
 		return err
 	}
 	if len(paths) != 2 {
-		return errors.New(usage)
+		return misuse{}
 	}
 	raw, err := os.ReadFile(paths[0])
 	if err != nil {
@@ -161,7 +164,7 @@ func diffCommand(args []string, out, problems io.Writer) (int, error) {
 		return 0, err
 	}
 	if len(folders) == 0 {
-		return 0, errors.New(usage)
+		return 0, misuse{}
 	}
 	var pairs []Pair
 	for _, folder := range folders {

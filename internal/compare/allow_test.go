@@ -21,15 +21,6 @@ func rulesOf(t *testing.T, text string) *AllowList {
 	return list
 }
 
-func noFindings(t *testing.T) *AllowList {
-	t.Helper()
-	list, err := ParseFindings([]byte("[]"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	return list
-}
-
 func TestAllowListCoversOnlyWhatItNames(t *testing.T) {
 	list := rulesOf(t, list6)
 	unexplained, accepted := list.Apply([]Difference{

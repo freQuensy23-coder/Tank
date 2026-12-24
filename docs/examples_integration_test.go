@@ -40,6 +40,12 @@ var (
 	hour                = time.Date(2026, time.December, 23, 12, 0, 0, 0, time.UTC)
 )
 
+var (
+	tableHeading = regexp.MustCompile(`(?m)^## (tank|mkt)\.(\w+)$`)
+	columnCell   = regexp.MustCompile("(?m)^\\| ((?:`\\w+`\\??(?:, )?)+) \\|")
+	columnName   = regexp.MustCompile("`(\\w+)`")
+)
+
 func arguments() map[string]string {
 	return map[string]string{
 		"url": pageURL, "excerpt": "opens its app", "event_id": "EVT-1", "words": "world bank", "token_id": token, "entity_id": "world",
@@ -335,4 +341,29 @@ func TestTheGuideNamesExactlyWhatTheAgentCanRead(t *testing.T) {
 			}
 		}
 	}
+}
+
+func documentedColumns(t *testing.T) map[string][]string {
+	t.Helper()
+	guide, found := read(t, guideFile), map[string][]string{}
+	headings := tableHeading.FindAllStringSubmatchIndex(guide, -1)
+	for i, at := range headings {
+		end := len(guide)
+		if i+1 < len(headings) {
+			end = headings[i+1][0]
+		}
+		section := guide[at[1]:end]
+		if stop := strings.Index(section, "\n# "); stop >= 0 {
+			section = section[:stop]
+		}
+		table, _, _ := strings.Cut(section, "\n\n```")
+		table, _, _ = strings.Cut(table, "\n| `kind` | `payload` |")
+		schema, name := guide[at[2]:at[3]], guide[at[4]:at[5]]
+		for _, row := range columnCell.FindAllStringSubmatch(table, -1) {
+			for _, column := range columnName.FindAllStringSubmatch(row[1], -1) {
+				found[schema] = append(found[schema], name+"."+column[1])
+			}
+		}
+	}
+	return found
 }

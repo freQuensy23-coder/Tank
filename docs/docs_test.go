@@ -15,11 +15,8 @@ import (
 const guideFile = "config/skills/tank-data/references/DATA_GUIDE.md"
 
 var (
-	sqlBlock     = regexp.MustCompile("(?s)```sql\n(.*?)```")
-	tableHeading = regexp.MustCompile(`(?m)^## (tank|mkt)\.(\w+)$`)
-	columnCell   = regexp.MustCompile("(?m)^\\| ((?:`\\w+`\\??(?:, )?)+) \\|")
-	columnName   = regexp.MustCompile("`(\\w+)`")
-	gone         = regexp.MustCompile(`\b(?:(?:ingest|evt|ana|ops|reg|scout|qa)\.[a-z_]+\b|` +
+	sqlBlock = regexp.MustCompile("(?s)```sql\n(.*?)```")
+	gone     = regexp.MustCompile(`\b(?:(?:ingest|evt|ana|ops|reg|scout|qa)\.[a-z_]+\b|` +
 		`out\.(?:alerts|deliveries|ops_notices|ops_cards|evidence_bundles|reaction_checkpoints|user_questions)|` +
 		`(?:source_items|event_observations|state_changes|ems_assessments|capture_chains_v|beneficiary_maps|beneficiary_edges|` +
 		`watch_conditions|market_truth_assessments|reaction_checkpoints|evidence_bundles|ops_notices|ops_cards|user_questions|` +
@@ -88,31 +85,6 @@ func examples(t *testing.T) []example {
 				if statement = strings.TrimSpace(statement); statement != "" {
 					found = append(found, example{name, statement})
 				}
-			}
-		}
-	}
-	return found
-}
-
-func documentedColumns(t *testing.T) map[string][]string {
-	t.Helper()
-	guide, found := read(t, guideFile), map[string][]string{}
-	headings := tableHeading.FindAllStringSubmatchIndex(guide, -1)
-	for i, at := range headings {
-		end := len(guide)
-		if i+1 < len(headings) {
-			end = headings[i+1][0]
-		}
-		section := guide[at[1]:end]
-		if stop := strings.Index(section, "\n# "); stop >= 0 {
-			section = section[:stop]
-		}
-		table, _, _ := strings.Cut(section, "\n\n```")
-		table, _, _ = strings.Cut(table, "\n| `kind` | `payload` |")
-		schema, name := guide[at[2]:at[3]], guide[at[4]:at[5]]
-		for _, row := range columnCell.FindAllStringSubmatch(table, -1) {
-			for _, column := range columnName.FindAllStringSubmatch(row[1], -1) {
-				found[schema] = append(found[schema], name+"."+column[1])
 			}
 		}
 	}
