@@ -1,13 +1,23 @@
 import dataclasses
 import json
+import os
 import random
+import subprocess
+import sys
+import tempfile
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
+
+from truth_base_rows import new_record, new_rows, packed
 
 from tank.analysis import truth, truth_sql
 from tank.util import iso
 
 MODEL = "internal/truth/model/testdata/golden/model.jsonl.gz"
+STATEMENTS = "internal/truth/statements/testdata/golden/{}.jsonl.gz"
+ROOT = Path(__file__).resolve().parents[2]
+UNRECORDED = "tests/test_truth_oi_sql.py::test_retained_f11_binance_and_bybit_endpoints_make_the_composite"
 END = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 SECOND = timedelta(seconds=1)
 
@@ -392,5 +402,103 @@ def pure_cases():
         yield MODEL, f"fingerprint-{index}", fingerprint, (value,)
 
 
+def revived(value):
+    if isinstance(value, list):
+        return [revived(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    if value.keys() == {"$dec"}:
+        return Decimal(value["$dec"])
+    if value.keys() == {"$time"}:
+        return datetime.fromisoformat(value["$time"])
+    if value.keys() == {"$float"}:
+        return float(value["$float"])
+    return {key: revived(item) for key, item in value.items()}
+
+
+def captured():
+    with tempfile.TemporaryDirectory() as directory:
+        target = Path(directory) / "capture.jsonl"
+        tests = sorted(str(path) for path in (ROOT / "tests").glob("test_truth*_sql.py"))
+        environment = os.environ | {
+            "TRUTH_BASE_CAPTURE": str(target),
+            "PYTHONPATH": os.pathsep.join((str(ROOT / "src"), str(Path(__file__).resolve().parent))),
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
+        options = ("-p", "truth_base_capture", "-p", "no:cacheprovider", "-q", "-m", "integration")
+        found = subprocess.run(
+            (sys.executable, "-m", "pytest", *options, "--deselect", UNRECORDED, *tests),
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+        )
+        if found.returncode:
+            raise RuntimeError(found.stdout[-2000:] + found.stderr[-2000:])
+        with target.open() as lines:
+            return [json.loads(line) for line in lines]
+
+
+def evidence_of(snapshot):
+    kept = {name: value for name, value in snapshot.items() if not name.endswith("_sql")}
+    for name, rows in (("volume_sql", "buckets"), ("flow_sql", "spot"), ("relative_sql", "horizons")):
+        if name in snapshot:
+            kept[rows] = snapshot[name][rows]
+    return kept
+
+
+def statement_steps(log):
+    steps, results, calls, quotes = [], [], {}, {}
+    for position, entry in enumerate(log):
+        entry = revived(entry)
+        if entry["kind"] == "insert":
+            for row in entry["rows"]:
+                if "quote_asset" in row:
+                    quotes[row["instrument_id"]] = row["quote_asset"]
+            table, rows = new_rows(entry["table"], entry["rows"])
+            if rows:
+                steps.append({"insert": table, **packed(rows)})
+        elif entry["kind"] == "call":
+            statement, values = entry["statement"], entry["values"]
+            calls[position] = len(results)
+            steps.append({"call": statement, "values": new_values(statement, values, quotes)})
+            results.append([new_record(statement, row) for row in entry["rows"]])
+        else:
+            inner = [calls[i] for i in range(entry["first"], position) if i in calls]
+            given = entry["given"]
+            for name in ("windows", "flips"):
+                if name in given:
+                    given[name] = [[window, seconds] for window, seconds in (given[name] or {}).items()]
+            snapshot = evidence_of(entry["snapshot"])
+            steps.append({"evidence": entry["name"], "snapshot": snapshot, "given": given, "calls": inner})
+    return steps, results
+
+
+def new_values(statement, values, quotes):
+    if statement == "benchmark_reaction":
+        return values | {"assembled": truth.AS_OF_ALL}
+    if statement == "book_fragmentation":
+        return values | {"quotes": [quotes.get(i) or "" for i in values["instrument_ids"]]}
+    if statement.startswith("supply_"):
+        return {name: value for name, value in values.items() if name != "assembled"}
+    return values
+
+
+def recorded(results):
+    def statements(steps):
+        return results
+
+    return statements
+
+
+def statement_cases():
+    for entry in captured():
+        file, _, name = entry["test"].partition("::")
+        steps, results = statement_steps(entry["log"])
+        path = STATEMENTS.format(file.removeprefix("test_truth_").removesuffix("_sql.py").removesuffix(".py"))
+        yield path, name, recorded(results), [steps]
+
+
 def cases():
     yield from pure_cases()
+    yield from statement_cases()
