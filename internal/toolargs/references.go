@@ -68,15 +68,15 @@ func (r references) describeClaim(row record.Record) record.Record {
 	return description
 }
 
-type Described struct {
+type described struct {
 	value any
 	known references
 }
 
-func (c *Contract) Describe(ctx context.Context, q store.Querier, value any) (Described, error) {
+func (c *Contract) Describe(ctx context.Context, q store.Querier, value any) (any, error) {
 	plain, err := unordered(value)
 	if err != nil {
-		return Described{}, err
+		return nil, err
 	}
 	named := map[string][]string{}
 	collect(plain, named)
@@ -91,7 +91,7 @@ func (c *Contract) Describe(ctx context.Context, q store.Querier, value any) (De
 	for id, fact := range facts {
 		l.known.put(kindClaim, id, l.known.describeClaim(fact))
 	}
-	return Described{value: plain, known: l.known}, l.err
+	return described{value: plain, known: l.known}, l.err
 }
 
 func collect(value any, named map[string][]string) {

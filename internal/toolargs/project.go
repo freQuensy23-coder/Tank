@@ -26,8 +26,8 @@ func (c *Contract) Project(value any) any {
 
 func (c *Contract) project(value any) (any, error) {
 	p := projector{registry: c.registry}
-	if described, ok := value.(Described); ok {
-		p.known, value = described.known, described.value
+	if d, ok := value.(described); ok {
+		p.known, value = d.known, d.value
 	}
 	plain, err := unordered(value)
 	if err != nil {

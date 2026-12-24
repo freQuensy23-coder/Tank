@@ -3,6 +3,7 @@ import tempfile
 from pathlib import Path
 
 from cases_tools_contract_arguments import argument_and_result_cases
+from cases_tools_contract_dispatch import dispatch_cases
 from cases_tools_contract_schema import schema_cases
 
 from tank.analysis.decisions import DecisionEngine
@@ -355,3 +356,4 @@ def cases():
             yield EVENTS, f"{function.__name__}-{name}", function, args
     yield from schema_cases()
     yield from argument_and_result_cases()
+    yield from dispatch_cases()
