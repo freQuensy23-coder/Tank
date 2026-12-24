@@ -208,6 +208,7 @@ func TestABatchOverItsBudgetContinuesWithTheOldestNextMinute(t *testing.T) {
 		f.env.Clock.Advance(8 * time.Second)
 		return price("11"), nil
 	}
+	f.checker.atOnce = 1
 	for _, name := range []string{"a", "b", "c"} {
 		watchtest.AddWatches(t, f.env.Store, metric(name, strings.ToUpper(name), below10))
 	}

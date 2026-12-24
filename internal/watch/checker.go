@@ -31,6 +31,7 @@ const (
 	conditionBudget = 8 * time.Second
 	keepUnusedReads = 600 * time.Second
 	checkTimeout    = 50 * time.Second
+	readsAtOnce     = 4
 
 	messagePriority = 1
 )
@@ -50,6 +51,7 @@ type Checker struct {
 	log           *slog.Logger
 	reads         *marketReads
 	batch, single time.Duration
+	atOnce        int
 	attempted     map[string]time.Time
 }
 
@@ -60,6 +62,7 @@ func New(d Deps) (*Checker, error) {
 	log := d.Log.With(redact.LoggerKey, "tank.watch")
 	return &Checker{
 		store: d.Store, sessions: d.Sessions, clock: d.Clock, log: log, batch: batchBudget, single: conditionBudget,
+		atOnce:    readsAtOnce,
 		attempted: map[string]time.Time{},
 		reads: &marketReads{
 			truth: d.Truth, clock: d.Clock, log: log, keep: keepUnusedReads,
@@ -82,6 +85,7 @@ type armed struct {
 
 type batch struct {
 	needed map[pair][]condexpr.Requirement
+	begun  map[truthKey]*marketRead
 	truths map[truthKey]answer
 	events map[string]loaded
 }
@@ -110,14 +114,15 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 	}
 	c.reads.sweep()
 	conditions := c.order(watches)
-	b := batch{needed: needs(conditions), truths: map[truthKey]answer{}, events: map[string]loaded{}}
-	started := c.clock.Mono()
+	b := batch{needed: needs(conditions), begun: map[truthKey]*marketRead{}, truths: map[truthKey]answer{}, events: map[string]loaded{}}
+	started, postponed := c.clock.Mono(), 0
 	var failures []error
 	for i, condition := range conditions {
-		if c.clock.Mono()-started > c.batch {
-			c.log.Warn("EVAL_CONDITIONS budget of " + seconds(c.batch) + "s reached; " +
-				count(len(conditions)-i) + " of " + count(len(conditions)) + " conditions continue next minute")
-			break
+		if c.clock.Mono()-started <= c.batch {
+			c.startReads(ctx, &b, conditions[i:], cutoff)
+		} else if key, reads := condition.newestRead(cutoff); reads && !b.has(key) {
+			postponed++
+			continue
 		}
 		until := min(started+c.batch, c.clock.Mono()+c.single)
 		err := fault.Guard(func() error { return c.check(ctx, &b, condition, cutoff, until) })
@@ -136,7 +141,42 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 			failures = append(failures, err)
 		}
 	}
+	if postponed > 0 {
+		c.log.Warn("EVAL_CONDITIONS budget of " + seconds(c.batch) + "s reached; " +
+			count(postponed) + " of " + count(len(conditions)) + " conditions continue next minute")
+	}
 	return errors.Join(failures...)
+}
+
+func (b *batch) has(key truthKey) bool {
+	_, known := b.truths[key]
+	return known
+}
+
+func (a armed) newestRead(cutoff time.Time) (key truthKey, reads bool) {
+	if a.err != nil || a.expr.Milestone() || a.expr.Timed || !a.watch.ExpiresAt.After(cutoff) {
+		return truthKey{}, false
+	}
+	asked := condition{expr: a.expr, created: a.watch.CreatedAt}
+	at, exact, _, err := asked.newest(cutoff)
+	return truthKey{pair: pairOf(a.watch), at: at.UnixMicro(), exact: exact}, err == nil && asked.reads(at)
+}
+
+func (c *Checker) startReads(ctx context.Context, b *batch, next []armed, cutoff time.Time) {
+	running := map[*marketRead]bool{}
+	for _, a := range next {
+		if len(running) >= c.atOnce {
+			return
+		}
+		key, reads := a.newestRead(cutoff)
+		if !reads || b.has(key) {
+			continue
+		}
+		read := c.begin(ctx, b, key)
+		if !read.finished() {
+			running[read] = true
+		}
+	}
 }
 
 func (c *Checker) order(watches []rows.Watch) []armed {
@@ -231,6 +271,15 @@ func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time
 	return nil
 }
 
+func (c *Checker) begin(ctx context.Context, b *batch, key truthKey) *marketRead {
+	read, known := b.begun[key]
+	if !known {
+		read = c.reads.find(ctx, key.pair, b.needed[key.pair], time.UnixMicro(key.at).UTC(), key.exact)
+		b.begun[key] = read
+	}
+	return read
+}
+
 func (c *Checker) snapshot(ctx context.Context, b *batch, eventID string) (eventsdb.Snapshot, error) {
 	found, known := b.events[eventID]
 	if !known {
@@ -244,7 +293,7 @@ func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exac
 	key := truthKey{pair: p, at: at.UnixMicro(), exact: exact}
 	found, known := b.truths[key]
 	if !known {
-		found.reading, found.err = c.reads.get(ctx, p, b.needed[p], at, exact, until-c.clock.Mono())
+		found.reading, found.err = c.reads.wait(ctx, c.begin(ctx, b, key), until-c.clock.Mono())
 		if errors.Is(found.err, errStillReading) {
 			return found.reading, found.err
 		}

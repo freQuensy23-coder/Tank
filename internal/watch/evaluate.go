@@ -37,22 +37,33 @@ type observation struct {
 	view    record.Record
 }
 
-func (c condition) evaluate(ctx context.Context, cutoff time.Time, read marketReader) (verdict, error) {
-	lengths := make([]time.Duration, len(c.expr.All))
+func (c condition) newest(cutoff time.Time) (marketCutoff time.Time, exact bool, lengths []time.Duration, err error) {
+	lengths = make([]time.Duration, len(c.expr.All))
 	var longest time.Duration
 	for i, leaf := range c.expr.All {
-		length, err := windowLength(leaf.Window)
-		if err != nil {
-			return verdict{}, err
+		if lengths[i], err = windowLength(leaf.Window); err != nil {
+			return cutoff, false, nil, err
 		}
-		lengths[i] = length
 		if persistent(leaf) {
-			longest = max(longest, length)
+			longest = max(longest, lengths[i])
 		}
 	}
-	marketCutoff := cutoff
 	if longest > 0 {
-		marketCutoff = floor(cutoff, longest)
+		return floor(cutoff, longest), true, lengths, nil
+	}
+	return cutoff, false, lengths, nil
+}
+
+func (c condition) reads(marketCutoff time.Time) bool {
+	return slices.ContainsFunc(c.expr.All, func(leaf condexpr.Leaf) bool {
+		return !leaf.ReadsEvent() && (!persistent(leaf) || marketCutoff.After(c.created))
+	})
+}
+
+func (c condition) evaluate(ctx context.Context, cutoff time.Time, read marketReader) (verdict, error) {
+	marketCutoff, exact, lengths, err := c.newest(cutoff)
+	if err != nil {
+		return verdict{}, err
 	}
 	latest := make([]observation, len(c.expr.All))
 	allMatched, allObserved, allAvailable := true, true, true
@@ -64,7 +75,7 @@ func (c condition) evaluate(ctx context.Context, cutoff time.Time, read marketRe
 		at := reading{at: cutoff}
 		if !leaf.ReadsEvent() {
 			var err error
-			if at, err = read(ctx, marketCutoff, longest > 0); err != nil {
+			if at, err = read(ctx, marketCutoff, exact); err != nil {
 				return verdict{}, err
 			}
 		}

@@ -82,8 +82,7 @@ func (m *marketReads) sweep() {
 	}
 }
 
-func (m *marketReads) get(ctx context.Context, p pair, needed []condexpr.Requirement, cutoff time.Time, exact bool, most time.Duration) (reading, error) {
-	read := m.find(ctx, p, needed, cutoff, exact)
+func (m *marketReads) wait(ctx context.Context, read *marketRead, most time.Duration) (reading, error) {
 	if !read.finished() {
 		if most <= 0 {
 			return reading{}, errStillReading
