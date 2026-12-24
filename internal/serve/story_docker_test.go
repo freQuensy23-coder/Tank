@@ -111,7 +111,7 @@ func newDockerWorld(t *testing.T) *world {
 		image = "tankgo-agent-sandbox-test"
 	}
 	w.settings["TANK_SANDBOX_IMAGE"], w.settings["TANK_SANDBOX_NETWORK"] = image, network
-	w.settings["TANK_SANDBOX_MEMORY_MIB"], w.settings["TANK_AGENT_DB_PASSWORD"] = "1024", agentSecret
+	w.settings["TANK_AGENT_DB_PASSWORD"] = agentSecret
 	t.Cleanup(func() {
 		for id := range strings.FieldsSeq(docker(t, "ps", "-aq", "--filter", labels, "--filter", "network="+network)) {
 			docker(t, "rm", "-f", "-v", id)
