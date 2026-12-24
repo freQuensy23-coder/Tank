@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -35,7 +36,7 @@ class OpenMA:
         except urllib.error.HTTPError as error:
             error.close()
             raise ExportError(f"OpenMA answered {error.code}") from None
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, http.client.HTTPException) as error:
             raise ExportError(f"OpenMA did not answer: {type(error).__name__}") from error
         if not isinstance(answer, dict) or not isinstance(answer.get("data"), list):
             raise ExportError("OpenMA answered without a list")

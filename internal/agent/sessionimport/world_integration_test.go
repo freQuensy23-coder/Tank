@@ -58,7 +58,7 @@ func converted(t *testing.T) *world {
 	w.log(other, `[{"message_id": "m1", "remote_event_id": "f-1", "turn_status": "FAILED", "payload": {"kind": "NEW_ITEM", "item_id": "ITM-SEED-sessionfailed"}}]`)
 	w.exec(addCallSQL, pgx.NamedArgs{
 		"session": good, "call": callB, "tool": "get_event", "status": "REFUSED",
-		"document": `{"input": {}, "result": {"ok": false, "error": "not now"}, "native_result_body": null}`,
+		"document": `{"input": {}, "result": {"ok": false, "error": {"type": "ValueError", "reason": "not now", "category": "VALIDATION"}}, "native_result_body": null}`,
 	})
 	fake := clock.NewFake(olddb.Now())
 	cut, err := cutover.New(cutover.Deps{

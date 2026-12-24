@@ -71,6 +71,8 @@ type conversation struct {
 	entries []*entry
 	open    *entry
 	calls   map[string]*call
+	coming  map[string]bool
+	early   map[string]event
 	callIDs map[string]bool
 	placed  map[string]bool
 	started map[string]bool
@@ -80,8 +82,8 @@ type conversation struct {
 
 func (o *old) convert(events []event, clean cleaner, opened time.Time) ([]*entry, error) {
 	c := &conversation{
-		old: o, clean: clean, calls: map[string]*call{}, callIDs: map[string]bool{}, placed: map[string]bool{},
-		started: map[string]bool{}, last: opened,
+		old: o, clean: clean, calls: map[string]*call{}, coming: map[string]bool{}, early: map[string]event{},
+		callIDs: map[string]bool{}, placed: map[string]bool{}, started: map[string]bool{}, last: opened,
 	}
 	kept := make([]event, 0, len(events))
 	seen := map[string]bool{}
@@ -107,6 +109,8 @@ func (o *old) convert(events []event, clean cleaner, opened time.Time) ([]*entry
 			messages[e.ID] = e
 		case "session.status_running":
 			c.started[e.ExecutionID] = true
+		case "agent.custom_tool_use", "agent.tool_use", "agent.mcp_tool_use":
+			c.coming[e.ID] = true
 		}
 	}
 	for _, e := range kept {
@@ -225,6 +229,9 @@ func (c *conversation) call(e event) error {
 	group.blocks = append(group.blocks, schema.NewContentBlock(&schema.FunctionToolCall{
 		CallID: made.id, Name: name, Arguments: arguments,
 	}))
+	if early, ok := c.early[e.ID]; ok {
+		return c.settle(made, early)
+	}
 	return nil
 }
 
@@ -238,11 +245,21 @@ func (c *conversation) callID(source string) string {
 }
 
 func (c *conversation) answer(e event, callID string) error {
-	c.open = nil
 	made := c.calls[callID]
-	if made == nil {
+	switch {
+	case made != nil:
+		c.open = nil
+		return c.settle(made, e)
+	case !c.coming[callID]:
 		return fault.Value("the result %s belongs to no tool call", e.ID)
 	}
+	if _, known := c.early[callID]; !known {
+		c.early[callID] = e
+	}
+	return nil
+}
+
+func (c *conversation) settle(made *call, e event) error {
 	if made.result != nil {
 		return nil
 	}
@@ -254,7 +271,7 @@ func (c *conversation) answer(e event, callID string) error {
 	if e.IsError {
 		made.result.status = rows.ToolError
 	}
-	if stored, ok := c.tools[callID]; ok && !made.builtin {
+	if stored, ok := c.tools[made.source]; ok && !made.builtin {
 		made.result.status, made.result.reason = stored.outcome(made.result.status, c.clean)
 	}
 	return nil

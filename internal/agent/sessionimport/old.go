@@ -116,7 +116,7 @@ func (t toolCall) outcome(status rows.ToolStatus, clean cleaner) (rows.ToolStatu
 	if status == rows.ToolOK {
 		return status, ""
 	}
-	return status, clean.text(record.Str(t.Document, "error"))
+	return status, clean.text(record.Str(record.Map(t.Document, "error"), "reason"))
 }
 
 func (t toolCall) answer() (text string, known bool) {

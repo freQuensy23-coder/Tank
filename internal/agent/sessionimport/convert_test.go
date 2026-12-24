@@ -12,7 +12,7 @@ import (
 func TestARecordedConversationOfEveryEventType(t *testing.T) {
 	_, conversation := recorded(t)
 	o := nothingOld()
-	o.tools[callB] = toolCall{Status: "REFUSED", Document: payload(t, `{"error": "not now"}`)}
+	o.tools[callB] = toolCall{Status: "REFUSED", Document: payload(t, `{"error": {"type": "ValueError", "reason": "not now", "category": "VALIDATION"}}`)}
 	o.remember(payload(t, `{"message_id": "m1", "remote_event_id": "in-1", "payload": {"kind": "NEW_ITEM", "item_id": "I1", "event_id": null}}`))
 	p, err := newKeys().plan(convert(t, o, events(t, conversation...)), cleaned, 1000)
 	must(t, err)
@@ -107,6 +107,14 @@ func TestUnansweredCallsGetAResult(t *testing.T) {
 	same(t, "results", shape(entries), "{a=OK stored}{b=ERROR "+interruptedText+"}{bash=ERROR "+interruptedText+"}")
 }
 
+func TestAResultStampedBeforeItsCallKeepsItsPlace(t *testing.T) {
+	entries := convert(t, nothingOld(), list(t,
+		says("a", "user.message", "work"), runs("1", "a"), returns("2", "x", "first"), uses("w", "find", `{}`), uses("x", "save", `{}`),
+		returns("3", "x", "second"), returns("4", "w", "found"), says("5", "agent.message", "done"),
+	))
+	same(t, "order", shape(entries), "<work> {find=OK found}{save=OK first} [done]")
+}
+
 func TestAnIncompleteExportIsRefused(t *testing.T) {
 	o := nothingOld()
 	o.remember(payload(t, `{"message_id": "m", "remote_event_id": "later", "payload": {}}`))
@@ -138,7 +146,7 @@ func TestCallIDsFitTheModel(t *testing.T) {
 func TestSecretsAreNotImported(t *testing.T) {
 	o := nothingOld()
 	o.remember(payload(t, `{"message_id": "m", "remote_event_id": "a", "payload": {"kind": "OTHER", "note": "`+secret+`"}}`))
-	o.tools["b"] = toolCall{Status: "ERROR", Document: payload(t, `{"error": "bad `+secret+`"}`)}
+	o.tools["b"] = toolCall{Status: "ERROR", Document: payload(t, `{"error": {"type": "ReadError", "reason": "bad `+secret+`", "category": "TOOL_EXECUTION"}}`)}
 	entries := convert(t, o, list(t,
 		says("a", "user.message", "key "+secret), says("1", "agent.message", "it is "+secret),
 		uses("b", "save", `{"url": "`+secret+`", "n": 12345678901234567890.10}`), returns("2", "b", "got "+secret),
@@ -147,7 +155,7 @@ func TestSecretsAreNotImported(t *testing.T) {
 	p, err := newKeys().plan(entries, cleaned, 1000)
 	must(t, err)
 	text := lines(t, p.messages)
-	if strings.Contains(text, secret) || strings.Count(text, "[REDACTED]") < 5 {
+	if strings.Contains(text, secret) || strings.Count(text, "[REDACTED]") < 6 {
 		t.Error(text)
 	}
 }

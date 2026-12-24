@@ -44,6 +44,8 @@ class Service(BaseHTTPRequestHandler):
         page = "0" if self.server.loops else str(end) if end < len(rows) else None
         body = json.dumps({"data": rows[start:end], "next_page": page}).encode()
         self.send_response(200)
+        if parts.path == self.server.cut:
+            self.send_header("Content-Length", str(len(body) + 1))
         self.end_headers()
         self.wfile.write(body)
 
@@ -52,6 +54,7 @@ class ExportTest(unittest.TestCase):
     def setUp(self):
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Service)
         self.server.seen, self.server.broken, self.server.loops = [], None, False
+        self.server.cut = None
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
@@ -111,6 +114,16 @@ class ExportTest(unittest.TestCase):
             json.loads(printed)["failed"], [{"session_id": "sesn_a", "reason": "OpenMA answered 500"}]
         )
         self.assertEqual([row["session_id"] for row in self.manifest()["sessions"]], ["sesn_b", "../odd id"])
+
+    def test_a_cut_answer_is_named(self):
+        self.server.cut = "/v1/sessions/sesn_b/events"
+        code, printed = self.run_export()
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            json.loads(printed)["failed"],
+            [{"session_id": "sesn_b", "reason": "OpenMA did not answer: IncompleteRead"}],
+        )
+        self.assertEqual([row["session_id"] for row in self.manifest()["sessions"]], ["sesn_a", "../odd id"])
 
     def test_no_manifest_without_the_list_of_sessions(self):
         self.assertEqual(self.run_export()[0], 0)
