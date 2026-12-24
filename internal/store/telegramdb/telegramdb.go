@@ -3,7 +3,8 @@ package telegramdb
 import (
 	"context"
 	"encoding/json"
-	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -17,67 +18,57 @@ const (
 	LaneRest  Lane = "rest"
 )
 
-func Enqueue(ctx context.Context, tx store.Tx, m rows.TelegramMessage) (id int64, inserted bool, err error) {
-	panic("not implemented")
-}
-func Receive(ctx context.Context, tx store.Tx, m rows.TelegramMessage) (id int64, inserted bool, err error) {
-	panic("not implemented")
-}
+const (
+	unthreadedColumns = `m.id, m.direction, m.kind, m.dedup_key, m.chat_id, m.message_id, m.event_id, m.card_version,
+  m.item_id, m.session_id, m.sheet_id, m.content, m.status, m.wanted_rev, m.sent_rev, m.attempts, m.next_attempt_at,
+  m.error, m.created_at, m.sent_at`
+	columns = unthreadedColumns + `, m.reply_to`
+
+	selectSQL = `SELECT ` + columns + ` FROM tank.telegram_messages m `
+
+	getSQL       = selectSQL + `WHERE m.id = @id`
+	byMessageSQL = selectSQL + `WHERE m.chat_id = @chat AND m.message_id = @message`
+	byKeySQL     = selectSQL + `WHERE m.dedup_key = @key`
+
+	cardMessagesSQL = `SELECT ` + columns + ` FROM tank.cards c
+JOIN tank.telegram_messages m ON m.dedup_key = 'card:' || c.event_id || ':' || c.version
+WHERE c.event_id = @event ORDER BY c.version`
+
+	setContentSQL = `UPDATE tank.telegram_messages SET content = @content WHERE id = @id`
+)
+
 func Get(ctx context.Context, q store.Querier, id int64) (*rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func ByMessage(ctx context.Context, q store.Querier, chatID, messageID int64) (*rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func Due(ctx context.Context, q store.Querier, lane Lane, now time.Time) (*rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func SetSent(ctx context.Context, tx store.Tx, id, messageID int64, sentRev int32, now time.Time) (first bool, status rows.TelegramStatus, err error) {
-	panic("not implemented")
-}
-func SetFailed(ctx context.Context, tx store.Tx, id int64, sentRev int32, reason string, final bool, retryAfter time.Duration, now time.Time) (rows.TelegramStatus, error) {
-	panic("not implemented")
-}
-func Supersede(ctx context.Context, tx store.Tx, eventID string, newVersion int32) ([]int32, error) {
-	panic("not implemented")
-}
-func Hold(ctx context.Context, tx store.Tx, eventID string, until time.Time) error {
-	panic("not implemented")
-}
-func Touch(ctx context.Context, tx store.Tx, itemIDs []string, chatID int64, delay time.Duration, now time.Time) error {
-	panic("not implemented")
-}
-func NewIncoming(ctx context.Context, q store.Querier, now time.Time, busy []int64, n int) ([]rows.TelegramMessage, error) {
-	panic("not implemented")
-}
-func SetIncoming(ctx context.Context, tx store.Tx, id int64, to rows.TelegramStatus, sessionID, itemID, eventID *string, reason string) (changed bool, err error) {
-	panic("not implemented")
-}
-func RetryIncoming(ctx context.Context, q store.Querier, id int64, class string, at time.Time) (attempts int16, err error) {
-	panic("not implemented")
-}
-func SetContent(ctx context.Context, tx store.Tx, id int64, content json.RawMessage) error {
-	panic("not implemented")
+	return single[rows.TelegramMessage](ctx, q, getSQL, pgx.NamedArgs{"id": id})
 }
 
-func CurrentSheet(ctx context.Context, q store.Querier, tokenID string) (*rows.Sheet, error) {
-	panic("not implemented")
+func ByMessage(ctx context.Context, q store.Querier, chatID, messageID int64) (*rows.TelegramMessage, error) {
+	return single[rows.TelegramMessage](ctx, q, byMessageSQL, pgx.NamedArgs{"chat": chatID, "message": messageID})
 }
-func CurrentRevisions(ctx context.Context, q store.Querier) (map[string]int32, error) {
-	panic("not implemented")
+
+func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.TelegramMessage, error) {
+	return single[rows.TelegramMessage](ctx, q, byKeySQL, pgx.NamedArgs{"key": dedupKey})
 }
-func SheetAt(ctx context.Context, q store.Querier, tokenID string, revision int32) (*rows.Sheet, error) {
-	panic("not implemented")
+
+func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.TelegramMessage, error) {
+	return store.Collect[rows.TelegramMessage](ctx, q, cardMessagesSQL, pgx.NamedArgs{"event": eventID})
 }
-func AddSheet(ctx context.Context, tx store.Tx, s rows.Sheet) (sheetID int64, err error) {
-	panic("not implemented")
+
+func SetContent(ctx context.Context, tx store.Tx, id int64, content json.RawMessage) error {
+	_, err := store.Affected(ctx, tx, setContentSQL, pgx.NamedArgs{"id": id, "content": cleanJSON(content)})
+	return err
 }
-func DecideSheet(ctx context.Context, tx store.Tx, sheetID int64, to rows.SheetStatus, by int64, now time.Time) (*rows.Sheet, error) {
-	panic("not implemented")
+
+func single[T any](ctx context.Context, q store.Querier, sql string, args pgx.NamedArgs) (*T, error) {
+	row, found, err := store.One[T](ctx, q, sql, args)
+	if err != nil || !found {
+		return nil, err
+	}
+	return &row, nil
+}
+
+func cleanJSON(content json.RawMessage) any {
+	if len(content) == 0 {
+		return nil
+	}
+	return json.RawMessage(store.CleanJSON(content))
 }
