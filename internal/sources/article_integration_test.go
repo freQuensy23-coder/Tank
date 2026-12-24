@@ -158,7 +158,7 @@ func TestAnArticleThatNeverOpensEndsWithOneCard(t *testing.T) {
 	w := newWorld(t, releases())
 	w.discover("S08", "/press-releases", links(release1))
 	id := "https://www.dtcc.com" + release1
-	w.exec(`UPDATE tank.items SET attempts = 198`)
+	w.exec(`UPDATE tank.items SET attempts = 198, observed_at = observed_at - interval '2 days'`)
 	w.readArticles()
 	if item := w.item(id); item.Status != rows.ItemNew || *item.Outcome != string(missingArticle) || w.cards.take() != 0 {
 		t.Errorf("%+v", item)

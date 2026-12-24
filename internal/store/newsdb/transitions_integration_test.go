@@ -242,7 +242,7 @@ func TestAnUnscoredItemIsNotFilteredOut(t *testing.T) {
 func TestFailuresWaitLongerAndEndAtTheLimit(t *testing.T) {
 	s := testkit.Postgres(t)
 	unread, scored := news("fetch"), news("route")
-	unread.ContentHash = nil
+	unread.ContentHash, unread.ObservedAt = nil, now.Add(-48*time.Hour)
 	scored.Relevance = ptr(1.0)
 	insert(t, s, unread, news("filter"), scored)
 	delays := []time.Duration{15, 30, 60, 120, 240, 480, 900, 900}
@@ -286,6 +286,27 @@ func TestFailuresWaitLongerAndEndAtTheLimit(t *testing.T) {
 		if status := fail(c.stage, 0); status != "" || int(get(t, s, c.id).Attempts) != c.limit {
 			t.Fatalf("a settled item failed again: %s", status)
 		}
+	}
+}
+
+func TestAFastWindowDoesNotUseUpTheTwoDaysOfAnArticle(t *testing.T) {
+	s := testkit.Postgres(t)
+	unread := news("i")
+	unread.ContentHash, unread.ObservedAt = nil, now.Add(-47*time.Hour)
+	insert(t, s, unread)
+	for n, at := range []time.Time{now, now.Add(time.Hour)} {
+		if n == 0 {
+			if _, err := s.Exec(testkit.Context(t), `UPDATE tank.items SET attempts = 500`); err != nil {
+				t.Fatal(err)
+			}
+		}
+		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+			status, err := newsdb.Fail(ctx, tx, "i", "ReadTimeout", newsdb.StageFetch, 0, at)
+			if want := []rows.ItemStatus{rows.ItemNew, rows.ItemFailed}[n]; status != want {
+				t.Errorf("%s after %s", status, at.Sub(unread.ObservedAt))
+			}
+			return err
+		})
 	}
 }
 

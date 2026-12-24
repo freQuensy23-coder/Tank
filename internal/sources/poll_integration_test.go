@@ -363,8 +363,8 @@ func TestTheFeedRowIsWrittenBeforeTheOpsCard(t *testing.T) {
 	w.discover("S08", "/press-releases", links(release1))
 	w.site.on(release1, answer(authored("Text.")))
 	w.readArticles()
-	w.exec(`UPDATE tank.items SET status = 'NEW', content_hash = NULL, body = NULL, relevance = NULL, attempts = 199
-		WHERE source_id = 'S08'`)
+	w.exec(`UPDATE tank.items SET status = 'NEW', content_hash = NULL, body = NULL, relevance = NULL, attempts = 199,
+		observed_at = observed_at - interval '2 days' WHERE source_id = 'S08'`)
 	w.site.on(release1, status(404))
 	w.readArticles()
 	if !slices.Equal(reads, []int{1, 3, 4}) {

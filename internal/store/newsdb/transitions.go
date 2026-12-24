@@ -26,6 +26,7 @@ const (
 	OutcomeNoEventPrefix        = "NO_EVENT: "
 
 	fetchTries  = 200
+	fetchTime   = 48 * time.Hour
 	decideTries = 30
 	longestWait = 24 * time.Hour
 )
@@ -117,18 +118,19 @@ func Fail(ctx context.Context, tx store.Tx, itemID, class string, stage Stage, r
 	if err != nil {
 		return "", err
 	}
-	tries, final := decideTries, rows.ItemExpired
+	tries, spent, final := decideTries, time.Duration(0), rows.ItemExpired
 	if stage == StageFetch {
-		tries, final = fetchTries, rows.ItemFailed
+		tries, spent, final = fetchTries, fetchTime, rows.ItemFailed
 	}
 	status, _, err := store.One[string](ctx, tx, `UPDATE tank.items SET attempts = attempts + 1, outcome = @class,
-			status = CASE WHEN attempts + 1 >= @tries::int THEN @final::text ELSE status END,
+			status = CASE WHEN attempts + 1 >= @tries::int AND observed_at <= @since::timestamptz THEN @final::text ELSE status END,
 			next_attempt_at = @now::timestamptz
 				+ make_interval(secs => greatest(least(900, 15 * 2 ^ least(attempts, 10)), @wait::float8))
 		WHERE item_id = @id AND `+condition+` RETURNING status`,
 		pgx.NamedArgs{
 			"id": itemID, "class": store.CleanText(class), "tries": tries, "final": string(final), "now": now,
-			"wait": min(retryAfter, longestWait).Seconds(),
+			"since": now.Add(-spent),
+			"wait":  min(retryAfter, longestWait).Seconds(),
 		})
 	return rows.ItemStatus(status), err
 }
