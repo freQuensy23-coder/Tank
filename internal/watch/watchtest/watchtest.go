@@ -73,6 +73,7 @@ type Sessions struct {
 	contracts.Sessions
 	Clock clock.Clock
 	IDs   clock.IDGen
+	After func(ctx context.Context, tx store.Tx) error
 
 	mu      sync.Mutex
 	refused map[string]bool
@@ -119,6 +120,9 @@ func (s *Sessions) Post(ctx context.Context, tx store.Tx, in contracts.Input) (c
 			return contracts.Posted{}, err
 		}
 	}
+	if _, err := agentdb.LockSessions(ctx, tx, open.SessionID); err != nil {
+		return contracts.Posted{}, err
+	}
 	content, err := json.Marshal(rows.InputContent{Payload: in.Payload})
 	if err != nil {
 		return contracts.Posted{}, err
@@ -131,6 +135,9 @@ func (s *Sessions) Post(ctx context.Context, tx store.Tx, in contracts.Input) (c
 		defer s.mu.Unlock()
 		s.wakes++
 	})
+	if err == nil && s.After != nil {
+		err = s.After(ctx, tx)
+	}
 	return contracts.Posted{SessionID: open.SessionID, Duplicate: !added}, err
 }
 

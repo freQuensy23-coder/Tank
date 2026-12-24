@@ -9,6 +9,7 @@ from tank.util import iso, parse_time
 
 METRICS = "internal/watch/testdata/golden/metrics.jsonl.gz"
 CONDITIONS = "internal/watch/testdata/golden/conditions.jsonl.gz"
+SHAPES = "internal/watch/testdata/golden/shapes.jsonl.gz"
 START = parse_time("2026-10-18T00:00:00Z")
 SHOWN = ("window", "count", "matched", "value", "data_available", "unavailable_reason", "cutoff", "history")
 
@@ -186,6 +187,41 @@ def scenario(chance):
     return expr, iso(created), chance.random() < 0.4, series, steps
 
 
+def shapes():
+    buy = leaf("spot.cohort.direction", "==", "BUY")
+    twice = leaf("spot.cohort.direction", "==", "BUY", count=2)
+    live = leaf("event.state", "==", "LIVE")
+    both = {"metric": "price.close_vs_level", "op": "<", "value": 10}
+    yield "event-leaf-ignores-persistence", leaf("event.state", "==", "LIVE", count=3)
+    yield "event-leaf-window", leaf("event.state", "!=", "PAUSED", "W1D")
+    yield "nested", {"all": [{"all": [buy, live]}, {"all": [both, {"all": [live]}]}]}
+    yield "nested-persistent", {"all": [{"all": [twice, live]}, both]}
+    yield "empty", {"all": []}
+    yield "null-not-equal", leaf("absent.metric", "!=", "BUY")
+    yield "null-with-event", {"all": [leaf("absent.metric", "==", None), live]}
+    yield "milestone-outcome", leaf("milestone.outcome", "==", "VERIFIED")
+    yield "in-list", leaf("spot.cohort.direction", "in", ["SELL", "BUY"])
+    yield "minute-window", leaf("spot.W1H.direction", "==", "BUY", "W5M", 3)
+    yield "day-window", leaf("spot.W1H.direction", "==", "BUY", "W1D", 2)
+    yield "one-window-next-to-a-long-one", {"all": [leaf("spot.W4H.direction", "==", "BUY", "W4H", 2), both]}
+    yield "sell-share", leaf("spot.cohort.cwb_sell", ">=", "0.2")
+
+
+def shape_run(expr, rearmed):
+    series = [[iso(START + timedelta(hours=hour)), truth("BUY", "0.8", "9")] for hour in range(-1, 50)]
+    series[3][1] = truth("SELL", "0.2", "11")
+    states = ["LIVE", "PAUSED", "LIVE"]
+    steps = [
+        {
+            "cutoff": iso(START + timedelta(minutes=minute)),
+            "state": states[number % 3],
+            "corrected": [],
+        }
+        for number, minute in enumerate(range(1, 26 * 60, 5))
+    ]
+    return expr, iso(START + timedelta(seconds=30)), rearmed, series, steps
+
+
 def cases():
     for label, state in (("full", FULL), ("flat", FLAT), ("empty", {})):
         for metric in NAMES:
@@ -228,3 +264,6 @@ def cases():
     chance = random.Random(20261018)
     for number in range(160):
         yield CONDITIONS, f"random-{number:03d}", conditions, scenario(chance)
+    for label, expr in shapes():
+        for rearmed in (False, True):
+            yield SHAPES, f"{label}-{'rearmed' if rearmed else 'new'}", conditions, shape_run(expr, rearmed)

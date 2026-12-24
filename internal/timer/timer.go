@@ -54,7 +54,7 @@ func New(d Deps) (*Timer, error) {
 	}
 	log := d.Log.With(redact.LoggerKey, "tank.timer")
 	u := &upkeep{
-		store: d.Store, truth: d.Truth, sessions: d.Sessions, log: log,
+		store: d.Store, clock: d.Clock, truth: d.Truth, sessions: d.Sessions, log: log,
 		callDays:      d.Gen.ThresholdFloat("call_expiry_days", defaultCallDays),
 		closeDays:     d.Gen.ThresholdFloat("event_close_days", defaultCloseDays),
 		retentionHour: d.Gen.Settings().RetentionHourUTC,

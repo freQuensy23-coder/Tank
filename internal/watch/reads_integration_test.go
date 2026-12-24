@@ -1,0 +1,269 @@
+//go:build integration
+
+package watch
+
+import (
+	"context"
+	"encoding/json"
+	"slices"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/condexpr"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"github.com/freQuensy23-coder/Tank/internal/watch/watchtest"
+)
+
+func TestPort_shared_selective_read_for_all_conditions_of_a_token(t *testing.T) {
+	f := newFixture(t, always(record.Record{}))
+	watchtest.AddWatches(t, f.env.Store,
+		metric("one", "T", `{"metric":"price.close_vs_level","op":"!=","value":"unsafe-default"}`),
+		metric("two", "T", `{"metric":"mt.move_class","op":"!=","value":"unsafe-default"}`))
+	f.ok(hour)
+	f.ok(hour.Add(time.Minute))
+	reads := f.truth.Reads()
+	want := []condexpr.Requirement{{Metric: "mt.move_class", Window: "W1H"}, {Metric: "price.close_vs_level", Window: "W1H"}}
+	if len(reads) != 2 || !slices.Equal(reads[1].Needed, want) || reads[1].EventID != "e" {
+		t.Fatalf("reads %+v", reads)
+	}
+	f.messages()
+}
+
+func TestASlowReadContinuesInTheBackgroundAndServesTheNextMinute(t *testing.T) {
+	release := make(chan struct{})
+	f := newFixture(t, func(ctx context.Context, r watchtest.Read) (record.Record, error) {
+		if r.TokenID == "SLOW" {
+			select {
+			case <-release:
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			}
+		}
+		return price("9"), nil
+	})
+	f.checker.single = 20 * time.Millisecond
+	watchtest.AddWatches(t, f.env.Store, metric("a", "SLOW", below10), metric("b", "SLOW", below10), metric("c", "T", below10))
+	ctx, cancel := context.WithCancel(testkit.Context(t))
+	watchtest.Must(t, f.checker.Check(ctx, hour))
+	cancel()
+	f.state("a ARMED, b ARMED, c FIRED")
+	f.ok(hour.Add(time.Minute))
+	close(release)
+	testkit.Eventually(t, 5*time.Second, func() bool {
+		f.checker.reads.mu.Lock()
+		defer f.checker.reads.mu.Unlock()
+		return len(f.checker.reads.cancels) == 0
+	})
+	f.ok(hour.Add(2 * time.Minute))
+	f.state("a FIRED, b FIRED, c FIRED")
+	reads := 0
+	for _, read := range f.truth.Reads() {
+		if read.TokenID == "SLOW" {
+			reads++
+		}
+	}
+	if reads != 1 {
+		t.Fatalf("the slow read was started %d times", reads)
+	}
+	if text := f.log.String(); !strings.Contains(text,
+		"EVAL_CONDITIONS: market read for a still running after 0.02s; it continues in the background and serves the next minute") {
+		t.Fatal(text)
+	}
+}
+
+func TestEveryConditionOfASlowReadWaitsForIt(t *testing.T) {
+	var f *fixture
+	f = newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) {
+		testkit.Eventually(t, 5*time.Second, func() bool {
+			return strings.Contains(f.log.String(), "market read for a still running")
+		})
+		return price("9"), nil
+	})
+	f.checker.single = 500 * time.Millisecond
+	watchtest.AddWatches(t, f.env.Store, metric("a", "T", below10), metric("b", "T", below10))
+	f.ok(hour)
+	f.state("a ARMED, b FIRED")
+}
+
+func (f *fixture) counters(message int) record.Record {
+	f.Helper()
+	var payload rows.ConditionPayload
+	watchtest.Must(f, json.Unmarshal(watchtest.Messages(f, f.env.Store)[message].Payload, &payload))
+	return record.Map(payload.Condition, "counters")
+}
+
+func TestPort_background_read_answers_the_next_minute_at_its_own_cutoff(t *testing.T) {
+	release, value := make(chan struct{}), any("11")
+	f := newFixture(t, func(_ context.Context, r watchtest.Read) (record.Record, error) {
+		if r.Moment.Cutoff.Equal(hour.Add(time.Minute)) {
+			<-release
+			return price("9"), nil
+		}
+		return price(value), nil
+	})
+	f.checker.single = 10 * time.Millisecond
+	watchtest.AddWatches(t, f.env.Store, metric("w", "T", below10))
+	f.ok(hour.Add(time.Minute))
+	f.state("w ARMED")
+	close(release)
+	f.checker.reads.running.Wait()
+	f.checker.single = conditionBudget
+	f.ok(hour.Add(2 * time.Minute))
+	f.state("w FIRED")
+	if root := record.Map(f.counters(0), "root"); record.Str(root, "cutoff") != "2026-10-18T07:01:00Z" || len(f.truth.Reads()) != 1 {
+		t.Fatalf("%v after %d reads", root, len(f.truth.Reads()))
+	}
+	watchtest.AddWatches(t, f.env.Store, metric("x", "T", below10))
+	value = "8"
+	f.ok(hour.Add(3 * time.Minute))
+	if root := record.Map(f.counters(1), "root"); record.Str(root, "cutoff") != "2026-10-18T07:03:00Z" || len(f.truth.Reads()) != 2 {
+		t.Fatalf("%v after %d reads", root, len(f.truth.Reads()))
+	}
+}
+
+func TestPort_window_condition_is_not_served_an_older_read_cached_for_a_one_window_condition(t *testing.T) {
+	release := make(chan struct{})
+	boundary := hour.Add(2 * time.Hour)
+	f := newFixture(t, func(_ context.Context, r watchtest.Read) (record.Record, error) {
+		if r.Moment.Cutoff.Equal(boundary.Add(-time.Minute)) {
+			<-release
+		}
+		return direction("BUY"), nil
+	})
+	f.checker.single = 10 * time.Millisecond
+	two := metric("two", "T", buyTwice)
+	two.CreatedAt = hour
+	watchtest.AddWatches(t, f.env.Store, two,
+		metric("one", "T", `{"metric":"spot.cohort.direction","window":"W1H","op":"==","value":"BUY"}`))
+	f.ok(boundary.Add(-time.Minute))
+	close(release)
+	f.checker.reads.running.Wait()
+	f.state("one ARMED, two ARMED")
+	f.checker.single = conditionBudget
+	f.ok(boundary)
+	f.state("one FIRED, two FIRED")
+	for i, key := range watchtest.Keys(t, f.env.Store) {
+		want := map[string]string{"watch:one": "2026-10-18T08:59:00Z", "watch:two": "2026-10-18T09:00:00Z"}[key]
+		if got := record.Str(record.Map(f.counters(i), "root"), "cutoff"); got != want {
+			t.Fatalf("%s was read at %s, want %s", key, got, want)
+		}
+	}
+}
+
+func TestPort_production_condition_set_is_evaluated_without_restarting_cold_reads(t *testing.T) {
+	var mu sync.Mutex
+	cold := map[string]int{}
+	warm := map[string]chan struct{}{}
+	f := newFixture(t, func(ctx context.Context, r watchtest.Read) (record.Record, error) {
+		mu.Lock()
+		cold[r.TokenID]++
+		ready, started := warm[r.TokenID]
+		if !started {
+			ready = make(chan struct{})
+			warm[r.TokenID] = ready
+		}
+		mu.Unlock()
+		select {
+		case <-ready:
+			return price("9"), nil
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
+	})
+	f.checker.single = 5 * time.Millisecond
+	var ids []string
+	for i := range 29 {
+		id := "c" + strings.Repeat("0", 2-len(count(i))) + count(i)
+		ids = append(ids, id+" FIRED")
+		watchtest.AddWatches(t, f.env.Store, metric(id, "T"+count(i%8), below10))
+	}
+	f.ok(hour)
+	mu.Lock()
+	for _, ready := range warm {
+		close(ready)
+	}
+	mu.Unlock()
+	f.checker.reads.running.Wait()
+	f.checker.single = conditionBudget
+	f.ok(hour.Add(time.Minute))
+	f.state(strings.Join(ids, ", "))
+	for token, reads := range cold {
+		if reads != 1 {
+			t.Fatalf("%s was read %d times", token, reads)
+		}
+	}
+	if len(cold) != 8 {
+		t.Fatalf("%d tokens were read", len(cold))
+	}
+}
+
+func TestABatchOverItsBudgetContinuesWithTheOldestNextMinute(t *testing.T) {
+	f := newFixture(t, nil)
+	f.truth.Answer = func(context.Context, watchtest.Read) (record.Record, error) {
+		f.env.Clock.Advance(8 * time.Second)
+		return price("11"), nil
+	}
+	for _, name := range []string{"a", "b", "c"} {
+		watchtest.AddWatches(t, f.env.Store, metric(name, strings.ToUpper(name), below10))
+	}
+	f.ok(hour)
+	tokens := func() (seen []string) {
+		for _, read := range f.truth.Reads() {
+			seen = append(seen, read.TokenID)
+		}
+		return seen
+	}
+	if !slices.Equal(tokens(), []string{"A", "B"}) ||
+		!strings.Contains(f.log.String(), "EVAL_CONDITIONS budget of 15s reached; 1 of 3 conditions continue next minute") {
+		t.Fatalf("reads %v, log %s", tokens(), f.log.String())
+	}
+	f.ok(hour.Add(time.Minute))
+	if !slices.Equal(tokens(), []string{"A", "B", "C", "A"}) {
+		t.Fatalf("reads %v", tokens())
+	}
+}
+
+func TestAReadThatFailsInTheBackgroundIsReportedAndRepeated(t *testing.T) {
+	release := make(chan struct{})
+	failing := true
+	f := newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) {
+		<-release
+		if failing {
+			return nil, fault.Value("secret text")
+		}
+		return price("9"), nil
+	})
+	f.checker.single = 10 * time.Millisecond
+	watchtest.AddWatches(t, f.env.Store, metric("w", "T", below10))
+	f.ok(hour)
+	close(release)
+	f.checker.reads.running.Wait()
+	failing = false
+	f.checker.single = conditionBudget
+	f.ok(hour.Add(time.Minute))
+	f.state("w FIRED")
+	text := f.log.String()
+	if !strings.Contains(text, "EVAL_CONDITIONS: market read for e T at 2026-10-18T07:00:00Z failed in the background (ValueError); its conditions are read again") ||
+		strings.Contains(text, "secret") {
+		t.Fatal(text)
+	}
+}
+
+func TestClosingStopsBackgroundReads(t *testing.T) {
+	stopped := make(chan struct{})
+	f := newFixture(t, func(ctx context.Context, _ watchtest.Read) (record.Record, error) {
+		<-ctx.Done()
+		close(stopped)
+		return nil, ctx.Err()
+	})
+	f.checker.single = 10 * time.Millisecond
+	watchtest.AddWatches(t, f.env.Store, metric("w", "T", below10))
+	f.ok(hour)
+	f.checker.Close()
+	<-stopped
+}

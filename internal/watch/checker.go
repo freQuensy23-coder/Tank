@@ -83,7 +83,6 @@ type armed struct {
 type batch struct {
 	needed map[pair][]condexpr.Requirement
 	truths map[truthKey]answer
-	waited map[truthKey]bool
 	events map[string]loaded
 }
 
@@ -111,8 +110,7 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 	}
 	c.reads.sweep()
 	conditions := c.order(watches)
-	b := batch{needed: needs(conditions), truths: map[truthKey]answer{}, waited: map[truthKey]bool{},
-		events: map[string]loaded{}}
+	b := batch{needed: needs(conditions), truths: map[truthKey]answer{}, events: map[string]loaded{}}
 	started := c.clock.Mono()
 	var failures []error
 	for i, condition := range conditions {
@@ -246,13 +244,8 @@ func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exac
 	key := truthKey{pair: p, at: at.UnixMicro(), exact: exact}
 	found, known := b.truths[key]
 	if !known {
-		most := until - c.clock.Mono()
-		if b.waited[key] {
-			most = 0
-		}
-		found.reading, found.err = c.reads.get(ctx, p, b.needed[p], at, exact, most)
+		found.reading, found.err = c.reads.get(ctx, p, b.needed[p], at, exact, until-c.clock.Mono())
 		if errors.Is(found.err, errStillReading) {
-			b.waited[key] = true
 			return found.reading, found.err
 		}
 		b.truths[key] = found
@@ -281,18 +274,23 @@ func (c *Checker) clear(ctx context.Context, w rows.Watch) error {
 }
 
 func (c *Checker) fire(ctx context.Context, w rows.Watch, cutoff time.Time, counters record.Record) error {
-	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	return Settle(ctx, c.store, func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
 			return err
 		}
-		fired, err := eventsdb.Fire(ctx, tx, w.WatchID, cutoff)
-		if err != nil || fired == nil {
+		fired, found, err := Current(ctx, tx, w.WatchID)
+		if err != nil || !found || fired.Status != rows.WatchArmed || fired.NeedsClear || !fired.ExpiresAt.After(cutoff) {
 			return err
 		}
-		view := eventdom.WatchView(*fired)
+		fired.Status, fired.FiredAt = rows.WatchFired, &cutoff
+		view := eventdom.WatchView(fired)
 		view["counters"], view["last_evaluated_at"] = counters, timeprec.ISO(cutoff)
-		return Post(ctx, tx, c.sessions, contracts.ConditionFired, fired.EventID, contracts.KeyWatch(fired.WatchID),
-			record.Record{"watch_id": fired.WatchID, "token_id": optional(fired.TokenID), "condition": view})
+		if err := Post(ctx, tx, c.sessions, contracts.ConditionFired, fired.EventID, contracts.KeyWatch(fired.WatchID),
+			record.Record{"watch_id": fired.WatchID, "token_id": optional(fired.TokenID), "condition": view}); err != nil {
+			return err
+		}
+		changed, err := eventsdb.Fire(ctx, tx, w.WatchID, cutoff)
+		return Changed(changed != nil, err)
 	})
 }
 

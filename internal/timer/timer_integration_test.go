@@ -12,7 +12,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -234,7 +233,10 @@ func TestAReviewOfAnEndedEventIsCancelledAndAnOldOneExpires(t *testing.T) {
 func TestAMilestoneSendsTwoMessages(t *testing.T) {
 	f := newFixture(t)
 	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	watchtest.AddWatches(t, f.env.Store, dated(rows.WatchMilestone, "m", "e", noon.Add(time.Minute)),
+	source := "S14"
+	m := dated(rows.WatchMilestone, "m", "e", noon.Add(time.Minute))
+	m.SourceID = &source
+	watchtest.AddWatches(t, f.env.Store, m,
 		dated(rows.WatchMilestone, "confirmed", "e", noon.Add(time.Minute)), dated(rows.WatchMilestone, "late", "e", noon.Add(-3*time.Hour)))
 	f.ok(noon)
 	f.watches("confirmed ARMED, late EXPIRED, m ARMED")
@@ -249,13 +251,21 @@ func TestAMilestoneSendsTwoMessages(t *testing.T) {
 	f.watches("confirmed CONFIRMED, late EXPIRED, m EXPIRED")
 	f.messages("watch:late:missed", "watch:confirmed", "watch:m", "watch:m:missed")
 	sent := watchtest.Messages(t, f.env.Store)
+	if missed := string(sent[3].Payload); !strings.Contains(missed, `"due_at":"2026-10-18T12:01:00Z"`) || !strings.Contains(missed, `"source_id":"S14"`) {
+		t.Fatalf("the missed message does not say when and where: %s", missed)
+	}
 	for i, text := range map[int]string{
 		2: "Verify outcome against the scheduled official source; retain a quote. Mark a missed window explicitly.",
 		3: "Milestone verification window elapsed without accepted resolution. Re-score; verify source outcome. " +
 			"Timer expiry is not evidence that the source milestone failed.",
 	} {
 		var payload rows.MilestonePayload
-		strict(t, sent[i].Payload, &payload)
+		raw := string(sent[i].Payload)
+		if i == 3 {
+			raw = strings.Replace(raw, `"due_at":"2026-10-18T12:01:00Z",`, "", 1)
+			raw = strings.Replace(raw, `"source_id":"S14",`, "", 1)
+		}
+		strict(t, json.RawMessage(raw), &payload)
 		if payload.Kind != "MILESTONE" || payload.Instruction != text || payload.Milestone != "name of m" || payload.WatchID != "m" ||
 			payload.EventID != "e" || payload.Outcome != nil || !payload.VerificationRequired || payload.Quotes == nil ||
 			payload.Evidence == nil || sent[i].Priority != 1 {
@@ -479,115 +489,4 @@ func TestClosingChecksTheEventAgainUnderItsLock(t *testing.T) {
 	watchtest.Must(t, <-changed)
 	watchtest.Must(t, <-ticked)
 	f.events("e OPEN")
-}
-
-func (f *fixture) analysis(id, eventID, tokenID string, created time.Time) {
-	f.Helper()
-	watchtest.Exec(f, f.env.Store, `INSERT INTO tank.token_analyses (analysis_id, event_id, token_id, cutoff, created_at, truth, build)
-VALUES ($1, $2, $3, $4, $5, '{}', 'b')`, id, eventID, tokenID, created.Add(-time.Hour), created)
-}
-
-func TestAnalysesAreRepeatedAtTheSameCutoff(t *testing.T) {
-	f := newFixture(t)
-	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	for i, token := range []string{"BAD", "GOOD", "SEEN"} {
-		f.analysis("an-"+token, "e", token, noon.Add(-10*time.Minute))
-		finished := noon.Add(time.Duration(i-3) * time.Minute)
-		if token == "SEEN" {
-			finished = noon.Add(-11 * time.Minute)
-		}
-		watchtest.Exec(t, f.env.Store, `INSERT INTO tank.capture_targets (event_id, token_id, anchor, active_from, priority,
-	expires_at, backfill_status, backfill_finished_at) VALUES ('e', $1, $2, $2, 1, $3, 'COMPLETE', $4)`,
-			token, noon.Add(-time.Hour), noon.Add(day), finished)
-	}
-	f.truth.Repeat = func(_ context.Context, _, tokenID string, _ time.Time) error {
-		if tokenID == "BAD" {
-			return fault.Value("secret text")
-		}
-		f.analysis("again", "e", tokenID, noon)
-		return nil
-	}
-	if err := f.tick(noon); fault.KindOf(err) != "ValueError" {
-		t.Fatal(err)
-	}
-	f.ok(noon.Add(time.Minute))
-	f.ok(noon.Add(2 * time.Minute))
-	repeats := f.truth.Repeats()
-	if len(repeats) != 2 || repeats[0].TokenID != "BAD" || repeats[1].TokenID != "GOOD" ||
-		!repeats[1].Cutoff.Equal(noon.Add(-70*time.Minute)) || strings.Contains(f.log(), "secret") {
-		t.Fatalf("%+v, log %s", repeats, f.log())
-	}
-	f.restart()
-	if err := f.tick(noon.Add(3 * time.Minute)); fault.KindOf(err) != "ValueError" || len(f.truth.Repeats()) != 3 {
-		t.Fatalf("%v, %+v", err, f.truth.Repeats())
-	}
-}
-
-func TestDeletionKeepsWhatIsStillNeeded(t *testing.T) {
-	f := newFixture(t)
-	night := noon.Add(-10 * time.Hour)
-	old, young := night.Add(-90*day-time.Second), night.Add(-90*day+time.Hour)
-	for _, id := range []string{"e", "other"} {
-		watchtest.AddEvent(t, f.env.Store, id, night)
-	}
-	f.analysis("shown", "e", "T", old)
-	f.analysis("unused", "e", "T", old)
-	f.analysis("young", "e", "T", young)
-	f.card("other", 1, old, "SENT", "x", "shown")
-	for id, closed := range map[string]*time.Time{"s-old": &old, "s-young": &young, "s-open": nil, "s-failed": &old} {
-		status := map[string]string{"s-open": "OPEN", "s-failed": "FAILED"}[id]
-		if status == "" {
-			status = "CLOSED"
-		}
-		watchtest.Exec(t, f.env.Store, `INSERT INTO tank.agent_sessions (session_id, status, opened_at, last_input_at, closed_at,
-	sheet_revisions, model, prompt_version) VALUES ($1, $2, $3, $3, $4, '{}', 'm', 'p')`, id, status, old, closed)
-		watchtest.Exec(t, f.env.Store, `INSERT INTO tank.agent_messages (session_id, seq, kind, content, created_at)
-SELECT $1, n, 'ASSISTANT', '{}', $2::timestamptz FROM generate_series(1, 1500) n`, id, old)
-	}
-	watchtest.Exec(t, f.env.Store, `INSERT INTO tank.supply_obs (token_id, kind, chain, ts, payload) VALUES
-	('T', 'UNLOCKS', '', $1, '{}'), ('U', 'UNLOCKS', '', $2, '{}'), ('T', 'EXCHANGE_INVENTORY', '', $1, '{}'),
-	('U', 'EXCHANGE_INVENTORY', '', $3, '{}')`, night.Add(-8*day), night.Add(-6*day), old)
-	for token, expired := range map[string]time.Time{"OLD": old, "YOUNG": young} {
-		watchtest.Exec(t, f.env.Store, `INSERT INTO tank.capture_targets (event_id, token_id, anchor, active_from, priority,
-	expires_at) VALUES ('e', $1, $2, $2, 1, $2)`, token, expired)
-	}
-	watchtest.Exec(t, f.env.Store, `INSERT INTO tank.feeds (source_id, feed, cursor, reported_errors) VALUES
-	('S', 'a', '{}', '{"old": "2026-07-19", "edge": "2026-07-20"}'), ('S', 'b', '{}', '{"old": "2026-07-19"}'), ('S', 'c', '{}', '{}')`)
-	state := `SELECT concat_ws(' | ', (SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses),
-	(SELECT string_agg(DISTINCT session_id, ',' ORDER BY session_id) FROM tank.agent_messages),
-	(SELECT string_agg(token_id || ' ' || kind, ',' ORDER BY token_id, kind) FROM tank.supply_obs),
-	(SELECT string_agg(token_id, ',' ORDER BY token_id) FROM tank.capture_targets),
-	(SELECT string_agg(reported_errors::text, ',' ORDER BY feed) FROM tank.feeds))`
-	before := watchtest.Text(t, f.env.Store, state)
-	f.ok(night.Add(-time.Second))
-	f.read(before, state)
-	f.ok(night)
-	after := `shown,young | s-failed,s-open,s-young | T EXCHANGE_INVENTORY,U UNLOCKS | YOUNG | {"edge": "2026-07-20"},{},{}`
-	f.read(after, state)
-	f.analysis("unused", "e", "T", old)
-	f.ok(night.Add(time.Hour))
-	f.read("shown,unused,young", "SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses")
-	f.ok(night.Add(day))
-	f.read("shown", "SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses")
-}
-
-func TestAFailedDeletionIsRepeatedNextMinuteAndDoesNotStopTheOthers(t *testing.T) {
-	f := newFixture(t)
-	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	f.analysis("unused", "e", "T", noon.Add(-91*day))
-	watchtest.Exec(t, f.env.Store, `INSERT INTO tank.supply_obs (token_id, kind, chain, ts, payload)
-VALUES ('T', 'UNLOCKS', '', $1, '{}')`, noon.Add(-8*day))
-	admin := testkit.Admin(t, f.env.Store)
-	if _, err := admin.Exec(testkit.Context(t), "ALTER TABLE tank.token_analyses RENAME TO hidden"); err != nil {
-		t.Fatal(err)
-	}
-	if err := f.timer.steps[6].Run(testkit.Context(t), noon); err == nil {
-		t.Fatal("the deletion must fail")
-	}
-	f.read("0", "SELECT count(*)::text FROM tank.supply_obs")
-	if _, err := admin.Exec(testkit.Context(t), "ALTER TABLE tank.hidden RENAME TO token_analyses"); err != nil {
-		t.Fatal(err)
-	}
-	f.ok(noon.Add(time.Minute))
-	f.read("0", "SELECT count(*)::text FROM tank.token_analyses")
 }

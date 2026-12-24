@@ -4,10 +4,12 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -43,9 +45,6 @@ WHERE kind = 'MILESTONE' AND (status = 'ARMED' AND due_at <= @now::timestamptz
 	OR status IN ('ARMED', 'FIRED') AND expires_at <= @now::timestamptz)
 ORDER BY due_at, watch_id COLLATE "C"`
 
-	oneWatch = `SELECT watch_id, event_id, token_id, kind, origin, role, text, expr, source_id, due_at, expires_at, status,
-	needs_clear, fired_at, consumed_at, created_at FROM tank.watches WHERE watch_id = @id`
-
 	quietEvents = `SELECT e.event_id FROM tank.events e
 WHERE e.lifecycle = 'OPEN' AND (@id::text IS NULL OR e.event_id = @id)
 	AND e.last_news_at <= @before::timestamptz
@@ -63,6 +62,7 @@ ORDER BY e.event_id COLLATE "C"`
 
 type upkeep struct {
 	store               *store.Store
+	clock               clock.Clock
 	truth               contracts.Truth
 	sessions            contracts.Sessions
 	log                 *slog.Logger
@@ -79,13 +79,13 @@ type eventRefresh struct {
 
 type watchRef struct{ WatchID, EventID string }
 
-func each[T any](ctx context.Context, u *upkeep, what string, all []T, id func(T) string, do func(T) error) error {
+func each[T any](ctx context.Context, u *upkeep, what string, all []T, id func(T) string, do func(context.Context, T) error) error {
 	var failures []error
 	for _, one := range all {
 		if err := ctx.Err(); err != nil {
 			return errors.Join(append(failures, err)...)
 		}
-		if err := watch.Guard(func() error { return do(one) }); err != nil {
+		if err := watch.Guard(func() error { return do(ctx, one) }); err != nil {
 			u.log.Warn("The timer could not settle one row", "step", what, "id", id(one),
 				"error", fault.KindOf(err), "site", watch.Site(err))
 			failures = append(failures, err)
@@ -99,13 +99,13 @@ func (u *upkeep) eachWatch(ctx context.Context, what, sql string, now time.Time,
 	if err != nil {
 		return err
 	}
-	return each(ctx, u, what, due, func(r watchRef) string { return r.WatchID }, func(r watchRef) error {
-		return u.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	return each(ctx, u, what, due, func(r watchRef) string { return r.WatchID }, func(ctx context.Context, r watchRef) error {
+		return watch.Settle(ctx, u.store, func(ctx context.Context, tx store.Tx) error {
 			event, err := eventsdb.LockSurvivor(ctx, tx, r.EventID)
 			if err != nil {
 				return err
 			}
-			current, found, err := store.One[rows.Watch](ctx, tx, oneWatch, pgx.NamedArgs{"id": r.WatchID})
+			current, found, err := watch.Current(ctx, tx, r.WatchID)
 			if err != nil || !found {
 				return err
 			}
@@ -130,38 +130,45 @@ func (u *upkeep) reviews(ctx context.Context, now time.Time) error {
 		case w.DueAt.After(minute):
 			return nil
 		}
-		fired, err := eventsdb.Fire(ctx, tx, w.WatchID, minute)
-		if err != nil || fired == nil {
+		w.Status, w.FiredAt = rows.WatchFired, &minute
+		view := eventdom.WatchView(w)
+		view["last_evaluated_at"] = timeprec.ISO(minute)
+		if err := watch.Post(ctx, tx, u.sessions, contracts.ConditionFired, w.EventID, contracts.KeyWatch(w.WatchID),
+			record.Record{
+				"watch_id": w.WatchID, "token_id": nil, "condition": view,
+				"review_at": timeprec.ISO(*w.DueAt), "review_question": w.Text,
+			}); err != nil {
 			return err
 		}
-		view := eventdom.WatchView(*fired)
-		view["last_evaluated_at"] = timeprec.ISO(minute)
-		return watch.Post(ctx, tx, u.sessions, contracts.ConditionFired, fired.EventID, contracts.KeyWatch(fired.WatchID),
-			record.Record{
-				"watch_id": fired.WatchID, "token_id": nil, "condition": view,
-				"review_at": timeprec.ISO(*fired.DueAt), "review_question": fired.Text,
-			})
+		fired, err := eventsdb.Fire(ctx, tx, w.WatchID, minute)
+		return watch.Changed(fired != nil, err)
 	})
 }
 
 func (u *upkeep) milestones(ctx context.Context, now time.Time) error {
 	return u.eachWatch(ctx, "milestones", dueMilestones, now, func(ctx context.Context, tx store.Tx, _ rows.Event, w rows.Watch) error {
 		from, to := []rows.WatchStatus{rows.WatchArmed}, rows.WatchFired
-		key, instruction := contracts.KeyWatch(w.WatchID), dueText
-		if !w.ExpiresAt.After(now) {
+		message := record.Record{
+			"watch_id": w.WatchID, "milestone": w.Text, "outcome": nil, "quotes": []any{},
+			"evidence": []any{}, "verification_required": true, "instruction": dueText,
+		}
+		key, missed := contracts.KeyWatch(w.WatchID), !w.ExpiresAt.After(now)
+		if missed {
 			from, to = append(from, rows.WatchFired), rows.WatchExpired
-			key, instruction = contracts.KeyWatchMissed(w.WatchID), missedText
-		} else if w.DueAt.After(now) {
+			key, message["instruction"] = contracts.KeyWatchMissed(w.WatchID), missedText
+			message["due_at"], message["source_id"] = timeprec.ISO(*w.DueAt), nil
+			if w.SourceID != nil {
+				message["source_id"] = *w.SourceID
+			}
+		}
+		if !slices.Contains(from, w.Status) || !missed && w.DueAt.After(now) {
 			return nil
 		}
-		settled, err := eventsdb.SetWatch(ctx, tx, w.WatchID, from, to, now)
-		if err != nil || settled == nil {
+		if err := watch.Post(ctx, tx, u.sessions, contracts.Milestone, w.EventID, key, message); err != nil {
 			return err
 		}
-		return watch.Post(ctx, tx, u.sessions, contracts.Milestone, settled.EventID, key, record.Record{
-			"watch_id": settled.WatchID, "milestone": settled.Text, "outcome": nil, "quotes": []any{},
-			"evidence": []any{}, "verification_required": true, "instruction": instruction,
-		})
+		settled, err := eventsdb.SetWatch(ctx, tx, w.WatchID, from, to, now)
+		return watch.Changed(settled != nil, err)
 	})
 }
 
@@ -171,8 +178,8 @@ func (u *upkeep) expireCalls(ctx context.Context, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	return each(ctx, u, "calls", due, func(c rows.Call) string { return c.CallID }, func(c rows.Call) error {
-		return u.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	return each(ctx, u, "calls", due, func(c rows.Call) string { return c.CallID }, func(ctx context.Context, c rows.Call) error {
+		return watch.Settle(ctx, u.store, func(ctx context.Context, tx store.Tx) error {
 			if _, err := eventsdb.Lock(ctx, tx, c.EventID); err != nil {
 				return err
 			}
@@ -184,12 +191,11 @@ func (u *upkeep) expireCalls(ctx context.Context, now time.Time) error {
 				if call.CallID != c.CallID {
 					continue
 				}
-				closed, err := eventsdb.CloseCall(ctx, tx, call.EventID, call.TokenID, closedByExpiry, now)
-				if err != nil || !closed {
+				if err := watch.Post(ctx, tx, u.sessions, contracts.CallExpired, call.EventID,
+					contracts.KeyCallExpired(call.CallID), record.Record{"call": callView(call)}); err != nil {
 					return err
 				}
-				return watch.Post(ctx, tx, u.sessions, contracts.CallExpired, call.EventID,
-					contracts.KeyCallExpired(call.CallID), record.Record{"call": callView(call)})
+				return watch.Changed(eventsdb.CloseCall(ctx, tx, call.EventID, call.TokenID, closedByExpiry, now))
 			}
 			return nil
 		})
@@ -217,24 +223,30 @@ func (u *upkeep) refreshAnalyses(ctx context.Context, now time.Time) error {
 		return err
 	}
 	refused := map[eventRefresh]bool{}
-	var wanted []eventsdb.Refresh
 	for _, r := range due {
-		key := refreshKey(r)
-		if refused[key] = u.refused[key]; !refused[key] {
-			wanted = append(wanted, r)
+		if key := refreshKey(r); u.refused[key] {
+			refused[key] = true
 		}
 	}
 	u.refused = refused
-	return each(ctx, u, "refreshes", wanted, func(r eventsdb.Refresh) string { return r.EventID + " " + r.TokenID },
-		func(r eventsdb.Refresh) error {
-			limited, cancel := context.WithTimeout(ctx, refreshTimeout)
-			defer cancel()
-			err := watch.Guard(func() error { return u.truth.Refresh(limited, r.EventID, r.TokenID, r.Cutoff) })
-			if err != nil && ctx.Err() == nil {
-				u.refused[refreshKey(r)] = true
-			}
-			return err
-		})
+	return each(ctx, u, "refreshes", due, func(r eventsdb.Refresh) string { return r.EventID + " " + r.TokenID }, u.refresh)
+}
+
+func (u *upkeep) refresh(ctx context.Context, r eventsdb.Refresh) error {
+	if u.refused[refreshKey(r)] {
+		return nil
+	}
+	due, err := eventsdb.DueRefreshes(ctx, u.store, u.clock.Now())
+	if err != nil || !slices.ContainsFunc(due, func(d eventsdb.Refresh) bool { return refreshKey(d) == refreshKey(r) }) {
+		return err
+	}
+	limited, cancel := context.WithTimeout(ctx, refreshTimeout)
+	defer cancel()
+	err = watch.Guard(func() error { return u.truth.Refresh(limited, r.EventID, r.TokenID, r.Cutoff) })
+	if err != nil && ctx.Err() == nil {
+		u.refused[refreshKey(r)] = true
+	}
+	return err
 }
 
 func refreshKey(r eventsdb.Refresh) eventRefresh {
@@ -247,7 +259,7 @@ func (u *upkeep) closeEvents(ctx context.Context, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	return each(ctx, u, "lifecycle", quiet, func(id string) string { return id }, func(id string) error {
+	return each(ctx, u, "lifecycle", quiet, func(id string) string { return id }, func(ctx context.Context, id string) error {
 		return u.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 			if _, err := eventsdb.Lock(ctx, tx, id); err != nil {
 				return err

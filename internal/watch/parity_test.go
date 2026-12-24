@@ -54,15 +54,17 @@ func TestParity_metric_value(t *testing.T) {
 }
 
 func TestParity_eval_conditions(t *testing.T) {
-	golden.Run(t, "testdata/golden/conditions.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"conditions": func(c golden.Case) (any, error) {
-			args, err := arguments(c)
-			if err != nil {
-				return nil, err
-			}
-			return replay(args)
-		},
-	}, golden.CompareOptions{})
+	for _, file := range []string{"testdata/golden/conditions.jsonl.gz", "testdata/golden/shapes.jsonl.gz"} {
+		golden.Run(t, file, map[string]func(golden.Case) (any, error){
+			"conditions": func(c golden.Case) (any, error) {
+				args, err := arguments(c)
+				if err != nil {
+					return nil, err
+				}
+				return replay(args)
+			},
+		}, golden.CompareOptions{})
+	}
 }
 
 func replay(args []any) (any, error) {

@@ -12,6 +12,10 @@
     "metrics.jsonl.gz": {
       "cases": 155,
       "sha256": "d7e3c3b1d1ae146fe86bb49a582784b0ad8f4b648f400db0c5298ac6dc215521"
+    },
+    "shapes.jsonl.gz": {
+      "cases": 26,
+      "sha256": "6eb3782aa9f0cb58f8106cb3e13206352a8d2d7156af4048573451da26243b1c"
     }
   }
 }
