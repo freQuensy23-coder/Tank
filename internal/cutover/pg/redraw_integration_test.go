@@ -4,6 +4,7 @@ package pg
 
 import (
 	"context"
+	"slices"
 	"testing"
 	"time"
 
@@ -57,5 +58,39 @@ FROM out.ops_cards WHERE item_id LIKE 'ITM-SEED-%' AND chat_id = '-1002' ORDER B
 	if len(before) != 2 || len(after) != 3 || after[0] != before[0] || after[1] != before[1] ||
 		after[2] != "a5ee6585aeee10fd4f773cccdd909e80f4d174d22bb90875d7efb13b4d5a8cb7 5200 5200 2026-12-24T01:41:00Z" {
 		t.Errorf("%q became %q", before, after)
+	}
+}
+
+func TestASecondCutoverAfterTheWayBackRepeatsNothing(t *testing.T) {
+	c, s, admin := converted(t)
+	work(t, s)
+	at := c.Now.Add(time.Minute)
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		card, err := messageBy(ctx, tx, "item:ITM-SEED-queued")
+		if err != nil {
+			return err
+		}
+		_, _, err = telegramdb.SetSent(ctx, tx, card.ID, 5200, 1, at)
+		return err
+	})
+	const waiting = `SELECT dedup_key FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'PENDING' AND kind IN ('CARD', 'ITEM', 'NOTICE') ORDER BY 1`
+	left := texts(t, admin, waiting)
+	if _, err := c.Back(testkit.Context(t), at.Add(time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	empty(t, admin)
+	c.Now = c.Now.Add(2 * time.Hour)
+	convert(t, c)
+	if again := texts(t, admin, waiting); !slices.Equal(again, left) {
+		t.Errorf("waiting after the second cutover %q, before the way back %q", again, left)
+	}
+	same(t, admin, `SELECT dedup_key || ' ' || status || ' ' || message_id FROM tank.telegram_messages
+WHERE dedup_key IN ('card:EVT-SEED-open:3', 'item:ITM-SEED-queued') ORDER BY 1`, "card:EVT-SEED-open:3 SENT 5000|item:ITM-SEED-queued SENT 5200")
+	same(t, admin, `SELECT q.dedup_key || ' ' || q.status || ' ' || count(a.id) FROM tank.telegram_messages q
+LEFT JOIN tank.telegram_messages a ON a.kind = 'ANSWER' AND a.status = 'PENDING' AND a.content ->> 'question' = q.id::text
+WHERE q.dedup_key IN ('in:77:10', 'in:77:20', 'in:77:23') GROUP BY q.id ORDER BY q.dedup_key`,
+		"in:77:10 HANDLED 0|in:77:20 HANDLED 0|in:77:23 HANDLED 0")
+	if found := faults(t, c); len(found) > 0 {
+		t.Errorf("%+v", found)
 	}
 }
