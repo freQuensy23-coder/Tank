@@ -118,7 +118,7 @@ func appendStruct(object record.Object, v reflect.Value) (record.Object, error) 
 			object = append(object, StampFields(name, stamp, field.Tag.Get("stamp") == "bare")...)
 			continue
 		}
-		if option == "null" && value.IsNil() {
+		if field.Tag.Get("absent") == "null" && value.IsNil() {
 			object = append(object, record.Field{Key: name})
 			continue
 		}

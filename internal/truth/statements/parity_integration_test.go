@@ -239,7 +239,7 @@ func compareSupply(t *testing.T, s sources, step map[string]any, called []string
 	inventory, _ := documents(found.Inventory, nil)
 	pools, _ := documents(found.Pools, nil)
 	chains, _ := documents(found.Chains, nil)
-	var c comparison
+	var c rowComparison
 	rows := map[string][]map[string]any{"supply_inventory": inventory, "supply_lending": pools, "supply_chains": chains}
 	for _, item := range step["calls"].([]any) {
 		at := whole(t, item)
@@ -287,7 +287,7 @@ func replay(t *testing.T, c golden.Case, asked map[string]query) {
 		if err != nil {
 			t.Fatalf("%s: %v", statement, err)
 		}
-		var c comparison
+		var c rowComparison
 		c.rows(statement, wanted[next].([]any), rows)
 		next++
 		if known, accepted := differences[statement]; accepted {

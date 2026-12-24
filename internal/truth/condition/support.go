@@ -14,7 +14,7 @@ const notEstimable = "NOT_ESTIMABLE"
 type VolumeMeasure struct {
 	Value       *float64  `json:"value"`
 	Previous    *float64  `json:"previous"`
-	NormalRange []float64 `json:"normal_range,null"`
+	NormalRange []float64 `json:"normal_range" absent:"null"`
 	Unit        string    `json:"unit"`
 	Window      string    `json:"window"`
 	Reason      *string   `json:"reason"`
