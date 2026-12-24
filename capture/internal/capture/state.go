@@ -1,6 +1,8 @@
 package capture
 
 import (
+	"context"
+	"errors"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
@@ -36,6 +38,9 @@ func (s *Service) gap(inst *venue.Instrument, kind, reason string, start, end *t
 }
 
 func (s *Service) failed(inst *venue.Instrument, kind string, err error, start, end *time.Time) {
+	if whole := s.context(); whole != nil && whole.Err() != nil && errors.Is(err, context.Canceled) {
+		return
+	}
 	s.log.Warn("capture gap", append(spanFields(inst, kind, start, end), "class", fault.KindOf(err), "at", Site(err))...)
 }
 
