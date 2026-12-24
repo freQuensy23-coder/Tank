@@ -139,7 +139,6 @@ func refusals() map[string]string {
 		"https://user:pw@example.com/p":            "Credential-bearing URLs cannot be stored as evidence",
 		"https://example.com/p/FAKE%2Dgateway-key": "Credential-bearing URLs cannot be stored as evidence",
 		"https://example.com:port/":                "Invalid URL",
-		"https:///nowhere":                         "Invalid URL",
 	}
 }
 
@@ -161,7 +160,9 @@ func TestPort_each_redirect_hop_passes_the_url_checks(t *testing.T) {
 
 func TestARefusedAddressIsNeverRequested(t *testing.T) {
 	f := fetcher(t, unreachable(t), nil)
-	for address, text := range refusals() {
+	addresses := refusals()
+	addresses["https:///nowhere"] = "Invalid URL"
+	for address, text := range addresses {
 		_, err := get(t, f, address)
 		refused(t, err, fault.ValueError, text)
 	}
@@ -464,27 +465,38 @@ func TestAPageWithASecretIsRefused(t *testing.T) {
 	refused(t, err, fault.ValueError, "Credential-bearing content cannot be stored as evidence")
 }
 
-func TestRedirectAddresses(t *testing.T) {
-	from, err := guarded(t).checker.fetchable("https://e.org/a/b?x#f")
+func TestAddressesAreSentAsPythonSendsThem(t *testing.T) {
+	var seen []string
+	f := served(t, func(w http.ResponseWriter, r *http.Request) {
+		seen = append(seen, r.Host+r.RequestURI)
+		if r.URL.Path == "/start" {
+			w.Header().Set("Location", "/found?q=a b&c=\u00fc")
+			w.WriteHeader(http.StatusFound)
+			return
+		}
+		page(w, "ok")
+	})
+	got, err := get(t, f, "https://example.com/start?q=two words&x=\u20ac#part one")
 	if err != nil {
 		t.Fatal(err)
 	}
-	for location, want := range map[string]string{
-		"../c d":                    "https://e.org/c%20d",
-		"?q=é":                      "https://e.org/a/b?q=é",
-		"//x.org/z":                 "https://x.org/z",
-		"https://x.org/p?q=1#frag":  "https://x.org/p?q=1#frag",
-		"":                          "https://e.org/a/b?x#f",
-		"https://пример.рф/a?b=c#d": "https://xn--e1afmkfd.xn--p1ai/a?b=c#d",
-		"/%zz":                      "https://e.org/%25zz",
-	} {
-		got, err := redirected(from, location)
-		if err != nil || got.next != want {
-			t.Errorf("%q leads to %q, want %q (%v)", location, got.next, want, err)
-		}
+	if want := []string{
+		"example.com/start?q=two%20words&x=%E2%82%AC", "example.com/found?q=a%20b&c=%C3%BC",
+	}; !slices.Equal(seen, want) || got.FinalURL != "https://example.com/found?q=a%20b&c=%C3%BC" {
+		t.Fatalf("%q %s", seen, got.FinalURL)
 	}
-	if _, err := redirected(from, "https://e.org:x/"); err == nil {
-		t.Error("a broken port was accepted")
+}
+
+func TestTankCaptureGetsAnEncodedAddress(t *testing.T) {
+	var asked string
+	f := fetcher(t, unreachable(t), func(_ context.Context, r captureapi.FetchRequest) (captureapi.FetchResponse, error) {
+		asked = r.URL
+		return captureapi.FetchResponse{StatusCode: 200, Body: "x"}, nil
+	})
+	const address = "https://www.okx.com/help?q=two words"
+	got, err := get(t, f, address)
+	if err != nil || asked != "https://www.okx.com/help?q=two%20words" || got.FinalURL != address {
+		t.Fatalf("%q %+v %v", asked, got, err)
 	}
 }
 

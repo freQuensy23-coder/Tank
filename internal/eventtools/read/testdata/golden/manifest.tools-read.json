@@ -6,8 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "lookups.jsonl.gz": {
-      "cases": 41,
-      "sha256": "33ef146591e9fc86f066387dcb06dc31f6aec446d86e890587941b292447a0f8"
+      "cases": 42,
+      "sha256": "66a015addf5e7ab9dd400450845d386a9be59d4b807e1955e8f297099f1529d2"
     },
     "rules.jsonl.gz": {
       "cases": 48,

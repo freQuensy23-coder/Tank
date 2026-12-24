@@ -82,7 +82,11 @@ func (c *Checker) fetchable(raw string) (*url.URL, error) {
 	if parts.scheme != "https" {
 		return nil, fault.Value("Only HTTPS evidence fetches are allowed")
 	}
-	target, err := url.Parse(escapeStrayPercents(clean(raw)))
+	known, err := normalize(clean(raw))
+	if err != nil {
+		return nil, err
+	}
+	target, err := url.Parse(escapeStrayPercents(known.String()))
 	if err != nil || target.Hostname() == "" {
 		return nil, fault.Value("Invalid URL")
 	}

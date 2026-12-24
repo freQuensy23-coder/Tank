@@ -73,7 +73,7 @@ func collect(node *html.Node, parts *[]string) {
 
 func textOf(node *html.Node) string {
 	switch node.Parent.DataAtom {
-	case atom.Xmp, atom.Iframe, atom.Noembed, atom.Noframes, atom.Plaintext:
+	case atom.Xmp, atom.Iframe, atom.Noembed, atom.Noframes:
 		if node.Parent.Namespace == "" && foreignEndTag.MatchString(node.Data) {
 			return html.UnescapeString(node.Data)
 		}

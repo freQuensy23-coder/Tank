@@ -124,17 +124,23 @@ func newestSchedule(available []rows.SupplyObs) schedule {
 			continue
 		}
 		list := records(obs.Payload, "unlocks")
-		found := make(schedule, len(list))
+		slices.SortStableFunc(list, byDateAndLabel)
+		var found schedule
 		for i, row := range list {
-			found[i] = record.CloneRecord(row)
-			found[i]["token_id"], found[i]["observed_at"] = obs.TokenID, timeprec.ISO(obs.TS)
+			if i+1 < len(list) && byDateAndLabel(row, list[i+1]) == 0 {
+				continue
+			}
+			view := record.CloneRecord(row)
+			view["token_id"], view["observed_at"] = obs.TokenID, timeprec.ISO(obs.TS)
+			found = append(found, view)
 		}
-		slices.SortStableFunc(found, func(a, b record.Record) int {
-			return cmp.Or(cmp.Compare(record.Str(a, "date"), record.Str(b, "date")), cmp.Compare(labelOf(a), labelOf(b)))
-		})
 		return found
 	}
 	return nil
+}
+
+func byDateAndLabel(a, b record.Record) int {
+	return cmp.Or(cmp.Compare(record.Str(a, "date"), record.Str(b, "date")), cmp.Compare(labelOf(a), labelOf(b)))
 }
 
 func compactSeries(value any) any {

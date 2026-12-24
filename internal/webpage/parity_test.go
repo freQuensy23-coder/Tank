@@ -68,6 +68,17 @@ func TestParity_evidence_checks(t *testing.T) {
 			return true, err
 		}),
 		"evidence_bytes": argument(func(data []byte) (any, error) { return true, f.checker.Content(data) }),
+		"redirect_address": func(c golden.Case) (any, error) {
+			args, err := golden.Args(c)
+			if err != nil {
+				return nil, err
+			}
+			got, err := redirected(args[0].(string), args[1].(string))
+			if err != nil {
+				return "Invalid URL", nil
+			}
+			return got.next, nil
+		},
 		"evidence_headers": argument(func(raw string) (any, error) {
 			target, err := f.checker.fetchable(raw)
 			if err != nil {

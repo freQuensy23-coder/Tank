@@ -10,8 +10,6 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/net/idna"
-
 	"github.com/freQuensy23-coder/Tank/internal/captureapi"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
@@ -137,7 +135,7 @@ func (f *Fetcher) follow(ctx context.Context, address string, target *url.URL) (
 		if httpx.IsExchangeHost(target.Hostname()) {
 			got, err = f.captured(ctx, target, final)
 		} else {
-			got, err = f.direct(ctx, jar, target)
+			got, err = f.direct(ctx, jar, target, final)
 		}
 		if err != nil {
 			return contracts.Page{}, err
@@ -166,7 +164,7 @@ func (f *Fetcher) page(address, final string, got answer) (contracts.Page, error
 	}, nil
 }
 
-func (f *Fetcher) direct(ctx context.Context, jar http.CookieJar, target *url.URL) (answer, error) {
+func (f *Fetcher) direct(ctx context.Context, jar http.CookieJar, target *url.URL, address string) (answer, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target.String(), nil)
 	if err != nil {
 		return answer{}, err
@@ -184,7 +182,7 @@ func (f *Fetcher) direct(ctx context.Context, jar http.CookieJar, target *url.UR
 	defer func() { _ = resp.Body.Close() }()
 	jar.SetCookies(target, resp.Cookies())
 	if values := resp.Header.Values("Location"); len(values) > 0 && isRedirect(resp.StatusCode) {
-		return redirected(target, strings.Join(values, ", "))
+		return redirected(address, strings.Join(values, ", "))
 	}
 	if !succeeded(resp.StatusCode) {
 		return answer{}, httpx.NewStatusError(resp, nil)
@@ -200,13 +198,13 @@ func (f *Fetcher) direct(ctx context.Context, jar http.CookieJar, target *url.UR
 
 func (f *Fetcher) captured(ctx context.Context, target *url.URL, address string) (answer, error) {
 	got, err := f.capture.Fetch(ctx, captureapi.FetchRequest{
-		Method: http.MethodGet, URL: address, Headers: f.headers(target), Redirects: captureapi.RedirectsManual,
+		Method: http.MethodGet, URL: target.String(), Headers: f.headers(target), Redirects: captureapi.RedirectsManual,
 	})
 	if err != nil {
 		return answer{}, err
 	}
 	if got.Location != nil && *got.Location != "" && isRedirect(got.StatusCode) {
-		return redirected(target, *got.Location)
+		return redirected(address, *got.Location)
 	}
 	if !succeeded(got.StatusCode) {
 		return answer{}, httpx.NewStatusError(&http.Response{
@@ -237,17 +235,14 @@ func (f *Fetcher) headers(target *url.URL) map[string]string {
 	}
 }
 
-func redirected(from *url.URL, location string) (answer, error) {
-	to, err := url.Parse(escapeStrayPercents(location))
+func redirected(from, to string) (answer, error) {
+	base, err := normalize(clean(from))
 	if err != nil {
-		return answer{}, fault.Value("Invalid URL")
+		return answer{}, err
 	}
-	if location == "" {
-		return answer{next: from.String()}, nil
-	}
-	next := from.ResolveReference(to)
-	if host, err := idna.Lookup.ToASCII(next.Hostname()); err == nil && host != next.Hostname() && host != "" {
-		next.Host = strings.Replace(next.Host, next.Hostname(), host, 1)
+	next, err := join(base, to)
+	if err != nil {
+		return answer{}, err
 	}
 	return answer{next: next.String()}, nil
 }

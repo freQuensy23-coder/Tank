@@ -167,6 +167,13 @@ def evidence_headers(url):
     return GUARDED.evidence_headers(url)
 
 
+def redirect_address(base, location):
+    try:
+        return str(httpx.Request("GET", base).url.join(location))
+    except httpx.InvalidURL:
+        return "Invalid URL"
+
+
 def page_text(body):
     from selectolax.parser import HTMLParser
 
@@ -216,6 +223,72 @@ URLS = [
     "https://example.org/%zz?%zz=1",
     "https://\u043f\u0440\u0438\u043c\u0435\u0440.\u0440\u0444/\u044e",
 ]
+BASES = [
+    "https://example.org/a/b?x=1",
+    "https://example.org",
+    "https://exa.org:8443/a/",
+    "https://example.org/a/b#part",
+]
+LOCATIONS = [
+    "",
+    "/",
+    "x",
+    "../x",
+    "../../../x",
+    "?q=2",
+    "?",
+    "#f",
+    "#",
+    "./",
+    ".",
+    "..",
+    "/a/./b/../c",
+    "/a//b",
+    "x//y",
+    "//other.org/p",
+    "https://h.org",
+    "https://h.org?x",
+    "HTTPS://H.ORG/A",
+    "https://h.org:443/x",
+    "http://h.org:80/x",
+    "HTTPS://h.org:443/x",
+    "https://h.org:8443/x",
+    "https://h.org./x",
+    "https://u:p@h.org/",
+    "https:///x",
+    "https:x",
+    "/a b",
+    "/\u00fc",
+    "?q=a b&c=\u00fc",
+    "?a=%20",
+    '?q={x}|"y"\'<z>',
+    "#a b\u00fc`",
+    "/a%2Fb",
+    "/%zz",
+    "/a%",
+    "/a%2",
+    "/a|b",
+    '/a"b',
+    "/a[1]",
+    "/a\\b",
+    "/a'b",
+    "/(x)~^{y}`<z>",
+    "/a;b",
+    "?x=[1]",
+    "/x?",
+    "/x#",
+    "a:b",
+    ":a",
+    "mailto:x@y",
+    "https://\u043f\u0440\u0438\u043c\u0435\u0440.\u0440\u0444/\u044e?\u044f#\u044f",
+    "https://[::1]:8443/x",
+    "https://1.2.3.4/x",
+    "https://1.2.3.400/x",
+    "https://[::x]/",
+    "https://h.org:x/",
+    "https://ex ample.org/",
+    "/a\tb",
+]
 PAGES = [
     b"",
     b"plain text",
@@ -251,6 +324,7 @@ PAGES = [
     b"<p> \xc2\xa0nbsp\xe2\x80\x83 </p> \n\n <p>  </p>",
     b"<html><body><p>a</body></html><p>after the end",
     b"<?xml version='1.0'?><rss><channel><title>T</title><item><link>http://x</link><description><![CDATA[<b>c</b>]]></description></item></channel></rss>",
+    b"<p>a</p><plaintext></col>&nbsp;x &amp; y</plaintext><b>z",
 ]
 FIXTURES = ["treasury-authored/release", "s13-cms-recovery/not-found", "s22-paxos-newsroom/newsroom"]
 
@@ -282,6 +356,9 @@ def page_cases():
         "www.okx.com",
     ]:
         yield CHECKS, f"evidence_headers-{host}", evidence_headers, (f"https://{host}/x",)
+    for first, base in enumerate(BASES):
+        for second, location in enumerate(LOCATIONS):
+            yield CHECKS, f"redirect_address-{first}-{second}", redirect_address, (base, location)
     for number, body in enumerate(PAGES):
         yield TEXTS, f"page-{number}", page_text, (body,)
     for name in FIXTURES:

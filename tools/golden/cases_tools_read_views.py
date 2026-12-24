@@ -566,6 +566,14 @@ def fact_cases():
     ]
     rows[0]["fee_scope"] = "PROTOCOL"
     yield LOOKUPS, "facts-everything", token_facts, (BTC, rows, chains, tickers)
+    first, second = unlock("Team", 3), unlock("Team", 3) | {"qty": "7"}
+    repeated = [first, unlock("Investors", 3), second, unlock("Team", 4)]
+    yield (
+        LOOKUPS,
+        "facts-repeated-unlocks",
+        token_facts,
+        (WLD, [supply("UNLOCKS", 6, unlocks=repeated)], [], []),
+    )
     yield LOOKUPS, "facts-nothing", token_facts, (WLD, [], [], [])
 
 
