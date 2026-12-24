@@ -307,8 +307,8 @@ Tank is one service: a single Go process, `tank serve`, built as a modular monol
 | Filter | 4 | 15 s doubling to 15 min | item EXPIRED after 30 failures |
 | Routing | 1 | the same; waiting for a related item costs no attempt | item EXPIRED after 30 failures |
 | Agent turn | `max_running_sessions` | 60 s | session FAILED after 2 failed attempts |
-| Telegram message out | 1 per lane | 1, 2, 4, 8 s, or what Telegram asks for | FAILED after 5 attempts |
-| Telegram message in | 1 | the same | REFUSED after 5 attempts |
+| Telegram message out | 1 per lane | 1, 2, 4, 8 s, or what Telegram asks for | FAILED after 5 attempts, or when it is 24 hours old (a proposed sheet edit and an entry-error notice: 7 days; an Ops card has no age limit) |
+| Telegram message in | 1 | 15 s, doubling, or what Telegram asks for | REFUSED after 5 attempts |
 
 On start, the service checks its configuration, takes the PostgreSQL advisory lock `tank:serve` so that no second process can run, checks that both databases have the tables this version was built for, and starts its loops. It changes no schema: migrations are a step of the deployment (§8). A tool call left without a result runs again; one that wrote its result returns it, so a restart loses nothing and writes nothing twice. When the lock is lost, everything stops at once. At SIGTERM the sources and the receiver stop first; a turn or a send has 10 s to finish, and what is cancelled stays due and costs no attempt.
 
