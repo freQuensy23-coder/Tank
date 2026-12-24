@@ -1,8 +1,12 @@
 package config
 
 import (
+	"cmp"
+	"encoding/json"
 	"maps"
+	"math"
 	"slices"
+	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
@@ -13,8 +17,8 @@ import (
 var registryClocks = []string{"checked_at", "identity_reviewed_at", "resolved_at", "verified_at"}
 
 type registryKey struct {
-	table, id string
-	text      bool
+	table string
+	id    any
 }
 
 type registryCheck struct {
@@ -33,17 +37,59 @@ func ValidateRegistry(g *Generation) error {
 }
 
 func (c *registryCheck) add(table string, id any, row record.Record) error {
-	_, text := id.(string)
-	key := registryKey{table, record.PyStr(id), text}
+	key := registryKey{table, identity(id)}
 	if c.seen[key] {
-		return repeatedKey(table, key.id)
+		return repeatedKey(table, id)
 	}
 	c.seen[key] = true
 	return checkClocks(row)
 }
 
-func repeatedKey(where, id string) error {
-	return fault.Value("Duplicate configured registry key: %s/%s", where, id)
+func repeatedKey(where string, id any) error {
+	return fault.Value("Duplicate configured registry key: %s/%s", where, record.PyStr(id))
+}
+
+type otherKey string
+
+func identity(id any) any {
+	switch id := id.(type) {
+	case string:
+		return id
+	case bool:
+		if id {
+			return int64(1)
+		}
+		return int64(0)
+	case json.Number:
+		if n, err := id.Int64(); err == nil {
+			return n
+		}
+	case float64:
+		if n := int64(id); math.Abs(id) < math.MaxInt64 && float64(n) == id {
+			return n
+		}
+		return id
+	}
+	return otherKey(record.PyStr(id))
+}
+
+func compareKeys(a, b any) int {
+	x, first := numeric(a)
+	y, second := numeric(b)
+	if first && second {
+		return cmp.Compare(x, y)
+	}
+	return strings.Compare(record.PyStr(a), record.PyStr(b))
+}
+
+func numeric(id any) (float64, bool) {
+	switch id := identity(id).(type) {
+	case int64:
+		return float64(id), true
+	case float64:
+		return id, true
+	}
+	return 0, false
 }
 
 func (c *registryCheck) sources() error {
@@ -154,30 +200,31 @@ func (c *registryCheck) references() error {
 		return err
 	}
 	if len(edges) > 0 {
-		return repeatedKey("dependency_map.yaml", slices.Min(edges))
+		return repeatedKey("dependency_map.yaml", slices.MinFunc(edges, compareKeys))
 	}
 	if len(metrics) > 0 {
-		return repeatedKey("semantics.yaml", slices.Min(metrics))
+		return repeatedKey("semantics.yaml", slices.MinFunc(metrics, compareKeys))
 	}
 	return nil
 }
 
-func (c *registryCheck) keys(name, section string, key func(record.Record) (any, error)) (repeated []string, err error) {
+func (c *registryCheck) keys(name, section string, key func(record.Record) (any, error)) (repeated []any, err error) {
 	document, err := c.g.YAML(name)
 	if err != nil {
 		return nil, err
 	}
-	seen := map[string]bool{}
+	seen := map[any]any{}
 	err = eachRow(document, section, func(row record.Record) error {
 		id, err := key(row)
 		if err != nil {
 			return err
 		}
-		text := record.PyStr(id)
-		if seen[text] {
-			repeated = append(repeated, text)
+		same := identity(id)
+		if first, ok := seen[same]; ok {
+			repeated = append(repeated, first)
+		} else {
+			seen[same] = id
 		}
-		seen[text] = true
 		return nil
 	})
 	return repeated, err
@@ -189,7 +236,7 @@ func (c *registryCheck) addresses() error {
 		return err
 	}
 	return eachRow(document, "wallet_lists", func(wallet record.Record) error {
-		addresses, ok := listOr(wallet, "addresses")
+		addresses, ok := sectionRows(wallet, "addresses")
 		if !ok {
 			return notRows("addresses")
 		}
@@ -213,7 +260,7 @@ func (c *registryCheck) addresses() error {
 }
 
 func eachRow(document record.Record, section string, visit func(record.Record) error) error {
-	rows, ok := listOr(document, section)
+	rows, ok := sectionRows(document, section)
 	if !ok {
 		return notRows(section)
 	}
@@ -227,6 +274,16 @@ func eachRow(document record.Record, section string, visit func(record.Record) e
 		}
 	}
 	return nil
+}
+
+func sectionRows(row record.Record, name string) (list []any, ok bool) {
+	switch value := row[name].(type) {
+	case record.Record:
+		return nil, len(value) == 0
+	case string:
+		return nil, value == ""
+	}
+	return listOr(row, name)
 }
 
 func notRows(section string) error {

@@ -6,8 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "registry.jsonl.gz": {
-      "cases": 57,
-      "sha256": "8aced022b9152a1cc1103010300c2d80cdabe414c54a4478321c4ce09e37151c"
+      "cases": 65,
+      "sha256": "d08408ab3b700cdcd3b6506ff0d085251ad357b99d78394147adab1344e6d99c"
     },
     "resolve.jsonl.gz": {
       "cases": 25,

@@ -63,6 +63,18 @@ func TestRegistrySectionsMustBeLists(t *testing.T) {
 	}
 }
 
+func TestEmptyRegistrySectionsAreAccepted(t *testing.T) {
+	for _, empty := range []string{"{}", "''", "[]"} {
+		if err := registryError(t, map[string]string{
+			"sources":            "sources: " + empty,
+			"registry":           "tokens: " + empty,
+			"exchange_addresses": "wallet_lists: [{venue: a, addresses: " + empty + "}]",
+		}); err != nil {
+			t.Errorf("%s: %v", empty, err)
+		}
+	}
+}
+
 func TestEveryRegistryFileIsRequired(t *testing.T) {
 	all := map[string]string{}
 	for _, name := range []string{"sources.yaml", "registry.yaml", "dependency_map.yaml", "semantics.yaml", "exchange_addresses.yaml"} {

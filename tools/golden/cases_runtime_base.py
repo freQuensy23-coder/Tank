@@ -436,6 +436,14 @@ REGISTRIES = [
         "identity_reviewed_at_prec: BUCKET, identity_reviewed_at_bucket_size_s: 86400}]"
     },
     {"sources": "sources: [{source_id: a}, {source_id: a}]", "registry": ENTITY % "aliases: 1"},
+    {"dependency_map": "edges: [{edge_id: 1}, {edge_id: '1'}]"},
+    {"semantics": "metrics: [{metric_key: 1}, {metric_key: '1'}]"},
+    {"semantics": "metrics: [{metric_key: 1}, {metric_key: 1.0}]"},
+    {"sources": "sources: [{source_id: 1}, {source_id: 1.0}]"},
+    {"sources": "sources: [{source_id: 1}, {source_id: true}]"},
+    {"sources": "sources: [{source_id: null}, {source_id: 'None'}]"},
+    {"dependency_map": "edges: [{edge_id: 10}, {edge_id: 10}, {edge_id: 9}, {edge_id: 9}]"},
+    {"registry": "{tokens: {}, instruments: ''}"},
 ]
 WINDOWS = [
     (3, 3600, [(0, 2), (0, 2), (0, 1), (1, 1), (3599.5, 1), (3600, 2), (3600, 1), (3600.25, 1)]),

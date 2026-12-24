@@ -280,6 +280,12 @@ func TestAgentSettings(t *testing.T) {
 	}
 	_, err = generation(t, map[string]string{"openma.yaml": "a: 1\n"}).Agent()
 	expect(t, err, fault.KeyError, "'model_id'")
+	for _, value := range []string{"0", "-1", "true", "1.0", "'2'", "null"} {
+		for _, name := range []string{"openma.yaml", "agent.yaml"} {
+			_, err = generation(t, map[string]string{name: "model_id: m\nmax_running_sessions: " + value + "\n"}).Agent()
+			expect(t, err, fault.ConfigurationError, name+" max_running_sessions must be a positive integer")
+		}
+	}
 }
 
 func TestRepositoryConfigurationResolves(t *testing.T) {

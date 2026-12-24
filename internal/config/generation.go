@@ -1,6 +1,7 @@
 package config
 
 import (
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"maps"
@@ -276,6 +277,11 @@ func (g *Generation) Agent() (AgentSettings, error) {
 	}
 	if agent.ModelID == "" {
 		return AgentSettings{}, fault.Key("model_id")
+	}
+	if limit, ok := raw["max_running_sessions"]; ok {
+		if whole, _ := limit.(json.Number); whole == "" || agent.MaxRunning < 1 {
+			return AgentSettings{}, fault.Config("%s max_running_sessions must be a positive integer", name)
+		}
 	}
 	return agent, nil
 }

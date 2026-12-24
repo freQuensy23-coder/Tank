@@ -42,7 +42,19 @@ func (l *Loop[K, R]) Run(ctx context.Context, src Source[K, R]) error {
 		return fault.Value("work loop %s needs a clock and at least one slot", l.Name)
 	}
 	defer l.running.Wait()
+	ctx, stop := context.WithCancel(ctx)
+	defer stop()
+	l.running.Go(func() {
+		select {
+		case <-l.Lost:
+			stop()
+		case <-ctx.Done():
+		}
+	})
 	for {
+		if l.lockLost() {
+			stop()
+		}
 		if err := ctx.Err(); err != nil {
 			return err
 		}
@@ -51,6 +63,15 @@ func (l *Loop[K, R]) Run(ctx context.Context, src Source[K, R]) error {
 		}
 		l.start(ctx, src)
 		l.pause(ctx)
+	}
+}
+
+func (l *Loop[K, R]) lockLost() bool {
+	select {
+	case <-l.Lost:
+		return true
+	default:
+		return false
 	}
 }
 
@@ -183,7 +204,7 @@ func (l *Loop[K, R]) pause(ctx context.Context) {
 
 func (l *Loop[K, R]) work(ctx context.Context, src Source[K, R], row R) {
 	outcome := l.do(ctx, src, row)
-	if ctx.Err() != nil {
+	if ctx.Err() != nil || l.lockLost() {
 		return
 	}
 	switch outcome.kind {

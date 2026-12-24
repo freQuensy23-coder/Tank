@@ -536,6 +536,63 @@ func TestALostLockEndsARecordingAtOnce(t *testing.T) {
 	})
 }
 
+func TestALostLockStopsTheWorkBeforeTheCancellation(t *testing.T) {
+	recordings := 0
+	for name, work := range map[string]func(ctx context.Context) workloop.Outcome{
+		"working": func(ctx context.Context) workloop.Outcome {
+			<-ctx.Done()
+			return workloop.Retry(ctx.Err())
+		},
+		"recording": func(context.Context) workloop.Outcome { return workloop.GiveUp("X") },
+	} {
+		t.Run(name, func(t *testing.T) {
+			bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
+				s := newTable("a", "b")
+				s.work = func(ctx context.Context, _ string) workloop.Outcome { return work(ctx) }
+				s.record = func(ctx context.Context) error {
+					recordings++
+					<-ctx.Done()
+					return ctx.Err()
+				}
+				lost := make(chan struct{})
+				l, _ := newLoop(1)
+				l.Lost = lost
+				done := run(ctx, l, s)
+				synctest.Wait()
+				close(lost)
+				ended(t, done, context.Canceled)
+				if started, failures, _ := s.snapshot(); !reflect.DeepEqual(started, []string{"a"}) || len(failures) != 0 {
+					t.Fatalf("%v %v", started, failures)
+				}
+			})
+		})
+	}
+	if recordings != 1 {
+		t.Fatalf("%d recordings", recordings)
+	}
+}
+
+func TestNothingStartsOrIsRecordedAfterTheLockIsLost(t *testing.T) {
+	bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
+		lost := make(chan struct{})
+		s := newTable("a")
+		s.work = func(context.Context, string) workloop.Outcome {
+			close(lost)
+			return workloop.GiveUp("X")
+		}
+		l, _ := newLoop(1)
+		l.Lost = lost
+		ended(t, run(ctx, l, s), context.Canceled)
+		if _, failures, _ := s.snapshot(); len(failures) != 0 {
+			t.Fatalf("%v", failures)
+		}
+		ended(t, run(ctx, l, s), context.Canceled)
+		if started, _, _ := s.snapshot(); len(started) != 1 {
+			t.Fatalf("%v", started)
+		}
+	})
+}
+
 func explode() { panic("secret value") }
 
 func TestAPanicIsAFailedAttempt(t *testing.T) {
