@@ -1,0 +1,129 @@
+package llm
+
+import (
+	"context"
+	"encoding/json"
+	"log/slog"
+	"net/http"
+	"time"
+
+	"github.com/cloudwego/eino-ext/components/model/agenticopenai"
+	"github.com/cloudwego/eino/schema"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/openai/openai-go/v3/shared"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/config"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+)
+
+const (
+	address = "http://codex.internal/v1"
+
+	attempts       = 3
+	firstPause     = 2 * time.Second
+	longestPause   = 30 * time.Second
+	requestTimeout = 15 * time.Minute
+)
+
+type Message = *schema.AgenticMessage
+
+type Deps struct {
+	Gen       *config.Generation
+	Transport http.RoundTripper
+	Clock     clock.Clock
+	Log       *slog.Logger
+}
+
+type Client struct {
+	model *agenticopenai.ResponsesModel
+	clock clock.Clock
+	log   *slog.Logger
+}
+
+type Request struct {
+	Messages []Message
+	Tools    json.RawMessage
+	CacheKey string
+}
+
+type Answer struct {
+	Message             Message
+	TokensIn, TokensOut *int32
+	Cut                 bool
+}
+
+func New(d Deps) (*Client, error) {
+	settings, err := d.Gen.Agent()
+	if err != nil {
+		return nil, err
+	}
+	if d.Transport == nil {
+		return nil, fault.Config("The model client needs a transport")
+	}
+	store, parallel, retries := false, true, 0
+	model, err := agenticopenai.NewResponsesModel(context.Background(), &agenticopenai.ResponsesConfig{
+		BaseURL:           address,
+		HTTPClient:        &http.Client{Transport: &transport{next: d.Transport}},
+		MaxRetries:        &retries,
+		Model:             settings.ModelID,
+		Store:             &store,
+		ParallelToolCalls: &parallel,
+		Include:           []responses.ResponseIncludable{responses.ResponseIncludableReasoningEncryptedContent},
+		Reasoning: &responses.ReasoningParam{
+			Effort:  shared.ReasoningEffort(settings.ReasoningEffort),
+			Summary: shared.ReasoningSummaryAuto,
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &Client{model: model, clock: d.Clock, log: d.Log}, nil
+}
+
+func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
+	for attempt := 1; ; attempt++ {
+		answer, err := c.once(ctx, r)
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		if err == nil {
+			return answer, nil
+		}
+		p := diagnose(err, c.clock.Now())
+		c.log.Warn("Model request failed", "class", p.class, "status", p.status, "attempt", attempt)
+		pause := max(min(firstPause<<(attempt-1), longestPause), p.retryAfter)
+		if !p.transient || attempt == attempts || pause > longestPause {
+			return nil, p.failure()
+		}
+		if err := c.clock.Sleep(ctx, pause); err != nil {
+			return nil, err
+		}
+	}
+}
+
+func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
+	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
+	defer cancel()
+	x := &exchange{phases: phasesOf(r.Messages)}
+	options := []option{agenticopenai.WithResponsesPromptCacheKey(r.CacheKey)}
+	if len(r.Tools) > 0 {
+		options = append(options, agenticopenai.WithExtraFields(map[string]any{"tools": r.Tools}))
+	}
+	message, err := c.model.Generate(context.WithValue(ctx, exchangeKey{}, x), r.Messages, options...)
+	if err != nil {
+		return nil, err
+	}
+	cut, err := finished(message)
+	if err != nil {
+		return nil, err
+	}
+	x.remember(message)
+	answer := &Answer{Message: message, Cut: cut}
+	if x.usage != nil {
+		answer.TokensIn, answer.TokensOut = &x.usage.InputTokens, &x.usage.OutputTokens
+	} else {
+		message.ResponseMeta.TokenUsage = nil
+	}
+	return answer, nil
+}
