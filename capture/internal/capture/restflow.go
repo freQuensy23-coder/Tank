@@ -16,6 +16,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
+const dayBefore = " day before"
+
 type checkpoint struct {
 	since        time.Time
 	last         *flow.TradePoint
@@ -31,9 +33,13 @@ func (c *checkpoint) lastID() string {
 }
 
 func (s *Service) backfill(ctx context.Context, inst *venue.Instrument, anchor time.Time, cp *checkpoint) error {
-	unlock := s.flowLock(inst.ID)
-	defer unlock()
 	first := cp == nil
+	lane := inst.ID
+	if first {
+		lane += dayBefore
+	}
+	unlock := s.flowLock(lane)
+	defer unlock()
 	start, end, priority := anchor.Add(-WindowBefore), anchor, 1
 	captureStart := start.Add(-time.Minute)
 	if !first {

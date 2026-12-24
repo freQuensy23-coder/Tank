@@ -115,3 +115,39 @@ func TestAHealedDisconnectIsNotTheReasonOfTheNextMinutes(t *testing.T) {
 		t.Fatalf("the minute of the disconnect: %+v", row)
 	}
 }
+
+func TestALongLoadOfTheDayBeforeDoesNotHoldBackTheBridge(t *testing.T) {
+	r := newRESTRig(t, "coinbase")
+	r.prints(1000, r.base.Add(-5*time.Minute), r.base.Add(12*time.Minute), time.Second)
+	loading, release := make(chan struct{}), make(chan struct{})
+	r.v.onTrades = func() {
+		if r.v.calls == 1 {
+			close(loading)
+			<-release
+		}
+	}
+	loaded := make(chan error, 1)
+	go func() { loaded <- r.s.backfill(context.Background(), r.inst, r.base, nil) }()
+	<-loading
+	bridged := make(chan struct{})
+	go func() {
+		defer close(bridged)
+		r.s.runRepair(context.Background(), r.inst, &repairJob{start: r.base, end: minuteOf(r.base, 10)})
+	}()
+	select {
+	case <-bridged:
+	case <-time.After(20 * time.Second):
+		t.Error("the minutes around the connection wait for the load of the day before")
+	}
+	close(release)
+	<-bridged
+	if err := <-loaded; err != nil {
+		t.Fatal(err)
+	}
+	if err := r.mem.Flush(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if row := r.bar(r.base); row == nil || !row.Complete || row.NBuy+row.NSell != 60 {
+		t.Fatalf("%+v", row)
+	}
+}
