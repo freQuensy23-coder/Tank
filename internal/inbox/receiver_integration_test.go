@@ -121,8 +121,10 @@ func TestAButtonBeforeAStorageErrorIsHandledOnce(t *testing.T) {
 	admin := testkit.Admin(t, w.env.Store)
 	_, err := admin.Exec(w.ctx(), `ALTER TABLE tank.telegram_messages ADD CONSTRAINT broken CHECK (message_id <> 201)`)
 	must(t, err)
-	if w.receiver.poll(w.ctx()) == nil || w.receiver.poll(w.ctx()) == nil {
-		t.Fatal("the message was confirmed")
+	for range 2 {
+		if w.receiver.poll(w.ctx()) == nil {
+			t.Fatal("the message was confirmed")
+		}
 	}
 	same(t, w.receiver.offset, 11)
 	same(t, w.called("answerCallbackQuery"), 1)
