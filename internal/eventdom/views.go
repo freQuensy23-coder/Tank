@@ -48,9 +48,11 @@ func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 		view["first_card_deadline"] = timeprec.ISO(e.KnownAt.Add(firstCardTime))
 	}
 	if live := LiveMilestones(s); len(live) > 0 {
-		view["next_milestone"] = record.Record{
-			"kind": live[0].Text, "due_at": optionalTime(live[0].DueAt), "source_id": optional(live[0].SourceID),
-		}
+		view["next_milestone"] = milestoneView(live[0])
+	} else if missed := missedMilestone(s); missed != nil {
+		next := milestoneView(*missed)
+		next["status"], next["missed_at"] = "MISSED", timeprec.ISO(missed.ExpiresAt)
+		view["next_milestone"] = next
 	}
 	if resolutions := resolutionViews(s); len(resolutions) > 0 {
 		view["milestone_resolutions"] = resolutions
@@ -67,6 +69,10 @@ func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 		view["call_expired"], view["call_expired_ids"] = true, ids
 	}
 	return view
+}
+
+func milestoneView(w rows.Watch) record.Record {
+	return record.Record{"kind": w.Text, "due_at": optionalTime(w.DueAt), "source_id": optional(w.SourceID)}
 }
 
 func originReading(s eventsdb.Snapshot) *rows.Reading {

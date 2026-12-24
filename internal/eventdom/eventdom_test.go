@@ -10,6 +10,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 func same(t *testing.T, got, want any) {
@@ -224,6 +225,22 @@ func TestLiveMilestonesAreNewestFirst(t *testing.T) {
 	if len(live) != 2 || live[0].WatchID != "CND-2" {
 		t.Errorf("unexpected milestones %v", live)
 	}
+}
+
+func TestAMissedMilestoneStaysInTheViewUntilAnotherOneReplacesIt(t *testing.T) {
+	missed := milestone("CND-1", rows.WatchExpired, 1)
+	missed.ExpiresAt = now().Add(3 * time.Hour)
+	next := func(watches ...rows.Watch) any {
+		return eventdom.EventView(eventsdb.Snapshot{Watches: watches}, eventdom.Derived{})["next_milestone"]
+	}
+	shown := next(missed).(record.Record)
+	same(t, shown["status"], "MISSED")
+	same(t, shown["missed_at"], timeprec.ISO(missed.ExpiresAt))
+	same(t, shown["kind"], missed.Text)
+	same(t, next(missed, milestone("CND-2", rows.WatchArmed, 2)).(record.Record)["status"], nil)
+	same(t, next(missed, milestone("CND-0", rows.WatchArmed, 0)).(record.Record)["status"], nil)
+	same(t, next(missed, milestone("CND-2", rows.WatchConfirmed, 2)), nil)
+	same(t, next(missed, milestone("CND-2", rows.WatchCancelled, 2)).(record.Record)["status"], "MISSED")
 }
 
 func TestMilestoneFactBelongsToTheMilestoneItResolved(t *testing.T) {

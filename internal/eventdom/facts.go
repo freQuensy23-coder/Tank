@@ -65,6 +65,14 @@ func LiveMilestones(s eventsdb.Snapshot) []rows.Watch {
 	return milestones(s, rows.WatchArmed, rows.WatchFired)
 }
 
+func missedMilestone(s eventsdb.Snapshot) *rows.Watch {
+	settled := milestones(s, rows.WatchExpired, rows.WatchConfirmed)
+	if len(settled) == 0 || settled[0].Status != rows.WatchExpired {
+		return nil
+	}
+	return &settled[0]
+}
+
 func milestones(s eventsdb.Snapshot, statuses ...rows.WatchStatus) []rows.Watch {
 	var found []rows.Watch
 	for _, watch := range s.Watches {
