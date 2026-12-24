@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/golden"
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
@@ -145,16 +144,7 @@ func liquidityTruth(c golden.Case) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return model.Document(at128Digits(out))
-}
-
-const pythonDigits = 128
-
-func at128Digits(l Liquidity) Liquidity {
-	if l.Elasticity.NetFlow != nil {
-		l.Elasticity.NetFlow = model.Ptr(pydec.Add(*l.Elasticity.NetFlow, model.Zero(), pythonDigits))
-	}
-	return l
+	return model.Document(out)
 }
 
 type spotRow struct {
@@ -260,7 +250,7 @@ func enrichEvidence(c golden.Case) (any, error) {
 		compared = compared.Set(entry.Key, cohortFields{entry.Value.CohortConsistent, entry.Value.CohortComparisons})
 	}
 	return model.Document(enrichment{
-		Liquidity: at128Digits(out), Normal: shownNormal(normal),
+		Liquidity: out, Normal: shownNormal(normal),
 		LeadLag: LeadLag(LeadScope{
 			Window: lead, Start: args.LeadStart, End: args.End, Instruments: snapshot.Instruments, Bars: evidence.Series.LeadLag,
 			RawReturn: args.Moved[lead].Raw, Direction: leading.Direction, HasCohort: cohorts[lead],
@@ -315,7 +305,7 @@ func leadLagSequence(c golden.Case) (any, error) {
 }
 
 func TestParity_liquidity(t *testing.T) {
-	for _, name := range []string{"suite", "fuzz"} {
+	for _, name := range []string{"suite", "fuzz", "edges"} {
 		t.Run(name, func(t *testing.T) {
 			golden.Run(t, "testdata/golden/"+name+".jsonl.gz", map[string]func(golden.Case) (any, error){
 				"liquidity_truth": liquidityTruth, "enrich_evidence": enrichEvidence, "lead_lag_sequence": leadLagSequence,

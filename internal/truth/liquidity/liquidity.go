@@ -7,9 +7,13 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/num"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
+
+const flowDigits = 128
 
 type Scope struct {
 	Window       string
@@ -142,7 +146,7 @@ func coverage(venues []Venue) *Coverage {
 	out := &Coverage{ObservedAt: venues[0].ObservedAt}
 	for _, v := range venues {
 		out.Coverage.Venues = append(out.Coverage.Venues, v.Venue)
-		if v.ObservedAt != nil && (out.ObservedAt == nil || v.ObservedAt.Before(*out.ObservedAt)) {
+		if v.ObservedAt != nil && (out.ObservedAt == nil || timeprec.ISO(*v.ObservedAt) < timeprec.ISO(*out.ObservedAt)) {
 			out.ObservedAt = v.ObservedAt
 		}
 	}
@@ -241,7 +245,8 @@ func net(rows []model.FlowWindow, missing int64, pick func(model.FlowWindow) (bu
 			return nil
 		}
 		buy, sell := pick(r)
-		total = num.Add(total, num.Sub(model.FromFloat(buy), model.FromFloat(sell)))
+		flow := pydec.Sub(model.FromFloat(buy), model.FromFloat(sell), flowDigits)
+		total = pydec.Add(total, flow, flowDigits)
 	}
 	return &total
 }

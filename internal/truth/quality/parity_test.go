@@ -124,7 +124,7 @@ func TestParity_quality(t *testing.T) {
 			return []any{found.Seconds, found.Source}, nil
 		}),
 	}
-	for _, name := range []string{"suite", "fuzz"} {
+	for _, name := range []string{"suite", "fuzz", "edges"} {
 		t.Run(name, func(t *testing.T) {
 			golden.Run(t, "testdata/golden/"+name+".jsonl.gz", functions, golden.CompareOptions{})
 		})

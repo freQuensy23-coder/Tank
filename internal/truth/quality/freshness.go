@@ -131,11 +131,14 @@ func supplyObservations(s model.Snapshot, end time.Time) ([]observation, error) 
 		} else if known := owners[record.Str(row, "instrument_id")]; !present && known != "" && known != s.TokenID {
 			continue
 		}
+		if row["available"] == false {
+			continue
+		}
 		at, field, err := model.RowTime(row)
 		if err != nil {
 			return nil, err
 		}
-		if row["available"] == false || at == nil || at.After(end) {
+		if at == nil || at.After(end) {
 			continue
 		}
 		stamp, err := timeprec.Propagate(row, field, timeprec.PropagateOptions{PrecisionAliases: []string{"timestamp_precision", "precision"}})

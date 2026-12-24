@@ -9,6 +9,7 @@ from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
+from cases_truth_context_edges import edges
 from cases_truth_context_fuzz import fuzzed
 from cases_truth_context_rows import instant, with_evidence
 
@@ -222,6 +223,7 @@ def cases():
             functions[name],
             args,
         )
-    for name, label, args in fuzzed():
-        named = inspect.signature(functions[name]).bind(*args).arguments
-        yield VECTORS.format(PLACES[name], "fuzz"), label, functions[name], dict(named)
+    for kind, drawn in (("fuzz", fuzzed()), ("edges", edges())):
+        for name, label, args in drawn:
+            named = inspect.signature(functions[name]).bind(*args).arguments
+            yield VECTORS.format(PLACES[name], kind), label, functions[name], dict(named)
