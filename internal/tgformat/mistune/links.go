@@ -46,10 +46,7 @@ func parseLabel(s string, pos int) (label string, next int) {
 
 func linkStart(s string, pos int) int {
 	pos = skipBlanks(s, pos)
-	if pos < len(s) && (s[pos] == '\n' || s[pos] == '\r') {
-		if s[pos] == '\r' && pos+1 < len(s) && s[pos+1] == '\n' {
-			pos++
-		}
+	if pos < len(s) && s[pos] == '\n' {
 		pos = skipBlanks(s, pos+1)
 	}
 	return pos

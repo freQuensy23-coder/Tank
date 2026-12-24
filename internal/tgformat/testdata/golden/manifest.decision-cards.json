@@ -6,12 +6,12 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "markdown.jsonl.gz": {
-      "cases": 4087,
-      "sha256": "9640f45b58f84f56d75899df34e5c26925efd9644bd7c5078a286c8e97b30ade"
+      "cases": 6197,
+      "sha256": "deac734b48434930d252d20f6c79e41382eacd1c7d93c77ca88f34f653bc65f6"
     },
     "text.jsonl.gz": {
-      "cases": 1087,
-      "sha256": "349874b5805962f0ee62f3e3958d9ebeaacaf053ba62dfe779929093741f76d6"
+      "cases": 1197,
+      "sha256": "e3ae5c459d51da63d4ec1a2daa5c3ec63cff88e2d712ebd2bcff65b09de8f872"
     }
   }
 }
