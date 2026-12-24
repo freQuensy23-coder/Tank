@@ -131,6 +131,7 @@ func tryLock(ctx context.Context, conn lockConn, id int64) (bool, error) {
 func holder(ctx context.Context, conn lockConn, id int64) (uint32, error) {
 	var pid int64
 	err := conn.QueryRow(ctx, `SELECT pid FROM pg_locks WHERE locktype = 'advisory' AND granted
+		AND database = (SELECT oid FROM pg_database WHERE datname = current_database())
 		AND classid::bigint = $1 AND objid::bigint = $2 AND objsubid = 1 LIMIT 1`,
 		int64(uint32(uint64(id)>>32)), int64(uint32(uint64(id)))).Scan(&pid)
 	if errors.Is(err, pgx.ErrNoRows) {
