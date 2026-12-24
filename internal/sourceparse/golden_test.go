@@ -3,6 +3,7 @@ package sourceparse_test
 import (
 	"bytes"
 	"compress/gzip"
+	"encoding/base64"
 	"io"
 	"os"
 	"path/filepath"
@@ -13,7 +14,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/sourceparse"
-	"github.com/freQuensy23-coder/Tank/internal/sourceparse/pyurl"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
@@ -63,6 +63,13 @@ func (c call) body() []byte {
 	source, ok := c.args[0].(record.Record)
 	if !ok {
 		return []byte(c.text(0))
+	}
+	if encoded := record.Str(source, "base64"); encoded != "" {
+		data, err := base64.StdEncoding.DecodeString(encoded)
+		if err != nil {
+			c.t.Fatal(err)
+		}
+		return data
 	}
 	data := savedBody(c.t, record.Str(source, "body"))
 	for _, pair := range record.List(source, "replace") {
@@ -137,18 +144,6 @@ func optionalText(text string, ok bool) any {
 	return text
 }
 
-func splitURL(raw string) (any, error) {
-	parts, err := pyurl.Split(raw)
-	if err != nil {
-		return nil, err
-	}
-	host := parts.Hostname()
-	return []any{
-		parts.Scheme, parts.Netloc, parts.Path, parts.Query, parts.Fragment,
-		optionalText(host, host != ""), parts.String(),
-	}, nil
-}
-
 var functions = map[string]func(c call) (any, error){
 	"text": func(c call) (any, error) { return c.parser.Text(c.body()), nil },
 	"published": func(c call) (any, error) {
@@ -178,8 +173,6 @@ var functions = map[string]func(c call) (any, error){
 	"filing_matches": func(c call) (any, error) {
 		return sourceparse.NewFilingMatcher(c.record(1)).Matches(c.record(0)), nil
 	},
-	"join_url":  func(c call) (any, error) { return pyurl.Join(c.text(0), c.text(1)) },
-	"split_url": func(c call) (any, error) { return splitURL(c.text(0)) },
 }
 
 func parity(t *testing.T, path string) {
@@ -215,4 +208,4 @@ func TestParity_json_items(t *testing.T) { parity(t, vectors("json")) }
 
 func TestParity_instruments(t *testing.T) { parity(t, vectors("instruments")) }
 
-func TestParity_inputs_of_the_python_tests(t *testing.T) { parity(t, vectors("ported")) }
+func TestPort_parser_inputs_of_the_python_tests(t *testing.T) { parity(t, vectors("ported")) }

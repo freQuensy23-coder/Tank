@@ -17,7 +17,9 @@ def scanned(body, accounts, cursors):
         return {"invalid": sorted(places)}
     found = scan(run, accounts, cursors, raw.encode())
     rows = [{key: value for key, value in row.items() if key != "_payload"} for row in found.rows]
-    failures = [{"account": f.account, "reason": f.reason} for f in found.failures if isinstance(f, AccountFailure)]
+    failures = [
+        {"account": f.account, "reason": f.reason} for f in found.failures if isinstance(f, AccountFailure)
+    ]
     return {
         "rows": rows,
         "cursors": found.cursors,
@@ -29,8 +31,14 @@ def scanned(body, accounts, cursors):
 
 
 def evidence(url, *statuses):
-    attempts = [{"attempt": n, "status": status, "error": f"HTTP_{status}"} for n, status in enumerate(statuses, 1)]
-    return {"request": {"method": "GET", "url": url, "body": None}, "attempts": attempts, "outcome": "exhausted"}
+    attempts = [
+        {"attempt": n, "status": status, "error": f"HTTP_{status}"} for n, status in enumerate(statuses, 1)
+    ]
+    return {
+        "request": {"method": "GET", "url": url, "body": None},
+        "attempts": attempts,
+        "outcome": "exhausted",
+    }
 
 
 def post(number, author="ethereum", **fields):
@@ -88,7 +96,14 @@ REFERENCES = [
         "publishedAt": "not a time",
         "text": "",
     },
-    {"relation": "linked", "id": "20", "author": "", "url": "u", "error": "", "diagnostics": evidence("u", None, 399)},
+    {
+        "relation": "linked",
+        "id": "20",
+        "author": "",
+        "url": "u",
+        "error": "",
+        "diagnostics": evidence("u", None, 399),
+    },
     {"relation": "quoted", "id": "21", "url": "u", "diagnostics": evidence("u", 399, 400)},
     {"relation": "quoted", "id": "22", "url": "u", "publishedAt": "1792598834", "diagnostics": {}},
 ]
@@ -142,7 +157,10 @@ SCANS = {
         {"ethereum": "1", "gone": "1"},
     ),
     "failed account with evidence": (
-        run([], [account("a", "failed", diagnostics=evidence("u", 403)), account("b", "failed", diagnostics={})]),
+        run(
+            [],
+            [account("a", "failed", diagnostics=evidence("u", 403)), account("b", "failed", diagnostics={})],
+        ),
         ["a", "b"],
         {},
     ),
@@ -150,7 +168,11 @@ SCANS = {
     "no cursor": (run([post("5", "kept")], [account("kept")]), ["kept"], {"kept": "1"}),
     "cursor key in capitals": (run([], [account("Kept")], {"Kept": "5"}), ["Kept"], {"kept": "1"}),
     "degraded without a reason": (run([], [account("a", posts=0)], health="degraded"), ["a"], {}),
-    "degraded with a reason": (run([], [account("a", posts=0)], health="degraded", error="COVERAGE"), ["a"], {}),
+    "degraded with a reason": (
+        run([], [account("a", posts=0)], health="degraded", error="COVERAGE"),
+        ["a"],
+        {},
+    ),
     "degraded with a gap": (
         run([], [account("a", posts=0, historyGap=True)], health="degraded", error="COVERAGE"),
         ["a"],
@@ -180,14 +202,23 @@ SCANS = {
         {"ethereum": "1"},
     ),
     "loose numbers": (
-        run([], [account("a", posts="0"), account("b", posts=2.0, historyGap="yes"), account("c", historyGap=1)]),
+        run(
+            [],
+            [account("a", posts="0"), account("b", posts=2.0, historyGap="yes"), account("c", historyGap=1)],
+        ),
         ["a", "b"],
         {},
     ),
 }
 WRONG = {
     "posts": [None, {}, ["x"], [{}], [post(5)], [post("5", referencedPosts=None)]],
-    "accounts": [None, "x", [None], [{"handle": 1, "status": "OK"}], [account("a", posts=1.5, historyGap="maybe")]],
+    "accounts": [
+        None,
+        "x",
+        [None],
+        [{"handle": 1, "status": "OK"}],
+        [account("a", posts=1.5, historyGap="maybe")],
+    ],
     "nextCursors": [None, [], {"a": 5}, {"a": None}],
     "health": [None, "Healthy", 1],
     "error": [5],

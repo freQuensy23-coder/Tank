@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strings"
 
+	"golang.org/x/text/encoding/unicode"
+
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
@@ -24,7 +26,11 @@ func New(Deps) (*Parser, error) {
 }
 
 func (*Parser) Text(html []byte) string {
-	return parseText(string([]rune(string(html))))
+	decoded, err := unicode.UTF8.NewDecoder().Bytes(html)
+	if err != nil {
+		decoded = html
+	}
+	return parseText(string(decoded))
 }
 
 func parseText(html string) string {

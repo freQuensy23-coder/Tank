@@ -324,7 +324,8 @@ func (s *xmlScanner) reference(at int) token {
 	if at == len(data) {
 		return token{kind: tokenPartial}
 	}
-	kind, stop := tokenReference, at
+	var stop int
+	kind := tokenReference
 	if data[at] == '#' {
 		kind = tokenCharacter
 		at++

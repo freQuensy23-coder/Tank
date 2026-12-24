@@ -11,6 +11,8 @@ import (
 	"strings"
 	"time"
 
+	"golang.org/x/text/encoding/unicode"
+
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/httpx"
@@ -168,11 +170,19 @@ func (s *Sensor) refused(resp *http.Response, body []byte) error {
 				"status":        resp.StatusCode,
 				"reason_phrase": reasonPhrase(resp),
 				"headers":       s.headers(resp.Header),
-				"body":          s.secrets.Text(string([]rune(string(body)))),
+				"body":          s.secrets.Text(decoded(body)),
 				"body_bytes":    len(body),
 			},
 		},
 	}
+}
+
+func decoded(body []byte) string {
+	text, err := unicode.UTF8.NewDecoder().Bytes(body)
+	if err != nil {
+		text = body
+	}
+	return string(text)
 }
 
 func reasonPhrase(resp *http.Response) string {

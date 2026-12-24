@@ -388,7 +388,8 @@ func (p *xmlParser) value(attr rawAttribute) (value, problem string) {
 		switch raw[at] {
 		case '&':
 			t := inner.reference(at)
-			text, ok := "", true
+			var text string
+			var ok bool
 			if t.kind == tokenCharacter {
 				if text, ok = characterReference(raw[at:t.next]); !ok {
 					return "", "reference to invalid character number"

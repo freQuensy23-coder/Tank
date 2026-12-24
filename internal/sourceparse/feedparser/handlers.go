@@ -88,7 +88,7 @@ func init() {
 		"itunes_keywords": endKeywords("itunes_keywords", "http://www.itunes.com/"),
 		"itunes_block":    endPodcastBlock, "itunes_explicit": endPodcastExplicit,
 		"media_keywords": endKeywords("media_keywords", nil), "media_title": endMediaTitle,
-		"media_rating": endMediaField("rating"), "media_restriction": endMediaField("restriction"),
+		"media_rating": endMediaField("rating"), "media_restriction": endMediaRestriction,
 		"media_license": endMediaField("license"), "media_credit": endMediaCredit,
 		"media_thumbnail": endMediaThumbnail, "media_player": endMediaPlayer,
 	}
@@ -204,58 +204,11 @@ func endAuthor(p *parser) {
 	p.syncAuthor("author")
 }
 
-func startContributor(p *parser, _ map[string]string) {
-	p.inContributor = true
-	appendTo(p.current(), "contributors", map[string]any{})
-	p.push("contributor", false)
-}
-
-func startNamedContributor(p *parser, _ map[string]string) {
-	p.inContributor = true
-	appendTo(p.current(), "contributors", map[string]any{})
-	p.push("name", false)
-}
-
 func optional(value string, ok bool) any {
 	if !ok {
 		return nil
 	}
 	return value
-}
-
-func endName(p *parser) {
-	value := optional(p.pop("name"))
-	switch {
-	case p.inPublisher:
-		p.saveAuthor("name", value, "publisher")
-	case p.inAuthor:
-		p.saveAuthor("name", value, "author")
-	case p.inContributor:
-		p.savePerson("contributors", "name", value)
-	case p.inTextInput:
-		p.current().set("name", value)
-	}
-}
-
-func endEmail(p *parser) {
-	value := optional(p.pop("email"))
-	switch {
-	case p.inPublisher:
-		p.saveAuthor("email", value, "publisher")
-	case p.inAuthor:
-		p.saveAuthor("email", value, "author")
-	case p.inContributor:
-		p.savePerson("contributors", "email", value)
-	}
-}
-
-func endURL(p *parser) {
-	value := optional(p.pop("href"))
-	if p.inAuthor {
-		p.saveAuthor("href", value, "author")
-	} else if p.inContributor {
-		p.savePerson("contributors", "href", value)
-	}
 }
 
 func endSize(name string) endHandler {
@@ -265,27 +218,6 @@ func endSize(name string) endHandler {
 			p.current().set(name, value)
 		}
 	}
-}
-
-func (p *parser) savePerson(list, key string, value any) {
-	people, ok := p.current().setDefault(list, []any{map[string]any{}}).([]any)
-	if !ok {
-		raise(fault.TypeError, "'str' object does not support item assignment")
-	}
-	if len(people) == 0 {
-		raise(indexError, "list index out of range")
-	}
-	people[len(people)-1].(map[string]any)[key] = value
-}
-
-func (p *parser) saveAuthor(key string, value any, role string) {
-	detail, ok := p.current().setDefault(role+"_detail", map[string]any{}).(map[string]any)
-	if !ok {
-		raise(fault.TypeError, "'str' object does not support item assignment")
-	}
-	detail[key] = value
-	p.syncAuthor("author")
-	p.savePerson("authors", key, value)
 }
 
 var emailForm = regexp.MustCompile(`(([a-zA-Z0-9_\-.+]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|` +
@@ -337,7 +269,7 @@ func startItem(p *parser, attrs map[string]string) {
 	p.entries = append(p.entries, newContext())
 	p.push("item", false)
 	p.inEntry = true
-	p.guidIsLink = false
+	p.guidIsLink, p.guidSeen = false, false
 	p.titleDepth = -1
 	if id := p.resourceAttribute(attrs, "about"); id != "" {
 		p.current().set("id", id)
@@ -454,14 +386,18 @@ func startLink(p *parser, attrs map[string]string) {
 
 func startGUID(p *parser, attrs map[string]string) {
 	permanent, ok := attrs["ispermalink"]
-	p.guidIsLink = !ok || permanent == "true"
+	p.guidIsLink, p.guidSeen = !ok || permanent == "true", true
 	p.push("id", true)
 }
 
 func endGUID(p *parser) {
 	value := optional(p.pop("id"))
 	_, linked := p.current().fields["link"]
-	p.current().setDefault("guidislink", p.guidIsLink && !linked)
+	var isLink any = p.guidIsLink && !linked
+	if !p.guidSeen {
+		isLink = 0
+	}
+	p.current().setDefault("guidislink", isLink)
 	if p.guidIsLink {
 		p.current().setDefault("link", value)
 	}

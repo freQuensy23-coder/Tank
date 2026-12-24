@@ -92,6 +92,19 @@ func startMediaField(name string) startHandler {
 	}
 }
 
+func endMediaRestriction(p *parser) {
+	value, _ := p.pop("restriction")
+	detail, ok := p.current().fields["media_restriction"].(map[string]any)
+	if pytext.Strip(value) == "" || !ok {
+		return
+	}
+	var countries []any
+	for _, country := range strings.Split(value, " ") {
+		countries = append(countries, pytext.Lower(pytext.Strip(country)))
+	}
+	detail["content"] = countries
+}
+
 func endMediaField(name string) endHandler {
 	return func(p *parser) {
 		value, _ := p.pop(name)
