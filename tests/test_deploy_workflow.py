@@ -30,6 +30,9 @@ def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_
     repository = tmp_path / "repository"
     repository.mkdir()
     (repository / "compose.yaml").write_text("services: {}\n")
+    unit = "deploy/host/etc/systemd/system/srv-tank\\x2ddeploy.mount"
+    (repository / unit).parent.mkdir(parents=True)
+    (repository / unit).write_text("[Mount]\n")
     git(repository, "init", "--initial-branch=main")
     git(repository, "add", ".")
     git(repository, "commit", "-m", "release")
@@ -71,6 +74,7 @@ ssh() {
     )
     assert result.returncode == 0, result.stderr
     assert (host / f"releases/{sha}/stack/compose.yaml").read_text() == "services: {}\n"
+    assert (host / f"releases/{sha}/stack" / unit).read_text() == "[Mount]\n"
     assert (host / "dispatch").read_text() == f"shipped {sha}\n"
 
 

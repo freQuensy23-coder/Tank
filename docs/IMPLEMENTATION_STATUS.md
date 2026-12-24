@@ -1,12 +1,12 @@
 # Состояние Tank — 20 октября 2026
 
-**Задача ACTIVE. Полная приёмка не завершена.** Прод — `oracle-vps` (Oracle Cloud, eu-amsterdam-1, `84.235.183.96`); выкатка только workflow Deploy из `main` ([OPERATIONS.md](OPERATIONS.md#deployment)).
+**Задача ACTIVE. Полная приёмка не завершена.** Прод — сервер Nexus `s274159.love-is.nexus`; выкатка только workflow Deploy из `main` ([OPERATIONS.md](OPERATIONS.md#deployment)).
 
 Прежний local primary r81 (Colima) удалён и **не работает**; его результаты и конфигурации являются историческими доказательствами, а не текущим развёртыванием.
 
 ## Среды
 
-- Прод — `oracle-vps`: Oracle Cloud VM (VM.Standard.E5.Flex, eu-amsterdam-1), `84.235.183.96`, пользователь `ubuntu`, каталог `/srv/tank-deploy`. Workflow Deploy берёт адрес из секрета `PROD_SSH_HOST` окружения `production`. Готовность OpenMA, sandbox runtime и всей системы на проде ещё не подтверждена приёмкой.
+- Прод — сервер Nexus `s274159.love-is.nexus`: Ubuntu 24.04, x86-64, каталог `/srv/tank-deploy` на зашифрованном диске данных ([OPERATIONS.md](OPERATIONS.md#host-docker-and-storage)). Workflow Deploy берёт адрес из секрета `PROD_SSH_HOST` окружения `production`. Готовность OpenMA, sandbox runtime и всей системы на проде ещё не подтверждена приёмкой.
 - Старые локальные OpenMA ID и native fingerprints нельзя принимать за ресурсы прода. Нужны восстановление соответствующей базы либо обычная API-регистрация и точный readback. Context-10 пока только кандидат, без регистрации.
 
 ## Сохранённые результаты и ограничения
