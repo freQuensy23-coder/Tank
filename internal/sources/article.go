@@ -101,12 +101,10 @@ func (a articles) Fail(ctx context.Context, item rows.Item, class string, _ bool
 				return err
 			}
 		}
-		if status == rows.ItemFailed {
-			if err := a.OpsCards.Items(ctx, tx, item.ItemID); err != nil {
-				return err
-			}
+		if err := a.count(ctx, tx, item.SourceID, f, false); err != nil || status != rows.ItemFailed {
+			return err
 		}
-		return a.count(ctx, tx, item.SourceID, f, false)
+		return a.OpsCards.Items(ctx, tx, item.ItemID)
 	})
 	if err == nil {
 		a.Log.Warn("source article read", "source", item.SourceID, "item", item.ItemID, "ok", false, "class", class,
@@ -280,7 +278,6 @@ func (a articles) settle(ctx context.Context, read articleRead, row record.Recor
 	if err := setText(&item, row); err != nil {
 		return err
 	}
-	item.Relevance = a.relevance(item)
 	var done bool
 	var original string
 	err := a.settled(ctx, func(ctx context.Context) error {
@@ -292,18 +289,21 @@ func (a articles) settle(ctx context.Context, read articleRead, row record.Recor
 			if original, repeated, err = items.FindOriginal(ctx, tx, item, a.SourceParser.SamePublication); err != nil {
 				return err
 			}
+			if item.Relevance = nil; !repeated {
+				item.Relevance = a.relevance(item)
+			}
 			if done, err = newsdb.SetText(ctx, tx, item, a.Clock.Now()); err != nil || !done {
 				return err
 			}
 			if repeated {
-				_, err = newsdb.SetDuplicate(ctx, tx, item.ItemID, original)
-			} else {
-				err = a.OpsCards.Items(ctx, tx, item.ItemID)
+				if _, err = newsdb.SetDuplicate(ctx, tx, item.ItemID, original); err != nil {
+					return err
+				}
 			}
-			if err != nil {
+			if err = a.count(ctx, tx, item.SourceID, read.feed, true); err != nil || repeated {
 				return err
 			}
-			return a.count(ctx, tx, item.SourceID, read.feed, true)
+			return a.OpsCards.Items(ctx, tx, item.ItemID)
 		})
 	})
 	if err != nil || !done {

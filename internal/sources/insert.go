@@ -16,6 +16,7 @@ type merged struct{ externalID, original string }
 type stored struct {
 	inserted   int
 	duplicates []merged
+	shown      []string
 }
 
 func (n *stored) add(more stored) {
@@ -80,7 +81,6 @@ func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows
 	if err := items.LockContents(ctx, tx, hashes); err != nil {
 		return done, err
 	}
-	var shown []string
 	now := s.Clock.Now()
 	for _, item := range slices.Backward(fresh) {
 		item.NextAttemptAt = now
@@ -107,13 +107,17 @@ func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows
 		case item.Status == rows.ItemDuplicate:
 			done.duplicates = append(done.duplicates, merged{item.ExternalID, *item.DuplicateOf})
 		case item.Status == rows.ItemNew && item.ContentHash != nil:
-			shown = append(shown, item.ItemID)
+			done.shown = append(done.shown, item.ItemID)
 		}
 	}
-	if len(shown) == 0 {
-		return done, nil
+	return done, nil
+}
+
+func (s *Service) show(ctx context.Context, tx store.Tx, itemIDs []string) error {
+	if len(itemIDs) == 0 {
+		return nil
 	}
-	return done, s.OpsCards.Items(ctx, tx, shown...)
+	return s.OpsCards.Items(ctx, tx, itemIDs...)
 }
 
 func (s *Service) relevance(item rows.Item) *float64 {
@@ -137,8 +141,10 @@ func (s *Service) insertPage(ctx context.Context, f *feed, ready []rows.Item) (s
 	}
 	err = s.settled(ctx, func(ctx context.Context) error {
 		return s.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) (err error) {
-			done, err = s.insert(ctx, tx, f, ready)
-			return err
+			if done, err = s.insert(ctx, tx, f, ready); err != nil {
+				return err
+			}
+			return s.show(ctx, tx, done.shown)
 		})
 	})
 	if err == nil {

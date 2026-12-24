@@ -82,11 +82,15 @@ type cards struct {
 	mu      sync.Mutex
 	touched []string
 	fail    error
+	look    func(ctx context.Context, tx store.Tx)
 }
 
-func (c *cards) Items(_ context.Context, tx store.Tx, ids ...string) error {
+func (c *cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	if c.look != nil {
+		c.look(ctx, tx)
+	}
 	if c.fail != nil {
 		return c.fail
 	}

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -79,6 +80,26 @@ func TestALostBoundaryIsReportedOnceAndOldPagesAreNoNews(t *testing.T) {
 	}
 	w.poll("S03", 0)
 	same(t, w.state(0), `{"boundary":"6"} ok 0s [true true] error -`)
+}
+
+func TestALostBoundaryIsReplacedAlthoughAnEntryIsBroken(t *testing.T) {
+	w := newWorld(t, registerFeed())
+	w.known()
+	w.exec(`UPDATE tank.feeds SET cursor = '{"boundary": "gone"}'`)
+	broken := strings.Replace(documents("", "3", "x"), `"document_number":"x"`, `"document_number":null`, 1)
+	w.site.on(register, paged(map[string]http.HandlerFunc{
+		"": answer(documents("2", "5", "4"), "ETag", `"1"`), "2": answer(broken),
+	}))
+	w.poll("S03", 0)
+	same(t, w.items(), "3 NEW | 4 NEW | 5 NEW")
+	same(t, compact(t, w.feed(0).Cursor), `{"boundary":"5"}`)
+	if failure := *w.feed(0).LastError; !strings.HasPrefix(failure, boundaryLost+"; "+invalidEntry) {
+		t.Error(failure)
+	}
+	w.site.calls()
+	w.poll("S03", 0)
+	same(t, w.site.calls(), register)
+	same(t, w.state(0), `{"boundary":"5","etag":"\"1\""} ok 0s [true true] error -`)
 }
 
 func TestARepeatedHistoryPageFailsTheRead(t *testing.T) {
@@ -260,7 +281,7 @@ func TestPort_instrument_baseline_diff_and_bybit_cursor(t *testing.T) {
 	}
 	w.poll("S14", 0)
 	same(t, w.list(`SELECT title FROM tank.items WHERE status = 'NEW' ORDER BY title`, nil), changes)
-	if got := w.feed(0).RecentReads; len(got) != 4 {
+	if got := w.feed(0).RecentReads; !slices.Equal(got, []bool{true, true, false, true, true}) {
 		t.Error(got)
 	}
 	w.instrumentPages(bybit("n", "AAA Trading"), bybit("n", "BBB Trading"))

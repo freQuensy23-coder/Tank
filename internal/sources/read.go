@@ -18,7 +18,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/xsensor"
 )
 
-const boundaryLost = "KNOWN_BOUNDARY_NOT_IN_AVAILABLE_HISTORY"
+const (
+	boundaryLost = "KNOWN_BOUNDARY_NOT_IN_AVAILABLE_HISTORY"
+	socialGap    = "X_HISTORY_GAP"
+)
 
 type feedState struct {
 	Cursor         json.RawMessage
@@ -42,6 +45,7 @@ type reading struct {
 	unchanged bool
 	failed    bool
 	gap       bool
+	gaps      []string
 }
 
 func (p *poll) first() bool { return p.state.LastOkAt == nil }
@@ -116,7 +120,7 @@ func (p *poll) posts(ctx context.Context) (reading, error) {
 		return reading{}, err
 	}
 	at := p.Clock.Now()
-	result := reading{cursor: p.cursor, failed: scan.Failed}
+	result := reading{cursor: p.cursor, failed: scan.Failed, gaps: scan.Gaps}
 	for _, report := range scan.Reports {
 		result.errors = append(result.errors, entryerrors.FromReport(report))
 	}

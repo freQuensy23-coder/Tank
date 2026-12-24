@@ -67,10 +67,9 @@ func TestAFailedTransactionLeavesNothingAndTheNextReadFindsTheSame(t *testing.T)
 	w.known()
 	w.site.on("/rss", answer(rss(release("b"), release("a")), "ETag", `"1"`))
 	w.cards.refuse(errPlanned)
-	before := w.state(0)
 	w.poll("S05", 0)
 	same(t, w.items(), "")
-	same(t, w.state(0), before)
+	same(t, w.state(0), `{} ok -1h0m0s [false] error planned failure`)
 	w.cards.refuse(nil)
 	w.restart()
 	w.poll("S05", 0)
@@ -332,4 +331,43 @@ func TestAnImportedCursorContinuesWithoutOldNews(t *testing.T) {
 	w.poll("S03", 0)
 	same(t, w.items(), "2 NEW | 3 NEW")
 	same(t, w.state(0), `{"boundary":"3"} ok 0s [true] error -`)
+}
+
+func TestAReadThatCannotBeStoredIsAFailedRead(t *testing.T) {
+	w := newWorld(t, official())
+	w.known()
+	w.exec(`UPDATE tank.feeds SET cursor = '{"boundary": "x"}'`)
+	w.site.on("/rss", answer(rss(release("a")), "ETag", `"1"`))
+	w.cards.refuse(errPlanned)
+	w.poll("S05", 0)
+	same(t, w.items(), "")
+	same(t, w.state(0), `{"boundary":"x"} ok -1h0m0s [false] error planned failure`)
+	if lines := w.logs.take("source feed read"); len(lines) != 1 || !strings.Contains(lines[0], "ok=false") {
+		t.Error(lines)
+	}
+}
+
+func TestTheFeedRowIsWrittenBeforeTheOpsCard(t *testing.T) {
+	w := newWorld(t, official(), releases())
+	w.known()
+	var reads []int
+	w.cards.look = func(ctx context.Context, tx store.Tx) {
+		n, _, err := store.One[int](ctx, tx, `SELECT sum(cardinality(recent_reads))::int FROM tank.feeds`, nil)
+		if err != nil {
+			t.Error(err)
+		}
+		reads = append(reads, n)
+	}
+	w.site.on("/rss", answer(rss(release("a"))))
+	w.poll("S05", 0)
+	w.discover("S08", "/press-releases", links(release1))
+	w.site.on(release1, answer(authored("Text.")))
+	w.readArticles()
+	w.exec(`UPDATE tank.items SET status = 'NEW', content_hash = NULL, body = NULL, relevance = NULL, attempts = 199
+		WHERE source_id = 'S08'`)
+	w.site.on(release1, status(404))
+	w.readArticles()
+	if !slices.Equal(reads, []int{1, 3, 4}) {
+		t.Error(reads)
+	}
 }

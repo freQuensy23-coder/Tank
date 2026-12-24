@@ -27,15 +27,13 @@ func (s *Service) poll(ctx context.Context, f *feed) {
 		p.unread(ctx, "cannot load the state of a feed", err)
 		return
 	}
-	if err = guard(func() (err error) {
-		found, err = p.read(ctx)
-		return err
-	}); err == nil {
-		err = guard(func() error { return p.finish(ctx, &found) })
-		if err != nil {
-			p.unread(ctx, "cannot store a feed read", err)
-			return
+	err = guard(func() (err error) {
+		if found, err = p.read(ctx); err != nil {
+			return err
 		}
+		return p.finish(ctx, &found)
+	})
+	if err == nil {
 		p.report(found)
 		return
 	}
@@ -57,7 +55,7 @@ func (p *poll) unread(ctx context.Context, message string, err error) {
 
 func (p *poll) report(found reading) {
 	line := p.Log.Info
-	if found.failed || len(found.errors) > 0 || found.gap {
+	if found.failed || len(found.errors) > 0 || found.gap || len(found.gaps) > 0 {
 		line = p.Log.Warn
 	}
 	line("source feed read", "feed", p.feed.label(), "ok", !found.failed, "unchanged", found.unchanged,
@@ -86,21 +84,24 @@ func (p *poll) finish(ctx context.Context, found *reading) error {
 	if p.feed.source.id == socialSource {
 		noted = append(slices.Clone(found.failures), refused...)
 	} else if len(found.errors) > 0 {
-		found.cursor = found.cursor.unvalidated().with("boundary", p.cursor.fields["boundary"])
+		found.cursor = found.cursor.unvalidated()
+		if !found.gap {
+			found.cursor = found.cursor.with("boundary", p.cursor.fields["boundary"])
+		}
 	}
 	changed, err := found.cursor.changed(p.cursor)
 	if err != nil {
 		return err
 	}
-	result := newsdb.PollResult{OK: !found.failed, Cursor: changed, LastError: noteOf(noted, found.gap)}
+	result := newsdb.PollResult{OK: !found.failed, Cursor: changed, LastError: noteOf(noted, found.gap, found.gaps)}
 	if found.failed && result.LastError == nil {
 		text := "The X run failed"
 		result.LastError = &text
 	}
 	var done stored
-	if err = p.record(ctx, result, found.errors, func(ctx context.Context, tx store.Tx) (err error) {
+	if err = p.record(ctx, result, found.errors, func(ctx context.Context, tx store.Tx) (_ []string, err error) {
 		done, err = p.insert(ctx, tx, p.feed, ready)
-		return err
+		return done.shown, err
 	}); err != nil {
 		return err
 	}
@@ -121,12 +122,12 @@ func (p *poll) fail(ctx context.Context, cause error) error {
 		until := p.Clock.Now().Add(paused.after)
 		result.NotBefore = &until
 	}
-	return p.record(ctx, result, reportsOf(cause), func(context.Context, store.Tx) error { return nil })
+	return p.record(ctx, result, reportsOf(cause), func(context.Context, store.Tx) ([]string, error) { return nil, nil })
 }
 
 func (p *poll) record(
 	ctx context.Context, result newsdb.PollResult, errs []contracts.EntryError,
-	insert func(ctx context.Context, tx store.Tx) error,
+	insert func(ctx context.Context, tx store.Tx) (shown []string, err error),
 ) error {
 	result.SourceID, result.Feed, result.Now = p.feed.source.id, p.feed.key, p.Clock.Now()
 	fresh, freshKeys, seen, err := entryerrors.Fresh(result.SourceID, p.feed.url, errs, p.state.ReportedErrors)
@@ -135,27 +136,39 @@ func (p *poll) record(
 	}
 	return p.settled(ctx, func(ctx context.Context) error {
 		return p.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-			if err := insert(ctx, tx); err != nil {
+			shown, err := insert(ctx, tx)
+			if err != nil {
 				return err
 			}
 			if len(fresh) == 0 {
-				return p.write(ctx, tx, result, seen)
+				err = p.write(ctx, tx, result, seen)
+			} else {
+				err = p.writeWithNotice(ctx, tx, result, fresh, freshKeys, seen)
 			}
-			err := tx.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-				if err := p.write(ctx, tx, result, seen); err != nil {
-					return err
-				}
-				return p.Notices.EntryErrors(ctx, tx, result.SourceID, p.feed.url, fresh, result.Now)
-			})
-			if err == nil || ctx.Err() != nil {
+			if err != nil {
 				return err
 			}
-			p.Log.Error("entry errors are reported again after the next read", "feed", p.feed.label(),
-				"class", fault.KindOf(err), "at", site(err))
-			known := slices.DeleteFunc(slices.Clone(seen), func(key string) bool { return slices.Contains(freshKeys, key) })
-			return p.write(ctx, tx, result, known)
+			return p.show(ctx, tx, shown)
 		})
 	})
+}
+
+func (p *poll) writeWithNotice(
+	ctx context.Context, tx store.Tx, result newsdb.PollResult, fresh []contracts.EntryError, freshKeys, seen []string,
+) error {
+	err := tx.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		if err := p.write(ctx, tx, result, seen); err != nil {
+			return err
+		}
+		return p.Notices.EntryErrors(ctx, tx, result.SourceID, p.feed.url, fresh, result.Now)
+	})
+	if err == nil || ctx.Err() != nil {
+		return err
+	}
+	p.Log.Error("entry errors are reported again after the next read", "feed", p.feed.label(),
+		"class", fault.KindOf(err), "at", site(err))
+	known := slices.DeleteFunc(slices.Clone(seen), func(key string) bool { return slices.Contains(freshKeys, key) })
+	return p.write(ctx, tx, result, known)
 }
 
 func (p *poll) write(ctx context.Context, tx store.Tx, result newsdb.PollResult, seen []string) error {
@@ -166,10 +179,13 @@ func (p *poll) write(ctx context.Context, tx store.Tx, result newsdb.PollResult,
 	return newsdb.FinishPoll(ctx, tx, result)
 }
 
-func noteOf(errs []contracts.EntryError, gap bool) *string {
+func noteOf(errs []contracts.EntryError, gap bool, gaps []string) *string {
 	var notes []string
 	if gap {
 		notes = append(notes, boundaryLost)
+	}
+	if len(gaps) > 0 {
+		notes = append(notes, socialGap+" @"+strings.Join(gaps, " @"))
 	}
 	for _, one := range errs {
 		note := one.Reason

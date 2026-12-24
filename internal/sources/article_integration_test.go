@@ -204,6 +204,7 @@ func TestAnArticleThatRepeatsAKnownText(t *testing.T) {
 	w.readArticles()
 	same(t, w.list(`SELECT string_agg(status, ' ' ORDER BY status) || ' ' || count(duplicate_of) FROM tank.items`, nil),
 		"DUPLICATE NEW 1")
+	same(t, w.list(`SELECT status || ' ' || coalesce(relevance::text, '-') FROM tank.items ORDER BY status`, nil), "DUPLICATE - | NEW 1")
 	if w.cards.take() != 1 {
 		t.Error("a duplicate has an Ops card")
 	}

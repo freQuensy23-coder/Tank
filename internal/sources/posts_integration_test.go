@@ -79,6 +79,17 @@ func TestPort_s29_poll_reports_worker_errors_and_keeps_them_out_of_the_cursor(t 
 	same(t, w.notices.take(), "")
 }
 
+func TestAGapInTheHistoryOfAnAccountIsShown(t *testing.T) {
+	w := newWorld(t, social())
+	w.known()
+	w.xposts(&posts{scan: contracts.XScan{Cursors: map[string]string{"alice": "2"}, Gaps: []string{"alice", "bob"}}})
+	w.poll("S29", 0)
+	same(t, w.state(0), `{"accounts":{"alice":"2"}} ok 0s [true] error X_HISTORY_GAP @alice @bob`)
+	w.x.scan.Gaps = nil
+	w.poll("S29", 0)
+	same(t, w.state(0), `{"accounts":{"alice":"2"}} ok 0s [true true] error -`)
+}
+
 func TestPort_failed_x_actor_run_is_a_failed_read(t *testing.T) {
 	w := newWorld(t, social())
 	w.known()
