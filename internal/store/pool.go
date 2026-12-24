@@ -7,8 +7,6 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgconn/ctxwatch"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
@@ -72,9 +70,8 @@ func Open(ctx context.Context, cfg Config) (*Store, error) {
 		registerTypes(conn.TypeMap())
 		return nil
 	}
-	parsed.ConnConfig.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
-		return &pgconn.CancelRequestContextWatcherHandler{Conn: conn, DeadlineDelay: criticalTimeout}
-	}
+	parsed.ConnConfig.BuildContextWatcherHandler = newWatcher
+	parsed.ConnConfig.AfterConnect = connected
 	pool, err := pgxpool.NewWithConfig(ctx, parsed)
 	if err != nil {
 		return nil, translate(ctx, err)

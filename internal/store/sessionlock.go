@@ -31,6 +31,7 @@ func (s *Store) AcquireSessionLock(ctx context.Context, key string) (*SessionLoc
 	}
 	config := s.pool.Config().ConnConfig
 	config.DialFunc = (&net.Dialer{Timeout: config.ConnectTimeout, KeepAliveConfig: keepAlive}).DialContext
+	config.AfterConnect = nil
 	config.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
 		return &pgconn.DeadlineContextWatcherHandler{Conn: conn.Conn()}
 	}
@@ -54,6 +55,11 @@ func (s *Store) AcquireSessionLock(ctx context.Context, key string) (*SessionLoc
 
 func (l *SessionLock) watch(ctx context.Context) {
 	defer close(l.stopped)
+	defer func() {
+		if recover() != nil {
+			close(l.lost)
+		}
+	}()
 	for {
 		_, err := l.conn.WaitForNotification(ctx)
 		if ctx.Err() != nil {
