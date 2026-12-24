@@ -5,7 +5,6 @@ package publish_test
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -242,7 +241,7 @@ func replay(t *testing.T, file string) {
 					continue
 				}
 				if problem := golden.Diff(normal(t, out.([]any)[n]), normal(t, got), golden.CompareOptions{}); problem != "" {
-					t.Fatal(fmt.Sprintf("step %d %v\n%s", n, step.([]any)[0], problem))
+					t.Fatalf("step %d %v\n%s", n, step.([]any)[0], problem)
 				}
 			}
 		})
