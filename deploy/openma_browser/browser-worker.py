@@ -20,6 +20,7 @@ import socket
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from pathlib import Path
 
 MAX_MESSAGE = 32 * 1024 * 1024
@@ -27,6 +28,7 @@ REQUEST_TIMEOUT = 75.0
 
 
 RESPONSE_GRACE = 5.0
+CRASH_NOTICE = 2.0
 REPLY_PREFIX = "__TANK_BROWSER_RPC_V1__ "
 
 
@@ -225,6 +227,18 @@ async def serve(state):
                 return await locator.press(args["key"], timeout=timeout)
             return await locator.inner_text(timeout=timeout)
 
+        async def settled(request, deadline):
+            """A crash is announced after the action that met it has failed: wait for it, so the next one gets a new page."""
+            try:
+                return await operation(request, deadline)
+            except Exception:
+                if page is not None:
+                    with suppress(Exception):
+                        await asyncio.wait_for(
+                            page.evaluate("0"), min(CRASH_NOTICE, max(0, deadline - time.monotonic()))
+                        )
+                raise
+
         async def handle(reader, writer):
             fatal = acquired = False
             task = None
@@ -241,7 +255,7 @@ async def serve(state):
                     raise TimeoutError("Browser request exceeded its budget during action queue") from error
                 acquired = True
                 seconds = remaining(deadline, "browser action")
-                task = asyncio.create_task(operation(request, deadline))
+                task = asyncio.create_task(settled(request, deadline))
 
                 done, _ = await asyncio.wait({task}, timeout=seconds)
                 if not done:
