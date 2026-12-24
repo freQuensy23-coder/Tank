@@ -11,6 +11,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/watch/watchtest"
 )
@@ -128,4 +129,30 @@ func TestTheClockMayStepOverAMinuteInBothDirections(t *testing.T) {
 		t.Fatalf("%v, want %v", got, want)
 	}
 	_ = stop()
+}
+
+func TestALockedEventDoesNotKeepTheWatchesAndCallsOfOthersFromTheirMinute(t *testing.T) {
+	f := newFixture(t)
+	f.timer.upkeep.settling = time.Second
+	for _, id := range []string{"held", "z-free"} {
+		watchtest.AddEvent(t, f.env.Store, id, noon.Add(-8*day))
+		f.card(id, 1, noon.Add(-8*day), "SENT")
+		f.call("call-"+id, id, "T", noon.Add(-8*day))
+		watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "review-"+id, id, noon), dated(rows.WatchMilestone, "stone-"+id, id, noon))
+	}
+	watchtest.Must(t, f.env.Store.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Lock(ctx, tx, "held"); err != nil {
+			return err
+		}
+		limited, cancel := context.WithTimeout(testkit.Context(t), 30*time.Second)
+		defer cancel()
+		if err := f.timer.Tick(limited, noon); err == nil {
+			t.Error("rows that could not be settled are not reported")
+		}
+		return nil
+	}))
+	f.watches("review-held ARMED, review-z-free FIRED, stone-held ARMED, stone-z-free FIRED")
+	f.messages("watch:review-z-free", "watch:stone-z-free", "call-expired:call-z-free")
+	f.ok(noon.Add(time.Minute))
+	f.watches("review-held FIRED, review-z-free FIRED, stone-held FIRED, stone-z-free FIRED")
 }

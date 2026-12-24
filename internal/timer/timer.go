@@ -33,6 +33,7 @@ type Timer struct {
 	clock    clock.Clock
 	log      *slog.Logger
 	watches  *watch.Checker
+	upkeep   *upkeep
 	steps    []*step
 	launched sync.WaitGroup
 }
@@ -59,10 +60,11 @@ func New(d Deps) (*Timer, error) {
 		store: d.Store, clock: d.Clock, truth: d.Truth, sessions: d.Sessions, log: log,
 		callDays:      d.Gen.ThresholdFloat("call_expiry_days", defaultCallDays),
 		closeDays:     d.Gen.ThresholdFloat("event_close_days", defaultCloseDays),
+		settling:      watch.SettleBudget,
 		retentionHour: d.Gen.Settings().RetentionHourUTC,
 		refused:       map[eventRefresh]bool{},
 	}
-	t := &Timer{clock: d.Clock, log: log, watches: watches}
+	t := &Timer{clock: d.Clock, log: log, watches: watches, upkeep: u}
 	for _, s := range append([]workloop.Step{
 		watches.Step(),
 		{Name: "reviews", Every: time.Minute, Timeout: stepTimeout, Run: u.reviews},

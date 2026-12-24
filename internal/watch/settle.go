@@ -3,6 +3,7 @@ package watch
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -13,10 +14,14 @@ import (
 const oneWatch = `SELECT watch_id, event_id, token_id, kind, origin, role, text, expr, source_id, due_at, expires_at, status,
 	needs_clear, fired_at, consumed_at, created_at FROM tank.watches WHERE watch_id = @id`
 
+const SettleBudget = 8 * time.Second
+
 var errSettled = errors.New("the row was settled meanwhile")
 
-func Settle(ctx context.Context, s *store.Store, run func(ctx context.Context, tx store.Tx) error) error {
-	if err := s.InTx(ctx, run); !errors.Is(err, errSettled) {
+func Settle(ctx context.Context, s *store.Store, most time.Duration, run func(ctx context.Context, tx store.Tx) error) error {
+	limited, cancel := context.WithTimeout(ctx, most)
+	defer cancel()
+	if err := s.InTx(limited, run); !errors.Is(err, errSettled) {
 		return err
 	}
 	return nil

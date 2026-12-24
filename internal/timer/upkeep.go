@@ -67,6 +67,7 @@ type upkeep struct {
 	sessions            contracts.Sessions
 	log                 *slog.Logger
 	callDays, closeDays float64
+	settling            time.Duration
 	retentionHour       int
 	refused             map[eventRefresh]bool
 	retained            time.Time
@@ -100,7 +101,7 @@ func (u *upkeep) eachWatch(ctx context.Context, what, sql string, now time.Time,
 		return err
 	}
 	return each(ctx, u, what, due, func(r watchRef) string { return r.WatchID }, func(ctx context.Context, r watchRef) error {
-		return watch.Settle(ctx, u.store, func(ctx context.Context, tx store.Tx) error {
+		return watch.Settle(ctx, u.store, u.settling, func(ctx context.Context, tx store.Tx) error {
 			event, err := eventsdb.LockSurvivor(ctx, tx, r.EventID)
 			if err != nil {
 				return err
@@ -179,7 +180,7 @@ func (u *upkeep) expireCalls(ctx context.Context, now time.Time) error {
 		return err
 	}
 	return each(ctx, u, "calls", due, func(c rows.Call) string { return c.CallID }, func(ctx context.Context, c rows.Call) error {
-		return watch.Settle(ctx, u.store, func(ctx context.Context, tx store.Tx) error {
+		return watch.Settle(ctx, u.store, u.settling, func(ctx context.Context, tx store.Tx) error {
 			if _, err := eventsdb.Lock(ctx, tx, c.EventID); err != nil {
 				return err
 			}
@@ -260,7 +261,7 @@ func (u *upkeep) closeEvents(ctx context.Context, now time.Time) error {
 		return err
 	}
 	return each(ctx, u, "lifecycle", quiet, func(id string) string { return id }, func(ctx context.Context, id string) error {
-		return u.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		return watch.Settle(ctx, u.store, u.settling, func(ctx context.Context, tx store.Tx) error {
 			if _, err := eventsdb.Lock(ctx, tx, id); err != nil {
 				return err
 			}

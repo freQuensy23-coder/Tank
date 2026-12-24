@@ -51,6 +51,7 @@ type Checker struct {
 	log           *slog.Logger
 	reads         *marketReads
 	batch, single time.Duration
+	settling      time.Duration
 	atOnce        int
 	attempted     map[string]time.Time
 }
@@ -62,6 +63,7 @@ func New(d Deps) (*Checker, error) {
 	log := d.Log.With(redact.LoggerKey, "tank.watch")
 	return &Checker{
 		store: d.Store, sessions: d.Sessions, clock: d.Clock, log: log, batch: batchBudget, single: conditionBudget,
+		settling:  SettleBudget,
 		atOnce:    readsAtOnce,
 		attempted: map[string]time.Time{},
 		reads: &marketReads{
@@ -373,7 +375,7 @@ func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exac
 }
 
 func (c *Checker) expire(ctx context.Context, w rows.Watch, cutoff time.Time) error {
-	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	return Settle(ctx, c.store, c.settling, func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
 			return err
 		}
@@ -383,7 +385,7 @@ func (c *Checker) expire(ctx context.Context, w rows.Watch, cutoff time.Time) er
 }
 
 func (c *Checker) clear(ctx context.Context, w rows.Watch) error {
-	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+	return Settle(ctx, c.store, c.settling, func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
 			return err
 		}
@@ -393,7 +395,7 @@ func (c *Checker) clear(ctx context.Context, w rows.Watch) error {
 }
 
 func (c *Checker) fire(ctx context.Context, w rows.Watch, cutoff time.Time, counters record.Record) error {
-	return Settle(ctx, c.store, func(ctx context.Context, tx store.Tx) error {
+	return Settle(ctx, c.store, c.settling, func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
 			return err
 		}

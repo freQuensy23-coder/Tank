@@ -455,3 +455,26 @@ func TestTwoCheckersSendOneMessage(t *testing.T) {
 	f.state("w FIRED")
 	f.messages("watch:w")
 }
+
+func TestALockedEventDoesNotKeepTheConditionsOfOthersFromTheirMinute(t *testing.T) {
+	f := newFixture(t, always(price("9")))
+	watchtest.AddEvent(t, f.env.Store, "free", hour.Add(-time.Hour))
+	f.checker.settling = 2 * time.Second
+	other := metric("z", "T", below10)
+	other.EventID = "free"
+	watchtest.AddWatches(t, f.env.Store, metric("a", "T", below10), other)
+	watchtest.Must(t, f.env.Store.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Lock(ctx, tx, "e"); err != nil {
+			return err
+		}
+		limited, cancel := context.WithTimeout(testkit.Context(t), 20*time.Second)
+		defer cancel()
+		if err := f.checker.Check(limited, hour); err == nil {
+			t.Error("a condition that could not be settled is not reported")
+		}
+		return nil
+	}))
+	f.state("a ARMED, z FIRED")
+	f.ok(hour.Add(time.Minute))
+	f.state("a FIRED, z FIRED")
+}
