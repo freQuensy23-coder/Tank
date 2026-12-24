@@ -3,6 +3,7 @@ import json
 from cases_ops_cards_notices import notice_cases
 from cases_ops_cards_scenarios import SCENARIOS
 from cases_ops_cards_world import World
+
 from tank import ops_cards
 
 CARDS = "internal/opscard/testdata/golden/cards.jsonl.gz"
