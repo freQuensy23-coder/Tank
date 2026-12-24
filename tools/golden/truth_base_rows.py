@@ -261,6 +261,21 @@ def whole(value):
     return None if value is None else int(value)
 
 
+def rounded(value):
+    if isinstance(value, float):
+        return float(f"{value:.13g}")
+    if isinstance(value, list):
+        return [rounded(item) for item in value]
+    return value
+
+
+def new_records(statement, rows):
+    found = [{name: rounded(value) for name, value in new_record(statement, row).items()} for row in rows]
+    if statement == "series_health":
+        found.sort(key=lambda row: (row["series"], row["instrument_id"], row["metric_key"], row["kind"]))
+    return found
+
+
 def new_record(statement, row):
     row = {name: value for name, value in row.items() if name not in DROPPED.get(statement, ())}
     if statement == "oi_endpoints":
@@ -274,6 +289,9 @@ def new_record(statement, row):
             precision = row.pop(f"{name}_at_prec")
             row.pop(f"{name}_at_prec_reason")
             row[f"{name}_exact"] = None if row[f"{name}_at"] is None else precision != "COLLECTION_ONLY"
+    elif statement == "flow_windows":
+        for name in ("left_pieces", "right_pieces"):
+            row[name] = sorted(row[name])
     elif statement == "supply_chains":
         row["chain"] = row["chain"] or ""
         row["reason"] = failure(row)

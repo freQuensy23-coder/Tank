@@ -9,7 +9,7 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
-from truth_base_rows import new_record, new_rows, packed
+from truth_base_rows import new_records, new_rows, packed
 
 from tank.analysis import truth, truth_sql
 from tank.util import iso
@@ -425,7 +425,16 @@ def captured():
             "PYTHONPATH": os.pathsep.join((str(ROOT / "src"), str(Path(__file__).resolve().parent))),
             "PYTHONDONTWRITEBYTECODE": "1",
         }
-        options = ("-p", "truth_base_capture", "-p", "no:cacheprovider", "-q", "-m", "integration")
+        options = (
+            "-p",
+            "truth_base_capture",
+            "-p",
+            "no:cacheprovider",
+            "-q",
+            "-m",
+            "integration",
+            "--timeout=300",
+        )
         found = subprocess.run(
             (sys.executable, "-m", "pytest", *options, "--deselect", UNRECORDED, *tests),
             cwd=ROOT,
@@ -447,9 +456,20 @@ def evidence_of(snapshot):
     return kept
 
 
+def ordered(log):
+    log = list(log)
+    for position, entry in enumerate(log):
+        if entry["kind"] == "evidence":
+            inner = log[entry["first"] : position]
+            log[entry["first"] : position] = sorted(
+                inner, key=lambda call: json.dumps([call["statement"], call["values"]], sort_keys=True)
+            )
+    return log
+
+
 def statement_steps(log):
     steps, results, calls, quotes = [], [], {}, {}
-    for position, entry in enumerate(log):
+    for position, entry in enumerate(ordered(log)):
         entry = revived(entry)
         if entry["kind"] == "insert":
             for row in entry["rows"]:
@@ -462,7 +482,7 @@ def statement_steps(log):
             statement, values = entry["statement"], entry["values"]
             calls[position] = len(results)
             steps.append({"call": statement, "values": new_values(statement, values, quotes)})
-            results.append([new_record(statement, row) for row in entry["rows"]])
+            results.append(new_records(statement, entry["rows"]))
         else:
             inner = [calls[i] for i in range(entry["first"], position) if i in calls]
             given = entry["given"]

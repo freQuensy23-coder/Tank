@@ -143,6 +143,13 @@ func (c *comparison) rows(statement string, want []any, got []map[string]any) {
 			return strings.Compare(healthKey(a.(map[string]any)), healthKey(b.(map[string]any)))
 		})
 	}
+	if statement == "flow_windows" {
+		for _, row := range got {
+			for _, side := range []string{"left_pieces", "right_pieces"} {
+				row[side] = slices.Sorted(slices.Values(row[side].([]string)))
+			}
+		}
+	}
 	if len(want) != len(got) {
 		c.add("%s: want %d rows, got %d: %v, not %v", statement, len(want), len(got), got, want)
 		return

@@ -99,12 +99,12 @@ LEFT JOIN
         sumKahan(c1.7 + c2.7) AS large_buy,
         sumKahan(c1.8 + c2.8) AS large_sell,
         groupBitOr(bitOr(c1.9, c2.9)) AS missing,
-        arrayFlatten(groupArray(c1.10)) AS left_pieces,
-        arrayFlatten(groupArray(c2.10)) AS right_pieces
+        arrayFlatten(arrayMap(x -> x.2, arraySort(x -> x.1, groupArray((instrument_id, c1.10))))) AS left_pieces,
+        arrayFlatten(arrayMap(x -> x.2, arraySort(x -> x.1, groupArray((instrument_id, c2.10))))) AS right_pieces
     FROM
     (
         SELECT
-            base.grp AS grp, base.p AS p,
+            base.grp AS grp, base.p AS p, base.instrument_id AS instrument_id,
             arrayFold((acc, x) -> if(x.1 = acc.1,
                     (x.2, acc.2 + ifNull(x.4, 0.), acc.3 + ifNull(x.5, 0.), acc.4 + ifNull(x.6, 0.), acc.5 + ifNull(x.7, 0.), acc.6 + ifNull(x.8, 0.),
                      acc.7 + x.9, acc.8 + x.10,
