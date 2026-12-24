@@ -3,6 +3,7 @@ package pipeline
 import (
 	"log/slog"
 	"math"
+	"strings"
 	"sync"
 	"time"
 
@@ -78,7 +79,28 @@ type message struct {
 var _ stream.Sink = (*message)(nil)
 
 func (p *Pipeline) Process(member *stream.Member, payload any) error {
+	p.price(member)
 	return stream.Process(&message{Pipeline: p, equal: map[string]int{}}, member, payload)
+}
+
+func (p *Pipeline) price(member *stream.Member) {
+	quote := strings.ToUpper(member.Inst.Quote())
+	if quote == "USD" || !p.FX.Has(quote) {
+		return
+	}
+	var rate, since any
+	if known, asOf, ok := p.FX.Rate(member.Inst, p.Now()); ok {
+		rate, since = known, asOf
+	}
+	if rate == member.Inst.QuoteUSDRate {
+		return
+	}
+	inst := member.Inst.Clone()
+	inst.QuoteUSDRate, inst.QuoteUSDRateAsOf = rate, since
+	member.Inst = inst
+	if member.Book != nil {
+		member.Book.Inst = inst
+	}
 }
 
 func (p *Pipeline) Now() time.Time { return p.Clock.Now() }

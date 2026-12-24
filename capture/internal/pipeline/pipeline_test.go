@@ -211,3 +211,34 @@ func TestTradesReachTheirReader(t *testing.T) {
 		t.Fatalf("%v", got)
 	}
 }
+
+func TestRowsOfATetherMarketCarryTheRateKnownNow(t *testing.T) {
+	b := newBench("bybit", "PERP_LINEAR", nil)
+	b.member.Inst.QuoteAsset = "USDT"
+	book := `{"topic":"orderbook.200.ABC","type":"snapshot","ts":1781654400000,"data":{"b":[["99","10"]],"a":[["101","1000"]],"u":1}}`
+	liquidation := `{"topic":"allLiquidation.ABC","data":[{"S":"Buy","v":"3","p":"2","T":1781654400000}]}`
+	last := func() (marketdata.Book, marketdata.Liquidation) {
+		b.rows = nil
+		b.send(t, book)
+		b.send(t, liquidation)
+		b.clock.at = b.clock.at.Add(8 * time.Second)
+		return b.rows[0].(marketdata.Book), b.rows[1].(marketdata.Liquidation)
+	}
+	if row, liq := last(); row.QuoteUSDRate != nil || liq.NotionalUSD != nil {
+		t.Fatalf("a rate before the first one is known: %v %v", row.QuoteUSDRate, liq.NotionalUSD)
+	}
+	for _, rate := range []string{"0.5", "0.25"} {
+		b.pipe.FX.Remember("USDT", map[time.Time]string{b.clock.at: rate})
+		row, liq := last()
+		if row.QuoteUSDRate == nil || row.QuoteUSDRate.String() != rate || !strings.Contains(*row.AskImpact, `{"usd":10000,"impact_bps":"100"}`) {
+			t.Fatalf("rate %s: %v %s", rate, row.QuoteUSDRate, *row.AskImpact)
+		}
+		if want := map[string]string{"0.5": "3.0", "0.25": "1.50"}[rate]; liq.NotionalUSD == nil || liq.NotionalUSD.String() != want {
+			t.Fatalf("rate %s: a liquidation of %v", rate, liq.NotionalUSD)
+		}
+	}
+	b.clock.at = b.clock.at.Add(normalize.QuoteUSDMaxAge)
+	if row, liq := last(); row.QuoteUSDRate != nil || liq.NotionalUSD != nil {
+		t.Fatalf("a rate of six hours ago is still used: %v %v", row.QuoteUSDRate, liq.NotionalUSD)
+	}
+}
