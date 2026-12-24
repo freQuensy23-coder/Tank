@@ -121,7 +121,7 @@ func TestReadingPrecisionFollowsTheSourceOfTheRow(t *testing.T) {
 	}{
 		{ReadingStamp(&at, Ptr(true), nil), "EXACT"},
 		{ReadingStamp(&at, Ptr(false), nil), "COLLECTION_ONLY"},
-		{ReadingStamp(&at, nil, nil), "COLLECTION_ONLY"},
+		{ReadingStamp(&at, nil, nil), ""},
 		{ReadingStamp(&at, Ptr(true), Ptr(int64(300))), "BUCKET(300s)"},
 		{ReadingStamp(&at, Ptr(true), Ptr(int64(0))), "EXACT"},
 		{BarStamp(&at), "BUCKET(60s)"},
@@ -129,6 +129,9 @@ func TestReadingPrecisionFollowsTheSourceOfTheRow(t *testing.T) {
 		if string(c.stamp.Precision) != c.want {
 			t.Errorf("%v, want %s", c.stamp, c.want)
 		}
+	}
+	if composite := ReadingStamp(&at, nil, nil); composite.Reason != Incomplete || composite.Value != &at {
+		t.Errorf("%+v, want the time with the reason of its missing precision", composite)
 	}
 	health := SeriesHealth{LastAt: &at, LastExact: true, LastBucketS: Ptr(int64(300))}
 	if health.LastStamp().Anchor != timeprec.AnchorEnd {

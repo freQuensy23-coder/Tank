@@ -15,6 +15,8 @@ func ReadingStamp(at *time.Time, exact *bool, bucketS *int64) timeprec.Timestamp
 	}
 	stamp := timeprec.Timestamp{Value: at, Precision: timeprec.CollectionOnly}
 	switch {
+	case exact == nil && bucketS == nil:
+		return timeprec.Timestamp{Value: at, Reason: Incomplete}
 	case bucketS != nil && *bucketS > 0:
 		stamp.Precision = "BUCKET(" + strconv.FormatInt(*bucketS, 10) + "s)"
 	case IsTrue(exact):
