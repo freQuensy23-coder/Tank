@@ -15,7 +15,9 @@ const (
 	programmingError fault.Kind = "ProgrammingError"
 	databaseError    fault.Kind = "DatabaseError"
 
-	codeQueryCanceled = "57014"
+	codeQueryCanceled        = "57014"
+	codeSerializationFailure = "40001"
+	codeDeadlockDetected     = "40P01"
 )
 
 var (
@@ -24,30 +26,30 @@ var (
 )
 
 var stateKinds = map[string]fault.Kind{
-	"22001": "StringDataRightTruncation",
-	"22003": "NumericValueOutOfRange",
-	"22007": "InvalidDatetimeFormat",
-	"22P02": "InvalidTextRepresentation",
-	"22P05": "UntranslatableCharacter",
-	"23502": "NotNullViolation",
-	"23503": "ForeignKeyViolation",
-	"23505": "UniqueViolation",
-	"23514": "CheckViolation",
-	"25006": "ReadOnlySqlTransaction",
-	"25P02": "InFailedSqlTransaction",
-	"40001": "SerializationFailure",
-	"40P01": "DeadlockDetected",
-	"42501": "InsufficientPrivilege",
-	"42601": "SyntaxError",
-	"42703": "UndefinedColumn",
-	"42804": "DatatypeMismatch",
-	"42883": "UndefinedFunction",
-	"42P01": "UndefinedTable",
-	"53300": "TooManyConnections",
-	"57P01": "AdminShutdown",
-	"55P03": "LockNotAvailable",
-	"57014": "QueryCanceled",
-	"P0001": "RaiseException",
+	"22001":                  "StringDataRightTruncation",
+	"22003":                  "NumericValueOutOfRange",
+	"22007":                  "InvalidDatetimeFormat",
+	"22P02":                  "InvalidTextRepresentation",
+	"22P05":                  "UntranslatableCharacter",
+	"23502":                  "NotNullViolation",
+	"23503":                  "ForeignKeyViolation",
+	"23505":                  "UniqueViolation",
+	"23514":                  "CheckViolation",
+	"25006":                  "ReadOnlySqlTransaction",
+	"25P02":                  "InFailedSqlTransaction",
+	codeSerializationFailure: "SerializationFailure",
+	codeDeadlockDetected:     "DeadlockDetected",
+	"42501":                  "InsufficientPrivilege",
+	"42601":                  "SyntaxError",
+	"42703":                  "UndefinedColumn",
+	"42804":                  "DatatypeMismatch",
+	"42883":                  "UndefinedFunction",
+	"42P01":                  "UndefinedTable",
+	"53300":                  "TooManyConnections",
+	"57P01":                  "AdminShutdown",
+	"55P03":                  "LockNotAvailable",
+	codeQueryCanceled:        "QueryCanceled",
+	"P0001":                  "RaiseException",
 }
 
 var classKinds = map[string]fault.Kind{
@@ -81,6 +83,11 @@ func stateKind(code string) fault.Kind {
 		}
 	}
 	return databaseError
+}
+
+func conflicted(err error) bool {
+	var state *pgconn.PgError
+	return errors.As(err, &state) && (state.Code == codeSerializationFailure || state.Code == codeDeadlockDetected)
 }
 
 func Classify(ctx context.Context, err error) error { return translate(ctx, err) }

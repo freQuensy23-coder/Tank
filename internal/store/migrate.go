@@ -15,8 +15,12 @@ var migrations embed.FS
 
 const appliedSQL = `SELECT version FROM tank.schema_migrations ORDER BY version COLLATE "C"`
 
-func Versions() []string {
-	names, err := fs.Glob(migrations, "migrations/*.sql")
+func Versions() []string { return versions(migrations) }
+
+func MigrationScript(applied []string) (string, error) { return pending(migrations, applied) }
+
+func versions(files fs.FS) []string {
+	names, err := fs.Glob(files, "migrations/*.sql")
 	if err != nil {
 		panic(err)
 	}
@@ -27,8 +31,8 @@ func Versions() []string {
 	return names
 }
 
-func MigrationScript(applied []string) (string, error) {
-	known := Versions()
+func pending(files fs.FS, applied []string) (string, error) {
+	known := versions(files)
 	for _, version := range applied {
 		if !slices.Contains(known, version) {
 			return "", fault.Runtime("The database has the migration %s, which this binary does not know", version)
@@ -39,7 +43,7 @@ func MigrationScript(applied []string) (string, error) {
 		if slices.Contains(applied, version) {
 			continue
 		}
-		text, err := migrations.ReadFile("migrations/" + version + ".sql")
+		text, err := fs.ReadFile(files, "migrations/"+version+".sql")
 		if err != nil {
 			return "", err
 		}

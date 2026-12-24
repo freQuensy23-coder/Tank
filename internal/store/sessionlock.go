@@ -2,7 +2,9 @@ package store
 
 import (
 	"context"
+	"net"
 	"sync"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -10,6 +12,8 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
+
+var keepAlive = net.KeepAliveConfig{Enable: true, Idle: 5 * time.Second, Interval: 5 * time.Second, Count: 3}
 
 type SessionLock struct {
 	lost    chan struct{}
@@ -26,6 +30,7 @@ func (s *Store) AcquireSessionLock(ctx context.Context, key string) (*SessionLoc
 		return nil, false, err
 	}
 	config := s.pool.Config().ConnConfig
+	config.DialFunc = (&net.Dialer{Timeout: config.ConnectTimeout, KeepAliveConfig: keepAlive}).DialContext
 	config.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
 		return &pgconn.DeadlineContextWatcherHandler{Conn: conn.Conn()}
 	}

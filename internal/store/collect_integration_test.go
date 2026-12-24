@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -190,5 +191,19 @@ func TestCleanedTextIsAccepted(t *testing.T) {
 	feed := one[rows.Feed](t, s, "SELECT * FROM tank.feeds", nil)
 	if string(feed.Cursor) != `{"a": "x😀\\u0000"}` || *feed.LastError != "ab\uFFFD" {
 		t.Fatalf("%s %q", feed.Cursor, *feed.LastError)
+	}
+}
+
+func TestANameWithoutAValueIsRefused(t *testing.T) {
+	s, ctx := testkit.Postgres(t), testkit.Context(t)
+	args := pgx.NamedArgs{"source": "S", "unused": 1, "nothing": nil}
+	const where = "DELETE FROM pg_temp.none WHERE a = @source AND b = @nothing AND c = @sorce"
+	_, err := store.Affected(ctx, s, where, args)
+	refused(t, err, fault.ValueError, "Parameter 3 of the statement has no value")
+	if _, _, err := store.One[string](ctx, s, "SELECT @sorce::text", args); err == nil {
+		t.Fatal("a misspelled name was read as NULL")
+	}
+	if n := one[int32](t, s, "SELECT count(*)::int FROM (SELECT @source::text AS a, @nothing::text AS b) q WHERE a = @source AND b IS NULL", args); n != 1 {
+		t.Fatal(n)
 	}
 }

@@ -5,6 +5,7 @@ package testkit
 import (
 	"context"
 	"errors"
+	"net/http"
 	"os"
 	"slices"
 	"strings"
@@ -201,5 +202,38 @@ func TestEnvIsConnected(t *testing.T) {
 	}
 	if !env.Clock.Now().Equal(Now()) {
 		t.Fatalf("clock %s", env.Clock.Now())
+	}
+}
+
+func askClickHouse(t *testing.T, target, statement string) (status int, answer string) {
+	t.Helper()
+	req, err := http.NewRequestWithContext(Context(t), http.MethodPost, target, strings.NewReader(statement))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return resp.StatusCode, strings.TrimSpace(readAll(t, resp))
+}
+
+func TestTheClickHouseAgentReadsAndCannotWrite(t *testing.T) {
+	service, other := ClickHouse(t), ClickHouse(t)
+	target := ClickHouseAgentURL(t, service)
+	if status, answer := askClickHouse(t, target, "SELECT count() FROM "+service.Database()+".trades"); status != http.StatusOK || answer != "0" {
+		t.Fatalf("%d %s", status, answer)
+	}
+	for _, statement := range []string{
+		"INSERT INTO mkt.trades SELECT * FROM mkt.trades", "TRUNCATE TABLE mkt.trades", "DROP TABLE mkt.trades",
+		"CREATE TABLE mkt.extra (a Int8) ENGINE = Memory", "ALTER TABLE mkt.trades DELETE WHERE 1", "SELECT 1 SETTINGS readonly = 0",
+	} {
+		status, answer := askClickHouse(t, target, strings.ReplaceAll(statement, "mkt.", service.Database()+"."))
+		if status == http.StatusOK || !strings.Contains(answer, "(READONLY)") && !strings.Contains(answer, "(ACCESS_DENIED)") {
+			t.Errorf("%s: %d %s", statement, status, answer)
+		}
+	}
+	if _, answer := askClickHouse(t, target, "SELECT count() FROM "+other.Database()+".trades"); !strings.Contains(answer, "(ACCESS_DENIED)") {
+		t.Errorf("the agent of one database reads another: %s", answer)
 	}
 }

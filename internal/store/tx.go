@@ -4,7 +4,11 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5"
+
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
+
+const mostRepeats = 3
 
 type markKey struct{}
 
@@ -93,6 +97,10 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context, tx Tx) er
 		return err
 	}
 	hooks, err := s.attempt(ctx, fn)
+	for repeat := 1; repeat <= mostRepeats && conflicted(err) && ctx.Err() == nil; repeat++ {
+		s.log.Warn("Transaction repeated after a conflict", "error", fault.KindOf(err), "repeat", repeat)
+		hooks, err = s.attempt(ctx, fn)
+	}
 	if err != nil {
 		return err
 	}

@@ -16,6 +16,7 @@ import (
 const (
 	clickhouseVariable = "CLICKHOUSE_TEST_URL"
 	clickhouseRelease  = "25.8."
+	agentLimits        = "readonly = 1, max_execution_time = 120, max_memory_usage = 1500000000"
 )
 
 func ClickHouse(t testing.TB) *clickhouse.Client {
@@ -48,6 +49,34 @@ func ClickHouse(t testing.TB) *clickhouse.Client {
 		t.Fatalf("create the ClickHouse test database %s: %v", client.Database(), err)
 	}
 	return client
+}
+
+func ClickHouseAgentURL(t testing.TB, client *clickhouse.Client) string {
+	t.Helper()
+	target, err := url.Parse(os.Getenv(clickhouseVariable))
+	if err != nil {
+		t.Fatal(clickhouseVariable + " is not a valid URL")
+	}
+	secret, _ := target.User.Password()
+	name := agentRole + "_test_" + uniqueHex()
+	password := rolePassword(name, secret)
+	t.Cleanup(func() {
+		ctx, cancel := cleanupContext()
+		defer cancel()
+		if err := client.Exec(ctx, "DROP USER IF EXISTS "+name, nil); err != nil {
+			t.Errorf("drop the ClickHouse test user %s: %v", name, err)
+		}
+	})
+	for _, statement := range []string{
+		"CREATE USER " + name + " IDENTIFIED WITH sha256_password BY '" + password + "' SETTINGS " + agentLimits,
+		"GRANT SELECT ON mkt.* TO " + name,
+	} {
+		if err := client.Exec(Context(t), statement, nil); err != nil {
+			t.Fatalf("create the ClickHouse test user %s: %v", name, err)
+		}
+	}
+	target.User = url.UserPassword(name, password)
+	return target.String()
 }
 
 func checkClickHouseURL(raw string) error {

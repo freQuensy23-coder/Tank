@@ -85,4 +85,28 @@ func TestSessionLockReportsTheLossOfItsConnection(t *testing.T) {
 		t.Fatal("the loss was not reported")
 	}
 	must(t, lock.Release(ctx))
+	next, ok, err := s.AcquireSessionLock(ctx, "generation")
+	if err != nil || !ok {
+		t.Fatalf("the lock of a lost connection stays: ok=%v err=%v", ok, err)
+	}
+	must(t, next.Release(ctx))
+}
+
+func TestARowLockForWritersLetsReferencesThrough(t *testing.T) {
+	s, ctx := testkit.Postgres(t), testkit.Context(t)
+	exec(t, s, addEvent, at)
+	const lock = "SELECT event_id FROM tank.events WHERE event_id = 'EVT-1' FOR NO KEY UPDATE"
+	inTx(t, s, func(_ context.Context, tx store.Tx) error {
+		exec(t, tx, lock)
+		return s.InTx(store.Detached(ctx), func(ctx context.Context, other store.Tx) error {
+			exec(t, other, "SET LOCAL lock_timeout = '200ms'")
+			exec(t, other, "INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, anchor) VALUES ('EVT-1', 'aave', 1, $1, $1)", at)
+			err := other.InTx(ctx, func(ctx context.Context, inner store.Tx) error {
+				_, err := inner.Exec(ctx, lock)
+				return err
+			})
+			refused(t, err, "LockNotAvailable", "lock timeout")
+			return nil
+		})
+	})
 }
