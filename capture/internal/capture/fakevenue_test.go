@@ -28,6 +28,15 @@ type fakeVenue struct {
 	klines     bool
 	tradesErr  error
 	onTrades   func()
+
+	derivatives *Derivatives
+	history     map[string]oiPage
+	tickers     int
+}
+
+type oiPage struct {
+	rows []any
+	next string
 }
 
 func (f *fakeVenue) raw(t fakeTrade) any {
@@ -142,13 +151,21 @@ func (f *fakeVenue) Discover(context.Context) (map[string]any, error) {
 }
 func (f *fakeVenue) Klines(context.Context, *time.Time, *time.Time) ([]any, error) { return nil, nil }
 func (f *fakeVenue) Ticker(context.Context) (map[string]any, error) {
+	f.tickers++
 	return nil, errors.New("no ticker")
 }
 func (f *fakeVenue) Derivatives(context.Context) (*Derivatives, error) {
+	if f.derivatives != nil {
+		return f.derivatives, nil
+	}
 	return nil, errors.New("no derivatives")
 }
-func (f *fakeVenue) OIHistory(context.Context, time.Time, time.Time, string) ([]any, string, error) {
-	return nil, "", nil
+func (f *fakeVenue) OIHistory(_ context.Context, _, _ time.Time, cursor string) ([]any, string, error) {
+	page, found := f.history[cursor]
+	if !found {
+		return nil, "", errors.New("no such page")
+	}
+	return page.rows, page.next, nil
 }
 func (f *fakeVenue) DepthSnapshot(context.Context) (map[string]any, error) {
 	return nil, errors.New("no depth")
