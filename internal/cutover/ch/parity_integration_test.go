@@ -16,6 +16,7 @@ import (
 )
 
 func TestNumbersAreRoundedLikePython(t *testing.T) {
+	t.Parallel()
 	client, ctx := testkit.ClickHouse(t), testkit.Context(t)
 	c := golden.Load(t, "testdata/golden/numbers.jsonl.gz")[0]
 	var args [][]string
@@ -44,6 +45,7 @@ func TestNumbersAreRoundedLikePython(t *testing.T) {
 }
 
 func TestTextsThatAreNoNumbersBecomeNull(t *testing.T) {
+	t.Parallel()
 	client, ctx := testkit.ClickHouse(t), testkit.Context(t)
 	for _, text := range []string{
 		"", "-", "+", ".", "NaN", "Infinity", "-inf", "1_000", " 1", "1 ", "1.2.3", "e5", "1e", "1e+", "0x10", "None", "1,5",
@@ -60,6 +62,7 @@ func TestTextsThatAreNoNumbersBecomeNull(t *testing.T) {
 }
 
 func TestCapturedRowsConvertLikeTheReference(t *testing.T) {
+	t.Parallel()
 	s := oldService(t)
 	want := map[string][]string{}
 	for _, c := range golden.Load(t, "testdata/golden/rows.jsonl.gz") {

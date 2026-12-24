@@ -27,7 +27,7 @@ var (
 	newTables = []string{"klines_1m", "flow_bars_1m", "book_summaries", "readings", "liq_obs"}
 
 	comment  = regexp.MustCompile(`(?m)^--.*$`)
-	postgres = regexp.MustCompile("postgresql\\(tank_postgres[^)]*\\)")
+	postgres = regexp.MustCompile(`postgresql\(tank_postgres[^)]*\)`)
 )
 
 type service struct {
@@ -172,7 +172,7 @@ func (s *service) verify() ch.Report {
 
 func (s *service) fingerprint(table string) string {
 	s.t.Helper()
-	return s.value("SELECT concat(toString(count()), ':', toString(sum(cityHash64(*)))) FROM " + table)
+	return s.value("SELECT concat(toString(count()), ':', toString(sum(cityHash64(tuple(*))))) FROM " + table)
 }
 
 func (s *service) tables(database string) string {

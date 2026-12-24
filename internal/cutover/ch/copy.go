@@ -35,6 +35,14 @@ type total struct {
 	Sizes  []float64 `json:"sizes"`
 }
 
+type converted struct {
+	total
+	Each      bool   `json:"each"`
+	Old       uint64 `json:"old"`
+	Converted uint64 `json:"converted"`
+	Flaws     uint64 `json:"flaws"`
+}
+
 func add(totals []total, more total) []total {
 	at := slices.IndexFunc(totals, func(t total) bool { return t.Series == more.Series })
 	if at < 0 {
@@ -213,32 +221,30 @@ func (c *Cutover) expected(ctx context.Context, t target, part chunk, report *Re
 		if rows.Rows == 0 {
 			continue
 		}
-		counts, err := one[struct {
-			Old       uint64 `json:"old"`
-			Converted uint64 `json:"converted"`
-			Flawed    uint64 `json:"flawed"`
-		}](ctx, c, from.counts(c.archive, part.from, part.until))
+		totals, err := read[converted](ctx, c.client, from.expected(t.series, c.archive, part.from, part.until), nil)
 		if err != nil {
 			return nil, err
+		}
+		var counts converted
+		for _, found := range totals {
+			if !found.Each {
+				counts = found
+			}
 		}
 		if counts.Old != rows.Rows {
 			return nil, fault.Runtime("The conversion of %s from %s until %s reads %d rows and not %d",
 				from.table, clickhouse.Time(part.from), clickhouse.Time(part.until), counts.Old, rows.Rows)
 		}
-		totals, err := read[total](ctx, c.client, from.expected(t.series, c.archive, part.from, part.until), nil)
-		if err != nil {
-			return nil, err
-		}
 		month := report.month(from.table, t.name, part.month())
 		month.Old += counts.Old
 		month.Converted += counts.Converted
 		for _, found := range totals {
-			if found.Rows > 0 {
+			if found.Each && found.Rows > 0 {
 				month.New += found.Rows
-				all = add(all, found)
+				all = add(all, found.total)
 			}
 		}
-		if counts.Flawed == 0 {
+		if counts.Flaws == 0 {
 			continue
 		}
 		flaws, err := read[Flaw](ctx, c.client, from.flaws(c.archive, part.from, part.until), nil)

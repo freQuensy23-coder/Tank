@@ -1,5 +1,7 @@
 package ch
 
+import "strconv"
+
 const (
 	reasonTooLarge    = "the number is too large for the column"
 	reasonNotNumber   = "the text is not a number"
@@ -28,13 +30,18 @@ type column struct {
 	name, kind, value, sum string
 }
 
+type problem struct {
+	when, column, reason, example, effect string
+}
+
 type source struct {
 	table, time, target string
 	identity            []string
 	raw                 []string
 	layers              []string
 	columns             []column
-	problems            []string
+	problems            []problem
+	prices, squares     []string
 }
 
 type target struct {
@@ -43,8 +50,8 @@ type target struct {
 	sources            []source
 }
 
-func problem(when, column, reason, example, effect string) string {
-	return "if(" + when + ", ('" + column + "', " + reason + ", ifNull(toString(" + example + "), ''), '" + effect + "'), ('', '', '', ''))"
+func (p problem) entry() string {
+	return "if(" + p.when + ", ('" + p.column + "', " + p.reason + ", ifNull(toString(" + p.example + "), ''), '" + p.effect + "'), ('', '', '', ''))"
 }
 
 func text(value string) string { return "'" + value + "'" }
@@ -54,15 +61,16 @@ func (s *source) add(name, kind, value string) {
 }
 
 func (s *source) report(when, column, reason, example, effect string) {
-	s.problems = append(s.problems, problem(when, column, reason, example, effect))
+	s.problems = append(s.problems, problem{when, column, reason, example, effect})
 }
 
 func (s *source) number(name, raw string, scale int, required bool) {
-	kind := "Decimal(76, 18)"
+	kind, list, array := "Decimal(76, 18)", &s.prices, "n_prices"
 	if scale == squareScale {
-		kind = "Decimal(76, 36)"
+		kind, list, array = "Decimal(76, 36)", &s.squares, "n_squares"
 	}
-	s.columns = append(s.columns, column{name: name, kind: kind, value: decimal(raw, scale), sum: raw})
+	*list = append(*list, raw)
+	s.columns = append(s.columns, column{name: name, kind: kind, value: array + "[" + strconv.Itoa(len(*list)) + "]", sum: raw})
 	effect := effectNull
 	if required {
 		effect = effectDropped
@@ -179,9 +187,12 @@ func reading(value string) string {
 		"funding_time Nullable(String), bucket Nullable(String), source String, recorded_at Nullable(DateTime64(6, \\'UTC\\')), wrong String)')"
 }
 
-const eachReading = "arrayJoin(arrayEnumerate(n_items)) AS n_part, n_items[n_part] AS i, i.metric AS v_metric, i.value AS v_value, " +
-	"i.value_usd AS v_value_usd, i.interval_h AS v_interval_h, i.funding_time AS v_funding_time, i.bucket AS v_bucket, " +
-	"i.source AS v_source, i.recorded_at AS v_recorded_at, i.wrong AS v_wrong"
+const (
+	eachItem    = "arrayJoin(arrayEnumerate(n_items)) AS n_part, n_items[n_part] AS i"
+	eachReading = "i.metric AS v_metric, i.value AS v_value, " +
+		"i.value_usd AS v_value_usd, i.interval_h AS v_interval_h, i.funding_time AS v_funding_time, i.bucket AS v_bucket, " +
+		"i.source AS v_source, i.recorded_at AS v_recorded_at, i.wrong AS v_wrong"
+)
 
 func (s *source) reading() {
 	s.instrument(venueOfInstrument)
@@ -222,6 +233,7 @@ func openInterest() source {
 			"arrayConcat([" + item("OI", "r_oi_native", "r_oi_usd", "r_ts_bucket_size_s", from(own)) + "], " +
 				"if(isNull(r_mark_price), [], [" + item("MARK", "r_mark_price", "NULL", "NULL", from(of("mark"))) + "]), " +
 				"if(isNull(r_index_price), [], [" + item("INDEX", "r_index_price", "NULL", "NULL", from(of("index"))) + "])) AS n_items",
+			eachItem,
 			eachReading,
 		},
 	}
@@ -257,6 +269,7 @@ func tickers() source {
 				item("INDEX", "r_index_price", "NULL", "index_price") + ", " +
 				item("VOLUME_24H", "r_volume_native", "r_volume_usd", "volume_native") + ") AS n_found",
 			"if(empty(n_found), [" + reading("('', '0', NULL, NULL, NULL, NULL, '', r_recorded_at, '"+reasonNoReading+"')") + "], n_found) AS n_items",
+			eachItem,
 			eachReading,
 		},
 	}
@@ -294,6 +307,7 @@ func funding() source {
 				", r_recorded_at, if(r_kind IN ('SETTLED', 'CURRENT_ESTIMATE'), '', '"+reasonKind+"'))") + " AS n_own",
 			"if(has(arrayMap(x -> x.source, n_observed), n_own.source), n_observed, arrayPushBack(n_observed, n_own)) AS n_items, " +
 				"arrayEnumerateUniq(arrayMap(x -> x.source, n_items)) AS n_turns",
+			eachItem,
 			eachReading,
 		},
 	}

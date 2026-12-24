@@ -8,8 +8,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 )
 
-const keptRow = "NOT arrayExists(p -> p.4 = '" + effectDropped + "', problems)"
-
 func targets() []target {
 	found := []target{
 		{name: "klines_1m", time: "open_time", series: "''", sources: []source{klines()}},
@@ -42,14 +40,32 @@ func (s source) rows(database string, from, until time.Time) string {
 	}
 	query := "SELECT `" + s.time + "` AS k_time, sipHash128(" + strings.Join(identity, ", ") + ") AS k_row, " + strings.Join(names, ", ") +
 		" FROM " + database + "." + s.table + " FINAL WHERE " + during("`"+s.time+"`", from, until)
-	for _, layer := range s.layers {
+	for _, layer := range append(slices.Clone(s.layers), s.numbers()) {
 		query = "SELECT *, " + layer + " FROM (" + query + ")"
 	}
 	values := make([]string, len(s.columns))
 	for i, column := range s.columns {
 		values[i] = "CAST(" + column.value + ", 'Nullable(" + strings.ReplaceAll(column.kind, "'", `\'`) + ")') AS " + column.name
 	}
-	return "SELECT *, " + strings.Join(values, ", ") + ", arrayFilter(p -> p.1 != '', [" + strings.Join(s.problems, ", ") + "]) AS problems FROM (" + query + ")"
+	var dropped, flawed []string
+	for _, p := range s.problems {
+		flawed = append(flawed, "("+p.when+")")
+		if p.effect == effectDropped {
+			dropped = append(dropped, "("+p.when+")")
+		}
+	}
+	return "SELECT *, NOT (" + strings.Join(dropped, " OR ") + ") AS kept, " + strings.Join(flawed, " OR ") + " AS flawed FROM (SELECT *, " +
+		strings.Join(values, ", ") + " FROM (" + query + "))"
+}
+
+func (s source) numbers() string {
+	convert := func(raw []string, scale int, name string) string {
+		if len(raw) == 0 {
+			return "[] AS " + name
+		}
+		return "arrayMap(x -> " + decimal("x", scale) + ", [" + strings.Join(raw, ", ") + "]) AS " + name
+	}
+	return convert(s.prices, priceScale, "n_prices") + ", " + convert(s.squares, squareScale, "n_squares")
 }
 
 func columnNames(columns []column) string {
@@ -63,7 +79,7 @@ func columnNames(columns []column) string {
 func (s source) insert(archive, database string, from, until time.Time) string {
 	names := columnNames(s.columns)
 	return "INSERT INTO " + database + "." + s.target + " (" + names + ") SELECT " + names +
-		" FROM (" + s.rows(archive, from, until) + ") WHERE " + keptRow + " SETTINGS insert_null_as_default = 0"
+		" FROM (" + s.rows(archive, from, until) + ") WHERE kept SETTINGS insert_null_as_default = 0"
 }
 
 func fingerprint(columns []column) string {
@@ -89,21 +105,23 @@ func totals(columns []column, value func(column) string) string {
 }
 
 func (s source) expected(series, archive string, from, until time.Time) string {
-	return "SELECT toString(ifNull(" + series + ", '')) AS series, countIf(kept) AS rows, sumIf(" + fingerprint(s.columns) + ", kept) AS hash, " +
+	return "SELECT toString(ifNull(k_series, '')) AS series, CAST(grouping(k_series) = 0, 'Bool') AS each, " +
+		"countIf(kept) AS rows, sumIf(" + fingerprint(s.columns) + ", kept) AS hash, " +
 		totals(s.columns, func(c column) string { return "if(kept, toFloat64OrNull(" + c.sum + "), 0)" }) +
-		" FROM (SELECT *, " + keptRow + " AS kept FROM (" + s.rows(archive, from, until) + ")) GROUP BY series ORDER BY series"
-}
-
-func (s source) counts(archive string, from, until time.Time) string {
-	return "SELECT uniqExact(k_row) AS old, uniqExactIf(k_row, " + keptRow + ") AS converted, countIf(notEmpty(problems)) AS flawed" +
-		" FROM (" + s.rows(archive, from, until) + ")"
+		", uniqExact(k_row) AS old, uniqExactIf(k_row, kept) AS converted, countIf(flawed) AS flaws" +
+		" FROM (SELECT *, " + series + " AS k_series FROM (" + s.rows(archive, from, until) + "))" +
+		" GROUP BY GROUPING SETS ((k_series), ()) ORDER BY each, series"
 }
 
 func (s source) flaws(archive string, from, until time.Time) string {
-	return "SELECT p.1 AS column, p.2 AS reason, p.4 AS effect, ifNull(r_instrument_id, '') AS instrument, count() AS rows, " +
+	entries := make([]string, len(s.problems))
+	for i, p := range s.problems {
+		entries[i] = p.entry()
+	}
+	return "SELECT p.1 AS column, p.2 AS reason, p.4 AS effect, ifNull(r_instrument_id, '') AS instrument_id, count() AS rows, " +
 		"formatDateTime(min(k_time), '%Y-%m-%dT%H:%i:%S.%fZ') AS first, formatDateTime(max(k_time), '%Y-%m-%dT%H:%i:%S.%fZ') AS last, " +
-		"argMin(p.3, (k_time, p.3)) AS example FROM (SELECT r_instrument_id, k_time, arrayJoin(problems) AS p FROM (" +
-		s.rows(archive, from, until) + ")) GROUP BY column, reason, effect, instrument ORDER BY column, reason, effect, instrument"
+		"argMin(p.3, (k_time, p.3)) AS example FROM (SELECT r_instrument_id, k_time, arrayJoin(arrayFilter(p -> p.1 != '', [" +
+		strings.Join(entries, ", ") + "])) AS p FROM (" + s.rows(archive, from, until) + ") WHERE flawed) GROUP BY column, reason, effect, instrument_id ORDER BY column, reason, effect, instrument_id"
 }
 
 func (t target) stored(database string, from, until time.Time) string {

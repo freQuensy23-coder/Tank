@@ -111,7 +111,13 @@ def flow(row, version):
 def liquidations(rows):
     seen, found = {}, []
     for version, row in rows:
-        same = (row["instrument_id"], moment(row["ts"]), row["side"], rounded(row["price"]), rounded(row["qty_native"]))
+        same = (
+            row["instrument_id"],
+            moment(row["ts"]),
+            row["side"],
+            rounded(row["price"]),
+            rounded(row["qty_native"]),
+        )
         seen[same] = seen.get(same, 0) + 1
         found.append(
             {
@@ -241,7 +247,11 @@ def liquidation_records():
 
     start = datetime(2026, 10, 21, 9, 54, 50, 123000, tzinfo=UTC)
     stamp = int(start.timestamp() * 1000)
-    binance = {"instrument_id": "binance:perp_linear:ONDOUSDT", "venue": "binance", "market_type": "perp_linear"}
+    binance = {
+        "instrument_id": "binance:perp_linear:ONDOUSDT",
+        "venue": "binance",
+        "market_type": "perp_linear",
+    }
     bybit = {"instrument_id": "bybit:perp_linear:ONDOUSDT", "venue": "bybit", "market_type": "perp_linear"}
     okx = {"instrument_id": "okx:perp_linear:ONDO-USDT-SWAP", "venue": "okx", "market_type": "perp_linear"}
     shared = {"token_id": "ondo:ONDO", "quote_asset": "USDT", "quote_usd_rate": "0.99987"}
@@ -267,10 +277,33 @@ def liquidation_records():
 def number_texts():
     chance = random.Random("cutover-ch")
     texts = [
-        "0", "-0", "0.0", "0E-18", "0E+3", "1.50", "+1", ".5", "5.", "1E-7", "1E+3", "-2.5E-18", "1e18", "1E-400", "0E-400",
-        "0.0000000000000000005", "0.0000000000000000015", "0.0000000000000000025", "-0.0000000000000000015",
-        "0.00000000000000000050000000000001", "0.9999999999999999995", "9.9999999999999999994999", "123456789012345678E-30",
-        "580.606481535000000000000000", "1234567890123456789012345678901234567890.123456789", "-1E-19", "-6E-19",
+        "0",
+        "-0",
+        "0.0",
+        "0E-18",
+        "0E+3",
+        "1.50",
+        "+1",
+        ".5",
+        "5.",
+        "1E-7",
+        "1E+3",
+        "-2.5E-18",
+        "1e18",
+        "1E-400",
+        "0E-400",
+        "0.0000000000000000005",
+        "0.0000000000000000015",
+        "0.0000000000000000025",
+        "-0.0000000000000000015",
+        "0.00000000000000000050000000000001",
+        "0.9999999999999999995",
+        "9.9999999999999999994999",
+        "123456789012345678E-30",
+        "580.606481535000000000000000",
+        "1234567890123456789012345678901234567890.123456789",
+        "-1E-19",
+        "-6E-19",
     ]
     for _ in range(400):
         digits = "".join(chance.choice("0123456789") for _ in range(chance.randint(1, 40)))
@@ -299,4 +332,9 @@ def cases():
     for collection, captured in sorted(grouped.items()):
         yield ROWS, collection, rows, [collection, [c["row"] for c in captured], [c["key"] for c in captured]]
     records = liquidation_records()
-    yield ROWS, "mkt.liq_obs", rows, ["mkt.liq_obs", records, [f"liquidation:{n}" for n in range(len(records))]]
+    yield (
+        ROWS,
+        "mkt.liq_obs",
+        rows,
+        ["mkt.liq_obs", records, [f"liquidation:{n}" for n in range(len(records))]],
+    )
