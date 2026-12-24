@@ -139,3 +139,22 @@ func TestPostsAndMergesAtOnceLoseNoInput(t *testing.T) {
 	same(t, len(strings.Split(w.waiting(target), " | ")), 13)
 	same(t, w.list(`SELECT count(*)::text FROM tank.agent_messages`, nil), 13)
 }
+
+func TestANewsItemLeftUnfinishedByAMergeGoesToTheSurvivor(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.event("E", "F")
+	w.item("A")
+	absorbed := w.postItem(s, contracts.Address{EventID: "E"}, "A", contracts.ItemAdded).SessionID
+	w.onRun(func(_ context.Context, turn contracts.Turn) (string, error) {
+		if turn.Session.SessionID == absorbed && len(w.ran()) == 1 {
+			w.tx(func(ctx context.Context, tx store.Tx) error { return s.merge(ctx, tx, "F", "E") })
+		}
+		return "", nil
+	})
+	w.settle(s)
+	same(t, w.itemState("A"), "NEW - -")
+	same(t, w.read(absorbed)+w.waiting(absorbed), "item:A")
+	same(t, w.session(absorbed).RemindersSent, 0)
+	same(t, len(w.ran()), 2)
+}

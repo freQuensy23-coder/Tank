@@ -68,9 +68,14 @@ func (s *Service) remind(ctx context.Context, tx store.Tx, session *rows.Session
 	for _, item := range items {
 		check.unfinished = append(check.unfinished, item.ItemID)
 	}
-	if check.unassessed, err = unassessed(ctx, tx, *session); err != nil {
+	event, err := eventOf(ctx, tx, *session)
+	if err != nil {
 		return err
 	}
+	if event != nil && event.MergedInto != nil {
+		return s.routeAgain(ctx, tx, check.unfinished)
+	}
+	check.unassessed = event != nil && event.Class == nil && event.Lifecycle == rows.LifecycleOpen
 	decided := check.decide()
 	for _, reminder := range decided.reminders {
 		if err := s.addReminder(ctx, tx, session, reminder); err != nil {
@@ -101,13 +106,9 @@ func (s *Service) addReminder(ctx context.Context, tx store.Tx, session *rows.Se
 	return nil
 }
 
-func unassessed(ctx context.Context, tx store.Tx, session rows.Session) (bool, error) {
+func eventOf(ctx context.Context, tx store.Tx, session rows.Session) (*rows.Event, error) {
 	if session.EventID == nil {
-		return false, nil
+		return nil, nil
 	}
-	event, err := eventsdb.Get(ctx, tx, *session.EventID)
-	if err != nil || event == nil {
-		return false, err
-	}
-	return event.Class == nil && event.Lifecycle == rows.LifecycleOpen, nil
+	return eventsdb.Get(ctx, tx, *session.EventID)
 }

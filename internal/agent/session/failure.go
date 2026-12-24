@@ -198,13 +198,17 @@ func (s *Service) release(ctx context.Context, tx store.Tx, sessionID string) ([
 			items = append(items, inputs[i].items()...)
 		}
 	}
+	return inputs, s.routeAgain(ctx, tx, items)
+}
+
+func (s *Service) routeAgain(ctx context.Context, tx store.Tx, items []string) error {
 	if len(items) == 0 {
-		return inputs, nil
+		return nil
 	}
 	if err := newsdb.BackToNew(ctx, tx, items, s.Clock.Now()); err != nil {
-		return nil, err
+		return err
 	}
-	return inputs, s.OpsCards.Items(ctx, tx, items...)
+	return s.OpsCards.Items(ctx, tx, items...)
 }
 
 func (s *Service) failItems(ctx context.Context, tx store.Tx, sessionID string, active input) error {
