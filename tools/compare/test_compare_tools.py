@@ -3,6 +3,7 @@ import importlib
 import json
 import math
 import sys
+import types
 from decimal import Decimal
 from pathlib import Path
 
@@ -288,3 +289,17 @@ def test_a_decision_is_compared_without_versions():
         "action": "WAIT",
         "conditions": [{"cond_id": "a"}],
     }
+
+
+def test_a_call_names_the_version_of_the_card_that_opened_it():
+    row = {name: name for name in ("call_id", "event_id", "token_id", "opened_at")}
+    row |= {"opened_by_alert": "a", "opened_by_version": 1, "entry_ref_price": "2", "invalidation_price": "1"}
+    assert python_result.call(row)["card_version"] == 1
+
+
+def test_a_slow_machine_does_not_move_a_watch_to_the_next_minute():
+    module = types.SimpleNamespace(EVAL_CONDITIONS_BUDGET_S=15, EVAL_CONDITION_BUDGET_S=8)
+    python_world.patient(module)
+    assert (module.EVAL_CONDITIONS_BUDGET_S, module.EVAL_CONDITION_BUDGET_S) == (3600, 3600)
+    with pytest.raises(AttributeError):
+        python_world.patient(types.SimpleNamespace())

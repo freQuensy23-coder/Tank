@@ -30,6 +30,7 @@ ALERTS, OPS = "-1001", "-1002"
 TOKEN = "1:compare"
 MINUTE, HOUR = timedelta(minutes=1), timedelta(hours=1)
 TICK = 14
+WHOLE_READ_S = 3600
 
 
 class Clock:
@@ -131,6 +132,13 @@ def recorded(engine, kept):
     return engine
 
 
+def patient(module):
+    for name in ("EVAL_CONDITIONS_BUDGET_S", "EVAL_CONDITION_BUDGET_S"):
+        if not hasattr(module, name):
+            raise AttributeError(name)
+        setattr(module, name, WHOLE_READ_S)
+
+
 class World:
     def __init__(self, case, clock, repo, folder):
         import httpx
@@ -158,6 +166,7 @@ class World:
         self.sessions.request = self.transport.openma
         self.sessions.start_stream = lambda session: None
         self.delivery = DeliveryService(repo, self.settings, http=self.http)
+        patient(importlib.import_module("tank.scheduler"))
         self.scheduler = Scheduler(repo, self.settings, market, self.truth)
         self.scheduler.launch = lambda name, operation: None
         self.sources = SourceService(repo, self.settings, http=self.http)
@@ -226,8 +235,9 @@ class World:
         }
         await self.sources.ingest(source, row)
         stored = await self.repo.get("ingest.source_items", key)
-        if stored.get("author_organization"):
-            entry["meta"]["author_organization"] = stored["author_organization"]
+        for name in ("author_organization", "author_role", "original_author_role"):
+            if stored.get(name):
+                entry["meta"][name] = stored[name]
 
     async def message(self, payload):
         session = await self.repo.get("ops.agent_sessions", SESSION)

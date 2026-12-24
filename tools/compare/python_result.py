@@ -143,12 +143,12 @@ def milestones(jobs, moment):
     return rows
 
 
-def call(row, versions):
+def call(row):
     return {
         "call_id": row["call_id"],
         "event": row["event_id"],
         "token_id": row["token_id"],
-        "card_version": versions[row["opened_by_alert"]],
+        "card_version": row["opened_by_version"],
         "opened_at": row["opened_at"],
         "entry_price": row["entry_ref_price"],
         "invalidation_price": row["invalidation_price"],
@@ -191,7 +191,6 @@ async def collect(world, calls):
         return await world.repo.list(name, limit=100000)
 
     jobs, cards = await rows("ops.jobs"), await rows("out.alerts")
-    versions = {row["alert_id"]: row["version"] for row in cards}
     return {
         "truths": [truth(row) for row in await rows("ana.market_truth")],
         "decisions": [decision(row) for row in await rows("ana.decisions")]
@@ -200,6 +199,6 @@ async def collect(world, calls):
         "tool_results": tool_results(calls),
         "watches": [condition(row) for row in await rows("ana.watch_conditions")]
         + milestones(jobs, lambda text: iso(parse_time(text))),
-        "calls": [call(row, versions) for row in await rows("ana.calls")],
+        "calls": [call(row) for row in await rows("ana.calls")],
         "ops_cards": await ops_cards(world.repo),
     }
