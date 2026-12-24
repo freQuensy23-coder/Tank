@@ -15,8 +15,12 @@ var ErrLockNotHeld = errors.New("writer lock not held: rows kept in memory")
 func (s *Service) canWrite() bool { return s.opt.CanWrite == nil || s.opt.CanWrite() }
 
 func (s *Service) flush(ctx context.Context) error {
-	s.flushMu.Lock()
-	defer s.flushMu.Unlock()
+	select {
+	case s.flushing <- struct{}{}:
+		defer func() { <-s.flushing }()
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 	if !s.canWrite() {
 		s.flushFailed(ErrLockNotHeld.Error())
 		return ErrLockNotHeld
@@ -29,6 +33,20 @@ func (s *Service) flush(ctx context.Context) error {
 	s.flushErr.Store(nil)
 	s.lastFlush.Store(s.clock.Now().UnixNano())
 	return nil
+}
+
+func (s *Service) flushLoop(ctx context.Context) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-s.flushDue:
+		}
+		_ = s.guarded("capture step panicked", func() error {
+			_ = s.flush(ctx)
+			return nil
+		})
+	}
 }
 
 func (s *Service) flushFailed(reason string) { s.flushErr.Store(&reason) }

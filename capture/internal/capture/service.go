@@ -63,7 +63,8 @@ type Service struct {
 	fxCache      map[string]quoteRate
 	history      map[[2]string]time.Time
 
-	flushMu   sync.Mutex
+	flushing  chan struct{}
+	flushDue  chan struct{}
 	lastFlush atomic.Int64
 	flushErr  atomic.Pointer[string]
 }
@@ -85,6 +86,7 @@ func New(opt Options, series Series, orders Orders, writer Writer, venues Venues
 	s := &Service{
 		opt: opt, series: series, orders: orders, writer: writer, venues: venues, dial: dial, clock: clk, log: opt.Log,
 		fx: normalize.NewFX(), marks: stream.NewWatermarks(),
+		flushing: make(chan struct{}, 1), flushDue: make(chan struct{}, 1),
 		wake: make(chan struct{}, 1), slots: make(chan struct{}, RepairSlots), repairGate: make(chan struct{}, repairParallel),
 		hotSince: map[string]time.Time{}, groups: map[string]*group{}, members: map[string]*memberState{},
 		depth: map[string]*memberState{}, metadata: map[string]map[string]any{},
@@ -162,6 +164,7 @@ func (s *Service) Run(ctx context.Context) error {
 		s.startupRepairs(ctx, targets, maxTime(started, s.clock.Now()))
 	})
 	s.loop(time.Second, s.tick)
+	s.spawn(s.flushLoop)
 	s.loop(rawFlushEvery, s.flushRaw)
 	s.loop(sweepEvery, s.sweep)
 	s.loop(targetsEvery, func(context.Context) { s.Wake() })
@@ -205,7 +208,10 @@ func (s *Service) tick(ctx context.Context) {
 	for _, check := range s.seal.Tick(s.clock.Now()) {
 		s.spawn(func(ctx context.Context) { s.headCheck(ctx, check) })
 	}
-	_ = s.flush(ctx)
+	select {
+	case s.flushDue <- struct{}{}:
+	default:
+	}
 }
 
 func lockOf(mu *sync.Mutex, locks map[string]*sync.Mutex, iid string) func() {

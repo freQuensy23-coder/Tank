@@ -64,3 +64,43 @@ func TestAFailedFlushShowsItsClassOnly(t *testing.T) {
 		t.Fatalf("%+v", status)
 	}
 }
+
+type frozenWriter struct {
+	*memStore
+	entered chan struct{}
+}
+
+func (f *frozenWriter) Flush(ctx context.Context) error {
+	select {
+	case f.entered <- struct{}{}:
+	default:
+	}
+	<-ctx.Done()
+	return ctx.Err()
+}
+
+func TestAFrozenFlushStopsNeitherTheTicksNorACallerWithADeadline(t *testing.T) {
+	r := newRESTRig(t, "coinbase")
+	frozen := &frozenWriter{memStore: r.mem, entered: make(chan struct{}, 1)}
+	r.s.writer = frozen
+	ctx, cancel := context.WithCancel(context.Background())
+	t.Cleanup(cancel)
+	go func() { _ = r.s.flush(ctx) }()
+	<-frozen.entered
+	ended := make(chan error, 1)
+	go func() {
+		r.s.tick(ctx)
+		r.s.tick(ctx)
+		limited, stop := context.WithTimeout(ctx, 20*time.Millisecond)
+		defer stop()
+		ended <- r.s.flush(limited)
+	}()
+	select {
+	case err := <-ended:
+		if !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatal(err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("a frozen flush holds the seconds of the capture")
+	}
+}
