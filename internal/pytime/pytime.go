@@ -19,10 +19,6 @@ type Clock interface {
 	Now() time.Time
 }
 
-type Wall struct{}
-
-func (Wall) Now() time.Time { return time.Now().UTC().Truncate(time.Microsecond) }
-
 type Fixed struct{ T time.Time }
 
 func (f *Fixed) Now() time.Time { return f.T }
