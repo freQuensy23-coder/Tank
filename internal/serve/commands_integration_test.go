@@ -199,8 +199,8 @@ func TestTheOldDatabaseIsConvertedByCommands(t *testing.T) {
 		t.Errorf("verify without the candles: %d %s", code, text)
 	}
 	w.told(0, append([]string{"cutover", "back"}, chats...)...)
-	if text, code := w.output("cutover", "ch", "--revert"); code > 1 || strings.Contains(text, "panic") {
-		t.Errorf("revert: %d %s", code, text)
+	if restored, _ := w.told(0, "cutover", "ch", "--revert")["restored"].([]any); len(restored) != 7 {
+		t.Errorf("revert: %v", restored)
 	}
 
 	empty := filepath.Join(w.folder, "export")

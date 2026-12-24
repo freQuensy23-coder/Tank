@@ -43,7 +43,8 @@ covers a lost notification. Capture claims an order (`RUNNING`), loads it and re
 `COMPLETE`, `PARTIAL` or `FAILED`, each only while the anchor is still the one it loaded. An
 order left `RUNNING` by a dead process is loaded again.
 
-`tank db migrate` creates the tables of both databases. The service refuses to start when the
+`tank db script` prints the PostgreSQL migrations and `tank db clickhouse` creates the ClickHouse
+tables; the deployment runs both. The service refuses to start when the
 PostgreSQL migrations or the ClickHouse tables are not the ones it was built for, or without
 `TANK_CLICKHOUSE_URL`.
 
