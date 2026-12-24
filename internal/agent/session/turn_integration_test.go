@@ -103,6 +103,23 @@ func TestTheNoticeOfAReplacedSandboxComesBeforeTheText(t *testing.T) {
 	same(t, *content.Text, ReplacedNotice+"\n\nquestion 1")
 }
 
+func TestAResumedTurnIsToldAboutAReplacedSandbox(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.event("E")
+	w.mustPost(s, fired("E", "1"))
+	w.onRun(failing("overloaded"))
+	w.settle(s)
+	w.replaced = true
+	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", nil })
+	w.clock.Advance(time.Minute)
+	w.settle(s)
+	turns := w.ran()
+	same(t, len(turns), 2)
+	same(t, turns[0].Notice, "")
+	same(t, turns[1].Notice, ReplacedNotice)
+}
+
 func TestTheOrderOfWork(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()

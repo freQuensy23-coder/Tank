@@ -28,6 +28,7 @@ type Turn struct {
 	ItemID  string
 	Prompt  PromptBundle
 	Box     Box
+	Notice  string
 }
 
 type TurnFailure struct {

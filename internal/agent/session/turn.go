@@ -47,9 +47,13 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 		return err
 	}
 	j.attempts = session.TurnAttempts
-	text, err := s.run(ctx, contracts.Turn{
+	given := contracts.Turn{
 		Session: *session, Input: active.row, Kind: active.trigger(), ItemID: active.lastItem(), Prompt: prompt, Box: box,
-	})
+	}
+	if started && box.Replaced() {
+		given.Notice = ReplacedNotice
+	}
+	text, err := s.run(ctx, given)
 	if err != nil {
 		return err
 	}

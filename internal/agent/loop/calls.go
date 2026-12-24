@@ -126,7 +126,18 @@ func (t *turn) builtin(ctx context.Context, tool contracts.BuiltinTool, call *sc
 	if ctx.Err() != nil {
 		return "", ctx.Err()
 	}
+	result.Text = t.noticed(result.Text)
 	return result.Text, t.record(ctx, call, result)
+}
+
+func (t *turn) noticed(text string) string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.given.Notice != "" {
+		text = t.given.Notice + "\n\n" + text
+		t.given.Notice = ""
+	}
+	return text
 }
 
 func (t *turn) attempt(
@@ -147,7 +158,7 @@ func (t *turn) attempt(
 }
 
 func (t *turn) interrupted(ctx context.Context, call *schema.FunctionToolCall) error {
-	return t.record(ctx, call, contracts.ToolResult{Status: rows.ToolError, Text: interruptedText})
+	return t.record(ctx, call, contracts.ToolResult{Status: rows.ToolError, Text: t.noticed(interruptedText)})
 }
 
 func (t *turn) record(ctx context.Context, call *schema.FunctionToolCall, r contracts.ToolResult) error {

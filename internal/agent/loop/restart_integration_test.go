@@ -205,6 +205,21 @@ func dieInATurn(t *testing.T, url, point string) {
 	halt(testkit.Context(t))
 }
 
+func TestTheFirstCommandTellsAboutAReplacedSandbox(t *testing.T) {
+	w := newWorld(t, inOrder(
+		complete(calls("c1", "save", `{"name":"a"}`), calls("c2", "bash", `{"command":"x"}`)),
+		complete(calls("c3", "bash", `{"command":"x"}`)), complete(says("m", "done"))))
+	given := w.turn(w.input("q"))
+	given.Notice = "replaced"
+	got, err := w.runner().Run(testkit.Context(t), given)
+	must(t, err)
+	same(t, "answer", got, "done")
+	same(t, "first command", w.result("c2").Text, "replaced\n\nran x")
+	same(t, "second command", w.result("c3").Text, "ran x")
+	same(t, "shown to the model", strings.Contains(w.wire.requests()[1].output("c2"), `replaced\n\nran x`), true)
+	same(t, "other tool", strings.Contains(w.result("c1").Text, "replaced"), false)
+}
+
 func TestUnansweredCallsOfAnOlderTurnAreClosed(t *testing.T) {
 	w := newWorld(t, inOrder(complete(says("m2", "done"))))
 	w.input("first")
