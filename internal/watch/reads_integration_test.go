@@ -228,6 +228,20 @@ func TestSlowReadsOfPastWindowsAreKeptUntilTheConditionIsDecided(t *testing.T) {
 	}
 }
 
+func TestAReadThatEndsJustBeforeTheWaitIsNotWaitedFor(t *testing.T) {
+	f := newFixture(t, always(price("9")))
+	rest := f.checker.order([]rows.Watch{metric("w", "T", below10)})
+	key, _ := rest[0].newestRead(hour)
+	done := make(chan struct{})
+	close(done)
+	b := batch{begun: map[truthKey]begunRead{key: {marketRead: &marketRead{done: done}, until: time.Hour}}, ends: time.Hour}
+	ctx, cancel := context.WithTimeout(testkit.Context(t), 10*time.Second)
+	defer cancel()
+	watchtest.Must(t, f.checker.waitForAny(ctx, &b, rest, hour))
+	b.begun = map[truthKey]begunRead{}
+	watchtest.Must(t, f.checker.waitForAny(ctx, &b, rest, hour))
+}
+
 func TestABatchOverItsBudgetContinuesWithTheOldestNextMinute(t *testing.T) {
 	f := newFixture(t, nil)
 	f.truth.Answer = func(context.Context, watchtest.Read) (record.Record, error) {
