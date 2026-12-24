@@ -19,10 +19,19 @@ const (
 )
 
 func TestParity_ModelContext_arguments(t *testing.T) {
+	argumentsAsInPython(t, "arguments.jsonl.gz")
+}
+
+func TestParity_ModelContext_damagedArguments(t *testing.T) {
+	argumentsAsInPython(t, "attack.jsonl.gz")
+}
+
+func argumentsAsInPython(t *testing.T, vectors string) {
+	t.Helper()
 	c, s := contract(t), world(t)
 	exec(t, s, `INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, content)
 VALUES ($1, 1, 'INPUT', 'item:' || $2::text || ':2', '{}')`, session, ninth)
-	golden.Run(t, "testdata/golden/arguments.jsonl.gz", map[string]func(golden.Case) (any, error){
+	golden.Run(t, "testdata/golden/"+vectors, map[string]func(golden.Case) (any, error){
 		"arguments": func(v golden.Case) (any, error) {
 			args, err := golden.Args(v)
 			if err != nil {

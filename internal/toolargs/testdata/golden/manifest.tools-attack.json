@@ -1,0 +1,13 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "attack.jsonl.gz": {
+      "cases": 5191,
+      "sha256": "8bdd01876fb51cc32464cbab42ea0c4d08a7aede9dcffb9b374f92ed1286f587"
+    }
+  }
+}
