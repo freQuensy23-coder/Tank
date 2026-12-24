@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"net"
 	"net/http"
@@ -721,6 +722,14 @@ func (s *storm) rest(when string) {
 	}
 	s.check(when)
 	s.t.Logf("%s: %s", when, s.summary())
+	s.lock.Lock()
+	failed := maps.Clone(s.refusals)
+	s.lock.Unlock()
+	for text, n := range failed {
+		if !strings.Contains(text, `"VALIDATION"`) {
+			s.t.Logf("%s: %d tool calls failed: %s", when, n, text)
+		}
+	}
 	s.t.Logf("%s: %s; items %s; telegram %s; reasons %s; sessions %s", when, s.tables(),
 		s.read(`SELECT string_agg(k || '=' || n, ' ' ORDER BY k) FROM (SELECT status || ' ' || coalesce(left(outcome, 18), '') AS k, count(*) AS n FROM items GROUP BY 1) x`),
 		s.read(`SELECT string_agg(k || '=' || n, ' ' ORDER BY k) FROM (SELECT kind || ' ' || status AS k, count(*) AS n FROM telegram_messages GROUP BY 1) x`),
