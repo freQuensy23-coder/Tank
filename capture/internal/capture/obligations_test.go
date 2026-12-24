@@ -218,6 +218,33 @@ func TestUnreadableVenueStillEndsTheOrder(t *testing.T) {
 	}
 }
 
+type unreadableCandles struct {
+	Series
+	instrument string
+}
+
+func (u unreadableCandles) Klines(ctx context.Context, instrument string, start, end time.Time) ([]marketdata.Kline, error) {
+	if instrument == u.instrument {
+		return nil, errors.New("connection reset by peer")
+	}
+	return u.Series.Klines(ctx, instrument, start, end)
+}
+
+func TestAnOrderWithoutTheCandlesOfABenchmarkIsNotComplete(t *testing.T) {
+	r := newRESTRig(t, "coinbase")
+	bitcoin := &venue.Instrument{ID: "coinbase:spot:BTC-USD", TokenID: "bitcoin:BTC", Venue: "coinbase", MarketType: "SPOT", Symbol: "BTC-USD", QuoteAsset: "USD", Active: true}
+	r.s.opt.Instruments[bitcoin.ID], r.s.opt.Order = bitcoin, append(r.s.opt.Order, bitcoin.ID)
+	r.s.opt.Tokens = map[string]map[string]any{bitcoin.TokenID: {"symbol": "BTC"}}
+	r.s.series = unreadableCandles{r.s.series, bitcoin.ID}
+	anchor := r.base.Add(30 * time.Minute)
+	r.history(anchor)
+	r.candles(anchor.Add(-25*time.Hour), anchor.Add(time.Hour))
+	r.order("EVT-1", anchor)
+	if done := r.obligations(); len(done) != 1 || done[0].status != rows.BackfillPartial || done[0].reason != windowsExcluded {
+		t.Fatalf("the candles of BTC were not read, but the order is recorded as %+v", done)
+	}
+}
+
 func TestExpiredOrdersAreLoadedAfterEveryActiveOne(t *testing.T) {
 	r := newRESTRig(t, "coinbase")
 	anchor := r.base.Add(30 * time.Minute)

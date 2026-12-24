@@ -107,6 +107,7 @@ func (s *Service) backfillBenchmarkKlines(ctx context.Context, anchor time.Time)
 			if ctx.Err() == nil {
 				s.warn("benchmark candles not loaded", err, "instrument", best.ID)
 			}
+			complete = false
 			continue
 		}
 		complete = complete && loaded
