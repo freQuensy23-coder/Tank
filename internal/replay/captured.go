@@ -102,7 +102,7 @@ func (r *run) repeat(ctx context.Context, session string, known identities, c *c
 	answer, err := r.services.Dispatcher.Dispatch(ctx, asked, func(
 		ctx context.Context, tx store.Tx, answer contracts.ToolResult,
 	) error {
-		return appendResult(ctx, tx, asked, answer, r.world.Clock.Now())
+		return AppendResult(ctx, tx, asked, answer, r.world.Clock.Now())
 	})
 	whole := r.tools.answer()
 	r.tools.running(nil)
@@ -134,7 +134,7 @@ func (r *run) incoming(c *call, arguments record.Record) (itemID string, kind co
 	return itemID, kind
 }
 
-func appendResult(
+func AppendResult(
 	ctx context.Context, tx store.Tx, asked contracts.ToolCall, answer contracts.ToolResult, now time.Time,
 ) error {
 	content, err := json.Marshal(rows.ToolResultContent{Text: answer.Text, Reason: answer.Reason, Images: answer.Images})

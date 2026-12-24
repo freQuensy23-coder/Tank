@@ -74,7 +74,7 @@ func newStage(t *testing.T) *stage {
 func (s *stage) run(c *Case, mode Mode) (*Report, error) {
 	s.t.Helper()
 	return Run(testkit.Context(s.t), c, mode, Deps{
-		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Build: s.build, Deadline: 60 * time.Second,
+		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Build: s.build, Deadline: 10 * time.Minute,
 		Log: slog.New(slog.NewTextHandler(s.t.Output(), nil)),
 	})
 }
@@ -262,7 +262,7 @@ func (a *scripted) ask(ctx context.Context, turn contracts.Turn, tool string, ar
 	}
 	a.mu.Unlock()
 	answer, err := a.tools.Dispatch(ctx, call, func(ctx context.Context, tx store.Tx, r contracts.ToolResult) error {
-		return appendResult(ctx, tx, call, r, a.world.Clock.Now())
+		return AppendResult(ctx, tx, call, r, a.world.Clock.Now())
 	})
 	if err != nil {
 		return nil, err

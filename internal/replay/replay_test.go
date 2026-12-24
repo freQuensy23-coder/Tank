@@ -549,6 +549,16 @@ func TestAShorterListStillTeachesItsIdentities(t *testing.T) {
 	same(t, known.apply([]any{"CLM-A", "CLM-B", "CLM-C"}), []any{"CLM-1", "CLM-B", "CLM-3"})
 }
 
+func TestRowsInAnotherOrderArePairedByTheIdentitiesTheyShare(t *testing.T) {
+	known := newIdentities(map[string]string{"EVT-A": "EVT-1", "EVT-B": "EVT-2"})
+	row := func(event, chain string) any { return record.Record{"event_id": event, "edge_id": chain} }
+	must(t, known.learn([]any{row("EVT-A", "EDG-A"), row("EVT-B", "EDG-B")}, []any{row("EVT-2", "EDG-2"), row("EVT-1", "EDG-1")}))
+	same(t, known.apply([]any{"EDG-A", "EDG-B"}), []any{"EDG-1", "EDG-2"})
+	must(t, known.learn([]any{row("EVT-C", "EDG-C"), row("EVT-B", "EDG-B")}, []any{row("EVT-2", "EDG-2"), row("EVT-3", "EDG-3")}))
+	same(t, known.apply([]any{"EVT-C", "EDG-C"}), []any{"EVT-3", "EDG-3"})
+	refused(t, known.learn([]any{row("EVT-A", "EDG-A")}, []any{row("EVT-9", "EDG-1")}), conflictingIdentities)
+}
+
 func TestTheOrderOfAnIdentityListNeverConflictsWithANamedIdentity(t *testing.T) {
 	known := newIdentities(nil)
 	must(t, known.learn(record.Record{"reading_ids": []any{"OBS-B", "OBS-A"}}, record.Record{"reading_ids": []any{"OBS-1", "OBS-2"}}))

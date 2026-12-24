@@ -75,8 +75,8 @@ func (ids identities) pair(key string, captured, fresh any) error {
 		if !ok {
 			return nil
 		}
-		for i := range min(len(old), len(current)) {
-			if err := ids.pair(key, old[i], current[i]); err != nil {
+		for i, at := range ids.partners(key, old, current) {
+			if err := ids.pair(key, old[i], current[at]); err != nil {
 				return err
 			}
 		}
@@ -94,4 +94,45 @@ func (ids identities) pair(key string, captured, fresh any) error {
 		}
 	}
 	return nil
+}
+
+func (ids identities) partners(key string, old, fresh []any) []int {
+	taken := make(map[string]string, len(ids.named))
+	for captured, current := range ids.named {
+		taken[current] = captured
+	}
+	found, used := make([]int, min(len(old), len(fresh))), make([]bool, len(fresh))
+	for i := range found {
+		found[i] = i
+		for step := range fresh {
+			at := (i + step) % len(fresh)
+			if !used[at] && ids.agrees(taken, key, old[i], fresh[at]) {
+				found[i] = at
+				break
+			}
+		}
+		used[found[i]] = true
+	}
+	return found
+}
+
+func (ids identities) agrees(taken map[string]string, key string, captured, fresh any) bool {
+	switch old := captured.(type) {
+	case string:
+		current, ok := fresh.(string)
+		if !ok || !strings.HasSuffix(key, "_id") || !result.IsGeneratedID(key, old) || !result.IsGeneratedID(key, current) {
+			return true
+		}
+		known, seen := ids.named[old]
+		owner, given := taken[current]
+		return (!seen || known == current) && (!given || owner == old)
+	case record.Record:
+		current, _ := fresh.(record.Record)
+		for name, entry := range old {
+			if shown, both := current[name]; both && !ids.agrees(taken, name, entry, shown) {
+				return false
+			}
+		}
+	}
+	return true
 }
