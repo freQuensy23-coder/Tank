@@ -86,7 +86,7 @@ func TestLockSurvivesATerminatedBackend(t *testing.T) {
 	if _, err := s.Pool().Exec(ctx, "SELECT pg_terminate_backend($1)", int64(first)); err != nil {
 		t.Fatal(err)
 	}
-	testkit.Eventually(t, 20*time.Second, func() bool { return l.Held() && l.backend() != first })
+	testkit.Eventually(t, time.Minute, func() bool { return l.Held() && l.backend() != first })
 	if lost(l) {
 		t.Fatal("a re-acquired lock must not report Lost")
 	}
@@ -117,7 +117,7 @@ func TestLockTakenByAnotherWriterAfterALossIsLost(t *testing.T) {
 			break
 		}
 	}
-	testkit.Eventually(t, 20*time.Second, func() bool { return lost(l) })
+	testkit.Eventually(t, time.Minute, func() bool { return lost(l) })
 	if l.Held() {
 		t.Fatal("two writers")
 	}

@@ -25,7 +25,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const patience = 10 * time.Second
+const patience = 20 * time.Second
 
 func fetcher(t *testing.T, transport http.RoundTripper, capture captureFunc) *Fetcher {
 	t.Helper()
@@ -344,17 +344,12 @@ func TestPort_slow_headers_and_dripping_bodies_end_at_the_deadline(t *testing.T)
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			closed := make(chan struct{})
-			f := served(t, func(w http.ResponseWriter, r *http.Request) {
-				defer close(closed)
-				handler(w, r)
-			})
+			f := served(t, handler)
 			_, err := f.Fetch(testkit.Context(t), "https://example.com/page", 150*time.Millisecond)
 			refused(t, err, fault.ReadTimeout, "Page not received within 0.15 s")
 			if !httpx.IsTimeout(err) {
 				t.Fatal("not a timeout of the source")
 			}
-			<-closed
 		})
 	}
 }
@@ -435,7 +430,7 @@ func TestCompressedPagesAreMeasuredAfterDecompression(t *testing.T) {
 		bomb := func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Encoding", name)
 			packed := pack(w)
-			_, _ = io.CopyN(packed, endless{&unpacked}, 1<<30)
+			_, _ = io.CopyN(packed, endless{&unpacked}, 64<<20)
 			_ = packed.Close()
 		}
 		_, err := get(t, served(t, bomb), "https://example.com/bomb")

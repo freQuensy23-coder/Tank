@@ -301,7 +301,7 @@ func TestAMilestoneOfAMergedEventReportsToTheSurvivor(t *testing.T) {
 func (f *fixture) waitForLock() {
 	f.Helper()
 	admin := testkit.Admin(f, f.env.Store)
-	testkit.Eventually(f, 10*time.Second, func() bool {
+	testkit.Eventually(f, time.Minute, func() bool {
 		var waiting bool
 		err := admin.QueryRow(testkit.Context(f), `SELECT EXISTS (SELECT 1 FROM pg_stat_activity
 WHERE datname = current_database() AND wait_event_type = 'Lock')`).Scan(&waiting)

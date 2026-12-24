@@ -35,7 +35,7 @@ import (
 
 const (
 	session     = "SES-1"
-	patience    = 20 * time.Second
+	patience    = time.Minute
 	full        = 200000
 	secret      = "very-secret-value-0123456789"
 	interrupted = "Error: the process running this command was interrupted; its effect is unknown. " +

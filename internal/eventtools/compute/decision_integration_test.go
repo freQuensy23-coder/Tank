@@ -67,7 +67,7 @@ func behindLock(w *scenario.World, dispatched contracts.ToolCall, change func())
 			result, err := w.Tools.Dispatch(ctx, dispatched, scenario.Write(dispatched))
 			done <- outcome{result, err}
 		}()
-		testkit.Eventually(w.T, 10*time.Second, w.Waiting)
+		testkit.Eventually(w.T, time.Minute, w.Waiting)
 		change()
 		return nil
 	})

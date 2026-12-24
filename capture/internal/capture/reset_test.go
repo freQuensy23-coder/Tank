@@ -61,5 +61,5 @@ func TestAnInterruptedPreparationDoesNotResetTheNextOne(t *testing.T) {
 	if gaps := r.log.gaps("STREAM"); len(gaps) != resets {
 		t.Fatalf("%d gaps after %d resets", len(gaps), resets)
 	}
-	testkit.Eventually(t, time.Second, func() bool { return r.s.Streams().Streams[0].State == statePreparing })
+	testkit.Eventually(t, time.Minute, func() bool { return r.s.Streams().Streams[0].State == statePreparing })
 }

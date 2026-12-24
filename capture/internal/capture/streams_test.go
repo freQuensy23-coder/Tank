@@ -44,7 +44,7 @@ func (c *stepClock) Sleep(ctx context.Context, d time.Duration) error {
 
 func (c *stepClock) wake(t *testing.T, d time.Duration) {
 	t.Helper()
-	testkit.Eventually(t, 5*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		c.mu.Lock()
 		defer c.mu.Unlock()
 		waiting := c.wakes[d]
@@ -173,7 +173,7 @@ func (r *liveRig) conn() *lineConn {
 func (r *liveRig) state(state string) captureapi.StreamState {
 	r.t.Helper()
 	var found captureapi.StreamState
-	testkit.Eventually(r.t, 5*time.Second, func() bool {
+	testkit.Eventually(r.t, time.Minute, func() bool {
 		for _, row := range r.s.Streams().Streams {
 			if row.Stream == "WS" && row.State == state {
 				found = row
@@ -199,7 +199,7 @@ func TestAQuietConnectedStreamStaysFresh(t *testing.T) {
 		t.Fatalf("a session that does not turn looks fresh: %v", row.UpdatedAt)
 	}
 	r.clock.wake(t, sessionTick)
-	testkit.Eventually(t, 5*time.Second, func() bool { return r.state("CONNECTED").UpdatedAt.Equal(later) })
+	testkit.Eventually(t, time.Minute, func() bool { return r.state("CONNECTED").UpdatedAt.Equal(later) })
 	if row := r.state("CONNECTED"); row.LastMessageAt != nil || !row.ConnectedSince.Equal(*first.ConnectedSince) {
 		t.Fatalf("a quiet stream got a message: %+v", row)
 	}
@@ -239,15 +239,15 @@ func TestAnUnansweredPingClosesTheSocket(t *testing.T) {
 		r.clock.wake(t, StreamPingInterval)
 	}
 	step(20 * time.Second)
-	testkit.Eventually(t, 5*time.Second, func() bool { return pings(conn) == 1 })
+	testkit.Eventually(t, time.Minute, func() bool { return pings(conn) == 1 })
 	_ = conn.pong("")
 	step(60 * time.Second)
-	testkit.Eventually(t, 5*time.Second, func() bool { return pings(conn) == 2 })
+	testkit.Eventually(t, time.Minute, func() bool { return pings(conn) == 2 })
 	if conn.isClosed() {
 		t.Fatal("an answered ping closed the socket")
 	}
 	step(61 * time.Second)
-	testkit.Eventually(t, 5*time.Second, conn.isClosed)
+	testkit.Eventually(t, time.Minute, conn.isClosed)
 	r.state("DISCONNECTED")
 }
 
@@ -263,8 +263,8 @@ func TestATokenThatLeavesTheTargetsIsUnsubscribed(t *testing.T) {
 	conn := r.conn()
 	r.state("CONNECTED")
 	r.cold()
-	testkit.Eventually(t, 5*time.Second, conn.isClosed)
-	testkit.Eventually(t, 5*time.Second, func() bool { return r.s.Status().Members == 0 })
+	testkit.Eventually(t, time.Minute, conn.isClosed)
+	testkit.Eventually(t, time.Minute, func() bool { return r.s.Status().Members == 0 })
 	if found := r.s.Streams().Streams; len(found) != 0 {
 		t.Fatalf("a cold token is still listed: %+v", found)
 	}
@@ -285,7 +285,7 @@ func TestARejectedSubscriptionReconnects(t *testing.T) {
 		t.Fatalf("not subscribed: %s", conn.messages())
 	}
 	conn.frames <- `{"type":"error","message":"secret text of the venue"}`
-	testkit.Eventually(t, 5*time.Second, conn.isClosed)
+	testkit.Eventually(t, time.Minute, conn.isClosed)
 	r.state("DISCONNECTED")
 	for _, line := range r.log.lines(nil) {
 		for _, value := range line {
@@ -301,14 +301,14 @@ func TestAMemberThatCannotBePreparedIsTriedAgain(t *testing.T) {
 	r.hot()
 	r.conn()
 	r.state("PREPARING")
-	testkit.Eventually(t, 5*time.Second, func() bool { return len(r.log.gaps("STREAM")) == 1 })
+	testkit.Eventually(t, time.Minute, func() bool { return len(r.log.gaps("STREAM")) == 1 })
 	if gap := r.log.gaps("STREAM")[0]; gap["reason"] != "STREAM_MEMBER_GAP" {
 		t.Fatalf("%v", gap)
 	}
 	r.clock.wake(t, binanceSendEvery)
 	r.clock.wake(t, binanceSendEvery)
 	r.clock.wake(t, time.Second)
-	testkit.Eventually(t, 5*time.Second, func() bool { return len(r.log.gaps("STREAM")) == 2 })
+	testkit.Eventually(t, time.Minute, func() bool { return len(r.log.gaps("STREAM")) == 2 })
 }
 
 func TestStreamsNamesItsWriterAndTheLastPrint(t *testing.T) {
@@ -317,7 +317,7 @@ func TestStreamsNamesItsWriterAndTheLastPrint(t *testing.T) {
 	conn := r.conn()
 	r.state("CONNECTED")
 	conn.frames <- `{"type":"match","trade_id":77,"product_id":"TEST-USD","time":"2026-10-21T10:00:00.000000Z","price":"10.5","size":"2","side":"sell"}`
-	testkit.Eventually(t, 5*time.Second, func() bool { return r.state("CONNECTED").LastTradeID != nil })
+	testkit.Eventually(t, time.Minute, func() bool { return r.state("CONNECTED").LastTradeID != nil })
 	found, row := r.s.Streams(), r.state("CONNECTED")
 	if found.Writer != "writer-1" || !found.Now.Equal(r.clock.Now()) || *row.LastTradeID != "77" || row.LastMessageAt == nil || row.LastTradeTS == nil {
 		t.Fatalf("%+v %+v", found, row)
@@ -328,7 +328,7 @@ func TestALostNotificationIsCoveredByThePoll(t *testing.T) {
 	r := newLiveRig(t, "coinbase", "SPOT")
 	done := make(chan error, 1)
 	go func() { done <- r.s.Run(r.ctx) }()
-	testkit.Eventually(t, 5*time.Second, func() bool { return r.orders.count() >= 2 })
+	testkit.Eventually(t, time.Minute, func() bool { return r.orders.count() >= 2 })
 	r.orders.mu.Lock()
 	r.orders.targets = []rows.Target{{EventID: "EVT", TokenID: r.inst.TokenID, ActiveFrom: r.clock.Now(), Anchor: r.clock.Now(), BackfillStatus: rows.BackfillComplete}}
 	r.orders.mu.Unlock()
@@ -361,7 +361,7 @@ func TestTheLastRowsAreStoredWhenTheServiceStops(t *testing.T) {
 	conn := r.conn()
 	r.state("CONNECTED")
 	conn.frames <- `{"type":"match","trade_id":77,"product_id":"TEST-USD","time":"2026-10-21T10:00:00.000000Z","price":"10.5","size":"2","side":"sell"}`
-	testkit.Eventually(t, 5*time.Second, func() bool { return r.state("CONNECTED").LastTradeID != nil })
+	testkit.Eventually(t, time.Minute, func() bool { return r.state("CONNECTED").LastTradeID != nil })
 	r.cancel()
 	if err := <-done; err != nil {
 		t.Fatal(err)

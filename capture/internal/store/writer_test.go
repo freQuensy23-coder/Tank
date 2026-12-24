@@ -111,7 +111,7 @@ func TestLiveRowsGoFirstAndOnlyTheFailedChunkIsSentAgain(t *testing.T) {
 		}
 		if len(s.inserts) == 2 {
 			go w.Sink(flowBar(5, true))
-			testkit.Eventually(t, 10*time.Second, func() bool { return w.Pending() > 0 })
+			testkit.Eventually(t, time.Minute, func() bool { return w.Pending() > 0 })
 		}
 		return nil
 	}

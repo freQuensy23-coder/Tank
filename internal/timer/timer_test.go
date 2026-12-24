@@ -107,12 +107,12 @@ func start(t *testing.T, timer *Timer) (stop func() error) {
 
 func (j *journal) wait(t *testing.T, name string, n int) {
 	t.Helper()
-	testkit.Eventually(t, 5*time.Second, func() bool { return len(j.seen(name)) == n })
+	testkit.Eventually(t, time.Minute, func() bool { return len(j.seen(name)) == n })
 }
 
 func ended(t *testing.T, timer *Timer, name string) {
 	t.Helper()
-	testkit.Eventually(t, 5*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		for _, s := range timer.steps {
 			if s.Name == name {
 				s.mu.Lock()

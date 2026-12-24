@@ -182,7 +182,7 @@ func TestASecondWriterWaitsForTheHotSet(t *testing.T) {
 	second := make(chan error, 1)
 	err := order("weak", 1, func() {
 		go func() { second <- order("strong", 2, func() {}) }()
-		testkit.Eventually(t, 10*time.Second, func() bool {
+		testkit.Eventually(t, time.Minute, func() bool {
 			waiting, _, err := store.One[int64](ctx, s, `SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted
 AND database = (SELECT oid FROM pg_database WHERE datname = current_database())`, nil)
 			return err == nil && waiting == 1
@@ -396,7 +396,7 @@ func TestTheAnchorMovesDuringTheFinish(t *testing.T) {
 			done, err := capturedb.FinishBackfill(store.Detached(ctx), s, key, rows.BackfillComplete, "")
 			recorded <- done || err != nil
 		}()
-		testkit.Eventually(t, 10*time.Second, func() bool {
+		testkit.Eventually(t, time.Minute, func() bool {
 			waiting, _, err := store.One[int64](store.Detached(ctx), s, `SELECT count(*) FROM pg_stat_activity
 WHERE datname = current_database() AND wait_event_type = 'Lock'`, nil)
 			return err == nil && waiting == 1

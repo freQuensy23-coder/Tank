@@ -7,6 +7,7 @@ import (
 	"os"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/pyval"
@@ -365,24 +366,26 @@ func TestGatePriorityOrder(t *testing.T) {
 }
 
 func TestGateEnterCancelledFreesTheSlot(t *testing.T) {
-	g := NewGate(NewMemoryLedger(nil), "test")
-	g.Interval = func(string) time.Duration { return 0 }
-	hold, _ := g.Enter(context.Background(), "api.kraken.com", 0)
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
-	defer cancel()
-	if _, err := g.Enter(ctx, "api.kraken.com", 0); !errors.Is(err, context.DeadlineExceeded) {
-		t.Fatalf("enter: %v", err)
-	}
-	hold()
-	release, err := g.Enter(context.Background(), "api.kraken.com", 0)
-	if err != nil {
-		t.Fatal(err)
-	}
-	release()
-	release()
-	if h := g.host("api.kraken.com"); h.slots.active != 0 {
-		t.Fatalf("active %d after release", h.slots.active)
-	}
+	synctest.Test(t, func(t *testing.T) {
+		g := NewGate(NewMemoryLedger(nil), "test")
+		g.Interval = func(string) time.Duration { return 0 }
+		hold, _ := g.Enter(context.Background(), "api.kraken.com", 0)
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
+		defer cancel()
+		if _, err := g.Enter(ctx, "api.kraken.com", 0); !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("enter: %v", err)
+		}
+		hold()
+		release, err := g.Enter(context.Background(), "api.kraken.com", 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		release()
+		release()
+		if h := g.host("api.kraken.com"); h.slots.active != 0 {
+			t.Fatalf("active %d after release", h.slots.active)
+		}
+	})
 }
 
 func TestGateStartSpacing(t *testing.T) {
@@ -414,67 +417,71 @@ func TestGateStartSpacing(t *testing.T) {
 }
 
 func TestObserve429RetriesAfterRetryAfter(t *testing.T) {
-	for _, tc := range []struct {
-		header string
-		want   time.Duration
-	}{{"5", 5 * time.Second}, {"0", time.Second}, {"120", 60 * time.Second}, {"", 60 * time.Second}, {"soon", 60 * time.Second}} {
-		c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
-		l := NewMemoryLedger(nil)
-		g, slept := testGate(l, c)
-		header := http.Header{}
-		if tc.header != "" {
-			header.Set("Retry-After", tc.header)
-		}
-		retry, err := g.Observe(context.Background(), "api.bybit.com", 429, header)
-		if !retry || err != nil {
-			t.Fatalf("429: retry %v err %v", retry, err)
-		}
-		until, ok := l.Blocked("api.bybit.com")
-		if !ok || time.Until(until) > tc.want || time.Until(until) < tc.want-time.Second {
-			t.Fatalf("Retry-After %q: ledger block until %v", tc.header, until)
-		}
+	synctest.Test(t, func(t *testing.T) {
+		for _, tc := range []struct {
+			header string
+			want   time.Duration
+		}{{"5", 5 * time.Second}, {"0", time.Second}, {"120", 60 * time.Second}, {"", 60 * time.Second}, {"soon", 60 * time.Second}} {
+			c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+			l := NewMemoryLedger(nil)
+			g, slept := testGate(l, c)
+			header := http.Header{}
+			if tc.header != "" {
+				header.Set("Retry-After", tc.header)
+			}
+			retry, err := g.Observe(context.Background(), "api.bybit.com", 429, header)
+			if !retry || err != nil {
+				t.Fatalf("429: retry %v err %v", retry, err)
+			}
+			until, ok := l.Blocked("api.bybit.com")
+			if !ok || time.Until(until) > tc.want || time.Until(until) < tc.want-time.Second {
+				t.Fatalf("Retry-After %q: ledger block until %v", tc.header, until)
+			}
 
-		release, _ := g.Enter(context.Background(), "api.bybit.com", 0)
-		release()
-		if len(*slept) != 1 || (*slept)[0] != tc.want+Interval("api.bybit.com") {
-			t.Fatalf("Retry-After %q: slept %v, want %v", tc.header, *slept, tc.want)
+			release, _ := g.Enter(context.Background(), "api.bybit.com", 0)
+			release()
+			if len(*slept) != 1 || (*slept)[0] != tc.want+Interval("api.bybit.com") {
+				t.Fatalf("Retry-After %q: slept %v, want %v", tc.header, *slept, tc.want)
+			}
 		}
-	}
+	})
 }
 
 func TestObserve418IsNeverRetried(t *testing.T) {
-	for _, tc := range []struct {
-		header string
-		want   time.Duration
-	}{{"", 120 * time.Second}, {"300", 300 * time.Second}, {"10", 60 * time.Second}} {
-		l := NewMemoryLedger(nil)
-		g := NewGate(l, "test")
-		header := http.Header{}
-		if tc.header != "" {
-			header.Set("Retry-After", tc.header)
-		}
-		retry, err := g.Observe(context.Background(), "api.binance.com", 418, header)
-		var banned *BannedError
-		if retry || !errors.As(err, &banned) || banned.Host != "api.binance.com" {
-			t.Fatalf("418: retry %v err %v", retry, err)
-		}
-		until, ok := l.Blocked("api.binance.com")
-		if left := time.Until(until); !ok || left > tc.want || left < tc.want-time.Second {
-			t.Fatalf("Retry-After %q: blocked %v", tc.header, left)
-		}
+	synctest.Test(t, func(t *testing.T) {
+		for _, tc := range []struct {
+			header string
+			want   time.Duration
+		}{{"", 120 * time.Second}, {"300", 300 * time.Second}, {"10", 60 * time.Second}} {
+			l := NewMemoryLedger(nil)
+			g := NewGate(l, "test")
+			header := http.Header{}
+			if tc.header != "" {
+				header.Set("Retry-After", tc.header)
+			}
+			retry, err := g.Observe(context.Background(), "api.binance.com", 418, header)
+			var banned *BannedError
+			if retry || !errors.As(err, &banned) || banned.Host != "api.binance.com" {
+				t.Fatalf("418: retry %v err %v", retry, err)
+			}
+			until, ok := l.Blocked("api.binance.com")
+			if left := time.Until(until); !ok || left > tc.want || left < tc.want-time.Second {
+				t.Fatalf("Retry-After %q: blocked %v", tc.header, left)
+			}
 
-		err = g.Admit(context.Background(), "api.binance.com", "/api/v3/klines", map[string]string{"limit": "3"}, nil, 0)
-		if !errors.As(err, &banned) {
-			t.Fatalf("admitted during a ban: %v", err)
+			err = g.Admit(context.Background(), "api.binance.com", "/api/v3/klines", map[string]string{"limit": "3"}, nil, 0)
+			if !errors.As(err, &banned) {
+				t.Fatalf("admitted during a ban: %v", err)
+			}
+			other := NewGate(l, "core")
+			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)
+			err = other.Admit(ctx, "api.binance.com", "/api/v3/klines", map[string]string{"limit": "3"}, nil, 0)
+			cancel()
+			if !errors.Is(err, context.DeadlineExceeded) {
+				t.Fatalf("another process admitted during a ban: %v", err)
+			}
 		}
-		other := NewGate(l, "core")
-		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)
-		err = other.Admit(ctx, "api.binance.com", "/api/v3/klines", map[string]string{"limit": "3"}, nil, 0)
-		cancel()
-		if !errors.Is(err, context.DeadlineExceeded) {
-			t.Fatalf("another process admitted during a ban: %v", err)
-		}
-	}
+	})
 }
 
 func TestObserveUsedWeightHeader(t *testing.T) {

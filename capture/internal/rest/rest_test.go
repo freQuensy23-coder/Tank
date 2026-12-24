@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
@@ -362,45 +363,49 @@ func TestHyperliquidFundingHistoryPerSettlementHour(t *testing.T) {
 }
 
 func TestRetryOn429AndNeverOn418(t *testing.T) {
-	limited := canned{status: 429, header: http.Header{"Retry-After": []string{"1"}}, body: `{"code":-1003}`}
-	c, ex, ledger := newClient(t, limited, ok(`{"symbol":"BTCUSDT"}`))
-	started := wall.Mono()
-	body, err := c.Do(context.Background(), "GET", Binance+"/api/v3/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0)
-	if err != nil || pyval.Map(body)["symbol"] != "BTCUSDT" {
-		t.Fatalf("%v %v", body, err)
-	}
-	if len(ex.requests) != 2 || wall.Mono()-started < time.Second {
-		t.Fatalf("%d requests after %v", len(ex.requests), wall.Mono()-started)
-	}
-	if used := ledger.Used("binance.spot|60.0|3000.0", 60); used != 4 {
-		t.Fatalf("each attempt is charged: %v", used)
-	}
+	synctest.Test(t, func(t *testing.T) {
+		limited := canned{status: 429, header: http.Header{"Retry-After": []string{"1"}}, body: `{"code":-1003}`}
+		c, ex, ledger := newClient(t, limited, ok(`{"symbol":"BTCUSDT"}`))
+		started := wall.Mono()
+		body, err := c.Do(context.Background(), "GET", Binance+"/api/v3/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0)
+		if err != nil || pyval.Map(body)["symbol"] != "BTCUSDT" {
+			t.Fatalf("%v %v", body, err)
+		}
+		if len(ex.requests) != 2 || wall.Mono()-started < time.Second {
+			t.Fatalf("%d requests after %v", len(ex.requests), wall.Mono()-started)
+		}
+		if used := ledger.Used("binance.spot|60.0|3000.0", 60); used != 4 {
+			t.Fatalf("each attempt is charged: %v", used)
+		}
 
-	banned := canned{status: 418, header: http.Header{"Retry-After": []string{"600"}}, body: `{"code":-1003,"msg":"banned"}`}
-	c, ex, ledger = newClient(t, banned, ok(`{}`))
-	_, err = c.Do(context.Background(), "GET", BinanceUSDM+"/fapi/v1/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0)
-	var ban *budget.BannedError
-	if !errors.As(err, &ban) || len(ex.requests) != 1 {
-		t.Fatalf("418: %v after %d requests", err, len(ex.requests))
-	}
-	if until, blocked := ledger.Blocked("fapi.binance.com"); !blocked || until.Sub(wall.Now()) < 599*time.Second {
-		t.Fatalf("ban not shared: %v %v", until, blocked)
-	}
-	if _, err := c.Do(context.Background(), "GET", BinanceUSDM+"/fapi/v1/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0); !errors.As(err, &ban) {
-		t.Fatalf("a banned host was asked again: %v", err)
-	}
-	if len(ex.requests) != 1 {
-		t.Fatalf("%d requests during the ban", len(ex.requests))
-	}
+		banned := canned{status: 418, header: http.Header{"Retry-After": []string{"600"}}, body: `{"code":-1003,"msg":"banned"}`}
+		c, ex, ledger = newClient(t, banned, ok(`{}`))
+		_, err = c.Do(context.Background(), "GET", BinanceUSDM+"/fapi/v1/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0)
+		var ban *budget.BannedError
+		if !errors.As(err, &ban) || len(ex.requests) != 1 {
+			t.Fatalf("418: %v after %d requests", err, len(ex.requests))
+		}
+		if until, blocked := ledger.Blocked("fapi.binance.com"); !blocked || until.Sub(wall.Now()) < 599*time.Second {
+			t.Fatalf("ban not shared: %v %v", until, blocked)
+		}
+		if _, err := c.Do(context.Background(), "GET", BinanceUSDM+"/fapi/v1/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0); !errors.As(err, &ban) {
+			t.Fatalf("a banned host was asked again: %v", err)
+		}
+		if len(ex.requests) != 1 {
+			t.Fatalf("%d requests during the ban", len(ex.requests))
+		}
+	})
 }
 
 func TestRateLimitedAfterBoundedRetries(t *testing.T) {
-	limited := canned{status: 429, header: http.Header{"Retry-After": []string{"0"}}}
-	c, ex, _ := newClient(t, limited, limited, limited, limited, ok(`{}`))
-	_, err := c.Do(context.Background(), "GET", Bybit+"/v5/market/tickers", map[string]string{"category": "spot", "symbol": "BTCUSDT"}, nil, 0)
-	if err == nil || err.Error() != "api.bybit.com: rate limited after bounded retries" || len(ex.requests) != Attempts {
-		t.Fatalf("%v after %d requests", err, len(ex.requests))
-	}
+	synctest.Test(t, func(t *testing.T) {
+		limited := canned{status: 429, header: http.Header{"Retry-After": []string{"0"}}}
+		c, ex, _ := newClient(t, limited, limited, limited, limited, ok(`{}`))
+		_, err := c.Do(context.Background(), "GET", Bybit+"/v5/market/tickers", map[string]string{"category": "spot", "symbol": "BTCUSDT"}, nil, 0)
+		if err == nil || err.Error() != "api.bybit.com: rate limited after bounded retries" || len(ex.requests) != Attempts {
+			t.Fatalf("%v after %d requests", err, len(ex.requests))
+		}
+	})
 }
 
 func TestHTTPAndTransportErrors(t *testing.T) {

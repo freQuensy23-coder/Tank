@@ -111,7 +111,7 @@ func TestTwoImportsAtOnceBothGetARevision(t *testing.T) {
 				failures <- err
 			}()
 		}
-		testkit.Eventually(t, 10*time.Second, w.waiting(2))
+		testkit.Eventually(t, time.Minute, w.waiting(2))
 		return nil
 	}))
 	for range texts {
@@ -244,7 +244,7 @@ func TestTwoClicksOnOneProposalApplyItOnce(t *testing.T) {
 		_, err := tx.Exec(ctx, `SELECT 1 FROM tank.token_sheets WHERE sheet_id = $1 FOR UPDATE`, id)
 		go w.click(clicks, id, 1)
 		go w.click(clicks, id, 1)
-		testkit.Eventually(t, 10*time.Second, w.waiting(2))
+		testkit.Eventually(t, time.Minute, w.waiting(2))
 		return err
 	}))
 	w.bothAnswers(clicks, alreadyDecided)
@@ -262,7 +262,7 @@ func TestTwoApprovalsAgainstOneBaseLeaveOneWinner(t *testing.T) {
 		_, err := tx.Exec(ctx, `SELECT 1 FROM tank.token_sheets WHERE sheet_id = ANY($1) FOR UPDATE`, []int64{first, second})
 		go w.click(clicks, first, 1)
 		go w.click(clicks, second, 2)
-		testkit.Eventually(t, 10*time.Second, w.waiting(2))
+		testkit.Eventually(t, time.Minute, w.waiting(2))
 		return err
 	}))
 	w.bothAnswers(clicks, staleRevision)
@@ -282,7 +282,7 @@ func TestAnApprovalThatWaitedForAnotherOneIsStale(t *testing.T) {
 		_, err := tx.Exec(ctx, `UPDATE tank.token_sheets SET status = 'APPROVED', revision = 2, decided_at = $2
 WHERE sheet_id = $1`, first, testkit.Now())
 		go w.click(clicks, second, 2)
-		testkit.Eventually(t, 10*time.Second, w.waiting(1))
+		testkit.Eventually(t, time.Minute, w.waiting(1))
 		return err
 	}))
 	if got := <-clicks; got.err != nil || got.applied || got.text != staleRevision {

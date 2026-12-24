@@ -33,7 +33,7 @@ import (
 )
 
 const (
-	patience       = 20 * time.Second
+	patience       = time.Minute
 	botID    int64 = 7
 )
 

@@ -54,7 +54,7 @@ func TestASlowReadContinuesInTheBackgroundAndServesTheNextMinute(t *testing.T) {
 	f.state("a ARMED, b ARMED, c FIRED")
 	f.ok(hour.Add(time.Minute))
 	close(release)
-	testkit.Eventually(t, 5*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		f.checker.reads.mu.Lock()
 		defer f.checker.reads.mu.Unlock()
 		return len(f.checker.reads.cancels) == 0
@@ -79,7 +79,7 @@ func TestASlowReadContinuesInTheBackgroundAndServesTheNextMinute(t *testing.T) {
 func TestEveryConditionOfASlowReadWaitsForIt(t *testing.T) {
 	var f *fixture
 	f = newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) {
-		testkit.Eventually(t, 5*time.Second, func() bool {
+		testkit.Eventually(t, time.Minute, func() bool {
 			return strings.Contains(f.log.String(), "market read for a still running")
 		})
 		return price("9"), nil

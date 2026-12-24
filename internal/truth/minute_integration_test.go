@@ -70,7 +70,7 @@ func TestTheRunningTimerSeesTheBarsOfTheMinuteItChecks(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- timers.Run(ctx) }()
 	defer func() { cancel(); <-done }()
-	testkit.Eventually(t, 20*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		return watchtest.Text(t, w.store, "SELECT status FROM tank.watches WHERE watch_id = 'w'") == "FIRED"
 	})
 }

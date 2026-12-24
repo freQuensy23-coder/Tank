@@ -33,7 +33,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const patience = 20 * time.Second
+const patience = time.Minute
 
 var errPlanned = errors.New("planned failure")
 

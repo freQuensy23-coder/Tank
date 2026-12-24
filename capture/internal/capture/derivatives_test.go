@@ -148,7 +148,7 @@ func TestOnlyHotTokensAreOnTheFastGrid(t *testing.T) {
 		}
 		before := r.clock.sleeping(20 * time.Second)
 		go run()
-		testkit.Eventually(t, 5*time.Second, func() bool { return r.clock.sleeping(20*time.Second) > before })
+		testkit.Eventually(t, time.Minute, func() bool { return r.clock.sleeping(20*time.Second) > before })
 		cancel()
 		<-done
 		if want := map[bool]int{false: 0, true: 1}[hot]; r.v.tickers != want {

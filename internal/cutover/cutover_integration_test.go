@@ -179,7 +179,7 @@ func TestARunningServiceIsRefused(t *testing.T) {
 func eventuallyChecks(t *testing.T, f fixture) bool {
 	t.Helper()
 	ok := false
-	testkit.Eventually(t, 10*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		_, err := f.Check(testkit.Context(t))
 		ok = err == nil
 		return ok

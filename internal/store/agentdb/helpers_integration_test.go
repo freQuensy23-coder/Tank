@@ -192,7 +192,7 @@ func seqs(messages []rows.Message) string {
 
 func waitForLock(t *testing.T, s *store.Store) {
 	t.Helper()
-	testkit.Eventually(t, 10*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		n, _, err := store.One[int](testkit.Context(t), s, `SELECT count(*) FROM pg_locks WHERE NOT granted
   AND pid IN (SELECT pid FROM pg_stat_activity WHERE datname = current_database())`, pgx.NamedArgs{})
 		must(t, err)

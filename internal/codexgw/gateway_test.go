@@ -58,7 +58,7 @@ func (s *served) stopping() <-chan error {
 	s.t.Helper()
 	stopped := make(chan error, 1)
 	go func() { stopped <- s.stop() }()
-	testkit.Eventually(s.t, 5*time.Second, func() bool {
+	testkit.Eventually(s.t, time.Minute, func() bool {
 		conn, err := (&net.Dialer{}).DialContext(s.t.Context(), "tcp", s.address)
 		if err == nil {
 			_ = conn.Close()

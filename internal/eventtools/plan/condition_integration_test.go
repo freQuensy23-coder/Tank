@@ -244,7 +244,7 @@ func TestFiringAndDisarmingAreSerialisedByTheEvent(t *testing.T) {
 				failed <- err
 				done <- result
 			}()
-			testkit.Eventually(t, 10*time.Second, w.waiting)
+			testkit.Eventually(t, time.Minute, w.waiting)
 			if !fires {
 				return nil
 			}

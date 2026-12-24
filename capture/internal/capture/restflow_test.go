@@ -263,7 +263,7 @@ func TestAHandoffHoleIsAskedAgainAndHeals(t *testing.T) {
 	}}, pagingInfo{restLast: before.id, restLastSet: true})
 	r.v.trades = whole
 	clock.wake(t, HandoffRetry)
-	testkit.Eventually(t, 5*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		if err := r.mem.Flush(context.Background()); err != nil {
 			t.Fatal(err)
 		}

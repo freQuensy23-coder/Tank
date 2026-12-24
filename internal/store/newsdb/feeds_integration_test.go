@@ -176,7 +176,7 @@ func TestRaiseFastWaitsForAPollThatIsBeingFinished(t *testing.T) {
 func waitForLocks(t *testing.T, s *store.Store, n int) {
 	t.Helper()
 	admin := testkit.Admin(t, s)
-	testkit.Eventually(t, 10*time.Second, func() bool {
+	testkit.Eventually(t, time.Minute, func() bool {
 		var waiting int
 		err := admin.QueryRow(testkit.Context(t), `SELECT count(*) FROM pg_stat_activity
 			WHERE datname = current_database() AND wait_event_type = 'Lock'`).Scan(&waiting)

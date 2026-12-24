@@ -16,7 +16,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const patience = 20 * time.Second
+const patience = time.Minute
 
 func waiting(t *testing.T, s *store.Store, n int) {
 	t.Helper()

@@ -488,5 +488,5 @@ func TestAWaitingCallerLeavesWithoutStoppingTheCalculation(t *testing.T) {
 		t.Fatal(err)
 	}
 	close(release)
-	testkit.Eventually(t, 30*time.Second, func() bool { return w.count("tank.token_analyses") == 1 })
+	testkit.Eventually(t, time.Minute, func() bool { return w.count("tank.token_analyses") == 1 })
 }

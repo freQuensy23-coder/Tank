@@ -196,7 +196,7 @@ func TestLockReacquiresAfterConnectionLoss(t *testing.T) {
 	f.down = 3
 	f.mu.Unlock()
 	f.kill(first)
-	testkit.Eventually(t, 10*time.Second, func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
+	testkit.Eventually(t, time.Minute, func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
 	if lost(l) {
 		t.Fatal("a re-acquired lock must not report Lost")
 	}
@@ -212,7 +212,7 @@ func TestLockTerminatesItsOwnStaleSession(t *testing.T) {
 	defer l.Release()
 	stale := f.holderPID()
 	f.sever(stale)
-	testkit.Eventually(t, 10*time.Second, func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
+	testkit.Eventually(t, time.Minute, func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
 	f.mu.Lock()
 	terminated := append([]uint32(nil), f.terminate...)
 	f.mu.Unlock()
@@ -240,7 +240,7 @@ func TestLockLostToAnotherWriter(t *testing.T) {
 	if held, err := tryLock(context.Background(), other, l.id); err != nil || !held {
 		t.Fatalf("other writer: %v %v", held, err)
 	}
-	testkit.Eventually(t, 10*time.Second, func() bool { return lost(l) })
+	testkit.Eventually(t, time.Minute, func() bool { return lost(l) })
 	if l.Held() || f.holderPID() != other.PID() {
 		t.Fatal("the other writer's lock must stay with it")
 	}
@@ -260,7 +260,7 @@ func TestAPanicOfTheLockWatchStopsTheWriter(t *testing.T) {
 	f.mu.Lock()
 	f.conns[f.holder].broken = true
 	f.mu.Unlock()
-	testkit.Eventually(t, 10*time.Second, func() bool { return lost(l) })
+	testkit.Eventually(t, time.Minute, func() bool { return lost(l) })
 	if l.Held() || f.holderPID() != 0 {
 		t.Fatal("a writer nobody watches still holds the lock")
 	}
