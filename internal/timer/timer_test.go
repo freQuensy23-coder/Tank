@@ -110,6 +110,20 @@ func (j *journal) wait(t *testing.T, name string, n int) {
 	testkit.Eventually(t, 5*time.Second, func() bool { return len(j.seen(name)) == n })
 }
 
+func ended(t *testing.T, timer *Timer, name string) {
+	t.Helper()
+	testkit.Eventually(t, 5*time.Second, func() bool {
+		for _, s := range timer.steps {
+			if s.Name == name {
+				s.mu.Lock()
+				defer s.mu.Unlock()
+				return !s.running && !s.done.IsZero()
+			}
+		}
+		return false
+	})
+}
+
 func TestAHungStepIsSkippedAndDelaysNoOther(t *testing.T) {
 	c, j := newSteppedClock(noon.Add(24*time.Second)), &journal{}
 	release := make(chan struct{})
@@ -122,19 +136,17 @@ func TestAHungStepIsSkippedAndDelaysNoOther(t *testing.T) {
 	}
 	for minute := 1; minute <= 3; minute++ {
 		j.wait(t, "quick", minute)
+		ended(t, timer, "quick")
 		c.next <- noon.Add(time.Duration(minute)*time.Minute + afterMinute)
 		<-c.asked
 	}
 	j.wait(t, "quick", 4)
+	j.wait(t, "slow", 1)
 	if len(j.seen("slow")) != 1 {
 		t.Fatalf("the hung step was started %d times", len(j.seen("slow")))
 	}
 	close(release)
-	testkit.Eventually(t, 5*time.Second, func() bool {
-		timer.steps[0].mu.Lock()
-		defer timer.steps[0].mu.Unlock()
-		return !timer.steps[0].running
-	})
+	ended(t, timer, "slow")
 	c.next <- noon.Add(4*time.Minute + afterMinute)
 	<-c.asked
 	j.wait(t, "slow", 2)
@@ -146,9 +158,11 @@ func TestAHungStepIsSkippedAndDelaysNoOther(t *testing.T) {
 func TestMissedMinutesAreNotReplayedAndAnEarlyWakeUpRunsNothing(t *testing.T) {
 	first := noon.Add(afterMinute)
 	c, j := newSteppedClock(first), &journal{}
-	stop := start(t, only(t, c, j, j.step("s", time.Minute, nil)))
+	timer := only(t, c, j, j.step("s", time.Minute, nil))
+	stop := start(t, timer)
 	<-c.asked
 	j.wait(t, "s", 1)
+	ended(t, timer, "s")
 	c.next <- first.Add(59 * time.Second)
 	if d := <-c.asked; d != time.Second {
 		t.Fatalf("slept %s", d)
@@ -164,7 +178,8 @@ func TestMissedMinutesAreNotReplayedAndAnEarlyWakeUpRunsNothing(t *testing.T) {
 
 func TestTheMinuteIsCheckedWhenItsBarsHaveArrived(t *testing.T) {
 	c, j := newSteppedClock(noon.Add(5*time.Millisecond)), &journal{}
-	stop := start(t, only(t, c, j, j.step("s", time.Minute, nil)))
+	timer := only(t, c, j, j.step("s", time.Minute, nil))
+	stop := start(t, timer)
 	if d := <-c.asked; d != 14*time.Second-5*time.Millisecond {
 		t.Fatalf("slept %s", d)
 	}
@@ -172,6 +187,8 @@ func TestTheMinuteIsCheckedWhenItsBarsHaveArrived(t *testing.T) {
 	if d := <-c.asked; d != time.Minute {
 		t.Fatalf("slept %s", d)
 	}
+	j.wait(t, "s", 1)
+	ended(t, timer, "s")
 	c.next <- noon.Add(74 * time.Second)
 	<-c.asked
 	j.wait(t, "s", 2)

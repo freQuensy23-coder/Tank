@@ -136,6 +136,7 @@ func TestRetentionIsAppliedOnceAndReplacesAnOldView(t *testing.T) {
 	}
 	run(t, client, `INSERT INTO mkt.trades (instrument_id, trade_id, ts, price, qty_native, _version)
 SELECT 'i', toString(d), toStartOfDay(now64(6, 'UTC')) - toIntervalDay(d) + toIntervalHour(12), 1, 1, 1 FROM (SELECT arrayJoin([0, 29, 40, 50, 60]) AS d)`)
+	run(t, client, "SYSTEM STOP TTL MERGES mkt.trades")
 	first := apply(from("days_60"))
 	mutations := value(t, client, "SELECT count() FROM system.mutations WHERE database = {database:String}")
 	if again := apply(from("days_60")); again != first {
@@ -154,7 +155,7 @@ SELECT 'i', toString(d), toStartOfDay(now64(6, 'UTC')) - toIntervalDay(d) + toIn
 	if kept := value(t, client, "SELECT count() FROM mkt.preserved_days FINAL WHERE day IN (toDate(now('UTC')) - 60, toDate(now('UTC')) - 50, toDate('1970-01-01'))"); kept != "3" {
 		t.Fatalf("%s kept days", kept)
 	}
-	run(t, client, `INSERT INTO mkt.book_summaries (instrument_id, exchange_ts, mid, spread_bps, recorded_at, _version)
+	run(t, client, "SYSTEM START TTL MERGES mkt.trades", `INSERT INTO mkt.book_summaries (instrument_id, exchange_ts, mid, spread_bps, recorded_at, _version)
 SELECT 'i', now64(6, 'UTC') - toIntervalHour(h), 1, 1, now(), 1 FROM (SELECT arrayJoin([0, 60, 100]) AS h)`,
 		"OPTIMIZE TABLE mkt.book_summaries FINAL", "OPTIMIZE TABLE mkt.trades FINAL")
 	if left := value(t, client, "SELECT count() FROM mkt.book_summaries"); left != "2" {
