@@ -107,7 +107,9 @@ def random_texts(rng):
     words = ["", "a", "b", "Fees", "# Title", "- item", "fact.", "x" * 85, "\ta & <b> \"c\" 'd'", "Б—€"]
     for index in range(260):
         size = rng.choice([1, 3, 8, 30, 120, 199, 200, 201, 230, 420])
-        old = [rng.choice(words) if rng.random() < 0.7 else f"line {rng.randrange(size)}." for _ in range(size)]
+        old = [
+            rng.choice(words) if rng.random() < 0.7 else f"line {rng.randrange(size)}." for _ in range(size)
+        ]
         new = list(old)
         for _ in range(rng.choice([1, 1, 2, 5])):
             at = rng.randrange(len(new) + 1)
@@ -326,7 +328,10 @@ async def bound_calls(lifecycle, calls):
 
 
 def rule(*conditions, **fields):
-    return ("set_watch_condition", {"action": "ARM", "token_id": TOKEN, "conditions": list(conditions), **fields})
+    return (
+        "set_watch_condition",
+        {"action": "ARM", "token_id": TOKEN, "conditions": list(conditions), **fields},
+    )
 
 
 def leaf(metric="deriv.native_oi_chg_pct", op=">", value=5, **fields):
@@ -347,7 +352,11 @@ def milestone(name, due, source="S14", **fields):
 
 
 def single_calls():
-    for metric in sorted(AGENT_WATCH_METRICS) + ["milestone.outcome", "DROP TABLE", "relative.windows.EVENT.r_raw"]:
+    for metric in sorted(AGENT_WATCH_METRICS) + [
+        "milestone.outcome",
+        "DROP TABLE",
+        "relative.windows.EVENT.r_raw",
+    ]:
         for op in ("==", "!=", ">", ">=", "<", "<=", "in"):
             value = ["HIGH", 1] if op == "in" else 1.5
             yield f"{metric}{op}", rule(leaf(metric, op, value))
@@ -433,7 +442,12 @@ def sequences():
     yield (
         "disarm",
         "SCORED",
-        [rule(leaf(persist_count=2), text="Wake me"), disarm("$1"), disarm("$1"), rule(leaf(persist_count=2))],
+        [
+            rule(leaf(persist_count=2), text="Wake me"),
+            disarm("$1"),
+            disarm("$1"),
+            rule(leaf(persist_count=2)),
+        ],
     )
     yield (
         "repeated",
@@ -474,7 +488,11 @@ def sequences():
         "SCORED",
         [milestone("Vote ends", soon), milestone("Vote ends", "2026-12-25T06:00:00Z", "S24")],
     )
-    yield "two-milestones", "SCORED", [milestone("Vote ends", soon), milestone("Launch", "2026-12-26T00:00:00Z")]
+    yield (
+        "two-milestones",
+        "SCORED",
+        [milestone("Vote ends", soon), milestone("Launch", "2026-12-26T00:00:00Z")],
+    )
 
 
 def cases():
