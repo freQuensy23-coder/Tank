@@ -52,6 +52,7 @@ type Chat struct {
 }
 
 type Fault struct {
+	Chat        int64
 	Status      int
 	Description string
 	RetryAfter  int
@@ -294,7 +295,7 @@ func (s *Server) ServeHTTP(out http.ResponseWriter, req *http.Request) {
 	}
 	body, err := read(req)
 	made := Request{Method: method, Body: body, At: s.clock.Mono()}
-	fault, failing := s.fault(method)
+	fault, failing := s.fault(method, number(body, "chat_id"))
 	var result any
 	if err == nil && (!failing || fault.Accept) {
 		result, err = s.call(req.Context(), method, body)
@@ -328,15 +329,16 @@ func (s *Server) note(made Request) {
 	s.requests = append(s.requests, made)
 }
 
-func (s *Server) fault(method string) (Fault, bool) {
+func (s *Server) fault(method string, chat int64) (Fault, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	waiting := s.faults[method]
-	if len(waiting) == 0 {
+	next := slices.IndexFunc(s.faults[method], func(f Fault) bool { return f.Chat == 0 || f.Chat == chat })
+	if next < 0 {
 		return Fault{}, false
 	}
-	s.faults[method] = waiting[1:]
-	return waiting[0], true
+	found := s.faults[method][next]
+	s.faults[method] = slices.Delete(s.faults[method], next, next+1)
+	return found, true
 }
 
 func (s *Server) broken(out http.ResponseWriter, req *http.Request, made Request, fault Fault) {
