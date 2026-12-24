@@ -105,8 +105,10 @@ func TestParity_agent_stall(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
-			n := Notices{readAlarm: 0.1, feeds: []feed{
+			n := Notices{readAlarm: 0.1, lowDisk: defaultLowDiskGiB, feeds: []feed{
 				{"S16", "https://a.example", "S16:0"}, {"S16", "https://b.example", "S16:1"}, {"S29", "x", "S29:0"},
+			}, disk: func(string) (space, error) {
+				return space{free: uint64(integer(args[8])), total: 100844949504}, nil
 			}}
 			var stored []rows.Feed
 			for _, f := range append([]feed{{"S99", "old", "S99:0"}}, n.feeds...) {
@@ -123,10 +125,10 @@ func TestParity_agent_stall(t *testing.T) {
 			text := numbers{
 				Alerts: integer(args[1]), HotTokens: integer(args[2]), Lag: decimal(args[3]), Queued: integer(args[4]),
 				Running: integer(args[5]), FailedCards: integer(args[6]), FilterCalls: 3, TokensIn: 40, TokensOut: 5,
-			}.text(diskText, nil, n.failing(stored))
-			before, after, found := strings.Cut(text, "filter calls=3, tokens=40/5; "+diskText)
+			}.text(n.diskLabel(), nil, n.failing(stored))
+			before, after, found := strings.Cut(text, "filter calls=3, tokens=40/5")
 			if !found {
-				return nil, errors.New("no filter calls and disk in " + text)
+				return nil, errors.New("no filter calls in " + text)
 			}
 			return before + "LLM spending=$0" + after, nil
 		},

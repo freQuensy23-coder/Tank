@@ -1,7 +1,8 @@
 from datetime import timedelta
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from tank.scheduler import Scheduler
+from tank.scheduler import POSTGRES_CLEANUP, Scheduler
 from tank.storage import MemoryRepository
 from tank.util import iso, parse_time
 
@@ -47,7 +48,7 @@ async def agent_stall(now, queued, oldest, busy, busy_since, calls, minutes):
     return row and {"text": row["text"], "reasons": row["reasons"]}
 
 
-async def heartbeat(now, alerts, hot, lag, queued, running, failed_cards, reads):
+async def heartbeat(now, alerts, hot, lag, queued, running, failed_cards, reads, free):
     repo = MemoryRepository()
     for number in range(alerts):
         row = {"alert_id": f"A{number}", "status": "SENT", "at": iso(now)}
@@ -65,7 +66,10 @@ async def heartbeat(now, alerts, hot, lag, queued, running, failed_cards, reads)
     for feed, (failed, total) in reads.items():
         recent = [[iso(now), number >= failed] for number in range(total)]
         await repo.put("ops.source_checkpoints", feed, {"source_id": feed, "recent_reads": recent})
-    await Scheduler(repo, settings(source_failed_read_alarm=0.1), None, None).heartbeat(now)
+    await repo.put("ops.scheduler_checkpoints", POSTGRES_CLEANUP, {"at": iso(now)})
+    usage = SimpleNamespace(free=free, total=100844949504)
+    with patch("shutil.disk_usage", lambda path: usage):
+        await Scheduler(repo, settings(source_failed_read_alarm=0.1), None, None).heartbeat(now)
     return (await notice(repo))["text"]
 
 
@@ -90,5 +94,8 @@ def notice_cases():
         "failed-cards": (1, 1, 90061.5, 2, 0, 4, {}),
         "feeds": (0, 0, 0, 0, 0, 1, {"S29:0": [27, 50], "S16:1": [1, 10], "S16:0": [4, 50], "S99:0": [5, 5]}),
     }
+    gib = 1 << 30
     for name, args in beats.items():
-        yield NOTICES, f"heartbeat-{name}", heartbeat, [NOW, *args]
+        yield NOTICES, f"heartbeat-{name}", heartbeat, [NOW, *args, 20 * gib]
+    for name, free in {"at-limit": 10 * gib, "low": 10 * gib - 1, "full": 0}.items():
+        yield NOTICES, f"heartbeat-disk-{name}", heartbeat, [NOW, 0, 0, 0, 0, 0, 1, {}, free]
