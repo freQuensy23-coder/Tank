@@ -45,13 +45,13 @@ type Client struct {
 
 	mu    sync.Mutex
 	cache map[string]cached
-	locks map[string]*sync.Mutex
+	locks map[string]chan struct{}
 }
 
 func NewClient(userAgent string, gate *budget.Gate, clk clock.Clock) *Client {
 	return &Client{
 		HTTP: &http.Client{Timeout: 30 * time.Second}, UserAgent: userAgent, Gate: gate, clock: clk,
-		cache: map[string]cached{}, locks: map[string]*sync.Mutex{},
+		cache: map[string]cached{}, locks: map[string]chan struct{}{},
 	}
 }
 
@@ -77,8 +77,12 @@ func (c *Client) Do(ctx context.Context, method, rawURL string, params map[strin
 		return c.once(ctx, method, u, host, params, body, priority)
 	}
 	lock := c.lock(lockKey)
-	lock.Lock()
-	defer lock.Unlock()
+	select {
+	case lock <- struct{}{}:
+		defer func() { <-lock }()
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 	c.mu.Lock()
 	entry, ok := c.cache[key]
 	c.mu.Unlock()
@@ -115,12 +119,12 @@ func (c *Client) Do(ctx context.Context, method, rawURL string, params map[strin
 	return copyValue(value), nil
 }
 
-func (c *Client) lock(key string) *sync.Mutex {
+func (c *Client) lock(key string) chan struct{} {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	l := c.locks[key]
 	if l == nil {
-		l = &sync.Mutex{}
+		l = make(chan struct{}, 1)
 		c.locks[key] = l
 	}
 	return l
