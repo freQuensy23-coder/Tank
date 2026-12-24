@@ -1,8 +1,6 @@
 package condition
 
 import (
-	"strings"
-
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
@@ -25,9 +23,6 @@ func Records(v any) any {
 		return Records(x.Record())
 	case record.Record:
 		for key, value := range x {
-			if list, ok := value.([]any); ok && len(list) == 0 && strings.Contains(key, "normal_range") {
-				value = nil
-			}
 			x[key] = Records(value)
 		}
 	}

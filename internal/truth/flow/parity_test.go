@@ -102,28 +102,7 @@ func document(t *testing.T, v any) any {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return absentRanges(d)
-}
-
-func absentRanges(v any) any {
-	switch x := v.(type) {
-	case []any:
-		for i := range x {
-			x[i] = absentRanges(x[i])
-		}
-	case record.Object:
-		for i, field := range x {
-			switch field.Key {
-			case "native_normal_range", "usd_normal_range", "funding_dispersion_normal_range_8h":
-				if list, ok := field.Value.([]any); ok && len(list) == 0 {
-					x[i].Value = nil
-				}
-			default:
-				x[i].Value = absentRanges(field.Value)
-			}
-		}
-	}
-	return v
+	return d
 }
 
 func TestParity_recorded(t *testing.T) { replay(t, "testdata/golden/recorded.jsonl.gz") }

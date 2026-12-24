@@ -48,8 +48,8 @@ type OIChange struct {
 	Decomposition       OIDecomposition    `json:"decomposition"`
 	Class               *string            `json:"oi_class"`
 	ClassificationReady bool               `json:"classification_ready"`
-	NativeNormalRange   []float64          `json:"native_normal_range"`
-	USDNormalRange      []float64          `json:"usd_normal_range"`
+	NativeNormalRange   []float64          `json:"native_normal_range,null"`
+	USDNormalRange      []float64          `json:"usd_normal_range,null"`
 	NativeBeyond        *bool              `json:"native_beyond"`
 	USDBeyond           *bool              `json:"usd_beyond"`
 	StartObservedAt     timeprec.Timestamp `json:"start_observed_at"`
@@ -120,7 +120,7 @@ type VenueSupport struct {
 	TakerBuyShare     *float64  `json:"perp_taker_buy_share"`
 	VolumeUSD         *float64  `json:"perp_volume_usd"`
 	VolumeReason      *string   `json:"perp_volume_reason"`
-	BasisNormalRange  []float64 `json:"basis_normal_range"`
+	BasisNormalRange  []float64 `json:"basis_normal_range,null"`
 	BasisVersusNormal *string   `json:"basis_vs_normal"`
 	BasisWidening     *bool     `json:"basis_widening"`
 	FundingRising     *bool     `json:"funding_rising"`
@@ -182,7 +182,7 @@ type LeadLag struct {
 }
 
 type DispersionNormal struct {
-	Range  []Dec `json:"funding_dispersion_normal_range_8h"`
+	Range  []Dec `json:"funding_dispersion_normal_range_8h,null"`
 	Beyond *bool `json:"funding_dispersion_beyond_normal"`
 }
 
