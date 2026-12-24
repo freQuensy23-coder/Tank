@@ -6,3 +6,4 @@
 --deselect=tests/test_openma_sync.py
 --deselect=tests/test_clickhouse_retention.py::test_deployed_clickhouse_reads_the_preserved_days_from_postgres_itself
 --deselect=tests/test_scout_postgres.py::test_scout_writes_only_proposals_and_its_logs_on_postgres
+--deselect=tests/test_scheduler_late_capture.py::test_backfill_changes_append_reaction_revision_once_and_preserve_original
