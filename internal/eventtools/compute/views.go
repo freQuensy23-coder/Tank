@@ -23,6 +23,22 @@ func AssessmentView(e rows.Event, tool string) (record.Record, error) {
 	}, nil
 }
 
+func WithPrecision(view record.Record, e rows.Event) record.Record {
+	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, nil
+	if e.PublicPrecision == nil {
+		return view
+	}
+	switch *e.PublicPrecision {
+	case rows.PrecisionExact:
+		view["public_at_prec"] = timeprec.Exact
+	case rows.PrecisionHour:
+		view["public_at_prec"] = "BUCKET(1h)"
+	case rows.PrecisionDay:
+		view["public_at_prec"] = "BUCKET(1d)"
+	}
+	return view
+}
+
 func TruthView(a rows.Analysis) record.Record {
 	view := record.CloneRecord(a.Truth)
 	if view == nil {

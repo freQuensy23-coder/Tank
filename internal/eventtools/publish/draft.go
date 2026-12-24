@@ -75,7 +75,7 @@ func (s *Set) readDraft(
 		}
 	}
 	d.found = eventdom.Contradictions(d.snapshot)
-	d.event = eventdom.EventView(d.snapshot, d.derived)
+	d.event = compute.WithPrecision(eventdom.EventView(d.snapshot, d.derived), d.snapshot.Event)
 	d.markFreshness(call)
 	d.frozen = record.CloneRecord(d.event)
 	delete(d.frozen, "publication_trigger_freshness")

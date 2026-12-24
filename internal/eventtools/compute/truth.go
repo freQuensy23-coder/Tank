@@ -98,7 +98,7 @@ func (s *Set) calculate(
 		return nil, nil
 	}
 	event := snapshot.Event
-	anchor, err := eventtime.EventAnchor(eventdom.EventView(snapshot, eventdom.Derived{}), &cutoff)
+	anchor, err := eventtime.EventAnchor(WithPrecision(eventdom.EventView(snapshot, eventdom.Derived{}), event), &cutoff)
 	if err != nil {
 		return nil, err
 	}
@@ -135,7 +135,6 @@ func (s *Set) prepareTruth(ctx context.Context, call contracts.ToolCall, args re
 	args = record.CloneRecord(args)
 	fields := record.Record{}
 	if bucket, named := namedPrecision(args[cutoffPrec]); named {
-		fields["cutoff_prec_normalized"] = record.Record{"from": args[cutoffPrec], "to": bucket}
 		args[cutoffPrec] = bucket
 	}
 	snapshot, err := eventsdb.Load(ctx, s.Store, call.EventID)
