@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
+	"maps"
+	"slices"
 
 	"github.com/freQuensy23-coder/Tank/internal/cutover/pg"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -32,12 +34,36 @@ func (p *program) print(value any) error {
 	}
 	style := record.FileStyle
 	style.AllowNaN = true
-	text, err := record.Dumps(plain, style)
+	text, err := record.Dumps(ordered(plain), style)
 	if err != nil {
 		return err
 	}
 	_, err = p.stdout.Write(append(text, '\n'))
 	return err
+}
+
+func ordered(value any) any {
+	switch v := value.(type) {
+	case record.Record:
+		made := make(record.Object, 0, len(v))
+		for _, key := range slices.Sorted(maps.Keys(v)) {
+			made = append(made, record.Field{Key: key, Value: ordered(v[key])})
+		}
+		return made
+	case record.Object:
+		made := make(record.Object, len(v))
+		for i, field := range v {
+			made[i] = record.Field{Key: field.Key, Value: ordered(field.Value)}
+		}
+		return made
+	case []any:
+		made := make([]any, len(v))
+		for i, one := range v {
+			made[i] = ordered(one)
+		}
+		return made
+	}
+	return value
 }
 
 func failure(err error) string {
