@@ -45,7 +45,7 @@ func (outbox) Enqueue(ctx context.Context, tx store.Tx, m contracts.OutMessage) 
 		return 0, false, err
 	}
 	return telegramdb.Enqueue(ctx, tx, rows.TelegramMessage{
-		Direction: rows.DirectionOut, Kind: m.Kind, DedupKey: m.Key, ChatID: m.ChatID, EventID: &m.EventID,
+		Direction: rows.Out, Kind: m.Kind, DedupKey: m.Key, ChatID: m.ChatID, EventID: &m.EventID,
 		SessionID: &m.SessionID, SheetID: &m.SheetID, Content: content, CreatedAt: testkit.Now(),
 	})
 }

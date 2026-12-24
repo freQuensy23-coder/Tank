@@ -89,7 +89,7 @@ func TestUnknownTokensAndBadTextsAreRefused(t *testing.T) {
 	_, err = w.Import(ctx, "none:NONE", "x", testkit.Now())
 	refusedWith(t, err, "Unknown registry token")
 	_, err = w.Import(ctx, token, "a\x00", testkit.Now())
-	refusedWith(t, err, "Token context must be UTF-8 Markdown under 180 KB")
+	refusedWith(t, err, "Token context cannot contain NUL")
 	if n := w.count("token_sheets"); n != 0 {
 		t.Fatal(n)
 	}

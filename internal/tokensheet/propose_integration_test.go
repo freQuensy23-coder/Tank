@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -21,7 +22,8 @@ func (w *world) replay(c record.Record) (any, error) {
 	if text := record.Str(c, "sheet"); text != "" {
 		w.imported(token, text)
 	}
-	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event, record.Strings(c, "mentioned"))
+	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event,
+		append([]string{}, record.Strings(c, "mentioned")...))
 	if edges := record.List(c, "edges"); len(edges) > 0 {
 		raw, err := record.Canonical(record.Record{"edges": edges})
 		if err != nil {
@@ -73,15 +75,24 @@ func (w *world) replay(c record.Record) (any, error) {
 }
 
 func TestParity_proposals(t *testing.T) {
-	golden.Run(t, "testdata/golden/proposals.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"propose": func(c golden.Case) (any, error) {
+	for _, c := range golden.Load(t, "testdata/golden/proposals.jsonl.gz") {
+		t.Run(c.Name, func(t *testing.T) {
 			given, err := record.Decode(c.Args)
-			if err != nil {
-				return nil, err
+			must(t, err)
+			got, err := newWorld(t).replay(given.([]any)[0].(record.Record))
+			if c.Error != nil {
+				refusedWith(t, err, c.Error.Text)
+				if kind := fault.KindOf(err); kind != c.Error.Type {
+					t.Fatal(kind)
+				}
+				return
 			}
-			return newWorld(t).replay(given.([]any)[0].(record.Record))
-		},
-	}, golden.CompareOptions{})
+			must(t, err)
+			if problem := golden.Diff(c.Out, got, golden.CompareOptions{}); problem != "" {
+				t.Fatal(problem)
+			}
+		})
+	}
 }
 
 func TestAProposalWaitsForThePersonInTheOpsChat(t *testing.T) {
