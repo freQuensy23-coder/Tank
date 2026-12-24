@@ -240,9 +240,46 @@ func TestAMessageThatKeepsFailingIsSetAsideWithoutBlockingTheOthers(t *testing.T
 		w.handle()
 	}
 	same(t, w.state(id), "REFUSED - - - RuntimeError 5")
-	same(t, w.answers(id), "")
+	same(t, w.answers(id), notHandledText)
+	same(t, w.list(`SELECT concat_ws(' ', chat_id, reply_to, status) FROM tank.telegram_messages
+WHERE kind = 'ANSWER' AND content->>'question' = @p1`, id), fmt.Sprintf("%d 200 PENDING", alertsChat))
+	w.clock.Advance(mostDelay)
+	w.handle()
+	same(t, w.answers(id), notHandledText)
 	if strings.Contains(w.logs.String(), "secret text") {
 		t.Fatal(w.logs.String())
+	}
+}
+
+func TestOnlyAReaderOfTankHearsThatAMessageWasNotHandled(t *testing.T) {
+	w := newWorld(t)
+	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	first := w.receive(message(alertsChat, 200, 100, object{"text": "Почему?"}))
+	from := func(m object, id int64) object {
+		m["reply_to_message"].(object)["from"] = object{"id": id}
+		return m
+	}
+	big := object{"document": object{"file_id": "F", "file_name": "a.zip", "file_size": uploadLimit + 1}}
+	for _, c := range []struct {
+		name, id, want string
+	}{
+		{"a reply to a card", first, notHandledText},
+		{"a reply to the reader's own question", w.receive(from(message(alertsChat, 201, 200, object{"text": "Ещё"}), 9)), notHandledText},
+		{"a reply to a message of the bot that is not stored", w.receive(message(alertsChat, 202, 999, object{"text": "Ещё"})), notHandledText},
+		{"a file that is too large", w.receive(message(alertsChat, 203, 0, big)), notHandledText},
+		{"a reply to somebody else", w.receive(from(message(alertsChat, 204, 998, object{"text": "людям"}), 9)), ""},
+	} {
+		row, err := telegramdb.Get(w.ctx(), w.env.Store, number64(t, c.id))
+		must(t, err)
+		must(t, source{w.handler}.Fail(w.ctx(), *row, "RuntimeError", true, 0))
+		if got := w.answers(c.id); got != c.want {
+			t.Errorf("%s: %q", c.name, got)
+		}
+		same(t, w.state(c.id), "REFUSED - - - RuntimeError 1")
+		must(t, source{w.handler}.Fail(w.ctx(), *row, "RuntimeError", true, 0))
+		if got := w.answers(c.id); got != c.want {
+			t.Errorf("%s, recorded twice: %q", c.name, got)
+		}
 	}
 }
 

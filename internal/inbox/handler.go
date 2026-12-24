@@ -123,9 +123,36 @@ func (s source) Fail(ctx context.Context, row rows.TelegramMessage, class string
 		if err != nil || !final && attempts < mostTries {
 			return err
 		}
-		_, err = telegramdb.SetIncoming(ctx, tx, row.ID, rows.TelegramRefused, nil, nil, nil, class)
-		return err
+		refused, err := telegramdb.SetIncoming(ctx, tx, row.ID, rows.TelegramRefused, nil, nil, nil, class)
+		if err != nil || !refused {
+			return err
+		}
+		waits, err := s.h.awaitsAnswer(ctx, tx, row)
+		if err != nil || !waits {
+			return err
+		}
+		return s.h.say(ctx, tx, row, tgformat.PlainChunks(notHandledText, tgformat.MessageLimit))
 	})
+}
+
+func (h *Handler) awaitsAnswer(ctx context.Context, tx store.Tx, row rows.TelegramMessage) (bool, error) {
+	asked, err := read(row)
+	if err != nil || !h.isOurs(row.ChatID) {
+		return false, nil
+	}
+	if tooLarge(asked.message) || h.repliesToBot(asked.message) {
+		return true, nil
+	}
+	if row.ReplyTo == nil {
+		return false, nil
+	}
+	replied, err := telegramdb.ByMessage(ctx, tx, row.ChatID, *row.ReplyTo)
+	return replied != nil, err
+}
+
+func (h *Handler) repliesToBot(message record.Record) bool {
+	from, known := record.Int(record.Map(record.Map(message, "reply_to_message"), "from"), "id")
+	return known && from == h.bot
 }
 
 type target struct {
@@ -210,9 +237,8 @@ func (h *Handler) route(ctx context.Context, asked question) (target, error) {
 }
 
 func (h *Handler) unmatched(asked question, ours bool) target {
-	from, known := record.Int(record.Map(record.Map(asked.message, "reply_to_message"), "from"), "id")
 	switch {
-	case !ours && (!known || from != h.bot):
+	case !ours && !h.repliesToBot(asked.message):
 		return target{}
 	case h.isOps(asked.row.ChatID):
 		return refusal(opsUnmatchedText, reasonUnmatched)
