@@ -1,6 +1,7 @@
 package compare
 
 import (
+	"cmp"
 	"maps"
 	"math"
 	"regexp"
@@ -22,6 +23,7 @@ const (
 	truthLevel  = 3
 	tolerance   = 1e-9
 	alignDigits = 8
+	alikeShare  = 0.5
 )
 
 var (
@@ -231,26 +233,62 @@ func aligned(old, fresh []string) (pairs [][2]int, left, right []int) {
 }
 
 func paired(old, fresh []any, left, right []int) (pairs [][2]int, before, after []int) {
-	after = slices.Clone(right)
+	type match struct {
+		pair  [2]int
+		share float64
+	}
+	var matches []match
 	for _, i := range left {
-		kind := described(old[i])
-		at := slices.IndexFunc(after, func(j int) bool { return kind != "" && described(fresh[j]) == kind })
-		if at < 0 {
-			before = append(before, i)
+		for _, j := range right {
+			if share := likeness(old[i], fresh[j]); share >= alikeShare {
+				matches = append(matches, match{[2]int{i, j}, share})
+			}
+		}
+	}
+	slices.SortStableFunc(matches, func(a, b match) int { return cmp.Compare(b.share, a.share) })
+	before, after = slices.Clone(left), slices.Clone(right)
+	for _, m := range matches {
+		i, j := slices.Index(before, m.pair[0]), slices.Index(after, m.pair[1])
+		if i < 0 || j < 0 {
 			continue
 		}
-		pairs = append(pairs, [2]int{i, after[at]})
-		after = slices.Delete(after, at, at+1)
+		pairs = append(pairs, m.pair)
+		before, after = slices.Delete(before, i, i+1), slices.Delete(after, j, j+1)
 	}
 	return pairs, before, after
 }
 
-func described(value any) string {
-	row, ok := value.(record.Record)
-	if !ok || row["instrument_id"] == nil && row["venue"] == nil {
-		return ""
+func likeness(old, fresh any) float64 {
+	before, isRow := old.(record.Record)
+	after, both := fresh.(record.Record)
+	if !isRow || !both {
+		return 0
 	}
-	return canonical([]any{row["instrument_id"], row["venue"], row["collection"], row["kind"], row["condition"]})
+	one, other := map[string]string{}, map[string]string{}
+	leaves("", before, one)
+	leaves("", after, other)
+	same := 0
+	for path, value := range one {
+		if text, ok := other[path]; ok && text == value {
+			same++
+		}
+	}
+	return float64(same) / float64(max(1, min(len(one), len(other))))
+}
+
+func leaves(path string, value any, found map[string]string) {
+	switch v := value.(type) {
+	case record.Record:
+		for key, inner := range v {
+			leaves(path+"."+key, inner, found)
+		}
+	case []any:
+		for i, inner := range v {
+			leaves(path+"."+strconv.Itoa(i), inner, found)
+		}
+	default:
+		found[path] = fraction.ReplaceAllStringFunc(blanked(canonical(v)), rounded)
+	}
 }
 
 func (c *comparison) unnamed(values []any) []string {

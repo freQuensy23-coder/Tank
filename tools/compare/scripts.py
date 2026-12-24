@@ -577,7 +577,7 @@ CASES = {
     "uniswap-exit": {
         "start": at("2026-10-14T14:55:00"),
         "market_end": at("2026-10-14T19:30:00"),
-        "planted": PLANTED | {"moves": [(5, 110, 0.00012, 0.62), (110, 200, -0.0004, 0.3)]},
+        "planted": PLANTED | {"moves": [(5, 110, 0.00012, 0.62), (110, 200, -0.0012, 0.3)]},
         "tokens": [(UNI, "UNI", 4)],
         "sheets": {UNI: "# Uniswap\n\nUniswap is an exchange.\n"},
         "news": [UNI_NEWS],
