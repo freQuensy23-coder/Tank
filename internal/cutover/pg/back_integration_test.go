@@ -96,6 +96,20 @@ func TestBackSettlesTheOldSideOnce(t *testing.T) {
 	olddb.Exec(t, admin, `CREATE TEMP TABLE copied AS SELECT * FROM tank.events WHERE event_id = 'EVT-SEED-open'`)
 	olddb.Exec(t, admin, `UPDATE copied SET event_id = 'EVT-NEW'`)
 	olddb.Exec(t, admin, `INSERT INTO tank.events SELECT * FROM copied`)
+	olddb.Exec(t, admin, `CREATE TEMP TABLE called AS SELECT * FROM tank.calls WHERE call_id = 'CAL-SEED-expired'`)
+	olddb.Exec(t, admin, `UPDATE called SET call_id = 'CAL-NEW', closed_at = NULL, closed_by = NULL`)
+	olddb.Exec(t, admin, `INSERT INTO tank.calls SELECT * FROM called`)
+	olddb.Exec(t, admin, `CREATE TEMP TABLE carded AS SELECT * FROM tank.cards WHERE event_id = 'EVT-SEED-open' AND version = 3`)
+	olddb.Exec(t, admin, `UPDATE carded SET version = 4`)
+	olddb.Exec(t, admin, `INSERT INTO tank.cards SELECT * FROM carded`)
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		sheet, _, err := store.One[int64](ctx, tx, `SELECT sheet_id FROM tank.token_sheets WHERE status = 'PROPOSED'`, nil)
+		if err != nil {
+			return err
+		}
+		_, err = telegramdb.DecideSheet(ctx, tx, sheet, rows.SheetApproved, 9, c.Now)
+		return err
+	})
 	at := c.Now.Add(time.Hour)
 	killed := errors.New("killed")
 	c.after = func(step string) error {
@@ -119,11 +133,14 @@ func TestBackSettlesTheOldSideOnce(t *testing.T) {
 	if result.JobsDone != 8 || result.Deliveries != 1 || result.Incoming != 2 || result.Questions != 2 {
 		t.Errorf("%+v", result)
 	}
-	if len(result.ClosedCalls) != 1 || result.ClosedCalls[0].ID != "CAL-SEED-open" || len(result.OpenCalls) != 0 {
+	if len(result.ClosedCalls) != 1 || result.ClosedCalls[0].ID != "CAL-SEED-open" || len(result.OpenCalls) != 1 || result.OpenCalls[0].ID != "CAL-NEW" {
 		t.Errorf("calls: %+v %+v", result.OpenCalls, result.ClosedCalls)
 	}
 	if len(result.Events) != 1 || result.Events[0].ID != "EVT-NEW" || len(result.Unanswered) != 1 || result.Unanswered[0].ID != "in:77:10" {
 		t.Errorf("%+v %+v", result.Events, result.Unanswered)
+	}
+	if len(result.Cards) != 1 || result.Cards[0].ID != "EVT-SEED-open:4" || len(result.DecidedSheets) != 1 {
+		t.Errorf("%+v %+v", result.Cards, result.DecidedSheets)
 	}
 	for _, one := range []struct{ name, sql, want string }{
 		{"jobs", `SELECT coalesce(document #>> '{payload,alert_id}', document #>> '{payload,notice_id}', document ->> 'type') FROM ops.jobs WHERE status = 'DONE' AND document ->> 'finished_at' = '2026-12-24T02:40:00.000000Z' AND finished_at = '2026-12-24T02:40:00Z' ORDER BY 1`,
