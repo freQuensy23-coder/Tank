@@ -414,7 +414,9 @@ class Rehearsal:
         def lost():
             self.rows += self.remembered()
             return [
-                text[:300] for text, found in repeated.items() if any(str(one) not in self.rows for one in found)
+                text[:300]
+                for text, found in repeated.items()
+                if any(str(one) not in self.rows for one in found)
             ]
 
         self.until("a message was sent twice for one row", lambda: not lost(), limit=30)
