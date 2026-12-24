@@ -125,7 +125,7 @@ def checks_after_release(r):
     assert {"readings", "klines_1m", "trades"} <= tables(r, "mkt") and "oi_obs" not in tables(r, "mkt")
     assert "oi_obs" in tables(r, "mkt_old")
     aside = r.market("SELECT name FROM system.databases WHERE startsWith(name, 'mkt_new_')").split()
-    assert len(aside) == 1, aside
+    assert aside == [], aside
     owner = r.sql("SELECT string_agg(DISTINCT tableowner, ',') FROM pg_tables WHERE schemaname = 'tank'")
     assert owner == "tank_owner", owner
     grafana(r, "work_now")

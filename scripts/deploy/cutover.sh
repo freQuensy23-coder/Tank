@@ -88,6 +88,19 @@ cutover() {
   echo "converted $(date -u +%T)"
 }
 
+# A failed attempt leaves a second copy of the market data. It goes, because the disk has no room for one per
+# attempt; what a released version has collected stays in its own database.
+revert_market() {
+  local go=$1 phase=$2 report aside
+  report=$(run_tank "$go" cutover ch --revert) || { echo "$report"; return 1; }
+  echo "$report"
+  [ "$phase" != back ] || return 0
+  aside=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["set_aside"])' <<< "$report") || return 1
+  [ -n "$aside" ] || return 0
+  [[ $aside =~ ^mkt_new_[0-9]+$ ]] || { echo "unexpected database $aside"; return 1; }
+  market <<< "DROP DATABASE $aside SYNC"
+}
+
 way_back() {
   local go phase state chat_args=()
   read -r go phase < new-schema || return 1
@@ -100,7 +113,7 @@ way_back() {
   fi
   stop_service tank 60 && stop_service tank-capture 30 && remove_sessions || return 1
   start_databases "$go" || return 1
-  run_tank "$go" cutover ch --revert || return 1
+  revert_market "$go" "$phase" || return 1
   if [ "$phase" = back ]; then run_tank "$go" cutover back "${chat_args[@]}" || return 1; fi
   rm -f new-schema || return 1
   echo "the old tables are back $(date -u +%T)"

@@ -46,6 +46,8 @@ if words[0] == "compose":
             note(f"{release} {command}")
             if command.startswith("tank db script"):
                 print("INSERT INTO tank.schema_migrations (version) VALUES ('0001_baseline');")
+            if command.endswith("--revert"):
+                print(json.dumps({"database": "mkt", "restored": [], "set_aside": "mkt_new_1", "moved": []}, indent=1))
             if command.startswith("tank cutover back"):
                 (host / "cutover.json").unlink()
     elif " up " in f" {text} ":
@@ -78,6 +80,8 @@ elif words[0] == "exec":
         note(f"sql empty {words[words.index('-d') + 1]}")
     elif "ALTER USER" in piped:
         note("sql agent host")
+    elif "DROP DATABASE" in piped:
+        note(f"sql {piped.strip()}")
     elif "to_regclass" in text:
         print("f")
     elif "count(*)" in text:
@@ -181,6 +185,7 @@ def test_failed_checks_in_hold_bring_the_old_tables_and_the_old_release_back(hos
         "new up postgres",
         "new up clickhouse",
         "new tank cutover ch --revert",
+        "sql DROP DATABASE mkt_new_1 SYNC",
     ]
     assert calls == [*CONVERSION, *back, *OLD_SERVICES]
     assert not (host / "new-schema").exists() and (host / "deployed").read_text() == OLD + "\n"
@@ -226,8 +231,8 @@ def test_a_deploy_that_died_in_the_conversion_starts_again_from_the_old_release(
     result, calls = deploy(host, NEW)
     assert result.returncode == 0, result.stdout + result.stderr
     revert = calls.index("new tank cutover ch --revert")
-    assert calls[revert + 1 : revert + 6] == OLD_SERVICES
-    assert calls[revert + 6 :] == [*CONVERSION, "new up tank"]
+    assert calls[revert + 1 : revert + 7] == ["sql DROP DATABASE mkt_new_1 SYNC", *OLD_SERVICES]
+    assert calls[revert + 7 :] == [*CONVERSION, "new up tank"]
 
 
 def test_the_way_back_settles_the_work_of_the_new_release(host):
