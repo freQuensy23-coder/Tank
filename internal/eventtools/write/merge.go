@@ -40,9 +40,6 @@ func (s *Set) mergeInto(
 	if err := s.Sessions.Merge(ctx, tx, survivor, absorbed, readings); err != nil {
 		return nil, err
 	}
-	if err := s.OpsCards.Event(ctx, tx, survivor); err != nil {
-		return nil, err
-	}
 	return eventView(ctx, tx, survivor)
 }
 

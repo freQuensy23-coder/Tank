@@ -253,6 +253,14 @@ func (c cards) Session(_ context.Context, tx store.Tx, sessionID string) error {
 	return nil
 }
 
+func (c cards) Merged(ctx context.Context, tx store.Tx, _ string, sessionIDs ...string) error {
+	for _, sessionID := range sessionIDs {
+		if err := c.Session(ctx, tx, sessionID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 func (cards) Event(context.Context, store.Tx, string) error { return nil }
 func (cards) Render(context.Context, store.Querier, string, time.Time) (string, error) {
 	return "", nil

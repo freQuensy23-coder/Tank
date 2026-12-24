@@ -136,6 +136,7 @@ type noOps struct{}
 func (noOps) Items(context.Context, store.Tx, ...string) error { return nil }
 
 func (noOps) Session(context.Context, store.Tx, string) error { return nil }
+func (noOps) Merged(context.Context, store.Tx, string, ...string) error { return nil }
 
 func (noOps) Event(context.Context, store.Tx, string) error { return nil }
 

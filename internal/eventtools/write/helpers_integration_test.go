@@ -86,6 +86,10 @@ func (o *opsCards) Session(_ context.Context, tx store.Tx, id string) error {
 	return o.mark(tx, "session", id)
 }
 
+func (o *opsCards) Merged(_ context.Context, tx store.Tx, id string, sessions ...string) error {
+	return o.mark(tx, "merged "+id, sessions...)
+}
+
 func (o *opsCards) taken() string {
 	o.mu.Lock()
 	defer o.mu.Unlock()

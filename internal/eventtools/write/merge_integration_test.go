@@ -86,7 +86,7 @@ func TestMergeMovesWorkFactsAndContradictions(t *testing.T) {
 	same(t, len(w.load(later).Readings), 0)
 	absorbed := w.load(later).Event
 	same(t, string(absorbed.Lifecycle)+" "+*absorbed.MergedInto, "MERGED "+earlier)
-	same(t, w.cards.taken(), "session A | session B | event "+earlier)
+	same(t, w.cards.taken(), "merged "+earlier+" A,B")
 
 	result, err := w.dispatch(w.call("B", "", "merge_into", into(earlier)))
 	must(t, err)

@@ -19,7 +19,7 @@ import (
 const (
 	defaultReminders = 20
 
-	sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = @session ORDER BY item_id COLLATE "C"`
+	sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = ANY(@sessions)`
 	eventItemsSQL   = `SELECT DISTINCT item_id COLLATE "C" FROM tank.event_items WHERE event_id = @event ORDER BY 1`
 )
 
@@ -82,7 +82,7 @@ func (c *Cards) Session(ctx context.Context, tx store.Tx, sessionID string) erro
 	if !c.enabled {
 		return nil
 	}
-	ids, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"session": sessionID})
+	ids, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"sessions": []string{sessionID}})
 	if err != nil {
 		return err
 	}
@@ -93,14 +93,34 @@ func (c *Cards) Event(ctx context.Context, tx store.Tx, eventID string) error {
 	if !c.enabled {
 		return nil
 	}
-	ids, err := store.Collect[string](ctx, tx, eventItemsSQL, pgx.NamedArgs{"event": eventID})
-	if err != nil || len(ids) == 0 {
-		return err
-	}
-	if err := newsdb.ClearOutcome(ctx, tx, ids); err != nil {
+	ids, err := c.cleared(ctx, tx, eventID)
+	if err != nil {
 		return err
 	}
 	return c.Items(ctx, tx, ids...)
+}
+
+func (c *Cards) Merged(ctx context.Context, tx store.Tx, survivorID string, sessionIDs ...string) error {
+	if !c.enabled {
+		return nil
+	}
+	ids, err := c.cleared(ctx, tx, survivorID)
+	if err != nil {
+		return err
+	}
+	shown, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"sessions": sessionIDs})
+	if err != nil {
+		return err
+	}
+	return c.Items(ctx, tx, append(ids, shown...)...)
+}
+
+func (c *Cards) cleared(ctx context.Context, tx store.Tx, eventID string) ([]string, error) {
+	ids, err := store.Collect[string](ctx, tx, eventItemsSQL, pgx.NamedArgs{"event": eventID})
+	if err != nil || len(ids) == 0 {
+		return nil, err
+	}
+	return ids, newsdb.ClearOutcome(ctx, tx, ids)
 }
 
 func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string, now time.Time) (string, error) {

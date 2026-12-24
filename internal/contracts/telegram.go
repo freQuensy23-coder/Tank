@@ -113,6 +113,7 @@ type Outbox interface {
 type OpsCards interface {
 	Items(ctx context.Context, tx store.Tx, ids ...string) error
 	Session(ctx context.Context, tx store.Tx, sessionID string) error
+	Merged(ctx context.Context, tx store.Tx, survivorID string, sessionIDs ...string) error
 	Event(ctx context.Context, tx store.Tx, eventID string) error
 	Render(ctx context.Context, q store.Querier, itemID string, now time.Time) (html string, err error)
 }

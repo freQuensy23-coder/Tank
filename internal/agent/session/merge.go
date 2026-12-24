@@ -61,10 +61,7 @@ func (s *Service) Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID
 	if !added {
 		s.Log.Warn("The session already has this input", "session_id", target.SessionID, "key", key)
 	}
-	if err := s.OpsCards.Session(ctx, tx, target.SessionID); err != nil || absorbed == "" {
-		return err
-	}
-	return s.OpsCards.Session(ctx, tx, absorbed)
+	return s.OpsCards.Merged(ctx, tx, survivorID, target.SessionID, absorbed)
 }
 
 func readingItems(ctx context.Context, tx store.Tx, eventID string, readings []string) ([]string, error) {
