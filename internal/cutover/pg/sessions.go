@@ -19,9 +19,12 @@ const (
 	questionPriority = 0
 	eventPriority    = 1
 	reminderLimit    = 3
+	noAssessment     = "ASSESSMENT"
 	retentionReason  = "RETENTION"
 	replacedReason   = "A newer session of the event continues"
 )
+
+var sourceKinds = []string{string(contracts.NewItem), string(contracts.ItemAdded), itemReminder}
 
 func (p *plan) waiting(job record.Record) bool {
 	if record.Str(job, "status") != "QUEUED" {
@@ -484,7 +487,75 @@ func (p *plan) toldMilestone(event *rows.Event, job, payload record.Record, at t
 	return watch, isRecord, ""
 }
 
+func (p *plan) unassessed(eventID string) *rows.Event {
+	event := p.survivor(eventID)
+	if event == nil || event.Class != nil || event.Lifecycle != rows.LifecycleOpen {
+		return nil
+	}
+	return event
+}
+
+func (p *plan) remindOfAssessment(sessionID string, at time.Time, reminder rows.ReminderPayload) {
+	session := p.openSession(sessionID, reminder.EventID, "", at)
+	reminder.Kind, reminder.SessionID, reminder.Missing = string(contracts.CompletionReminder), session.SessionID, noAssessment
+	session.RemindersSent = max(session.RemindersSent, int16(reminder.Reminder))
+	p.post(session, contracts.KeyReminder(reminder.Reminder), eventPriority, at, reminder)
+}
+
+func (p *plan) assessCutTurns() {
+	busy := map[string]bool{}
+	for _, input := range p.inputs {
+		busy[input.row.SessionID] = true
+	}
+	for _, item := range p.items {
+		if item.row.Status == rows.ItemWithAgent && item.row.SessionID != nil {
+			busy[cmp.Or(p.replaced[*item.row.SessionID], *item.row.SessionID)] = true
+		}
+	}
+	for _, old := range p.old.sessions {
+		session := p.session(record.Str(old, "session_id"))
+		if session == nil || session.Status != rows.SessionOpen || session.EventID == nil || busy[session.SessionID] ||
+			session.RemindersSent >= reminderLimit {
+			continue
+		}
+		event := p.unassessed(*session.EventID)
+		if event == nil {
+			continue
+		}
+		var cut record.Record
+		for _, message := range records(old, "message_log") {
+			payload := record.Map(message, "payload")
+			if slices.Contains(sourceKinds, record.Str(payload, "kind")) && record.Str(payload, "item_id") != "" &&
+				!record.Truthy(message["completion_checked"]) {
+				cut = payload
+			}
+		}
+		if cut == nil {
+			continue
+		}
+		p.remindOfAssessment(session.SessionID, p.Now, rows.ReminderPayload{
+			ItemID: record.Str(cut, "item_id"), EventID: event.EventID,
+			RemindedKind: textOr(cut, "reminded_kind", record.Str(cut, "kind")),
+			Attempt:      1, Reminder: int(session.RemindersSent) + 1, ReminderLimit: reminderLimit,
+		})
+	}
+}
+
 func (p *plan) reminderInput(job, payload record.Record, at time.Time) {
+	if record.Str(payload, "missing") == noAssessment {
+		event := p.unassessed(record.Str(payload, "event_id"))
+		if event == nil {
+			p.leave("ops.jobs", record.Str(job, "job_id"), "the event of the reminder needs no assessment")
+			return
+		}
+		p.remindOfAssessment(record.Str(payload, "session_id"), at, rows.ReminderPayload{
+			ItemID: record.Str(payload, "item_id"), EventID: event.EventID,
+			RemindedKind: textOr(payload, "reminded_kind", string(contracts.NewItem)),
+			Attempt:      int(max(number(payload, "attempt"), 1)), Reminder: int(max(number(payload, "reminder"), 1)),
+			ReminderLimit: int(max(number(payload, "reminder_limit"), 1)),
+		})
+		return
+	}
 	session := p.session(record.Str(payload, "session_id"))
 	if session == nil || !p.Imported[session.SessionID] || session.Status != rows.SessionOpen {
 		p.leaveMany("ops.jobs", "a reminder of a conversation that is not imported: its item starts again")
@@ -505,6 +576,7 @@ func (p *plan) reminderInput(job, payload record.Record, at time.Time) {
 }
 
 func (p *plan) settleItems() error {
+	p.assessCutTurns()
 	ended := itemJobs(p.old.jobs)
 	for i := range p.items {
 		item := &p.items[i].row
