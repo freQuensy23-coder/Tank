@@ -210,7 +210,7 @@ func (s *Service) oiHistoryPass(ctx context.Context, days int) {
 		if inst.Key() != "bybit.linear" {
 			continue
 		}
-		first, stored, err := s.series.EarliestReading(ctx, inst.ID, marketdata.OI, marketdata.OIBybit, start, end)
+		first, stored, err := s.series.EarliestReading(ctx, inst.ID, marketdata.OI, marketdata.RestSource(marketdata.OIBybit, false), start, end)
 		if err != nil {
 			s.warn("open interest history unreadable", err, "instrument", inst.ID)
 			continue

@@ -28,9 +28,10 @@ type fakeVenue struct {
 	tradesErr  error
 	onTrades   func()
 
-	derivatives *Derivatives
-	history     map[string]oiPage
-	tickers     int
+	derivatives  *Derivatives
+	history      map[string]oiPage
+	historyAsked [][2]time.Time
+	tickers      int
 }
 
 type oiPage struct {
@@ -159,7 +160,8 @@ func (f *fakeVenue) Derivatives(context.Context) (*Derivatives, error) {
 	}
 	return nil, errors.New("no derivatives")
 }
-func (f *fakeVenue) OIHistory(_ context.Context, _, _ time.Time, cursor string) ([]any, string, error) {
+func (f *fakeVenue) OIHistory(_ context.Context, start, end time.Time, cursor string) ([]any, string, error) {
+	f.historyAsked = append(f.historyAsked, [2]time.Time{start, end})
 	page, found := f.history[cursor]
 	if !found {
 		return nil, "", errors.New("no such page")

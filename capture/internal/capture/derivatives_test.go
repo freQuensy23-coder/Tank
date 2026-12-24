@@ -121,6 +121,17 @@ func TestTheOpenInterestHistoryIsReadUntilItsLastPage(t *testing.T) {
 	}
 }
 
+func TestTheOpenInterestHistoryIsAskedOnlyBeforeTheFirstStoredReading(t *testing.T) {
+	r := newPerpRig(t)
+	first := r.base.Add(-3 * time.Hour)
+	r.v.history = map[string]oiPage{"": {interestAt(r.base.Add(-time.Hour), first), ""}}
+	r.s.oiHistoryPass(context.Background(), 90)
+	r.s.oiHistoryPass(context.Background(), 90)
+	if asked := r.v.historyAsked; len(asked) != 2 || !asked[1][0].Equal(asked[0][0]) || !asked[1][1].Equal(first.Add(-time.Second)) {
+		t.Fatalf("asked %v, first stored %v", asked, first)
+	}
+}
+
 func TestOnlyHotTokensAreOnTheFastGrid(t *testing.T) {
 	r := newPerpRig(t)
 	ctx, cancel := context.WithCancel(context.Background())
