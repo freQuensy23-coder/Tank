@@ -189,13 +189,19 @@ func (p *plan) planQuestions() error {
 		}
 	}
 	questions := byKey(p.old.questions, "question_id")
+	companions := map[string]record.Record{}
+	for _, id := range sortedKeys(questions) {
+		if forwarded := number(questions[id], "forwarded_message_id"); forwarded != 0 {
+			companions[messageOf(questions[id], forwarded)] = questions[id]
+		}
+	}
 	incoming := map[string]rows.TelegramMessage{}
 	for _, old := range p.old.incoming {
 		id, err := questionID(record.Str(old, "chat_id"), number(old, "message_id"))
 		if err != nil {
 			return err
 		}
-		row, err := p.incomingRow(old, questions[id], ledger[id])
+		row, err := p.incomingRow(old, questions[id], companions[messageOf(old, number(old, "message_id"))], ledger[id])
 		if err != nil {
 			return err
 		}
@@ -248,7 +254,11 @@ func (p *plan) planQuestions() error {
 	return nil
 }
 
-func (p *plan) incomingRow(old, question record.Record, ledger []record.Record) (row rows.TelegramMessage, err error) {
+func messageOf(row record.Record, message int64) string {
+	return record.Str(row, "chat_id") + ":" + strconv.FormatInt(message, 10)
+}
+
+func (p *plan) incomingRow(old, question, companion record.Record, ledger []record.Record) (row rows.TelegramMessage, err error) {
 	message := record.Map(old, "message")
 	chat, id := p.chat(record.Str(old, "chat_id")), number(old, "message_id")
 	files := p.questionFiles(message, question)
@@ -265,9 +275,13 @@ func (p *plan) incomingRow(old, question record.Record, ledger []record.Record) 
 		Attempts: int16(number(old, "attempts")), Error: text(old, "last_error"), Status: rows.TelegramHandled,
 	}
 	switch status := record.Str(old, "status"); {
-	case status == "RECEIVED" && question != nil && (record.Str(question, "status") != "PROMPTED" || prompted(ledger)):
+	case status == "RECEIVED" && question != nil && (record.Str(question, "status") != "PROMPTED" || settled(ledger, "PROMPT")):
 		row.Error = nil
-	case status == "RECEIVED" && slices.ContainsFunc(ledger, isSentNotice):
+	case status == "RECEIVED" && companion != nil && record.Truthy(record.Map(message, "forward_origin")):
+		row.Error = nil
+		row.SessionID = p.sessionRef(record.Str(companion, "session_id"))
+		row.EventID = p.eventRef(record.Str(companion, "event_id"))
+	case status == "RECEIVED" && settled(ledger, "NOTICE"):
 		row.Status = rows.TelegramRefused
 	case status == "RECEIVED":
 		row.Status = rows.TelegramNew
@@ -284,18 +298,14 @@ func (p *plan) incomingRow(old, question record.Record, ledger []record.Record) 
 	return row, nil
 }
 
-func prompted(ledger []record.Record) bool {
-	var prompts []record.Record
+func settled(ledger []record.Record, purpose string) bool {
+	var entries []record.Record
 	for _, entry := range ledger {
-		if record.Str(entry, "purpose") == "PROMPT" {
-			prompts = append(prompts, entry)
+		if record.Str(entry, "purpose") == purpose {
+			entries = append(entries, entry)
 		}
 	}
-	return newestSent(prompts) != nil || unresolved(prompts)
-}
-
-func isSentNotice(entry record.Record) bool {
-	return record.Str(entry, "purpose") == "NOTICE" && record.Str(entry, "status") == statusSent
+	return newestSent(entries) != nil || unresolved(entries)
 }
 
 func (p *plan) questionFiles(message, question record.Record) []rows.QuestionFile {

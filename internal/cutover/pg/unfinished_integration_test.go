@@ -73,3 +73,33 @@ func TestForwardWhosePromptWasSentIsSettled(t *testing.T) {
 	convert(t, c)
 	same(t, admin, `SELECT status FROM tank.telegram_messages WHERE dedup_key = 'in:77:25'`, "HANDLED")
 }
+
+func TestNoticeOfUnknownOutcomeIsNotSentAgain(t *testing.T) {
+	c, _, admin := opened(t)
+	patch(t, admin, `UPDATE "out".deliveries SET status = 'GENERATED', message_ref = NULL, document = (document - 'message_ref') || '{"status": "GENERATED"}' WHERE storage_key = 'DLV-SEED-notice-13'`)
+	convert(t, c)
+	same(t, admin, `SELECT status FROM tank.telegram_messages WHERE dedup_key = 'in:77:13'`, "REFUSED")
+	if found := faults(t, c); len(found) > 0 {
+		t.Errorf("%+v", found)
+	}
+}
+
+func TestNoticeThatWasNotSentIsSentByTheNewService(t *testing.T) {
+	c, _, admin := opened(t)
+	patch(t, admin, `INSERT INTO "out".deliveries SELECT (jsonb_populate_record(d, jsonb_build_object('id', 200000 + n, 'storage_key', 'DLV-NOTICE-' || n, 'status', s, 'message_ref', NULL,
+'document', (d.document - 'message_ref') || jsonb_build_object('status', s)))).* FROM "out".deliveries d, (VALUES (1, 'GENERATED'), (2, 'FAILED')) v (n, s) WHERE storage_key = 'DLV-SEED-notice-13'`)
+	patch(t, admin, `DELETE FROM "out".deliveries WHERE storage_key = 'DLV-SEED-notice-13'`)
+	convert(t, c)
+	same(t, admin, `SELECT status FROM tank.telegram_messages WHERE dedup_key = 'in:77:13'`, "NEW")
+}
+
+func TestForwardWhoseQuestionIsStoredIsNotAskedAbout(t *testing.T) {
+	c, _, admin := opened(t)
+	patch(t, admin, `UPDATE ops.telegram_messages SET document = jsonb_set(document, '{message,forward_origin}', '{"type": "user"}') WHERE storage_key = '77:10'`)
+	patch(t, admin, `UPDATE "out".user_questions SET document = document || '{"forwarded_message_id": 10}' WHERE document ->> 'reply_to_message_id' = '20'`)
+	convert(t, c)
+	same(t, admin, `SELECT status || ' ' || session_id FROM tank.telegram_messages WHERE dedup_key = 'in:77:10'`, "HANDLED sesn_seed_newer")
+	if found := faults(t, c); len(found) > 0 {
+		t.Errorf("%+v", found)
+	}
+}
