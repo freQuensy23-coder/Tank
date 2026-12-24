@@ -58,8 +58,11 @@ func (s *Service) LastFlush() time.Time {
 func (s *Service) Ready() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	for _, m := range s.members {
-		if m.state != stateConnected {
+	for _, inst := range s.activeInstruments() {
+		if _, hot := s.hotSince[inst.TokenID]; !hot {
+			continue
+		}
+		if m := s.members[inst.ID]; m == nil || m.state != stateConnected {
 			return false
 		}
 	}
