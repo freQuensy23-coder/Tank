@@ -206,9 +206,9 @@ func TestCaptureGoneEveryCallEndsInTime(t *testing.T) {
 		c := client(t, captureclient.Deps{Resolver: addresses{"10.0.0.1", "10.0.0.2"}, Transport: hangs})
 		took := func(want time.Duration, call func()) {
 			t.Helper()
-			began := clock.System{}.Mono()
+			began := (clock.System{}).Mono()
 			call()
-			if spent := clock.System{}.Mono() - began; spent != want {
+			if spent := (clock.System{}).Mono() - began; spent != want {
 				t.Errorf("took %s, want %s", spent, want)
 			}
 		}
