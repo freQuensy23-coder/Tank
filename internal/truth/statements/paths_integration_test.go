@@ -7,6 +7,7 @@ import (
 	"maps"
 	"reflect"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 
@@ -209,5 +210,35 @@ func TestAPriceInAnotherReadingIsNoSeriesOfItsOwn(t *testing.T) {
 	}
 	if want := map[string]time.Duration{"": 4 * time.Minute, "MARK_PRICE": 5 * time.Minute}; !maps.Equal(ages, want) {
 		t.Errorf("tickers %v, want %v", ages, want)
+	}
+}
+
+func TestARateIsReadWithoutRoundingNoise(t *testing.T) {
+	t.Parallel()
+	ch := testkit.ClickHouse(t)
+	want := map[float64]bool{}
+	var settled []line
+	for k := range 20 {
+		units := 13350531 + k*7919
+		rate := fmt.Sprintf("0.00%08d", units)
+		exact, err := strconv.ParseFloat(rate, 64)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want[exact] = true
+		settled = append(settled, reading(perp, "FUNDING_SETTLED", time.Duration(k)*8*time.Hour, "rest:binance.usdm.funding", rate).with("interval_h", "8"))
+	}
+	put(t, ch, "mkt.readings", settled...)
+	reader := New(Deps{ClickHouse: ch})
+	for k := range settled {
+		q := request(t, model.AsOfAll(), perp)
+		q.End = cutoff().Add(-time.Duration(k) * 8 * time.Hour)
+		funding, err := reader.Funding(testkit.Context(t), q, FundingOptions{Windows: hour(), State: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(funding.Venues) != 1 || funding.Venues[0].SettledEq == nil || !want[*funding.Venues[0].SettledEq] {
+			t.Errorf("settlement %d: %+v", k, funding.Venues)
+		}
 	}
 }
