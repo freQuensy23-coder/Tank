@@ -67,23 +67,27 @@ func TestPort_test_market_truth_before_a_scheduled_t0_escalates_at_t1_then_again
 	w.ChangeEvent(record.Record{
 		"event_time": due.Format(time.RFC3339), "public_at": public.Format(time.RFC3339), "public_precision": "EXACT",
 	})
-	for _, cutoff := range []time.Time{testkit.Now(), testkit.Now().Add(time.Hour)} {
+	for _, wait := range []float64{0, 0, 3600} {
+		w.Wait(wait)
 		args := asked(scenario.Token)
-		args["cutoff"] = cutoff.Format(time.RFC3339)
+		args["cutoff"] = testkit.Now().Add(time.Duration(len(w.Market.Anchors)) * time.Hour).Format(time.RFC3339)
 		w.Accepted("get_market_truth", args)
 	}
-	before, after := w.Market.Anchors[0], w.Market.Anchors[1]
+	before, early, after := w.Market.Anchors[0], w.Market.Anchors[1], w.Market.Anchors[2]
+	if early != before {
+		t.Fatalf("the capture of a time that has not come was ordered at %+v", early)
+	}
 	if !before.At.Equal(public) || before.Kind != "T1" || !before.Exact || !after.At.Equal(due) || after.Kind != "T0" {
 		t.Fatalf("%+v %+v", before, after)
 	}
 	w.ChangeEvent(record.Record{"event_time": nil, "public_at": public.Format(time.RFC3339), "public_precision": "HOUR"})
 	w.Accepted("get_market_truth", asked(scenario.Token))
-	if hour := w.Market.Anchors[2]; !hour.At.Equal(public) || hour.Exact {
+	if hour := w.Market.Anchors[3]; !hour.At.Equal(public) || hour.Exact {
 		t.Fatalf("%+v", hour)
 	}
 	w.ChangeEvent(record.Record{"public_at": nil})
 	w.Accepted("get_market_truth", asked(scenario.Token))
-	if known := w.Market.Anchors[3]; known.Kind != "KNOWN_TO_US_AT" || known.Exact {
+	if known := w.Market.Anchors[4]; known.Kind != "KNOWN_TO_US_AT" || known.Exact {
 		t.Fatalf("%+v", known)
 	}
 }
@@ -192,5 +196,31 @@ func TestMarketTruthNeverLeavesTheWorkspace(t *testing.T) {
 	scenario.Must(t, os.RemoveAll(filepath.Join(w.Folder, "workspace")))
 	if result := w.Dispatch("get_market_truth", asked(scenario.Token)); result.Status != rows.ToolError {
 		t.Fatal(result)
+	}
+}
+
+func TestPort_test_late_replay_ranks_beneficiaries_on_the_newest_stored_truth(t *testing.T) {
+	w := scenario.New(t)
+	start := two(t)
+	start["truths"] = []any{}
+	w.Build(start)
+	called := testkit.Now().Add(-30 * time.Minute)
+	band := func(name string) record.Record {
+		truth := w.Truths()
+		record.Map(truth, "relative")["repricing_band"] = name
+		return truth
+	}
+	w.AddTruth(scenario.Token, called.Add(10*time.Minute), band("UNPRICED"))
+	w.AddTruth(second, called.Add(time.Minute), band("HEAVY"))
+	w.Truth.Fresh = map[string]record.Record{second: band("NEGATIVE")}
+	late := w.Call("get_market_truth", asked(second))
+	late.CalledAt = called.Add(5 * time.Second)
+	result, err := w.Tools.Dispatch(testkit.Context(t), late, scenario.Write(late))
+	scenario.Must(t, err)
+	if result.Status != rows.ToolOK || !w.Truth.Cutoffs[0].Equal(called) {
+		t.Fatal(result.Text, w.Truth.Cutoffs)
+	}
+	if least := w.Event().Beneficiaries.LeastRepriced; least == nil || *least.EdgeID == "EDG-uniswap" {
+		t.Fatalf("%+v", least)
 	}
 }

@@ -12,6 +12,7 @@ LEAD = {**CARD, "kind": "PRELIMINARY", "unconfirmed": "The partner has not confi
 FULL, UPDATE, PARTIAL = ({**CARD, "kind": kind} for kind in ("FULL", "UPDATE", "PARTIAL"))
 FACTS = ("Price +5% in 4 h", "Spot buying by venue: binance +2,000")
 CUTOFF = "2026-12-23T23:{:02}:00Z"
+AHEAD = "2026-12-24T06:00:00Z"
 
 
 def fact(stage="APPROVED", **fields):
@@ -110,6 +111,10 @@ def priced(token, minute=50, decision=None, **fields):
     return {"token": token, "cutoff": CUTOFF.format(minute), "truth": market(**fields), "decision": decision}
 
 
+def later(token, **fields):
+    return {**priced(token, **fields), "cutoff": AHEAD}
+
+
 def world(*tokens, **fields):
     tokens = tokens or TOKENS[:1]
     start = {
@@ -157,6 +162,12 @@ def decisions():
     yield "former-edge", world(map=former), [decide()]
     yield "former-edge-of-a-call", bought(map=former), [decide()]
     yield "former-edge-shown", world(TOKENS[0]), [decide(), publish(FULL), ("map", former), decide()]
+    left = [
+        edge(TOKENS[0], "SECONDARY", 10, edge_id="EDG-1", current=False),
+        edge(TOKENS[0], "PRIMARY", 6, edge_id="EDG-2", capture_class="INDIRECT", current=False),
+    ]
+    for name, rows in (("first", left), ("second", left[::-1])):
+        yield f"two-former-edges-{name}", bought(map=mapped(*rows, edge(TOKENS[1]))), [decide()]
     several = mapped(
         edge(TOKENS[0], "SECONDARY", 10, edge_id="EDG-1"),
         edge(TOKENS[0], "PRIMARY", 6, edge_id="EDG-2", capture_class="INDIRECT"),
@@ -168,6 +179,10 @@ def decisions():
     broken = world(readings=[reading(1, fact(), contradictions=[fatal()])])
     yield "fatal", broken, [decide()]
     yield "newest-truth", world(truths=[priced(TOKENS[0], 55, band="HEAVY"), priced(TOKENS[0], 40)]), [decide()]
+    ahead = later(TOKENS[0], confidence="LOW")
+    steps = [decide(), ("wait", 7 * 3600), decide()]
+    yield "truth-of-a-later-cutoff", world(truths=[priced(TOKENS[0]), ahead]), steps
+    yield "only-a-later-cutoff", world(truths=[ahead]), steps
     news = reading(2, fact("LIVE"), link="STATE_UPDATE")
     ended = [decide(), ("wait", 60), ("expire", TOKENS[0]), ("wait", 60)]
     yield "expired", bought(), [*ended, decide(), decide()]
@@ -219,6 +234,8 @@ def publications():
     for kind in (FULL, UPDATE):
         steps = [publish(PARTIAL), ("sent",), ("wait", 60), decide(), publish(kind), publish(PARTIAL), publish(kind)]
         yield f"completed-by-{kind['kind']}", shock, steps
+    ahead = {**shock, "truths": [priced(TOKENS[0]), later(TOKENS[0], price="99", band="HEAVY")]}
+    yield "partial-with-a-later-cutoff", ahead, [publish(PARTIAL)]
     yield "partial-with-nothing", {**shock, "map": None, "truths": []}, [publish(PARTIAL), publish(FULL)]
     yield "undecided", world(*TOKENS[:2]), [decide(), publish(FULL)]
     yield "untold-truth", world(*TOKENS[:2], truths=[priced(TOKENS[0])]), [decide(), publish(FULL)]
@@ -323,6 +340,10 @@ def markets():
     for at in ("2026-12-23T22:15:30+02:00", "2026-12-23T22:15", "yesterday"):
         yield f"market-at-{at}", world(truths=[]), [("market", {**asked, "cutoff": at}, fresh)]
     yield "market-now", world(truths=[]), [("wait", 95), ("market", asked, fresh)]
+    known = world(*TOKENS[:2], truths=[priced(TOKENS[0], band="HEAVY"), priced(TOKENS[1])])
+    cheap = {TOKENS[0]: market(band="NEGATIVE"), TOKENS[1]: market(band="EARLY")}
+    steps = [("market", {**asked, "cutoff": AHEAD}, cheap), decide(), ("market", {"token_ids": [TOKENS[1]]}, cheap)]
+    yield "market-ahead", known, steps
     yield "market-outside", world(), [("market", {"token_ids": [TOKENS[1]]}, fresh)]
     yield "market-mentioned", world(map=None, truths=[]), [("market", pair, fresh), ("market", asked, fresh)]
     small = event(**{"class": "MATERIAL"})

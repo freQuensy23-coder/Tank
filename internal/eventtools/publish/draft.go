@@ -127,7 +127,7 @@ func (d *draft) readTokens(ctx context.Context, q store.Querier) error {
 			document := record.CloneRecord(analysis.Decision)
 			document["token_id"] = token
 			d.decisions = append(d.decisions, decided{analysis: *analysis, document: document})
-		} else if analysis, err = eventsdb.NewestAnalysis(ctx, q, event.EventID, token); err != nil {
+		} else if analysis, err = compute.NewestAnalysis(ctx, q, event.EventID, token, d.now); err != nil {
 			return err
 		}
 		if analysis != nil {

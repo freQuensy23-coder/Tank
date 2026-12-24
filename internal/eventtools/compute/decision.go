@@ -54,7 +54,7 @@ func (s *Set) prepareDecision(ctx context.Context, call contracts.ToolCall, args
 	if len(fired) == 0 {
 		return ready, nil
 	}
-	newest, err := eventsdb.NewestAnalysis(ctx, s.Store, call.EventID, token)
+	newest, err := NewestAnalysis(ctx, s.Store, call.EventID, token, s.Clock.Now())
 	if err != nil {
 		return nil, err
 	}
@@ -107,7 +107,7 @@ func (s *Set) decide(
 		return nil, err
 	}
 	if ready.refreshed && on.snapshot.Event.Beneficiaries != nil && !terminal(on.snapshot.Event) {
-		if _, err := rank(ctx, tx, on.snapshot.Event); err != nil {
+		if _, err := s.rank(ctx, tx, on.snapshot.Event, nil); err != nil {
 			return nil, err
 		}
 	}
@@ -115,7 +115,7 @@ func (s *Set) decide(
 	if err != nil {
 		return nil, err
 	}
-	newest, err := eventsdb.NewestAnalysis(ctx, tx, call.EventID, on.token)
+	newest, err := NewestAnalysis(ctx, tx, call.EventID, on.token, on.now)
 	if err != nil {
 		return nil, err
 	}
@@ -191,7 +191,9 @@ func beneficiaryOf(
 		switch {
 		case record.Str(candidate, "token_id") != token:
 		case !eventdom.IsCurrent(candidate):
-			former = candidate
+			if former == nil {
+				former = candidate
+			}
 		case edge == nil || stronger(candidate, edge):
 			edge = candidate
 		}

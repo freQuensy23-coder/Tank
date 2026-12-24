@@ -24,8 +24,9 @@ const (
 )
 
 type preparedTruth struct {
-	shown  []any
-	fields record.Record
+	analyses []rows.Analysis
+	shown    []any
+	fields   record.Record
 }
 
 func namedPrecision(name any) (bucket string, ok bool) {
@@ -97,8 +98,11 @@ func (s *Set) calculate(
 	if len(tokens) == 0 {
 		return nil, nil
 	}
-	event := snapshot.Event
-	anchor, err := eventtime.EventAnchor(WithPrecision(eventdom.EventView(snapshot, eventdom.Derived{}), event), &cutoff)
+	event, now, reached := snapshot.Event, s.Clock.Now(), cutoff
+	if reached.After(now) {
+		reached = now
+	}
+	anchor, err := eventtime.EventAnchor(WithPrecision(eventdom.EventView(snapshot, eventdom.Derived{}), event), &reached)
 	if err != nil {
 		return nil, err
 	}
@@ -111,7 +115,7 @@ func (s *Set) calculate(
 		}
 	}
 	from := contracts.Anchor{At: anchor.TS.Time(), Kind: anchor.Type, Exact: anchor.TS.Precision == timeprec.Exact}
-	if err := s.Market.Escalate(ctx, event.EventID, orders, from, s.Clock.Now()); err != nil {
+	if err := s.Market.Escalate(ctx, event.EventID, orders, from, now); err != nil {
 		return nil, err
 	}
 	for _, order := range orders {
@@ -160,7 +164,7 @@ func (s *Set) prepareTruth(ctx context.Context, call contracts.ToolCall, args re
 		return nil, err
 	}
 	shown, err := s.writeFiles(ctx, call.SessionID, analyses)
-	return preparedTruth{shown: shown, fields: fields}, err
+	return preparedTruth{analyses: analyses, shown: shown, fields: fields}, err
 }
 
 func (s *Set) showTruth(
@@ -174,7 +178,7 @@ func (s *Set) showTruth(
 		return nil, err
 	}
 	if event != nil && event.Beneficiaries != nil && !terminal(*event) {
-		least, err := rank(ctx, tx, *event)
+		least, err := s.rank(ctx, tx, *event, ready.analyses)
 		if err != nil {
 			return nil, err
 		}
@@ -187,19 +191,24 @@ func terminal(event rows.Event) bool {
 	return event.Lifecycle == rows.LifecycleClosed || event.Lifecycle == rows.LifecycleMerged
 }
 
-func rank(ctx context.Context, tx store.Tx, event rows.Event) (any, error) {
-	mapped := *event.Beneficiaries
+func (s *Set) rank(ctx context.Context, tx store.Tx, event rows.Event, returned []rows.Analysis) (any, error) {
+	mapped, now := *event.Beneficiaries, s.Clock.Now()
 	newest := map[string]rows.Analysis{}
+	for _, analysis := range returned {
+		newest[analysis.TokenID] = analysis
+	}
+	read := map[string]bool{}
 	for _, edge := range mapped.Edges {
 		token := record.Str(edge, "token_id")
-		if _, read := newest[token]; read || token == "" || !eventdom.IsCurrent(edge) || !record.Truthy(edge["credible"]) {
+		if read[token] || token == "" || !eventdom.IsCurrent(edge) || !record.Truthy(edge["credible"]) {
 			continue
 		}
-		analysis, err := eventsdb.NewestAnalysis(ctx, tx, event.EventID, token)
+		read[token] = true
+		analysis, err := NewestAnalysis(ctx, tx, event.EventID, token, now)
 		if err != nil {
 			return nil, err
 		}
-		if analysis != nil {
+		if answered, asked := newest[token]; analysis != nil && (!asked || !analysis.Cutoff.Before(answered.Cutoff)) {
 			newest[token] = *analysis
 		}
 	}

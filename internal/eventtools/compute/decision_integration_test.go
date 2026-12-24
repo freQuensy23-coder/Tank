@@ -302,3 +302,72 @@ func TestEveryUntoldExpiredCallIsNamed(t *testing.T) {
 		t.Fatal(ids)
 	}
 }
+
+func TestPort_test_condition_refresh_keeps_the_current_minute(t *testing.T) {
+	w := scenario.Begin(t)
+	w.OpenCall(testkit.Now())
+	w.Decide()
+	early := call(w)
+	w.Wait(20*60 + 30)
+	w.Fire(scenario.Token, "UPGRADE")
+	w.Wait(60)
+	result, err := w.Tools.Dispatch(testkit.Context(t), early, scenario.Write(early))
+	scenario.Must(t, err)
+	if want := testkit.Now().Add(21 * time.Minute); result.Status != rows.ToolOK || len(w.Truth.Cutoffs) != 1 ||
+		!w.Truth.Cutoffs[0].Equal(want) {
+		t.Fatal(result.Text, w.Truth.Cutoffs)
+	}
+}
+
+func TestPort_test_condition_firing_during_refresh_wait_is_deferred_until_its_own_refresh(t *testing.T) {
+	w := scenario.Begin(t)
+	w.OpenCall(testkit.Now())
+	w.Decide()
+	upgrade, downgrade := armed(w, "UPGRADE"), armed(w, "DOWNGRADE")
+	w.Wait(120)
+	w.Fire(scenario.Token, "UPGRADE")
+	w.Wait(90)
+	w.Truth.Before = func() { w.Fire(scenario.Token, "DOWNGRADE") }
+	w.Decide()
+	after := watches(w)
+	if after[upgrade.WatchID].ConsumedAt == nil || after[downgrade.WatchID].ConsumedAt != nil {
+		t.Fatalf("%+v %+v", after[upgrade.WatchID], after[downgrade.WatchID])
+	}
+	w.Truth.Before = nil
+	w.Wait(60)
+	w.Decide()
+	if watches(w)[downgrade.WatchID].ConsumedAt == nil || len(w.Truth.Cutoffs) != 2 {
+		t.Fatalf("%+v %v", watches(w)[downgrade.WatchID], w.Truth.Cutoffs)
+	}
+}
+
+func TestPort_test_event_only_risk_watch_never_waits_for_market_refresh(t *testing.T) {
+	for _, one := range []struct {
+		role, metric string
+		value        any
+		action       string
+	}{
+		{"INVALIDATION", "event.contradiction_fatal", true, "EXIT"}, {"DOWNGRADE", "milestone.outcome", "FAILED", "REDUCE"},
+	} {
+		t.Run(one.role, func(t *testing.T) {
+			w := scenario.Begin(t)
+			w.OpenCall(testkit.Now())
+			w.Wait(120)
+			token, now := scenario.Token, w.Clock.Now()
+			w.InTx(func(ctx context.Context, tx store.Tx) error {
+				return eventsdb.AddWatch(ctx, tx, rows.Watch{
+					WatchID: "CND-RISK", EventID: scenario.Event, TokenID: &token, Kind: rows.WatchMetric, Origin: "DECISION",
+					Role: &one.role, Text: "Risk", Expr: record.Record{"metric": one.metric, "op": "==", "value": one.value},
+					Status: rows.WatchFired, FiredAt: &now, ExpiresAt: now.Add(time.Hour), CreatedAt: now,
+				})
+			})
+			w.Truth.Err = errors.New("ClickHouse is away")
+			if shown := w.Decide(); shown["action"] != one.action {
+				t.Fatal(shown["action"])
+			}
+			if len(w.Truth.Cutoffs) != 0 || len(w.Market.Captured) != 0 || watches(w)["CND-RISK"].ConsumedAt == nil {
+				t.Fatal(w.Truth.Cutoffs, w.Market.Captured)
+			}
+		})
+	}
+}

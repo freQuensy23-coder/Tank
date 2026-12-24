@@ -6,20 +6,20 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "decisions.jsonl.gz": {
-      "cases": 32,
-      "sha256": "5e8573a319c902355f2bfc4dd631030bd5bff85f2b3e290477aa2925631952fe"
+      "cases": 36,
+      "sha256": "f7fa4dae9099241cdfe22b08254c4ec2dfcee0160236d1c0f05fd100f6152e69"
     },
     "leads.jsonl.gz": {
       "cases": 15,
       "sha256": "656f1a671b39bd10eed6fd879cae233716f7e96a76b79756decfcd6a3d36f8b8"
     },
     "markets.jsonl.gz": {
-      "cases": 45,
-      "sha256": "e332e4a407e7151689c7f9b40482fa0a864ba12c99cd16ff6484e0dc7f8f41ad"
+      "cases": 46,
+      "sha256": "79fdb643372363674597ac2d59ac99472577c8da55d2871d3426a5a894676a59"
     },
     "publications.jsonl.gz": {
-      "cases": 46,
-      "sha256": "87db4a4aca01486630f6494f31d3ac9dee9f64f16157e942bc899d97ce7915d3"
+      "cases": 47,
+      "sha256": "140298098027557577a2bfc847e1d9356a46abcc9d7b84e3884c1b456d3ab832"
     },
     "random.jsonl.gz": {
       "cases": 243,
