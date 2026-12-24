@@ -190,7 +190,7 @@ func (d *Dispatcher) fail(
 	}
 	f := d.failureOf(cause)
 	if f.status == rows.ToolError {
-		d.log.Error("Tool call failed", "tool", call.Tool, "error", f.kind, "site", siteOf(cause))
+		d.log.Error("Tool call failed", "tool", call.Tool, "error", f.kind, "site", fault.Site(cause))
 	}
 	answer, err := d.showFailure(call.Tool, f)
 	if err != nil {

@@ -142,16 +142,16 @@ func holder(ctx context.Context, conn lockConn, id int64) (uint32, error) {
 
 func (l *Lock) watch(ctx context.Context) {
 	defer close(l.done)
-	raised := guard(func() error {
+	raised := fault.Guard(func() error {
 		l.keep(ctx)
 		return nil
 	})
 	if raised != nil {
-		l.log.Error("writer lock watch failed: stopping", "key", l.key, "class", fault.KindOf(raised), "at", site(raised))
+		l.log.Error("writer lock watch failed: stopping", "key", l.key, "class", fault.KindOf(raised), "at", fault.Site(raised))
 	}
-	err := guard(func() error { return l.free(ctx) })
+	err := fault.Guard(func() error { return l.free(ctx) })
 	if err != nil {
-		l.log.Warn("writer lock not released", "key", l.key, "class", fault.KindOf(err), "at", site(err))
+		l.log.Warn("writer lock not released", "key", l.key, "class", fault.KindOf(err), "at", fault.Site(err))
 	}
 	if raised != nil {
 		l.markLost()
@@ -283,11 +283,11 @@ func (s *Store) Listen(ctx context.Context, channel string) (<-chan string, erro
 
 func (s *Store) follow(ctx context.Context, conn *pgx.Conn, channel string, out chan<- string) {
 	for conn != nil {
-		err := guard(func() error { return relay(ctx, conn, out) })
+		err := fault.Guard(func() error { return relay(ctx, conn, out) })
 		if ctx.Err() != nil {
 			return
 		}
-		s.log.Warn("notification connection lost; reconnecting", "channel", channel, "class", fault.KindOf(err), "at", site(err))
+		s.log.Warn("notification connection lost; reconnecting", "channel", channel, "class", fault.KindOf(err), "at", fault.Site(err))
 		if conn = s.listenAgain(ctx, channel); conn != nil {
 			deliver(out, "")
 		}
@@ -308,7 +308,7 @@ func relay(ctx context.Context, conn *pgx.Conn, out chan<- string) error {
 func (s *Store) listenAgain(ctx context.Context, channel string) *pgx.Conn {
 	for backoff := listenRetry; s.clock.Sleep(ctx, backoff) == nil; backoff = min(2*backoff, listenRetryMax) {
 		var conn *pgx.Conn
-		err := guard(func() (err error) {
+		err := fault.Guard(func() (err error) {
 			conn, err = s.listen(ctx, channel)
 			return err
 		})

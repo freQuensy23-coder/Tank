@@ -70,7 +70,7 @@ func (t *turn) guarded(run func() error) (err error) {
 	defer leave()
 	defer func() {
 		if recover() != nil {
-			t.Log.Error("Agent turn failed", "session_id", t.id, "error", string(fault.Panic), "site", panicSite())
+			t.Log.Error("Agent turn failed", "session_id", t.id, "error", string(fault.Panic), "site", fault.PanicSite())
 			err = fault.Wrap(fault.Panic, nil, "%s", fault.Panic)
 		}
 		err = t.fail(err)

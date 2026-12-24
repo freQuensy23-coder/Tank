@@ -4,17 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"path/filepath"
-	"runtime"
-	"strings"
 	"sync"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
-
-const panicFrames = 32
 
 type panicError struct{ site, text string }
 
@@ -24,7 +19,7 @@ func (e *panicError) ErrorKind() string { return string(fault.Panic) }
 func Guard(run func() error) (err error) {
 	defer func() {
 		if cause := recover(); cause != nil {
-			err = &panicError{site: panicSite(), text: fmt.Sprint(cause)}
+			err = &panicError{site: fault.PanicSite(), text: fmt.Sprint(cause)}
 		}
 	}()
 	return run()
@@ -36,24 +31,6 @@ func Site(err error) string {
 		return raised.site
 	}
 	return fault.Site(err)
-}
-
-func panicSite() string {
-	callers := make([]uintptr, panicFrames)
-	frames := runtime.CallersFrames(callers[:runtime.Callers(1, callers)])
-	raised := false
-	for {
-		frame, more := frames.Next()
-		inRuntime := strings.HasPrefix(frame.Function, "runtime.")
-		if raised && !inRuntime {
-			name := frame.Function[strings.LastIndexByte(frame.Function, '/')+1:]
-			return fmt.Sprintf("%s:%d:%s", filepath.Base(frame.File), frame.Line, name)
-		}
-		raised = raised || frame.Function == "runtime.gopanic"
-		if !more {
-			return "?"
-		}
-	}
 }
 
 func Every(ctx context.Context, clk clock.Clock, interval time.Duration, run func(ctx context.Context)) {

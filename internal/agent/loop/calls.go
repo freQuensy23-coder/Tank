@@ -146,7 +146,7 @@ func (t *turn) attempt(
 	defer func() {
 		if recover() != nil {
 			t.Log.Error("Built-in tool failed", "session_id", t.id, "tool", call.Name,
-				"error", string(fault.Panic), "site", panicSite())
+				"error", string(fault.Panic), "site", fault.PanicSite())
 			result = contracts.ToolResult{Status: rows.ToolError, Text: brokenText}
 		}
 	}()

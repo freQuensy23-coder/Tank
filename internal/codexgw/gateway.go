@@ -10,10 +10,7 @@ import (
 	"net"
 	"net/http"
 	"os"
-	"path/filepath"
-	"runtime"
 	"strconv"
-	"strings"
 	"sync"
 	"time"
 
@@ -195,27 +192,10 @@ func (g *Gateway) guard(work func() error) (err error) {
 	defer func() {
 		if cause := recover(); cause != nil {
 			err = fault.Wrap(fault.Panic, nil, "%s", fault.Panic)
-			g.log.Error("Codex gateway panicked", "error", string(fault.Panic), "site", panicSite())
+			g.log.Error("Codex gateway panicked", "error", string(fault.Panic), "site", fault.PanicSite())
 		}
 	}()
 	return work()
-}
-
-func panicSite() string {
-	callers := make([]uintptr, 32)
-	frames := runtime.CallersFrames(callers[:runtime.Callers(2, callers)])
-	panicking := false
-	for {
-		frame, more := frames.Next()
-		inRuntime := strings.HasPrefix(frame.Function, "runtime.")
-		if panicking && !inRuntime {
-			return fmt.Sprintf("%s:%d", filepath.Base(frame.File), frame.Line)
-		}
-		panicking = panicking || frame.Function == "runtime.gopanic"
-		if !more {
-			return ""
-		}
-	}
 }
 
 func (g *Gateway) warn(format string, args ...any) {

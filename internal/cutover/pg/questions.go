@@ -305,7 +305,7 @@ func settled(ledger []record.Record, purpose string) bool {
 			entries = append(entries, entry)
 		}
 	}
-	return newestSent(entries) != nil || unresolved(entries)
+	return firstSent(entries) != nil || unresolved(entries)
 }
 
 func (p *plan) questionFiles(message, question record.Record) []rows.QuestionFile {
@@ -405,7 +405,7 @@ func (p *plan) saySent(incoming rows.TelegramMessage, ledger []record.Record) {
 		p.say(p.sentAnswer(incoming, entry, answerPart{Text: record.Str(entry, "text"), Entities: json.RawMessage("[]"), Parts: 1}))
 	}
 	for _, call := range sortedKeys(calls) {
-		sent := newestSent(calls[call])
+		sent := firstSent(calls[call])
 		session, id, _ := strings.Cut(call, "\x00")
 		if sent == nil {
 			p.leave("out.deliveries", session+":"+id, "a file was not confirmed as sent; the old service does not keep its content")
@@ -486,7 +486,7 @@ func (p *plan) sayAnswer(incoming rows.TelegramMessage, question record.Record, 
 	at := *cmp.Or(firstMoment(question, "answered_at", "asked_at"), &p.Now)
 	for _, part := range parts {
 		entries := chunks[int64(part.Part)]
-		if sent := newestSent(entries); sent != nil {
+		if sent := firstSent(entries); sent != nil {
 			message := p.sentAnswer(incoming, sent, part)
 			message.row.ReplyTo = previous
 			p.say(message)

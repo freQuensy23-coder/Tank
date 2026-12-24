@@ -70,7 +70,7 @@ func messageRef(r record.Record, key string) *int64 {
 
 func isLast(r record.Record) bool { return record.Truthy(r["terminal"]) }
 
-func newestSent(ledger []record.Record) record.Record {
+func firstSent(ledger []record.Record) record.Record {
 	var sent record.Record
 	for _, entry := range ledger {
 		if record.Str(entry, "status") == statusSent && messageRef(entry, "message_ref") != nil &&
@@ -202,7 +202,7 @@ func (p *plan) planCardMessages(jobs map[string]record.Record, ledger map[string
 			Kind: rows.TelegramCard, DedupKey: rows.TelegramKeyCard(card.row.EventID, card.row.Version), ChatID: p.alertsChat,
 			EventID: ptr(card.row.EventID), CardVersion: ptr(card.row.Version), CreatedAt: card.row.CreatedAt, Status: rows.TelegramPending,
 		}
-		sent, job := newestSent(entries), jobs[card.key]
+		sent, job := firstSent(entries), jobs[card.key]
 		switch {
 		case sent != nil:
 			row.Status, row.MessageID, row.SentAt = rows.TelegramSent, messageRef(sent, "message_ref"), firstMoment(sent, "sent_at", "at")
@@ -354,7 +354,7 @@ func (p *plan) planNotices(jobs map[string]record.Record, ledger map[string][]re
 			continue
 		}
 		row, owner, reason := noticeRow(notice)
-		sent := newestSent(entries)
+		sent := firstSent(entries)
 		if reason != "" {
 			if job != nil {
 				p.refuse("out.ops_notices", id, reason)

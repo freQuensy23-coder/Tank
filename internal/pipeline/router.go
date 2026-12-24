@@ -148,7 +148,7 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 		asking.Go(func() {
 			defer func() {
 				if recover() != nil {
-					r.Log.Error("Decision-1 call panicked", "class", string(fault.Panic), "at", panicSite())
+					r.Log.Error("Decision-1 call panicked", "class", string(fault.Panic), "at", fault.PanicSite())
 					failures[i] = fault.Wrap(fault.Panic, nil, "Decision-1 call panicked")
 				}
 			}()

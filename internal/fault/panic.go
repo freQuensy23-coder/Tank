@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const panicFrames = 32
+const panicFrames = 64
 
 type panicError struct{ site string }
 
@@ -17,13 +17,13 @@ func (e *panicError) ErrorKind() string { return string(Panic) }
 func Guard(run func() error) (err error) {
 	defer func() {
 		if recover() != nil {
-			err = &panicError{site: panicSite()}
+			err = &panicError{site: PanicSite()}
 		}
 	}()
 	return run()
 }
 
-func panicSite() string {
+func PanicSite() string {
 	callers := make([]uintptr, panicFrames)
 	frames := runtime.CallersFrames(callers[:runtime.Callers(1, callers)])
 	raised := false
