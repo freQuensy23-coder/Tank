@@ -165,17 +165,11 @@ func (d *draft) markFreshness(call contracts.ToolCall) {
 	}
 }
 
-func (d *draft) missing() (truths, decisions []string) {
-	truths, decisions = []string{}, []string{}
-	for _, token := range slices.Compact(slices.Sorted(slices.Values(d.snapshot.Event.Beneficiaries.AnalysisSet))) {
-		if !slices.ContainsFunc(d.truths, func(a rows.Analysis) bool { return a.TokenID == token }) {
-			truths = append(truths, token)
-		}
-		if d.decided(token) == nil {
-			decisions = append(decisions, token)
-		}
-	}
-	return truths, decisions
+func (d *draft) analysed() bool {
+	mapped := d.snapshot.Event.Beneficiaries
+	return mapped != nil && !slices.ContainsFunc(mapped.AnalysisSet, func(token string) bool {
+		return d.decided(token) == nil
+	})
 }
 
 func (d *draft) addMap() {

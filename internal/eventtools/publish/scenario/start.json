@@ -1,0 +1,177 @@
+{
+  "event": {
+    "statement": "World opens access",
+    "lifecycle": "ANALYZING",
+    "event_state": "APPROVED",
+    "state_verified": true,
+    "certainty": "HIGH",
+    "certainty_reason": "Official release",
+    "freshness": "FRESH",
+    "public_at": "2026-12-23T23:00:00Z",
+    "public_precision": "EXACT",
+    "known_to_us_at": "2026-12-23T23:01:00Z",
+    "tokens_mentioned": [
+      "world:WLD"
+    ],
+    "class": "MAJOR",
+    "dims": {
+      "economic_directness": {
+        "value": 8
+      },
+      "magnitude": {
+        "value": 7
+      },
+      "permanence": {
+        "value": 6
+      },
+      "distribution_expansion": {
+        "value": 5
+      },
+      "mechanical_flows": {
+        "value": 4
+      },
+      "surprise": {
+        "value": 3
+      },
+      "implementation": {
+        "value": 2
+      }
+    },
+    "horizon": {
+      "impact_start": "WEEKS"
+    }
+  },
+  "readings": [
+    {
+      "id": "OBS-00000000000000000000000001",
+      "item": "ITM-00000000000000000000000001",
+      "source": "S01",
+      "link": "ORIGIN",
+      "freshness": "FRESH",
+      "facts": [
+        {
+          "type": "STATE",
+          "subject": "World",
+          "predicate": "approved",
+          "object": "product",
+          "quote": "World approved the product",
+          "directionality": "POSITIVE",
+          "evidence_class": "PRIMARY",
+          "verified": true,
+          "state_claim": "APPROVED"
+        }
+      ],
+      "contradictions": []
+    }
+  ],
+  "map": {
+    "analysis_set": [
+      "world:WLD"
+    ],
+    "layers": {
+      "ISSUER_PRODUCT": {
+        "status": "NONE",
+        "edges": [],
+        "note": "Issuer is the primary"
+      },
+      "VENUE_DEX": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No listing identified"
+      },
+      "SETTLEMENT_L1_L2": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No settlement rail identified"
+      },
+      "LIQUIDITY_EXECUTION": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No execution dependency identified"
+      },
+      "LENDING_COLLATERAL": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No lending pool identified"
+      },
+      "ORACLE_DATA": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No oracle dependency identified"
+      },
+      "INTEROPERABILITY": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No cross-chain dependency identified"
+      },
+      "CUSTODY_COMPLIANCE": {
+        "status": "NONE",
+        "edges": [],
+        "note": "No custody provider identified"
+      }
+    },
+    "no_credible_secondary_reason": "No eligible dependency rail",
+    "least_repriced_edge": null,
+    "edges": [
+      {
+        "edge_id": "EDG-world",
+        "token_id": "world:WLD",
+        "entity_name": "World",
+        "role": "PRIMARY",
+        "layer": "ISSUER_PRODUCT",
+        "credible": true,
+        "tradable": true,
+        "capture_class": "DIRECT",
+        "causal_chain": "Fees buy the token",
+        "mechanism_evidence": [],
+        "evidence": [],
+        "exposure_score": 9,
+        "current": true
+      }
+    ]
+  },
+  "truths": [
+    {
+      "token": "world:WLD",
+      "cutoff": "2026-12-23T23:50:00Z",
+      "truth": {
+        "move_class": "SPOT_LED_ACCUMULATION",
+        "data_confidence": {
+          "class": "HIGH"
+        },
+        "primary_window": "W4H",
+        "decisive_facts": [
+          "Price +5% in 4 h",
+          "Spot buying by venue: binance +2,000"
+        ],
+        "relative": {
+          "repricing_band": "EARLY",
+          "windows": {
+            "EVENT": {
+              "r_raw": ".03",
+              "r_btc_adj": ".01",
+              "pctile": 0.4
+            }
+          },
+          "market_context": "NEUTRAL",
+          "context_inputs": {
+            "btc_return_24h": 0.01,
+            "return_normal_range": [
+              -0.02,
+              0.03
+            ]
+          },
+          "anchor": {
+            "ref_price": "10"
+          }
+        },
+        "spot": {},
+        "derivatives": {},
+        "liquidity": {
+          "liquidity_state": "NORMAL"
+        }
+      },
+      "decision": null
+    }
+  ]
+}

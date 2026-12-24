@@ -84,10 +84,8 @@ func (s *Set) publication(
 	if err := checkKind(d); err != nil {
 		return nil, err
 	}
-	if d.kind == rows.CardFull {
-		if refused := d.incomplete(); refused != nil {
-			return refused, nil
-		}
+	if d.kind == rows.CardFull && !d.analysed() {
+		return refusal("ANALYSIS_INCOMPLETE"), nil
 	}
 	if !preliminary && d.kind != rows.CardPartial && !slices.Contains([]int{2, 3}, len(record.List(args, "why"))) {
 		return nil, fault.Value("FULL/UPDATE require 2–3 WHY bullets")
@@ -117,19 +115,6 @@ func checkKind(d *draft) error {
 		return fault.Value("Invalid alert kind")
 	}
 	return nil
-}
-
-func (d *draft) incomplete() record.Record {
-	refused := refusal("ANALYSIS_INCOMPLETE")
-	truths, decisions := []string{}, []string{}
-	if d.snapshot.Event.Beneficiaries != nil {
-		truths, decisions = d.missing()
-		if len(truths) == 0 && len(decisions) == 0 {
-			return nil
-		}
-	}
-	refused["missing_market_truth"], refused["missing_decisions"] = truths, decisions
-	return refused
 }
 
 func (s *Set) rule(d *draft) (verdict, error) {
