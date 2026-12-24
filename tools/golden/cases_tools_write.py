@@ -88,7 +88,10 @@ async def record_event(args, item):
     await tools.prepare(item=item)
     result = await tools.record_event(dict(args, item_id=ITEM), {})
     if not result.get("event_id"):
-        return {"result": result, "reason": (await tools.require("ingest.source_items", ITEM))["extraction_reason"]}
+        return {
+            "result": result,
+            "reason": (await tools.require("ingest.source_items", ITEM))["extraction_reason"],
+        }
     event = await tools.require("evt.events", result["event_id"])
     exact = event["event_time"]["precision"] == "EXACT" and event["event_time"]["value"]
     return {
@@ -237,7 +240,11 @@ def record_cases():
     yield "no-event-bad-time", extraction(is_event=False, public_at=moment("soon", basis="Post")), {}
     yield "public-time", extraction(public_at=moment("yesterday", basis="Post")), {}
     for precision in ("EXACT", "HOUR", "DAY"):
-        yield f"public-{precision}".lower(), extraction(public_at=moment(precision=precision, basis="Post")), {}
+        yield (
+            f"public-{precision}".lower(),
+            extraction(public_at=moment(precision=precision, basis="Post")),
+            {},
+        )
     yield "timing-given", extraction(timing_confidence="LOW"), {}
     for precision in ("EXACT", "BUCKET_1H", "BUCKET_1D", "UNKNOWN"):
         for label, value in (("time", "2026-12-23T10:00:00+03:00"), ("null", None)):
@@ -312,7 +319,11 @@ def observation_cases():
             official,
             {"next_milestone": dict(due, due_at="2026-12-24T00:05:00.000001Z")},
         ),
-        "quotes": (observation(claims=[*moved, claim(evidence=cited()), claim(verified=False)]), official, waiting),
+        "quotes": (
+            observation(claims=[*moved, claim(evidence=cited()), claim(verified=False)]),
+            official,
+            waiting,
+        ),
         "without": (observation(claims=moved), official, {}),
     }
     for name, given in settled.items():
@@ -391,7 +402,10 @@ def assessment_cases():
     for stage in STATES:
         yield f"stage-{stage}".lower(), case(assessment(), stage)
     for label in ("LOW", "MATERIAL", "MAJOR", "STRUCTURAL_SHOCK", "HUGE"):
-        yield f"class-{label}".lower(), case(assessment(**{"class": label}), tokens=[UNI], entities=["ripple"])
+        yield (
+            f"class-{label}".lower(),
+            case(assessment(**{"class": label}), tokens=[UNI], entities=["ripple"]),
+        )
     yield (
         "sources-resolved",
         case(assessment(**{"class": "MAJOR"}), tokens=["AAVE", "UNRESOLVED:QQ"], entities=["sec", "nobody"]),
@@ -440,7 +454,10 @@ def assessment_cases():
         given = horizon("NOW", immediate_market_access=access)
         yield f"access-{label}", case(assessment(impact_horizon=given), "SIGNED")
     yield "conditional", case(assessment(impact_horizon=horizon(ramp="CONDITIONAL")))
-    yield "conditional-named", case(assessment(impact_horizon=horizon(ramp="CONDITIONAL", dependencies=["Vote"])))
+    yield (
+        "conditional-named",
+        case(assessment(impact_horizon=horizon(ramp="CONDITIONAL", dependencies=["Vote"]))),
+    )
     for score, measured, active, evidence in itertools.product(
         (None, 0, 3, 4.5, 7, 10),
         ((), ("eligible_activity",), ("effective_fees",)),
@@ -493,7 +510,10 @@ def beneficiary_cases():
     for stage, exposure in itertools.product(STATES, (0, 5.9, 6, 7.9, 8, 9.9, 10)):
         yield f"primary-{stage}-{exposure}".lower(), case(mapped([edge(exposure=exposure)]), stage)
     for role, state, side, exposure in itertools.product(
-        ("SECONDARY", "COMPETITOR", "LOSER"), [*INTEGRATION, None], ("BOTH", "SOURCE_SIDE_SUPPORT"), (4, 6, 8, 10)
+        ("SECONDARY", "COMPETITOR", "LOSER"),
+        [*INTEGRATION, None],
+        ("BOTH", "SOURCE_SIDE_SUPPORT"),
+        (4, 6, 8, 10),
     ):
         claims = [claim("STATE", state, directionality=side)]
         name = f"{role}-{state}-{side}-{exposure}".lower()
@@ -550,7 +570,10 @@ def beneficiary_cases():
     yield "compatible-entity", case(mapped([]), entities=["uniswap", "aave"])
     yield "compatible-token", case(mapped([]), tokens=[UNI, "UNRESOLVED:QQ"])
     yield "compatible-covered", case(mapped([edge(exposure=4)]), entities=["uniswap"])
-    yield "compatible-order", case(mapped([edge(AAVE)]), entities=["aave", "curve"], tokens=["chainlink:LINK"])
+    yield (
+        "compatible-order",
+        case(mapped([edge(AAVE)]), entities=["aave", "curve"], tokens=["chainlink:LINK"]),
+    )
     yield "notes-absent", case({"edges": [edge()]})
     yield "notes-blank", case(mapped([edge()], layer_reasons=dict(REASONS, ORACLE_DATA=" ")))
     yield "notes-null", case(mapped([edge()], layer_reasons=dict(REASONS, VENUE_DEX=None)))
