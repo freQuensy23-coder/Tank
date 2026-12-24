@@ -6,15 +6,16 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const defaultDatabase = "mkt"
+const (
+	defaultDatabase = "mkt"
+	replayPrefix    = "mkt_replay_"
+)
 
 //go:embed clickhouse.sql
 var baseline string
@@ -110,16 +111,9 @@ func lengthUntil(text, end string) int {
 	return len(text)
 }
 
-func ApplyRetention(ctx context.Context, ch *clickhouse.Client) error { panic("not implemented") }
-func Check(ctx context.Context, ch *clickhouse.Client, database string) error {
-	panic("not implemented")
-}
 func DropReplay(ctx context.Context, ch *clickhouse.Client, database string) error {
-	panic("not implemented")
-}
-func Insert(ctx context.Context, ch *clickhouse.Client, database, table string, rows []marketdata.Row, recordedAt time.Time, version uint64) error {
-	panic("not implemented")
-}
-func Stored(ctx context.Context, ch *clickhouse.Client, database string, like []marketdata.Row) (map[string]marketdata.Row, error) {
-	panic("not implemented")
+	if !databaseName.MatchString(database) || !strings.HasPrefix(database, replayPrefix) {
+		return fault.Value("Not a ClickHouse replay database: %s", database)
+	}
+	return ch.WithDatabase(defaultDatabase).Exec(ctx, "DROP DATABASE IF EXISTS "+database+" SYNC", nil)
 }

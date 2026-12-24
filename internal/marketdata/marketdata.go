@@ -75,24 +75,6 @@ type Liquidation struct {
 	CompleteFeed       bool
 }
 
-type SourcePath string
-
-func RestSource(path string, received bool) SourcePath      { panic("not implemented") }
-func StreamSource(channel string, received bool) SourcePath { panic("not implemented") }
-func (s SourcePath) Received() bool                         { panic("not implemented") }
-
-type AskStep struct {
-	USD       uint32  `json:"usd"`
-	ImpactBps *string `json:"impact_bps"`
-}
-
-func AskAmounts() []uint32                                               { panic("not implemented") }
-func EncodeAskImpact(steps []AskStep) (string, error)                    { panic("not implemented") }
-func AskImpactAt(steps []AskStep, usd float64) (bps float64, known bool) { panic("not implemented") }
-func EventHash(instrumentID string, ts time.Time, side string, price *pydec.Dec, qty pydec.Dec, nth int) string {
-	panic("not implemented")
-}
-
 type Row interface {
 	Table() string
 	Key() string
@@ -100,3 +82,11 @@ type Row interface {
 	Rounded() Row
 	JSON(recordedAt time.Time, version uint64) []byte
 }
+
+var (
+	_ Row = Kline{}
+	_ Row = FlowBar{}
+	_ Row = Book{}
+	_ Row = Reading{}
+	_ Row = Liquidation{}
+)
