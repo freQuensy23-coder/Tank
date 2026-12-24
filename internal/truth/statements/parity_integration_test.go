@@ -6,7 +6,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -183,28 +185,30 @@ const (
 	tickersByValue = "a ticker is one reading for each value"
 )
 
-func acceptedDifferences(test string) map[string]string {
-	known := map[string]map[string]string{
-		"test_the_nearer_of_two_websocket_observations_confirms_and_the_earlier_one_on_a_tie":       {"funding_confirmations": twoPaths},
-		"test_a_rest_estimate_is_confirmed_by_the_nearest_websocket_one_within_a_minute":            {"funding_confirmations": twoPaths},
-		"test_liquidations_are_summed_per_side_with_the_rows_that_have_no_value_counted":            {"liquidations": noNulls},
-		"test_the_normal_range_is_the_quantiles_of_the_settled_equivalents_before_the_window_start": {"funding": oneEquivalent},
-		"test_a_missing_rate_or_an_interval_of_zero_has_no_equivalent":                              {"funding": noNulls},
-		"test_a_book_without_a_spread_is_a_problem":                                                 {"book_fragmentation": noNulls},
-		"test_only_the_latest_book_within_the_hour_before_the_cutoff_is_walked":                     {"book_tiers": smallTier},
-		"test_a_tier_the_levels_cannot_fill_has_no_slippage":                                        {"book_tiers": smallTier},
-		"test_slippage_is_the_vwap_of_the_walk_against_the_mid_in_bps":                              {"book_tiers": smallTier},
-		"test_a_quote_other_than_usd_is_converted_by_its_rate_and_has_no_slippage_without_one":      {"book_tiers": smallTier},
-		"test_rows_after_the_cutoff_or_recorded_or_received_after_assembly_do_not_exist":            {"supply_inventory": readAtOnce},
-		"test_open_interest_and_funding_are_kept_per_key_with_the_precision_of_their_latest_row":    {"series_health": noNulls},
-		"test_liquidations_and_tickers_report_their_latest_row_and_old_rows_are_out_of_range":       {"series_health": tickersByValue},
-		"test_a_ticker_volume_is_that_of_the_latest_ticker_at_or_before_the_cutoff":                 {"ticker_volumes": newestPair},
-		"test_reference_is_the_candidate_with_the_largest_complete_24h_flow":                        {"reference_prices": noNulls},
-		"test_a_provider_bucket_with_an_unknown_edge_is_supplemental_only":                          {"oi_endpoints": bucketsEnd},
-		"test_an_unresolved_venue_does_not_poison_the_known_composite_cohort":                       {"oi_endpoints": bucketsEnd},
-		"test_observations_with_an_unknown_bucket_edge_cannot_train_a_normal_range":                 {"oi_history": bucketsEnd},
-		"test_an_observation_with_an_unresolved_bucket_edge_is_no_endpoint_and_is_counted":          {"oi_endpoints": bucketsEnd},
-		"test_the_basis_is_that_of_the_latest_observation_and_of_the_one_nearest_the_window_start":  {"oi_endpoints": newestPair},
+type difference struct{ why, fields string }
+
+func acceptedDifferences(test string) map[string]difference {
+	known := map[string]map[string]difference{
+		"test_the_nearer_of_two_websocket_observations_confirms_and_the_earlier_one_on_a_tie":       {"funding_confirmations": {twoPaths, "rows 0>1"}},
+		"test_a_rest_estimate_is_confirmed_by_the_nearest_websocket_one_within_a_minute":            {"funding_confirmations": {twoPaths, "rows 1>2"}},
+		"test_liquidations_are_summed_per_side_with_the_rows_that_have_no_value_counted":            {"liquidations": {noNulls, "observations short_count short_native_missing short_usd total_usd"}},
+		"test_the_normal_range_is_the_quantiles_of_the_settled_equivalents_before_the_window_start": {"funding": {oneEquivalent, "normal_high"}},
+		"test_a_missing_rate_or_an_interval_of_zero_has_no_equivalent":                              {"funding": {noNulls, "settled_at settled_eq settled_rate"}},
+		"test_a_book_without_a_spread_is_a_problem":                                                 {"book_fragmentation": {noNulls, "persistent problem"}},
+		"test_only_the_latest_book_within_the_hour_before_the_cutoff_is_walked":                     {"book_tiers": {smallTier, "slippage_t1 split_t1"}},
+		"test_a_tier_the_levels_cannot_fill_has_no_slippage":                                        {"book_tiers": {smallTier, "slippage_t1 split_t1"}},
+		"test_slippage_is_the_vwap_of_the_walk_against_the_mid_in_bps":                              {"book_tiers": {smallTier, "slippage_t1 split_t1"}},
+		"test_a_quote_other_than_usd_is_converted_by_its_rate_and_has_no_slippage_without_one":      {"book_tiers": {smallTier, "slippage_t1 split_t1"}},
+		"test_rows_after_the_cutoff_or_recorded_or_received_after_assembly_do_not_exist":            {"supply_inventory": {readAtOnce, "normal_high normal_low samples"}},
+		"test_open_interest_and_funding_are_kept_per_key_with_the_precision_of_their_latest_row":    {"series_health": {noNulls, "last_at rows"}},
+		"test_liquidations_and_tickers_report_their_latest_row_and_old_rows_are_out_of_range":       {"series_health": {tickersByValue, "last_at rows rows 3>2"}},
+		"test_a_ticker_volume_is_that_of_the_latest_ticker_at_or_before_the_cutoff":                 {"ticker_volumes": {newestPair, "rows 2>1"}},
+		"test_reference_is_the_candidate_with_the_largest_complete_24h_flow":                        {"reference_prices": {noNulls, "flow_detail flow_volume_native"}},
+		"test_a_provider_bucket_with_an_unknown_edge_is_supplemental_only":                          {"oi_endpoints": {bucketsEnd, "cohort end_exact end_mark end_observed_at end_ts_bucket_s oi_native_end oi_native_start oi_usd_end oi_usd_start start_exact start_observed_at start_ts_bucket_s"}},
+		"test_an_unresolved_venue_does_not_poison_the_known_composite_cohort":                       {"oi_endpoints": {bucketsEnd, "cohort end_exact end_observed_at end_ts_bucket_s oi_native_end oi_native_start oi_usd_end oi_usd_start start_exact start_observed_at start_ts_bucket_s"}},
+		"test_observations_with_an_unknown_bucket_edge_cannot_train_a_normal_range":                 {"oi_history": {bucketsEnd, "rows 0>2"}},
+		"test_an_observation_with_an_unresolved_bucket_edge_is_no_endpoint_and_is_counted":          {"oi_endpoints": {bucketsEnd, "cohort end_observed_at oi_native_end oi_native_start oi_usd_end oi_usd_start start_exact start_observed_at start_ts_bucket_s"}},
+		"test_the_basis_is_that_of_the_latest_observation_and_of_the_one_nearest_the_window_start":  {"oi_endpoints": {newestPair, "basis_bps"}},
 	}
 	return known[test]
 }
@@ -286,10 +290,10 @@ func replay(t *testing.T, c golden.Case, asked map[string]query) {
 		var c comparison
 		c.rows(statement, wanted[next].([]any), rows)
 		next++
-		if _, accepted := differences[statement]; accepted {
+		if known, accepted := differences[statement]; accepted {
 			delete(differences, statement)
-			if len(c.problems) == 0 {
-				t.Errorf("%s: the accepted difference is gone", statement)
+			if fields := strings.Join(slices.Sorted(maps.Keys(c.fields)), " "); fields != known.fields {
+				t.Errorf("%s (%s): accepted %q, found %q: %v", statement, known.why, known.fields, fields, c.problems)
 			}
 			continue
 		}

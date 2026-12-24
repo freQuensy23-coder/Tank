@@ -3,7 +3,7 @@ WITH
 SELECT
     instrument_id,
     max(ts) AS observed_at,
-    toString(argMax(value, ts)) AS volume_native
+    toString(argMax(value, (ts, startsWith(source, 'rest:'), source))) AS volume_native
 FROM mkt.readings FINAL
 WHERE instrument_id IN {iids:Array(String)}
   AND metric = 'VOLUME_24H'

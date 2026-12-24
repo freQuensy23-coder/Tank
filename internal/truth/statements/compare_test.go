@@ -70,7 +70,17 @@ func whole(t *testing.T, value any) int64 {
 	return n
 }
 
-type comparison struct{ problems []string }
+type comparison struct {
+	problems []string
+	fields   map[string]bool
+}
+
+func (c *comparison) differ(field string) {
+	if c.fields == nil {
+		c.fields = map[string]bool{}
+	}
+	c.fields[field] = true
+}
 
 func (c *comparison) add(format string, args ...any) {
 	c.problems = append(c.problems, fmt.Sprintf(format, args...))
@@ -152,19 +162,41 @@ func (c *comparison) rows(statement string, want []any, got []map[string]any) {
 	}
 	if len(want) != len(got) {
 		c.add("%s: want %d rows, got %d: %v, not %v", statement, len(want), len(got), got, want)
+		c.differ(fmt.Sprintf("rows %d>%d", len(want), len(got)))
+		c.shared(statement, want, got)
 		return
 	}
 	for i, row := range want {
-		expected := row.(map[string]any)
-		delete(expected, "levels")
-		if len(expected) != len(got[i]) {
-			c.add("%s[%d]: want %d columns, got %d", statement, i, len(expected), len(got[i]))
-		}
-		for _, name := range slices.Sorted(maps.Keys(expected)) {
-			c.value(fmt.Sprintf("%s[%d].%s", statement, i, name), expected[name], got[i][name])
+		c.row(fmt.Sprintf("%s[%d]", statement, i), row.(map[string]any), got[i])
+	}
+}
+
+func (c *comparison) shared(statement string, want []any, got []map[string]any) {
+	for _, item := range want {
+		row := item.(map[string]any)
+		at := slices.IndexFunc(got, func(found map[string]any) bool { return rowKey(found) == rowKey(row) })
+		if at >= 0 {
+			c.row(statement+"["+rowKey(row)+"]", row, got[at])
 		}
 	}
 }
+
+func (c *comparison) row(at string, want, got map[string]any) {
+	delete(want, "levels")
+	if len(want) != len(got) {
+		c.add("%s: want %d columns, got %d", at, len(want), len(got))
+		c.differ("columns")
+	}
+	for _, name := range slices.Sorted(maps.Keys(want)) {
+		before := len(c.problems)
+		c.value(at+"."+name, want[name], got[name])
+		if len(c.problems) > before {
+			c.differ(name)
+		}
+	}
+}
+
+func rowKey(row map[string]any) string { return fmt.Sprint(row["window"], "|", healthKey(row)) }
 
 func healthKey(row map[string]any) string {
 	return fmt.Sprint(row["series"], "|", row["instrument_id"], "|", row["metric_key"], "|", row["kind"])

@@ -57,7 +57,7 @@ FROM
             w, coh, vs, ve,
             arrayMap(v -> arraySort(x -> -x.2, arrayFilter(x -> x.1 = v, b1))[1].3, range(1, nv + 1)) AS latest,
             arrayMap(v -> arraySort(x -> (abs(x.2 - cuts_us[w]), x.2), arrayFilter(x -> x.1 = v, b0))[1].3, range(1, nv + 1)) AS startb,
-            arrayMap(v -> if(ve[v].1 = 0, nil, arraySort(k -> (abs(k.2 - ve[v].2), k.2), arrayFilter(k -> k.1 = v AND abs(k.2 - ve[v].2) <= sync_us, k1))[1].3), range(1, nv + 1)) AS end_marks,
+            arrayMap(v -> if(ve[v].1 = 0, nil, arraySort(k -> (abs(k.2 - ve[v].2), k.2, k.3), arrayFilter(k -> k.1 = v AND abs(k.2 - ve[v].2) <= sync_us, k1))[1].3), range(1, nv + 1)) AS end_marks,
             arrayMap(b -> arraySort(c -> (c.1, c.2),
                 arrayFilter(c -> c.5,
                     arrayMap(
@@ -87,8 +87,8 @@ FROM
             (
                 SELECT
                     w,
-                    arrayMap(x -> (x.1, x.2, x.3, ifNull(x.4, x.3 * arraySort(k -> (abs(k.2 - x.2), k.2), arrayFilter(k -> k.1 = x.1 AND abs(k.2 - x.2) <= sync_us, k0))[1].3), x.5, x.6), r0) AS a0,
-                    arrayMap(x -> (x.1, x.2, x.3, ifNull(x.4, x.3 * arraySort(k -> (abs(k.2 - x.2), k.2), arrayFilter(k -> k.1 = x.1 AND abs(k.2 - x.2) <= sync_us, k1))[1].3), x.5, x.6), r1) AS a1,
+                    arrayMap(x -> (x.1, x.2, x.3, ifNull(x.4, x.3 * arraySort(k -> (abs(k.2 - x.2), k.2, k.3), arrayFilter(k -> k.1 = x.1 AND abs(k.2 - x.2) <= sync_us, k0))[1].3), x.5, x.6), r0) AS a0,
+                    arrayMap(x -> (x.1, x.2, x.3, ifNull(x.4, x.3 * arraySort(k -> (abs(k.2 - x.2), k.2, k.3), arrayFilter(k -> k.1 = x.1 AND abs(k.2 - x.2) <= sync_us, k1))[1].3), x.5, x.6), r1) AS a1,
                     b0, b1, k1
                 FROM
                 (
@@ -117,6 +117,8 @@ FROM
                         WHERE instrument_id IN iids AND metric = 'OI'
                           AND ts >= scan_from AND ts <= cutoff
                           AND recorded_at <= assembled
+                        ORDER BY instrument_id, ts, startsWith(source, 'rest:') DESC, source
+                        LIMIT 1 BY instrument_id, ts
                         UNION ALL
                         SELECT
                             toUInt8(1), toUInt8(indexOf(iids, instrument_id)), toUnixTimestamp64Micro(ts), nil, nil,

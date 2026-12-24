@@ -16,7 +16,7 @@ SELECT
     nilf AS last_ts_bucket_s,
     nilf AS last_interval_h,
     nullIf(maxIf(open_time + INTERVAL 60 SECOND, complete AND c != 0), never) AS valid_at,
-    CAST(sumKahanIf(ifNull(toFloat64(volume_usd), 0), open_time >= cutoff - INTERVAL 1 DAY) AS Nullable(Float64)) AS usd_volume
+    CAST(sumKahanIf(toFloat64(volume_usd), open_time >= cutoff - INTERVAL 1 DAY) AS Nullable(Float64)) AS usd_volume
 FROM mkt.klines_1m FINAL
 WHERE instrument_id IN iids AND open_time >= low AND open_time + INTERVAL 60 SECOND <= cutoff AND recorded_at <= assembled
 GROUP BY instrument_id
@@ -47,7 +47,7 @@ GROUP BY instrument_id
 UNION ALL
 SELECT
     multiIf(metric = 'OI', 'oi', startsWith(metric, 'FUNDING'), 'funding', 'tickers') AS reading_series, instrument_id,
-    if(metric = 'OI', substring(source, position(source, ':') + 1, length(source) - position(source, ':') - if(endsWith(source, '@received'), 9, 0)), '') AS path,
+    if(metric = 'OI' OR startsWith(metric, 'FUNDING'), substring(source, position(source, ':') + 1, length(source) - position(source, ':') - if(endsWith(source, '@received'), 9, 0)), '') AS path,
     multiIf(metric = 'FUNDING_SETTLED', 'SETTLED', metric = 'FUNDING_ESTIMATE', 'CURRENT_ESTIMATE', metric = 'MARK', 'MARK_PRICE', '') AS reading_kind,
     uniqExact(ts),
     max(ts),

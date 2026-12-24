@@ -126,11 +126,13 @@ def prices(row, at, source):
 
 
 def open_interest(row):
-    at, source = moment(row["ts"]), path("rest", row["metric_key"], row.get("ts_prec"))
+    at = moment(row["ts"])
+    source = path("rest", row["metric_key"], row.get("ts_prec"))
     found = prices(row, at, source)
     if row.get("oi_native") is not None:
         size = row.get("ts_bucket_size_s")
         size = None if size is None else int(Decimal(size))
+        source = path("ws" if at.minute % 2 else "rest", row["metric_key"], row.get("ts_prec"))
         found.append(
             reading(row, "OI", at, source, row["oi_native"], value_usd=row.get("oi_usd"), ts_bucket_s=size)
         )
@@ -301,6 +303,6 @@ def new_record(statement, row):
             del row[name]
         row["last_exact"] = row.pop("last_prec") != "COLLECTION_ONLY"
         row["last_ts_bucket_s"] = whole(row.pop("last_bucket_size_s"))
-        row["metric_key"] = row["metric_key"] if row["series"] == "oi" else ""
+        row["metric_key"] = row["metric_key"] if row["series"] in {"oi", "funding"} else ""
         row["kind"] = row["kind"] or ""
     return row

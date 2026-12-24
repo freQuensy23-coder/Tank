@@ -47,21 +47,21 @@ WITH
         (
             SELECT
                 vi,
-                arraySort(y -> (y.1, y.2), groupArray((x.1, series_source, x.2, x.3))) AS s0,
+                arraySort(y -> (y.1, y.2), groupArray((x.1, path, x.2, x.3))) AS s0,
                 arrayFilter((y, nx) -> nx != y.1, s0, arrayPushBack(arrayPopFront(arrayMap(y -> y.1, s0)), toInt64(0))) AS s
             FROM
             (
                 SELECT
                     toUInt8(indexOf(iids, instrument_id)) AS vi,
-                    if(endsWith(source, '@received'), substring(source, 1, length(source) - 9), source) AS series_source,
+                    substring(source, position(source, ':') + 1, length(source) - position(source, ':') - if(endsWith(source, '@received'), 9, 0)) AS path,
                     if(ts < recent_start, intDiv(toUnixTimestamp64Micro(ts), sample_us) * sample_us, toUnixTimestamp64Micro(ts)) AS bucket,
-                    argMax((toUnixTimestamp64Micro(ts), CAST(toFloat64(value) AS Nullable(Float64)), toFloat64(value_usd)), ts) AS x
+                    argMax((toUnixTimestamp64Micro(ts), CAST(toFloat64(value) AS Nullable(Float64)), toFloat64(value_usd)), (ts, startsWith(source, 'rest:'), source)) AS x
                 FROM mkt.readings FINAL
                 WHERE instrument_id IN iids AND metric = 'OI'
                   AND ts >= cutoff - toIntervalSecond({lookback_s:UInt32})
                   AND ts < fromUnixTimestamp64Micro(cutoff_us - arrayMin(lens_us), 'UTC')
                   AND recorded_at <= assembled
-                GROUP BY vi, series_source, bucket
+                GROUP BY vi, path, bucket
             )
             GROUP BY vi
         )
