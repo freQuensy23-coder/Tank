@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"errors"
 
 	"github.com/jackc/pgx/v5"
 
@@ -43,6 +44,14 @@ func critical(ctx context.Context) (context.Context, context.CancelFunc) {
 	return context.WithTimeout(context.WithoutCancel(ctx), criticalTimeout)
 }
 
+func unanswered(safe context.Context, err error) error {
+	err = translate(safe, err)
+	if errors.Is(err, context.DeadlineExceeded) {
+		return &sqlError{kind: "OperationalError", cause: err}
+	}
+	return err
+}
+
 type level struct {
 	store *Store
 	tx    pgx.Tx
@@ -61,7 +70,7 @@ func (s *Store) begin(ctx context.Context, on beginner) (*level, error) {
 	defer cancel()
 	tx, err := on.Begin(safe)
 	if err != nil {
-		return nil, translate(safe, err)
+		return nil, unanswered(safe, err)
 	}
 	return &level{store: s, tx: tx}, nil
 }
@@ -81,7 +90,7 @@ func (l *level) settle(ctx context.Context, run func() error) error {
 	}
 	safe, cancel := critical(ctx)
 	defer cancel()
-	return translate(safe, l.tx.Commit(safe))
+	return unanswered(safe, l.tx.Commit(safe))
 }
 
 func (l *level) rollback(ctx context.Context) {
