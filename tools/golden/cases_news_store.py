@@ -145,7 +145,13 @@ def atom(subtype):
 
 
 def instruments():
-    entry = {"venue": "okx", "market_type": "SWAP", "symbol": "BTC-USDT-SWAP", "base": "BTC", "status": "live"}
+    entry = {
+        "venue": "okx",
+        "market_type": "SWAP",
+        "symbol": "BTC-USDT-SWAP",
+        "base": "BTC",
+        "status": "live",
+    }
     other = {**entry, "symbol": "ETH-USDT-SWAP", "base": "ETH"}
     before = {"BTC-USDT-SWAP": entry, "ETH-USDT-SWAP": other}
     for name, after in {
@@ -245,7 +251,9 @@ def parsed_rows():
             ("unzoned", "2026-12-23T10:00:00"),
             ("day", "2026-12-23"),
         ):
-            row = parsers.feeds(feed(source_id, "Title &amp; one", published), source_id, SOURCES[source_id]["feeds"][0])
+            row = parsers.feeds(
+                feed(source_id, "Title &amp; one", published), source_id, SOURCES[source_id]["feeds"][0]
+            )
             yield f"feed-{source_id}-{name}", source_id, row[0]
     for index in (0, 1):
         for subtype in ("releases", "commits"):
@@ -253,19 +261,21 @@ def parsed_rows():
             row = dict(parsers.feeds(atom(subtype), "S25", configured)[0], feed=configured["url"])
             yield f"github-{index}-{subtype}", "S25", row
     row = dict(parsers.feeds(feed("b", "Binance", None), "S09", SOURCES["S09"]["feeds"][0])[0])
-    row.update(
-        parsers.timestamp_fields(1784023216123), published_at_basis="BINANCE_CMS_DETAIL_PUBLISH_DATE"
-    )
+    row.update(parsers.timestamp_fields(1784023216123), published_at_basis="BINANCE_CMS_DETAIL_PUBLISH_DATE")
     yield "basis", "S09", row
-    yield "hour", "S01", {
-        "external_id": "h",
-        "title": "Hour",
-        "text": "x",
-        "url": "https://example.org/h",
-        "published_at": "2026-12-23T10:00:00Z",
-        "published_at_precision": "BUCKET(1h)",
-        "published_at_bucket_size_s": 3600,
-    }
+    yield (
+        "hour",
+        "S01",
+        {
+            "external_id": "h",
+            "title": "Hour",
+            "text": "x",
+            "url": "https://example.org/h",
+            "published_at": "2026-12-23T10:00:00Z",
+            "published_at_precision": "BUCKET(1h)",
+            "published_at_bucket_size_s": 3600,
+        },
+    )
     yield from documents()
     yield from instruments()
     yield from posts()
