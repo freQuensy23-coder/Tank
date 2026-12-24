@@ -1,9 +1,3 @@
-# The one-time change from the Python release to the Go release, and its way back. Sourced by deploy.sh; the
-# order is contract section 10.2. The file `new-schema` holds the Go release that last worked on the databases:
-# it exists from the first change that the Python release could not live with until a finished way back. The
-# second word `back` means that a way back after the release has begun; only its end lifts that.
-# /data/cutover.json on the volume of tank says whether the new version has ever worked for real.
-
 cutover_state() { compose "$1" run --rm --no-deps -T tank sh -c 'cat /data/cutover.json 2>/dev/null || true' < /dev/null; }
 
 remember() { printf '%s\n' "$*" > new-schema.next && mv new-schema.next new-schema; }
@@ -88,8 +82,6 @@ cutover() {
   echo "converted $(date -u +%T)"
 }
 
-# A failed attempt leaves a second copy of the market data. It goes, because the disk has no room for one per
-# attempt; what a released version has collected stays in its own database.
 revert_market() {
   local go=$1 phase=$2 report aside
   report=$(run_tank "$go" cutover ch --revert) || { echo "$report"; return 1; }

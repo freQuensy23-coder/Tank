@@ -2,9 +2,7 @@
 # The one way Tank reaches production, run by .github/workflows/deploy.yml as `deploy.sh <git sha>`
 # in the host directory holding compose.yaml, .env and this script. It starts the CI-built images
 # of that commit, proves within 8 minutes that they work, and otherwise returns to the previous
-# commit. tank-capture is replaced make-before-break so no minute of prints is lost. A release with
-# deploy/schema-version is a Go release: its schema steps are in schema.sh, the one-time change from the
-# Python release and the way back in cutover.sh.
+# commit. tank-capture is replaced make-before-break so no minute of prints is lost.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 SHA=${1:?usage: deploy.sh <git sha>}

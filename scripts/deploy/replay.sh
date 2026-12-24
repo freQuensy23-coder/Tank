@@ -1,6 +1,4 @@
 #!/bin/bash
-# Empties the database `tank_replay` before a replay, run by .github/workflows/replay-database.yml in the host
-# directory of deploy.sh. The schema belongs to tank_owner, so neither `tank` nor a replay can do it.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 PROJECT=${COMPOSE_PROJECT_NAME:-tank}

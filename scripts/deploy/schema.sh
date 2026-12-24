@@ -1,7 +1,3 @@
-# The PostgreSQL schema `tank` of a Go release. Sourced by deploy.sh and replay.sh, which define PROJECT and
-# compose(). The service has no right to change its schema: these steps run inside the PostgreSQL container as
-# the role tank_owner.
-
 admin() { docker exec -i -u postgres "$PROJECT-postgres-1" psql -XqAt -v ON_ERROR_STOP=1 -d "$1" "${@:2}"; }
 
 market() { docker exec -i "$PROJECT-clickhouse-1" sh -c 'clickhouse-client --user tank --password "$TANK_DB_PASSWORD"'; }
@@ -26,9 +22,6 @@ empty_schema() {
   echo "schema tank of $db is loaded and empty"
 }
 
-# A binary refuses a database with a migration it does not know, and migrations only add. So the names of the
-# migrations that are newer than the release wait in schema_migrations_ahead: a return to the previous release
-# starts, and the next release does not apply them again.
 migrate() {
   local v=$1 known ahead applied script
   known=$(run_tank "$v" db script | sed -n "s/^INSERT INTO tank\.schema_migrations (version) VALUES ('\([a-z0-9_]*\)');\$/\1/p" | paste -sd,) || return 1

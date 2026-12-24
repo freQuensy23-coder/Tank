@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# The disposable databases of one CI job. `start` runs PostgreSQL 16 and ClickHouse 25.8 on loopback ports and
-# hands their addresses to the next steps; `stop` keeps their logs and removes only the containers of this job.
 set -euo pipefail
 owner="${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}"
 results=.test-results
