@@ -1,0 +1,151 @@
+package sandbox
+
+import (
+	"encoding/base64"
+	"encoding/json"
+	"strings"
+	"testing"
+)
+
+func TestBrowserReplies(t *testing.T) {
+	ok := replyPrefix + `{"version":1,"ok":true,"result":{"status":200},"url":"https://x/"}`
+	for raw, want := range map[string]string{
+		"":                           "Sandbox browser worker must return exactly one protocol reply",
+		"noise\n" + ok + "\r\n" + ok: "Sandbox browser worker must return exactly one protocol reply",
+		ok + "\n[exit 1]":            "Sandbox browser transport reported a failed command",
+		"[error: lost]\n" + ok:       "Sandbox browser transport reported a failed command",
+		replyPrefix + "{":            "Sandbox browser worker returned an invalid response; verify the sandbox image and execution status",
+		replyPrefix + "[]":           "Sandbox browser protocol mismatch",
+		replyPrefix + "null":         "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":2,"ok":true,"result":1}`:           "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":1,"ok":1,"result":1}`:              "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":1,"ok":true}`:                      "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":1,"ok":true,"result":1,"url":7}`:   "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":1,"ok":false}`:                     "Sandbox browser protocol mismatch",
+		replyPrefix + `{"version":1,"ok":false,"error":"100% gone"}`: "100% gone",
+		"warning: x\r\n" + ok + "\r\n":                               "",
+		replyPrefix + `{"version":1,"ok":true,"result":null}`:        "",
+	} {
+		text, err := readReply(raw)
+		if err == nil {
+			_, err = parseReply(text)
+		}
+		got := ""
+		if err != nil {
+			got = err.Error()
+		}
+		if got != want {
+			t.Errorf("%q: got %q, want %q", raw, got, want)
+		}
+	}
+	if _, err := readReply(replyPrefix + strings.Repeat("x", maxReplyUnits+1)); err == nil || err.Error() != "Sandbox browser reply exceeds size limit" {
+		t.Errorf("got %v", err)
+	}
+	if _, err := readReply(strings.Repeat("x", 2*maxReplyUnits+1)); err == nil || err.Error() != "Sandbox browser transport output exceeds size limit" {
+		t.Errorf("got %v", err)
+	}
+}
+
+func TestBrowserCommand(t *testing.T) {
+	script, err := browserCommand("SES-1", "goto", map[string]any{"url": "'; rm -rf /"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	head, encoded, _ := strings.Cut(script, " --request ")
+	if want := "'python3' '/opt/tank/browser-worker.py' '--state-dir' '/workspace/.tank-browser/4b034a7f1a8a7f9f4e8c8b467f6b7bbc'"; head != want {
+		t.Errorf("got %s", head)
+	}
+	request, err := base64.StdEncoding.DecodeString(strings.Trim(encoded, "'"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sent struct {
+		Version int               `json:"version"`
+		Op      string            `json:"op"`
+		Args    map[string]string `json:"args"`
+	}
+	if err := json.Unmarshal(request, &sent); err != nil || sent.Version != 1 || sent.Op != "goto" || sent.Args["url"] != "'; rm -rf /" {
+		t.Errorf("got %s, %v", request, err)
+	}
+}
+
+func TestMarkdown(t *testing.T) {
+	for page, want := range map[string]string{
+		"<h1>A <em>b</em></h1><p>one<br>two</p>":                            "# A _b_\n\none\ntwo",
+		"<title>T &amp; t</title><p>x</p>":                                  "# T & t\n\nx",
+		"<p>a <b>bold</b>, <a href='/x y'> link </a>end</p>":                "a **bold**, [link](/x%20y) end",
+		"<ul><li>a<ul><li>b</li></ul></li><li><p>c</p><p>d</p></li></ul>":   "- a\n  - b\n- c\n\n  d",
+		"<ol start=3><li>a</li><li>b</li></ol>":                             "3. a\n4. b",
+		"<pre><code>x  = 1\n  y</code></pre>":                               "```\nx  = 1\n  y\n```",
+		"<blockquote><p>a</p><p>b</p></blockquote>":                         "> a\n>\n> b",
+		"<table><tr><th>A</th><th>B</th></tr><tr><td>1|2</td></tr></table>": "| A | B |\n| --- | --- |\n| 1\\|2 |  |",
+		"<table><tr><td><p>layout</p></td></tr></table>":                    "layout",
+		"<script>x</script><nav>menu</nav><style>y</style><p>text</p>":      "text",
+		"<img src='data:x' alt='gone'><img src=/a.png alt='A'>":             "gone![A](/a.png)",
+		"<p>use <code>a_b</code> now</p><hr>":                               "use `a_b` now\n\n---",
+		"<a href='/card'><h2>Title</h2><p>More</p></a>":                     "[Title More](/card)",
+		"<a href='javascript:x()'>press</a>":                                "press",
+		"":                                                                  "",
+	} {
+		if got := markdown(page); got != want {
+			t.Errorf("%s:\n got %q\nwant %q", page, got, want)
+		}
+	}
+	deep := markdown(strings.Repeat("<div>", 5000) + "end" + strings.Repeat("</div>", 5000))
+	if !strings.Contains(deep, "end") {
+		t.Errorf("a deep page gave %q", deep)
+	}
+}
+
+func TestPageForms(t *testing.T) {
+	for _, c := range []struct {
+		page fetched
+		want string
+	}{
+		{fetched{status: 200, contentType: "", body: []byte("<p>x</p>")}, "x"},
+		{fetched{status: 200, contentType: "text/html; charset=windows-1251", body: []byte("<p>\xf2\xe5\xea\xf1\xf2</p>")}, "текст"},
+		{fetched{status: 200, contentType: "application/rss+xml", body: []byte("<rss>x</rss>")}, "<rss>x</rss>"},
+		{fetched{status: 500, contentType: "text/html", body: []byte("<p>x</p>")}, rawNote + "<p>x</p>"},
+		{fetched{status: 200, contentType: "application/pdf", body: []byte("%PDF\xff")}, rawNote + "%PDF\uFFFD"},
+	} {
+		if got := present(c.page, 100); got != c.want {
+			t.Errorf("%+v: got %q", c.page, got)
+		}
+	}
+	if got := present(fetched{status: 404, contentType: "text/plain", body: []byte(strings.Repeat("x", 60000))}, 60000); got != rawNote+strings.Repeat("x", 50000)+"\n...(truncated, total 60000 chars)" {
+		t.Errorf("got %d characters", len(got))
+	}
+}
+
+func TestSearchCommands(t *testing.T) {
+	number := func(n float64) *float64 { return &n }
+	yes, no := true, false
+	for _, c := range []struct {
+		args grepArgs
+		want string
+	}{
+		{grepArgs{Pattern: "it's"}, `set -o pipefail; rg -l -e 'it'\''s' -- '/workspace' | head -n 250`},
+		{grepArgs{Pattern: "a", Path: "/x", Mode: "count", HeadLimit: number(0)}, `set -o pipefail; rg -c --with-filename -e 'a' -- '/x'`},
+		{grepArgs{Pattern: "a", Mode: "content", IgnoreCase: &yes, Multiline: &yes, After: number(1), Before: number(2), Around: number(0), Glob: "*.{ts,js}", Type: "js", HeadLimit: number(5)},
+			`set -o pipefail; rg -n -i -U --multiline-dotall -A1 -B2 -C0 --glob='*.{ts,js}' --type='js' -e 'a' -- '/workspace' | head -n 5`},
+		{grepArgs{Pattern: "a", Mode: "content", Numbers: &no}, `set -o pipefail; rg -e 'a' -- '/workspace' | head -n 250`},
+	} {
+		if got := grepCommand(c.args); got != c.want {
+			t.Errorf("got  %s\nwant %s", got, c.want)
+		}
+	}
+	for _, c := range []struct {
+		mode string
+		r    result
+		want string
+	}{
+		{"count", result{}, "0\n"},
+		{"content", result{}, "(matches found, but result body is empty)"},
+		{"content", result{finished: finished{code: 141}, stdout: "x\n"}, "x"},
+		{"count", result{stdout: "a:2\nb:3\n"}, "a:2\nb:3\n\nFound 5 total occurrences across 2 files."},
+	} {
+		if got := grepResult(c.mode, c.r); got != c.want {
+			t.Errorf("got %q, want %q", got, c.want)
+		}
+	}
+}
