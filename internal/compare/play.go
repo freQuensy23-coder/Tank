@@ -64,6 +64,8 @@ type player struct {
 	wait     clock.Clock
 	calls    int
 	failure  error
+
+	messenger messenger
 }
 
 func (p *player) build(ctx context.Context, w *replay.World) (*replay.Services, error) {
@@ -155,7 +157,7 @@ func (p *player) deliver(ctx context.Context) error {
 	if err != nil || !due {
 		return err
 	}
-	sender, err := p.engines.sender(&messenger{})
+	sender, err := p.engines.sender(&p.messenger)
 	if err != nil {
 		return err
 	}

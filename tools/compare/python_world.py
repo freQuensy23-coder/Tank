@@ -16,7 +16,14 @@ import market_rows
 
 NOWHERE = "The comparison has no network"
 SESSION = "SES-compare"
-SNAPSHOT = {"id": "analyst", "version": 1, "system": "", "skills": [], "tools": [], "model": {"id": "compare"}}
+SNAPSHOT = {
+    "id": "analyst",
+    "version": 1,
+    "system": "",
+    "skills": [],
+    "tools": [],
+    "model": {"id": "compare"},
+}
 REMOTE = {"id": SESSION, "status": "idle", "agent": SNAPSHOT}
 FINISHED = ("DONE", "FAILED", "EXPIRED")
 ALERTS, OPS = "-1001", "-1002"
@@ -117,7 +124,9 @@ class World:
         self.http = httpx.AsyncClient(transport=httpx.MockTransport(self.transport.telegram))
         market = MarketService(repo, self.settings, http=self.http)
         self.truth = MarketTruthService(repo, self.settings, market)
-        self.tools = EventToolService(repo, self.settings, self.truth, DecisionEngine(self.settings), http=self.http)
+        self.tools = EventToolService(
+            repo, self.settings, self.truth, DecisionEngine(self.settings), http=self.http
+        )
         self.sessions = SessionService(repo, self.settings, self.tools.dispatch, http=self.http)
         self.sessions.request = self.transport.openma
         self.sessions.start_stream = lambda session: None
@@ -164,11 +173,20 @@ class World:
 
         key = new_id("ITM", timestamp=entry["known_at"])
         self.refs[entry["ref"]] = key
-        published = {"published_at": entry["published_at"], "published_at_precision": entry["published_precision"]}
+        published = {
+            "published_at": entry["published_at"],
+            "published_at_precision": entry["published_precision"],
+        }
         source = self.sources.sources[entry["source_id"]]
         row = {name: entry[name] for name in ("external_id", "feed", "url", "title", "observed_at")}
         row |= {name: value for name, value in entry["meta"].items() if value is not None}
-        row |= {"item_id": key, "text": entry["body"], "raw_ref": "compare", "raw_sha256": "0" * 64, **published}
+        row |= {
+            "item_id": key,
+            "text": entry["body"],
+            "raw_ref": "compare",
+            "raw_sha256": "0" * 64,
+            **published,
+        }
         await self.sources.ingest(source, row)
         stored = await self.repo.get("ingest.source_items", key)
         if stored.get("author_organization"):
@@ -237,7 +255,9 @@ class World:
             return
         try:
             if kind == "RUN_MARKET_TRUTH":
-                result = await self.truth.assess(payload["event_id"], payload["token_id"], self.boundary(payload))
+                result = await self.truth.assess(
+                    payload["event_id"], payload["token_id"], self.boundary(payload)
+                )
             elif kind == "DELIVER":
                 await self.delivery.deliver(payload)
             elif kind == "AGENT_MESSAGE":

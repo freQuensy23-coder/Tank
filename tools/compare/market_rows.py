@@ -41,22 +41,30 @@ def bar(entry, quote):
     row, known = dict(entry["row"]), entry["known_at"]
     usd = row.pop("volume_usd", None)
     at = stored(row["open_time"])
-    return row | identity(row, known, at) | {
-        "open_time": at,
-        "open_time_prec": "BUCKET(60s)",
-        "interval_s": PERIOD,
-        "quote_asset": quote,
-        "quote_volume_usd": usd,
-    }
+    return (
+        row
+        | identity(row, known, at)
+        | {
+            "open_time": at,
+            "open_time_prec": "BUCKET(60s)",
+            "interval_s": PERIOD,
+            "quote_asset": quote,
+            "quote_volume_usd": usd,
+        }
+    )
 
 
 def flow_bar(entry, quote):
     row, at = entry["row"], stored(entry["row"]["minute_start"])
-    return row | identity(row, entry["known_at"], at) | {
-        "minute_start": at,
-        "minute_start_prec": "BUCKET(60s)",
-        "quote_asset": quote,
-    }
+    return (
+        row
+        | identity(row, entry["known_at"], at)
+        | {
+            "minute_start": at,
+            "minute_start_prec": "BUCKET(60s)",
+            "quote_asset": quote,
+        }
+    )
 
 
 def book(entry, quote):
@@ -64,12 +72,16 @@ def book(entry, quote):
     row.pop("ask_impact", None)
     venue = row.pop("venue")
     market = "spot" if ":spot:" in row["instrument_id"] else "usdm"
-    return row | identity(row, entry["known_at"], at) | {
-        "exchange_ts": at,
-        "exchange_ts_prec": "EXACT",
-        "quote_asset": quote,
-        "metric_key": f"{venue}.{market}.book.depth",
-    }
+    return (
+        row
+        | identity(row, entry["known_at"], at)
+        | {
+            "exchange_ts": at,
+            "exchange_ts_prec": "EXACT",
+            "quote_asset": quote,
+            "metric_key": f"{venue}.{market}.book.depth",
+        }
+    )
 
 
 def liquidation(entry, quote):
@@ -118,7 +130,12 @@ def interest(group):
     _, key, precision = path(row["source"])
     precision = f"BUCKET({size}s)" if size else precision
     found = identity(row, entry["known_at"], key, stored(row["ts"])) | prices(group)
-    found |= {"ts": stored(row["ts"]), "ts_prec": precision, "timestamp_precision": precision, "metric_key": key}
+    found |= {
+        "ts": stored(row["ts"]),
+        "ts_prec": precision,
+        "timestamp_precision": precision,
+        "metric_key": key,
+    }
     found |= {"oi_native": row["value"], "oi_usd": row.get("value_usd")}
     if size:
         found |= {"ts_bucket_size_s": str(size), "ts_bucket_anchor": "END"}
@@ -133,7 +150,9 @@ def ticker(group):
     found = identity(row, entry["known_at"], key, stored(row["ts"])) | prices(group)
     found |= {"ts": stored(row["ts"]), "ts_prec": precision, "capture_source": origin, "kind": kind}
     if "VOLUME_24H" in group:
-        found["volume_native"] = group["VOLUME_24H"]["row"]["value"]
+        volume = group["VOLUME_24H"]["row"]
+        found |= {"volume_native": volume["value"], "volume_usd": volume.get("value_usd")}
+        found["usd_reason"] = None if volume.get("value_usd") else "QUOTE_USD_RATE_UNAVAILABLE"
     return "mkt.tickers_24h", found
 
 
@@ -143,7 +162,12 @@ def rate_row(entry, kind):
     hours = row.get("interval_h")
     found = identity(row, entry["known_at"], key, kind, stored(row["ts"]))
     found |= {"as_of": stored(row["ts"]), "as_of_prec": precision, "metric_key": key, "kind": kind}
-    found |= {"rate": row["value"], "interval_h": hours, "capture_source": origin, "source_path": row["source"]}
+    found |= {
+        "rate": row["value"],
+        "interval_h": hours,
+        "capture_source": origin,
+        "source_path": row["source"],
+    }
     found["rate_8h_eq"] = str(Decimal(row["value"]) * 8 / Decimal(hours)) if hours else None
     if row.get("funding_time"):
         found |= {"funding_time": stored(row["funding_time"]), "funding_time_prec": "EXACT"}

@@ -35,7 +35,8 @@ class Site:
     def __init__(self, case):
         self.round = 1
         self.pages = {
-            page["url"]: (page["round"], gzip.decompress(base64.b64decode(page["gzip"]))) for page in case["pages"]
+            page["url"]: (page["round"], gzip.decompress(base64.b64decode(page["gzip"])))
+            for page in case["pages"]
         }
 
     async def answer(self, request):
@@ -181,8 +182,13 @@ class Intake:
         for item in sorted(stored, key=lambda row: (row["source_id"], row["external_id"])):
             if item["item_id"] in self.openers:
                 continue
-            for kind, work in (("FILTER_ITEM", self.pipeline.filter_item), ("ROUTE_ITEM", self.pipeline.route_item)):
-                if not await self.repo.list("ops.jobs", filters={"type": kind, "idem_key": item["item_id"]}, limit=1):
+            for kind, work in (
+                ("FILTER_ITEM", self.pipeline.filter_item),
+                ("ROUTE_ITEM", self.pipeline.route_item),
+            ):
+                if not await self.repo.list(
+                    "ops.jobs", filters={"type": kind, "idem_key": item["item_id"]}, limit=1
+                ):
                     continue
                 try:
                     await work({"item_id": item["item_id"]})
@@ -192,7 +198,9 @@ class Intake:
     async def document(self):
         stored = await self.repo.list("ingest.source_items", limit=100000)
         items = [row for row in stored if row["item_id"] not in self.openers]
-        statements = {row["event_id"]: row["statement"] for row in await self.repo.list("evt.events", limit=100)}
+        statements = {
+            row["event_id"]: row["statement"] for row in await self.repo.list("evt.events", limit=100)
+        }
         parsed = [{name: value for name, value in row.items() if name not in BOOKKEEPING} for row in items]
         routing = [self.decision(row, statements) for row in items]
         for source, external, original in self.merged:
@@ -220,6 +228,7 @@ class Intake:
 
 async def played(case, clock, reference):
     from postgres_helpers import PostgresTemplate
+
     from tank.settings import Settings
 
     template = PostgresTemplate()
@@ -238,12 +247,18 @@ async def played(case, clock, reference):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Read the recorded source bodies with the Python service code.")
+    parser = argparse.ArgumentParser(
+        description="Read the recorded source bodies with the Python service code."
+    )
     parser.add_argument("case", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--reference", type=Path, default=Path(__file__).resolve().parents[2])
     options = parser.parse_args()
-    case, output, reference = json.loads(options.case.read_text()), options.output.resolve(), options.reference.resolve()
+    case, output, reference = (
+        json.loads(options.case.read_text()),
+        options.output.resolve(),
+        options.reference.resolve(),
+    )
     clock = python_world.freeze(reference)
     clock.now = market_rows.moment(case["at"])
     document = asyncio.run(played(case, clock, reference))

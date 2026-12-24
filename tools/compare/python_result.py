@@ -82,7 +82,12 @@ def condition(row):
         "created_at": row["created_at"],
     }
     if "review_at" in expr:
-        review = {"kind": "REVIEW", "text": expr["review_question"], "due_at": expr["review_at"], "expr": None}
+        review = {
+            "kind": "REVIEW",
+            "text": expr["review_question"],
+            "due_at": expr["review_at"],
+            "expr": None,
+        }
         found |= review
     return found
 
@@ -156,7 +161,9 @@ async def ops_cards(repo):
         if item["source_id"] == "WEB":
             continue
         shown = render(await snapshot(repo, item["item_id"]))
-        rows.append({"source_id": item["source_id"], "external_id": item["external_id"], "html": shown["html"]})
+        rows.append(
+            {"source_id": item["source_id"], "external_id": item["external_id"], "html": shown["html"]}
+        )
     return rows
 
 

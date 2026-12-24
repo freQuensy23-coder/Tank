@@ -77,7 +77,8 @@ def main():
         "at": MOMENT,
         "feeds": feeds,
         "pages": [
-            {"url": url, "round": number, "gzip": base64.b64encode(body).decode()} for url, body, number in pages
+            {"url": url, "round": number, "gzip": base64.b64encode(body).decode()}
+            for url, body, number in pages
         ],
         "events": events,
     }

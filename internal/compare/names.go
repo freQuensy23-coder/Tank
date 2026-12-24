@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-var identifier = regexp.MustCompile(`\b(?:[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{26}(?:\.[0-9]+)?|web-[0-9a-f]{32}|SES-compare)\b`)
+var identifier = regexp.MustCompile(`\b(?:[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{26}(?:\.[0-9]+)?|web-[0-9a-f]{32}|SES-compare|t\.me/c/1/[0-9]+)\b`)
 
 type names struct {
 	forward, backward map[string]string

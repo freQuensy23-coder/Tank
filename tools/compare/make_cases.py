@@ -36,7 +36,9 @@ def text(value, places):
 
 
 def config():
-    documents = {name: yaml.safe_load((ROOT / "config" / f"{name}.yaml").read_text()) for name in (*CONFIG, "registry")}
+    documents = {
+        name: yaml.safe_load((ROOT / "config" / f"{name}.yaml").read_text()) for name in (*CONFIG, "registry")
+    }
     return documents.pop("registry"), documents
 
 
@@ -120,7 +122,9 @@ class Market:
             trades.append(trade(at + (end - 1) * SECOND, price, buy, len(trades) + 1))
             pieces.append(segment(at + start * SECOND, at + end * SECOND, piece, known - SECOND))
         point = {"boundary": shown(at + 23 * SECOND), "complete": True, "observed_at": shown(known - SECOND)}
-        numbers = {name: str(whole[name]) for name in ("buy_qty", "sell_qty", "buy_usd", "sell_usd", "sum_sq_qty")}
+        numbers = {
+            name: str(whole[name]) for name in ("buy_qty", "sell_qty", "buy_usd", "sell_usd", "sum_sq_qty")
+        }
         self.add(
             "FLOW_BAR",
             known,
@@ -222,13 +226,17 @@ class Market:
             rate = text(chance.gauss(0.0001, 0.00001), 8)
             at = self.end - minute * MINUTE + 11 * SECOND
             self.reading(token, instrument, "FUNDING_ESTIMATE", at, funding, rate, interval_h="8")
-        self.volumes(token, instrument, f"{RATES[venue].rpartition('.')[0]}.ticker")
+        self.volumes(token, instrument, f"{RATES[venue].rpartition('.')[0]}.ticker", closes)
 
-    def volumes(self, token, instrument, key):
+    def volumes(self, token, instrument, key, closes):
         for minute in range(960, 0, -10):
             at = self.end - minute * MINUTE + 20 * SECOND
             total = text(3e7 * self.chance.uniform(0.9, 1.1), 1)
-            self.reading(token, instrument, "VOLUME_24H", at, "rest:" + key, total)
+            dollars = {}
+            if not instrument.startswith("okx"):
+                price = closes[(at - 2 * MINUTE).replace(second=0, microsecond=0)]
+                dollars["value_usd"] = text(float(total) * price, 2)
+            self.reading(token, instrument, "VOLUME_24H", at, "rest:" + key, total, **dollars)
 
     def liquidations(self, token, instrument, closes, places):
         for n in range(40):
@@ -254,8 +262,9 @@ class Market:
         shares = (1, 0.25, 0.4)
         for template, share in zip(SPOT, shares, strict=True):
             instrument = template.format(symbol)
-            self.books(token, instrument, self.bars(token, symbol, instrument, share, places, True), places)
-            self.volumes(token, instrument, f"{instrument.split(':')[0]}.spot.ticker")
+            closes = self.bars(token, symbol, instrument, share, places, True)
+            self.books(token, instrument, closes, places)
+            self.volumes(token, instrument, f"{instrument.split(':')[0]}.spot.ticker", closes)
         for template, share in zip(PERP, (2.5, 1.1, 0.8), strict=True):
             instrument = template.format(symbol)
             closes = self.bars(token, symbol, instrument, share, places, True)
@@ -276,16 +285,26 @@ def path(corners, part):
 def empty():
     numbers = dict.fromkeys(("buy_qty", "sell_qty", "buy_usd", "sell_usd", "sum_sq_qty"), Decimal(0))
     names = ("buy_qty", "sell_qty", "buy_notional", "sell_notional")
-    return numbers | {"n_buy": 0, "n_sell": 0} | {
-        "sizes": {f"B{n}": dict.fromkeys(names, Decimal(0)) | {"n": 0} for n in range(1, 6)}
-    }
+    return (
+        numbers
+        | {"n_buy": 0, "n_sell": 0}
+        | {"sizes": {f"B{n}": dict.fromkeys(names, Decimal(0)) | {"n": 0} for n in range(1, 6)}}
+    )
 
 
 def fill(piece, buy, sell, price, chance):
     for side, quantity in (("buy", buy), ("sell", sell)):
         left = quantity
-        for name, part in (("B1", 0.05), ("B2", 0.2), ("B3", 0.3), ("B4", chance.uniform(0.1, 0.4)), ("B5", 1)):
-            size = left if name == "B5" else min(left, (quantity * Decimal(str(part))).quantize(Decimal("0.01")))
+        for name, part in (
+            ("B1", 0.05),
+            ("B2", 0.2),
+            ("B3", 0.3),
+            ("B4", chance.uniform(0.1, 0.4)),
+            ("B5", 1),
+        ):
+            size = (
+                left if name == "B5" else min(left, (quantity * Decimal(str(part))).quantize(Decimal("0.01")))
+            )
             left -= size
             bucket = piece["sizes"][name]
             bucket[side + "_qty"] += size
@@ -332,7 +351,13 @@ def segment(start, end, piece, known):
 
 
 def trade(at, price, quantity, number):
-    return {"trade_id": str(number), "ts": shown(at), "price": str(price), "qty_native": str(quantity), "side": "buy"}
+    return {
+        "trade_id": str(number),
+        "ts": shown(at),
+        "price": str(price),
+        "qty_native": str(quantity),
+        "side": "buy",
+    }
 
 
 def thinned(market, end):
@@ -341,9 +366,9 @@ def thinned(market, end):
         row = entry["row"]
         if entry["known_at"] > shown(end):
             continue
-        if entry["series"] == "KLINE" and row["instrument_id"].split(":")[0] == "okx":
-            if row["open_time"] < shown(end - timedelta(days=8)):
-                continue
+        old = entry["series"] == "KLINE" and row["open_time"] < shown(end - timedelta(days=8))
+        if old and row["instrument_id"].split(":")[0] == "okx":
+            continue
         keep.append(entry)
     return keep
 
@@ -356,19 +381,31 @@ def supply(token, end, known):
     ]
     unlocks = [
         {
-            "date": shown((end + timedelta(days=day)).replace(hour=0, minute=0, second=0, microsecond=0)),
+            "date": (end + timedelta(days=day)).strftime("%Y-%m-%dT00:00:00Z"),
             "date_prec": "BUCKET(1d)",
             "qty": quantity,
             "label": label,
             "kind": "POTENTIAL_SUPPLY",
             "sale_inferred": False,
         }
-        for day, label, quantity in ((1, "Team", "1000000.0"), (6, "Investors", "2500000.0"), (12, "Fund", "500000.0"))
+        for day, label, quantity in (
+            (1, "Team", "1000000.0"),
+            (6, "Investors", "2500000.0"),
+            (12, "Fund", "500000.0"),
+        )
     ]
     rows = [
         {"kind": "CHAIN_LIQUIDITY", "chain": "Ethereum", "payload": {"series": chains}},
-        {"kind": "UNLOCKS", "payload": {"unlocks": unlocks, "inference_limits": ["POTENTIAL_SUPPLY_IS_NOT_A_SALE"]}},
-        {"kind": "WALLET_FLOWS", "available": False, "reason": "ETHERSCAN_API_KEY_UNCONFIGURED", "payload": {}},
+        {
+            "kind": "UNLOCKS",
+            "payload": {"unlocks": unlocks, "inference_limits": ["POTENTIAL_SUPPLY_IS_NOT_A_SALE"]},
+        },
+        {
+            "kind": "WALLET_FLOWS",
+            "available": False,
+            "reason": "ETHERSCAN_API_KEY_UNCONFIGURED",
+            "payload": {},
+        },
     ]
     at = shown(known)
     return [{"known_at": at, "row": {"token_id": token, "ts": at, **row}} for row in rows]
@@ -383,7 +420,11 @@ def items(path, wanted, known):
     result = []
     for number, (url, at) in enumerate(zip(wanted, known, strict=True), 1):
         row = found[url]
-        meta = {"source_class": row["source_class"], "source_name": row["source_name"], "author": row["author"]}
+        meta = {
+            "source_class": row["source_class"],
+            "source_name": row["source_name"],
+            "author": row["author"],
+        }
         published = row["published_at"] and row["published_at"] <= shown(at)
         result.append(
             {
@@ -407,7 +448,9 @@ def items(path, wanted, known):
 def main():
     from scripts import CASES
 
-    parser = argparse.ArgumentParser(description="Build comparison cases from stored news and stored candles.")
+    parser = argparse.ArgumentParser(
+        description="Build comparison cases from stored news and stored candles."
+    )
     parser.add_argument("candles", help="CSV: pair, start of the half hour, open, high, low, close, volume")
     parser.add_argument("items", help="the raw index of the supplementary captures")
     parser.add_argument("folder", type=Path)
@@ -431,9 +474,10 @@ def main():
             "sheets": given["sheets"],
             "items": items(options.items, given["news"], [start + at for at in given["seen"]]),
             "market": thinned(market.rows, end),
-            "supply": [row for token, *_ in given["tokens"] for row in supply(token, end, start - 90 * MINUTE)],
+            "supply": [
+                row for token, *_ in given["tokens"] for row in supply(token, end, start - 90 * MINUTE)
+            ],
             "steps": [{**step, "at": shown(start + step["at"])} for step in given["steps"]],
-
         }
         target = options.folder / f"{name}.json"
         target.write_text(json.dumps(case, ensure_ascii=False, separators=(",", ":")))

@@ -72,7 +72,10 @@ def event(statement, token, name, claims, public, url, **more):
         "statement": statement,
         "certainty": "HIGH",
         "certainty_reason": "The project itself announced it",
-        "entities": [{"entity_id": token.split(":")[0], "role": "ACTOR"}, {"name": name, "role": "COUNTERPARTY"}],
+        "entities": [
+            {"entity_id": token.split(":")[0], "role": "ACTOR"},
+            {"name": name, "role": "COUNTERPARTY"},
+        ],
         "token_ids": [token],
         "event_time": {"value": None, "precision": "UNKNOWN", "quote": None},
         "public_at": {"value": public, "precision": "EXACT", "basis": "Time of the article", "quote": None},
@@ -155,14 +158,21 @@ def beneficiaries(edges):
 
 
 def card(kind, what, verdict="Watch the market reaction", **more):
-    return {"kind": kind, "what": what, "verdict": verdict, "why": ["The product is new", "Fees can grow"]} | more
+    return {
+        "kind": kind,
+        "what": what,
+        "verdict": verdict,
+        "why": ["The product is new", "Fees can grow"],
+    } | more
 
 
 def arm(token, text, conditions, hours):
     given = []
     for metric, op, value, window, count in conditions:
         leaf = {"metric": metric, "op": op, "value": value}
-        given.append(leaf | ({"window": window} if window else {}) | ({"persist_count": count} if count else {}))
+        given.append(
+            leaf | ({"window": window} if window else {}) | ({"persist_count": count} if count else {})
+        )
     return {"action": "ARM", "token_id": token, "text": text, "conditions": given, "expires_in_hours": hours}
 
 
@@ -259,14 +269,28 @@ def ondo_steps():
                 ONDO_CLAIMS,
                 "2026-10-05T18:49:00Z",
                 ONDO_NEWS,
-                next_milestone={"kind": "First market opens", "due_at": "2026-10-05T19:40:00Z", "source_id": "S16"},
+                next_milestone={
+                    "kind": "First market opens",
+                    "due_at": "2026-10-05T19:40:00Z",
+                    "source_id": "S16",
+                },
             ),
             "record",
         ),
         step(2.5, "get_event", {}, "event_after_record"),
         step(3, "set_assessment", assessment("MAJOR", cited, (8, 7, 7, 7, 4, 8, 6), (ONDO,)), "assess"),
-        step(3.4, "set_beneficiaries", beneficiaries([edge(ONDO, "PRIMARY", "ISSUER_PRODUCT", cited)]), "refused_edges"),
-        step(3.5, "set_beneficiaries", beneficiaries([edge(ONDO, "PRIMARY", "ISSUER_PRODUCT", cited, exposure_score=7)]), "edges"),
+        step(
+            3.4,
+            "set_beneficiaries",
+            beneficiaries([edge(ONDO, "PRIMARY", "ISSUER_PRODUCT", cited)]),
+            "refused_edges",
+        ),
+        step(
+            3.5,
+            "set_beneficiaries",
+            beneficiaries([edge(ONDO, "PRIMARY", "ISSUER_PRODUCT", cited, exposure_score=7)]),
+            "edges",
+        ),
         step(3.7, "get_event", {}, "event_after_edges"),
         market(4, ONDO),
         decide(5, ONDO),
@@ -305,7 +329,12 @@ def uni_steps():
     later = {
         "link": "STATE_UPDATE",
         "claims": [LATER_CLAIM],
-        "public_at": {"value": "2026-10-14T15:20:00Z", "precision": "HOUR", "basis": "Seen now", "quote": None},
+        "public_at": {
+            "value": "2026-10-14T15:20:00Z",
+            "precision": "HOUR",
+            "basis": "Seen now",
+            "quote": None,
+        },
         "freshness": "FRESH",
         "certainty": "HIGH",
         "certainty_reason": "Same author",
@@ -327,8 +356,18 @@ def uni_steps():
             ),
             "record",
         ),
-        step(3, "publish_card", card("PRELIMINARY", "Uniswap launched a hook.", unconfirmed="Volume is open"), "early"),
-        step(4, "set_assessment", assessment("STRUCTURAL_SHOCK", cited, (9, 9, 9, 9, 6, 9, 8), (UNI,)), "assess"),
+        step(
+            3,
+            "publish_card",
+            card("PRELIMINARY", "Uniswap launched a hook.", unconfirmed="Volume is open"),
+            "early",
+        ),
+        step(
+            4,
+            "set_assessment",
+            assessment("STRUCTURAL_SHOCK", cited, (9, 9, 9, 9, 6, 9, 8), (UNI,)),
+            "assess",
+        ),
         step(5, "set_beneficiaries", beneficiaries([edge(UNI, "PRIMARY", "VENUE_DEX", cited)]), "edges"),
         step(5.5, "get_decision", {"token_id": AAVE}, "refused_decision"),
         market(6, UNI),
@@ -337,10 +376,20 @@ def uni_steps():
         step(
             9,
             "set_watch_condition",
-            arm(UNI, "Funding is crowded", [("deriv.funding_vs_normal", "in", ["ABOVE", "NORMAL", "BELOW"], "W4H", 1)], 3),
+            arm(
+                UNI,
+                "Funding is crowded",
+                [("deriv.funding_vs_normal", "in", ["ABOVE", "NORMAL", "BELOW"], "W4H", 1)],
+                3,
+            ),
             "arm",
         ),
-        step(10, "set_watch_condition", question | {"review_question": "Did volume move to the hook?"}, "arm_review"),
+        step(
+            10,
+            "set_watch_condition",
+            question | {"review_question": "Did volume move to the hook?"},
+            "arm_review",
+        ),
         message(24, 1, "ITEM_ADDED"),
         step(25, "get_item", {}, "later_item"),
         step(26, "add_observation", later, "observation"),
@@ -348,7 +397,12 @@ def uni_steps():
         market(40, UNI, name="market_two"),
         decide(41, UNI),
         step(42, "publish_card", card("UPDATE", "The hook works for an hour."), "card_update"),
-        step(43, "set_watch_condition", {"action": "DISARM", "cond_id": taken("arm", "condition", "cond_id")}, "disarm"),
+        step(
+            43,
+            "set_watch_condition",
+            {"action": "DISARM", "cond_id": taken("arm", "condition", "cond_id")},
+            "disarm",
+        ),
         market(100, UNI),
         decide(101, UNI),
         step(102, "publish_card", card("UPDATE", "The market after two hours."), "card_later"),
@@ -364,8 +418,15 @@ def aave_steps():
     cited = claims_of("record", 0)
     denial = {
         "link": "DENIAL",
-        "claims": [claim("Cap Increases on Aave V4", "Aave V4", "gets", "cap increases", "STATE", "CANCELLED")],
-        "public_at": {"value": "2026-10-16T14:44:56Z", "precision": "EXACT", "basis": "Forum post", "quote": None},
+        "claims": [
+            claim("Cap Increases on Aave V4", "Aave V4", "gets", "cap increases", "STATE", "CANCELLED")
+        ],
+        "public_at": {
+            "value": "2026-10-16T14:44:56Z",
+            "precision": "EXACT",
+            "basis": "Forum post",
+            "quote": None,
+        },
         "freshness": "FRESH",
     }
     empty = dict(event("Nothing", AAVE, "Tempo", [], "2026-10-16T00:04:06Z", AAVE_NEWS), is_event=False)
@@ -390,8 +451,18 @@ def aave_steps():
         ),
         step(2.5, "record_event", empty | {"no_event_reason": "Second thoughts"}, "record_again"),
         step(3, "set_assessment", assessment("MATERIAL", cited, (4, 4, 5, 4, None, 5, 4), (AAVE,)), "assess"),
-        step(4, "set_beneficiaries", beneficiaries([edge(AAVE, "PRIMARY", "LENDING_COLLATERAL", cited, exposure_score=5)]), "edges"),
-        step(5, "publish_card", card("PRELIMINARY", "Aave may come to Tempo.", unconfirmed="No vote yet"), "early"),
+        step(
+            4,
+            "set_beneficiaries",
+            beneficiaries([edge(AAVE, "PRIMARY", "LENDING_COLLATERAL", cited, exposure_score=5)]),
+            "edges",
+        ),
+        step(
+            5,
+            "publish_card",
+            card("PRELIMINARY", "Aave may come to Tempo.", unconfirmed="No vote yet"),
+            "early",
+        ),
         market(6, AAVE),
         decide(7, AAVE),
         step(8, "publish_card", card("FULL", "Aave may come to Tempo."), "card"),

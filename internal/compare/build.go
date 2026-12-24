@@ -30,8 +30,8 @@ import (
 )
 
 const (
-	alertsChat = -1
-	opsChat    = -2
+	alertsChat = -1001
+	opsChat    = -1002
 )
 
 type engines struct {
