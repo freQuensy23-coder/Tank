@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
+	"strconv"
+	"strings"
 
 	"github.com/jackc/pgx/v5"
 
@@ -40,6 +42,8 @@ ON CONFLICT DO NOTHING`
 VALUES (@direction, @kind, @key, @chat, @message, @reply_to, @event, @version, @item, @session, @sheet, @content::jsonb,
   @status, @wanted, @sent, @attempts, @due::timestamptz, @error, @created::timestamptz, @sent_at::timestamptz)
 ON CONFLICT DO NOTHING`
+
+	storedInputsSQL = `SELECT session_id || ' ' || dedup_key FROM tank.agent_messages WHERE dedup_key IS NOT NULL`
 
 	messageIDsSQL = `SELECT dedup_key, id FROM tank.telegram_messages WHERE dedup_key = ANY(@keys)`
 )
@@ -365,9 +369,13 @@ func (w *writer) telegram(ctx context.Context) error {
 			owned = append(owned, message)
 		}
 	}
-	err := insertChunks(ctx, w, "telegram_messages", chunkRows, first, each(func(ctx context.Context, tx store.Tx, m plannedMessage) (bool, error) {
-		return insertMessage(ctx, tx, m.row)
-	}))
+	err := insertChunks(ctx, w, "telegram_messages", chunkRows, first, func(ctx context.Context, tx store.Tx, chunk []plannedMessage) (int, error) {
+		full := make([]rows.TelegramMessage, len(chunk))
+		for i, message := range chunk {
+			full[i] = message.row
+		}
+		return w.insertMessages(ctx, tx, full)
+	})
 	if err != nil {
 		return err
 	}
@@ -377,8 +385,23 @@ func (w *writer) telegram(ctx context.Context) error {
 			if err != nil {
 				return 0, err
 			}
-			return each(insertMessage)(ctx, tx, full)
+			return w.insertMessages(ctx, tx, full)
 		})
+}
+
+func (w *writer) insertMessages(ctx context.Context, tx store.Tx, all []rows.TelegramMessage) (int, error) {
+	keys := make([]string, len(all))
+	for i, message := range all {
+		keys[i] = message.DedupKey
+	}
+	stored, err := w.messageIDs(ctx, tx, keys)
+	if err != nil {
+		return 0, err
+	}
+	return each(insertMessage)(ctx, tx, slices.DeleteFunc(all, func(m rows.TelegramMessage) bool {
+		_, known := stored[m.DedupKey]
+		return known
+	}))
 }
 
 func (c *Converter) ownedMessages(ctx context.Context, q store.Querier, chunk []plannedMessage) ([]rows.TelegramMessage, error) {
@@ -442,7 +465,13 @@ func (w *writer) inputs(ctx context.Context) error {
 			if err != nil {
 				return 0, err
 			}
-			return each(agentdb.AddInput)(ctx, tx, full)
+			known, err := store.Collect[string](ctx, tx, storedInputsSQL, nil)
+			if err != nil {
+				return 0, err
+			}
+			return each(agentdb.AddInput)(ctx, tx, slices.DeleteFunc(full, func(m rows.Message) bool {
+				return slices.Contains(known, m.SessionID+" "+*m.DedupKey)
+			}))
 		})
 }
 
@@ -503,7 +532,14 @@ func (w *writer) targets(ctx context.Context) error {
 }
 
 func (w *writer) supply(ctx context.Context) error {
-	return insertChunks(ctx, w, "supply_obs", chunkRows, w.plan.supply, each(always(capturedb.AddSupply)))
+	left, err := missing(ctx, w, `SELECT token_id || '|' || kind || '|' || chain || '|' || (extract(epoch FROM ts) * 1000000)::bigint FROM tank.supply_obs`,
+		w.plan.supply, func(s rows.SupplyObs) string {
+			return strings.Join([]string{s.TokenID, string(s.Kind), s.Chain, strconv.FormatInt(s.TS.UnixMicro(), 10)}, "|")
+		})
+	if err != nil {
+		return err
+	}
+	return insertChunks(ctx, w, "supply_obs", chunkRows, left, each(always(capturedb.AddSupply)))
 }
 
 func (w *writer) feeds(ctx context.Context) error {
