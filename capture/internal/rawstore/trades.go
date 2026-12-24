@@ -139,6 +139,17 @@ func (t *Trades) Flush(now time.Time) error {
 	return err
 }
 
+func identity(line []byte) string {
+	var trade struct {
+		Instrument string `json:"instrument_id"`
+		ID         string `json:"trade_id"`
+	}
+	if err := json.Unmarshal(line, &trade); err != nil {
+		return ""
+	}
+	return trade.Instrument + "|" + trade.ID
+}
+
 func (t *Trades) insert(ctx context.Context, lines [][]byte) (left [][]byte, err error) {
 	err = t.ch.Insert(ctx, Table, lines)
 	class, refused := store.Refused(err)
@@ -148,7 +159,7 @@ func (t *Trades) insert(ctx context.Context, lines [][]byte) (left [][]byte, err
 	case !refused:
 		return lines, err
 	case len(lines) == 1:
-		t.log.Error("raw trade refused and dropped", "table", Table, "class", class)
+		t.log.Error("raw trade refused and dropped", "table", Table, "class", class, "row", identity(lines[0]))
 		return nil, nil
 	}
 	half := len(lines) / 2
