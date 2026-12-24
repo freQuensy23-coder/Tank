@@ -448,3 +448,20 @@ func TestAVerifiedFixtureKeepsItsCardUnsent(t *testing.T) {
 	same(t, record.Str(report.UnavailableEvidence[0].(record.Record), "at"), timeprec.ISO(at(t, "2020-03-01T12:01:00Z")))
 	same(t, report.UnavailableEvidence[2], record.Record{"kind": "DELIVERY", "reason": notDelivery})
 }
+
+func TestAPanicEndsTheRunAndDropsItsDatabase(t *testing.T) {
+	s := newStage(t)
+	var database string
+	report, err := Run(testkit.Context(t), s.given(nil), FreshSession, Deps{
+		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Deadline: time.Minute,
+		Build: func(_ context.Context, w *World) (*Services, error) {
+			database = w.ClickHouse.Database()
+			panic("broken service")
+		},
+	})
+	must(t, err)
+	if report.Status == Completed || report.Output != nil || record.Str(report.Failure, "error_type") != "Panic" {
+		t.Fatalf("%s %v", report.Status, report.Failure)
+	}
+	s.absent(database)
+}
