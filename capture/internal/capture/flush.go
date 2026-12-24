@@ -66,7 +66,7 @@ func (s *Service) Ready() bool {
 			return false
 		}
 	}
-	return len(s.members) > 0
+	return s.ordered
 }
 
 type Status struct {

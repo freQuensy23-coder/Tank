@@ -49,6 +49,7 @@ type Service struct {
 
 	mu           sync.Mutex
 	hotSince     map[string]time.Time
+	ordered      bool
 	groups       map[string]*group
 	members      map[string]*memberState
 	depth        map[string]*memberState
@@ -329,7 +330,7 @@ func (s *Service) syncHot(ctx context.Context, targets []rows.Target) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.hotSince = since
+	s.hotSince, s.ordered = since, true
 	for endpoint, g := range s.groups {
 		if desired[endpoint] == nil {
 			g.cancel()
