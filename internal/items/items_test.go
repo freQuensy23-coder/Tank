@@ -126,6 +126,7 @@ func TestSearchQuery(t *testing.T) {
 		{`a\b & ! ?!`, `'a\\b':*`, true},
 		{"?! -- _", "", false},
 		{"Ёлка", "'ёлка':*", true},
+		{"ΟΔΟΣ İSTANBUL", "'οδοσ':* & 'istanbul':*", true},
 		{"x\x00y", "'xy':*", true},
 	} {
 		if got, ok := SearchQuery(c.text); got != c.want || ok != c.ok {

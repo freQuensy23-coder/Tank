@@ -5,6 +5,7 @@ package newsdb_test
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -57,12 +58,12 @@ func TestInsertFillsDefaultsAndRemovesWhatPostgresRefuses(t *testing.T) {
 	insert(t, s, rows.Item{
 		ItemID: "i", SourceID: "S01", ExternalID: "a\x00b", Status: rows.ItemNew, ObservedAt: now,
 		Title: ptr("x\x00y"), Body: ptr("lone \xed\xa0\x80 surrogate"), URL: ptr("u\x00"), Feed: ptr("f\x00"),
-		Meta: record.Record{"k\x00": []any{"v\x00"}, "tail\\u0000": "kept"},
+		Meta: record.Record{"k\x00": []any{"v\x00", "lone \xed\xa0\x80 surrogate"}, "tail\\u0000": "kept"},
 	})
 	same(t, get(t, s, "i"), rows.Item{
 		ItemID: "i", SourceID: "S01", ExternalID: "ab", Status: rows.ItemNew, ObservedAt: now, NextAttemptAt: now,
 		Title: ptr("xy"), Body: ptr("lone  surrogate"), URL: ptr("u"), Feed: ptr("f"), Priority: 1,
-		Meta: record.Record{"k": []any{"v"}, "tail\\u0000": "kept"},
+		Meta: record.Record{"k": []any{"v", "lone  surrogate"}, "tail\\u0000": "kept"},
 	})
 }
 
@@ -85,6 +86,35 @@ func TestAPublicationIsStoredOnce(t *testing.T) {
 	same(t, known, map[string]string{})
 	if get(t, s, "a"); *get(t, s, "a").Body != "Body" {
 		t.Fatal("the stored text was replaced")
+	}
+}
+
+func TestPollsThatDeriveTheSameIDInsertItOnce(t *testing.T) {
+	s := testkit.Postgres(t)
+	for round := range 200 {
+		var group sync.WaitGroup
+		var inserted atomic.Int32
+		start := make(chan struct{})
+		for range 12 {
+			group.Go(func() {
+				<-start
+				err := s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
+					ok, err := newsdb.Insert(ctx, tx, news(fmt.Sprint(round)))
+					if ok {
+						inserted.Add(1)
+					}
+					return err
+				})
+				if err != nil {
+					t.Error(err)
+				}
+			})
+		}
+		close(start)
+		group.Wait()
+		if inserted.Load() != 1 {
+			t.Fatalf("round %d: %d inserts", round, inserted.Load())
+		}
 	}
 }
 

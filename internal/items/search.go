@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/jackc/pgx/v5"
 
@@ -44,7 +45,7 @@ func SearchQuery(text string) (tsquery string, ok bool) {
 		if !strings.ContainsFunc(word, searchable) {
 			continue
 		}
-		term := "'" + termEscaper.Replace(pytext.Lower(word)) + "':*"
+		term := "'" + termEscaper.Replace(strings.Map(unicode.ToLower, word)) + "':*"
 		if !slices.Contains(terms, term) {
 			terms = append(terms, term)
 		}

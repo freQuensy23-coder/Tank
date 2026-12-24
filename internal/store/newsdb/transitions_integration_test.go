@@ -165,6 +165,24 @@ func TestEachTransitionStartsOnlyFromItsOwnStatus(t *testing.T) {
 	}
 }
 
+func TestAReopenedItemWithATextIsNeverFilteredAgain(t *testing.T) {
+	s := testkit.Postgres(t)
+	scored, unscored, unread := news("scored"), news("unscored"), news("unread")
+	scored.Relevance, unread.ContentHash = ptr(0.7), nil
+	for _, item := range []rows.Item{scored, unscored, unread} {
+		item.Status = rows.ItemFailed
+		insert(t, s, item)
+		change(t, s, true, func(ctx context.Context, tx store.Tx) (bool, error) {
+			return newsdb.Reopen(ctx, tx, item.ItemID, 1, now)
+		})
+	}
+	same(t, get(t, s, "scored").Relevance, ptr(0.7))
+	same(t, get(t, s, "unscored").Relevance, ptr(1.0))
+	if get(t, s, "unread").Relevance != nil {
+		t.Fatal("an item without a text skipped the filter")
+	}
+}
+
 func TestWrongTargetsAreRefused(t *testing.T) {
 	s := testkit.Postgres(t)
 	for name, run := range map[string]func(ctx context.Context, tx store.Tx) error{

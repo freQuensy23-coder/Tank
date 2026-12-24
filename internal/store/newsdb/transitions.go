@@ -100,6 +100,7 @@ func Recapture(ctx context.Context, tx store.Tx, itemID string, now time.Time) (
 
 func Reopen(ctx context.Context, tx store.Tx, itemID string, analysis int, now time.Time) (bool, error) {
 	return changed(ctx, tx, `UPDATE tank.items SET status = 'NEW', outcome = NULL, session_id = NULL, route = @route::jsonb,
+			relevance = CASE WHEN content_hash IS NULL THEN relevance ELSE coalesce(relevance, 1) END,
 			attempts = 0, next_attempt_at = @now::timestamptz
 		WHERE item_id = @id AND status = 'FAILED'`,
 		pgx.NamedArgs{"id": itemID, "route": rows.Route{Reanalysis: analysis}, "now": now})

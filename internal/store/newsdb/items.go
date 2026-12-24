@@ -2,7 +2,6 @@ package newsdb
 
 import (
 	"context"
-	"encoding/json"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -84,10 +83,7 @@ func Due(ctx context.Context, q store.Querier, stage Stage, now time.Time, busy 
 }
 
 func Insert(ctx context.Context, tx store.Tx, item rows.Item) (inserted bool, err error) {
-	args, err := textArgs(item)
-	if err != nil {
-		return false, err
-	}
+	args := textArgs(item)
 	due, priority := item.NextAttemptAt, item.Priority
 	if due.IsZero() {
 		due = item.ObservedAt
@@ -109,17 +105,14 @@ func Insert(ctx context.Context, tx store.Tx, item rows.Item) (inserted bool, er
 			@published_precision, @observed_at::timestamptz, @status, @outcome, @duplicate_of, @priority, @attempts,
 			@due::timestamptz, @relevance, @route::jsonb, @calls, @tokens_in, @tokens_out, @scored_at::timestamptz,
 			@session)
-		ON CONFLICT (source_id, external_id) DO NOTHING`, args)
+		ON CONFLICT DO NOTHING`, args)
 }
 
 func SetText(ctx context.Context, tx store.Tx, item rows.Item, now time.Time) (bool, error) {
 	if item.Body == nil || item.ContentHash == nil {
 		return false, fault.Value("Item %s has no complete text", item.ItemID)
 	}
-	args, err := textArgs(item)
-	if err != nil {
-		return false, err
-	}
+	args := textArgs(item)
 	args["now"] = now
 	return changed(ctx, tx, `UPDATE tank.items SET url = @url, title = @title, body = @body, content_hash = @content_hash,
 			meta = @meta::jsonb, published_at = @published_at::timestamptz, published_precision = @published_precision,
@@ -127,14 +120,10 @@ func SetText(ctx context.Context, tx store.Tx, item rows.Item, now time.Time) (b
 		WHERE item_id = @id AND status = 'NEW' AND content_hash IS NULL`, args)
 }
 
-func textArgs(item rows.Item) (pgx.NamedArgs, error) {
+func textArgs(item rows.Item) pgx.NamedArgs {
 	meta := item.Meta
 	if meta == nil {
 		meta = record.Record{}
-	}
-	raw, err := record.Dumps(meta, record.CanonicalStyle)
-	if err != nil {
-		return nil, err
 	}
 	var precision *string
 	if item.PublishedPrecision != nil {
@@ -143,9 +132,9 @@ func textArgs(item rows.Item) (pgx.NamedArgs, error) {
 	}
 	return pgx.NamedArgs{
 		"id": item.ItemID, "url": cleaned(item.URL), "title": cleaned(item.Title), "body": cleaned(item.Body),
-		"content_hash": item.ContentHash, "meta": json.RawMessage(store.CleanJSON(raw)),
+		"content_hash": item.ContentHash, "meta": meta,
 		"published_at": item.PublishedAt, "published_precision": precision, "relevance": item.Relevance,
-	}, nil
+	}
 }
 
 func changed(ctx context.Context, q store.Querier, sql string, args pgx.NamedArgs) (bool, error) {

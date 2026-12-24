@@ -73,6 +73,7 @@ func TestSearchFindsWordsByTheirBeginning(t *testing.T) {
 	insert(t, s,
 		news("S01", "px-1", "Bitget lists BTC/USDT perpetual", "see app.uniswap.org and uniswap.org/blog"),
 		news("S01", "px-2", "Биржа ДОБАВИТ токен O'Neil", "fee-switch vote, BTC-USDT-SWAP, S-10, 1.5% & more"),
+		news("S01", "px-3", "ΟΔΟΣ İSTANBUL", "raises $2.5B at v1.2.3 on 2026-12-24"),
 	)
 	for text, want := range map[string]string{
 		"btc":                     "px-1 px-2",
@@ -99,8 +100,13 @@ func TestSearchFindsWordsByTheirBeginning(t *testing.T) {
 		`'`:                       "",
 		"%":                       "",
 		"vote\x00":                "px-2",
-		"":                        "px-1 px-2",
-		" \n":                     "px-1 px-2",
+		"ΟΔΟΣ":                    "px-3",
+		"İSTANBUL":                "px-3",
+		"$2.5B":                   "px-3",
+		"v1.2":                    "px-3",
+		"2026-12":                 "px-3",
+		"":                        "px-1 px-2 px-3",
+		" \n":                     "px-1 px-2 px-3",
 		strings.Repeat("a", 5000): "",
 	} {
 		got := strings.Fields(find(t, s, items.Query{Text: text}))
