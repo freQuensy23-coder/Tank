@@ -2,6 +2,8 @@ import itertools
 import tempfile
 from pathlib import Path
 
+from cases_tools_contract_schema import schema_cases
+
 from tank.analysis.decisions import DecisionEngine
 from tank.event_tools import EventToolService
 from tank.market.capture import event_anchor
@@ -350,3 +352,4 @@ def cases():
     ):
         for name, args in group():
             yield EVENTS, f"{function.__name__}-{name}", function, args
+    yield from schema_cases()
