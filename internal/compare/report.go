@@ -15,8 +15,10 @@ const longestValue = 400
 type Report struct {
 	Rows        map[int]int  `json:"rows_compared"`
 	Unexplained []Difference `json:"unexplained"`
+	Waiting     []Difference `json:"waiting_for_a_decision"`
 	Accepted    []Difference `json:"accepted"`
 	Hits        []Hits       `json:"allow_list"`
+	Findings    []Hits       `json:"findings"`
 	Unused      []Rule       `json:"unused_entries"`
 }
 
@@ -25,16 +27,18 @@ type Pair struct {
 	Old, Fresh *Document
 }
 
-func Compare(pairs []Pair, allow *AllowList) *Report {
+func Compare(pairs []Pair, allow, findings *AllowList) *Report {
 	r := &Report{Rows: map[int]int{}}
 	for _, pair := range pairs {
 		for _, l := range lists() {
 			r.Rows[l.level] += len(pair.Old.Rows(l.name))
 		}
 		unexplained, accepted := allow.Apply(Diff(pair.Name, pair.Old, pair.Fresh))
-		r.Unexplained, r.Accepted = append(r.Unexplained, unexplained...), append(r.Accepted, accepted...)
+		unexplained, waiting := findings.Apply(unexplained)
+		r.Unexplained, r.Waiting = append(r.Unexplained, unexplained...), append(r.Waiting, waiting...)
+		r.Accepted = append(r.Accepted, accepted...)
 	}
-	r.Hits, r.Unused = allow.Hits(), allow.Unused()
+	r.Hits, r.Findings, r.Unused = allow.Hits(), findings.Hits(), append(allow.Unused(), findings.Unused()...)
 	return r
 }
 
@@ -63,8 +67,8 @@ func grouped(found []Difference) []group {
 func (r *Report) Write(out io.Writer) error {
 	b := &strings.Builder{}
 	for level := 1; level <= 8; level++ {
-		fmt.Fprintf(b, "level %d: %d rows, %d unexplained, %d accepted\n", level, r.Rows[level],
-			countLevel(r.Unexplained, level), countLevel(r.Accepted, level))
+		fmt.Fprintf(b, "level %d: %d rows, %d unexplained, %d waiting for a decision, %d accepted\n", level, r.Rows[level],
+			countLevel(r.Unexplained, level), countLevel(r.Waiting, level), countLevel(r.Accepted, level))
 	}
 	b.WriteString("\nUnexplained differences\n")
 	for _, g := range grouped(r.Unexplained) {
@@ -72,15 +76,21 @@ func (r *Report) Write(out io.Writer) error {
 		fmt.Fprintf(b, "%d %s %s x%d [%s: %s]\n    old %s\n    new %s\n", d.Level, d.Kind, d.Path, g.count, d.Case, d.Row,
 			shortened(d.Old), shortened(d.New))
 	}
+	b.WriteString("\nFindings that wait for a decision\n")
+	for _, hit := range r.Findings {
+		if hit.Count > 0 {
+			fmt.Fprintf(b, "%s %s x%d %s: %s\n", hit.ID, hit.Verdict, hit.Count, hit.Path, hit.Reason)
+		}
+	}
 	b.WriteString("\nAccepted differences\n")
 	for _, hit := range r.Hits {
 		if hit.Path != "" && hit.Count > 0 {
 			fmt.Fprintf(b, "%d x%d %s: %s\n", hit.Number, hit.Count, hit.Path, hit.Reason)
 		}
 	}
-	b.WriteString("\nEntries of the allow-list without a hit\n")
+	b.WriteString("\nEntries without a hit\n")
 	for _, one := range r.Unused {
-		fmt.Fprintf(b, "%d %s: %s\n", one.Number, one.Path, one.Reason)
+		fmt.Fprintf(b, "%s %s: %s\n", one.label(), one.Path, one.Reason)
 	}
 	_, err := io.WriteString(out, b.String())
 	return err

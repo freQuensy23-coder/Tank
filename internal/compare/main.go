@@ -26,12 +26,12 @@ const (
 	playLimit          = 2 * time.Hour
 
 	usage = `Usage:
-  tank-compare run CASE OUTPUT [--config FOLDER]
+  tank-compare run CASE OUTPUT [--config FOLDER] [--evaluations FILE] [--verbose]
       plays a case with the Go code and writes its result document; needs ` + postgresVariable + ` and ` + clickhouseVariable + `
-  tank-compare intake CASE OUTPUT [--config FOLDER]
+  tank-compare intake CASE OUTPUT [--config FOLDER] [--verbose]
       reads recorded source bodies with the Go code, filters and routes the news; needs ` + postgresVariable + `
   tank-compare diff [--json FILE] FOLDER...
-      compares python.json with go.json in every folder; ends with 1 when a difference is not in the allow-list
+      compares python.json with go.json in every folder; ends with 1 when a difference is not accepted or an entry has no hit
 `
 )
 
@@ -72,6 +72,8 @@ func runCommand(ctx context.Context, args []string, problems io.Writer, play wor
 	flags := flag.NewFlagSet("run", flag.ContinueOnError)
 	flags.SetOutput(problems)
 	folder := flags.String("config", "config", "folder with the configuration")
+	recorded := flags.String("evaluations", "", "decision inputs that the Python run recorded")
+	verbose := flags.Bool("verbose", false, "write every log line")
 	paths, err := positional(flags, args)
 	if err != nil {
 		return err
@@ -83,7 +85,17 @@ func runCommand(ctx context.Context, args []string, problems io.Writer, play wor
 	if err != nil {
 		return err
 	}
-	log := slog.New(slog.NewTextHandler(problems, &slog.HandlerOptions{Level: slog.LevelWarn}))
+	var evaluations []byte
+	if *recorded != "" {
+		if evaluations, err = os.ReadFile(*recorded); err != nil {
+			return err
+		}
+	}
+	level := slog.LevelWarn
+	if *verbose {
+		level = slog.LevelInfo
+	}
+	log := slog.New(slog.NewTextHandler(problems, &slog.HandlerOptions{Level: level}))
 	data, err := os.MkdirTemp("", "tank-compare-")
 	if err != nil {
 		return err
@@ -104,7 +116,7 @@ func runCommand(ctx context.Context, args []string, problems io.Writer, play wor
 	}
 	defer func() { err = errors.Join(err, drop()) }()
 	document, err := play(ctx, raw, Deps{
-		Gen: gen, DatabaseURL: database, ClickHouse: market, Log: log, Deadline: playLimit,
+		Gen: gen, DatabaseURL: database, ClickHouse: market, Log: log, Deadline: playLimit, Evaluations: evaluations,
 	})
 	if err != nil {
 		return err
@@ -169,7 +181,11 @@ func diffCommand(args []string, out, problems io.Writer) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	report := Compare(pairs, allow)
+	findings, err := Findings()
+	if err != nil {
+		return 0, err
+	}
+	report := Compare(pairs, allow, findings)
 	if *whole != "" {
 		if err := report.save(*whole); err != nil {
 			return 0, err
@@ -178,7 +194,7 @@ func diffCommand(args []string, out, problems io.Writer) (int, error) {
 	if err := report.Write(out); err != nil {
 		return 0, err
 	}
-	if len(report.Unexplained) > 0 || len(report.Unused) > 0 {
+	if len(report.Unexplained)+len(report.Waiting)+len(report.Unused) > 0 {
 		return exitDifferent, nil
 	}
 	return 0, nil

@@ -15,7 +15,8 @@ TIMES = {"KLINE": "open_time", "FLOW_BAR": "minute_start", "BOOK": "exchange_ts"
 
 
 def moment(text):
-    return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(UTC)
+    found = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    return found.astimezone(UTC) if found.tzinfo else found.replace(tzinfo=UTC)
 
 
 def stored(text):

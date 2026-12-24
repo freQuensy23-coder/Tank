@@ -35,6 +35,7 @@ type Deps struct {
 	ClickHouse  *clickhouse.Client
 	Log         *slog.Logger
 	Deadline    time.Duration
+	Evaluations []byte
 }
 
 func Play(ctx context.Context, raw []byte, d Deps) (*Document, error) {
@@ -55,7 +56,7 @@ func Play(ctx context.Context, raw []byte, d Deps) (*Document, error) {
 	if report.Status != replay.Completed {
 		return nil, fault.Value("The case %s did not complete: %s", c.ID(), record.PyStr(report.Failure["reason"]))
 	}
-	return p.document, nil
+	return p.document, evaluate(p.document, d.Gen, d.Evaluations)
 }
 
 type player struct {

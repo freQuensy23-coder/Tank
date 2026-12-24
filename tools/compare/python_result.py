@@ -37,9 +37,20 @@ def truth(row):
     }
 
 
-def decision(row, feed="own"):
+def evaluation(entry):
+    given = entry["input"]
     return {
-        "feed": feed,
+        "feed": "python",
+        "event": given["event"]["event_id"],
+        "token_id": given["beneficiary"].get("token_id"),
+        "cutoff": given["market_truth"]["cutoff"],
+        "decision": compared(entry["decision"], "thresholds_version"),
+    }
+
+
+def decision(row):
+    return {
+        "feed": "own",
         "analysis_id": row.get("mta_id"),
         "event": row["event_id"],
         "token_id": row["token_id"],
@@ -177,7 +188,8 @@ async def collect(world, calls):
     versions = {row["alert_id"]: row["version"] for row in cards}
     return {
         "truths": [truth(row) for row in await rows("ana.market_truth")],
-        "decisions": [decision(row) for row in await rows("ana.decisions")],
+        "decisions": [decision(row) for row in await rows("ana.decisions")]
+        + [evaluation(entry) for entry in world.evaluations],
         "cards": [card(row) for row in cards],
         "tool_results": tool_results(calls),
         "watches": [condition(row) for row in await rows("ana.watch_conditions")]

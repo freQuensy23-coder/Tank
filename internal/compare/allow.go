@@ -6,6 +6,7 @@ import (
 	"path"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -16,17 +17,31 @@ const (
 	anyDepth            = "**"
 )
 
+type Verdict string
+
+const (
+	GoDefect     Verdict = "GO_DEFECT"
+	PythonDefect Verdict = "PYTHON_DEFECT"
+	Proposed     Verdict = "PROPOSED"
+)
+
 //go:embed allow.json
 var allowed []byte
 
+//go:embed findings.json
+var classified []byte
+
 type Rule struct {
-	Number int    `json:"n"`
-	Path   string `json:"path"`
-	Kind   Kind   `json:"kind"`
-	Old    string `json:"old"`
-	New    string `json:"new"`
+	Number  int     `json:"n,omitempty"`
+	ID      string  `json:"id,omitempty"`
+	Verdict Verdict `json:"verdict,omitempty"`
+
+	Path   string `json:"path,omitempty"`
+	Kind   Kind   `json:"kind,omitempty"`
+	Old    string `json:"old,omitempty"`
+	New    string `json:"new,omitempty"`
 	Reason string `json:"reason"`
-	Unseen string `json:"unseen"`
+	Unseen string `json:"unseen,omitempty"`
 }
 
 type rule struct {
@@ -36,26 +51,65 @@ type rule struct {
 	hits       int
 }
 
+func (r Rule) label() string {
+	if r.ID != "" {
+		return r.ID
+	}
+	return strconv.Itoa(r.Number)
+}
+
 type AllowList struct {
 	rules []*rule
 }
 
 func Accepted() (*AllowList, error) { return ParseAllowList(allowed) }
 
+func Findings() (*AllowList, error) { return ParseFindings(classified) }
+
 func ParseAllowList(raw []byte) (*AllowList, error) {
+	return parseRules(raw, func(one Rule) error {
+		if one.Number < 1 || one.Number > acceptedDifferences {
+			return fault.Value("The allow-list names the accepted difference %d, which does not exist", one.Number)
+		}
+		if one.ID != "" || one.Verdict != "" {
+			return fault.Value("The accepted difference %d has no id and no verdict of its own", one.Number)
+		}
+		if (one.Path == "") == (one.Unseen == "") {
+			return fault.Value("The accepted difference %d needs either a path or unseen", one.Number)
+		}
+		return nil
+	})
+}
+
+func ParseFindings(raw []byte) (*AllowList, error) {
+	return parseRules(raw, func(one Rule) error {
+		if one.ID == "" || one.Number != 0 {
+			return fault.Value("A finding has an id and no number")
+		}
+		if one.Verdict != GoDefect && one.Verdict != PythonDefect && one.Verdict != Proposed {
+			return fault.Value("The finding %s has the unknown verdict %s", one.ID, string(one.Verdict))
+		}
+		if (one.Path == "") == (one.Unseen == "") {
+			return fault.Value("The finding %s needs either a path or unseen", one.ID)
+		}
+		return nil
+	})
+}
+
+func parseRules(raw []byte, check func(Rule) error) (*AllowList, error) {
 	var given []Rule
 	decoder := json.NewDecoder(strings.NewReader(string(raw)))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&given); err != nil {
-		return nil, fault.Value("The allow-list cannot be read: %s", err.Error())
+		return nil, fault.Value("The list of differences cannot be read: %s", err.Error())
 	}
 	list := &AllowList{}
 	for _, one := range given {
-		if one.Number < 1 || one.Number > acceptedDifferences {
-			return nil, fault.Value("The allow-list names the accepted difference %d, which does not exist", one.Number)
+		if err := check(one); err != nil {
+			return nil, err
 		}
-		if one.Reason == "" || (one.Path == "") == (one.Unseen == "") {
-			return nil, fault.Value("The accepted difference %d needs a reason and either a path or unseen", one.Number)
+		if one.Reason == "" {
+			return nil, fault.Value("The difference %s needs a reason", one.label())
 		}
 		made := &rule{Rule: one, segments: strings.Split(one.Path, ".")}
 		for _, part := range []struct {
@@ -67,7 +121,7 @@ func ParseAllowList(raw []byte) (*AllowList, error) {
 			}
 			compiled, err := regexp.Compile("(?s)" + part.text)
 			if err != nil {
-				return nil, fault.Value("The accepted difference %d has a wrong pattern: %s", one.Number, err.Error())
+				return nil, fault.Value("The difference %s has a wrong pattern: %s", one.label(), err.Error())
 			}
 			*part.target = compiled
 		}
@@ -106,7 +160,7 @@ func (l *AllowList) Apply(found []Difference) (unexplained, accepted []Differenc
 			continue
 		}
 		l.rules[i].hits++
-		d.Entry = l.rules[i].Number
+		d.Entry = l.rules[i].label()
 		accepted = append(accepted, d)
 	}
 	return unexplained, accepted

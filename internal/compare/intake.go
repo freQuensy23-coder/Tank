@@ -22,6 +22,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/internal/ratebudget"
@@ -300,7 +301,7 @@ DO UPDATE SET last_poll_at = excluded.last_poll_at, last_ok_at = excluded.last_o
 WHERE source_id = @source AND feed = @feed`, key); err != nil {
 				return err
 			}
-			if err := i.until(ctx, `SELECT (SELECT last_poll_at = @now FROM tank.feeds WHERE source_id = @source AND feed = @feed)
+			if err := i.until(ctx, `SELECT (SELECT cardinality(recent_reads) > 0 FROM tank.feeds WHERE source_id = @source AND feed = @feed)
 AND `+noPages, key); err != nil {
 				return err
 			}
@@ -399,7 +400,7 @@ ORDER BY item_id COLLATE "C"`, nil)
 			}
 			continue
 		}
-		view := without(i.views.Item(*item), "item_id")
+		view := without(i.views.Item(*item), "item_id", items.MetaRepository)
 		view["external_id"] = item.ExternalID
 		if err := d.Add(Parsed, view); err != nil {
 			return nil, err

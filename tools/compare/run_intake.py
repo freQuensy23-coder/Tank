@@ -201,12 +201,19 @@ class Intake:
         statements = {
             row["event_id"]: row["statement"] for row in await self.repo.list("evt.events", limit=100)
         }
-        parsed = [{name: value for name, value in row.items() if name not in BOOKKEEPING} for row in items]
+        parsed = [self.view(row) for row in items]
         routing = [self.decision(row, statements) for row in items]
         for source, external, original in self.merged:
             row = {"source_id": source, "external_id": external, "duplicate": True}
             routing.append(row | {"original": [original["source_id"], original["external_id"]]})
         return {"parsed": parsed, "routing": routing}
+
+    @staticmethod
+    def view(row):
+        shown = {name: value for name, value in row.items() if name not in BOOKKEEPING}
+        if shown["source"] == shown["source_name"]:
+            del shown["source"]
+        return shown
 
     def decision(self, row, statements):
         relevance, route = row["relevance"], row.get("route") or {}

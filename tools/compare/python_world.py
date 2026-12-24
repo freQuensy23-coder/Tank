@@ -105,6 +105,31 @@ class Transport:
         return httpx.Response(200, json={"ok": True, "result": {"message_id": len(self.sent)}})
 
 
+def recorded(engine, kept):
+    from tank.util import canonical_json
+
+    evaluate = engine.evaluate
+
+    def evaluated(event, assessment, beneficiary, market_truth, *, open_call=None, conditions=None):
+        given = {
+            "event": event,
+            "assessment": assessment,
+            "beneficiary": beneficiary,
+            "market_truth": market_truth,
+            "open_call": open_call,
+            "conditions": conditions,
+        }
+        text = canonical_json(given)
+        answer = evaluate(
+            event, assessment, beneficiary, market_truth, open_call=open_call, conditions=conditions
+        )
+        kept.append({"input": json.loads(text), "decision": json.loads(canonical_json(answer))})
+        return answer
+
+    engine.evaluate = evaluated
+    return engine
+
+
 class World:
     def __init__(self, case, clock, repo, folder):
         import httpx
@@ -124,9 +149,9 @@ class World:
         self.http = httpx.AsyncClient(transport=httpx.MockTransport(self.transport.telegram))
         market = MarketService(repo, self.settings, http=self.http)
         self.truth = MarketTruthService(repo, self.settings, market)
-        self.tools = EventToolService(
-            repo, self.settings, self.truth, DecisionEngine(self.settings), http=self.http
-        )
+        self.evaluations = []
+        engine = recorded(DecisionEngine(self.settings), self.evaluations)
+        self.tools = EventToolService(repo, self.settings, self.truth, engine, http=self.http)
         self.sessions = SessionService(repo, self.settings, self.tools.dispatch, http=self.http)
         self.sessions.request = self.transport.openma
         self.sessions.start_stream = lambda session: None

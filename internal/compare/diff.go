@@ -30,7 +30,7 @@ type Difference struct {
 	Kind  Kind   `json:"kind"`
 	Old   any    `json:"old"`
 	New   any    `json:"new"`
-	Entry int    `json:"accepted_as,omitempty"`
+	Entry string `json:"entry,omitempty"`
 }
 
 type comparison struct {

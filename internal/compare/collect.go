@@ -8,8 +8,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
-const feedOwn = "own"
-
 func (p *player) collect(ctx context.Context) error {
 	w := p.engines.world
 	found, err := result.Collect(ctx, w.Store)

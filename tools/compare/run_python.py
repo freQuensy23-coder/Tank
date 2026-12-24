@@ -35,7 +35,11 @@ def main():
     case.pop("steps")
     case |= {"items": renamed, "messages": world.inputs, "calls": calls}
     output.mkdir(parents=True, exist_ok=True)
-    for name, value in (("case.json", case), ("python.json", document)):
+    for name, value in (
+        ("case.json", case),
+        ("python.json", document),
+        ("evaluations.json", world.evaluations),
+    ):
         (output / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
     print(output)
 
