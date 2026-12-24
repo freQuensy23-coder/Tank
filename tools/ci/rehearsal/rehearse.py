@@ -363,6 +363,11 @@ class Rehearsal:
             for statement in (OLD_FEED, NEW_FEED):
                 self.market(statement.replace("{perps}", perps), check=False)
 
+    def go_stale(self):
+        self.feeding.clear()
+        time.sleep(3)
+        self.market("DELETE FROM mkt.klines_1m WHERE open_time > now() - INTERVAL 10 MINUTE")
+
     def sent(self):
         log = self.world / "log.jsonl"
         lines = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
@@ -497,7 +502,7 @@ def scenario(r):
     r.until("the old service works", lambda: r.polled(time.time() - 20))
 
     r.say("the Go release fails its checks in hold")
-    r.feeding.clear()
+    r.go_stale()
     before = checks_of_the_old_release(r, None)
     output = r.deploy(GO, limit=20, expect=1)
     assert f"rolled back to {PYTHON}" in output and "NOT VERIFIED" in output, output[-6000:]
@@ -513,7 +518,7 @@ def scenario(r):
     checks_of_the_replay_step(r)
 
     r.say("Go to Go with a new migration, first with failing checks")
-    r.feeding.clear()
+    r.go_stale()
     output = r.deploy(NEXT, limit=20, expect=1)
     assert f"rolled back to {GO}" in output, output[-6000:]
     r.feeding.set()

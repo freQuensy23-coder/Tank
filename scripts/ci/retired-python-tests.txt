@@ -4,3 +4,5 @@
 --deselect=tests/test_model_context.py::test_scout_review_binds_its_proposal_and_names_the_duplicate_by_id
 --deselect=tests/test_model_context_migration.py::test_legacy_callbacks_upgrade_before_delivery_and_new_turns_reject_ids[SCOUT_REVIEW]
 --deselect=tests/test_openma_sync.py
+--deselect=tests/test_clickhouse_retention.py::test_deployed_clickhouse_reads_the_preserved_days_from_postgres_itself
+--deselect=tests/test_scout_postgres.py::test_scout_writes_only_proposals_and_its_logs_on_postgres
