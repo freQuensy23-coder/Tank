@@ -13,6 +13,7 @@ const xmlNamespace = "http://www.w3.org/XML/1998/namespace"
 const (
 	freeExpansion    = 8 << 20
 	largestExpansion = 100
+	externalEntity   = "external entity"
 )
 
 const (
@@ -58,6 +59,7 @@ type xmlParser struct {
 	xmlScanner
 	handler  xmlHandler
 	entities map[string]string
+	outer    map[string]string
 	external bool
 	bindings []binding
 	open     []openElement
@@ -67,7 +69,7 @@ type xmlParser struct {
 }
 
 func parseXML(data string, handler xmlHandler) (problem string) {
-	p := &xmlParser{xmlScanner: xmlScanner{data: data}, handler: handler, entities: map[string]string{}}
+	p := &xmlParser{xmlScanner: xmlScanner{data: data}, handler: handler, entities: map[string]string{}, outer: map[string]string{}}
 	failure := p.document()
 	if failure == nil {
 		return ""
@@ -353,6 +355,17 @@ func characterReference(raw string) (text string, ok bool) {
 	return string(rune(code)), true
 }
 
+func (p *xmlParser) count(start, end int, inserted string) *xmlError {
+	if len(p.expanded) == 0 {
+		p.outside = end
+	}
+	p.inserted += len(inserted)
+	if total := p.outside + p.inserted; total >= freeExpansion && total > largestExpansion*p.outside {
+		return &xmlError{"limit on input amplification factor (from DTD and entities) breached", start}
+	}
+	return nil
+}
+
 func (p *xmlParser) expand(start int, t token) *xmlError {
 	raw := p.data[start:t.next]
 	if t.kind == tokenCharacter {
@@ -370,19 +383,17 @@ func (p *xmlParser) expand(start int, t token) *xmlError {
 	}
 	text, known := p.entities[name]
 	switch {
-	case !known && p.external:
+	case !known && p.external, p.outer[name] == externalEntity:
 		return nil
 	case !known:
 		return &xmlError{"undefined entity", start}
+	case p.outer[name] != "":
+		return &xmlError{"reference to " + p.outer[name], start}
 	case slices.Contains(p.expanded, name):
 		return &xmlError{"recursive entity reference", start}
 	}
-	if len(p.expanded) == 0 {
-		p.outside = t.next
-	}
-	p.inserted += len(text)
-	if total := p.outside + p.inserted; total >= freeExpansion && total > largestExpansion*p.outside {
-		return &xmlError{"limit on input amplification factor (from DTD and entities) breached", start}
+	if failure := p.count(start, t.next, text); failure != nil {
+		return failure
 	}
 	outer := p.data
 	p.data, p.expanded = text, append(p.expanded, name)
@@ -400,27 +411,27 @@ func (p *xmlParser) value(start int, attr rawAttribute) (string, *xmlError) {
 		return raw, nil
 	}
 	var b strings.Builder
+	failure := p.replace(&b, raw, start, attr)
+	return b.String(), failure
+}
+
+func (p *xmlParser) replace(b *strings.Builder, raw string, start int, attr rawAttribute) *xmlError {
 	inner := xmlScanner{data: raw}
 	for at := 0; at < len(raw); at++ {
 		switch raw[at] {
+		case '<':
+			return &xmlError{badToken, start}
 		case '&':
 			t := inner.reference(at)
-			var text string
-			var ok bool
-			if t.kind == tokenCharacter {
-				if text, ok = characterReference(raw[at:t.next]); !ok {
-					return "", &xmlError{"reference to invalid character number", attr.value + at}
-				}
-			} else if text, ok = predefined(raw[at+1 : t.next-1]); !ok {
-				text, ok = p.entities[raw[at+1:t.next-1]]
-				if !ok && !p.external {
-					return "", &xmlError{"undefined entity", start}
-				}
+			if t.kind != tokenCharacter && t.kind != tokenReference {
+				return &xmlError{badToken, start}
 			}
-			b.WriteString(text)
+			if failure := p.insert(b, raw[at:t.next], start, attr.value+at, attr); failure != nil {
+				return failure
+			}
 			at = t.next - 1
 		case '\r':
-			if at+1 < len(raw) && raw[at+1] == '\n' {
+			if len(p.expanded) == 0 && at+1 < len(raw) && raw[at+1] == '\n' {
 				at++
 			}
 			b.WriteByte(' ')
@@ -430,5 +441,44 @@ func (p *xmlParser) value(start int, attr rawAttribute) (string, *xmlError) {
 			b.WriteByte(raw[at])
 		}
 	}
-	return b.String(), nil
+	return nil
+}
+
+func (p *xmlParser) insert(b *strings.Builder, raw string, start, at int, attr rawAttribute) *xmlError {
+	name := raw[1 : len(raw)-1]
+	if name[0] == '#' {
+		text, ok := characterReference(raw)
+		if !ok {
+			return &xmlError{"reference to invalid character number", at}
+		}
+		b.WriteString(text)
+		return nil
+	}
+	if text, ok := predefined(name); ok {
+		b.WriteString(text)
+		return nil
+	}
+	text, known := p.entities[name]
+	switch {
+	case !known && p.external:
+		return nil
+	case !known:
+		return &xmlError{"undefined entity", start}
+	case p.outer[name] == externalEntity:
+		return &xmlError{"reference to external entity in attribute", at}
+	case p.outer[name] != "":
+		return &xmlError{"reference to " + p.outer[name], at}
+	case slices.Contains(p.expanded, name):
+		return &xmlError{"recursive entity reference", start}
+	}
+	if failure := p.count(start, attr.end, text); failure != nil {
+		return failure
+	}
+	p.expanded = append(p.expanded, name)
+	failure := p.replace(b, text, start, attr)
+	p.expanded = p.expanded[:len(p.expanded)-1]
+	if failure != nil {
+		failure.at = start
+	}
+	return failure
 }

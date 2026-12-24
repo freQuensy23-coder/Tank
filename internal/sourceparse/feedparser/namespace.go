@@ -230,6 +230,13 @@ func (p *xmlParser) subset(at int) (next int, failure *xmlError) {
 		name := p.data[start:stop]
 		if _, known := p.entities[name]; !known {
 			p.entities[name] = p.entityValue(literals[0])
+			switch form := p.skip(stop); {
+			case p.data[form] == '"' || p.data[form] == '\'':
+			case strings.Contains(p.data[strings.LastIndexAny(p.data[:next], `"'`)+1:next], "NDATA"):
+				p.outer[name] = "binary entity"
+			default:
+				p.outer[name] = externalEntity
+			}
 		}
 	}
 	return next + 1, nil
