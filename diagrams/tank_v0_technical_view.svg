@@ -71,8 +71,8 @@
 <rect x="410.0" y="742.0" width="404.0" height="139.0" rx="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.3"/>
 <text x="421.0" y="765.0" font-size="13" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="382.0"><tspan font-weight="700" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">scheduler</tspan></text>
 <text x="422.0" y="787.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="433.0" y="787.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">One loop: runs each source loop at its cadence, every 15 s while</text>
-<text x="433.0" y="802.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">escalated</text>
+<text x="433.0" y="787.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">Two loops: the minute check does not wait for maintenance,</text>
+<text x="433.0" y="802.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">which runs every 30 s</text>
 <text x="422.0" y="820.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="433.0" y="820.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">Creates jobs: EVAL_CONDITIONS every minute, MILESTONE_CHECK</text>
 <text x="433.0" y="835.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="370.0">at a milestone's time, REACTION_CAPTURE at each checkpoint</text>

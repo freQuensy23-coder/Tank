@@ -37,6 +37,7 @@ EVAL_CONDITIONS_BUDGET_S = 15
 
 EVAL_CONDITION_BUDGET_S = 8
 CONDITION_READ_KEEP_S = 600
+CONDITION_READ_SLOTS = 2
 REACTION_RETRY_S = 30
 
 
@@ -56,6 +57,14 @@ def _unfinished_backfill(truth):
 
 class _EvalBudgetSpent(Exception):
     """The EVAL_CONDITIONS batch budget ran out inside a market read."""
+
+    def __init__(self, entry):
+        super().__init__()
+        self.entry = entry
+
+
+class _ReadSlotsFull(Exception):
+    """A new market read is needed while CONDITION_READ_SLOTS reads are unfinished."""
 
 
 def field(record, path):
@@ -111,6 +120,7 @@ class Scheduler:
         self.closing = False
         self._reaction_slots = asyncio.Semaphore(REACTION_MEASUREMENT_SLOTS)
         self._condition_reads = {}
+        self._condition_waits = {}
 
     def threshold(self, name, fixture_default):
         from tank.settings import threshold
@@ -152,31 +162,57 @@ class Scheduler:
         await asyncio.gather(*tasks, return_exceptions=True)
         self.background.clear()
         self._condition_reads.clear()
+        self._condition_waits.clear()
 
     async def run(self, stop):
         try:
-            while not stop.is_set():
-                try:
-                    await self.tick()
-                except Exception:
-                    log.exception("Scheduler tick failed")
-                with contextlib.suppress(TimeoutError):
-                    await asyncio.wait_for(stop.wait(), timeout=30)
+            async with asyncio.TaskGroup() as tasks:
+                tasks.create_task(self.run_minute_checks(stop), name="scheduler-minute-checks")
+                await self.run_maintenance(stop)
         finally:
             await self.close()
 
-    async def tick(self, now=None):
-        now = now or utcnow()
-        bucket_stamp = chosen_boundary(now.replace(second=0, microsecond=0), precision="BUCKET(1m)")
-        bucket = bucket_stamp.value
+    @staticmethod
+    async def wait_for_tick(stop, seconds):
+        with contextlib.suppress(TimeoutError):
+            await asyncio.wait_for(stop.wait(), timeout=seconds)
+
+    async def run_maintenance(self, stop):
+        while not stop.is_set():
+            try:
+                await self.tick()
+            except Exception:
+                log.exception("Scheduler tick failed")
+            await self.wait_for_tick(stop, 30)
+
+    async def run_minute_checks(self, stop):
+        while not stop.is_set():
+            now = utcnow()
+            minute = now.replace(second=0, microsecond=0)
+            next_minute = minute + timedelta(minutes=1)
+            max_wait = 60
+            try:
+                async with asyncio.timeout((next_minute - now).total_seconds()):
+                    await self.enqueue_minute_check(minute, now)
+            except Exception:
+                log.exception("Could not enqueue minute check for %s", minute)
+                max_wait = 5
+            remaining = (next_minute - utcnow()).total_seconds()
+            await self.wait_for_tick(stop, max(0, min(remaining, max_wait)))
+
+    async def enqueue_minute_check(self, minute, now):
+        bucket_stamp = chosen_boundary(minute, precision="BUCKET(1m)")
         await self.repo.enqueue(
             "EVAL_CONDITIONS",
-            {**bucket_stamp.fields("cutoff")},
-            bucket,
+            bucket_stamp.fields("cutoff"),
+            bucket_stamp.value,
             priority=2,
             expires_at=offset_schedule(collection_clock(now), timedelta(minutes=5)),
             max_attempts=2,
         )
+
+    async def tick(self, now=None):
+        now = now or utcnow()
         async for event in self.active_events(now):
             milestone = event.get("next_milestone")
             if (
@@ -541,21 +577,46 @@ class Scheduler:
 
         return truth
 
-    async def condition_read(self, key, requirements, *, run, until, exact=True):
+    @staticmethod
+    def condition_read_base(event_id, token_id, requirements):
+        return event_id, token_id, tuple(sorted((r["metric"], r["window"]) for r in requirements))
+
+    def finished_wait(self, cond_id, key, requirements, *, run, exact):
+        """The read a condition timed out on, as (cutoff stamp, truth), once an earlier batch has used it.
+
+        That batch's other conditions were served from it, so it is no longer shared:
+        only the conditions that still wait for it are evaluated from it.
+        """
+        entry = self._condition_waits.get(cond_id)
+        if entry is None or entry["run"] in (None, run):
+            return None
+        event_id, token_id, stamp = key
+        if entry["base"] != self.condition_read_base(event_id, token_id, requirements):
+            return None
+        if entry["stamp"] != stamp and (exact or parse_time(entry["stamp"].value) > parse_time(stamp.value)):
+            return None
+        return entry["stamp"], entry["task"].result()
+
+    async def condition_read(self, key, requirements, *, run, limit, exact=True):
         """One market read for a condition, as (cutoff stamp, truth).
 
         A read is never cancelled when the EVAL_CONDITIONS budget runs out: it keeps
         running in the background and its result serves the next batch, so the
         incremental market caches it fills survive and a cold read is paid once
         instead of being restarted every minute. A result serves only the batch that
-        first uses it; later batches read again and so see late corrections. With
+        first uses it and the conditions that timed out on it (finished_wait); later
+        batches read again and so see late corrections. With
         exact=False (no persistence window) at most one read per event, token and
         requirements runs at a time, and the newest one answers at its own, possibly
         earlier, cutoff.
+
+        At most CONDITION_READ_SLOTS reads are unfinished at a time. Once a condition
+        is deferred for want of a slot, its batch starts no more reads, so a slot freed
+        later in the batch is not taken by a condition behind it.
         """
         loop = asyncio.get_running_loop()
         event_id, token_id, stamp = key
-        base = (event_id, token_id, tuple(sorted((r["metric"], r["window"]) for r in requirements)))
+        base = self.condition_read_base(event_id, token_id, requirements)
         reads = self._condition_reads
         entry = reads.get((base, stamp))
         if entry is None and not exact:
@@ -574,8 +635,12 @@ class Scheduler:
             if chosen:
                 entry = reads[chosen[0]]
         if entry is None:
+            unfinished = sum(not candidate["task"].done() for candidate in reads.values())
+            if limit["slots_full"] or unfinished >= CONDITION_READ_SLOTS:
+                raise _ReadSlotsFull
             read = self.condition_truth(event_id, token_id, stamp, requirements=requirements)
             entry = {
+                "base": base,
                 "stamp": stamp,
                 "exact": exact,
                 "run": None,
@@ -586,12 +651,12 @@ class Scheduler:
         entry["touched"] = loop.time()
         task = entry["task"]
         if not task.done():
-            remaining = until - loop.time()
+            remaining = limit["until"] - loop.time()
             if remaining <= 0:
-                raise _EvalBudgetSpent
+                raise _EvalBudgetSpent(entry)
             await asyncio.wait({task}, timeout=remaining)
             if not task.done():
-                raise _EvalBudgetSpent
+                raise _EvalBudgetSpent(entry)
         if task.cancelled() or task.exception() is not None:
             reads.pop((base, entry["stamp"]), None)
         entry["run"] = entry["run"] or run
@@ -621,19 +686,43 @@ class Scheduler:
         loop = asyncio.get_running_loop()
         started = loop.time()
         deadline = started + EVAL_CONDITIONS_BUDGET_S
-        limit = {"until": deadline}
+        limit = {"until": deadline, "slots_full": False}
         outcomes = {"evaluated": [], "fired": [], "deferred": []}
 
         run = object()
         clock = loop.time()
         for read_key, entry in list(self._condition_reads.items()):
-            if entry["task"].done() and (
-                entry["run"] is not None or clock - entry["touched"] > CONDITION_READ_KEEP_S
+            task = entry["task"]
+            if not task.done():
+                continue
+            failure = None if task.cancelled() else task.exception()
+            if failure is not None:
+                (event_id, token_id, _), stamp = read_key
+                log.warning(
+                    "EVAL_CONDITIONS: market read for %s %s at %s failed in the background (%s); "
+                    "its conditions are read again",
+                    event_id,
+                    token_id,
+                    stamp.value,
+                    type(failure).__name__,
+                )
+            if (
+                failure is not None
+                or entry["run"] is not None
+                or clock - entry["touched"] > CONDITION_READ_KEEP_S
             ):
                 self._condition_reads.pop(read_key)
+        for cond_id, entry in list(self._condition_waits.items()):
+            task = entry["task"]
+            if task.done() and (
+                task.cancelled()
+                or task.exception() is not None
+                or clock - entry["touched"] > CONDITION_READ_KEEP_S
+            ):
+                self._condition_waits.pop(cond_id)
 
         async def bounded_truth(key, requirements, *, exact=True):
-            return await self.condition_read(key, requirements, run=run, until=limit["until"], exact=exact)
+            return await self.condition_read(key, requirements, run=run, limit=limit, exact=exact)
 
         event_cache = {}
         for position, cond in enumerate(conditions):
@@ -743,20 +832,26 @@ class Scheduler:
                     if market_metric:
                         cache_key = (cond["event_id"], cond["token_id"], evaluation_stamp)
                         entry_key = cache_key if periods else (*cache_key, "NEWEST")
-                        if entry_key not in cache:
-                            requirements = requirement_sets[(cond["event_id"], cond["token_id"])] | {
-                                (item["metric"], item["window"])
-                                for item in self.condition_requirements(cond["expr"])
-                            }
-                            cache[entry_key] = await bounded_truth(
-                                cache_key,
-                                [
-                                    {"metric": metric, "window": window}
-                                    for metric, window in sorted(requirements)
-                                ],
-                                exact=bool(periods),
+                        answer = cache.get(entry_key)
+                        if answer is None:
+                            requirements = [
+                                {"metric": metric, "window": window}
+                                for metric, window in sorted(
+                                    requirement_sets[(cond["event_id"], cond["token_id"])]
+                                    | {
+                                        (item["metric"], item["window"])
+                                        for item in self.condition_requirements(cond["expr"])
+                                    }
+                                )
+                            ]
+                            answer = self.finished_wait(
+                                cond["cond_id"], cache_key, requirements, run=run, exact=bool(periods)
                             )
-                        evaluation_stamp, truth = cache[entry_key]
+                            if answer is None:
+                                answer = cache[entry_key] = await bounded_truth(
+                                    cache_key, requirements, exact=bool(periods)
+                                )
+                        evaluation_stamp, truth = answer
                         evaluation_cutoff = evaluation_stamp.value
                         window_id = int(parse_time(evaluation_cutoff).timestamp()) // seconds
                     value = metric_value(truth, event, metric, expr.get("window", "W1H"))
@@ -818,7 +913,7 @@ class Scheduler:
                                         for name, window in sorted(requirements)
                                     ],
                                 )
-                            except _EvalBudgetSpent:
+                            except (_EvalBudgetSpent, _ReadSlotsFull):
                                 continue
                         _, old_truth = cache[old_key]
                         old_value = metric_value(old_truth, event, metric, expr.get("window", "W1H"))
@@ -856,7 +951,12 @@ class Scheduler:
 
                 try:
                     fired = await evaluate(expr)
-                except _EvalBudgetSpent:
+                except _ReadSlotsFull:
+                    limit["slots_full"] = True
+                    outcomes["deferred"].append({"cond_id": cond["cond_id"], "reason": "READ_SLOTS"})
+                    continue
+                except _EvalBudgetSpent as spent:
+                    self._condition_waits[cond["cond_id"]] = spent.entry
                     await self.repo.put(
                         "ana.watch_conditions",
                         cond["cond_id"],
@@ -874,6 +974,7 @@ class Scheduler:
                         EVAL_CONDITION_BUDGET_S,
                     )
                     continue
+                self._condition_waits.pop(cond["cond_id"], None)
                 updated = {**cond, "counters": counters, **cutoff_stamp.fields("last_evaluated_at")}
                 updated.pop("last_attempt_outcome", None)
                 if cond.get("rearmed_from") and not cond.get("cleared_at"):
@@ -901,6 +1002,13 @@ class Scheduler:
                     await self.repo.put("ana.watch_conditions", cond["cond_id"], updated)
                 outcomes["fired" if fired else "evaluated"].append(cond["cond_id"])
 
+        waiting = sum(row["reason"] == "READ_SLOTS" for row in outcomes["deferred"])
+        if waiting:
+            log.warning(
+                "EVAL_CONDITIONS: %s market reads were already running; %s conditions wait for the next minute",
+                CONDITION_READ_SLOTS,
+                waiting,
+            )
         return outcomes
 
     async def eval_timed_review(self, condition, cutoff_stamp):
