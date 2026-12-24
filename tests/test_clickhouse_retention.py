@@ -14,7 +14,7 @@ from test_storage import complete_fixture_record
 
 from tank import clickhouse_market as chm
 from tank.storage import PostgresRepository
-from tank.util import iso, utcnow
+from tank.util import iso, parse_time, utcnow
 
 DAYS = {"base_days": 90, "trades_days": 30, "book_hours": 72}
 SOURCE = {"source": "mkt.source_days", "refresh": "1 SECOND"}
@@ -162,12 +162,15 @@ async def test_nothing_is_deleted_without_a_fresh_list_and_writes_go_on(retained
     await chm.apply_retention(ch, **DAYS, **SOURCE)
     await asyncio.sleep(3)
     assert await stored_days(ch) == {40, 41}
+    assert await chm.preserved_days_state(ch) == (False, None)
 
     await ch.execute("DROP TABLE mkt.source_days")
     await ch.execute("SYSTEM STOP VIEW mkt.preserved_days_refresh")
     await ch.execute(
         f"INSERT INTO mkt.preserved_days SELECT '{ago(200).date()}', now() - toIntervalHour({chm.PRESERVED_MAX_AGE_HOURS + 1})"
     )
+    fresh, checked_at = await chm.preserved_days_state(ch)
+    assert not fresh and timedelta(hours=1) < utcnow() - parse_time(checked_at + "Z") < timedelta(hours=3)
     for _ in range(3):
         await ch.insert(chm.TRADES, prints(0))
     await ch.execute(f"OPTIMIZE TABLE {chm.TRADES} FINAL")
@@ -176,6 +179,7 @@ async def test_nothing_is_deleted_without_a_fresh_list_and_writes_go_on(retained
     assert len(await ch.rows(f"SELECT trade_id FROM {chm.TRADES}")) == 15
 
     await ch.execute(f"INSERT INTO mkt.preserved_days SELECT '{ago(41).date()}', now()")
+    assert (await chm.preserved_days_state(ch))[0]
 
     async def expired():
         return 40 not in await stored_days(ch) and (await parts(ch))[41][1]
@@ -323,6 +327,8 @@ async def test_deployed_clickhouse_reads_the_preserved_days_from_postgres_itself
     await chm.create_database(ch)
     for day in (0, 40, 50, 60):
         await ch.insert(chm.TRADES, prints(day))
+    disks = await ch.rows("SELECT name, path, toString(keep_free_space) AS reserve FROM system.disks")
+    assert disks == [{"name": "default", "path": "/var/lib/clickhouse/", "reserve": str(2 << 30)}]
     assert chm.TRADES in await chm.apply_schema(ch, SimpleNamespace())
     assert await chm.apply_schema(ch, SimpleNamespace()) == []
     rows = await ch.rows("SELECT DISTINCT toString(day) AS day FROM mkt.preserved_days")

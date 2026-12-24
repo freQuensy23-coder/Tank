@@ -3,6 +3,7 @@
 import asyncio
 import contextlib
 import logging
+import shutil
 from datetime import UTC, timedelta
 from decimal import Decimal, InvalidOperation, localcontext
 
@@ -26,6 +27,8 @@ BENCHMARK_TOKENS = frozenset({"bitcoin:BTC", "ethereum:ETH"})
 
 AGENT_STALL_CHECKPOINT = "agent_stall"
 POSTGRES_CLEANUP = "postgres_cleanup"
+CLICKHOUSE_CHECK_S = 10
+GIB = 1 << 30
 REACTION_MEASUREMENT_SLOTS = 2
 
 
@@ -1831,6 +1834,7 @@ class Scheduler:
             if failed_ops_cards
             else ""
         )
+        cleanup_label = "".join("; " + problem for problem in await self.cleanup_problems(now))
         failing = await self.failing_source_feeds()
         failing_label = (
             "; failing source feeds: "
@@ -1845,7 +1849,7 @@ class Scheduler:
                 {
                     "notice_id": notice_id,
                     "kind": "HEARTBEAT",
-                    "text": f"Tank 24h: alerts={count}; hot tokens={len(hot_tokens)}; queue lag={lag:.0f}s; analysis backlog queued={backlog['queued']}, running={backlog['running']}; LLM spending={spending_label}{ops_delivery}{failing_label}",
+                    "text": f"Tank 24h: alerts={count}; hot tokens={len(hot_tokens)}; queue lag={lag:.0f}s; analysis backlog queued={backlog['queued']}, running={backlog['running']}; LLM spending={spending_label}; {self.data_disk_label()}{ops_delivery}{cleanup_label}{failing_label}",
                     **collection_clock(now).fields("created_at"),
                     "created_by": "scheduler",
                     "analysis_backlog": backlog,
@@ -1862,6 +1866,46 @@ class Scheduler:
                 expires_at=offset_schedule(collection_clock(now), timedelta(days=1)),
                 max_attempts=5,
             )
+
+    def data_disk_label(self):
+        """Free space of the disk that holds /data, PostgreSQL, ClickHouse and OpenMA (HLD §8).
+
+        Below ⚙``disk_free_low_gib`` the label starts with LOW DISK SPACE (03 §7.6)."""
+        try:
+            usage = shutil.disk_usage(getattr(self.settings, "data_dir", "."))
+        except OSError:
+            log.exception("The free space of the data disk could not be read")
+            return "data disk free space unknown"
+        label = f"data disk free {usage.free / GIB:.1f} of {usage.total / GIB:.1f} GiB"
+        low = usage.free < self.threshold("disk_free_low_gib", 10) * GIB
+        return "LOW DISK SPACE: " + label if low else label
+
+    async def cleanup_problems(self, now):
+        """What keeps aged data from being deleted: one line per problem, none when both databases delete.
+
+        PostgreSQL: the daily cleanup did not finish yesterday or today. ClickHouse: the table TTLs
+        delete nothing but book summaries without a fresh list of kept days (03 §14)."""
+        problems = []
+        checkpoint = await self.repo.get("ops.scheduler_checkpoints", POSTGRES_CLEANUP)
+        finished = parse_time(checkpoint["at"]).date() if checkpoint else None
+        if finished is None or finished < now.date() - timedelta(days=1):
+            problems.append(f"PostgreSQL cleanup overdue, last finished: {finished or 'never'}")
+        ch = getattr(self.repo, "clickhouse", None)
+        if ch is None or ch.database != "mkt":
+            return problems
+        from tank.clickhouse_market import preserved_days_state
+
+        try:
+            async with asyncio.timeout(CLICKHOUSE_CHECK_S):
+                fresh, checked_at = await preserved_days_state(ch)
+        except Exception:
+            log.exception("The ClickHouse list of kept days could not be read")
+            problems.append("ClickHouse deletion check failed")
+        else:
+            if not fresh:
+                last = f"{checked_at} UTC" if checked_at else "never"
+                problems.append(f"ClickHouse deletion stopped, list of kept days last refreshed: {last}")
+        return problems
 
     async def failing_source_feeds(self):
         """Feeds whose share of failed reads among their recent reads reaches the alarm rate.

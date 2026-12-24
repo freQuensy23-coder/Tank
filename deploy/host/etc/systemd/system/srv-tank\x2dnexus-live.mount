@@ -1,0 +1,9 @@
+[Unit]
+Description=Tank manually unlocked LUKS production filesystem
+
+[Mount]
+What=/dev/mapper/tank-nexus-data
+Where=/srv/tank-nexus/live
+Type=ext4
+Options=nosuid,nodev
+TimeoutSec=15s

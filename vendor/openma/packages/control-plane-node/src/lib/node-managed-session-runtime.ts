@@ -274,8 +274,8 @@ export class DefaultNodeManagedSessionRuntimeDriver
     }
   }
 
-  /** Stops an in-flight startup retry. `lease_lost` stays silent: another
-   * owner re-runs the execution. A user interrupt that already announced
+  /** Stops an in-flight startup retry. `lease_lost` stays silent: a later
+   * claim re-runs the execution. A user interrupt that already announced
    * `retrying` returns the session to idle so it does not stay rescheduling. */
   cancel(input: { workspaceId: string; sessionId: string; reason?: string }): void {
     this.startAborts.get(input)?.abort(cancellationError(input.reason ?? "cancelled"));
@@ -391,7 +391,7 @@ export class DefaultNodeManagedSessionRuntimeDriver
     announcedRetry: boolean,
   ): Promise<void> {
     const reason = cancellationReason(signal);
-    // lease_lost: the new owner re-runs the turn. session_*: the session is
+    // lease_lost: a later claim re-runs the turn. session_*: the session is
     // going away. Either way a trailing idle from this attempt would race
     // the owner that still holds the session.
     if (!announcedRetry || reason === "lease_lost" || reason?.startsWith("session_")) return;
