@@ -292,7 +292,7 @@ func TestPort_test_complete_liquidation_total_requires_whole_window_capture_not_
 
 func TestDerivativesTruth_reports_a_broken_watermark(t *testing.T) {
 	for _, metadata := range []record.Record{
-		captured("soon", nil, "bybit:perp:T"), captured(nil, "later", "bybit:perp:T"),
+		captured("soon", "2026-10-16T12:00:00Z", "bybit:perp:T"), captured("2026-10-01T00:00:00Z", "later", "bybit:perp:T"),
 	} {
 		in := Input{Params: defaults(t), Snapshot: model.Snapshot{Instruments: []model.Instrument{perp("bybit")}, CaptureMetadata: metadata}}
 		if _, err := in.DerivativesTruth(model.W4H, cutoff.Add(-hours4), cutoff); err == nil {
@@ -301,6 +301,31 @@ func TestDerivativesTruth_reports_a_broken_watermark(t *testing.T) {
 	}
 	blank := Input{Snapshot: model.Snapshot{Instruments: []model.Instrument{perp("bybit")}, CaptureMetadata: captured("", "", "bybit:perp:T")}}
 	same(t, "blank watermark", derived(t, blank, model.W4H).PerVenue[0].LiqCapture.Complete, false)
+}
+
+func TestPort_test_missing_oi_does_not_drop_independent_funding_and_liquidation_observations(t *testing.T) {
+	id, before := "binance:perp:T", cutoff.Add(-hours4)
+	in := Input{Snapshot: model.Snapshot{Instruments: []model.Instrument{perp("binance")}}}
+	in.Evidence.Funding.Venues = []model.FundingVenue{{
+		Window: model.W4H, InstrumentID: id, SettledRate: model.Ptr(model.Zero()), SettledEq: model.Ptr(0.0), StartAt: &before,
+	}}
+	in.Evidence.Funding.Liquidations = []model.LiquidationWindow{{
+		Window: model.W4H, InstrumentID: id, Observations: 1, ShortCount: 1, ShortUSD: model.Ptr(700.01), ShortNative: model.Ptr(7.0),
+	}}
+	d := derived(t, in, model.W4H)
+	if d.Synchronized != nil {
+		t.Error("got a composite")
+	}
+	v := d.PerVenue[0]
+	if v.OIChange != nil || v.OIUnavailable == nil {
+		t.Fatal("got a change of open interest")
+	}
+	same(t, "reason", v.Reason, model.Incomplete)
+	amount(t, "settled rate", v.FundingSettled, "0")
+	same(t, "start of funding", v.FundingStartAt.Value.Equal(before), true)
+	amount(t, "short USD", v.LiqShortUSD, "700.01")
+	amount(t, "short native", v.LiqShortNative, "7")
+	same(t, "short count", v.LiqShortCount, 1)
 }
 
 func TestPort_test_incremental_share(t *testing.T) {

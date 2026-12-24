@@ -38,7 +38,7 @@ func SpotTruth(p model.Params, rows []model.FlowWindow, tickers map[string]*mode
 	ranked := slices.SortedStableFunc(slices.Values(venues), func(a, b model.FlowVenue) int { return pydec.Cmp(b.VolumeNative, a.VolumeNative) })
 	lead := leadership(venues, composite.Sign)
 	spot := model.Spot{
-		Venues: slices.Clip(venues), CompositeMax: composite, Breadth: breadth(venues),
+		Venues: present(venues), CompositeMax: composite, Breadth: breadth(venues),
 		WeightedBreadth: model.WeightedBreadth{
 			Buy: model.Ratio(&buy, &volume), Sell: model.Ratio(&sell, &volume), Neutral: model.Ratio(&neutral, &volume),
 		},
@@ -47,7 +47,7 @@ func SpotTruth(p model.Params, rows []model.FlowWindow, tickers map[string]*mode
 			Neutral: model.StrictMajority(&neutral, &volume), Covered: coveredMajority,
 		},
 		Top: topVenues(ranked, volume, composite.Sign), Concentration: lead.concentration(venues, ranked, volume),
-		Coverage:         model.SpotCoverage{CoveredShare: covered, ExactMajority: coveredMajority, Complete: len(venues), Excluded: excluded},
+		Coverage:         model.SpotCoverage{CoveredShare: covered, ExactMajority: coveredMajority, Complete: len(venues), Excluded: present(excluded)},
 		CohortConsistent: model.Ordered[bool]{},
 	}
 	if len(venues) > 0 {
@@ -65,6 +65,8 @@ func SpotTruth(p model.Params, rows []model.FlowWindow, tickers map[string]*mode
 	}
 	return spot, nil
 }
+
+func present[T any](rows []T) []T { return append([]T{}, rows...) }
 
 func excludedVolume(excluded []model.ExcludedVenue, tickers map[string]*model.Dec, length time.Duration) (*model.Dec, error) {
 	total, seconds := model.Zero(), model.FromFloat(model.Seconds(length))

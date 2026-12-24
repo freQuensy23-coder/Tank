@@ -342,3 +342,53 @@ func TestTopSignFlips(t *testing.T) {
 	broken[1].Incomplete = 1
 	absent(t, "incomplete step", TopSignFlips(defaults(t), broken, spot))
 }
+
+func TestPort_test_raw_alternating_top_venue_signs_do_not_invent_second_path(t *testing.T) {
+	var rows []model.FlowWindow
+	var flips []model.FlowFlip
+	for k := range int64(3) {
+		for _, venue := range []string{"A", "B"} {
+			buy, sell := 300.0, 15.0
+			if (k == 1) == (venue == "A") {
+				buy, sell = sell, buy
+			}
+			flips = append(flips, model.FlowFlip{Window: model.Event, K: k, Venue: venue, BoundaryOK: true, Buy: buy, Sell: sell, SumSq: 15})
+		}
+		flips = append(flips, model.FlowFlip{Window: model.Event, K: k, Venue: "C", BoundaryOK: true, Sell: 210, SumSq: 15})
+	}
+	for _, row := range []model.FlowWindow{{Venue: "A", Buy: 615, Sell: 330}, {Venue: "B", Buy: 330, Sell: 615}, {Venue: "C", Sell: 630}} {
+		row.BoundaryOK, row.SumSq = true, 45
+		rows = append(rows, row)
+	}
+	spot := spotOf(t, nil, rows...)
+	spot.Window = model.Event
+	same(t, "classification", spot.Classification, model.SpotDivergent)
+	holds(t, "direction", spot.Direction, model.DirectionSell)
+	same(t, "top venues", spot.Top.N, 2)
+	holds(t, "flips", TopSignFlips(defaults(t), flips, spot), true)
+	flips[0].Incomplete = 1
+	absent(t, "flips with an incomplete step", TopSignFlips(defaults(t), flips, spot))
+}
+
+func TestPort_test_t9_disconnected_minutes_are_incomplete_and_exclude_the_venue(t *testing.T) {
+	rows := []model.FlowWindow{
+		{Venue: "A", Expected: 60, Minutes: 60, Incomplete: 4, BoundaryOK: true, Buy: 3360, Sell: 2240, SumSq: 56},
+		{Venue: "B", Expected: 60, Minutes: 60, BoundaryOK: true, Buy: 2880, Sell: 1920, SumSq: 60},
+		{Venue: "C", Expected: 60, Minutes: 60, BoundaryOK: true, Buy: 2160, Sell: 1440, SumSq: 60},
+	}
+	s := spotOf(t, nil, rows...)
+	same(t, "excluded", len(s.Coverage.Excluded), 1)
+	same(t, "excluded venue", s.Coverage.Excluded[0].Venue, "A")
+	same(t, "reason", s.Coverage.Excluded[0].Reason, model.Incomplete)
+	if !slices.Equal(s.VenueNames(), []string{"B", "C"}) {
+		t.Errorf("venues: %v", s.VenueNames())
+	}
+	amount(t, "volume", s.CompositeMax.Volume, "8400")
+}
+
+func TestSpotTruth_without_rows_has_lists_and_no_nulls(t *testing.T) {
+	s := spotOf(t, nil)
+	if s.Venues == nil || s.Coverage.Excluded == nil || s.Top.Venues == nil || s.CompositeMax.Venues == nil {
+		t.Error("an empty list is missing")
+	}
+}

@@ -17,6 +17,7 @@ from tank.util import iso
 ROOT = Path(__file__).resolve().parents[2]
 RECORDED = "internal/truth/flow/testdata/golden/recorded.jsonl.gz"
 SEEDED = "internal/truth/flow/testdata/golden/seeded.jsonl.gz"
+EDGES = "internal/truth/flow/testdata/golden/edges.jsonl.gz"
 END = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 SECOND = timedelta(seconds=1)
 DAY = timedelta(days=1)
@@ -504,6 +505,36 @@ def seeded_cases():
         yield SEEDED, f"spot-{index}", spot_truth, (config, rows, tickers, start, end)
 
 
+def edge_cases():
+    instrument = "bybit:perp:T"
+    start = END - 14400 * SECOND
+    empty = ("endpoints", "history", "funding", "liquidations", "volume_instruments", "volumes")
+    marks = {
+        "none": None,
+        "blank": "",
+        "broken": "soon",
+        "start": iso(start),
+        "after": iso(start + SECOND),
+        "end": iso(END),
+    }
+    for since, first in marks.items():
+        for until, last in marks.items():
+            found = {"coverage_start": {instrument: first}, "observed_through": {instrument: last}}
+            snapshot = {
+                "token_id": "t",
+                "instruments": [{"instrument_id": instrument, "token_id": "t"}],
+                "semantics": [],
+                "capture_metadata": {"collections": {"liquidations": found}},
+            } | {name: [] for name in empty}
+            yield (
+                EDGES,
+                f"watermarks-{since}-{until}",
+                derivatives_truth,
+                ({}, snapshot, "W4H", start, END),
+            )
+
+
 def cases():
     yield from recorded_cases()
     yield from seeded_cases()
+    yield from edge_cases()

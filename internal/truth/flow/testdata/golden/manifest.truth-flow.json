@@ -5,6 +5,10 @@
   "unicode": "15.1.0",
   "now": "2026-12-24T00:00:00Z",
   "files": {
+    "edges.jsonl.gz": {
+      "cases": 36,
+      "sha256": "cf6ac339525349c1e66bf566bac4ff8100c6e309135fef8d3fbbe3795efad8c3"
+    },
     "recorded.jsonl.gz": {
       "cases": 412,
       "sha256": "3c48cbccf192399f4fed62d9107d33248b5913893fbbd67c78872a4f7575e3f5"

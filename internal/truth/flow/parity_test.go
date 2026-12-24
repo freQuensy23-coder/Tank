@@ -130,6 +130,8 @@ func TestParity_recorded(t *testing.T) { replay(t, "testdata/golden/recorded.jso
 
 func TestParity_seeded(t *testing.T) { replay(t, "testdata/golden/seeded.jsonl.gz") }
 
+func TestParity_edges(t *testing.T) { replay(t, "testdata/golden/edges.jsonl.gz") }
+
 func replay(t *testing.T, path string) {
 	t.Run("exact", func(t *testing.T) { compare(t, path, golden.CompareOptions{Ignore: []string{"hhi"}}) })
 	t.Run("hhi", func(t *testing.T) { compare(t, path, golden.CompareOptions{FloatULP: 1}) })

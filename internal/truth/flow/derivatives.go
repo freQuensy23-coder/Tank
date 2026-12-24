@@ -95,34 +95,40 @@ func (in Input) volumeIncrement(window string, spot bool) (*float64, model.Volum
 }
 
 func (in Input) liquidationCapture(instrumentID string, start, end time.Time) (model.LiquidationCapture, error) {
-	observed := func(field string) (text *string, at *time.Time, err error) {
-		value := record.Path(in.Snapshot.CaptureMetadata, "collections", "liquidations", field, instrumentID)
-		if moment, ok := value.(time.Time); ok {
-			value = timeprec.ISO(moment)
+	since, through := in.watermark("coverage_start", instrumentID), in.watermark("observed_through", instrumentID)
+	capture := model.LiquidationCapture{Start: shown(since), ObservedThrough: shown(through)}
+	if record.Truthy(since) && record.Truthy(through) {
+		from, err := timeprec.ParseTime(since)
+		if err != nil {
+			return model.LiquidationCapture{}, err
 		}
-		if value == nil {
-			return nil, nil, nil
+		if !from.After(start) {
+			until, err := timeprec.ParseTime(through)
+			if err != nil {
+				return model.LiquidationCapture{}, err
+			}
+			capture.Complete = !until.Before(end)
 		}
-		text = model.Ptr(record.PyStr(value))
-		if !record.Truthy(value) {
-			return text, nil, nil
-		}
-		moment, err := timeprec.ParseTime(value)
-		return text, &moment, err
 	}
-	from, since, err := observed("coverage_start")
-	if err != nil {
-		return model.LiquidationCapture{}, err
-	}
-	through, until, err := observed("observed_through")
-	if err != nil {
-		return model.LiquidationCapture{}, err
-	}
-	capture := model.LiquidationCapture{Start: from, ObservedThrough: through}
-	if capture.Complete = since != nil && until != nil && !since.After(start) && !until.Before(end); !capture.Complete {
+	if !capture.Complete {
 		capture.Reason = model.Ptr(model.Incomplete)
 	}
 	return capture, nil
+}
+
+func (in Input) watermark(field, instrumentID string) any {
+	value := record.Path(in.Snapshot.CaptureMetadata, "collections", "liquidations", field, instrumentID)
+	if moment, ok := value.(time.Time); ok {
+		return timeprec.ISO(moment)
+	}
+	return value
+}
+
+func shown(value any) *string {
+	if value == nil {
+		return nil
+	}
+	return model.Ptr(record.PyStr(value))
 }
 
 func setLiquidations(v *model.VenueDerivatives, r model.LiquidationWindow, i model.Instrument) {
