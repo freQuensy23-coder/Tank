@@ -98,7 +98,7 @@ def test_the_replay_step_has_the_name_that_a_refused_replay_tells():
     source = (ROOT / "internal/replay/isolation.go").read_text()
     name = source.split('EmptyStep = "', 1)[1].split('"', 1)[0]
     assert job["steps"][-1]["name"] == name and "/srv/tank-deploy/replay.sh" in job["steps"][-1]["run"]
-    assert workflow["concurrency"]["group"] == "deploy-prod" and job["environment"] == "production"
+    assert workflow["concurrency"]["group"] == "replay-database" and job["environment"] == "production"
     assert set(workflow[True]) == {"workflow_dispatch"}
 
 

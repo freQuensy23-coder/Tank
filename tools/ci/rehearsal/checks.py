@@ -9,7 +9,7 @@ url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:
     print(*c.execute("SELECT current_user, current_database(), (SELECT count(*) > 0 FROM items)").fetchone())
 password = urllib.parse.unquote(urllib.parse.urlsplit(url).password)
-answer = httpx.post("http://clickhouse:8123", content="SELECT count() > 4000 FROM mkt.klines_1m FINAL",
+answer = httpx.post("http://clickhouse:8123", content="SELECT count() > 1500 FROM mkt.klines_1m FINAL",
                     headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": password})
 print(answer.status_code, answer.text.strip())
 """

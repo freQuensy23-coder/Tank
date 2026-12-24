@@ -25,6 +25,7 @@ before=() kind=python
 while [[ $1 == -* ]]; do
   if [[ $1 == -f && -f ${2%/*}/deploy/schema-version ]]; then kind=go; fi
   before+=("$1" "$2")
+  if [[ $2 == */compose.yaml && " $* " != *compose.grafana.yaml* ]]; then before+=(-f "${2%/*}/compose.grafana.yaml"); fi
   shift 2
 done
 case $1 in
