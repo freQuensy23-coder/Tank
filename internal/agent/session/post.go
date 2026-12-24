@@ -216,8 +216,8 @@ func (s *Service) questionTarget(ctx context.Context, tx store.Tx, sessionID str
 	case rows.SessionClosed:
 		return none, &contracts.PostRefused{Text: ClosedText(int(s.keepDays))}
 	}
-	for _, successor := range successors {
-		current := locked[successor.SessionID]
+	if len(successors) > 0 {
+		current := locked[successors[0].SessionID]
 		if current.Status != rows.SessionOpen {
 			return none, errMoved
 		}

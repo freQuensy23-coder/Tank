@@ -125,7 +125,7 @@ func (t *turn) ask(ctx context.Context, in []llm.Message) (llm.Message, error) {
 		if err != nil && (!overflow || repeated) {
 			return nil, err
 		}
-		if err == nil && !(answer.Cut && nothing(answer.Message)) {
+		if err == nil && (!answer.Cut || !nothing(answer.Message)) {
 			row, err := t.response(ctx, answer)
 			if err != nil {
 				return nil, err
