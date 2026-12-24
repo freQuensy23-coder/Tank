@@ -1,0 +1,434 @@
+[
+ {
+  "id": "in-1",
+  "processed_at": "2026-12-23T10:00:00.123Z",
+  "type": "user.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Question one"
+   },
+   {
+    "type": "image",
+    "source": {
+     "type": "base64",
+     "data": "AAAA",
+     "media_type": "image/png"
+    }
+   }
+  ]
+ },
+ {
+  "id": "run-1",
+  "type": "session.status_running",
+  "processed_at": "2026-12-23T10:00:01.123Z",
+  "execution_id": "in-1"
+ },
+ {
+  "id": "span-1",
+  "type": "span.model_request_start",
+  "processed_at": "2026-12-23T10:00:02.123Z",
+  "session_thread_id": "sthr_primary"
+ },
+ {
+  "id": "think-1",
+  "type": "agent.thinking",
+  "processed_at": "2026-12-23T10:00:03.123Z"
+ },
+ {
+  "session_thread_id": "sthr_primary",
+  "id": "msg-1",
+  "type": "agent.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Looking."
+   }
+  ],
+  "processed_at": "2026-12-23T10:00:04.123Z"
+ },
+ {
+  "execution_id": "in-1",
+  "id": "call_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|fc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "type": "agent.custom_tool_use",
+  "input": {
+   "z": 1,
+   "a": {
+    "n": 1.5
+   }
+  },
+  "name": "get_event",
+  "processed_at": "2026-12-23T10:00:05.123Z"
+ },
+ {
+  "id": "call_cccccccccccccccccccccccccccccccc|fc_cccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "type": "agent.tool_use",
+  "input": {
+   "command": "ls"
+  },
+  "name": "bash",
+  "processed_at": "2026-12-23T10:00:06.123Z",
+  "evaluated_permission": "allow"
+ },
+ {
+  "id": "mcp-1",
+  "type": "agent.mcp_tool_use",
+  "input": {},
+  "mcp_server_name": "news",
+  "name": "find",
+  "processed_at": "2026-12-23T10:00:07.123Z"
+ },
+ {
+  "id": "span-2",
+  "type": "span.model_request_end",
+  "is_error": false,
+  "model_request_start_id": "span-1",
+  "model_usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 512,
+   "input_tokens": 900,
+   "output_tokens": 40
+  },
+  "finish_reason": "tool_calls",
+  "processed_at": "2026-12-23T10:00:08.123Z"
+ },
+ {
+  "id": "in-2",
+  "processed_at": "2026-12-23T10:00:09.123Z",
+  "type": "user.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Question two"
+   }
+  ]
+ },
+ {
+  "id": "res-1",
+  "type": "agent.tool_result",
+  "processed_at": "2026-12-23T10:00:10.123Z",
+  "tool_use_id": "call_cccccccccccccccccccccccccccccccc|fc_cccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "content": [
+   {
+    "type": "text",
+    "text": "a.txt"
+   },
+   {
+    "type": "image",
+    "source": {
+     "type": "base64",
+     "data": "AAAA",
+     "media_type": "image/png"
+    }
+   }
+  ],
+  "is_error": false
+ },
+ {
+  "id": "res-2",
+  "type": "agent.mcp_tool_result",
+  "mcp_tool_use_id": "mcp-1",
+  "processed_at": "2026-12-23T10:00:11.123Z",
+  "content": [
+   {
+    "type": "text",
+    "text": "no server"
+   }
+  ],
+  "is_error": true
+ },
+ {
+  "execution_id": "in-1",
+  "id": "idle-1",
+  "type": "session.status_idle",
+  "processed_at": "2026-12-23T10:00:12.123Z",
+  "stop_reason": {
+   "type": "requires_action",
+   "event_ids": [
+    "call_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|fc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   ]
+  }
+ },
+ {
+  "id": "res-3",
+  "processed_at": "2026-12-23T10:00:13.123Z",
+  "type": "user.custom_tool_result",
+  "custom_tool_use_id": "call_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|fc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"ok\":true}"
+   }
+  ],
+  "is_error": false
+ },
+ {
+  "id": "run-2",
+  "type": "session.status_running",
+  "processed_at": "2026-12-23T10:00:14.123Z",
+  "execution_id": "res-3"
+ },
+ {
+  "id": "span-3",
+  "type": "span.model_request_start",
+  "processed_at": "2026-12-23T10:00:15.123Z"
+ },
+ {
+  "id": "msg-2",
+  "type": "agent.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Answer one"
+   }
+  ],
+  "processed_at": "2026-12-23T10:00:16.123Z"
+ },
+ {
+  "id": "span-4",
+  "type": "span.model_request_end",
+  "is_error": false,
+  "model_request_start_id": "span-3",
+  "model_usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 512,
+   "input_tokens": 900,
+   "output_tokens": 40
+  },
+  "processed_at": "2026-12-23T10:00:17.123Z"
+ },
+ {
+  "id": "usage-1",
+  "processed_at": "2026-12-23T10:00:18.123Z",
+  "type": "session.usage",
+  "usage": {
+   "input_tokens": 900
+  }
+ },
+ {
+  "execution_id": "res-3",
+  "id": "idle-2",
+  "type": "session.status_idle",
+  "processed_at": "2026-12-23T10:00:19.123Z",
+  "stop_reason": {
+   "type": "end_turn"
+  }
+ },
+ {
+  "id": "warn-1",
+  "type": "session.warning",
+  "source": "x",
+  "message": "careful",
+  "processed_at": "2026-12-23T10:00:20.123Z"
+ },
+ {
+  "execution_id": "in-2",
+  "id": "err-1",
+  "type": "session.error",
+  "error": {
+   "type": "unknown_error",
+   "message": "x",
+   "retry_status": {
+    "type": {
+     "type": "retrying"
+    }
+   }
+  },
+  "processed_at": "2026-12-23T10:00:21.123Z"
+ },
+ {
+  "id": "resched-1",
+  "type": "session.status_rescheduled",
+  "processed_at": "2026-12-23T10:00:22.123Z",
+  "execution_id": "in-2"
+ },
+ {
+  "id": "compact-1",
+  "type": "agent.thread_context_compacted",
+  "processed_at": "2026-12-23T10:00:23.123Z"
+ },
+ {
+  "id": "interrupt-1",
+  "processed_at": "2026-12-23T10:00:24.123Z",
+  "type": "user.interrupt"
+ },
+ {
+  "id": "confirm-1",
+  "processed_at": "2026-12-23T10:00:25.123Z",
+  "type": "user.tool_confirmation",
+  "result": "allow",
+  "tool_use_id": "call_cccccccccccccccccccccccccccccccc|fc_cccccccccccccccccccccccccccccccccccccccccccccccccc"
+ },
+ {
+  "id": "thread-1",
+  "type": "session.thread_created",
+  "agent_name": "helper",
+  "processed_at": "2026-12-23T10:00:26.123Z",
+  "session_thread_id": "sthr_2"
+ },
+ {
+  "id": "thread-2",
+  "type": "session.thread_status_running",
+  "agent_name": "helper",
+  "processed_at": "2026-12-23T10:00:27.123Z",
+  "session_thread_id": "sthr_2"
+ },
+ {
+  "session_thread_id": "sthr_2",
+  "id": "thread-3",
+  "type": "agent.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Of another thread"
+   }
+  ],
+  "processed_at": "2026-12-23T10:00:28.123Z"
+ },
+ {
+  "id": "thread-4",
+  "type": "session.thread_status_idle",
+  "agent_name": "helper",
+  "processed_at": "2026-12-23T10:00:29.123Z",
+  "session_thread_id": "sthr_2",
+  "stop_reason": {
+   "type": "end_turn"
+  }
+ },
+ {
+  "id": "thread-5",
+  "type": "session.thread_status_rescheduled",
+  "agent_name": "helper",
+  "processed_at": "2026-12-23T10:00:30.123Z",
+  "session_thread_id": "sthr_2"
+ },
+ {
+  "id": "thread-6",
+  "type": "session.thread_status_terminated",
+  "agent_name": "helper",
+  "processed_at": "2026-12-23T10:00:31.123Z",
+  "session_thread_id": "sthr_2"
+ },
+ {
+  "id": "updated-1",
+  "type": "session.updated",
+  "processed_at": "2026-12-23T10:00:32.123Z",
+  "title": "x"
+ },
+ {
+  "id": "outcome-1",
+  "type": "span.outcome_evaluation_start",
+  "iteration": 1,
+  "outcome_id": "o",
+  "processed_at": "2026-12-23T10:00:33.123Z"
+ },
+ {
+  "id": "outcome-2",
+  "type": "span.outcome_evaluation_ongoing",
+  "iteration": 1,
+  "outcome_id": "o",
+  "processed_at": "2026-12-23T10:00:34.123Z"
+ },
+ {
+  "id": "outcome-3",
+  "type": "span.outcome_evaluation_end",
+  "explanation": "x",
+  "iteration": 1,
+  "outcome_evaluation_start_id": "outcome-1",
+  "outcome_id": "o",
+  "processed_at": "2026-12-23T10:00:35.123Z",
+  "result": "satisfied",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 512,
+   "input_tokens": 900,
+   "output_tokens": 40
+  }
+ },
+ {
+  "id": "run-3",
+  "type": "session.status_running",
+  "processed_at": "2026-12-23T10:00:36.123Z",
+  "execution_id": "in-2"
+ },
+ {
+  "id": "msg-3",
+  "type": "agent.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "Answer two"
+   }
+  ],
+  "processed_at": "2026-12-23T10:00:37.123Z"
+ },
+ {
+  "id": "extra-1",
+  "processed_at": "2026-12-23T10:00:38.123Z",
+  "type": "user.tool_result",
+  "tool_use_id": "call_dddddddddddddddddddddddddddddddd|fc_dddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "content": [
+   {
+    "type": "text",
+    "text": "x"
+   }
+  ]
+ },
+ {
+  "id": "extra-2",
+  "type": "user.define_outcome",
+  "description": "x",
+  "rubric": {
+   "type": "text",
+   "content": "x"
+  },
+  "max_iterations": 1,
+  "outcome_id": "o",
+  "processed_at": "2026-12-23T10:00:39.123Z"
+ },
+ {
+  "id": "extra-3",
+  "processed_at": "2026-12-23T10:00:40.123Z",
+  "type": "system.message",
+  "content": [
+   {
+    "type": "text",
+    "text": "x"
+   }
+  ]
+ },
+ {
+  "id": "extra-4",
+  "type": "agent.thread_message_received",
+  "content": [
+   {
+    "type": "text",
+    "text": "x"
+   }
+  ],
+  "from_session_thread_id": "sthr_2",
+  "processed_at": "2026-12-23T10:00:41.123Z"
+ },
+ {
+  "id": "extra-5",
+  "type": "agent.thread_message_sent",
+  "content": [
+   {
+    "type": "text",
+    "text": "x"
+   }
+  ],
+  "processed_at": "2026-12-23T10:00:42.123Z",
+  "to_session_thread_id": "sthr_2"
+ },
+ {
+  "id": "extra-6",
+  "type": "session.status_terminated",
+  "processed_at": "2026-12-23T10:00:43.123Z"
+ },
+ {
+  "id": "extra-7",
+  "type": "session.deleted",
+  "processed_at": "2026-12-23T10:00:44.123Z"
+ }
+]
