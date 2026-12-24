@@ -30,7 +30,7 @@ func TestAConflictRepeatsTheTransactionAtMostThreeTimes(t *testing.T) {
 	}{
 		{"40001", 1, 2, ""}, {"40P01", 3, 4, ""},
 		{"40001", 9, 4, "SerializationFailure"}, {"40P01", 9, 4, "DeadlockDetected"},
-		{"55P03", 9, 1, "LockNotAvailable"}, {"40003", 9, 1, "OperationalError"},
+		{"55P03", 9, 1, "LockNotAvailable"}, {"40003", 9, 1, "StatementCompletionUnknown"},
 	} {
 		t.Run(fmt.Sprintf("%s-%d", c.code, c.conflicts), func(t *testing.T) {
 			s := testkit.Postgres(t)

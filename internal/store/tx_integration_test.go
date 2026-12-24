@@ -170,7 +170,7 @@ func TestFailedStatementInASavepointLeavesTheParentUsable(t *testing.T) {
 			_, err := inner.Exec(ctx, "SELECT 1/0")
 			return err
 		})
-		refused(t, err, "DataError", "division by zero")
+		refused(t, err, "DivisionByZero", "division by zero")
 		exec(t, tx, addFeed, "a")
 		return nil
 	})

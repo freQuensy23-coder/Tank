@@ -33,7 +33,7 @@ func TestTheScriptBringsAnEmptyDatabaseToTheVersionOfTheBinary(t *testing.T) {
 	const contents = `SELECT string_agg(version || applied_at, ',') || (SELECT count(*) FROM pg_class WHERE relnamespace = 'tank'::regnamespace) FROM tank.schema_migrations`
 	before := one[string](t, s, contents, nil)
 	_, err = s.Exec(ctx, "BEGIN; SET LOCAL ROLE tank_owner;\n"+script+"COMMIT")
-	refused(t, err, "ProgrammingError", `schema "tank" already exists`)
+	refused(t, err, "DuplicateSchema", `schema "tank" already exists`)
 	if after := one[string](t, s, contents, nil); after != before {
 		t.Fatalf("before %s, after %s", before, after)
 	}
