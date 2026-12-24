@@ -119,7 +119,10 @@ func (m *memStore) Flush(context.Context) error {
 	return nil
 }
 
-func (m *memStore) FlowBars(_ context.Context, iid string, start, end time.Time) ([]marketdata.FlowBar, error) {
+func (m *memStore) FlowBars(ctx context.Context, iid string, start, end time.Time) ([]marketdata.FlowBar, error) {
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	var found []marketdata.FlowBar

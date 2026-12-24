@@ -97,7 +97,7 @@ func (ss *session) remove(iid string) {
 func (ss *session) prepare(ctx context.Context, iid string, delay time.Duration) {
 	s := ss.s
 	ctx, cancel := context.WithCancel(ctx)
-	current := &preparation{cancel: cancel}
+	current := &preparation{cancel: cancel, subscribed: ss.s.clock.Now()}
 	ss.preparing[iid] = current
 	state := &memberState{conn: ss.id, endpoint: ss.g.endpoint, state: statePreparing, beat: &ss.beat}
 	s.mu.Lock()
@@ -191,8 +191,8 @@ func (ss *session) connected(p prepared) {
 	if hot {
 		hotSince = &since
 	}
-	if bridge := s.seal.Connected(p.member.Inst, ss.id, now, hotSince); bridge != nil {
-		s.queueRepair(p.member.Inst, *bridge, "RECONNECT")
+	if bridge := s.seal.Connected(p.member.Inst, ss.id, maxTime(now, p.by.subscribed.Add(joinLag)), hotSince); bridge != nil {
+		s.after(joinLag+repairLag, func(context.Context) { s.queueRepair(p.member.Inst, *bridge, "RECONNECT") })
 	}
 }
 

@@ -140,6 +140,7 @@ func (s *Service) retryHandoff(inst *venue.Instrument, end time.Time, cp *checkp
 		if before == nil || idLess(g.before.TradeID, before.TradeID) {
 			before = g.before
 		}
+		end = maxTime(end, g.after.TS.Add(time.Millisecond))
 	}
 	if before == nil || cp.handoffRetry >= HandoffRetries {
 		return
@@ -246,7 +247,7 @@ func (s *Service) recordBuilt(b *minuteBuild, now time.Time) marketdata.FlowBar 
 	if boundaries != nil {
 		acc.Boundaries[b.key] = boundaries
 	}
-	return explained(acc.Record(b.key, &complete, now), b.bar.Coverage)
+	return explained(acc.Record(b.key, &complete, now), minute, b.bar.Coverage)
 }
 
 func (s *Service) rewrite(key flow.Key, row marketdata.FlowBar) {

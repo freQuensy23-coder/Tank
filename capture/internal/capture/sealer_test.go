@@ -321,6 +321,7 @@ func TestLongOutageMarksOnlyTheLastDay(t *testing.T) {
 func TestPrintBeforeFirstConnectionTakesStoredPath(t *testing.T) {
 	r := newRig(t, "coinbase", "SPOT")
 	base := r.clock.Now()
+	r.clock.set(at(base, 130))
 	r.s.Connected(r.inst, 1, at(base, 130), nil)
 	r.s.Trade(r.inst, r.trade(1, at(base, 30)), 1)
 	if len(r.late) != 1 || len(r.rows) != 0 {

@@ -10,22 +10,22 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
-func explained(row marketdata.FlowBar, proofs []flow.Proof) marketdata.FlowBar {
+func explained(row marketdata.FlowBar, minute time.Time, proofs []flow.Proof) marketdata.FlowBar {
 	if !row.Complete && row.GapReason == nil {
-		reason := unprovenReason(proofs)
+		reason := unprovenReason(minute, proofs)
 		row.GapReason = &reason
 	}
 	return row
 }
 
 func (s *Sealer) record(key flow.Key, complete bool, now time.Time) marketdata.FlowBar {
-	return explained(s.acc.Record(key, &complete, now), s.acc.Bars[key].Coverage)
+	return explained(s.acc.Record(key, &complete, now), key.MinuteTime(), s.acc.Bars[key].Coverage)
 }
 
-func unprovenReason(proofs []flow.Proof) string {
-	for i := len(proofs) - 1; i >= 0; i-- {
-		if !proofs[i].Complete && proofs[i].Reason != "" {
-			return proofs[i].Reason
+func unprovenReason(minute time.Time, proofs []flow.Proof) string {
+	for _, p := range slices.Backward(proofs) {
+		if !p.Complete && p.Reason != "" && (span{p.Start, p.End}).overlaps(minute, minute.Add(time.Minute)) {
+			return p.Reason
 		}
 	}
 	return Unproven

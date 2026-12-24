@@ -70,7 +70,7 @@ func (s *Sealer) Connected(inst *venue.Instrument, conn int64, at time.Time, hot
 	}
 	c.conn, c.start, c.proved, c.frontier = conn, at, at, at
 	if c.first.IsZero() {
-		c.first = at
+		c.first = minTime(at, s.now())
 	}
 	c.headNext, c.heading, c.watermark = at, false, time.Time{}
 	var lo time.Time
@@ -115,6 +115,7 @@ func (s *Sealer) Disconnected(inst *venue.Instrument, conn int64, reason string)
 		return
 	}
 	now := s.now()
+	c.proved = minTime(c.proved, now)
 	s.proveTo(c, minTime(c.frontier, now), sourceStream, now)
 	if now.After(c.proved) {
 		s.acc.ProveRange(inst.ID, c.proved, now, false, "STREAM", reason, now)

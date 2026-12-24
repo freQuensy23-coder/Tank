@@ -35,7 +35,10 @@ type frame struct {
 	err  error
 }
 
-type preparation struct{ cancel context.CancelFunc }
+type preparation struct {
+	cancel     context.CancelFunc
+	subscribed time.Time
+}
 
 type prepared struct {
 	by     *preparation

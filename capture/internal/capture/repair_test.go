@@ -184,3 +184,16 @@ func TestStandbyWritesNothingUntilLeading(t *testing.T) {
 		t.Fatalf("the leader: %d flushes, %d claims", raw.flushes, len(r.orders.claims))
 	}
 }
+
+func TestARepairOutOfBudgetCountsWhatItNeverRead(t *testing.T) {
+	r := newRESTRig(t, "coinbase")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	found, err := r.s.Repair(ctx, r.inst.TokenID, r.base, r.base.Add(30*time.Minute), 0)
+	if got := found[r.inst.ID]; err != nil || got.IncompleteBefore != 30 || got.IncompleteAfter != 30 {
+		t.Fatalf("%+v %v", found, err)
+	}
+	if r.v.calls != 0 {
+		t.Fatalf("%d calls to the venue without a budget", r.v.calls)
+	}
+}

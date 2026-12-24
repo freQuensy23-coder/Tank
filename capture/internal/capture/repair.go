@@ -17,6 +17,7 @@ import (
 
 const (
 	repairLag      = 5 * time.Second
+	joinLag        = 5 * time.Second
 	repairParallel = 8
 
 	sweepEvery, sweepSpan, sweepLag = 2 * time.Minute, time.Hour, 2 * time.Minute
@@ -195,14 +196,17 @@ func (s *Service) repairInstrument(ctx context.Context, inst *venue.Instrument, 
 	if !hi.After(lo) {
 		return 0, 0
 	}
-	runs, bars, err := s.incompleteRuns(ctx, inst.ID, lo, hi)
+	first, cancel := lasting(ctx)
+	defer cancel()
+	runs, bars, err := s.incompleteRuns(first, inst.ID, lo, hi)
 	if err != nil {
-		if ctx.Err() == nil {
-			s.warn("repair read failed", err, "instrument", inst.ID)
-		}
+		s.warn("repair read failed", err, "instrument", inst.ID)
 		return 0, 0
 	}
 	before = minutesIn(runs)
+	if ctx.Err() != nil {
+		return before, before
+	}
 	for _, ch := range repairChunks(runs) {
 		if ctx.Err() != nil {
 			break
