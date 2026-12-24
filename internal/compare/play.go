@@ -48,7 +48,8 @@ func Play(ctx context.Context, raw []byte, d Deps) (*Document, error) {
 	if err != nil {
 		return nil, err
 	}
-	p := &player{document: NewDocument(), wait: clock.System{}, pages: pages, sessions: map[string]string{}}
+	p := &player{document: NewDocument(), wait: clock.System{}, pages: pages, sessions: map[string]string{},
+		owners: map[string]string{}, latest: map[string]string{}}
 	report, err := replay.Run(ctx, c, replay.CapturedTools, replay.Deps{
 		Gen: d.Gen, DatabaseURL: d.DatabaseURL, ClickHouse: d.ClickHouse, Build: p.build, Log: d.Log, Deadline: d.Deadline,
 	})
@@ -73,6 +74,8 @@ type player struct {
 	pages    web
 	sessions map[string]string
 	session  string
+	owners   map[string]string
+	latest   map[string]string
 
 	messenger messenger
 }
@@ -145,6 +148,7 @@ func (p *player) give(ctx context.Context, call contracts.ToolCall) error {
 	if err := json.Unmarshal(call.Raw, &arguments); err != nil {
 		return err
 	}
+	p.owners[arguments.ItemID], p.latest[p.session] = p.session, arguments.ItemID
 	return p.engines.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 		if _, err := newsdb.GiveToAgent(ctx, tx, arguments.ItemID, call.SessionID, rows.Route{Decision: "NEW"}); err != nil {
 			return err

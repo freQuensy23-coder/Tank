@@ -141,9 +141,15 @@ func (c *comparison) value(path, key string, old, fresh any) {
 	}
 }
 
-func refusal(answer record.Record) bool {
+func refusal(answer record.Record) string {
 	_, explained := answer["error"].(string)
-	return explained && answer["accepted"] == false || answer["ok"] == false
+	switch {
+	case answer["ok"] == false:
+		return "ok"
+	case explained && answer["accepted"] == false:
+		return "accepted"
+	}
+	return ""
 }
 
 func due(key string, milestone record.Record) string {

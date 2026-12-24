@@ -210,9 +210,10 @@ class Intake:
         stored = await self.repo.list("ingest.source_items", limit=100000)
         items = [row for row in stored if row["item_id"] not in self.openers]
         statements = {
-            row["event_id"]: row["statement"] for row in await self.repo.list("evt.events", limit=100)
+            row["event_id"]: row["statement"] for row in await self.repo.list("evt.events", limit=100000)
         }
-        parsed = [self.view(row) for row in items]
+        placed = {(row["source_id"], str(row["external_id"])) for row in self.case.get("items", ())}
+        parsed = [self.view(row) for row in items if (row["source_id"], row["external_id"]) not in placed]
         routing = [self.decision(row, statements) for row in items]
         for source, external, original in self.merged:
             row = {"source_id": source, "external_id": external, "duplicate": True}

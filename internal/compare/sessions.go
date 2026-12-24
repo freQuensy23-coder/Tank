@@ -24,6 +24,7 @@ func (p *player) addressed(
 	if p.sessions[firstSession] == "" {
 		p.sessions[firstSession], p.session = call.SessionID, call.SessionID
 	}
+	call = p.owned(call)
 	if p.session == call.SessionID {
 		return call, write
 	}
@@ -31,6 +32,14 @@ func (p *player) addressed(
 	return call, func(ctx context.Context, tx store.Tx, answer contracts.ToolResult) error {
 		return replay.AppendResult(ctx, tx, call, answer, p.engines.world.Clock.Now())
 	}
+}
+
+func (p *player) owned(call contracts.ToolCall) contracts.ToolCall {
+	if owner := p.owners[call.ItemID]; owner == "" || owner == p.session || p.latest[p.session] == "" {
+		return call
+	}
+	call.ItemID, call.Trigger = p.latest[p.session], contracts.NewItem
+	return call
 }
 
 func (p *player) change(ctx context.Context, call contracts.ToolCall) error {

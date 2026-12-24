@@ -176,17 +176,18 @@ func (chance) Score(_ context.Context, question contracts.Question, state any) (
 }
 
 type intake struct {
-	given    intakeCase
-	store    *store.Store
-	clock    still
-	sources  *sources.Service
-	policy   contracts.SourcePolicy
-	parser   contracts.SourceParser
-	pipeline *pipeline.Pipeline
-	views    *pipeline.Views
-	site     *site
-	urls     map[string][]string
-	names    map[string]string
+	given      intakeCase
+	store      *store.Store
+	clock      still
+	sources    *sources.Service
+	policy     contracts.SourcePolicy
+	parser     contracts.SourceParser
+	pipeline   *pipeline.Pipeline
+	views      *pipeline.Views
+	site       *site
+	urls       map[string][]string
+	configured map[string]record.Record
+	names      map[string]string
 }
 
 func Intake(ctx context.Context, raw []byte, d Deps) (_ *Document, err error) {
@@ -230,12 +231,13 @@ func (i *intake) assemble(gen *config.Generation, log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
-	i.urls = map[string][]string{}
+	i.urls, i.configured = map[string][]string{}, map[string]record.Record{}
 	for _, value := range record.List(configured, "sources") {
 		source, _ := value.(record.Record)
+		id := record.Str(source, "source_id")
+		i.configured[id] = source
 		for _, feed := range record.List(source, "feeds") {
 			row, _ := feed.(record.Record)
-			id := record.Str(source, "source_id")
 			i.urls[id] = append(i.urls[id], record.Str(row, "url"))
 		}
 	}
@@ -408,7 +410,10 @@ ORDER BY item_id COLLATE "C"`, nil)
 	if err != nil {
 		return nil, err
 	}
-	found, d := map[string]*rows.Item{}, NewDocument()
+	found, placed, d := map[string]*rows.Item{}, map[string]bool{}, NewDocument()
+	for _, given := range i.given.Items {
+		placed[items.ID(record.Str(given, "source_id"), items.ExternalID(record.Str(given, "external_id")))] = true
+	}
 	for _, id := range ids {
 		if found[id], err = newsdb.Get(ctx, i.store, id); err != nil {
 			return nil, err
@@ -428,8 +433,10 @@ ORDER BY item_id COLLATE "C"`, nil)
 		}
 		view := without(i.views.Item(*item), "item_id", items.MetaRepository)
 		view["external_id"] = item.ExternalID
-		if err := d.Add(Parsed, view); err != nil {
-			return nil, err
+		if !placed[id] {
+			if err := d.Add(Parsed, view); err != nil {
+				return nil, err
+			}
 		}
 		if err := d.Add(Routing, i.decision(item)); err != nil {
 			return nil, err

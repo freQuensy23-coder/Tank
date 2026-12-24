@@ -46,6 +46,13 @@ func (i *intake) placed(given record.Record) (rows.Item, error) {
 			item.Meta[name] = value
 		}
 	}
+	publisher, err := i.policy.AuthorOrganization(i.configured[source], given)
+	if err != nil {
+		return rows.Item{}, err
+	}
+	if publisher != "" {
+		item.Meta["author_organization"] = publisher
+	}
 	if path, ok := strings.CutPrefix(record.Str(given, "feed"), repositoryHost); ok {
 		item.Meta[items.MetaRepository] = strings.ToLower(strings.Join(strings.Split(path, "/")[:repositoryPart], "/"))
 	}
