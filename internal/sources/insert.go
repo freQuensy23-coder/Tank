@@ -1,0 +1,161 @@
+package sources
+
+import (
+	"context"
+	"slices"
+
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/items"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
+)
+
+type merged struct{ externalID, original string }
+
+type stored struct {
+	inserted   int
+	duplicates []merged
+}
+
+func (n *stored) add(more stored) {
+	n.inserted += more.inserted
+	n.duplicates = append(n.duplicates, more.duplicates...)
+}
+
+func (s *Service) prepare(f *feed, found []entry, first bool) ([]rows.Item, []contracts.EntryError) {
+	var ready []rows.Item
+	var refused []contracts.EntryError
+	seen := map[string]bool{}
+	for i, e := range found {
+		if f.source.id == filingSource && !s.filings.Matches(e.row) {
+			continue
+		}
+		e.old = e.old || first
+		item, err := s.item(f, e)
+		if err != nil {
+			refused = append(refused, refusedEntry(e, i, err))
+			continue
+		}
+		if seen[item.ExternalID] {
+			continue
+		}
+		seen[item.ExternalID] = true
+		item.Status = rows.ItemNew
+		if e.old {
+			item.Status = rows.ItemBaseline
+		}
+		ready = append(ready, item)
+	}
+	return ready, refused
+}
+
+func externalIDs(ready []rows.Item) []string {
+	ids := make([]string, len(ready))
+	for i, item := range ready {
+		ids[i] = item.ExternalID
+	}
+	return ids
+}
+
+func (s *Service) insert(ctx context.Context, tx store.Tx, f *feed, ready []rows.Item) (stored, error) {
+	var done stored
+	if len(ready) == 0 {
+		return done, nil
+	}
+	known, err := newsdb.Known(ctx, tx, f.source.id, externalIDs(ready))
+	if err != nil {
+		return done, err
+	}
+	fresh := slices.DeleteFunc(slices.Clone(ready), func(item rows.Item) bool {
+		_, ok := known[item.ExternalID]
+		return ok
+	})
+	var hashes []string
+	for _, item := range fresh {
+		if item.ContentHash != nil {
+			hashes = append(hashes, *item.ContentHash)
+		}
+	}
+	if err := items.LockContents(ctx, tx, hashes); err != nil {
+		return done, err
+	}
+	var shown []string
+	now := s.Clock.Now()
+	for _, item := range slices.Backward(fresh) {
+		item.NextAttemptAt = now
+		if item.Status == rows.ItemNew && item.ContentHash != nil {
+			original, found, err := items.FindOriginal(ctx, tx, item, s.SourceParser.SamePublication)
+			if err != nil {
+				return done, err
+			}
+			if found {
+				item.Status, item.DuplicateOf = rows.ItemDuplicate, &original
+			} else {
+				item.Relevance = s.relevance(item)
+			}
+		}
+		inserted, err := newsdb.Insert(ctx, tx, item)
+		if err != nil {
+			return done, err
+		}
+		if !inserted {
+			continue
+		}
+		done.inserted++
+		switch {
+		case item.Status == rows.ItemDuplicate:
+			done.duplicates = append(done.duplicates, merged{item.ExternalID, *item.DuplicateOf})
+		case item.Status == rows.ItemNew && item.ContentHash != nil:
+			shown = append(shown, item.ItemID)
+		}
+	}
+	if len(shown) == 0 {
+		return done, nil
+	}
+	return done, s.OpsCards.Items(ctx, tx, shown...)
+}
+
+func (s *Service) relevance(item rows.Item) *float64 {
+	subtype, _ := item.Meta["subtype"].(string)
+	role, _ := item.Meta["author_role"].(string)
+	if s.SourcePolicy.IsFiltered(item.SourceID, subtype, role) {
+		return nil
+	}
+	always := 1.0
+	return &always
+}
+
+func (s *Service) insertPage(ctx context.Context, f *feed, ready []rows.Item) (stored, error) {
+	var done stored
+	if len(ready) == 0 {
+		return done, nil
+	}
+	known, err := newsdb.Known(ctx, s.Store, f.source.id, externalIDs(ready))
+	if err != nil || len(known) == len(ready) {
+		return done, err
+	}
+	err = s.settled(ctx, func(ctx context.Context) error {
+		return s.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) (err error) {
+			done, err = s.insert(ctx, tx, f, ready)
+			return err
+		})
+	})
+	if err == nil {
+		s.committed(f, done)
+	}
+	return done, err
+}
+
+func (s *Service) committed(f *feed, done stored) {
+	for _, one := range done.duplicates {
+		s.Log.Warn("source entry merged as a duplicate", "feed", f.label(), "entry", one.externalID, "item", one.original)
+	}
+	if done.inserted == 0 {
+		return
+	}
+	s.articles.Wake()
+	if s.Wake != nil {
+		s.Wake()
+	}
+}
