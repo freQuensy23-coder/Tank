@@ -32,6 +32,7 @@ const (
 	keepUnusedReads = 600 * time.Second
 	checkTimeout    = 50 * time.Second
 	readsAtOnce     = 4
+	unfinishedReads = 2 * readsAtOnce
 
 	messagePriority = 1
 )
@@ -67,7 +68,7 @@ func New(d Deps) (*Checker, error) {
 		atOnce:    readsAtOnce,
 		attempted: map[string]time.Time{},
 		reads: &marketReads{
-			truth: d.Truth, clock: d.Clock, log: log, keep: keepUnusedReads,
+			truth: d.Truth, clock: d.Clock, log: log, keep: keepUnusedReads, most: unfinishedReads,
 			started: map[readKey]*marketRead{}, cancels: map[*marketRead]context.CancelFunc{},
 			ended: make(chan struct{}, 1),
 		},
@@ -91,6 +92,7 @@ type batch struct {
 	begun  map[truthKey]begunRead
 	truths map[truthKey]answer
 	events map[string]loaded
+	missed truthKey
 
 	now, ends time.Duration
 }
@@ -127,7 +129,8 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 	conditions := c.order(watches)
 	b := batch{needed: needs(conditions), begun: map[truthKey]begunRead{}, truths: map[truthKey]answer{}, events: map[string]loaded{}}
 	b.ends = c.clock.Mono() + c.batch
-	rest, postponed := conditions, 0
+	rest, postponed, unread := conditions, 0, 0
+	overdue := map[truthKey][]armed{}
 	var failures []error
 	for len(rest) > 0 {
 		b.now = max(b.now, c.clock.Mono())
@@ -151,8 +154,19 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 		if ctx.Err() != nil {
 			return errors.Join(append(failures, ctx.Err())...)
 		}
+		for key, waiting := range overdue {
+			if b.has(key) {
+				rest = append(rest, waiting...)
+				delete(overdue, key)
+			}
+		}
+		if errors.Is(err, errNoFreeRead) {
+			unread++
+			continue
+		}
 		c.attempted[condition.watch.WatchID] = cutoff
 		if errors.Is(err, errStillReading) {
+			overdue[b.missed] = append(overdue[b.missed], condition)
 			c.log.Warn("EVAL_CONDITIONS: market read for " + condition.watch.WatchID + " still running after " +
 				seconds(c.single) + "s; it continues in the background and serves the next minute")
 			continue
@@ -162,6 +176,10 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 				"error", fault.KindOf(err), "site", fault.Site(err))
 			failures = append(failures, err)
 		}
+	}
+	if unread > 0 {
+		c.log.Warn("EVAL_CONDITIONS: " + count(c.reads.most) + " market reads were already running; " +
+			count(unread) + " conditions wait for the next minute")
 	}
 	if postponed > 0 {
 		c.log.Warn("EVAL_CONDITIONS budget of " + seconds(c.batch) + "s reached; " +
@@ -211,6 +229,9 @@ func (c *Checker) waitForAny(ctx context.Context, b *batch, rest []armed, cutoff
 		}
 	}
 	if len(running) == 0 {
+		running = c.reads.unfinished()
+	}
+	if len(running) == 0 {
 		return ctx.Err()
 	}
 	finished, err := c.reads.any(ctx, running, until-b.now)
@@ -244,7 +265,7 @@ func (c *Checker) startReads(ctx context.Context, b *batch, next []armed, cutoff
 		if !reads || b.has(key) {
 			continue
 		}
-		if begun := c.begin(ctx, b, key); !begun.finished() && !begun.late {
+		if begun, found := c.begin(ctx, b, key); found && !begun.finished() && !begun.late {
 			running[begun.marketRead] = true
 		}
 	}
@@ -336,7 +357,7 @@ func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time
 		}
 		return found, err
 	})
-	if errors.Is(err, errStillReading) {
+	if errors.Is(err, errStillReading) || errors.Is(err, errNoFreeRead) {
 		c.reads.keepForNextMinute(taken)
 	}
 	switch {
@@ -350,14 +371,17 @@ func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time
 	return nil
 }
 
-func (c *Checker) begin(ctx context.Context, b *batch, key truthKey) begunRead {
+func (c *Checker) begin(ctx context.Context, b *batch, key truthKey) (begunRead, bool) {
 	read, known := b.begun[key]
 	if !known {
 		read.until = max(b.now, c.clock.Mono()) + c.single
 		read.marketRead = c.reads.find(ctx, key.pair, b.needed[key.pair], time.UnixMicro(key.at).UTC(), key.exact)
+		if read.marketRead == nil {
+			return read, false
+		}
 		b.begun[key] = read
 	}
-	return read
+	return read, true
 }
 
 func (c *Checker) snapshot(ctx context.Context, b *batch, eventID string) (eventsdb.Snapshot, error) {
@@ -373,8 +397,13 @@ func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exac
 	key := truthKey{pair: p, at: at.UnixMicro(), exact: exact}
 	found, known := b.truths[key]
 	if !known {
-		found.reading, found.err = c.reads.wait(ctx, c.begin(ctx, b, key).marketRead, until-c.clock.Mono())
+		begun, started := c.begin(ctx, b, key)
+		if !started {
+			return reading{}, errNoFreeRead
+		}
+		found.reading, found.err = c.reads.wait(ctx, begun.marketRead, until-c.clock.Mono())
 		if errors.Is(found.err, errStillReading) {
+			b.missed = key
 			return found.reading, found.err
 		}
 		b.truths[key] = found

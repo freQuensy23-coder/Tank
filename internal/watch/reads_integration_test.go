@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -76,18 +77,98 @@ func TestASlowReadContinuesInTheBackgroundAndServesTheNextMinute(t *testing.T) {
 	}
 }
 
-func TestEveryConditionOfASlowReadWaitsForIt(t *testing.T) {
-	var f *fixture
-	f = newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) {
-		testkit.Eventually(t, time.Minute, func() bool {
-			return strings.Contains(f.log.String(), "market read for a still running")
+func TestEveryConditionOfASlowReadIsCheckedWhenItEnds(t *testing.T) {
+	for name, expr := range map[string]string{"newest": below10, "windows": buyTwice} {
+		t.Run(name, func(t *testing.T) {
+			var f *fixture
+			f = newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) {
+				testkit.Eventually(t, time.Minute, func() bool {
+					return strings.Contains(f.log.String(), "market read for a still running")
+				})
+				truth := price("9")
+				truth["spot"] = direction("BUY")["spot"]
+				return truth, nil
+			})
+			f.checker.single = 500 * time.Millisecond
+			for _, id := range []string{"a", "b"} {
+				w := metric(id, "T", expr)
+				w.CreatedAt = hour.Add(-10 * time.Hour)
+				watchtest.AddWatches(t, f.env.Store, w)
+			}
+			f.ok(hour)
+			f.state("a FIRED, b FIRED")
 		})
-		return price("9"), nil
+	}
+}
+
+func TestReadsSlowerThanAMinuteDoNotPileUp(t *testing.T) {
+	const tokens = 3 * unfinishedReads
+	release := make(chan struct{})
+	f := newFixture(t, func(ctx context.Context, _ watchtest.Read) (record.Record, error) {
+		select {
+		case <-release:
+			return price("9"), nil
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
 	})
-	f.checker.single = 500 * time.Millisecond
-	watchtest.AddWatches(t, f.env.Store, metric("a", "T", below10), metric("b", "T", below10))
+	f.checker.clock, f.checker.reads.clock = clock.System{}, clock.System{}
+	f.checker.batch, f.checker.single = 400*time.Millisecond, 20*time.Millisecond
+	var fired []string
+	for i := range tokens {
+		id := "c" + count(100+i)
+		fired = append(fired, id+" FIRED")
+		watchtest.AddWatches(t, f.env.Store, metric(id, "T"+count(i), below10))
+	}
+	for minute := range 3 {
+		f.ok(hour.Add(time.Duration(minute) * time.Minute))
+		if started := len(f.truth.Reads()); started != unfinishedReads {
+			t.Fatalf("%d reads were started by minute %d and none has ended, want %d", started, minute, unfinishedReads)
+		}
+	}
+	close(release)
+	f.checker.reads.running.Wait()
+	f.checker.batch, f.checker.single = batchBudget, conditionBudget
+	f.ok(hour.Add(3 * time.Minute))
+	f.state(strings.Join(fired, ", "))
+	if reads := len(f.truth.Reads()); reads != tokens {
+		t.Fatalf("%d tokens were read %d times", tokens, reads)
+	}
+}
+
+func TestAPastWindowWaitsForAFreeRead(t *testing.T) {
+	var held []chan struct{}
+	f := newFixture(t, func(context.Context, watchtest.Read) (record.Record, error) { return direction("BUY"), nil })
+	for range unfinishedReads - 1 {
+		done := make(chan struct{})
+		held = append(held, done)
+		f.checker.reads.cancels[&marketRead{done: done}] = func() {}
+	}
+	last := &marketRead{done: make(chan struct{})}
+	f.truth.Answer = func(_ context.Context, r watchtest.Read) (record.Record, error) {
+		if r.Moment.Cutoff.Equal(hour) {
+			f.checker.reads.mu.Lock()
+			defer f.checker.reads.mu.Unlock()
+			f.checker.reads.cancels[last] = func() {}
+		}
+		return direction("BUY"), nil
+	}
+	w := metric("w", "T", buyTwice)
+	w.CreatedAt = hour.Add(-10 * time.Hour)
+	watchtest.AddWatches(t, f.env.Store, w)
 	f.ok(hour)
-	f.state("a ARMED, b FIRED")
+	f.state("w ARMED")
+	if !strings.Contains(f.log.String(), "EVAL_CONDITIONS: 8 market reads were already running; 1 conditions wait for the next minute") {
+		t.Fatal(f.log.String())
+	}
+	for _, done := range append(held, last.done) {
+		close(done)
+	}
+	f.ok(hour.Add(time.Minute))
+	f.state("w FIRED")
+	if reads := len(f.truth.Reads()); reads != 2 {
+		t.Fatalf("two windows were read %d times", reads)
+	}
 }
 
 func (f *fixture) counters(message int) record.Record {

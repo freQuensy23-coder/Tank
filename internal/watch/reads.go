@@ -18,7 +18,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-var errStillReading = errors.New("the market read is still running")
+var (
+	errStillReading = errors.New("the market read is still running")
+	errNoFreeRead   = errors.New("too many market reads are still running")
+)
 
 type pair struct{ eventID, tokenID string }
 
@@ -57,6 +60,7 @@ type marketReads struct {
 	clock clock.Clock
 	log   *slog.Logger
 	keep  time.Duration
+	most  int
 
 	mu      sync.Mutex
 	started map[readKey]*marketRead
@@ -131,6 +135,21 @@ func (m *marketReads) any(ctx context.Context, running []*marketRead, most time.
 	return true, nil
 }
 
+func (m *marketReads) unfinished() []*marketRead {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.stillRunning()
+}
+
+func (m *marketReads) stillRunning() (running []*marketRead) {
+	for read := range m.cancels {
+		if !read.finished() {
+			running = append(running, read)
+		}
+	}
+	return running
+}
+
 func (m *marketReads) find(ctx context.Context, p pair, needed []condexpr.Requirement, cutoff time.Time, exact bool) *marketRead {
 	var names strings.Builder
 	for _, requirement := range needed {
@@ -144,6 +163,9 @@ func (m *marketReads) find(ctx context.Context, p pair, needed []condexpr.Requir
 		read = m.newest(key)
 	}
 	if read == nil {
+		if len(m.stillRunning()) >= m.most {
+			return nil
+		}
 		read = m.start(ctx, key, needed, cutoff, exact)
 	}
 	read.touched = m.clock.Mono()
