@@ -518,7 +518,7 @@ func TestTheKeysAndTheStatusOfAReport(t *testing.T) {
 }
 
 func TestPort_fresh_ids_replace_captured_ones(t *testing.T) {
-	known := identities{"i1": "ITM-NEW"}
+	known := newIdentities(map[string]string{"i1": "ITM-NEW"})
 	must(t, known.learn(
 		record.Record{"event_id": "EVT-OLD", "token_id": "AAVE", "facts": []any{record.Record{"fact_id": "OBS-1.1"}}},
 		record.Record{"event_id": "EVT-NEW", "token_id": "BTC", "facts": []any{record.Record{"fact_id": "OBS-2.1"}}},
@@ -530,6 +530,47 @@ func TestPort_fresh_ids_replace_captured_ones(t *testing.T) {
 	})
 	refused(t, known.learn(record.Record{"event_id": "EVT-OLD"}, record.Record{"event_id": "EVT-3"}),
 		"captured identity maps to conflicting replay identities")
+}
+
+func forward(current *Clock) func(context.Context, time.Time) error {
+	return func(_ context.Context, to time.Time) error {
+		if !to.After(current.Now()) {
+			return nil
+		}
+		return current.Advance(to)
+	}
+}
+
+func TestAShorterListStillTeachesItsIdentities(t *testing.T) {
+	known := newIdentities(nil)
+	row := func(id string) any { return record.Record{"claim_id": id} }
+	must(t, known.learn([]any{row("CLM-A"), row("CLM-B")}, []any{row("CLM-1")}))
+	must(t, known.learn([]any{row("CLM-C")}, []any{row("CLM-3"), row("CLM-4")}))
+	same(t, known.apply([]any{"CLM-A", "CLM-B", "CLM-C"}), []any{"CLM-1", "CLM-B", "CLM-3"})
+}
+
+func TestTheOrderOfAnIdentityListNeverConflictsWithANamedIdentity(t *testing.T) {
+	known := newIdentities(nil)
+	must(t, known.learn(record.Record{"reading_ids": []any{"OBS-B", "OBS-A"}}, record.Record{"reading_ids": []any{"OBS-1", "OBS-2"}}))
+	same(t, known.apply("OBS-A"), "OBS-2")
+	must(t, known.learn(record.Record{"obs_id": "OBS-A"}, record.Record{"obs_id": "OBS-1"}))
+	must(t, known.learn(record.Record{"reading_ids": []any{"OBS-A"}}, record.Record{"reading_ids": []any{"OBS-7"}}))
+	same(t, known.apply("OBS-A"), "OBS-1")
+}
+
+func TestAnotherModeIsNotAReproduction(t *testing.T) {
+	c := ready(t, given())
+	diagnostic, full := finishedReport(t, c, nil), finishedReport(t, c, nil)
+	full.Mode = FreshSession
+	_, err := Reproduced(full.Record(), diagnostic)
+	refused(t, err, "Diagnostic reproduction requires a diagnostic bundle")
+	_, err = Reproduced(diagnostic.Record(), full)
+	refused(t, err, "Full reproduction requires a fresh-session bundle; use explicit diagnostic mode for captured tools")
+	reproduced, err := Reproduced(full.Record(), full)
+	must(t, err)
+	if !reproduced {
+		t.Fatal("a run does not reproduce itself")
+	}
 }
 
 func page(known, title string, valid any) record.Record {
@@ -545,7 +586,7 @@ func asker(t *testing.T, c *Case, mode Mode, now string) *recorded {
 	must(t, err)
 	return &recorded{
 		c: c, mode: mode, clock: current, abort: &abort{stop: func() {}},
-		advance: func(_ context.Context, to time.Time) error { return current.Advance(to) },
+		reach: forward(current),
 	}
 }
 
@@ -589,7 +630,7 @@ func TestPort_transcript_web_reads_use_only_captured_results(t *testing.T) {
 }
 
 func TestPort_ambiguous_reference_capture_still_aborts(t *testing.T) {
-	value := fixtureCase(nil)
+	value := fixtureCase(record.Record{"phases": []any{record.Record{"phase_id": "initial"}}})
 	value["web"] = []any{page("2020-03-01T12:10:00Z", "a", "2020-03-01T12:20:00Z"), page("2020-03-01T12:15:00Z", "b", nil)}
 	c := ready(t, value, verifiedFixture())
 	asked, args := fetchCall()

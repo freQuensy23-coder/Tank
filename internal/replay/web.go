@@ -29,11 +29,11 @@ const (
 type chosenKey struct{}
 
 type recorded struct {
-	c       *Case
-	mode    Mode
-	clock   *Clock
-	abort   *abort
-	advance func(ctx context.Context, to time.Time) error
+	c     *Case
+	mode  Mode
+	clock *Clock
+	abort *abort
+	reach func(ctx context.Context, to time.Time) error
 
 	mu      sync.Mutex
 	current *call
@@ -113,24 +113,29 @@ func (w *recorded) unavailable() []any {
 
 func (w *recorded) choose(ctx context.Context, asked contracts.ToolCall, args record.Record) (*capture, error) {
 	matching := w.matching(asked, args)
-	switch {
-	case w.mode == CapturedTools:
+	if w.mode == CapturedTools {
 		return w.replayed(matching)
-	case w.c.fixture != nil:
+	}
+	chosen, err := w.fresh(asked, args, matching)
+	if err != nil {
+		return nil, err
+	}
+	if err := w.reach(ctx, chosen.knownAt); err != nil {
+		return nil, w.abort.set(err)
+	}
+	return chosen, nil
+}
+
+func (w *recorded) fresh(asked contracts.ToolCall, args record.Record, matching []capture) (*capture, error) {
+	if w.c.fixture != nil {
 		return w.eligible(asked, args, matching)
 	}
 	chosen, err := single(matching, manyOutcomes)
 	if err != nil {
 		w.miss(asked, args)
 		_ = w.abort.set(refuse(noToolCapture))
-		return nil, err
 	}
-	if chosen.knownAt.After(w.clock.Now()) {
-		if err := w.advance(ctx, chosen.knownAt); err != nil {
-			return nil, w.abort.set(err)
-		}
-	}
-	return chosen, nil
+	return chosen, err
 }
 
 func (w *recorded) matching(asked contracts.ToolCall, args record.Record) []capture {
@@ -168,11 +173,12 @@ func (w *recorded) replayed(matching []capture) (*capture, error) {
 }
 
 func (w *recorded) eligible(asked contracts.ToolCall, args record.Record, matching []capture) (*capture, error) {
-	now := w.clock.Now()
-	matching = slices.DeleteFunc(matching, func(known capture) bool {
-		return known.knownAt.After(now) || w.c.exclusive(now) && !known.knownAt.Before(now) ||
-			known.validUntil != nil && !now.Before(*known.validUntil)
-	})
+	if now := w.clock.Now(); w.c.fixture.phased || w.c.exclusive(now) {
+		matching = slices.DeleteFunc(matching, func(known capture) bool {
+			return known.knownAt.After(now) || w.c.exclusive(now) && !known.knownAt.Before(now) ||
+				known.validUntil != nil && !now.Before(*known.validUntil)
+		})
+	}
 	if len(matching) == 0 {
 		w.miss(asked, args)
 		return nil, &fault.Error{Kind: kindUnavailable, Text: noEvidence}

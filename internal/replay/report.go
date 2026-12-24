@@ -189,17 +189,24 @@ func LoadBundle(folder, sha256 string) (*Case, record.Record, error) {
 }
 
 func Accepted(report record.Record) (*result.Document, error) {
-	if record.Str(report, "status") != string(Completed) {
-		return nil, refuse(notAccepted)
+	if err := intact(report); err != nil {
+		return nil, err
+	}
+	return result.FromRecord(record.Map(report, "output"))
+}
+
+func intact(report record.Record) error {
+	if status := report["status"]; status != nil && status != string(Completed) {
+		return refuse(notAccepted)
 	}
 	digest, err := record.SHA256(report["output"])
 	if err != nil {
-		return nil, err
+		return err
 	}
 	if digest != record.Str(report, "output_sha256") {
-		return nil, refuse(brokenOutput)
+		return refuse(brokenOutput)
 	}
-	return result.FromRecord(record.Map(report, "output"))
+	return nil
 }
 
 func Reproduced(report record.Record, again *Report) (same bool, err error) {
@@ -207,8 +214,21 @@ func Reproduced(report record.Record, again *Report) (same bool, err error) {
 	if err != nil || again.Status != Completed {
 		return false, err
 	}
+	if err := sameMode(record.Str(report, "mode"), again.Mode); err != nil {
+		return false, err
+	}
 	if again.Mode == CapturedTools {
 		return record.Str(report, "output_sha256") == again.OutputSHA256, nil
 	}
 	return record.Equal(result.Semantic(frozen).Record(), result.Semantic(again.Output).Record()), nil
+}
+
+func sameMode(frozen string, again Mode) error {
+	switch {
+	case frozen == string(again):
+		return nil
+	case again == CapturedTools:
+		return refuse("Diagnostic reproduction requires a diagnostic bundle")
+	}
+	return refuse("Full reproduction requires a fresh-session bundle; use explicit diagnostic mode for captured tools")
 }

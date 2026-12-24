@@ -1,20 +1,40 @@
 package replay
 
 import (
+	"maps"
+	"slices"
+	"strings"
+
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/result"
 )
 
 const conflictingIdentities = "captured identity maps to conflicting replay identities"
 
-type identities map[string]string
+type identities struct{ named, guessed map[string]string }
+
+func newIdentities(seeds map[string]string) identities {
+	named := maps.Clone(seeds)
+	if named == nil {
+		named = map[string]string{}
+	}
+	return identities{named: named, guessed: map[string]string{}}
+}
+
+func (ids identities) fresh(captured string) string {
+	if known, ok := ids.named[captured]; ok {
+		return known
+	}
+	if known, ok := ids.guessed[captured]; ok {
+		return known
+	}
+	return captured
+}
 
 func (ids identities) apply(value any) any {
 	switch x := value.(type) {
 	case string:
-		if fresh, ok := ids[x]; ok {
-			return fresh
-		}
+		return ids.fresh(x)
 	case []any:
 		out := make([]any, len(x))
 		for i, entry := range x {
@@ -24,10 +44,7 @@ func (ids identities) apply(value any) any {
 	case record.Record:
 		out := make(record.Record, len(x))
 		for key, entry := range x {
-			if fresh, ok := ids[key]; ok {
-				key = fresh
-			}
-			out[key] = ids.apply(entry)
+			out[ids.fresh(key)] = ids.apply(entry)
 		}
 		return out
 	}
@@ -43,16 +60,22 @@ func (ids identities) pair(key string, captured, fresh any) error {
 		if !ok || !result.IsGeneratedID(key, old) || !result.IsGeneratedID(key, current) {
 			return nil
 		}
-		if known, seen := ids[old]; seen && known != current {
-			return refuse(conflictingIdentities)
-		}
-		ids[old] = current
-	case []any:
-		current, ok := fresh.([]any)
-		if !ok || len(current) != len(old) {
+		if !strings.HasSuffix(key, "_id") {
+			if _, seen := ids.guessed[old]; !seen {
+				ids.guessed[old] = current
+			}
 			return nil
 		}
-		for i := range old {
+		if known, seen := ids.named[old]; seen && known != current {
+			return refuse(conflictingIdentities)
+		}
+		ids.named[old] = current
+	case []any:
+		current, ok := fresh.([]any)
+		if !ok {
+			return nil
+		}
+		for i := range min(len(old), len(current)) {
 			if err := ids.pair(key, old[i], current[i]); err != nil {
 				return err
 			}
@@ -62,9 +85,9 @@ func (ids identities) pair(key string, captured, fresh any) error {
 		if !ok {
 			return nil
 		}
-		for name, entry := range old {
+		for _, name := range slices.Sorted(maps.Keys(old)) {
 			if shown, both := current[name]; both {
-				if err := ids.pair(name, entry, shown); err != nil {
+				if err := ids.pair(name, old[name], shown); err != nil {
 					return err
 				}
 			}

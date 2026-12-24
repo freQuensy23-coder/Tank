@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
-from tank.replay import ReplayClock, ReplayInputs, load_inputs
+from tank.replay import ReplayClock, ReplayInputs, digest, evaluate_frozen, load_inputs
 from tank.util import iso, parse_time
 
 FOLDER = "internal/replay/testdata/golden/"
@@ -12,6 +12,8 @@ REFUSALS = FOLDER + "refusals.jsonl.gz"
 ROWS = FOLDER + "rows.jsonl.gz"
 CLOCK = FOLDER + "clock.jsonl.gz"
 CAPTURES = FOLDER + "captures.jsonl.gz"
+SINGLE_PHASE = FOLDER + "single_phase.jsonl.gz"
+SEALED = FOLDER + "sealed.jsonl.gz"
 
 CUTOFF = "2020-03-01T12:30:00Z"
 ASSEMBLED = "2020-03-02T00:00:00Z"
@@ -145,13 +147,32 @@ def clock(start, cutoff, steps):
 
 
 def chosen(captures, arguments, at, exclusive):
-    reference = {"phases": ["one"]}
+    return selected({"phases": ["one"]}, captures, arguments, at, exclusive)
+
+
+def chosen_without_phases(captures, arguments, at, exclusive):
+    return selected({"fixture_id": "F-07"}, captures, arguments, at, exclusive)
+
+
+def selected(reference, captures, arguments, at, exclusive):
     if exclusive:
         reference["cutoff_policy"] = "UTC_MINUTE_END_EXCLUSIVE"
     inputs = ReplayInputs(
         CUTOFF, "config", "code", {}, {}, (), tuple(captures), None, fixture_reference=reference
     )
     return inputs.reference_capture("fetch_page", arguments, parse_time(at))["result"]
+
+
+def evaluated(output, status, intact, assertions):
+    report = {"output": output, "output_sha256": digest(output if intact else [output])}
+    if status:
+        report["status"] = status
+    with tempfile.TemporaryDirectory() as folder:
+        frozen, sealed = Path(folder) / "outputs.json", Path(folder) / "sealed.json"
+        frozen.write_text(json.dumps(report))
+        if status in (None, "COMPLETED") and intact:
+            sealed.write_text(json.dumps({"assertions": assertions}))
+        return evaluate_frozen(frozen, sealed)
 
 
 def refusals():
@@ -253,7 +274,7 @@ def clocks():
         yield f"walk {number}", clock, (chance.choice(pool), CUTOFF, chance.choices(pool, k=6))
 
 
-def captures():
+def captures(function):
     url, other = {"url": "https://x.io"}, {"url": "https://y.io"}
     chance = random.Random(7)
     times = ["2020-03-01T12:00:00Z", "2020-03-01T12:10:00Z", "2020-03-01T12:20:00Z", CUTOFF]
@@ -270,10 +291,34 @@ def captures():
             if chance.random() < 0.3:
                 entry["valid_until"] = chance.choice(times)
             found.append(entry)
-        yield f"captures {number}", chosen, (found, url, chance.choice(times), chance.random() < 0.5)
+        yield f"captures {number}", function, (found, url, chance.choice(times), chance.random() < 0.5)
+
+
+def assertions():
+    output = {"cards": [{"action": "WAIT", "score": 1.0}, {"action": "START"}], "none": None}
+    right = [
+        {"path": ["cards", 0, "action"], "equals": "WAIT"},
+        {"path": ["cards", -1], "equals": {"action": "START"}},
+        {"path": ["cards", 0, "score"], "equals": 1},
+        {"path": ["none"], "equals": None},
+        {"path": [], "equals": output},
+    ]
+    wrong = {"path": ["cards", 1, "action"], "equals": "WAIT"}
+    for status in (None, "COMPLETED", "DIVERGED", "FAILED"):
+        for intact in (True, False):
+            yield f"right {status} {intact}", evaluated, (output, status, intact, right)
+    yield "one is wrong", evaluated, (output, "COMPLETED", True, [*right, wrong])
+    yield "nothing is asserted", evaluated, (output, "COMPLETED", True, [])
 
 
 def cases():
-    for path, source in ((REFUSALS, refusals), (ROWS, rows), (CLOCK, clocks), (CAPTURES, captures)):
+    for path, source in (
+        (REFUSALS, refusals),
+        (ROWS, rows),
+        (CLOCK, clocks),
+        (CAPTURES, lambda: captures(chosen)),
+        (SINGLE_PHASE, lambda: captures(chosen_without_phases)),
+        (SEALED, assertions),
+    ):
         for name, function, args in source():
             yield path, name, function, args

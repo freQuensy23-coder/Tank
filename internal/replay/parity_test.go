@@ -1,6 +1,8 @@
 package replay
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -136,36 +138,71 @@ func TestParity_ReplayClock(t *testing.T) {
 }
 
 func TestParity_reference_capture(t *testing.T) {
-	parity(t, "captures.jsonl.gz", map[string]vector{
-		"chosen": func(args []any) (any, error) {
-			c := empty(nil)
-			c.fixture = &fixture{}
-			if args[3].(bool) {
-				c.fixture.cutoffPolicy = exclusiveMinuteEnd
-			}
-			for _, value := range args[0].([]any) {
-				row := record.CloneRecord(value.(record.Record))
-				row["known_at"] = row["available_at"]
-				if err := c.readWeb(record.Record{"web": []any{row}}); err != nil {
-					return nil, err
-				}
-			}
-			at := parsed(args[2])
-			running, err := NewClock(at, c.cutoff, clock.System{})
-			if err != nil {
+	parity(t, "captures.jsonl.gz", map[string]vector{"chosen": chosenCapture(t, fixture{phased: true})})
+	parity(t, "single_phase.jsonl.gz", map[string]vector{"chosen_without_phases": chosenCapture(t, fixture{})})
+}
+
+func chosenCapture(t *testing.T, reference fixture) vector {
+	return func(args []any) (any, error) {
+		c := empty(nil)
+		given := reference
+		c.fixture = &given
+		if args[3].(bool) {
+			c.fixture.cutoffPolicy = exclusiveMinuteEnd
+		}
+		for _, value := range args[0].([]any) {
+			row := record.CloneRecord(value.(record.Record))
+			row["known_at"] = row["available_at"]
+			if err := c.readWeb(record.Record{"web": []any{row}}); err != nil {
 				return nil, err
 			}
-			w := &recorded{c: c, mode: FreshSession, clock: running, abort: &abort{stop: func() {}}}
-			arguments := args[1].(record.Record)
-			raw, err := record.Canonical(arguments)
-			if err != nil {
-				return nil, err
-			}
-			found, err := w.choose(t.Context(), contracts.ToolCall{Tool: pageTool, Raw: []byte(raw)}, arguments)
-			if err != nil {
-				return nil, err
-			}
-			return found.result, nil
-		},
-	})
+		}
+		running, err := NewClock(parsed(args[2]), c.cutoff, clock.System{})
+		if err != nil {
+			return nil, err
+		}
+		w := &recorded{
+			c: c, mode: FreshSession, clock: running, abort: &abort{stop: func() {}},
+			reach: forward(running),
+		}
+		arguments := args[1].(record.Record)
+		raw, err := record.Canonical(arguments)
+		if err != nil {
+			return nil, err
+		}
+		found, err := w.choose(t.Context(), contracts.ToolCall{Tool: pageTool, Raw: []byte(raw)}, arguments)
+		if err != nil {
+			return nil, err
+		}
+		if found.knownAt.After(running.Now()) {
+			t.Error("the clock did not reach the chosen capture")
+		}
+		return found.result, nil
+	}
+}
+
+func TestParity_evaluate_frozen(t *testing.T) {
+	parity(t, "sealed.jsonl.gz", map[string]vector{"evaluated": func(args []any) (any, error) {
+		output, intact := args[0], args[2].(bool)
+		hashed := output
+		if !intact {
+			hashed = []any{output}
+		}
+		digest, err := record.SHA256(hashed)
+		if err != nil {
+			return nil, err
+		}
+		folder := t.TempDir()
+		frozen, sealed := filepath.Join(folder, "outputs.json"), filepath.Join(folder, "sealed.json")
+		write := func(path string, value record.Record) {
+			text, err := record.Dumps(value, record.CanonicalStyle)
+			must(t, err)
+			must(t, os.WriteFile(path, text, 0o600))
+		}
+		write(frozen, record.Record{"status": args[1], "output": output, "output_sha256": digest})
+		if intact && (args[1] == nil || args[1] == "COMPLETED") {
+			write(sealed, record.Record{"assertions": args[3]})
+		}
+		return EvaluateFrozen(frozen, sealed)
+	}})
 }

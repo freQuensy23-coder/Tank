@@ -119,6 +119,10 @@ func (c *Case) play(ctx context.Context, report *Report, w *World, d Deps) (err 
 		return err
 	}
 	defer func() { err = errors.Join(err, r.close(ctx)) }()
+	defer func() {
+		stop()
+		r.working.Wait()
+	}()
 	err = r.perform(running)
 	if cause := r.abort.cause(); cause != nil {
 		err = cause
@@ -136,8 +140,8 @@ func (r *run) connect(ctx context.Context, stop context.CancelFunc, build Build)
 	}
 	r.abort = &abort{stop: stop}
 	r.telegram = &telegram{chat: alertsChatID, abort: r.abort}
-	r.tools = &recorded{c: r.c, mode: w.Mode, clock: w.Clock, abort: r.abort, advance: func(ctx context.Context, to time.Time) error {
-		return r.loader.advance(ctx, to)
+	r.tools = &recorded{c: r.c, mode: w.Mode, clock: w.Clock, abort: r.abort, reach: func(ctx context.Context, to time.Time) error {
+		return r.loader.reach(ctx, to)
 	}}
 	w.Classifier = &classifier{c: r.c, store: w.Store, views: views, abort: r.abort}
 	w.Searcher, w.PageFetcher, w.Tools = searcher{}, pages{clock: w.Clock}, r.tools.wrap

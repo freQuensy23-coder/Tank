@@ -429,7 +429,7 @@ func TestAVerifiedFixtureKeepsItsCardUnsent(t *testing.T) {
 	}
 	raw["web"] = []any{page("2020-03-01T12:20:00Z", "Announcement", nil)}
 	raw["receipts"] = []any{}
-	raw["fixture"] = record.Record{"fixture_id": "F-07", "bundle_id": bundleID, "known_at": record.Record{
+	raw["fixture"] = record.Record{"fixture_id": "F-07", "bundle_id": bundleID, "phases": []any{record.Record{"phase_id": "initial"}}, "known_at": record.Record{
 		"i1": "2020-03-01T12:00:30Z", "i2": "2020-03-01T12:15:00Z", "i3": "2020-03-01T11:00:00Z",
 	}}
 	var leaks []string

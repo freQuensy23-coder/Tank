@@ -35,7 +35,7 @@ func (r *run) capturedTools(ctx context.Context) (err error) {
 		return err
 	}
 	defer func() { err = errors.Join(err, remove()) }()
-	known := identities(r.c.seeds())
+	known := newIdentities(r.c.seeds())
 	for i := range r.c.calls {
 		if err := r.repeat(ctx, session, known, &r.c.calls[i]); err != nil {
 			return err

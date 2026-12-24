@@ -66,6 +66,7 @@ func ParseManifest(raw []byte) ([]Verified, error) {
 type fixture struct {
 	id, bundle   string
 	cutoffPolicy string
+	phased       bool
 	known        map[string]time.Time
 	clock        *TrustedClock
 }
@@ -77,7 +78,7 @@ func (c *Case) readFixture(given record.Record, manifest []Verified) error {
 	row := record.Map(given, "fixture")
 	read := &fixture{
 		id: record.Str(row, "fixture_id"), bundle: record.Str(row, "bundle_id"),
-		cutoffPolicy: record.Str(row, "cutoff_policy"), known: map[string]time.Time{},
+		cutoffPolicy: record.Str(row, "cutoff_policy"), phased: len(record.List(row, "phases")) > 0, known: map[string]time.Time{},
 	}
 	if !fixtureName.MatchString(read.id) {
 		return refuse("invalid fixture identifier")

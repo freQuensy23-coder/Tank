@@ -1,6 +1,7 @@
 package replay
 
 import (
+	"cmp"
 	"context"
 	"maps"
 	"slices"
@@ -27,10 +28,11 @@ type loader struct {
 	policy contracts.SourcePolicy
 	parser contracts.SourceParser
 
-	mu     sync.Mutex
-	loaded map[string]bool
-	prices map[int]bool
-	supply map[int]bool
+	mu      sync.Mutex
+	version uint64
+	loaded  map[string]bool
+	prices  map[int]bool
+	supply  map[int]bool
 }
 
 func newLoader(c *Case, w *World, s *Services) *loader {
@@ -50,56 +52,69 @@ func (l *loader) advance(ctx context.Context, to time.Time) error {
 	return l.load(ctx)
 }
 
+func (l *loader) reach(ctx context.Context, to time.Time) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if !to.After(l.clock.Now()) {
+		return nil
+	}
+	if err := l.clock.Advance(to); err != nil {
+		return err
+	}
+	return l.load(ctx)
+}
+
 func (l *loader) load(ctx context.Context) error {
 	now := l.clock.Now()
 	if err := l.loadMarket(ctx, now); err != nil {
 		return err
 	}
-	return l.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		if err := l.loadSupply(ctx, tx, now); err != nil {
-			return err
+	supply, news := l.unread(now), l.newest(now)
+	if err := l.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		for _, row := range supply {
+			if err := capturedb.AddSupply(ctx, tx, row.Row); err != nil {
+				return err
+			}
 		}
-		return l.loadItems(ctx, tx, now)
-	})
+		return l.loadItems(ctx, tx, news, now)
+	}); err != nil {
+		return err
+	}
+	for _, row := range supply {
+		l.supply[row.at] = true
+	}
+	for _, item := range news {
+		l.loaded[item.Ref] = true
+	}
+	return nil
 }
 
 func (l *loader) loadMarket(ctx context.Context, now time.Time) error {
+	read := slices.DeleteFunc(l.c.VisibleMarket(now), func(row MarketRow) bool { return l.prices[row.at] })
+	slices.SortFunc(read, func(a, b MarketRow) int { return cmp.Or(a.KnownAt.Compare(b.KnownAt), a.at-b.at) })
 	lines := map[string][][]byte{}
-	var read []int
-	for _, row := range l.c.VisibleMarket(now) {
-		if l.prices[row.at] {
-			continue
-		}
-		read = append(read, row.at)
+	for _, row := range read {
+		l.version++
 		table := row.Row.Table()
-		lines[table] = append(lines[table], row.Row.JSON(row.RecordedAt(l.c), uint64(row.at)+1))
+		lines[table] = append(lines[table], row.Row.JSON(row.RecordedAt(l.c), l.version))
 	}
 	for _, table := range slices.Sorted(maps.Keys(lines)) {
 		if err := l.market.Insert(ctx, "mkt."+table, lines[table]); err != nil {
 			return err
 		}
 	}
-	for _, at := range read {
-		l.prices[at] = true
+	for _, row := range read {
+		l.prices[row.at] = true
 	}
 	return nil
 }
 
-func (l *loader) loadSupply(ctx context.Context, tx store.Tx, now time.Time) error {
-	for _, row := range l.c.VisibleSupply(now) {
-		if l.supply[row.at] {
-			continue
-		}
-		if err := capturedb.AddSupply(ctx, tx, row.Row); err != nil {
-			return err
-		}
-		l.supply[row.at] = true
-	}
-	return nil
+func (l *loader) unread(now time.Time) []SupplyRow {
+	return slices.DeleteFunc(l.c.VisibleSupply(now), func(row SupplyRow) bool { return l.supply[row.at] })
 }
 
-func (l *loader) loadItems(ctx context.Context, tx store.Tx, now time.Time) error {
-	for _, item := range l.newest(now) {
+func (l *loader) loadItems(ctx context.Context, tx store.Tx, news []Item, now time.Time) error {
+	for _, item := range news {
 		row := item.Row
 		if l.c.fixture != nil {
 			row.ObservedAt = l.c.available(item)
@@ -109,13 +124,11 @@ func (l *loader) loadItems(ctx context.Context, tx store.Tx, now time.Time) erro
 		case !l.loaded[item.Ref]:
 			err = l.insert(ctx, tx, item.Ref, row, now)
 		case row.Body != nil:
-			row.Relevance = l.relevance(row)
-			_, err = newsdb.SetText(ctx, tx, row, now)
+			err = l.complete(ctx, tx, item.Ref, row, now)
 		}
 		if err != nil {
 			return err
 		}
-		l.loaded[item.Ref] = true
 	}
 	return nil
 }
@@ -141,22 +154,15 @@ func (l *loader) insert(ctx context.Context, tx store.Tx, ref string, row rows.I
 	row.NextAttemptAt = now
 	row.Status = l.status(ref, row)
 	if row.Status == rows.ItemNew {
-		if due, ok := l.c.firstMessage(ref); ok && due.After(now) {
-			row.NextAttemptAt = due
+		row.NextAttemptAt = l.due(ref, now)
+		original, found, err := l.original(ctx, tx, row)
+		if err != nil {
+			return err
 		}
-		if row.ContentHash != nil {
-			if err := items.LockContents(ctx, tx, []string{*row.ContentHash}); err != nil {
-				return err
-			}
-			original, found, err := items.FindOriginal(ctx, tx, row, l.parser.SamePublication)
-			if err != nil {
-				return err
-			}
-			if found {
-				row.Status, row.DuplicateOf = rows.ItemDuplicate, &original
-			} else {
-				row.Relevance = l.relevance(row)
-			}
+		if found {
+			row.Status, row.DuplicateOf = rows.ItemDuplicate, &original
+		} else {
+			row.Relevance = l.relevance(row)
 		}
 	}
 	inserted, err := newsdb.Insert(ctx, tx, row)
@@ -164,6 +170,42 @@ func (l *loader) insert(ctx context.Context, tx store.Tx, ref string, row rows.I
 		err = refuse("Two replay items have the same source_id and external_id: %s", ref)
 	}
 	return err
+}
+
+func (l *loader) complete(ctx context.Context, tx store.Tx, ref string, row rows.Item, now time.Time) error {
+	original, found, err := l.original(ctx, tx, row)
+	if err != nil {
+		return err
+	}
+	if !found {
+		row.Relevance = l.relevance(row)
+	}
+	done, err := newsdb.SetText(ctx, tx, row, now)
+	if err != nil || !done {
+		return err
+	}
+	if err := newsdb.Later(ctx, tx, row.ItemID, l.due(ref, now)); err != nil || !found {
+		return err
+	}
+	_, err = newsdb.SetDuplicate(ctx, tx, row.ItemID, original)
+	return err
+}
+
+func (l *loader) due(ref string, now time.Time) time.Time {
+	if due, ok := l.c.firstMessage(ref); ok && due.After(now) {
+		return due
+	}
+	return now
+}
+
+func (l *loader) original(ctx context.Context, tx store.Tx, row rows.Item) (itemID string, found bool, err error) {
+	if row.ContentHash == nil {
+		return "", false, nil
+	}
+	if err := items.LockContents(ctx, tx, []string{*row.ContentHash}); err != nil {
+		return "", false, err
+	}
+	return items.FindOriginal(ctx, tx, row, l.parser.SamePublication)
 }
 
 func (l *loader) status(ref string, row rows.Item) rows.ItemStatus {

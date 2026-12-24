@@ -104,16 +104,15 @@ func (c *Case) groups() [][]message {
 }
 
 func (r *run) receive(ctx context.Context, group []message, limit time.Time, last bool) error {
-	first := group[0]
-	if now := r.world.Clock.Now(); first.item == "" && now.After(first.at) {
+	first, at := group[0], group[len(group)-1].at
+	if r.world.Clock.Now().After(at) && slices.ContainsFunc(group, func(m message) bool { return m.kind == contracts.ConditionFired }) {
 		return diverge(tooLate)
-	} else if first.at.After(now) {
-		if err := r.loader.advance(ctx, first.at); err != nil {
-			return err
-		}
+	}
+	if err := r.loader.reach(ctx, at); err != nil {
+		return err
 	}
 	if first.item == "" {
-		if err := r.fire(ctx, group); err != nil {
+		if err := r.fire(ctx, group, at); err != nil {
 			return err
 		}
 		return r.settle(ctx, limit, last)
@@ -199,12 +198,12 @@ func (r *run) inputs(ctx context.Context, after int64) ([]inputRow, error) {
 	return store.Collect[inputRow](ctx, r.world.Store, inputsSQL, pgx.NamedArgs{"after": after})
 }
 
-func (r *run) fire(ctx context.Context, group []message) error {
+func (r *run) fire(ctx context.Context, group []message, at time.Time) error {
 	before, _, err := store.One[int64](ctx, r.world.Store, lastInputSQL, nil)
 	if err != nil {
 		return err
 	}
-	if err := r.services.Timer.Tick(ctx, r.world.Clock.Now()); err != nil {
+	if err := r.services.Timer.Tick(ctx, at); err != nil {
 		return err
 	}
 	produced, err := r.inputs(ctx, before)

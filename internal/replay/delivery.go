@@ -72,10 +72,8 @@ func (c *Case) receipt(card int) (*receipt, error) {
 }
 
 func (r *run) send(ctx context.Context, row rows.TelegramMessage, sent *receipt) error {
-	if sent.at.After(r.world.Clock.Now()) {
-		if err := r.loader.advance(ctx, sent.at); err != nil {
-			return err
-		}
+	if err := r.loader.reach(ctx, sent.at); err != nil {
+		return err
 	}
 	if row.NextAttemptAt.After(r.world.Clock.Now()) {
 		return diverge(notSent)
