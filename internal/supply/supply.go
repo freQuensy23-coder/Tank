@@ -40,6 +40,10 @@ type Deps struct {
 	Transport http.RoundTripper
 }
 
+type unsavedError struct{ error }
+
+func (e *unsavedError) Unwrap() error { return e.error }
+
 type due struct {
 	tokenID string
 	kind    rows.SupplyKind
@@ -189,9 +193,13 @@ func (r *Reader) pass(ctx context.Context, hot map[string]bool) error {
 			if last, known := r.refreshed[at]; known && !refreshDue(now.Sub(last), periods[step.kind], cycle) {
 				continue
 			}
-			err := step.read(ctx, token)
+			err := r.attempt(ctx, step, token)
 			if stopped := ctx.Err(); stopped != nil {
 				return stopped
+			}
+			var unsaved *unsavedError
+			if errors.As(err, &unsaved) {
+				return err
 			}
 			var later *deferredError
 			if errors.As(err, &later) {
@@ -209,6 +217,16 @@ func (r *Reader) pass(ctx context.Context, hot map[string]bool) error {
 	r.reportBudget(waiting)
 	r.longestPass = max(r.longestPass, r.clock.Mono()-started)
 	return nil
+}
+
+func (r *Reader) attempt(ctx context.Context, step step, token record.Record) (err error) {
+	defer func() {
+		if caught := recover(); caught != nil {
+			err = fault.Wrap(fault.Panic, nil, "supply reading stopped by a %T", caught)
+			r.log.Warn("supply reading failed: "+fault.KindOf(err), "at", fault.Site(err))
+		}
+	}()
+	return step.read(ctx, token)
 }
 
 func (r *Reader) resume(ctx context.Context, now time.Time) error {
@@ -277,7 +295,10 @@ func (r *Reader) record(ctx context.Context, token record.Record, kind rows.Supp
 		}
 		obs.Payload = r.clean(plain).(record.Record)
 	}
-	return r.save(ctx, obs)
+	if err := r.save(ctx, obs); err != nil {
+		return &unsavedError{err}
+	}
+	return nil
 }
 
 func (r *Reader) insert(ctx context.Context, obs rows.SupplyObs) error {

@@ -40,6 +40,7 @@ type web struct {
 func newWeb(c clock.Clock, budgets *ratebudget.Budgets, userAgent string, transport http.RoundTripper) *web {
 	return &web{clock: c, budgets: budgets, next: map[string]time.Duration{}, http: httpx.NewClient(httpx.Options{
 		Connect: requestTime, ResponseHeader: requestTime, Read: requestTime, UserAgent: userAgent, Transport: transport,
+		HTTP1Only: true, UseProxyEnv: true,
 	})}
 }
 

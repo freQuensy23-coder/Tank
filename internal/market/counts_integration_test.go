@@ -11,7 +11,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-func TestCountsOfWholeDaysAreKeptForAnHour(t *testing.T) {
+func TestCountsOfWholeDaysAreKeptUntilTheDayIsWritten(t *testing.T) {
 	h, ctx, now := liveHarness(t), testkit.Context(t), moment(5)
 	h.clock.Set(now)
 	const spot, other = "binance:spot:UNI", "binance:spot:BTC"
@@ -41,14 +41,30 @@ func TestCountsOfWholeDaysAreKeptForAnHour(t *testing.T) {
 	count(now, now.Add(time.Minute), 7)
 	add(spot, moment(-48), now.Add(time.Minute))
 	add(spot, moment(1), now.Add(time.Minute))
-	count(now, now.Add(2*time.Minute), 8)
+	count(now, now.Add(time.Minute-time.Second), 7)
+	count(now, now.Add(2*time.Minute), 9)
 	count(now, now, 7)
-	count(now, now.Add(countsKept), 9)
+	add(spot, moment(-48).Add(time.Minute), now.Add(2*time.Minute))
+	count(now, now.Add(3*time.Minute-time.Second), 9)
+	count(now, now.Add(3*time.Minute), 10)
+	insert(t, h.series, now.Add(4*time.Minute), rewritten(t, spot, moment(-48)))
+	count(now, now.Add(5*time.Minute), 9)
+	count(now, now.Add(countsKept+2*time.Minute), 9)
 	count(now, now.Add(time.Second), 7)
-	count(moment(-24), now.Add(countsKept), 5)
-	count(moment(-24).Add(time.Minute), now.Add(countsKept), 6)
-	count(now, now.Add(countsKept), 9)
+	later := now.Add(countsKept + 2*time.Minute)
+	count(moment(-24), later, 5)
+	count(moment(-24).Add(time.Minute), later, 6)
+	count(now, later, 9)
 	if kept := h.counts.known[spot]; !kept.from.Equal(moment(-24-90*24)) || !kept.to.Equal(moment(0)) {
 		t.Fatalf("%+v", kept)
+	}
+}
+
+func rewritten(t *testing.T, id string, opened time.Time) marketdata.Kline {
+	t.Helper()
+	one := dec(t, "1")
+	return marketdata.Kline{
+		Instrument: marketdata.Instrument{InstrumentID: id, TokenID: uni, Venue: "binance"},
+		OpenTime:   opened, O: one, H: one, L: one, C: dec(t, "0"), VolumeNative: one, Complete: true,
 	}
 }

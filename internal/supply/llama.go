@@ -3,6 +3,7 @@ package supply
 import (
 	"cmp"
 	"context"
+	"maps"
 	"net/url"
 	"slices"
 	"time"
@@ -175,8 +176,8 @@ func (r *Reader) stablecoins(ctx context.Context, chain string) ([]any, error) {
 			continue
 		}
 		total := pydec.Zero
-		for _, value := range circulating {
-			amount, err := number(value)
+		for _, name := range slices.Sorted(maps.Keys(circulating)) {
+			amount, err := number(circulating[name])
 			if err != nil {
 				return nil, err
 			}
@@ -268,8 +269,8 @@ func aggregateFees(protocols record.Record) (metrics record.Record, anyAvailable
 	metrics = record.Record{}
 	for _, kind := range feeMetrics {
 		var available []record.Record
-		for _, protocol := range protocols {
-			if found := protocol.(record.Record)[kind].(record.Record); found["available"] == true {
+		for _, slug := range slices.Sorted(maps.Keys(protocols)) {
+			if found := protocols[slug].(record.Record)[kind].(record.Record); found["available"] == true {
 				available = append(available, found)
 			}
 		}
@@ -334,7 +335,7 @@ func mergedChart(available []record.Record) ([]any, error) {
 			places[name].value = add(places[name].value, value)
 		}
 	}
-	slices.SortFunc(points, func(a, b *point) int { return compareStamps(a.stamp, b.stamp) })
+	slices.SortStableFunc(points, func(a, b *point) int { return compareStamps(a.stamp, b.stamp) })
 	chart := make([]any, len(points))
 	for i, p := range points {
 		chart[i] = []any{p.stamp, p.value.String()}

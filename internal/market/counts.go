@@ -2,6 +2,8 @@ package market
 
 import (
 	"context"
+	"maps"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -14,6 +16,8 @@ import (
 const (
 	countedReach = 90 * day
 	countsKept   = time.Hour
+	countsFresh  = time.Minute
+	lateMargin   = 30 * time.Minute
 	day          = 24 * time.Hour
 )
 
@@ -26,13 +30,16 @@ WHERE instrument_id IN {ids:Array(String)}
 `
 
 const (
-	countsSQL    = `SELECT instrument_id, count() AS n ` + countedRows + `GROUP BY instrument_id`
-	dayCountsSQL = `SELECT instrument_id, toString(toDate(open_time)) AS day, count() AS n ` + countedRows + `GROUP BY instrument_id, day`
+	countsSQL      = `SELECT instrument_id, count() AS n ` + countedRows + `GROUP BY instrument_id`
+	dayCountsSQL   = `SELECT instrument_id, toString(toDate(open_time)) AS day, count() AS n ` + countedRows + `GROUP BY instrument_id, day`
+	writtenDaysSQL = `SELECT DISTINCT instrument_id, toString(toDate(open_time)) AS day FROM mkt.klines_1m
+WHERE instrument_id IN {ids:Array(String)} AND open_time >= {from:DateTime64(6, 'UTC')} AND open_time < {to:DateTime64(6, 'UTC')}
+  AND recorded_at >= {since:DateTime64(6, 'UTC')}`
 )
 
 type counted struct {
-	at, from, to time.Time
-	days         map[string]int64
+	at, checked, from, to time.Time
+	days                  map[string]int64
 }
 
 type dayCounts struct {
@@ -44,7 +51,7 @@ func (d *dayCounts) fresh(id string, assembled time.Time) (counted, bool) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	found, known := d.known[id]
-	return found, known && !found.at.After(assembled) && assembled.Sub(found.at) < countsKept
+	return found, known && !found.checked.After(assembled) && assembled.Sub(found.at) < countsKept
 }
 
 func (d *dayCounts) keep(id string, found counted) {
@@ -53,7 +60,7 @@ func (d *dayCounts) keep(id string, found counted) {
 	if d.known == nil {
 		d.known = map[string]counted{}
 	}
-	if before, known := d.known[id]; !known || !before.at.After(found.at) {
+	if before, known := d.known[id]; !known || !before.checked.After(found.checked) {
 		d.known[id] = found
 	}
 }
@@ -109,9 +116,12 @@ func (s *Service) addWholeDays(ctx context.Context, sums map[string]int64, ids [
 			wide.from, wide.to = earlier(wide.from, found.from), later(wide.to, found.to)
 		}
 	}
+	if err := s.recountWritten(ctx, days, assembled); err != nil {
+		return err
+	}
 	if len(missing) > 0 {
 		for _, id := range missing {
-			days[id] = counted{at: assembled, from: wide.from, to: wide.to, days: map[string]int64{}}
+			days[id] = counted{at: assembled, checked: assembled, from: wide.from, to: wide.to, days: map[string]int64{}}
 		}
 		found, err := s.count(ctx, dayCountsSQL, missing, [4]time.Time{wide.from, wide.to, wide.to, wide.to}, assembled)
 		if err != nil {
@@ -134,6 +144,82 @@ func (s *Service) addWholeDays(ctx context.Context, sums map[string]int64, ids [
 		}
 	}
 	return nil
+}
+
+func (s *Service) recountWritten(ctx context.Context, days map[string]counted, assembled time.Time) error {
+	var ids []string
+	var span counted
+	for id, found := range days {
+		if assembled.Sub(found.checked) < countsFresh {
+			continue
+		}
+		if len(ids) == 0 {
+			span = found
+		}
+		ids = append(ids, id)
+		span.checked = earlier(span.checked, found.checked)
+		span.from, span.to = earlier(span.from, found.from), later(span.to, found.to)
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	slices.Sort(ids)
+	written, first, last, err := s.writtenDays(ctx, ids, span)
+	if err != nil {
+		return err
+	}
+	fresh := map[string]map[string]int64{}
+	if len(written) > 0 {
+		end := last.Add(day)
+		found, err := s.count(ctx, dayCountsSQL, slices.Sorted(maps.Keys(written)), [4]time.Time{first, end, end, end}, assembled)
+		if err != nil {
+			return err
+		}
+		for _, row := range found {
+			id := record.Str(row, "instrument_id")
+			if fresh[id] == nil {
+				fresh[id] = map[string]int64{}
+			}
+			fresh[id][record.Str(row, "day")], _ = record.Int(row, "n")
+		}
+	}
+	for _, id := range ids {
+		found := days[id]
+		found.checked, found.days = assembled, maps.Clone(found.days)
+		for _, name := range written[id] {
+			found.days[name] = fresh[id][name]
+		}
+		days[id] = found
+		s.counts.keep(id, found)
+	}
+	return nil
+}
+
+func (s *Service) writtenDays(ctx context.Context, ids []string, span counted) (written map[string][]string, first, last time.Time, err error) {
+	listed, err := clickhouse.Literal(ids, "Array(String)")
+	if err != nil {
+		return nil, first, last, err
+	}
+	found, err := s.series.Rows(ctx, writtenDaysSQL, clickhouse.Params{
+		"ids": listed, "from": clickhouse.Time(span.from), "to": clickhouse.Time(span.to), "since": clickhouse.Time(span.checked.Add(-lateMargin)),
+	})
+	if err != nil {
+		return nil, first, last, err
+	}
+	written = map[string][]string{}
+	for i, row := range found {
+		id, name := record.Str(row, "instrument_id"), record.Str(row, "day")
+		at, err := time.Parse(time.DateOnly, name)
+		if err != nil {
+			return nil, first, last, err
+		}
+		if i == 0 {
+			first, last = at, at
+		}
+		first, last = earlier(first, at), later(last, at)
+		written[id] = append(written[id], name)
+	}
+	return written, first, last, nil
 }
 
 func (s *Service) count(ctx context.Context, sql string, ids []string, spans [4]time.Time, assembled time.Time) ([]record.Record, error) {

@@ -212,3 +212,18 @@ func TestSnapshotsRefuseAnUnknownCutoff(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestAWaitDoesNotTakeTheResultOfAnotherAnchor(t *testing.T) {
+	h, ctx := offlineCapture(t, smallDocuments()), testkit.Context(t)
+	busy, anchor := waiting(t, h)
+	busy.during = func(slept int) {
+		if slept == 1 {
+			h.escalate(t, "E", moment(-0.5), uni)
+			setBackfill(t, h.store, "E", uni, rows.BackfillComplete, nil, pointer(testkit.Now()))
+		}
+	}
+	result, err := h.Wait(ctx, "E", uni, anchor, time.Second)
+	if err != nil || result["status"] != incomplete || result["reason"] != waitExpired || result["bounded_wait_s"] != 1.0 {
+		t.Fatal(result, err)
+	}
+}

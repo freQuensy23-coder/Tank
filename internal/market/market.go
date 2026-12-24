@@ -187,7 +187,7 @@ func (s *Service) Wait(ctx context.Context, eventID, tokenID string, anchor time
 	}
 	for {
 		elapsed := s.clock.Mono() - started
-		ended := target != nil && finished(target.BackfillStatus)
+		ended := target != nil && target.Anchor.Equal(anchor) && finished(target.BackfillStatus)
 		if ended || elapsed >= most {
 			result := record.Record{
 				"status": incomplete, "reason": waitExpired, "bounded_wait_s": elapsed.Seconds(),
