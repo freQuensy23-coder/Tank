@@ -10,9 +10,13 @@ CANDIDATE = "a" * 40
 PREVIOUS = "b" * 40
 
 
+def helpers(tmp_path):
+    for name in ("schema.sh", "cutover.sh", "grafana.py"):
+        shutil.copyfile(Path(__file__).parents[1] / "scripts/deploy" / name, tmp_path / name)
+
+
 def stage_base(tmp_path):
-    helper = Path(__file__).parents[1] / "scripts/deploy/grafana.py"
-    shutil.copyfile(helper, tmp_path / "grafana.py")
+    helpers(tmp_path)
     (tmp_path / ".env").touch(mode=0o600)
     (tmp_path / "releases" / CANDIDATE / "stack").mkdir(parents=True)
 
@@ -182,6 +186,7 @@ if verify 2026-11-08T09:38:15Z; then exit 0; else exit 1; fi
 """
     marker = "previous=$(cat deployed 2>/dev/null || true)"
     assert source.count(marker) == 1
+    helpers(tmp_path)
     script = tmp_path / "deploy.sh"
     script.write_text(source.replace(marker, hook + marker))
     result = subprocess.run(

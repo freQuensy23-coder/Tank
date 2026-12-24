@@ -14,7 +14,7 @@ def test_backend_release_reconciliation(tmp_path):
     services = ("postgres", "clickhouse", "openma")
     base, alias, revision, changed, missing, unlabeled = (c * 40 for c in "abcdef")
     source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
-    functions = source[source.index("grafana_enabled() {") : source.index("\nroll() {")]
+    functions = "PROJECT=tank\n" + source[source.index("grafana_enabled() {") : source.index("\nprepare() {")]
     tags = []
 
     def run(*args):

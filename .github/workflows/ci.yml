@@ -51,9 +51,9 @@ jobs:
       - name: Source comment policy
         run: uv run --frozen --extra dev python scripts/ci/no_comments.py src tests scripts deploy capture internal apify/x-reader $(git ls-files -- cmd tools | cut -d/ -f1 | sort -u)
       - name: Python lint
-        run: uv run --frozen --extra dev ruff check src tests scripts deploy apify/x-reader
+        run: uv run --frozen --extra dev ruff check src tests scripts deploy apify/x-reader tools/ci
       - name: Python format
-        run: uv run --frozen --extra dev ruff format --check src tests scripts deploy apify/x-reader
+        run: uv run --frozen --extra dev ruff format --check src tests scripts deploy apify/x-reader tools/ci
       - name: CI policy regressions
         run: uv run --frozen --extra dev pytest -q tests/test_ci_no_comments.py
 
@@ -75,7 +75,9 @@ jobs:
           directories="$(go list -f '{{.Dir}}' ./...)"
           test -z "$(gofmt -l $directories)"
       - name: Go vet
-        run: go vet ./...
+        run: |
+          go vet ./...
+          go vet -tags 'integration docker python live' ./...
       - name: Install pinned golangci-lint
         run: |
           curl --fail --silent --show-error --location https://github.com/golangci/golangci-lint/releases/download/v2.5.0/golangci-lint-2.5.0-linux-amd64.tar.gz --output "$RUNNER_TEMP/golangci-lint.tar.gz"
@@ -106,8 +108,8 @@ jobs:
   test:
     uses: ./.github/workflows/test-suite.yml
 
-  capture:
-    uses: ./.github/workflows/capture.yml
+  go:
+    uses: ./.github/workflows/go-suite.yml
 
   image:
     runs-on: ubuntu-24.04
@@ -122,16 +124,15 @@ jobs:
           - image: tank
             context: .
             file: Dockerfile
-            content: Dockerfile .dockerignore pyproject.toml uv.lock src config
+            content: Dockerfile .dockerignore go.mod go.sum internal cmd config
           - image: tank-capture
             context: .
             file: capture/Dockerfile
             content: go.mod go.sum internal capture config
-          - image: tank-openma
-            context: ./vendor/openma
-            file: vendor/openma/Dockerfile
-            build_args: SKIP_CONSOLE=1
-            content: vendor/openma deploy/sandbox.Dockerfile deploy/sandbox.Dockerfile.dockerignore deploy/openma_browser
+          - image: tank-sandbox
+            context: .
+            file: deploy/sandbox.Dockerfile
+            content: deploy/sandbox.Dockerfile deploy/sandbox.Dockerfile.dockerignore deploy/openma_browser
           - image: tank-postgres
             context: ./deploy/postgres
             file: deploy/postgres/Dockerfile
@@ -160,44 +161,58 @@ jobs:
           echo "image=$image" >> "$GITHUB_OUTPUT"
           content=$(for path in $CONTENT; do echo "$path $(git rev-parse "HEAD:$path" 2>/dev/null || echo missing)"; done | sha256sum | cut -d' ' -f1)
           echo "content=$content" >> "$GITHUB_OUTPUT"
-      - name: Build the sandbox rootfs baked into OpenMA
-        if: matrix.image == 'tank-openma'
+      - name: Build the image of the session containers for its tests
+        if: matrix.image == 'tank-sandbox'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: .
           file: deploy/sandbox.Dockerfile
-          platforms: linux/amd64
-          outputs: type=oci,dest=${{ runner.temp }}/sandbox.tar,name=tank-analysis:server-amd64
+          load: true
+          tags: tank-sandbox:test
           cache-from: type=gha,scope=tank-sandbox
-          cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max,scope=tank-sandbox' || '' }}
-      - name: Unpack the sandbox OCI layout
-        if: matrix.image == 'tank-openma'
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        if: matrix.image == 'tank-sandbox'
+        with:
+          go-version: "1.25.14"
+          cache-dependency-path: go.sum
+      - name: Run the tests with real session containers
+        if: matrix.image == 'tank-sandbox'
+        env:
+          GOFLAGS: -mod=readonly
+          TANK_TEST_SANDBOX_IMAGE: tank-sandbox:test
         run: |
-          mkdir -p "$RUNNER_TEMP/sandbox-oci"
-          tar -xf "$RUNNER_TEMP/sandbox.tar" -C "$RUNNER_TEMP/sandbox-oci"
-          test "$(cat "$RUNNER_TEMP/sandbox-oci/oci-layout")" = '{"imageLayoutVersion":"1.0.0"}'
-          test -f "$RUNNER_TEMP/sandbox-oci/index.json"
-          rm "$RUNNER_TEMP/sandbox.tar"
+          mkdir -p .test-results
+          scripts/ci/go_packages.sh docker 0 1 | xargs go test -tags docker -timeout 15m -json > .test-results/go.jsonl || {
+            jq -rj 'select(.Action == "output") | .Output' .test-results/go.jsonl | grep -vE '^(=== |--- PASS|ok|PASS)' | tail -n 300; exit 1; }
+          python3 scripts/ci/check_go_results.py .test-results/go.jsonl
+      - name: Labels of the image
+        id: labels
+        env:
+          IMAGE_NAME: ${{ matrix.image }}
+          CONTENT: ${{ steps.name.outputs.content }}
+        run: |
+          {
+            echo 'labels<<END'
+            echo "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY"
+            echo "org.tank.content=$CONTENT"
+            [ "$IMAGE_NAME" = tank-sandbox ] || echo "org.opencontainers.image.revision=$GITHUB_SHA"
+            echo END
+          } >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
           push: ${{ github.event_name == 'push' }}
-          build-contexts: ${{ matrix.image == 'tank-openma' && format('sandbox={0}/sandbox-oci', runner.temp) || '' }}
-          build-args: |
-            GIT_SHA=${{ github.sha }}
-            ${{ matrix.build_args }}
-          labels: |
-            org.opencontainers.image.revision=${{ github.sha }}
-            org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.tank.content=${{ steps.name.outputs.content }}
+          provenance: ${{ matrix.image != 'tank-sandbox' }}
+          build-args: ${{ matrix.image != 'tank-sandbox' && format('GIT_SHA={0}', github.sha) || '' }}
+          labels: ${{ steps.labels.outputs.labels }}
           tags: ${{ steps.name.outputs.image }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: ${{ github.event_name == 'push' && format('type=gha,mode=max,scope={0}', matrix.image) || '' }}
 
   publish:
     if: github.event_name == 'push'
-    needs: [lint-python, lint-go, mypy, test, capture, image]
+    needs: [lint-python, lint-go, mypy, test, go, image]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -212,7 +227,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Tag the tested images with the branch
         run: |
-          for name in tank tank-capture tank-openma tank-postgres tank-clickhouse; do
+          for name in tank tank-capture tank-sandbox tank-postgres tank-clickhouse; do
             image="ghcr.io/${GITHUB_REPOSITORY,,}/$name"
             docker buildx imagetools create -t "$image:$GITHUB_REF_NAME" "$image:$GITHUB_SHA"
           done

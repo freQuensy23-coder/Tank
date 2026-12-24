@@ -1,0 +1,97 @@
+name: Go suite
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  GOFLAGS: -mod=readonly
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  unit:
+    name: unit ${{ matrix.shard }} of 2
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 12 || 25 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: "1.25.14"
+          cache-dependency-path: go.sum
+      - name: Run the units with the race detector
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p .test-results
+          go list ./... | awk -v shard="$SHARD" 'NR % 2 == shard - 1' > .test-results/packages
+          xargs go test -race -json < .test-results/packages > .test-results/go.jsonl || {
+            jq -rj 'select(.Action == "output") | .Output' .test-results/go.jsonl | grep -vE '^(=== |--- PASS|ok|PASS)' | tail -n 300; exit 1; }
+      - name: Require all tests to pass with zero skips
+        run: python3 scripts/ci/check_go_results.py .test-results/go.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: go-unit-results-${{ matrix.shard }}
+          path: .test-results/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  integration:
+    name: integration ${{ matrix.shard }} of 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 12 || 25 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: "1.25.14"
+          cache-dependency-path: go.sum
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+        with:
+          version: "0.11.7"
+          python-version: "3.13.13"
+          enable-cache: true
+      - name: The first implementation, to compare the conversion with it
+        run: |
+          uv sync --python 3.13.13 --frozen --extra dev
+          echo "TANK_PYTHON=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
+      - name: Start the databases of this job
+        run: scripts/ci/services.sh start
+      - name: Run the integration tests on real databases
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p .test-results
+          scripts/ci/go_packages.sh integration "$((SHARD - 1))" 4 > .test-results/packages
+          xargs go test -tags 'integration python' -timeout 15m -json < .test-results/packages > .test-results/go.jsonl || {
+            jq -rj 'select(.Action == "output") | .Output' .test-results/go.jsonl | grep -vE '^(=== |--- PASS|ok|PASS)' | tail -n 300; exit 1; }
+      - name: Require all tests to pass with zero skips
+        run: python3 scripts/ci/check_go_results.py .test-results/go.jsonl
+      - name: Collect the logs and remove the databases of this job
+        if: always()
+        run: scripts/ci/services.sh stop
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: go-integration-results-${{ matrix.shard }}
+          path: .test-results/
+          include-hidden-files: true
+          if-no-files-found: error

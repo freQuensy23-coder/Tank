@@ -25,6 +25,10 @@ def test_postgres_image_hba_confines_every_role_to_its_compose_address():
     assert "host oma oma 172.30.60.0/24 scram-sha-256" in rules
     assert "host tank tank_agent 172.30.60.10/32 scram-sha-256" in rules
     assert "host tank_replay tank_replay_agent 172.30.60.10/32 scram-sha-256" in rules
+    assert "host tank tank_agent 172.30.61.0/24 scram-sha-256" in rules
+    assert "host tank_replay tank_replay_agent 172.30.62.0/24 scram-sha-256" in rules
+    assert not any("172.30.61." in rule and "tank_agent" not in rule for rule in rules)
+    assert not any("172.30.62." in rule and "tank_replay_agent" not in rule for rule in rules)
     assert rules[-2:] == ["host all all 0.0.0.0/0 reject", "host all all ::/0 reject"]
     assert not any(rule.split()[-1] in ("trust", "password", "md5") for rule in rules)
 

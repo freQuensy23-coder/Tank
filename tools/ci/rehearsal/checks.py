@@ -1,4 +1,6 @@
+import calendar
 import json
+import re
 import time
 
 PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
@@ -26,9 +28,16 @@ def tables(r, database):
 
 def cutover_state(r):
     return r.docker(
-        "run", "--rm", "-v", f"{r.project}_tank-data:/data:ro", "--entrypoint", "sh", f"{r.store}/world", "-c",
+        "run",
+        "--rm",
+        "-v",
+        f"{r.project}_tank-data:/data:ro",
+        "--entrypoint",
+        "sh",
+        f"{r.store}/world",
+        "-c",
         "cat /data/cutover.json 2>/dev/null || true",
-    )  # fmt: skip
+    )
 
 
 def waiting(r):
@@ -40,9 +49,24 @@ def waiting(r):
 
 def grafana(r, view, works=True):
     result = r.run(
-        r.docker_path, "exec", "-i", "-u", "postgres", f"{r.project}-postgres-1", "psql", "-XqAt", "-v", "ON_ERROR_STOP=1",
-        "-d", "tank", "-c", "SET ROLE tank_grafana_reader", "-c", f"SELECT count(*) FROM tank_metrics.{view}", check=False,
-    )  # fmt: skip
+        r.docker_path,
+        "exec",
+        "-i",
+        "-u",
+        "postgres",
+        f"{r.project}-postgres-1",
+        "psql",
+        "-XqAt",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-d",
+        "tank",
+        "-c",
+        "SET ROLE tank_grafana_reader",
+        "-c",
+        f"SELECT count(*) FROM tank_metrics.{view}",
+        check=False,
+    )
     assert (result.returncode == 0) == works, (view, result.stdout, result.stderr)
 
 
@@ -63,11 +87,34 @@ def checks_of_the_old_release(r, before):
     return now
 
 
+def silent_in_hold(r, output, end):
+    day = time.strftime("%Y-%m-%d ", time.gmtime())
+    first, last = (
+        calendar.timegm(
+            time.strptime(day + re.search(mark + r" ([0-9:]{8})", output)[1], "%Y-%m-%d %H:%M:%S")
+        )
+        for mark in ("tank recreate in hold", end)
+    )
+    log = [json.loads(line) for line in (r.world / "log.jsonl").read_text().splitlines()]
+    heard = [line for line in log if line["host"] == "telegram" and first + 1 < line["at"] < last]
+    assert last - first > 10 and not heard, (first, last, heard[:5])
+    r.say(f"the Go release said nothing to Telegram in {last - first} s of hold")
+
+
 def session_box(r, network, database, *command):
     return r.run(
-        r.docker_path, "run", "--rm", "-i", "--network", f"{r.project}_{network}", "-e", f"TANK_DB_URL={database}",
-        r.sandbox, *command, check=False,
-    )  # fmt: skip
+        r.docker_path,
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        f"{r.project}_{network}",
+        "-e",
+        f"TANK_DB_URL={database}",
+        r.sandbox,
+        *command,
+        check=False,
+    )
 
 
 def checks_after_release(r):
@@ -79,9 +126,7 @@ def checks_after_release(r):
     assert "oi_obs" in tables(r, "mkt_old")
     aside = r.market("SELECT name FROM system.databases WHERE startsWith(name, 'mkt_new_')").split()
     assert len(aside) == 1, aside
-    owner = r.sql(
-        "SELECT string_agg(DISTINCT tableowner, ',') FROM pg_tables WHERE schemaname = 'tank'"
-    )
+    owner = r.sql("SELECT string_agg(DISTINCT tableowner, ',') FROM pg_tables WHERE schemaname = 'tank'")
     assert owner == "tank_owner", owner
     grafana(r, "work_now")
     r.until("the new service asks for updates", lambda: r.polled(time.time() - 10))
@@ -105,9 +150,16 @@ def checks_after_release(r):
         )
         for service in ("tank", "tank-capture")
     }
-    targets = ["tank-capture:8791", f"{addresses['tank-capture']}:8791", "tank:8790", f"{addresses['tank']}:8790"]
-    reach = "for t in {}; do curl -s -o /dev/null --max-time 3 http://$t/healthz && echo $t; done; true".format(
-        " ".join(targets)
+    targets = [
+        "tank-capture:8791",
+        f"{addresses['tank-capture']}:8791",
+        "tank:8790",
+        f"{addresses['tank']}:8790",
+    ]
+    reach = (
+        "for t in {}; do curl -s -o /dev/null --max-time 3 http://$t/healthz && echo $t; done; true".format(
+            " ".join(targets)
+        )
     )
     inside = r.docker("run", "--rm", "--network", f"{r.project}_tank-net", r.sandbox, "bash", "-c", reach)
     assert inside.split() == targets, inside
@@ -118,7 +170,10 @@ def checks_after_release(r):
 
 
 def checks_of_the_replay_step(r):
-    r.sql("INSERT INTO tank.feeds (feed, source_id) VALUES ('https://example.org/', 'S01')", "tank_replay")
+    r.sql(
+        "INSERT INTO tank.feeds (feed, source_id, cursor) VALUES ('https://example.org/', 'S01', '{}')",
+        "tank_replay",
+    )
     env = r.environment()
     env.pop("TANK_VERSION")
     r.run("bash", r.host / "replay.sh", cwd=r.host, env=env)
@@ -137,7 +192,9 @@ def checks_of_the_replay_step(r):
     ):
         box = session_box(r, network, url, "psql", url, "-c", "SELECT 1")
         assert box.returncode and "pg_hba.conf rejects" in box.stderr, (network, box.stdout, box.stderr)
-    closed = "curl -s --max-time 3 http://clickhouse:8123/ || curl -s --max-time 3 http://1.1.1.1/ || echo closed"
+    closed = (
+        "curl -s --max-time 3 http://clickhouse:8123/ || curl -s --max-time 3 http://1.1.1.1/ || echo closed"
+    )
     assert session_box(r, "replay-net", replay, "bash", "-c", closed).stdout.strip() == "closed"
     r.say("a replay container reaches tank_replay and nothing else")
 
@@ -165,8 +222,12 @@ def checks_of_the_way_back(r):
         )
     )
     before = len(r.sent())
-    r.sql("UPDATE ops.jobs SET run_after = now() WHERE type IN ('DELIVER', 'TELEGRAM_ANSWER') AND status = 'QUEUED'")
+    r.sql(
+        "UPDATE ops.jobs SET run_after = now() WHERE type IN ('DELIVER', 'TELEGRAM_ANSWER') AND status = 'QUEUED'"
+    )
     r.until("the old service sends what is left", lambda: len(r.sent()) > before)
     time.sleep(30)
     r.once()
-    r.say(f"the Python release sent {len(r.sent()) - before} of {len(left)} messages that were left, none twice")
+    r.say(
+        f"the Python release sent {len(r.sent()) - before} of {len(left)} messages that were left, none twice"
+    )

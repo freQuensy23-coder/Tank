@@ -113,7 +113,9 @@ class World(BaseHTTPRequestHandler):
             self.answer({"data": [one["session"] for one in sessions.values()], "next_page": None})
         elif self.command == "GET" and parts[:2] == ["v1", "sessions"] and parts[2] in sessions:
             one = sessions[parts[2]]
-            self.answer({"data": one["events"], "next_page": None} if parts[3:] == ["events"] else one["session"])
+            self.answer(
+                {"data": one["events"], "next_page": None} if parts[3:] == ["events"] else one["session"]
+            )
         else:
             self.answer({"error": "the rehearsal has no answer"}, 503)
 

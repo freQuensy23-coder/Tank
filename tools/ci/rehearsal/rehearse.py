@@ -103,22 +103,42 @@ class Rehearsal:
 
     def container(self, service):
         found = self.docker(
-            "ps", "-q", "--filter", f"label=com.docker.compose.project={self.project}", "--filter",
+            "ps",
+            "-q",
+            "--filter",
+            f"label=com.docker.compose.project={self.project}",
+            "--filter",
             f"label=com.docker.compose.service={service}",
-        )  # fmt: skip
+        )
         return found.splitlines()[0] if found else ""
 
     def sql(self, statement, database="tank"):
         return self.docker(
-            "exec", "-i", "-u", "postgres", f"{self.project}-postgres-1", "psql", "-XqAt", "-v",
-            "ON_ERROR_STOP=1", "-d", database, stdin=statement,
-        )  # fmt: skip
+            "exec",
+            "-i",
+            "-u",
+            "postgres",
+            f"{self.project}-postgres-1",
+            "psql",
+            "-XqAt",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-d",
+            database,
+            stdin=statement,
+        )
 
     def market(self, statement, check=True):
         return self.docker(
-            "exec", "-i", f"{self.project}-clickhouse-1", "sh", "-c",
-            'clickhouse-client --user tank --password "$TANK_DB_PASSWORD" --multiquery', stdin=statement, check=check,
-        )  # fmt: skip
+            "exec",
+            "-i",
+            f"{self.project}-clickhouse-1",
+            "sh",
+            "-c",
+            'clickhouse-client --user tank --password "$TANK_DB_PASSWORD" --multiquery',
+            stdin=statement,
+            check=check,
+        )
 
     def tree(self, commit, name, extra=None):
         folder = self.work / "source" / name
@@ -142,14 +162,35 @@ class Rehearsal:
             ("tank-clickhouse", "deploy/clickhouse", "deploy/clickhouse/Dockerfile"),
         ):
             digest = subprocess.run(
-                ["bash", "-c", 'find "$@" -type f -exec sha256sum {} + | sort | sha256sum', "-", context, file],
-                cwd=folder, check=True, capture_output=True, text=True,
-            ).stdout.split()[0]  # fmt: skip
+                [
+                    "bash",
+                    "-c",
+                    'find "$@" -type f -exec sha256sum {} + | sort | sha256sum',
+                    "-",
+                    context,
+                    file,
+                ],
+                cwd=folder,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.split()[0]
             self.run(
-                self.docker_path, "build", "-q", "--build-arg", f"GIT_SHA={sha}", "--label",
-                f"org.tank.content={digest}", "-f", file, "-t", f"{self.store}/{image}:{sha}", context,
-                cwd=folder, env={**os.environ, "DOCKER_BUILDKIT": "1"},
-            )  # fmt: skip
+                self.docker_path,
+                "build",
+                "-q",
+                "--build-arg",
+                f"GIT_SHA={sha}",
+                "--label",
+                f"org.tank.content={digest}",
+                "-f",
+                file,
+                "-t",
+                f"{self.store}/{image}:{sha}",
+                context,
+                cwd=folder,
+                env={**os.environ, "DOCKER_BUILDKIT": "1"},
+            )
 
     def stage(self, folder, sha, go):
         stack = self.host / "releases" / sha / "stack"
@@ -171,14 +212,33 @@ class Rehearsal:
         names = re.findall(r"^\s+- ([a-z0-9.-]+\.[a-z]+)$", (HERE / "override-go.yaml").read_text(), re.M)
         ssl = ("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2")
         self.run(
-            *ssl, "-subj", "/CN=rehearsal", "-addext", "keyUsage=critical,keyCertSign,cRLSign",
-            "-keyout", self.world / "ca.key", "-out", self.world / "ca.pem",
-        )  # fmt: skip
+            *ssl,
+            "-subj",
+            "/CN=rehearsal",
+            "-addext",
+            "keyUsage=critical,keyCertSign,cRLSign",
+            "-keyout",
+            self.world / "ca.key",
+            "-out",
+            self.world / "ca.pem",
+        )
         self.run(
-            *ssl, "-subj", "/CN=world", "-CA", self.world / "ca.pem", "-CAkey", self.world / "ca.key", "-addext",
-            "subjectAltName=" + ",".join("DNS:" + name for name in names), "-addext", "basicConstraints=critical,CA:FALSE",
-            "-keyout", self.world / "server.key", "-out", self.world / "server.pem",
-        )  # fmt: skip
+            *ssl,
+            "-subj",
+            "/CN=world",
+            "-CA",
+            self.world / "ca.pem",
+            "-CAkey",
+            self.world / "ca.key",
+            "-addext",
+            "subjectAltName=" + ",".join("DNS:" + name for name in names),
+            "-addext",
+            "basicConstraints=critical,CA:FALSE",
+            "-keyout",
+            self.world / "server.key",
+            "-out",
+            self.world / "server.pem",
+        )
         shutil.copyfile(HERE / "world.py", self.world / "world.py")
         for file in self.world.iterdir():
             file.chmod(0o644)
@@ -213,8 +273,15 @@ class Rehearsal:
         self.certificates()
         env = {
             name: secrets.token_hex(16)
-            for name in re.findall(r"\$\{([A-Z_]+):\?\}", "".join((tree / file).read_text() for tree in (python, go) for file in ("compose.yaml", "compose.grafana.yaml")))
-        }  # fmt: skip
+            for name in re.findall(
+                r"\$\{([A-Z_]+):\?\}",
+                "".join(
+                    (tree / file).read_text()
+                    for tree in (python, go)
+                    for file in ("compose.yaml", "compose.grafana.yaml")
+                ),
+            )
+        }
         env |= {"TELEGRAM_BOT_TOKEN": "7:FAKE", "KVM_GID": "1", "GRAFANA_PORT": "0"}
         env |= {"TANK_SANDBOX_CPUS": "1", "TANK_SANDBOX_MEMORY_MIB": "1024"}
         for name in ("TANK_VERSION", "DOCKER_GID"):
@@ -227,8 +294,11 @@ class Rehearsal:
         self.shims.mkdir()
         for name in ("docker", "nsenter"):
             shutil.copy(HERE / name, self.shims / name)
-        for name, text in (("hostname", 'echo rehearsal'), ("sleep", '[ "${1%.*}" -le 3 ] || set -- 3; exec /bin/sleep "$1"')):
-            (self.shims / name).write_text(f"#!/bin/bash\n{text}\n")  # fmt: skip
+        for name, text in (
+            ("hostname", "echo rehearsal"),
+            ("sleep", '[ "${1%.*}" -le 3 ] || set -- 3; exec /bin/sleep "$1"'),
+        ):
+            (self.shims / name).write_text(f"#!/bin/bash\n{text}\n")
             (self.shims / name).chmod(0o755)
 
     def environment(self, sha=PYTHON, **extra):
@@ -251,21 +321,36 @@ class Rehearsal:
         stack = f"releases/{sha}/stack"
         gid = str(Path("/var/run/docker.sock").stat().st_gid)
         return self.run(
-            self.shims / "docker", "compose", "--env-file", ".env", "-f", f"{stack}/compose.yaml", "-f",
-            f"{stack}/compose.grafana.yaml", *command, cwd=self.host, env=self.environment(sha, DOCKER_GID=gid), **options,
-        ).stdout.strip()  # fmt: skip
+            self.shims / "docker",
+            "compose",
+            "--env-file",
+            ".env",
+            "-f",
+            f"{stack}/compose.yaml",
+            "-f",
+            f"{stack}/compose.grafana.yaml",
+            *command,
+            cwd=self.host,
+            env=self.environment(sha, DOCKER_GID=gid),
+            **options,
+        ).stdout.strip()
 
     def deploy(self, sha, limit=240, expect=0):
         began = time.monotonic()
         name = f"{len(self.steps):02d}-{sha[0]}.log"
         with (self.work / name).open("w") as log:
             result = subprocess.run(
-                ["bash", str(self.host / "deploy.sh"), sha], cwd=self.host, stdout=log, stderr=subprocess.STDOUT,
+                ["bash", str(self.host / "deploy.sh"), sha],
+                cwd=self.host,
+                stdout=log,
+                stderr=subprocess.STDOUT,
                 env=self.environment(sha, LIMIT=str(limit)),
-            )  # fmt: skip
+            )
         output = (self.work / name).read_text()
         self.steps.append(name)
-        self.say(f"deploy {sha[0]} ended with {result.returncode} after {time.monotonic() - began:.0f} s, see {name}")
+        self.say(
+            f"deploy {sha[0]} ended with {result.returncode} after {time.monotonic() - began:.0f} s, see {name}"
+        )
         if result.returncode != expect:
             raise SystemExit(output[-12000:])
         return output
@@ -282,17 +367,24 @@ class Rehearsal:
         log = self.world / "log.jsonl"
         lines = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
         return [
-            line for line in lines
-            if line["host"] == "telegram" and line["method"].startswith("send") and line["method"] != "sendChatAction"
-        ]  # fmt: skip
+            line
+            for line in lines
+            if line["host"] == "telegram"
+            and line["method"].startswith("send")
+            and line["method"] != "sendChatAction"
+        ]
 
     def polled(self, since):
         log = (self.world / "log.jsonl").read_text().splitlines()
-        return [line for line in map(json.loads, log) if line["method"] == "getUpdates" and line["at"] > since]
+        return [
+            line for line in map(json.loads, log) if line["method"] == "getUpdates" and line["at"] > since
+        ]
 
     def once(self):
         texts = Counter(
-            json.dumps([line["body"].get(key) for key in ("chat_id", "text", "rich_message", "caption", "raw")])
+            json.dumps(
+                [line["body"].get(key) for key in ("chat_id", "text", "rich_message", "caption", "raw")]
+            )
             for line in self.sent()
         )
         twice = [text[:300] for text, count in texts.items() if count > 1]
@@ -346,9 +438,17 @@ class Rehearsal:
         }
         auth = {"auth_mode": "chatgpt", "tokens": tokens, "last_refresh": now}
         self.compose(
-            sha, "run", "--rm", "--no-deps", "-T", "tank", "sh", "-c",
-            "umask 077; cat > /codex-auth/auth.json", stdin=json.dumps(auth),
-        )  # fmt: skip
+            sha,
+            "run",
+            "--rm",
+            "--no-deps",
+            "-T",
+            "tank",
+            "sh",
+            "-c",
+            "umask 077; cat > /codex-auth/auth.json",
+            stdin=json.dumps(auth),
+        )
 
     def cleanup(self):
         self.finished.set()
@@ -363,8 +463,13 @@ class Rehearsal:
                 if found:
                     self.docker(*remove, *found, check=False)
         registry = "ghcr.io/frequensy23-coder/tank"
-        images = [f"{base}/{name}:{sha}" for base in (self.store, registry) for name in NAMES for sha in (PYTHON, GO, NEXT)]
-        self.docker("image", "rm", *images, f"{self.store}/world", check=False)  # fmt: skip
+        images = [
+            f"{base}/{name}:{sha}"
+            for base in (self.store, registry)
+            for name in NAMES
+            for sha in (PYTHON, GO, NEXT)
+        ]
+        self.docker("image", "rm", *images, f"{self.store}/world", check=False)
 
 
 def scenario(r):
@@ -374,6 +479,7 @@ def scenario(r):
         checks_of_the_old_release,
         checks_of_the_replay_step,
         checks_of_the_way_back,
+        silent_in_hold,
     )
 
     r.prepare()
@@ -395,12 +501,14 @@ def scenario(r):
     before = checks_of_the_old_release(r, None)
     output = r.deploy(GO, limit=20, expect=1)
     assert f"rolled back to {PYTHON}" in output and "NOT VERIFIED" in output, output[-6000:]
+    silent_in_hold(r, output, f"rollback to {PYTHON}")
     r.feeding.set()
     checks_of_the_old_release(r, before)
 
     r.say("a second attempt")
     output = r.deploy(GO)
     assert "VERIFIED" in output
+    silent_in_hold(r, output, f"release {GO}")
     checks_after_release(r)
     checks_of_the_replay_step(r)
 
@@ -419,12 +527,16 @@ def scenario(r):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Rehearse the change from the Python release to the Go release")
+    parser = argparse.ArgumentParser(
+        description="Rehearse the change from the Python release to the Go release"
+    )
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--old", default=OLD_COMMIT)
     parser.add_argument("--new", default="HEAD")
     parser.add_argument("--sandbox-image", required=True)
-    parser.add_argument("--patch", type=Path, action="append", default=[], help="a change to rehearse before it is committed")
+    parser.add_argument(
+        "--patch", type=Path, action="append", default=[], help="a change to rehearse before it is committed"
+    )
     parser.add_argument("--keep", action="store_true")
     options = parser.parse_args()
     rehearsal = Rehearsal(options)

@@ -25,21 +25,33 @@ def git(repository, *arguments):
     ).stdout.strip()
 
 
-def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_path):
+@pytest.mark.parametrize("status", [0, 1])
+def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_path, status):
     """The workflow's own shell runs with SSH replaced by a local shell, so its remote commands really execute."""
     repository = tmp_path / "repository"
     repository.mkdir()
     (repository / "compose.yaml").write_text("services: {}\n")
+    shipped = {
+        "deploy/schema-version": "1\n",
+        "tools/openma_export/export.py": "export\n",
+        "deploy/cutover-chats": "a=1\n",
+    }
+    for name, text in shipped.items():
+        (repository / name).parent.mkdir(parents=True, exist_ok=True)
+        (repository / name).write_text(text)
     git(repository, "init", "--initial-branch=main")
     git(repository, "add", ".")
     git(repository, "commit", "-m", "release")
     sha = git(repository, "rev-parse", "HEAD")
     helpers = tmp_path / "runner/tank-orchestrator"
     helpers.mkdir(parents=True)
-    (helpers / "deploy.sh").write_text('#!/bin/bash\nprintf "shipped %s\\n" "$1" > "${0%/*}/dispatch"\n')
+    (helpers / "deploy.sh").write_text(
+        '#!/bin/bash\nprintf "shipped %s\\n" "$1" > "${0%/*}/dispatch"\necho "output of deploy"\nexit "$DEPLOY_STATUS"\n'
+    )
     (helpers / "deploy.sh").chmod(0o755)
-    (helpers / "apify_worker.py").touch()
-    (helpers / "grafana.py").touch()
+    others = ("schema.sh", "cutover.sh", "replay.sh", "apify_worker.py", "grafana.py")
+    for name in others:
+        (helpers / name).touch()
     host = tmp_path / "tank-deploy"
     host.mkdir()
     (tmp_path / "home").mkdir()
@@ -67,11 +79,27 @@ ssh() {
             "SSH_USER": "fixture",
             "SSH_HOST": "fixture.invalid",
             "HOST_ROOT": str(host),
+            "DEPLOY_STATUS": str(status),
         },
     )
-    assert result.returncode == 0, result.stderr
+    assert result.returncode == status, result.stderr
     assert (host / f"releases/{sha}/stack/compose.yaml").read_text() == "services: {}\n"
     assert (host / "dispatch").read_text() == f"shipped {sha}\n"
+    assert result.stdout.endswith("output of deploy\n")
+    assert (host / "deploy.log").read_text() == "output of deploy\n"
+    assert all((host / name).is_file() for name in others)
+    for name, text in shipped.items():
+        assert (host / f"releases/{sha}/stack" / name).read_text() == text
+
+
+def test_the_replay_step_has_the_name_that_a_refused_replay_tells():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/replay-database.yml").read_text())
+    job = workflow["jobs"]["empty"]
+    source = (ROOT / "internal/replay/isolation.go").read_text()
+    name = source.split('EmptyStep = "', 1)[1].split('"', 1)[0]
+    assert job["steps"][-1]["name"] == name and "/srv/tank-deploy/replay.sh" in job["steps"][-1]["run"]
+    assert workflow["concurrency"]["group"] == "deploy-prod" and job["environment"] == "production"
+    assert set(workflow[True]) == {"workflow_dispatch"}
 
 
 def test_workflow_starts_only_for_green_pushes_to_main_of_this_repository():

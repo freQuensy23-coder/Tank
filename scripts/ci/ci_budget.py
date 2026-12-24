@@ -16,10 +16,14 @@ REQUIRED_JOBS = {
     "test / Python unit",
     "test / Python integration complete",
     "test / Node local units and contracts",
-    "capture / go",
-    "capture / parity",
+    "go / unit 1 of 2",
+    "go / unit 2 of 2",
+    "go / integration 1 of 4",
+    "go / integration 2 of 4",
+    "go / integration 3 of 4",
+    "go / integration 4 of 4",
 }
-REQUIRED_IMAGES = {"tank", "tank-capture", "tank-openma", "tank-postgres", "tank-clickhouse"}
+REQUIRED_IMAGES = {"tank", "tank-capture", "tank-sandbox", "tank-postgres", "tank-clickhouse"}
 
 
 def timestamp(value: str) -> float:
