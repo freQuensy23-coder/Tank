@@ -296,3 +296,20 @@ func TestFastSourcesAreThoseOfLiveMilestones(t *testing.T) {
 	must(t, err)
 	expect(t, "sources", strings.Join(sources, " "), "S1 S2")
 }
+
+func TestASourceIsReadFastFromFiveMinutesBeforeTheMilestoneToItsExpiry(t *testing.T) {
+	t.Parallel()
+	s, ctx := testkit.Postgres(t), testkit.Context(t)
+	addEvents(t, s, "EVT-1")
+	source := "S2"
+	w := dated(rows.WatchMilestone, "CND-1", "EVT-1", "x", at)
+	w.SourceID, w.ExpiresAt = &source, at.Add(2*time.Hour)
+	addWatches(t, s, w)
+	for moment, want := range map[time.Duration]string{
+		-5*time.Minute - time.Microsecond: "", -5 * time.Minute: "S2", 2*time.Hour - time.Microsecond: "S2", 2 * time.Hour: "",
+	} {
+		sources, err := eventsdb.FastSources(ctx, s, at.Add(moment))
+		must(t, err)
+		expect(t, moment.String(), strings.Join(sources, " "), want)
+	}
+}
