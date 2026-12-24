@@ -216,3 +216,15 @@ func TestARefusalWritesNothing(t *testing.T) {
 		t.Errorf("%+v %v", state, err)
 	}
 }
+
+func TestAnItemWhoseTimeIsNoTimeIsNamed(t *testing.T) {
+	f := prepared(t)
+	olddb.Exec(t, f.admin, `SET session_replication_role = replica`)
+	olddb.Exec(t, f.admin, `UPDATE ingest.source_items SET document = document || '{"observed_at": "abc"}' WHERE item_id = 'ITM-SEED-skipped'`)
+	_, err := f.Check(testkit.Context(t))
+	refused(t, err, "ITM-SEED-skipped")
+	var refusal *pg.Refusal
+	if !errors.As(err, &refusal) || len(refusal.Findings) != 1 {
+		t.Errorf("%v", err)
+	}
+}

@@ -23,7 +23,8 @@ const (
 
 	markSQL = `SELECT (SELECT count(*) FROM ops.jobs) AS jobs, (SELECT max(created_at) FROM ops.jobs) AS jobs_created,
   (SELECT max(finished_at) FROM ops.jobs) AS jobs_finished,
-  (SELECT max((document ->> 'observed_at')::timestamptz) FROM ingest.source_items) AS items_observed`
+  (SELECT max(CASE WHEN pg_input_is_valid(document ->> 'observed_at', 'timestamptz') THEN (document ->> 'observed_at')::timestamptz END)
+    FROM ingest.source_items) AS items_observed`
 
 	othersSQL = `SELECT count(*) FROM pg_stat_activity
 WHERE datname = current_database() AND usename = current_user AND application_name <> @name AND pid <> pg_backend_pid()`
