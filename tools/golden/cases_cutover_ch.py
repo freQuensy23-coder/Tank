@@ -167,10 +167,7 @@ def open_interest(row, version):
     ]
     for metric, prefix in (("MARK", "mark"), ("INDEX", "index")):
         if row.get(prefix + "_price") is not None:
-            late = row.get(prefix + "_as_of_prec", "EXACT") != "EXACT"
-            found.append(
-                reading(row, version, metric, row[prefix + "_price"], source + ("@received" if late else own))
-            )
+            found.append(reading(row, version, metric, row[prefix + "_price"], source + own))
     return found
 
 
@@ -185,7 +182,8 @@ def ticker(row, version):
         if row.get(field) is None:
             continue
         origin = row["field_sources"][field]
-        late = origin["as_of_prec"] != "EXACT" or moment(row["ts"]) == moment(row["received_ts"])
+        clock = origin["as_of_prec"] if moment(origin["as_of"]) == moment(row["ts"]) else row["ts_prec"]
+        late = clock != "EXACT" or moment(row["ts"]) == moment(row["received_ts"])
         extra = {"value_usd": rounded(row.get("volume_usd"))} if metric == "VOLUME_24H" else {}
         found.append(
             reading(

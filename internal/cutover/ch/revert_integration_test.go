@@ -30,6 +30,8 @@ func TestTheWayBackRestoresTheOldTables(t *testing.T) {
 	s.fillOneDay()
 	s.exec("INSERT INTO mkt.trades (instrument_id, trade_id, ts, price, qty_native, _version) VALUES ('okx:spot:A', '1', '2026-12-20 00:00:00', 1.5, 2, 1)")
 	tables, rows, trades := s.tables(s.client.Database()), s.oldRows("mkt"), s.fingerprint("mkt.trades")
+	keptDay := "mkt.preserved_days WHERE day = '2026-12-20'"
+	preserved := s.fingerprint(keptDay)
 	view := func() string {
 		return s.value("SELECT any(as_select) FROM system.tables WHERE database = '" + s.client.Database() + "' AND name = 'preserved_days_refresh'")
 	}
@@ -81,8 +83,8 @@ func TestTheWayBackRestoresTheOldTables(t *testing.T) {
 	if second := s.revert(); second.SetAside != s.client.Database()+"_new_2" {
 		t.Fatalf("%+v", second)
 	}
-	if s.fingerprint("mkt.trades") != trades {
-		t.Fatal("trades changed")
+	if s.fingerprint("mkt.trades") != trades || s.fingerprint(keptDay) != preserved || !strings.HasPrefix(preserved, "1:") {
+		t.Fatal("trades or preserved days changed")
 	}
 }
 

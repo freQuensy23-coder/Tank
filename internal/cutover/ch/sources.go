@@ -220,19 +220,17 @@ func openInterest() source {
 		return reading("('" + metric + "', " + value + ", " + usd + ", NULL, NULL, " + bucket + ", " + source + ", r_recorded_at, n_wrong)")
 	}
 	own := "NOT (ifNull(r_ts_prec, 'EXACT') = 'EXACT' OR startsWith(ifNull(r_ts_prec, ''), 'BUCKET('))"
-	of := func(prefix string) string { return own + " OR ifNull(r_" + prefix + "_as_of_prec, 'EXACT') != 'EXACT'" }
 	s := source{
 		table: "oi_obs", time: "ts", target: "readings", identity: []string{"instrument_id", "metric_key", "ts"},
 		raw: []string{
-			"instrument_id", "metric_key", "token_id", "oi_native", "oi_usd", "mark_price", "mark_as_of_prec", "index_price",
-			"index_as_of_prec", "ts_prec", "ts_bucket_size_s", "ts_bucket_anchor", "recorded_at", "received_ts", "_version",
+			"instrument_id", "metric_key", "token_id", "oi_native", "oi_usd", "mark_price", "index_price", "ts_prec", "ts_bucket_size_s", "ts_bucket_anchor", "recorded_at", "received_ts", "_version",
 		},
 		layers: []string{
 			"if(startsWith(ifNull(r_ts_prec, ''), 'BUCKET(') AND ifNull(r_ts_bucket_anchor, '') != 'END' OR " +
 				"ifNull(r_ts_bucket_anchor, 'END') != 'END', '" + reasonEdge + "', '') AS n_wrong",
 			"arrayConcat([" + item("OI", "r_oi_native", "r_oi_usd", "r_ts_bucket_size_s", from(own)) + "], " +
-				"if(isNull(r_mark_price), [], [" + item("MARK", "r_mark_price", "NULL", "NULL", from(of("mark"))) + "]), " +
-				"if(isNull(r_index_price), [], [" + item("INDEX", "r_index_price", "NULL", "NULL", from(of("index"))) + "])) AS n_items",
+				"if(isNull(r_mark_price), [], [" + item("MARK", "r_mark_price", "NULL", "NULL", from(own)) + "]), " +
+				"if(isNull(r_index_price), [], [" + item("INDEX", "r_index_price", "NULL", "NULL", from(own)) + "])) AS n_items",
 			eachItem,
 			eachReading,
 		},
@@ -250,7 +248,9 @@ func tickerSource(field string) string {
 	path := "if(length(" + parts + ") = 3, " +
 		"concat(if(" + parts + "[2] = 'websocket', 'ws:', 'rest:'), " + parts + "[1], '.', " + parts + "[3]), " +
 		"concat(if(" + captured + " = 'WEBSOCKET', 'ws:', 'rest:'), splitByChar(':', r_instrument_id)[1], '.', splitByChar(':', r_instrument_id)[2], '.unrecorded'))"
-	precision := "firstNonDefault(" + at("as_of_prec") + ", ifNull(r_ts_prec, ''), 'EXACT')"
+	sameTime := "ifNull(parseDateTime64BestEffortOrNull(" + at("as_of") + ", 6, 'UTC') = k_time, true)"
+	precision := "if(" + sameTime + ", firstNonDefault(" + at("as_of_prec") + ", ifNull(r_ts_prec, ''), 'EXACT'), " +
+		"firstNonDefault(ifNull(r_ts_prec, ''), " + at("as_of_prec") + ", 'EXACT'))"
 	return received(path, precision+" != 'EXACT' OR ifNull(k_time = r_received_ts, false)")
 }
 
@@ -301,7 +301,8 @@ func funding() source {
 			"arrayMap(o -> " + reading("("+metric+", "+number("rate")+", NULL, "+number("interval_h")+", nullIf("+at("funding_time")+", ''), NULL, "+
 				fundingSource(at("source_path"), "o.1", at("as_of_prec"))+
 				", ifNull(parseDateTime64BestEffortOrNull("+at("recorded_at")+", 6, 'UTC'), r_recorded_at), if(r_kind IN ('SETTLED', 'CURRENT_ESTIMATE'), '', '"+reasonKind+"'))") +
-				", arrayFilter(o -> JSONHas(o.2, 'rate'), JSONExtractKeysAndValuesRaw(ifNull(r_source_observations, '')))) AS n_observed",
+				", arraySort(o -> (o.1 != coalesce(r_primary_source, r_capture_source, if(r_kind = 'SETTLED', 'PUBLIC_REST', 'WEBSOCKET')), o.1), " +
+				"arrayFilter(o -> JSONHas(o.2, 'rate'), JSONExtractKeysAndValuesRaw(ifNull(r_source_observations, ''))))) AS n_observed",
 			reading("("+metric+", r_rate, NULL, r_interval_h, if(isNull(r_funding_time), NULL, formatDateTime(assumeNotNull(r_funding_time), '%Y-%m-%d %H:%i:%S.%f')), NULL, "+
 				fundingSource("ifNull(r_source_path, '')", "coalesce(r_primary_source, r_capture_source, '')", "ifNull(r_as_of_prec, '')")+
 				", r_recorded_at, if(r_kind IN ('SETTLED', 'CURRENT_ESTIMATE'), '', '"+reasonKind+"'))") + " AS n_own",
