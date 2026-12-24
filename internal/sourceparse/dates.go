@@ -18,7 +18,6 @@ const publishedField = "published_at"
 var (
 	epochText = regexp.MustCompile(`^[0-9]+(?:\.[0-9]+)?$`)
 	dayText   = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
-	zoneText  = regexp.MustCompile(`\d(?:Z|[+-]\d{2}(?::?\d{2}(?::?\d{2}(?:[.,]\d+)?)?)?)$`)
 	mastDate  = regexp.MustCompile(`(?i)^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+` +
 		`(3[0-1]|[1-2]\d|0[1-9]|[1-9]| [1-9]),\s+(\d{4})$`)
 	yearFirst = regexp.MustCompile(`^\d`)
@@ -43,9 +42,8 @@ func published(value any) (string, bool) {
 	if onlyDigits(text) {
 		return "", false
 	}
-	if instant, err := timeprec.ParseTime(text); err == nil {
-		zone := zoneText.FindStringIndex(text)
-		if zone == nil || zone[0]+1 <= len("2026-10-18") {
+	if instant, err := timeprec.ParseTime(text); err == nil && strings.Count(text, "Z") < 2 {
+		if _, err := timeprec.ParseTime(text + "Z"); err == nil {
 			return "", false
 		}
 		return formatted(instant, nil)

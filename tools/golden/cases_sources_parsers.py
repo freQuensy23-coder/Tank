@@ -27,6 +27,7 @@ from cases_sources_parsers_inputs import (
     REGISTRY,
     ROBINHOOD,
     ROWS,
+    SCRIPT,
     SHAPED,
     URLS,
     VENUE_REFUSALS,
@@ -293,6 +294,29 @@ def instrument_cases():
     yield path, "no venue", instruments, ["{}", {}]
 
 
+def binding_cases():
+    path = GOLDEN + "pages.jsonl.gz"
+    feed = {
+        "url": "https://robinhood.com/us/en/newsroom/",
+        "pattern": "^/us/en/newsroom/",
+        "embedded_json_fields": ["canonicalUrl"],
+    }
+    page = "https://robinhood.com/us/en/newsroom/a/"
+    for number, address in enumerate([page, None, 5, [page], {"a": 1}]):
+        entry = {
+            "sys": {"id": "e"},
+            "fields": {
+                "slug": "a",
+                "title": "T",
+                "content": {"x": 1},
+                "canonicalUrl": page,
+                "seo": {"fields": {"canonicalUrl": address}},
+            },
+        }
+        source = SCRIPT.format(json.dumps(entry))
+        yield path, f"canonical address {number}", article_links, [source, feed]
+
+
 def change_cases(path, name, snapshot, feed):
     symbols = sorted(snapshot)
     pages = {symbol: number % 2 for number, symbol in enumerate(symbols)}
@@ -323,6 +347,7 @@ def cases():
     yield from page_cases()
     yield from json_cases()
     yield from instrument_cases()
+    yield from binding_cases()
     yield from cases_sources_parsers_markup.cases()
     yield from cases_sources_parsers_x.cases()
     yield from cases_sources_parsers_errors.cases()

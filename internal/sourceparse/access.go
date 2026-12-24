@@ -79,6 +79,12 @@ func (a *access) at(v any, key string) any {
 	return a.fail(fault.Type("'%s' object is not subscriptable", typeName(v)))
 }
 
+func (a *access) hashable(v any) {
+	if name := typeName(v); a.err == nil && (name == "list" || name == "dict") {
+		a.fail(fault.Type("unhashable type: '%s'", name))
+	}
+}
+
 func (a *access) get(v any, key string, fallback any) any {
 	if a.err != nil {
 		return nil

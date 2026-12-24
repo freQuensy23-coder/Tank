@@ -307,3 +307,26 @@ func TestCheckRecordsARequestThatFailed(t *testing.T) {
 		t.Errorf("cancelled = %v", err)
 	}
 }
+
+func TestProblemsOfAnAnswerAreNamedInOneOrder(t *testing.T) {
+	want := "3 validation errors for ApifyRun\n" +
+		"nextCursors.a\n  Input should be a valid string [type=string_type]\n" +
+		"nextCursors.b\n  Input should be a valid string [type=string_type]\n" +
+		"nextCursors.c\n  Input should be a valid string [type=string_type]"
+	for range 20 {
+		s, _ := sensor(t, xsensor.Deps{Token: token}, run("healthy", "null", nil, nil, `{"c":1,"a":2,"b":3}`))
+		_, err := s.Posts(testkit.Context(t), address, nil, nil)
+		if err == nil || err.Error() != want {
+			t.Fatalf("error = %v", err)
+		}
+	}
+}
+
+func TestAFailedFirstRunHasCursors(t *testing.T) {
+	broken := `{"handle":"a","status":"failed","posts":0,"diagnostics":{"attempts":[]}}`
+	s, _ := sensor(t, xsensor.Deps{Token: token}, run("failed", `"DOWN"`, nil, []string{broken}, `{}`))
+	found, err := s.Posts(testkit.Context(t), address, []string{"a"}, nil)
+	if err != nil || !found.Failed || found.Cursors == nil {
+		t.Errorf("scan = %+v, %v", found, err)
+	}
+}

@@ -159,7 +159,8 @@ func scan(run actorRun, accounts []string, cursors map[string]string, raw []byte
 		return contracts.XScan{}, err
 	}
 	failures := run.failures(accounts)
-	result := contracts.XScan{Cursors: maps.Clone(cursors), Failed: failed}
+	result := contracts.XScan{Cursors: map[string]string{}, Failed: failed}
+	maps.Copy(result.Cursors, cursors)
 	for _, account := range run.accounts {
 		if account.historyGap {
 			result.Gaps = append(result.Gaps, account.handle)
@@ -178,9 +179,6 @@ func scan(run actorRun, accounts []string, cursors map[string]string, raw []byte
 	result.Reports = run.reports(failures)
 	if failed {
 		return result, nil
-	}
-	if result.Cursors == nil {
-		result.Cursors = map[string]string{}
 	}
 	for handle, cursor := range run.nextCursors {
 		if !lost[pytext.Lower(handle)] {

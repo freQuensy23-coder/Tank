@@ -377,10 +377,10 @@ func (p *xmlParser) expand(start int, t token) *xmlError {
 	return failure
 }
 
-func (p *xmlParser) value(attr rawAttribute) (value, problem string) {
+func (p *xmlParser) value(start int, attr rawAttribute) (string, *xmlError) {
 	raw := p.data[attr.value:attr.end]
 	if !strings.ContainsAny(raw, "&\t\r\n") {
-		return raw, ""
+		return raw, nil
 	}
 	var b strings.Builder
 	inner := xmlScanner{data: raw}
@@ -392,12 +392,12 @@ func (p *xmlParser) value(attr rawAttribute) (value, problem string) {
 			var ok bool
 			if t.kind == tokenCharacter {
 				if text, ok = characterReference(raw[at:t.next]); !ok {
-					return "", "reference to invalid character number"
+					return "", &xmlError{"reference to invalid character number", attr.value + at}
 				}
 			} else if text, ok = predefined(raw[at+1 : t.next-1]); !ok {
 				text, ok = p.entities[raw[at+1:t.next-1]]
 				if !ok && !p.external {
-					return "", "undefined entity"
+					return "", &xmlError{"undefined entity", start}
 				}
 			}
 			b.WriteString(text)
@@ -413,5 +413,5 @@ func (p *xmlParser) value(attr rawAttribute) (value, problem string) {
 			b.WriteByte(raw[at])
 		}
 	}
-	return b.String(), ""
+	return b.String(), nil
 }

@@ -13,9 +13,9 @@ func (p *xmlParser) element(start int, empty bool) *xmlError {
 			return &xmlError{"duplicate attribute", found.from}
 		}
 		seen[name] = true
-		value, problem := p.value(found)
-		if problem != "" {
-			return &xmlError{problem, start}
+		value, failure := p.value(start, found)
+		if failure != nil {
+			return failure
 		}
 		prefix, declared := strings.CutPrefix(name, "xmlns:")
 		if name == "xmlns" {

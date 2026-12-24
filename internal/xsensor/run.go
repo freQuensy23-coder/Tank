@@ -3,7 +3,9 @@ package xsensor
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"math"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -15,6 +17,8 @@ import (
 )
 
 const validationError = fault.Kind("ValidationError")
+
+var wholeNumber = regexp.MustCompile(`^[+-]?\d+(?:_\d+)*(?:\.0+)?$`)
 
 type referencedPost struct {
 	relation, id, url              string
@@ -183,9 +187,15 @@ func (f fields) counted(name string) bool {
 	switch v := value.(type) {
 	case bool:
 		return v
-	case json.Number, float64, string:
-		number, err := strconv.ParseFloat(pytext.Strip(record.PyStr(v)), 64)
-		if err == nil && number == math.Trunc(number) {
+	case string:
+		if wholeNumber.MatchString(pytext.Strip(v)) {
+			return strings.ContainsAny(v, "123456789")
+		}
+	case json.Number, float64:
+		text := record.PyStr(v)
+		number, err := strconv.ParseFloat(text, 64)
+		whole := err == nil && number == math.Trunc(number) && math.Abs(number) < 1<<63
+		if whole || !strings.ContainsAny(text, ".eEn") {
 			return number != 0
 		}
 	}
@@ -224,8 +234,8 @@ func (r *reader) run(f fields) actorRun {
 		if !isObject {
 			r.wrong("nextCursors", "Input should be an object", "dict_type")
 		}
-		for handle, cursor := range cursors {
-			run.nextCursors[handle] = r.string("nextCursors."+handle, cursor)
+		for _, handle := range slices.Sorted(maps.Keys(cursors)) {
+			run.nextCursors[handle] = r.string("nextCursors."+handle, cursors[handle])
 		}
 	}
 	run.cause = f.optional("error")

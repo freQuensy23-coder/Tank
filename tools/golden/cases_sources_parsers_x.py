@@ -210,6 +210,23 @@ SCANS = {
         {},
     ),
 }
+COUNTS = [
+    "5",
+    " +1_0 ",
+    "-0",
+    "0.0",
+    "1.00",
+    "1.",
+    "1e3",
+    "0x1",
+    "",
+    "1__0",
+    "5.5",
+    1000.0,
+    1e22,
+    9.3e18,
+    10**23,
+]
 WRONG = {
     "posts": [None, {}, ["x"], [{}], [post(5)], [post("5", referencedPosts=None)]],
     "accounts": [
@@ -238,6 +255,9 @@ def cases():
         yield PATH, name, scanned, list(args)
     for payload in ("", "null", "[]", "{}", '{"health": "healthy"'):
         yield PATH, f"payload {payload}", scanned, [payload, [], {}]
+    for number, count in enumerate(COUNTS):
+        body = run([], [account("a", posts=count)])
+        yield PATH, f"count {number}", scanned, [body, ["a"], {}]
     for name, values in WRONG.items():
         left = copy.deepcopy(BASE)
         del left[name]

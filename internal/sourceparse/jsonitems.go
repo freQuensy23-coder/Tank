@@ -134,7 +134,8 @@ func okxRows(a *access, data any) any {
 }
 
 func okxItem(a *access, row any) record.Record {
-	id := a.join(a.at(row, "url"), "|", record.PyStr(a.at(row, "pTime")))
+	id := a.join(a.at(row, "url"), "|")
+	id += record.PyStr(a.at(row, "pTime"))
 	item := record.Record{
 		"external_id": id, "title": a.at(row, "title"), "text": a.get(row, "title", ""), "url": a.at(row, "url"),
 	}
@@ -199,11 +200,13 @@ func wordIndex(text, word string, from int) int {
 }
 
 func proposalItem(a *access, row any) record.Record {
-	id, state := a.at(row, "id"), a.at(row, "state")
+	id := a.at(row, "id")
+	head := a.join(id, "|")
+	state := a.at(row, "state")
 	item := record.Record{
-		"external_id": a.join(id, "|", state), "proposal_id": id, "state": state, "title": a.at(row, "title"),
+		"external_id": a.join(head, state), "proposal_id": id, "state": state, "title": a.at(row, "title"),
 	}
-	head := a.join(a.at(row, "body"), "\nState: ", state, "\nScores: ")
+	head = a.join(a.at(row, "body"), "\nState: ", state, "\nScores: ")
 	scores, err := record.Dumps(a.at(row, "scores"), record.Style{ASCII: true, AllowNaN: true})
 	if err != nil {
 		a.fail(err)

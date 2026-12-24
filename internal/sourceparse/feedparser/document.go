@@ -149,6 +149,9 @@ func decodeAs(name string, data []byte) (text string, ok bool) {
 
 func decodeCharacterSet(set encoding.Encoding, data []byte, strict bool) (text string, ok bool) {
 	table, single := set.(*charmap.Charmap)
+	printable := slices.Contains([]*charmap.Charmap{
+		charmap.KOI8R, charmap.KOI8U, charmap.CodePage866, charmap.Macintosh, charmap.MacintoshCyrillic,
+	}, table)
 	if !single {
 		decoded, err := set.NewDecoder().Bytes(data)
 		return string(decoded), err == nil && !bytes.ContainsRune(decoded, utf8.RuneError)
@@ -157,7 +160,7 @@ func decodeCharacterSet(set encoding.Encoding, data []byte, strict bool) (text s
 	for _, c := range data {
 		r := table.DecodeByte(c)
 		control := c >= 0x80 && c < 0xa0
-		if control && !strict {
+		if control && !strict && !printable {
 			r = rune(c)
 		}
 		if r == utf8.RuneError || control && r == rune(c) && strict {

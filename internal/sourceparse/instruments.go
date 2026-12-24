@@ -106,7 +106,7 @@ func (*Parser) Instruments(payload []byte, feed record.Record) (record.Record, e
 		if venue == coinbase {
 			entry["status_flags"] = statusFlags(row)
 		}
-		if a.err != nil {
+		if a.hashable(symbol); a.err != nil {
 			return nil, a.err
 		}
 		result[record.PyStr(symbol)] = entry

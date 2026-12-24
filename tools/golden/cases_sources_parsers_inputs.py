@@ -1,3 +1,5 @@
+import base64
+
 INSTANTS = [
     None,
     True,
@@ -96,6 +98,17 @@ INSTANTS = [
     ",",
     "Fri, , 2026",
     "12:00:00",
+    "2026-10-16T12:00:00 Z",
+    "2026-10-16T12:00:00 +02:00",
+    "2026-10-16 12:00 -05:00",
+    "2026-10-16T12:00:00xZ",
+    "2026-10-16T12:00:00  Z",
+    "2026-10-16T12:00:00.1234567 Z",
+    "2026-W42é12:00Z",
+    "2026-10-16+12:00",
+    "2026-10-16Z",
+    "2026-10-16ZZ",
+    "2026-W42ZZ",
 ]
 URLS = [
     "https://example.org/a/b?x=1#f",
@@ -290,6 +303,19 @@ FEEDS = {
     "wrong encoding": RSS.replace('"1.0"?', '"1.0" encoding="iso-8859-1"?').format(
         "<item><guid>1</guid><title>Café ё</title></item>"
     ),
+    "invalid character number in an attribute": RSS.format(
+        '<item><guid>1</guid><title>A</title><source url="https://e.org/?a&#0;">s</source></item>'
+    ),
+    "unknown entity in an attribute": RSS.format(
+        '<item><guid>1</guid><title>A</title><source url="https://e.org/?a&nope;">s</source></item>'
+    ),
+    "koi8-r": {
+        "base64": base64.b64encode(
+            RSS.replace('"1.0"?', '"1.0" encoding="koi8-r"?')
+            .format("<item><guid>1</guid><title>Привет ─ ≈ ё</title></item>")
+            .encode("koi8-r")
+        ).decode()
+    },
     "rdf": '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">'
     '<item rdf:about="https://e.org/1"><title>R</title><link>https://e.org/1</link></item></rdf:RDF>',
 }
@@ -335,6 +361,21 @@ ROBINHOOD = {
         '{"nodeType": "hyperlink", "content": [{"nodeType": "text", "value": "b"}]}]},'
         '{"nodeType": "text", "value": " "}, {"nodeType": "text", "value": "c"}, 5]}}}}}}'
     ),
+    **{
+        f"node {number}": SCRIPT.format(
+            '{"props": {"pageProps": {"article": {"fields": {"content": {"content": [' + node + "]}}}}}}"
+        )
+        for number, node in enumerate(
+            [
+                '{"nodeType": "text", "value": 5}',
+                '{"nodeType": "text", "value": null}',
+                '{"nodeType": "text", "value": ["a"]}',
+                '{"nodeType": [], "content": [{"nodeType": "text", "value": "a"}]}',
+                '{"nodeType": {}, "content": [{"nodeType": "text", "value": "a"}]}',
+                '{"nodeType": null, "content": [{"nodeType": "text", "value": "a"}]}',
+            ]
+        )
+    },
 }
 SHAPED = ("S01", "S07", "S08", "S13", "S15", "S18", "S22", "S28")
 
@@ -384,11 +425,13 @@ REFUSALS = {
         '{"code": 0, "data": []}',
         '{"code": null}',
         '{"data": [5]}',
+        '{"data": [{"url": 5, "title": "T"}, {"url": "u", "title": "T"}, {"url": "u", "pTime": 5}]}',
     ],
     "S11": ['{"retCode": 10006}', '{"retCode": "0"}', '{"retCode": 0.0, "result": {"list": {}}}'],
     "S24": [
         '{"errors": [{"message": "It\'s \\"bad\\" ё\\n", "n": 1.0, "ok": true, "x": null}]}',
         '{"errors": []}',
+        '{"data": {"proposals": [{"id": 5}, {"id": "a", "state": 5}, {"state": "active"}]}}',
     ],
 }
 VENUES = {
@@ -414,6 +457,7 @@ VENUES = {
     "other": ("%s", "{}"),
 }
 VENUE_REFUSALS = {
+    "binance": ['{"symbols": [{"symbol": ["A"]}]}', '{"symbols": [{"symbol": {}}]}'],
     "kraken": ['{"error": ["EGeneral:Too many requests"]}', '{"result": []}', '{"result": {"A": 5}}'],
     "okx": ['{"code": "50011", "data": [], "n": 1.50}'],
     "bybit": ['{"retCode": 10006, "retMsg": "it\'s"}'],

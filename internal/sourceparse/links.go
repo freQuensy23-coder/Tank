@@ -276,7 +276,9 @@ func (f *linkFinder) binding(a *access, object record.Object, identities []recor
 	if !ok {
 		return "", nil
 	}
-	canonical, _ := a.get(a.get(seo, "fields", record.Object{}), "canonicalUrl", nil).(string)
+	address := a.get(a.get(seo, "fields", record.Object{}), "canonicalUrl", nil)
+	a.hashable(address)
+	canonical, _ := address.(string)
 	if _, listed := f.titles[canonical]; !listed || a.err != nil {
 		return "", nil
 	}

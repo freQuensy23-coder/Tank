@@ -30,11 +30,12 @@ func contentfulText(a *access, node any) string {
 	}
 	kind := a.get(object, "nodeType", nil)
 	if kind == "text" {
-		value, ok := a.get(object, "value", "").(string)
+		value := a.get(object, "value", "")
+		text, ok := value.(string)
 		if !ok {
-			a.fail(fault.Wrap(attributeError, nil, "contentful text value has no attribute 'strip'"))
+			a.fail(fault.Wrap(attributeError, nil, "'%s' object has no attribute 'strip'", typeName(value)))
 		}
-		return value
+		return text
 	}
 	var parts []string
 	for _, child := range a.items(a.get(object, "content", []any{})) {
@@ -42,6 +43,7 @@ func contentfulText(a *access, node any) string {
 			parts = append(parts, part)
 		}
 	}
+	a.hashable(kind)
 	joiner := "\n"
 	if kind == "paragraph" || kind == "hyperlink" || kind == "list-item" {
 		joiner = " "
