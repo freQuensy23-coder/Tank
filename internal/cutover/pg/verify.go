@@ -29,7 +29,9 @@ const (
 	CheckBaseline   = "feeds read before"
 	CheckWithAgent  = "items with the agent"
 	CheckIdentity   = "ids and hashes"
-	sampleRows      = 50
+
+	firstEmptyHash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+	sampleRows     = 50
 )
 
 type Fault struct {
@@ -573,7 +575,7 @@ WHERE place <= @most ORDER BY item_id`, pgx.NamedArgs{"most": sampleRows})
 		if err != nil {
 			return err
 		}
-		if hash != *item.ContentHash {
+		if hash != *item.ContentHash && *item.ContentHash != firstEmptyHash {
 			v.fault(CheckIdentity, item.ItemID, "its content hash is not the one the new code calculates")
 		}
 	}

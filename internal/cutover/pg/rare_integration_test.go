@@ -46,3 +46,13 @@ func TestCoarseTimesStayCoarse(t *testing.T) {
 		t.Errorf("%+v", found)
 	}
 }
+
+func TestHashesOfTheFirstVersionForEntriesWithoutTextAreAccepted(t *testing.T) {
+	c, _, admin := opened(t)
+	patch(t, admin, `UPDATE ingest.source_items SET content_hash = encode(sha256(''), 'hex'), document = document || jsonb_build_object('content_hash', encode(sha256(''), 'hex'), 'title', '', 'text', '')
+WHERE storage_key = 'ITM-SEED-noevent'`)
+	convert(t, c)
+	if found := faults(t, c); len(found) > 0 {
+		t.Errorf("%+v", found)
+	}
+}
