@@ -3,7 +3,7 @@ package capture
 import (
 	"context"
 	"log/slog"
-	"sort"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -13,23 +13,28 @@ import (
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
 	"github.com/freQuensy23-coder/Tank/capture/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/capture/internal/points"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/stream"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
 type Service struct {
 	opt    Options
-	store  Store
+	series Series
+	orders Orders
 	writer Writer
 	venues Venues
 	dial   Dialer
-	clock  Clock
+	clock  clock.Clock
 	log    *slog.Logger
 
-	repairGate     chan struct{}
-	repairGateOnce sync.Once
+	life    sync.Mutex
+	stopped bool
+	ctx     context.Context
+	wg      sync.WaitGroup
 
 	fx     *normalize.FX
 	points *points.Points
@@ -37,33 +42,31 @@ type Service struct {
 	seal   *Sealer
 	marks  *stream.Watermarks
 
-	ctx     context.Context
-	wg      sync.WaitGroup
-	connSeq atomic.Int64
-	wake    chan struct{}
-	slots   chan struct{}
+	connSeq    atomic.Int64
+	wake       chan struct{}
+	slots      chan struct{}
+	repairGate chan struct{}
 
 	mu           sync.Mutex
 	hotSince     map[string]time.Time
+	ordered      bool
 	groups       map[string]*group
 	members      map[string]*memberState
 	depth        map[string]*memberState
-	books        map[string]*books.Book
 	metadata     map[string]map[string]any
 	klinesPolled map[string][]string
-	obliged      map[string]bool
+	obliged      map[orderKey]bool
 	flowLocks    map[string]*sync.Mutex
 	ctxLocks     map[string]*sync.Mutex
 	late         map[flow.Key]bool
 	repairs      map[string]*repairQueue
-	fxCache      map[string][2]string
+	fxCache      map[string]quoteRate
 	history      map[[2]string]time.Time
-	reads        map[string][2]int
-	frames       map[string]int
 
-	flushMu   sync.Mutex
+	flushing  chan struct{}
+	flushDue  chan struct{}
 	lastFlush atomic.Int64
-	flushErr  atomic.Value
+	flushErr  atomic.Pointer[string]
 }
 
 type memberState struct {
@@ -73,40 +76,47 @@ type memberState struct {
 	state     string
 	connected time.Time
 	message   time.Time
+	beat      *atomic.Pointer[time.Time]
 }
 
-func New(opt Options, store Store, writer Writer, venues Venues, dial Dialer, clock Clock) *Service {
+func New(opt Options, series Series, orders Orders, writer Writer, venues Venues, dial Dialer, clk clock.Clock) *Service {
 	if opt.Log == nil {
 		opt.Log = slog.Default()
 	}
 	s := &Service{
-		opt: opt, store: store, writer: writer, venues: venues, dial: dial, clock: clock, log: opt.Log,
+		opt: opt, series: series, orders: orders, writer: writer, venues: venues, dial: dial, clock: clk, log: opt.Log,
 		fx: normalize.NewFX(), marks: stream.NewWatermarks(),
-		wake: make(chan struct{}, 1), slots: make(chan struct{}, RepairSlots),
+		flushing: make(chan struct{}, 1), flushDue: make(chan struct{}, 1),
+		wake: make(chan struct{}, 1), slots: make(chan struct{}, RepairSlots), repairGate: make(chan struct{}, repairParallel),
 		hotSince: map[string]time.Time{}, groups: map[string]*group{}, members: map[string]*memberState{},
-		depth: map[string]*memberState{}, books: map[string]*books.Book{}, metadata: map[string]map[string]any{},
-		klinesPolled: map[string][]string{}, obliged: map[string]bool{}, flowLocks: map[string]*sync.Mutex{},
+		depth: map[string]*memberState{}, metadata: map[string]map[string]any{},
+		klinesPolled: map[string][]string{}, obliged: map[orderKey]bool{}, flowLocks: map[string]*sync.Mutex{},
 		ctxLocks: map[string]*sync.Mutex{}, late: map[flow.Key]bool{}, repairs: map[string]*repairQueue{},
-		fxCache: map[string][2]string{}, history: map[[2]string]time.Time{}, reads: map[string][2]int{},
-		frames: map[string]int{},
+		fxCache: map[string]quoteRate{}, history: map[[2]string]time.Time{},
 	}
-	s.points = points.New(clock, writer.Sink, opt.ConfigVersion, opt.CodeVersion, s.fx)
-	headDelay := time.Duration(opt.Threshold("head_check_delay_s", 45) * float64(time.Second))
-	s.seal = NewSealer(clock, s.points.Put, headDelay)
+	s.points = points.New(clk, writer.Sink)
+	s.seal = NewSealer(clk.Now, s.points.PutFlow, threshold(&s.opt, "head_check_delay_s", 45))
 	s.seal.Repair = func(inst *venue.Instrument, start, end time.Time, reason string) {
-		s.queueRepair(inst, span{start, end}, reason, nil)
+		s.queueRepair(inst, span{start, end}, reason)
 	}
 	s.seal.Gap = func(inst *venue.Instrument, kind, reason string, start, end time.Time) {
 		s.gap(inst, kind, reason, &start, &end)
 	}
 	s.seal.Late = s.lateMinute
-	s.pipe = pipeline.New(s.points, s.fx, clock, func(inst *venue.Instrument, t *normalize.Trade) {
+	s.pipe = pipeline.New(s.points, s.fx, steady{clk}, func(inst *venue.Instrument, t *normalize.Trade) {
 		s.raw(t)
 		s.seal.Trade(inst, t, s.mainConn(inst.ID))
 	}, s.confirm)
 	s.pipe.BookSaveS = opt.Threshold("book_save_interval_s", pipeline.BookSaveS)
-	s.pipe.Async = func(f func()) { go f() }
+	s.pipe.Log = s.log
+	s.pipe.Async = func(run func()) { s.spawn(func(context.Context) { run() }) }
 	return s
+}
+
+func (s *Service) raw(t *normalize.Trade) {
+	if s.opt.Raw != nil {
+		s.opt.Raw.Add(t)
+	}
 }
 
 func (s *Service) leading() bool {
@@ -133,237 +143,91 @@ func (s *Service) waitLeading(ctx context.Context) bool {
 	}
 }
 
-func (s *Service) Ready() bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if len(s.members) == 0 {
-		return false
-	}
-	for _, m := range s.members {
-		if m.state != "CONNECTED" {
-			return false
-		}
-	}
-	return true
-}
-
-func (s *Service) Wake() {
-	select {
-	case s.wake <- struct{}{}:
-	default:
-	}
-}
-
-func (s *Service) LastFlush() time.Time {
-	if n := s.lastFlush.Load(); n != 0 {
-		return time.Unix(0, n).UTC()
-	}
-	return time.Time{}
-}
-
-func (s *Service) Status() map[string]any {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	connected := 0
-	for _, m := range s.members {
-		if m.state == "CONNECTED" {
-			connected++
-		}
-	}
-	hot := make([]string, 0, len(s.hotSince))
-	for t := range s.hotSince {
-		hot = append(hot, t)
-	}
-	sort.Strings(hot)
-	status := map[string]any{
-		"hot_tokens": hot, "stream_groups": len(s.groups), "members": len(s.members),
-		"members_connected": connected, "last_flush": pytime.ISO(s.LastFlush()),
-	}
-	if err, ok := s.flushErr.Load().(string); ok && err != "" {
-		status["last_flush_error"] = err
-	}
-	return status
-}
-
 func (s *Service) Run(ctx context.Context) error {
-	s.ctx = ctx
+	s.begin(ctx)
 	started := s.clock.Now()
 	if err := s.restore(ctx); err != nil {
 		return err
 	}
 	s.discoverAll(ctx)
-	hot, err := s.store.HotTokens(ctx)
+	targets, err := s.orders.Active(ctx)
 	if err != nil {
 		return err
 	}
-	s.syncHot(ctx, hot)
+	s.syncHot(ctx, targets)
 	s.spawn(func(ctx context.Context) {
 		if !s.waitLeading(ctx) {
 			return
 		}
-
-		s.flush(ctx)
-
+		_ = s.flush(ctx)
 		s.sweep(ctx)
-		s.startupRepairs(ctx, hot, maxTime(started, s.clock.Now()))
+		s.startupRepairs(ctx, targets, maxTime(started, s.clock.Now()))
 	})
-	s.loop(ctx, time.Second, s.tick)
-	s.loop(ctx, streamStateEvery, func(context.Context) { s.publishStreams() })
-	s.loop(ctx, rawFlushEvery, func(context.Context) { s.flushRaw() })
-	s.loop(ctx, fetchPruneEvery, s.pruneFetches)
-	s.loop(ctx, sweepEvery, s.sweep)
-	s.spawn(s.hotLoop)
-	for _, iid := range s.opt.Order {
-		inst := s.opt.Instruments[iid]
-		if inst == nil || !inst.Active {
-			continue
-		}
-		s.spawn(func(ctx context.Context) { s.instrumentLoop(ctx, inst) })
-		if !inst.Spot() {
-			interval := s.opt.Threshold("hot_poll_interval_s", HotPollS)
-			s.spawn(func(ctx context.Context) {
-				s.hotGrid(ctx, inst, interval, interval/2, pollKinds{derivatives: true})
-			})
-		}
-		interval := s.opt.Threshold("hot_ticker_interval_s", HotTickerS)
-		s.spawn(func(ctx context.Context) { s.hotGrid(ctx, inst, interval, 0, pollKinds{ticker: true}) })
-	}
-	s.spawn(func(ctx context.Context) {
-		if s.waitLeading(ctx) {
-			s.oiHistoryLoop(ctx)
-		}
-	})
+	s.loop(time.Second, s.tick)
+	s.spawn(s.flushLoop)
+	s.loop(rawFlushEvery, s.flushRaw)
+	s.loop(sweepEvery, s.sweep)
+	s.loop(targetsEvery, func(context.Context) { s.Wake() })
+	s.spawn(s.targetsLoop)
+	s.startPolls()
 	<-ctx.Done()
 	s.mu.Lock()
 	for _, g := range s.groups {
 		g.cancel()
 	}
 	s.mu.Unlock()
-	s.wg.Wait()
-	final, cancel := context.WithTimeout(context.WithoutCancel(ctx), 20*time.Second)
-	defer cancel()
+	s.stop()
 	s.seal.Tick(s.clock.Now())
-	s.publishStreamsStopped()
-	s.flush(final)
-	s.flushRaw()
-	return nil
+	final, cancel := lasting(ctx)
+	defer cancel()
+	err = s.flush(final)
+	s.flushRaw(final)
+	return err
 }
 
-const fetchPruneEvery, fetchKeep = 10 * time.Minute, time.Hour
-
-func (s *Service) pruneFetches(ctx context.Context) {
-	if s.opt.CanWrite != nil && !s.opt.CanWrite() {
-		return
-	}
-	if _, err := s.store.PruneFetches(ctx, s.clock.Now().Add(-fetchKeep)); err != nil {
-		s.log.Warn("fetch prune failed", "error", err)
-	}
-}
-
-func (s *Service) raw(t *normalize.Trade) {
-	if s.opt.Raw != nil {
-		s.opt.Raw.Add(t)
-	}
-}
-
-func (s *Service) flushRaw() {
-	if s.opt.Raw == nil || (s.opt.CanWrite != nil && !s.opt.CanWrite()) {
-		return
-	}
-	if err := s.opt.Raw.Flush(s.clock.Now()); err != nil {
-		s.log.Warn("raw trade flush failed", "error", err.Error())
-	}
-}
-
-func (s *Service) spawn(f func(ctx context.Context)) {
-	ctx := s.ctx
-	if ctx == nil {
-		ctx = context.Background()
-	}
-	s.wg.Add(1)
-	go func() {
-		defer s.wg.Done()
-		defer func() {
-			if r := recover(); r != nil {
-				s.log.Error("capture task panicked", "panic", r)
-			}
-		}()
-		f(ctx)
-	}()
-}
-
-func (s *Service) after(d time.Duration, f func(ctx context.Context)) {
-	s.spawn(func(ctx context.Context) {
-		select {
-		case <-ctx.Done():
-		case <-time.After(d):
-			f(ctx)
+func (s *Service) startPolls() {
+	derivatives := s.opt.Threshold("hot_poll_interval_s", HotPollS)
+	ticker := s.opt.Threshold("hot_ticker_interval_s", HotTickerS)
+	for _, inst := range s.activeInstruments() {
+		s.spawn(func(ctx context.Context) { s.instrumentLoop(ctx, inst) })
+		if !inst.Spot() {
+			s.spawn(func(ctx context.Context) {
+				s.hotGrid(ctx, inst, derivatives, derivatives/2, pollKinds{derivatives: true})
+			})
 		}
-	})
-}
-
-func (s *Service) loop(ctx context.Context, interval time.Duration, f func(ctx context.Context)) {
+		s.spawn(func(ctx context.Context) { s.hotGrid(ctx, inst, ticker, 0, pollKinds{ticker: true}) })
+	}
 	s.spawn(func(ctx context.Context) {
-		t := time.NewTicker(interval)
-		defer t.Stop()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-t.C:
-				f(ctx)
-			}
+		if s.waitLeading(ctx) {
+			s.oiHistoryLoop(ctx)
 		}
 	})
 }
 
 func (s *Service) tick(ctx context.Context) {
 	for _, check := range s.seal.Tick(s.clock.Now()) {
-		check := check
 		s.spawn(func(ctx context.Context) { s.headCheck(ctx, check) })
 	}
-	s.flush(ctx)
+	select {
+	case s.flushDue <- struct{}{}:
+	default:
+	}
 }
 
-func (s *Service) flush(ctx context.Context) {
-	s.flushMu.Lock()
-	defer s.flushMu.Unlock()
-	if s.opt.CanWrite != nil && !s.opt.CanWrite() {
-		s.flushErr.Store("writer lock not held: rows kept in memory")
-		return
+func lockOf(mu *sync.Mutex, locks map[string]*sync.Mutex, iid string) func() {
+	mu.Lock()
+	held := locks[iid]
+	if held == nil {
+		held = &sync.Mutex{}
+		locks[iid] = held
 	}
-	if err := s.writer.Flush(ctx); err != nil {
-		s.flushErr.Store(err.Error())
-		s.log.Warn("market flush failed", "error", err)
-		return
-	}
-	s.flushErr.Store("")
-	s.lastFlush.Store(s.clock.Now().UnixNano())
+	mu.Unlock()
+	held.Lock()
+	return held.Unlock
 }
 
-func (s *Service) flowLock(iid string) func() {
-	s.mu.Lock()
-	l := s.flowLocks[iid]
-	if l == nil {
-		l = &sync.Mutex{}
-		s.flowLocks[iid] = l
-	}
-	s.mu.Unlock()
-	l.Lock()
-	return l.Unlock
-}
-
-func (s *Service) contextLock(iid string) func() {
-	s.mu.Lock()
-	l := s.ctxLocks[iid]
-	if l == nil {
-		l = &sync.Mutex{}
-		s.ctxLocks[iid] = l
-	}
-	s.mu.Unlock()
-	l.Lock()
-	return l.Unlock
-}
+func (s *Service) flowLock(iid string) func()    { return lockOf(&s.mu, s.flowLocks, iid) }
+func (s *Service) contextLock(iid string) func() { return lockOf(&s.mu, s.ctxLocks, iid) }
 
 func (s *Service) repairSlot(ctx context.Context) (func(), error) {
 	select {
@@ -375,127 +239,104 @@ func (s *Service) repairSlot(ctx context.Context) (func(), error) {
 }
 
 func (s *Service) restore(ctx context.Context) error {
-	ids := make([]string, 0, len(s.opt.Order))
-	for _, iid := range s.opt.Order {
-		if inst := s.opt.Instruments[iid]; inst != nil && inst.Active {
-			ids = append(ids, iid)
-		}
-	}
-	for _, spec := range []struct {
-		collection string
-		groups     []string
-		field      string
-	}{{"mkt.tickers_24h", []string{"instrument_id"}, "ts"}, {"mkt.funding_obs", []string{"instrument_id", "kind"}, "as_of"}} {
-		rows, err := s.store.LatestRecords(ctx, spec.collection, spec.groups, spec.field, ids)
-		if err != nil {
-			return err
-		}
-		for _, row := range rows {
-			key := text(row["instrument_id"]) + ":" + text(row["ts"])
-			if spec.collection == "mkt.funding_obs" {
-				key = text(row["instrument_id"]) + ":" + text(row["kind"]) + ":" + text(row["as_of"])
-			}
-			s.points.Restore(spec.collection, key, row)
-		}
+	active := s.activeInstruments()
+	ids := make([]string, len(active))
+	for i, inst := range active {
+		ids[i] = inst.ID
 	}
 	now := s.clock.Now()
 	for _, quote := range []string{"USDT", "USDC"} {
 		var quoted []string
-		for _, iid := range ids {
-			inst := s.opt.Instruments[iid]
+		for _, inst := range active {
 			if inst.Quote() == quote && inst.Spot() {
-				quoted = append(quoted, iid)
+				quoted = append(quoted, inst.ID)
 			}
-		}
-		sort.Strings(quoted)
-		if len(quoted) > 2 {
-			quoted = quoted[:2]
 		}
 		if len(quoted) == 0 {
 			continue
 		}
-		rows, err := s.store.Projection(ctx, "mkt.klines_1m", []string{"quote_usd_rate", "quote_usd_rate_as_of"}, "open_time", now.Add(-normalize.QuoteUSDReach), now, quoted)
+		slices.Sort(quoted)
+		rates, err := s.series.QuoteRates(ctx, quoted[:min(2, len(quoted))], now)
 		if err != nil {
 			return err
 		}
-		samples := map[time.Time]string{}
-		for _, row := range rows {
-			at, err := pytime.Parse(row["quote_usd_rate_as_of"])
-			if row["quote_usd_rate"] != nil && err == nil {
-				samples[at] = text(row["quote_usd_rate"])
-			}
-		}
-		s.fx.Remember(quote, samples)
+		s.fx.Remember(quote, rates)
 	}
-	cursors, err := s.store.LatestTrades(ctx, ids, now.Add(-CursorLookback))
+	latest, err := s.series.LatestPrints(ctx, ids, now.Add(-CursorLookback))
 	if err != nil {
 		return err
 	}
-	for iid, last := range cursors {
+	for iid, bar := range latest {
+		last, err := flow.LastTrade(bar)
+		if err != nil {
+			s.warn("last trade unreadable", err, "instrument", iid)
+			continue
+		}
 		if inst := s.opt.Instruments[iid]; inst != nil && last != nil {
-			s.seal.Anchor(inst, last)
+			s.seal.Anchor(inst, *last)
 		}
 	}
 	return nil
 }
 
-func (s *Service) hotLoop(ctx context.Context) {
-	refresh := time.NewTicker(5 * time.Second)
-	defer refresh.Stop()
+func (s *Service) Wake() {
+	select {
+	case s.wake <- struct{}{}:
+	default:
+	}
+}
+
+func (s *Service) targetsLoop(ctx context.Context) {
 	for {
-		hot, err := s.store.HotTokens(ctx)
-		if err != nil {
-			if ctx.Err() != nil {
-				return
-			}
-			s.log.Warn("hot set unreadable", "error", err)
-		} else {
-			s.syncHot(ctx, hot)
-		}
-		if s.leading() {
-			s.obligations(ctx)
-			s.requests(ctx)
-		}
+		_ = s.guarded("capture step panicked", func() error {
+			s.readTargets(ctx)
+			return nil
+		})
 		select {
 		case <-ctx.Done():
 			return
-		case <-refresh.C:
 		case <-s.wake:
 		}
 	}
 }
 
-func (s *Service) syncHot(ctx context.Context, hot []map[string]any) {
+func (s *Service) readTargets(ctx context.Context) {
+	targets, err := s.orders.Active(ctx)
+	switch {
+	case ctx.Err() != nil:
+		return
+	case err != nil:
+		s.warn("capture targets unreadable", err)
+	default:
+		s.syncHot(ctx, targets)
+	}
+	if s.leading() {
+		s.obligations(ctx)
+	}
+}
+
+func (s *Service) syncHot(ctx context.Context, targets []rows.Target) {
 	since := map[string]time.Time{}
-	for _, row := range hot {
-		token := text(row["token_id"])
-		at, err := pytime.Parse(row["since"])
-		if err != nil {
-			continue
-		}
-		if old, ok := since[token]; !ok || at.Before(old) {
-			since[token] = at
+	for _, target := range targets {
+		if at, seen := since[target.TokenID]; !seen || target.ActiveFrom.Before(at) {
+			since[target.TokenID] = target.ActiveFrom
 		}
 	}
 	desired := map[string]map[string]bool{}
-	for _, iid := range s.opt.Order {
-		inst := s.opt.Instruments[iid]
-		if inst == nil || !inst.Active {
-			continue
-		}
-		if _, ok := since[inst.TokenID]; !ok {
+	for _, inst := range s.activeInstruments() {
+		if _, hot := since[inst.TokenID]; !hot {
 			continue
 		}
 		for _, endpoint := range stream.EndpointKeys(inst) {
 			if desired[endpoint] == nil {
 				desired[endpoint] = map[string]bool{}
 			}
-			desired[endpoint][iid] = true
+			desired[endpoint][inst.ID] = true
 		}
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.hotSince = since
+	s.hotSince, s.ordered = since, true
 	for endpoint, g := range s.groups {
 		if desired[endpoint] == nil {
 			g.cancel()
@@ -514,128 +355,61 @@ func (s *Service) syncHot(ctx context.Context, hot []map[string]any) {
 func (s *Service) hot(token string) (time.Time, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	at, ok := s.hotSince[token]
-	return at, ok
+	at, hot := s.hotSince[token]
+	return at, hot
 }
 
 func (s *Service) mainConn(iid string) int64 {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if m := s.members[iid]; m != nil && m.state == "CONNECTED" {
+	if m := s.members[iid]; m != nil && m.state == stateConnected {
 		return m.conn
 	}
 	return 0
 }
 
-func (s *Service) streamRows() []streamRow {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	var rows []streamRow
-	for _, iid := range s.opt.Order {
-		inst := s.opt.Instruments[iid]
-		if inst == nil {
-			continue
-		}
-		_, hot := s.hotSince[inst.TokenID]
-		if m := s.members[iid]; m != nil || hot {
-			r := streamRow{inst: inst, stream: "WS", state: "DISCONNECTED"}
-			if m != nil {
-				r.endpoint, r.state, r.connected, r.message = m.endpoint, m.state, m.connected, m.message
-				if m.state != "CONNECTED" {
-					r.connected = time.Time{}
-				}
-			}
-			if w, ok := s.marks.Get(iid); ok {
-				r.watermark = w.TS
-			}
-			rows = append(rows, r)
-		}
-		if m := s.depth[iid]; m != nil {
-			rows = append(rows, streamRow{inst: inst, stream: "DEPTH", endpoint: m.endpoint, state: m.state, connected: m.connected, message: m.message})
-		}
-		if polls := s.klinesPolled[iid]; len(polls) > 0 {
-			rows = append(rows, streamRow{inst: inst, stream: "KLINES_POLL", state: "POLLING", polls: append([]string(nil), polls...)})
-		}
-	}
-	return rows
-}
+const confirmLimit = 30 * time.Second
 
-func (s *Service) publishStreamsStopped() {
-	s.mu.Lock()
-	for _, m := range s.members {
-		m.state = "DISCONNECTED"
-	}
-	for _, m := range s.depth {
-		m.state = "DISCONNECTED"
-	}
-	s.mu.Unlock()
-	s.publishStreams()
-}
-
-func (s *Service) latePrintRevision(key flow.Key, stored map[string]any, t *normalize.Trade, now time.Time) {
-	if last, err := pytime.Parse(pyval.Map(stored["last_trade"])["ts"]); err == nil && !t.TS.After(last) {
-		return
-	}
-	version := int64(1)
-	if v, err := pyval.Int(stored["bar_version"]); err == nil && v > 0 {
-		version = v
-	}
-	if known, ok := s.seal.Version(key); ok && known > version {
-		version = known
-	}
-	next := version + 1
-	row := copyRow(stored)
-	delete(row, "semantic_fingerprint")
-	row["bar_version"], row["revised"] = next, true
-	late := map[string]any{"trade_id": t.TradeID, "ts": pytime.ISO(t.TS), "price": t.Price.String(), "qty": t.Qty.String(), "side": t.Side}
-	row["capture_proof"] = map[string]any{
-		"sealed_by": text(pyval.Map(stored["capture_proof"])["sealed_by"]),
-		"revision": map[string]any{
-			"version": next, "reason": "LATE_PRINT_AFTER_SEAL", "observed_at": pytime.ISO(now),
-			"previous": flowSummary(stored), "late_print": late,
-		},
-	}
-	s.seal.Forget(key, next)
-	s.points.Put("mkt.flow_bars_1m", key.IID+":"+key.MinuteISO(), row)
-}
-
-func (s *Service) confirm(inst *venue.Instrument, row map[string]any) (map[string]any, error) {
-	ctx, cancel := context.WithTimeout(s.context(), 30*time.Second)
+func (s *Service) confirm(inst *venue.Instrument, row marketdata.Book) (books.SecondPath, error) {
+	ctx, cancel := context.WithTimeout(s.context(), confirmLimit)
 	defer cancel()
 	return s.venues.Venue(inst, 2).IndependentBook(ctx, row)
 }
 
-func (s *Service) context() context.Context {
-	if s.ctx != nil {
-		return s.ctx
-	}
-	return context.Background()
-}
+const lateDelay = 5 * time.Second
 
 func (s *Service) lateMinute(inst *venue.Instrument, t *normalize.Trade) {
 	key := flow.KeyOf(inst.ID, t.TS)
 	s.mu.Lock()
-	if s.late[key] {
-		s.mu.Unlock()
-		return
-	}
+	known := s.late[key]
 	s.late[key] = true
 	s.mu.Unlock()
+	if known {
+		return
+	}
 	minute := key.MinuteTime()
-	s.after(5*time.Second, func(ctx context.Context) {
+	s.after(lateDelay, func(ctx context.Context) {
 		defer func() {
 			s.mu.Lock()
 			delete(s.late, key)
 			s.mu.Unlock()
 		}()
 		if _, none := NoTradeHistory[inst.Venue]; none {
-			stored, err := s.store.Get(ctx, "mkt.flow_bars_1m", inst.ID+":"+key.MinuteISO())
-			if err != nil || stored == nil || stored["complete"] != true {
-				return
-			}
-			s.latePrintRevision(key, stored, t, s.clock.Now())
+			s.reportLate(ctx, inst, minute, t)
 			return
 		}
-		s.queueRepair(inst, span{minute, minute.Add(time.Minute)}, "LATE_PRINT", nil)
+		s.queueRepair(inst, span{minute, minute.Add(time.Minute)}, "LATE_PRINT")
 	})
+}
+
+func (s *Service) reportLate(ctx context.Context, inst *venue.Instrument, minute time.Time, t *normalize.Trade) {
+	stored, found, err := s.series.FlowBar(ctx, inst.ID, minute)
+	if err != nil || !found || !stored.Complete {
+		return
+	}
+	last, err := flow.LastTrade(stored)
+	if err != nil || (last != nil && !t.TS.After(last.TS)) {
+		return
+	}
+	s.log.Warn("print after seal", "instrument", inst.ID, "minute", pytime.ISO(minute), "at", pytime.ISO(t.TS))
 }

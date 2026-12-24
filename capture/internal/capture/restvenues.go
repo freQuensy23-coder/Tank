@@ -3,8 +3,10 @@ package capture
 import (
 	"context"
 
+	"github.com/freQuensy23-coder/Tank/capture/internal/books"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rest"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 )
 
 func RESTVenues(client *rest.Client) Venues { return restVenues{client} }
@@ -29,10 +31,6 @@ func (a restAdapter) Derivatives(ctx context.Context) (*Derivatives, error) {
 	return &Derivatives{OI: d.OI, Current: d.Current, Settled: d.Settled, Interval: d.Interval, Mark: d.Mark}, nil
 }
 
-func (a restAdapter) IndependentBook(ctx context.Context, stream map[string]any) (map[string]any, error) {
-	return a.Adapter.IndependentBook(ctx, stream, nil)
-}
-
-func (s *Service) PollOnce(ctx context.Context, iid string) {
-	s.poll(ctx, iid, pollKinds{derivatives: true, klines: true, ticker: true}, 0)
+func (a restAdapter) IndependentBook(ctx context.Context, stream marketdata.Book) (books.SecondPath, error) {
+	return a.Adapter.IndependentBook(ctx, stream)
 }

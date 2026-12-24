@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 const prec = pydec.Precise
@@ -447,145 +447,4 @@ func (b *Book) Frozen() *Book {
 		*pair.dst = s
 	}
 	return &c
-}
-
-var (
-	half      = pydec.MustParse(".5")
-	onePct    = pydec.FromInt(1)
-	twoPct    = pydec.FromInt(2)
-	hundred   = pydec.FromInt(100)
-	tenK      = pydec.FromInt(10000)
-	two       = pydec.FromInt(2)
-	nearLower = pydec.Sub(pydec.FromInt(1), pydec.MustParse(".02"), prec)
-	nearUpper = pydec.Add(pydec.FromInt(1), pydec.MustParse(".02"), prec)
-)
-
-func (b *Book) Summary(received time.Time) (map[string]any, error) {
-	if len(b.bids.levels) == 0 || len(b.asks.levels) == 0 {
-		return nil, pyval.Semantic("empty order book")
-	}
-	bid, ask := b.bids.prices[len(b.bids.prices)-1], b.asks.prices[0]
-	if ask.Cmp(bid) <= 0 {
-		b.IntegrityOK, b.GapReason = false, "CROSSED_BOOK"
-	}
-	mid := pydec.MustDiv(pydec.Add(ask, bid, prec), two, prec)
-	multiplier := pydec.FromInt(1)
-	if b.key == "okx.swap" {
-		if b.Inst.ContractMultiplier == nil {
-			return nil, pyval.Semantic("OKX multiplier absent")
-		}
-		m, err := pyval.Decimal(b.Inst.ContractMultiplier)
-		if err != nil {
-			return nil, err
-		}
-		multiplier = m
-	}
-	var fx *pydec.Dec
-	if b.Inst.QuoteValue() == "USD" {
-		one := pydec.FromInt(1)
-		fx = &one
-	} else if b.Inst.QuoteUSDRate != nil {
-		r, err := pyval.Decimal(b.Inst.QuoteUSDRate)
-		if err != nil {
-			return nil, err
-		}
-		fx = &r
-	}
-	bands := []struct {
-		name string
-		pct  pydec.Dec
-	}{{"p0_5", half}, {"p1", onePct}, {"p2", twoPct}}
-	depth := map[string]any{}
-	ranges := map[string]any{}
-	levelsOut := map[string][]any{}
-	for _, name := range []string{"bid", "ask"} {
-		s := b.sideOf(name)
-		far := s.prices[0]
-		if name == "ask" {
-			far = s.prices[len(s.prices)-1]
-		}
-		covered := pydec.Mul(pydec.Sub(pydec.MustDiv(far, mid, prec), pydec.FromInt(1), prec).Abs(prec), hundred, prec)
-		ranges[name] = covered.String()
-		var near []pydec.Dec
-		if name == "bid" {
-			lo := pydec.Mul(mid, nearLower, prec)
-			i := sort.Search(len(s.prices), func(i int) bool { return s.prices[i].Cmp(lo) >= 0 })
-			for j := len(s.prices) - 1; j >= i; j-- {
-				near = append(near, s.prices[j])
-			}
-		} else {
-			hi := pydec.Mul(mid, nearUpper, prec)
-			i := sort.Search(len(s.prices), func(i int) bool { return s.prices[i].Cmp(hi) > 0 })
-			near = append(near, s.prices[:i]...)
-		}
-		type pq struct{ p, q pydec.Dec }
-		var held []pq
-		for _, p := range near {
-			held = append(held, pq{p, pydec.Mul(s.levels[canon(p)].size, multiplier, prec)})
-		}
-		sideDepth := map[string]any{}
-		for _, band := range bands {
-			if covered.Cmp(band.pct) < 0 {
-				sideDepth[band.name] = nil
-				continue
-			}
-			native, usd := pydec.Zero, pydec.Zero
-			for _, x := range held {
-				dist := pydec.Mul(pydec.Sub(pydec.MustDiv(x.p, mid, prec), pydec.FromInt(1), prec).Abs(prec), hundred, prec)
-				if dist.Cmp(band.pct) <= 0 {
-					native = pydec.Add(native, x.q, prec)
-					if fx != nil {
-						usd = pydec.Add(usd, pydec.Mul(pydec.Mul(x.p, x.q, prec), *fx, prec), prec)
-					}
-				}
-			}
-			entry := map[string]any{"native": native.String(), "usd": nil}
-			if fx != nil {
-				entry["usd"] = usd.String()
-			}
-			sideDepth[band.name] = entry
-		}
-		depth[name] = sideDepth
-		rows := make([]any, 0, len(held))
-		for _, x := range held {
-			rows = append(rows, []any{x.p.String(), x.q.String()})
-		}
-		levelsOut[name] = rows
-	}
-	spread := pydec.Mul(pydec.MustDiv(pydec.Sub(ask, bid, prec), mid, prec), tenK, prec)
-	row := map[string]any{
-		"instrument_id":        b.Inst.ID,
-		"token_id":             b.Inst.TokenID,
-		"mid":                  mid.String(),
-		"best_bid":             bid.String(),
-		"best_ask":             ask.String(),
-		"spread_bps":           spread.String(),
-		"depth":                depth,
-		"raw_levels_range_pct": "2",
-		"raw_levels_scope":     "WITHIN_TWO_PERCENT_OF_MID",
-		"quote_asset":          b.Inst.QuoteValue(),
-		"quote_usd_rate":       nil,
-		"range_covered_pct":    ranges,
-		"levels_received":      int64(len(b.bids.levels) + len(b.asks.levels)),
-		"integrity_ok":         b.IntegrityOK,
-		"integrity_method":     b.IntegrityMethod,
-		"gap_reason":           nilIf(b.GapReason),
-		"bids":                 levelsOut["bid"],
-		"asks":                 levelsOut["ask"],
-	}
-	if fx != nil {
-		row["quote_usd_rate"] = fx.String()
-	}
-	for k, v := range pytime.Fields("exchange_ts", b.ExchangeTS, b.ExchangeTSPrec) {
-		row[k] = v
-	}
-	pytime.CollectionClock(received).Into(row, "received_ts")
-	return row, nil
-}
-
-func nilIf(s string) any {
-	if s == "" {
-		return nil
-	}
-	return s
 }

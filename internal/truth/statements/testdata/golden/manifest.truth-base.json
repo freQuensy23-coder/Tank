@@ -1,0 +1,45 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "flow.jsonl.gz": {
+      "cases": 29,
+      "sha256": "4fb12e606b850a66c4f1f463d86148faa1c7a82c006c15dde1809f85068c3303"
+    },
+    "funding.jsonl.gz": {
+      "cases": 26,
+      "sha256": "cd79d587352901e75cfd32e8f8ff3a8bd86e28c53476be464eae305fb45db5f1"
+    },
+    "liquidity.jsonl.gz": {
+      "cases": 67,
+      "sha256": "48eb3091cc5f864a1eac1f0695306ee14f317aa72b0ba41b45badd24382abe40"
+    },
+    "oi.jsonl.gz": {
+      "cases": 27,
+      "sha256": "a8d2bd6b9cf940d3316ff8731192c7e33bc33300449c3ec259ff0ef046b020ef"
+    },
+    "relative.jsonl.gz": {
+      "cases": 17,
+      "sha256": "bfe08049b29527ae453dd0c2a04c95ff98253b442693569ae187b2f1182935cf"
+    },
+    "series.jsonl.gz": {
+      "cases": 12,
+      "sha256": "a090bff29a654e75c315269d521314175028f8688491c5488c36408808ad87b7"
+    },
+    "sql.jsonl.gz": {
+      "cases": 5,
+      "sha256": "06360ba1927f00d56281af3e0e6de226b25307a8e5c540a504e66bdd5833393d"
+    },
+    "supply.jsonl.gz": {
+      "cases": 14,
+      "sha256": "b1a283da10ac0f78e5e7001753c7c996980cadc423d6d39f9bb23eb832c010f0"
+    },
+    "volume.jsonl.gz": {
+      "cases": 23,
+      "sha256": "ec95e183801d13359bcb7356b70cacbfb2336942b64b44facec07445b44eaf2b"
+    }
+  }
+}

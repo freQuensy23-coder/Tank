@@ -128,7 +128,7 @@ def files(roots: list[str]) -> Iterator[Path]:
 def main() -> int:
     found = 0
     try:
-        paths = sorted(files(sys.argv[1:] or ["src", "tests", "scripts", "deploy", "capture"]))
+        paths = sorted(files(sys.argv[1:] or ["src", "tests", "scripts", "deploy", "capture", "internal"]))
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1

@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -74,6 +75,8 @@ verify() { return 1; }
         site.write_text(f"server_name {HOST};\n")
     script = script.replace(marker, hooks + marker).replace("/etc/nginx/sites-available", str(enabled))
     (tmp_path / "deploy.sh").write_text(script)
+    for name in ("schema.sh", "cutover.sh"):
+        shutil.copyfile(ROOT / "scripts/deploy" / name, tmp_path / name)
     result = subprocess.run(
         ["bash", "deploy.sh", NEW],
         cwd=tmp_path,

@@ -11,9 +11,13 @@ CANDIDATE = "a" * 40
 PREVIOUS = "b" * 40
 
 
+def helpers(tmp_path):
+    for name in ("schema.sh", "cutover.sh", "grafana.py"):
+        shutil.copyfile(Path(__file__).parents[1] / "scripts/deploy" / name, tmp_path / name)
+
+
 def stage_base(tmp_path):
-    helper = Path(__file__).parents[1] / "scripts/deploy/grafana.py"
-    shutil.copyfile(helper, tmp_path / "grafana.py")
+    helpers(tmp_path)
     (tmp_path / ".env").touch(mode=0o600)
     (tmp_path / "releases" / CANDIDATE / "stack").mkdir(parents=True)
 
@@ -77,7 +81,13 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         env.symlink_to(tmp_path / "protected")
     (tmp_path / "apify_worker.py").write_text("open('published', 'w').close()")
     docker = tmp_path / "docker"
-    docker.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> docker-calls\nexit 1\n')
+    refusal = (
+        "error while interpolating services.tank: required variable FIRECRAWL_API_KEY is missing a value"
+    )
+    docker.write_text(
+        '#!/bin/sh\nprintf "%s\\n" "$*" >> docker-calls\n'
+        f'echo "{refusal}" >&2\necho "near secret-value" >&2\nexit 1\n'
+    )
     docker.chmod(0o755)
     script = tmp_path / "deploy.sh"
     shutil.copyfile(Path(__file__).parents[1] / "scripts/deploy/deploy.sh", script)
@@ -85,6 +95,7 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         ["bash", script, CANDIDATE],
         env={**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"},
         capture_output=True,
+        text=True,
         timeout=4,
     )
     assert result.returncode != 0
@@ -95,6 +106,11 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         assert calls.read_text().splitlines() == [
             f"compose --env-file {env} -f releases/{CANDIDATE}/stack/compose.yaml config -q"
         ]
+        assert result.stdout.endswith(
+            "Invalid candidate Compose configuration: "
+            "required variable FIRECRAWL_API_KEY is missing a value in .env\n"
+        )
+        assert "secret-value" not in result.stdout + result.stderr
     else:
         assert not calls.exists()
 
@@ -183,6 +199,7 @@ if verify 2026-11-08T09:38:15Z; then exit 0; else exit 1; fi
 """
     marker = "previous=$(cat deployed 2>/dev/null || true)"
     assert source.count(marker) == 1
+    helpers(tmp_path)
     script = tmp_path / "deploy.sh"
     script.write_text(source.replace(marker, hook + marker))
     result = subprocess.run(
@@ -270,6 +287,31 @@ python3() {
         assert order.index(f"publish releases/{CANDIDATE}/stack/apify/x-reader") < order.index(
             f"roll {CANDIDATE}"
         )
+
+
+def test_a_slow_roll_leaves_the_whole_limit_to_the_checks(tmp_path):
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+    (tmp_path / "now").write_text("1000\n")
+    hook = """date() { if [ "$*" = +%s ]; then cat now; else command date "$@"; fi; }
+roll() { echo 1500 > now; }
+verify() { return 0; }
+docker() { return 0; }
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    assert source.count(marker) == 1
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    result = subprocess.run(
+        ["bash", str(script), CANDIDATE],
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={**os.environ, "LIMIT": "480"},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / "deployed").read_text() == CANDIDATE + "\n"
 
 
 UNIT = "etc/systemd/system/srv-tank\\x2ddeploy.mount"

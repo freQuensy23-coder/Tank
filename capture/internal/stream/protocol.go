@@ -4,9 +4,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 const BinanceUSDMDepth = "wss://fstream.binance.com/public/stream"

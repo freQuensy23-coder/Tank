@@ -1,7 +1,8 @@
 FROM postgres:16-bookworm@sha256:0ea6700a3b4f0ae6ce746519073558aed4d88a79d8d07622a9a644946c7319c4
 COPY init.sh /docker-entrypoint-initdb.d/10-tank.sh
+COPY owner.sql /docker-entrypoint-initdb.d/20-tank-owner.sql
 COPY pg_hba.conf /etc/postgresql/tank-pg_hba.conf
-RUN chmod 755 /docker-entrypoint-initdb.d/10-tank.sh && chmod 644 /etc/postgresql/tank-pg_hba.conf
+RUN chmod 755 /docker-entrypoint-initdb.d/10-tank.sh && chmod 644 /docker-entrypoint-initdb.d/20-tank-owner.sql /etc/postgresql/tank-pg_hba.conf
 ENV POSTGRES_USER=postgres \
     POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
 HEALTHCHECK --interval=5s --timeout=3s --retries=10 CMD gosu postgres pg_isready -U postgres -d postgres

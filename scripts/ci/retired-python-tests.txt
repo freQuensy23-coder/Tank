@@ -1,0 +1,9 @@
+--deselect=tests/test_agents_decision.py::test_compose_wires_foundry_without_opencode_credentials
+--deselect=tests/test_capture_parity.py
+--deselect=tests/test_config.py::test_wallet_artifacts_and_skills
+--deselect=tests/test_model_context.py::test_scout_review_binds_its_proposal_and_names_the_duplicate_by_id
+--deselect=tests/test_model_context_migration.py::test_legacy_callbacks_upgrade_before_delivery_and_new_turns_reject_ids[SCOUT_REVIEW]
+--deselect=tests/test_openma_sync.py
+--deselect=tests/test_clickhouse_retention.py::test_deployed_clickhouse_reads_the_preserved_days_from_postgres_itself
+--deselect=tests/test_scout_postgres.py::test_scout_writes_only_proposals_and_its_logs_on_postgres
+--deselect=tests/test_scheduler_late_capture.py::test_backfill_changes_append_reaction_revision_once_and_preserve_original

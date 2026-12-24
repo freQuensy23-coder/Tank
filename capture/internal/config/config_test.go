@@ -1,73 +1,91 @@
 package config
 
 import (
+	"compress/gzip"
+	"encoding/json"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/testutil"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
-func repoConfig() string { return filepath.Join(testutil.Root(), "..", "config") }
+func repoConfig() string { return filepath.Join(testutil.Root(), "config") }
 
-func repoRoot() string { return filepath.Join(testutil.Root(), "..") }
+type vectors struct {
+	Files  map[string]string `json:"files"`
+	Loaded map[string]string `json:"loaded"`
+	YAML11 struct {
+		Text   string `json:"text"`
+		Loaded string `json:"loaded"`
+	} `json:"yaml11"`
+	Registry string `json:"registry"`
+	Tree     struct {
+		Files    map[string]string `json:"files"`
+		Captured []string          `json:"captured"`
+		Version  string            `json:"version"`
+	} `json:"tree"`
+}
 
-func python(t *testing.T, script string, args ...string) string {
+func loadVectors(t *testing.T) vectors {
 	t.Helper()
-	out, err := exec.Command("python3", append([]string{"-c", script}, args...)...).Output()
+	f, err := os.Open(filepath.Join("testdata", "vectors.json.gz"))
 	if err != nil {
-		t.Skipf("python3 with PyYAML unavailable: %v", err)
+		t.Fatal(err)
 	}
-	return string(out)
+	defer func() {
+		_ = f.Close()
+	}()
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var v vectors
+	if err := json.NewDecoder(gz).Decode(&v); err != nil {
+		t.Fatal(err)
+	}
+	return v
 }
 
 func TestSafeLoadMatchesPyYAML(t *testing.T) {
+	v := loadVectors(t)
+	if len(v.Files) == 0 || len(v.Files) != len(v.Loaded) {
+		t.Fatalf("%d files, %d results", len(v.Files), len(v.Loaded))
+	}
+	for name, text := range v.Files {
+		value, err := SafeLoad([]byte(text))
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if pyjson.Canonical(value) != v.Loaded[name] {
+			t.Errorf("%s differs from yaml.safe_load", name)
+		}
+	}
+}
+
+func TestRepositoryConfigurationParses(t *testing.T) {
 	files, err := filepath.Glob(filepath.Join(repoConfig(), "*.yaml"))
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no configuration files: %v", err)
 	}
 	for _, file := range files {
-		want := python(t, `import json, sys, yaml
-print(json.dumps(yaml.safe_load(open(sys.argv[1], "rb")), sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str), end="")`, file)
-		data, err := os.ReadFile(file)
-		if err != nil {
-			t.Fatal(err)
-		}
-		value, err := SafeLoad(data)
-		if err != nil {
-			t.Fatalf("%s: %v", file, err)
-		}
-		if got := pyjson.Canonical(value); got != want {
-			t.Errorf("%s differs from yaml.safe_load", filepath.Base(file))
+		if _, err := ReadYAML(repoConfig(), filepath.Base(file)); err != nil {
+			t.Error(err)
 		}
 	}
 }
 
 func TestYAML11Resolution(t *testing.T) {
-	doc := `
-bools: [yes, No, on, OFF, true, y, n]
-ints: [010, 0x1F, 0b101, 1_000, "1_000", 1:30, -0, +7, 08]
-floats: [1.5, .5, 1e3, 1.0e+3, 6.8e-5, -.inf, 1_0.5, 1:30.5]
-nulls: [~, null, Null, "", '']
-empty:
-base: &base {a: 1, b: 2}
-merged:
-  <<: *base
-  b: 3
-quoted: ["yes", '1.5', !!str 12, !!int "12"]
-`
-	value, err := SafeLoad([]byte(doc))
+	vector := loadVectors(t).YAML11
+	value, err := SafeLoad([]byte(vector.Text))
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := python(t, `import json, sys, yaml
-print(json.dumps(yaml.safe_load(sys.argv[1]), sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str), end="")`, doc)
-	if got := pyjson.Canonical(withoutInf(value)); got != strings.ReplaceAll(want, "-Infinity", `"-inf"`) {
-		t.Errorf("got  %s\nwant %s", got, want)
+	if got := pyjson.Canonical(withoutInf(value)); got != strings.ReplaceAll(vector.Loaded, "-Infinity", `"-inf"`) {
+		t.Errorf("got  %s\nwant %s", got, vector.Loaded)
 	}
 }
 
@@ -93,25 +111,29 @@ func withoutInf(v any) any {
 	return v
 }
 
-func TestLoadRepositoryConfiguration(t *testing.T) {
-	c, err := Load(Settings{ConfigDir: repoConfig(), UserAgent: DefaultUserAgent})
+func TestLoadMatchesMarketService(t *testing.T) {
+	v := loadVectors(t)
+	dir := t.TempDir()
+	for name, text := range v.Files {
+		write(t, dir, name, text)
+	}
+	c, err := Load(Settings{ConfigDir: dir, UserAgent: DefaultUserAgent})
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := python(t, `import json, sys, yaml
-r = yaml.safe_load(open(sys.argv[1] + "/registry.yaml"))
-active = [i["instrument_id"] for i in r["instruments"] if i.get("active", True)]
-ids = list(dict.fromkeys(active))
-src = yaml.safe_load(open(sys.argv[1] + "/sources.yaml"))
-print(json.dumps({"ids": ids, "tokens": list({t["token_id"]: t for t in r["tokens"]}),
-	"metrics": len(yaml.safe_load(open(sys.argv[1] + "/semantics.yaml"))["metrics"]),
-	"baskets": len(r.get("sector_baskets", [])), "contact": src.get("contact_email")}), end="")`, repoConfig())
 	got := pyjson.Canonical(map[string]any{
 		"ids": toAny(c.Order), "tokens": toAny(c.TokenOrder), "metrics": len(c.Semantics),
 		"baskets": len(c.SectorBaskets), "contact": strings.TrimSuffix(strings.TrimPrefix(c.UserAgent, "TankV0/1.0 ("), ")"),
 	})
-	if got != canonical(t, want) {
-		t.Errorf("Load differs from MarketService:\n got %s\nwant %s", got, want)
+	if got != v.Registry {
+		t.Errorf("Load differs from MarketService:\n got %s\nwant %s", got, v.Registry)
+	}
+}
+
+func TestLoadRepositoryConfiguration(t *testing.T) {
+	c, err := Load(Settings{ConfigDir: repoConfig(), UserAgent: DefaultUserAgent})
+	if err != nil {
+		t.Fatal(err)
 	}
 	if len(c.Instruments) != len(c.Order) || len(c.Registry) != len(c.Order) {
 		t.Fatal("instrument maps and order disagree")
@@ -137,14 +159,6 @@ func toAny(s []string) []any {
 		out[i] = v
 	}
 	return out
-}
-
-func canonical(t *testing.T, text string) string {
-	value, err := SafeLoad([]byte(text))
-	if err != nil {
-		t.Fatal(err)
-	}
-	return pyjson.Canonical(value)
 }
 
 func TestThresholdForms(t *testing.T) {

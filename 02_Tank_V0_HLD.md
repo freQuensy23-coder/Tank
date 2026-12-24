@@ -8,6 +8,7 @@
 | Version | 2.2 — fixed MVP baseline |
 | Date | 2026-10-16 |
 | Amendment | 2026-10-26 — preliminary cards and timed event reviews (MR #42); open implementation gaps: 03 §11.6 |
+| Amendment | 2026-12-24 — one Go service instead of the Python service and the agent server; schema `tank` with 15 tables, database `mkt` with 7; one Docker container per agent session |
 | Scope | Tank V0 only (V0.4) |
 | Verification | Endpoints, response fields, link patterns, limits and feed coverage below were called or read live on 16 Oct 2026, 14:00–16:30 UTC. |
 
@@ -15,34 +16,34 @@
 
 ## 1. Topology
 
-One Linux host runs everything in Docker Compose, five containers in all: the Tank service — one asynchronous Python process built from modules (§5) — in `tank`; `tank-capture`, a Go service and the only process that talks to the exchanges (§5.1), in `tank-capture`; ClickHouse, which holds all exchange market history, in `clickhouse`; PostgreSQL, which holds everything else, in `postgres`; and the OpenMA server that hosts the agent sessions and their sandboxes in `openma`. Data lives in Docker volumes. Nothing depends on the host beyond Docker and KVM for the sandboxes (§8). Tank and tank-capture only read from the outside world (HTTPS/WSS); the agents' sandboxes have unrestricted internet access (§11).
+One Linux host runs everything in Docker Compose, four containers in all: the Tank service — one Go process built from modules (§5) — in `tank`; `tank-capture`, a Go service and the only process that talks to the exchanges (§5.1), in `tank-capture`; ClickHouse, which holds all exchange market history, in `clickhouse`; and PostgreSQL, which holds everything else, in `postgres`. For each agent session Tank starts one more container, the sandbox in which the analyst's commands run (§8). Data lives in Docker volumes. Nothing depends on the host beyond Docker. Tank and tank-capture only read from the outside world (HTTPS/WSS); the agents' sandboxes have unrestricted internet access (§11).
 
 ![Tank V0 — technical view](diagrams/tank_v0_technical_view.svg)
 
-*Technical view: the Tank service and its modules, tank-capture, ClickHouse, PostgreSQL, OpenMA, files, external sources and services. Modules call each other inside the service; Tank and tank-capture share state only through tables; work that must survive a restart is a job in PostgreSQL (§5), and only the `sessions` module talks to OpenMA. Data flows: §6.*
+*Technical view: the Tank service and its modules, tank-capture, ClickHouse, PostgreSQL, the session sandboxes, external sources and services. Modules call each other inside the service. Tank orders capture work through one table and three HTTP calls (§5.1). A row that is not finished is its own queue entry, so work survives a restart (§5). Data flows: §6.*
 
 ---
 
 ## 2. Design rules
 
 1. Adapters isolate each source; everything downstream reads canonical rows: market data from ClickHouse, everything else from PostgreSQL.
-2. Raw first: every payload is written to disk with SHA-256 before parsing.
+2. Keep what was read: every item is stored with its full text, its links and a hash of its content before anything judges it. Raw payloads of the sources are not stored.
 3. Native units and per-venue data first; venue fields are read by the semantics registry (03 §2.10), and composites combine only fields of the same meaning and unit.
 4. One frozen cutoff per analysis; every value carries observation time and precision.
 5. Missing is never zero; exclusions carry reasons.
 6. One agent session per event reads, analyzes and judges — in its own sandbox it may write files and run any command or script — but changes Tank's state only through Tank's tools, and every tool validates its input. What Tank tells the agent is text without record IDs; tool arguments name stored records by their IDs, which the agent reads from Tank's data, and Tank checks every one (03 §3.2). Market Truth, Outlook, grades, actions and the card gate are code behind those tools and contain no LLM calls.
 7. Cards only for MAJOR+ events and material changes.
-8. Append-only audit tables; content-addressed evidence bundles.
+8. What a card says is frozen: the card keeps a copy of everything it was based on that can still change (`cards.evidence`). Quoted facts, readings and analyses are only added. States — of an item, an event, a delivery, a call — change in place.
 9. Every escalation, retry and scheduled capture has an expiry.
 10. Tokens are identified by contract (03 §2.11), never by ticker.
 11. No silent fallbacks: when a dependency fails, the step waits and retries, and missing data shows as n/a with the reason. Tank never switches on its own to a broader, cheaper or proxy path (01 §9, Failures).
-12. One service, one capture process: Tank is a single asyncio process built from modules. Beside it run tank-capture (exchange market data, §5.1), ClickHouse, PostgreSQL and OpenMA, each in its own container. Tank and tank-capture exchange nothing but table rows. Every piece of work that must survive a restart is a job in PostgreSQL (§5).
+12. One service, one capture process: Tank is a single Go process built from modules. Beside it run tank-capture (exchange market data, §5.1), ClickHouse and PostgreSQL, each in its own container. There is no job table and no message queue: every piece of work that must survive a restart is a row whose state says that it is not finished (§5).
 
 ---
 
 ## 3. Information source catalog (S01–S34)
 
-Common to all HTTP sources: header `User-Agent: TankV0/1.0 (<operator contact e-mail>)`; conditional GET (`If-None-Match` / `If-Modified-Since`) where the server returns `ETag` / `Last-Modified`; timeout 20 s; 3 retries with 2/4/8 s backoff; escalated interval 15 s (01 FR-D-02). Each payload is stored raw with SHA-256 before parsing; items are deduplicated by the item key in the tables below. Requests to exchange hosts — the announcement APIs of S09–S11 and the instrument lists of S14 — are sent by tank-capture, not by Tank: the `sources` loop writes an `HTTP_FETCH` row to `mkt.capture_requests`, tank-capture sends it within the shared venue budget and stores the response in that row, and `sources` parses it as usual (§5.1).
+Common to all HTTP sources: header `User-Agent: TankV0/1.0 (<operator contact e-mail>)`; conditional GET (`If-None-Match` / `If-Modified-Since`) where the server returns `ETag` / `Last-Modified`; timeout 20 s; 3 retries with 2/4/8 s backoff; escalated interval 15 s (01 FR-D-02). Items are deduplicated by the item key in the tables below, and then by the hash of their content. Requests to exchange hosts — the announcement APIs of S09–S11 and the instrument lists of S14 — are sent by tank-capture, not by Tank: the `sources` module calls `POST /fetch`, tank-capture sends the request within its venue budget and answers with the response, and `sources` parses it as usual (§5.1).
 
 Evidence pages the analyst reads with `fetch_page` (03 §3.2 tool table) are single agent-requested reads, not source polling. They use the browser User-Agent `evidence_user_agent` from `sources.yaml` with browser `Accept`/`Accept-Language` headers and the source client's TLS settings, because news and exchange sites (The Block, CoinDesk, Bybit announcements) answer the contact User-Agent with 403, 429 or no response. Hosts whose terms require a declared User-Agent — every `limits.shared_host` with `requires_contact_user_agent: true`, today sec.gov — still get the contact User-Agent above.
 
@@ -115,7 +116,7 @@ GitHub evidence is SOURCE_SIDE_SUPPORT: it can raise an integration claim to BUI
 - X always runs; there is no switch to turn it off. Every environment needs `APIFY_API_TOKEN` in `.env`.
 - Account set: the 86 handles in 01 §4.3, listed as `x_accounts` in `registry.yaml`.
 - Reader: the `xsensor` module makes one synchronous run of the Apify actor `fdfsfsdfasfa/tank-x-notifier` (build `direct`) every 120 s through its run-sync URL in `sources.yaml`, sending the handles and the per-account cursors; no X account or session. The actor reads each account's public profile page signed out and returns every visible own post, usually the latest five per account, with its complete text and the posts it quotes, replies to or links (reposts, replies to other accounts and protected accounts are not visible signed out), the next cursors and per-account health. A referenced post whose text the profile page lacks is read from its public status page, at most 24 per run. Every page request that X answers with an HTTP error status, or that fails in transport, is made three times (at once, 1 s later, 5 s after that); a page that still fails comes back with the record of each attempt: status, every response header and the whole response body, credentials redacted. Tank makes the paid run request once.
-- Per post: status ID, author handle, complete text, exact publish time and post URL, and every referenced post with its relation (quoted, replied to, linked), author, URL, time and text; Tank writes the referenced posts into the item's quoted text with their origin, so filtering, routing and the analyst see them. The raw evidence is the actor response. The first run for an account only records its cursor, so posts from before Tank watched it are never ingested; later, a post is new when its ID is above the cursor. Cursors move only after the posts are stored. Failed accounts, history gaps (more posts between runs than a profile shows) and a degraded run mark S29 DEGRADED; a failed run keeps the cursors.
+- Per post: status ID, author handle, complete text, exact publish time and post URL, and every referenced post with its relation (quoted, replied to, linked), author, URL, time and text; Tank writes the referenced posts into the item's quoted text with their origin, so filtering, routing and the analyst see them. The first run for an account only records its cursor, so posts from before Tank watched it are never ingested; later, a post is new when its ID is above the cursor. Cursors move only after the posts are stored. Failed accounts, history gaps (more posts between runs than a profile shows) and a degraded run mark S29 DEGRADED; a failed run keeps the cursors.
 - Handle check: `tank sources check` calls `https://publish.twitter.com/oembed?url=https://x.com/{handle}` for each handle (follows the redirect to `publish.x.com`; HTTP 200 = exists) and confirms the owner from the profile bio (`https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}`, rate-limited to a few requests per minute) or from the person's IQ.wiki, Wikidata or GitHub profile; all 86 passed on 16–17 Oct 2026 (e.g. @el33th4xor bio: "Founder and CEO @avalabs"; @vnovakovski: IQ.wiki "founder and CEO of Lighter"; @fleupold_: Devcon speaker page and GitHub bio "Technical lead at CowProtocol"). Organization handles were taken from the project's own website, docs or GitHub organization; people's handles from the official team page, IQ.wiki, Wikidata, GitHub or reputable news. Handles that must not be used: wrong person — @nathanallman (an unrelated account; Ondo's founder Nathan Allman used @nathanlallman and died on 25 May 2026); unconfirmed or squatted — @fleupold (Felix Leupold is @fleupold_), @CoWDAO, @HyperFoundation, @HyperliquidLabs, @worldcoin (re-registered in Mar 2026); HTTP 404 — @aerodromefi, @OndoFinance, @quant_network, @ethena_labs, @eulerlabs. Left out because no official source confirms the owner: @iliensinc (Hyperliquid co-founder), @MathisGD_ (Morpho co-founder), @chef_mochi (PancakeSwap). Left out as dormant or no longer at the project: @nearfoundation, @k06a, @PaoloTasca, @kevinsekniqi, @Tederminant, @John1wu.
 - Terms: the actor reads the public X web UI, which carries terms-of-service risk, and Apify bills each run (recorded in `terms_notes`).
 
@@ -135,7 +136,7 @@ All RSS; item key `guid` (else `link`); fields title, link, pubDate, description
 
 ## 4. Market data catalog
 
-Every venue request and stream below is made by tank-capture (§5.1); Tank itself opens no exchange connection. Request budgets are set at ≤ 50% of each venue's documented limit and shared by both processes through one ledger (`ops.request_budget_ledger`). Binance limits below were read from `exchangeInfo.rateLimits`. Instrument symbols per venue are listed in 03 §2.11.
+Every venue request and stream below is made by tank-capture (§5.1); Tank itself opens no exchange connection. Request budgets are set at ≤ 50% of each venue's documented limit and kept by tank-capture in memory; at a start one full window counts as spent. Binance limits below were read from `exchangeInfo.rateLimits`. Instrument symbols per venue are listed in 03 §2.11.
 
 ### 4.1 Binance Spot
 
@@ -223,11 +224,10 @@ Every venue request and stream below is made by tank-capture (§5.1); Tank itsel
 
 | Source | Endpoint | Use |
 |---|---|---|
-| Binance public data archive | `https://data.binance.vision/data/spot/daily/klines/{S}/1m/{S}-1m-{YYYY-MM-DD}.zip`, `…/spot/daily/aggTrades/{S}/{S}-aggTrades-{date}.zip`, `…/futures/um/daily/klines/{S}/1m/…`, `…/futures/um/daily/metrics/{S}/{S}-metrics-{date}.zip` (5m OI), `…/futures/um/monthly/fundingRate/{S}/{S}-fundingRate-{YYYY-MM}.zip`; each with `.CHECKSUM` = `"<sha256>  <file name>"` | Pre-event windows older than REST retention, retro reaction checkpoints, fixture replay (03 §5.2) |
 | DefiLlama API | `https://api.llama.fi/summary/fees/{protocol}?dataType=dailyFees` / `dailyRevenue` / `dailyHoldersRevenue` (`total24h`, `total30d`, `totalDataChart`); `https://stablecoins.llama.fi/stablecoincharts/{chain}`; `https://yields.llama.fi/lendBorrow` (DefiLlama shuts down the free yield endpoints `/pools` and `/chart/{pool}` on 13 Nov 2026, moving them to the paid API; Tank uses only `/lendBorrow`, which the notice does not name and which still answered on 19 Oct 2026) | Capture chain, stablecoin supply of the settlement chain, lending utilization |
 | DefiLlama unlock datasets | `https://defillama-datasets.llama.fi/emissions/{slug}` (list: `…/emissionsProtocolsList`, 371 protocols on 16 Oct 2026); slugs per token in 03 §2.11; none published for 1INCH, ZRX, QNT | `unlocks` for supply context, refreshed daily |
 | Exchange wallets | DefiLlama-Adapters `projects/binance/index.js` at commit `4a6ef31a4eed4f24882a7d82bff50306b40b6d6c` (17 EVM addresses) and `projects/okex/index.js` at commit `b70f0fb4dc9ff463866d676c14d21b0ed0930d76` (323 EVM addresses) → `exchange_addresses.yaml` | Exchange inventory and wallet flows (Bybit, Coinbase, Kraken: no public list → n/a) |
-| Etherscan API v2 (free key) | `https://api.etherscan.io/v2/api?chainid={id}&module=account&action=tokenbalance&contractaddress={token}&address={wallet}&apikey={key}`; `action=tokentx` for transfers | Balances and transfers of the wallets above for EVM tokens of the universe, within the daily budget of `api_limits.yaml` (half of the free key's 100,000 calls a day; the sandboxes share the key), charged to `ops.request_budget_ledger` (03 §5.6) |
+| Etherscan API v2 (free key) | `https://api.etherscan.io/v2/api?chainid={id}&module=account&action=tokenbalance&contractaddress={token}&address={wallet}&apikey={key}`; `action=tokentx` for transfers | Balances and transfers of the wallets above for EVM tokens of the universe, within the daily budget of `api_limits.yaml` (half of the free key's 100,000 calls a day; the sandboxes share the key), counted in memory and therefore from zero after a restart (03 §5.6) |
 
 ### 4.9 Capture tiers
 
@@ -257,49 +257,87 @@ Every token has at least three spot venues and two perpetual venues. Binance spo
 
 ---
 
-## 5. Service and modules (Python 3.13, asyncio)
+## 5. Service and modules (Go)
 
-Tank is one service: a single Python 3.13 asyncio process, `tank serve`, built as a modular monolith. Modules call each other directly. Long-lived loops read the sources; the exchange streams and pollers run in tank-capture (§5.1). Every piece of work that must survive a restart or wait for its turn is a job in PostgreSQL (`ops.jobs`), run by the service's own async workers (03 §3.8). CPU-heavy steps (Market Truth) run in a thread pool, so ingestion never stalls.
+Tank is one service: a single Go process, `tank serve`, built as a modular monolith. Modules call each other directly through the interfaces of `internal/contracts`; `internal/app` builds them and `internal/serve` runs them. The exchange streams and pollers run in tank-capture (§5.1).
 
-| Module | Libraries | Runs as | Responsibility |
+**There is no job table.** A row that is not finished is its own queue entry: an item with status NEW still has to be filtered or routed, a session with a waiting input still has a turn to run, a Telegram message with status PENDING still has to be sent. One helper, `workloop`, asks for the rows that are due, skips those it is working on, runs the others and records *later*, *retry* or *give up* in the row itself (`attempts`, `next_attempt_at`, `last_error`). After a crash nothing is marked as running, so every unfinished row is simply due.
+
+| Module (package) | Runs as | Responsibility |
+|---|---|---|
+| `sources`, `sourceparse` | One loop over the feeds; one loop for article pages, 4 at once | S01–S28, S30–S34 at each source's cadence (15 s while escalated): conditional GET (exchange hosts through tank-capture, §3), parsing, one `items` row per new entry; S14 diffs. The position in each feed is its row in `feeds` |
+| `xsensor` | One Apify actor run per pass | S29 (the 86 X accounts, every 120 s) |
+| `pipeline`, `decision1` | Filter, 4 items at once; router, 1 item at a time | Decision-1 filter and routing (03 §3.1). A routed item becomes an input for the analyst |
+| `agent/session` | Session runner, `max_running_sessions` at once (today 1) | One session per event (03 §3.2): opens it, adds inputs, runs one turn per input, retries a failed turn, moves the inputs of a failed session to a new one, closes a session whose event is closed |
+| `agent/loop`, `agent/llm`, `agent/modelctx`, `agent/prompt` | Inside a turn | The agent itself, on the Eino ADK: system prompt with the skills, model calls, tool calls, compaction of a long conversation. Every message is a row in `agent_messages` before the next step, so a turn continues after a restart where it stopped |
+| `agent/sandbox` | One Docker container per session | `bash`, `read`, `write`, `edit`, `glob`, `grep`, `web_fetch` and the browser run in it (§8) |
+| `eventtools/*`, `toolargs`, `identity` | Inside a turn | The 20 tools of the analyst: check the arguments, do the network part, then write in one transaction together with the tool result |
+| `codexgw` | An `http.RoundTripper` of the model client; with `CODEX_GATEWAY_KEY` set also an HTTP endpoint on the Compose network | Calls `gpt-6.1-sol` on the operator's ChatGPT (Codex) sign-in from the volume `codex-auth`, refreshes the token and writes the new tokens back. It logs every provider answer (status, latency, attempt, usage windows), every token refresh and every failure by code, never bodies, tokens or identifiers |
+| `market`, `captureclient`, `supply` | Supply loop; steps of the minute timer | Which tokens tank-capture must watch closely and until when (`capture_targets`), waiting for the history before an event, repair of missing minutes, and the snapshots Market Truth reads from ClickHouse. Supply context: DefiLlama (unlock datasets daily, fees, lending, stablecoins) and Etherscan |
+| `truth`, `reaction` | Inside a tool call or a timer step; one calculation at a time | Market Truth (03 §5) and the market reaction to an event (03 §8); no LLM |
+| `decision`, `card`, `watch` | Behind the tools | Outlook, grades, actions, the card gate, the cards themselves and the conditions to watch; no LLM |
+| `outbox`, `telegram`, `richmsg` | Sender with three lanes: cards, Ops cards and notices, all other messages | Telegram sending, threads, retries |
+| `inbox` | Receiver and handler of incoming messages | Replies of readers go to the session that handled the event or the material (01 FR-P-03); buttons of proposed token sheet edits |
+| `opscard`, `opsnotice` | Drawn at sending time; timer steps | The processing card of each material (sent once, then edited in place), entry-error notices, DELIVERY_FAILED, the heartbeat, the stall alarm (03 §7.6) |
+| `timer` | One loop, every minute | The steps of the table below |
+| `cli` | Short commands of the same program | Review, replay, reaction, source and handle checks, database scripts, the one-time conversion |
+
+**The minute timer.** Each step has its own goroutine, time limit and "still running" flag, and each event, watch or call is its own transaction:
+
+| # | Step | Every |
+|---|---|---|
+| 1 | Check the market conditions of armed watches | minute |
+| 2 | Reviews that are due | minute |
+| 3 | Milestones that are due or were missed | minute |
+| 4 | Calls open for 7 days | minute |
+| 5 | Orders to tank-capture: expiry, then the limit of 15 tokens | minute |
+| 6 | Repeat an analysis whose history arrived late | minute |
+| 7 | Close events | minute |
+| 8 | Stall alarm | minute |
+| 9 | Heartbeat, once a day from 08:00 UTC | minute |
+| 10 | Close sessions | 5 minutes |
+| 11 | Delete rows by age (§7.1) | day, after ⚙02:00 UTC |
+
+**Retries.**
+
+| Work | At once | Pause | Gives up |
 |---|---|---|---|
-| `sources` | `httpx`, `feedparser`, `selectolax` | One polling loop per source | S01–S28, S30–S34 at each source's cadence (15 s while escalated): conditional GET (exchange hosts through tank-capture, §3), raw capture, `source_items` row + FILTER_ITEM or ROUTE_ITEM job; S14 diffs |
-| `xsensor` | `httpx`, `pydantic` | One Apify actor run per pass | S29 (the 86 X accounts, every 120 s): raw capture, `source_items` row + FILTER_ITEM or ROUTE_ITEM job |
-| `market` | `httpx` | Hot-set loop; supply loop | The hot set and what tank-capture must do for it: escalation and demotion in `mkt.hot_tokens`, pre-event backfill obligations in `mkt.backfill_runs` and window repairs before a Market Truth run in `mkt.capture_requests`, each waited on until tank-capture reports it done or failed. The snapshots Market Truth reads from ClickHouse. Supply context: DefiLlama (unlock datasets daily, fees, lending, stablecoins) and Etherscan. It opens no exchange connection |
-| `jobs` | `psycopg` | 8 async workers | Claim the next due job from `ops.jobs` by priority, run it under its timeout, write the result and the next job; on start, return jobs left RUNNING to the queue |
-| `pipeline` | `httpx` | FILTER_ITEM and ROUTE_ITEM jobs | Decision-1 filter and routing (03 §3.1); a routed item becomes an AGENT_MESSAGE job |
-| `sessions` | `httpx`, `httpx-sse`, `ddgs` | AGENT_MESSAGE and SCOUT_REVIEW jobs; one stream task per working session | The only module that talks to OpenMA: opens one session per event and posts its messages (03 §3.2); follows a session's stream while the agent works; runs each custom tool the agent calls against PostgreSQL, DuckDuckGo and the web, and answers with `user.custom_tool_result`; a slow tool (`get_market_truth`) is answered when its job finishes; posts a reader's Telegram reply from "Tank Alerts" or "Tank Ops" into the session that handled the event or material (01 FR-P-03) |
-| `codex_gateway` | `httpx` | An HTTP endpoint on the Compose network (`http://tank:8790/v1`) | The model endpoint behind OpenMA's Model Card for `gpt-6.1-sol` (OpenAI Responses API): checks the internal key, adds the operator's ChatGPT (Codex) OAuth token and account id from the volume `codex-auth`, and forwards the call to the endpoint the Codex CLI uses; when the token expires it refreshes it with the refresh token and writes the new tokens back; a usage-limit answer goes back to OpenMA with its reset time. It logs every provider answer, including a 401 before its token-refresh retry (status, latency to headers, attempt number, the `x-codex-*-used-percent` usage windows), every token refresh (reason, success with a running count, or the failure code) and every gateway failure or stream interruption by code or exception class, never bodies, tokens or identifiers |
-| `analysis` | `numpy`, `pandas` | ESCALATE_TOKENS, RUN_MARKET_TRUTH, EVAL_CONDITIONS, MILESTONE_CHECK and REACTION_CAPTURE jobs; the code behind the tools | State Tracker, EMS checks, Beneficiary rules, Market Truth, Outlook, Decision Engine, Alert Composer, evidence bundles; no LLM |
-| `delivery` | `httpx` | DELIVER jobs | Telegram send, threading, ledger; "Tank Ops" notices: the processing card of each material (sent once, then edited in place), entry-error notices (plain text, or a short caption with the full HTTP requests and responses attached as one text file), DELIVERY_FAILED, the heartbeat (03 §7.6) |
-| `scheduler` | — | Separate minute-check and maintenance loops | Creates EVAL_CONDITIONS every UTC minute for metric conditions and timed review questions, independently of maintenance. The maintenance loop schedules MILESTONE_CHECK at a source-announced milestone's time and REACTION_CAPTURE at each checkpoint, and handles hot-set demotion, heartbeat notices, with the free space of the data disk and any stopped deletion of aged data (03 §7.6), agent stall checks (03 §7.6), and the cleanup of aged PostgreSQL rows once per UTC day from ⚙02:00 (§7.1). |
-| CLI | `click` | Short commands of the same program | Review, scout decisions, replay, archive fetch, bundle reproduction, source and handle checks |
+| Source poll | per host | next poll; `not_before` after a 429 | never |
+| Article page | 4 | 15 s doubling to 15 min | item FAILED after 200 attempts, about 2 days |
+| Filter | 4 | 15 s doubling to 15 min | item EXPIRED after 30 failures |
+| Routing | 1 | the same; waiting for a related item costs no attempt | item EXPIRED after 30 failures |
+| Agent turn | `max_running_sessions` | 60 s | session FAILED after 2 failed attempts |
+| Telegram message out | 1 per lane | 1, 2, 4, 8 s, or what Telegram asks for | FAILED after 5 attempts, or when it is 24 hours old (a proposed sheet edit and an entry-error notice: 7 days; an Ops card has no age limit) |
+| Telegram message in | 1 | 15 s, doubling, or what Telegram asks for | REFUSED after 5 attempts |
 
-Next to the service run four containers: `tank-capture` (§5.1), `clickhouse` (ClickHouse; database `mkt`, the exchange market series and every print, written only by tank-capture), `postgres` (PostgreSQL 16; database `tank`, plus OpenMA's database `oma`) and `openma`, the OpenMA server (`open-managed-agents` built from a pinned upstream commit with Tank's patches, §8; Node.js), listening on port 8787 of the Compose network. It hosts the agents `tank-event-analyst` and `tank-scout-reviewer` and their sessions, makes the model calls through Tank's `codex_gateway`, which signs them with the operator's ChatGPT subscription (Codex sign-in, §8), inlines the skills and keeps the append-only session logs. Each session gets its own litebox sandbox, a microVM with unrestricted internet access and read-only access to the database `tank` (§8).
+On start, the service checks its configuration, takes the PostgreSQL advisory lock `tank:serve` so that no second process can run, checks that both databases have the tables this version was built for, and starts its loops. It changes no schema: migrations are a step of the deployment (§8). A tool call left without a result runs again; one that wrote its result returns it, so a restart loses nothing and writes nothing twice. When the lock is lost, everything stops at once. At SIGTERM the sources and the receiver stop first; a turn or a send has 10 s to finish, and what is cancelled stays due and costs no attempt.
 
-On start, the service returns jobs left RUNNING to the queue, re-reads the hot set in `mkt.hot_tokens` and re-creates its missing backfill obligations, replays each open session's stream from its last stored event and keeps following the sessions still at work. A tool call left without a result runs again; a write tool that already ran returns its stored result (03 §3.2), so a restart loses nothing and writes nothing twice.
+Beside the service run three containers: `tank-capture` (§5.1), `clickhouse` (database `mkt`, the exchange market series and every print, written only by tank-capture) and `postgres` (PostgreSQL 16; database `tank`, schema `tank`).
 
 ### 5.1 tank-capture (Go)
 
 `tank-capture` is the only process that talks to the exchanges. It is a static Go binary (`capture/`, `cmd/tank-capture`) in its own container, with the versioned configuration baked into its image; from the host `.env` it receives only the database password. It holds the venue WebSocket streams, repairs trade-ID gaps over REST, polls klines, 24h tickers, open interest and funding, builds the 1-minute flow bars and 10-second book summaries with their completeness proofs, and writes them and every print into ClickHouse `mkt`. It also sends every other request to an exchange host on Tank's behalf (§3). Tank reads market data from ClickHouse only and starts no stream, poller, backfill or exchange request itself.
 
-The interface between the two processes is tables; no files pass between them:
+The interface between the two processes is tables and three HTTP calls on port 8791 of the Compose network; no files pass between them:
 
 | Table | Store | Written by | Read by | Purpose |
 |---|---|---|---|---|
-| `mkt.klines_1m`, `mkt.flow_bars_1m`, `mkt.book_summaries`, `mkt.oi_obs`, `mkt.funding_obs`, `mkt.liq_obs`, `mkt.tickers_24h` | ClickHouse | tank-capture | Tank | Market series (ReplacingMergeTree, read with `FINAL`) |
+| `mkt.klines_1m`, `mkt.flow_bars_1m`, `mkt.book_summaries`, `mkt.readings`, `mkt.liq_obs` | ClickHouse | tank-capture | Tank, agents | Market series (ReplacingMergeTree, read with `FINAL`) |
 | `mkt.trades` | ClickHouse | tank-capture | Tank, agents | Every print |
-| `mkt.hot_tokens` | PostgreSQL | Tank | tank-capture | The hot set tank-capture subscribes |
-| `mkt.backfill_runs` | PostgreSQL | Tank creates, tank-capture runs | Tank | Pre-event backfill obligations and their readiness |
-| `mkt.capture_requests` | PostgreSQL | Tank creates, tank-capture runs | Tank | Window repairs before a Market Truth run; `HTTP_FETCH` requests to exchange hosts with their stored responses (a request with `redirects: manual` gets a redirect back with its `location`, unfollowed; a host that keeps answering 429 until the retries or budget end fails the request as `RATE_LIMITED` with its `retry_after`) |
-| `mkt.capture_streams`, `mkt.capture_gaps` | PostgreSQL | tank-capture | Tank | Stream state per instrument (Data Confidence) and explicit gap evidence |
-| `ops.request_budget_ledger`, `ops.request_budget_blocks` | PostgreSQL | both | both | One request budget per provider and IP; a 429 or 418 closes the host for both processes |
+| `tank.capture_targets` | PostgreSQL | Tank writes the order, tank-capture the `backfill_*` columns | both | The tokens to watch closely, at most 15, each with the 24 h before its anchor to load. A new order wakes tank-capture through `NOTIFY` |
+
+| Call | Purpose |
+|---|---|
+| `POST /fetch` | One request to an exchange host for Tank, within tank-capture's request budget; every redirect is checked against the list of exchange hosts. A host that keeps answering 429 ends the request as `RATE_LIMITED` with its `retry_after` |
+| `POST /repair` | Fill the incomplete minutes of a token before a Market Truth run and store them before the answer |
+| `GET /streams` | State of every stream, for Data Confidence |
 
 - **Single writer.** tank-capture holds the PostgreSQL advisory lock `tank:capture:writer` on a dedicated connection and is the only writer of the market tables; while the lock is lost, flushes keep their rows in memory, so nothing is written without the lock and nothing is dropped.
 - **Completeness.** A flow bar is sealed only when the minute's prints form one proven chain (consecutive trade IDs, or one uninterrupted connection where a venue has no consecutive IDs) and a later print or a head check proves the minute closed; a hole is repaired over REST by trade ID, and a minute REST cannot fill is sealed incomplete with its reason. A late print rewrites a sealed bar as a new revision; a complete bar is never replaced by an incomplete one.
 - **Restart.** tank-capture resumes from ClickHouse (the newest bar with a print is the trade cursor) and repairs the gap to the first print of the new socket over REST; nothing is re-parsed. A deploy replaces it make-before-break, so no minute of prints is lost (§8).
-- **Health.** `GET /healthz` on port 8791 inside the container (200 while the writer lock is held and the last flush is recent), `/readyz`, `/status`; no port is published.
-- **Parity.** Its parsing, normalization, bars and book summaries are ports of the Python reference `tank.market`; a parity harness feeds both the same recorded frames and requires identical trades, rows, bars and watermarks (`capture/README.md`).
+- **Requests.** The request budget is kept in memory; Tank sends its own exchange requests through `/fetch`, so nobody else uses it. A 429 closes the host for `Retry-After`, a 418 until the ban ends.
+- **Health.** `GET /healthz` on port 8791 (200 while the writer lock is held and the last flush is recent), `/readyz`, `/status`; no port is published, and a session container cannot reach it.
+- **Parity.** Its parsing, normalization, bars and book summaries are ports of the first Python implementation; recorded frames with the rows that implementation made of them are the reference of its tests (`capture/README.md`).
 
 ---
 
@@ -314,80 +352,80 @@ sequenceDiagram
   participant ING as tank · sources
   participant DB as PostgreSQL
   participant CH as ClickHouse
-  participant JOB as tank · job workers
+  participant PIP as tank · pipeline
   participant DEC as Decision-1 (Azure Foundry)
-  participant SES as tank · sessions
-  participant OMA as OpenMA (agent session)
-  participant MKT as tank · market
+  participant SES as tank · agent session
+  participant LLM as gpt-6.1-sol
+  participant BOX as Session container
+  participant MKT as tank · market, truth
   participant CAP as tank-capture
+  participant OUT as tank · sender
   participant TG as Telegram
 
   SRC->>ING: new article code in catalog 48 (exchange host, fetched through tank-capture)
-  ING->>DB: raw + source_items row (observed_at) + FILTER_ITEM or ROUTE_ITEM job
+  ING->>DB: items row, status NEW
   opt news, a GitHub commit or an X post outside the organization accounts
-    JOB->>DEC: FILTER_ITEM — about crypto at all? (probability)
+    PIP->>DEC: filter — about crypto at all? (probability)
   end
-  JOB->>DEC: ROUTE_ITEM — the same event as one with news in the last 3 days? (per candidate)
+  PIP->>DEC: route — the same event as one with news in the last 3 days? (per candidate)
   alt no matching event
-    JOB->>DB: AGENT_MESSAGE job NEW_ITEM
-    SES->>OMA: create the session + user.message (the item)
+    PIP->>DB: new session + input NEW_ITEM, item WITH_AGENT
   else matches event E
-    JOB->>DB: AGENT_MESSAGE job ITEM_ADDED
-    SES->>OMA: user.message into E's session (queued while the agent works)
+    PIP->>DB: input ITEM_ADDED in E's session, item WITH_AGENT
   end
-  OMA->>SES: tool calls: record_event, set_assessment
-  SES->>DB: validate and write; results back to the session
+  SES->>DB: takes the waiting input
+  loop until the turn ends
+    SES->>LLM: conversation and tools
+    LLM->>SES: tool calls
+    SES->>BOX: bash, files, web pages, browser
+    SES->>DB: record_event, set_assessment: checked, written with the tool result
+  end
   alt LOW
-    Note over OMA,DB: retain the event, no card
+    Note over SES,DB: retain the event, no card
   else MATERIAL
     opt analyst selects a concrete sourced lead
-      OMA->>SES: publish_card PRELIMINARY
-      SES->>DB: preliminary gate, immutable alert + DELIVER
-      JOB->>TG: existing PARTIAL layout, marked PRELIMINARY
-      JOB->>DB: ledger SENT with message_id
+      SES->>DB: publish_card PRELIMINARY: gate, card + Telegram message PENDING
+      OUT->>TG: existing PARTIAL layout, marked PRELIMINARY
+      OUT->>DB: SENT with message_id
     end
     opt a concrete question merits later review
-      OMA->>SES: set_watch_condition(review_at, review_question)
-      SES->>DB: ana.watch_conditions, same event
+      SES->>DB: set_watch_condition(review_at, review_question): watches row
     end
   else MAJOR or STRUCTURAL SHOCK
     opt STRUCTURAL SHOCK
-      OMA->>SES: publish_card PARTIAL
-      SES->>DB: alert + DELIVER job
-      JOB->>TG: sendRichMessage
-      JOB->>DB: ledger SENT with message_id
+      SES->>DB: publish_card PARTIAL: card + message
+      OUT->>TG: sendRichMessage
+      OUT->>DB: SENT with message_id
     end
-    OMA->>SES: set_beneficiaries, get_market_truth
-    SES->>DB: ESCALATE_TOKENS and RUN_MARKET_TRUTH jobs
-    JOB->>MKT: ESCALATE_TOKENS
-    MKT->>DB: mkt.hot_tokens + mkt.backfill_runs (backfill −24h)
-    CAP->>DB: reads the hot set and the obligation
-    CAP->>CH: subscribes every covered market, backfills: flow bars, prints, books, OI, funding, liquidations
-    JOB->>CH: RUN_MARKET_TRUTH reads the snapshot
-    JOB->>DB: Market Truth (no LLM)
-    SES->>OMA: get_market_truth result
-    OMA->>SES: get_decision, publish_card FULL
-    SES->>DB: outlook, grades, action (code); gate; alert + DELIVER job
-    JOB->>TG: sendRichMessage in the event thread
-    JOB->>DB: ledger SENT with message_id
+    SES->>DB: set_beneficiaries
+    SES->>MKT: get_market_truth
+    MKT->>DB: capture_targets (history −24h)
+    DB-->>CAP: NOTIFY
+    CAP->>CH: subscribes every covered market, loads: flow bars, prints, books, OI, funding, liquidations
+    MKT->>CH: reads the snapshot at the cutoff
+    MKT->>DB: token_analyses row (no LLM)
+    SES->>DB: get_decision: outlook, grades, action (code)
+    SES->>DB: publish_card FULL: gate, card + message
+    OUT->>TG: sendRichMessage in the event thread
+    OUT->>DB: SENT with message_id, call opened
   end
 ```
 
 ### 6.2 Market data
 
-Inside tank-capture (§5.1), one task per WebSocket connection: messages → per-venue parser applies semantics (aggressor side, units) → dedup by trade ID → 1m flow bar per venue/instrument (sealed complete only when the minute's prints form one proven chain, §5.1) → ClickHouse: the bar rows and every print (`mkt.trades`). Book diffs → in-memory book per venue → 10 s summaries (spread, depth bands, covered range). Its REST pollers write klines, OI, funding and 24h volumes to ClickHouse. Tank's `market` module only reads these tables.
+Inside tank-capture (§5.1), one goroutine per WebSocket connection: messages → per-venue parser applies semantics (aggressor side, units) → dedup by trade ID → 1m flow bar per venue/instrument (sealed complete only when the minute's prints form one proven chain, §5.1) → ClickHouse: the bar rows and every print (`mkt.trades`). Book diffs → in-memory book per venue → 10 s summaries (spread, depth bands, covered range). Its REST pollers write klines, OI, funding and 24h volumes to ClickHouse. Tank's `market` module only reads these tables.
 
 ### 6.3 Re-evaluation
 
-A new item about the event reaches its session as ITEM_ADDED; a fired metric condition, a milestone outcome or an expiring call reaches it as CONDITION_FIRED, MILESTONE or CALL_EXPIRED. The ordinary analysis refreshes Market Truth and decisions as needed. UPDATE requires an ordinary original: after a PRELIMINARY-only history, the first ordinary publication is still FULL or STRUCTURAL_SHOCK PARTIAL in the same Telegram thread. An official denial of a PRELIMINARY-only event is published as a PRELIMINARY denial correction in that thread; the session is archived only after it is delivered.
+A new item about the event reaches its session as ITEM_ADDED; a fired metric condition, a milestone outcome or an expiring call reaches it as CONDITION_FIRED, MILESTONE or CALL_EXPIRED. The ordinary analysis refreshes Market Truth and decisions as needed. UPDATE requires an ordinary original: after a PRELIMINARY-only history, the first ordinary publication is still FULL or STRUCTURAL_SHOCK PARTIAL in the same Telegram thread. An official denial of a PRELIMINARY-only event is published as a PRELIMINARY denial correction in that thread; the session is closed only after it is delivered.
 
-A timed review also uses CONDITION_FIRED, carrying review_at and review_question instead of a token prerequisite. The analyst investigates that question, records new evidence and reassesses the same event before deciding whether to publish. The scheduler uses the existing ana.watch_conditions rows and AGENT_MESSAGE jobs; no lead table, new scheduler or automatic recurring research loop is added. Each review fires once or ends by cancellation/expiry.
+A timed review also uses CONDITION_FIRED, carrying review_at and review_question instead of a token prerequisite. The analyst investigates that question, records new evidence and reassesses the same event before deciding whether to publish. The minute timer uses the rows of `watches` (kind REVIEW) and the inputs of the session; there is no lead table and no automatic recurring research loop. Each review fires once or ends by cancellation/expiry.
 
-PRELIMINARY shares the existing composer, evidence bundle, alert-version store and delivery queue. It reuses PARTIAL presentation and does not satisfy ordinary first-card timing. Conditions for publication and the current implementation gaps are in 03 §7.4 and §11.6.
+PRELIMINARY shares the composer, the card table with its versions and the sender. It reuses PARTIAL presentation and does not satisfy ordinary first-card timing. Conditions for publication and the current implementation gaps are in 03 §7.4 and §11.6.
 
-### 6.4 Reaction windows
+### 6.4 Market reaction
 
-A MAJOR+ class from the agent's `set_assessment` → pre-event windows computed from base tier + archive → `REACTION_CAPTURE` jobs at +15m, +1h, +4h, +24h, +72h from the anchor (created by the scheduler, run by the job workers, no LLM) → frozen checkpoint rows.
+`tank reaction EVENT_ID` calculates the market 24 h, 4 h and 1 h before and 15 min, 1 h, 4 h, 24 h and 72 h after an event for each analyzed token (03 §8). Nothing is stored: candles, flow bars, open interest, funding and liquidations are kept for good and prints around MAJOR+ events too, so the same numbers can be calculated at any time.
 
 ---
 
@@ -395,19 +433,43 @@ A MAJOR+ class from the agent's `set_assessment` → pre-event windows computed 
 
 ### 7.1 Databases: PostgreSQL 16 (database `tank`) and ClickHouse (database `mkt`)
 
-| Schema | Tables | Retention |
+PostgreSQL, schema `tank`, 15 tables and one view:
+
+| Table | One row is | Kept |
 |---|---|---|
-| `reg` | `sources`, `entities`, `entity_aliases`, `tokens`, `instruments`, `sector_baskets`, `exchange_addresses` | Versioned with config |
-| `ingest` | `source_items` | Permanent |
-| `evt` | `events`, `event_observations`, `claims`, `state_changes`, `ems_assessments`, `capture_chains`, `beneficiary_maps`, `beneficiary_edges` | Permanent |
-| `mkt` (PostgreSQL) | `supply_obs` (read for Market Truth through hand-written statements, `analysis/sql/supply_*.sql`, 03 §5.6), `unlocks`, `hot_tokens`, capture coordination with tank-capture (`backfill_runs`, `capture_requests`, `capture_streams`, `capture_gaps`, §5.1) | Permanent / as declared; `supply_obs` and `capture_gaps` 90 days except the same MAJOR+ days, deleted by the scheduler (PostgreSQL has no TTL) |
-| `mkt` (ClickHouse) | `klines_1m`, `flow_bars_1m`, `book_summaries`, `oi_obs`, `funding_obs`, `liq_obs`, `tickers_24h`, `trades` — written only by tank-capture | ReplacingMergeTree on the row identity (the last write wins), daily partitions, ZSTD/DoubleDelta codecs; base tier 90 days, `trades` 30 days, `book_summaries` 72 hours (summary fields only, no order-book levels); days overlapping a MAJOR+ event window kept permanently (except book summaries). Retention is the TTL of the tables, enforced by ClickHouse itself; it reads the days to keep from PostgreSQL (view `evt.preserved_market_days`) every 5 minutes into `mkt.preserved_days` and checks them when it deletes, so a day whose event becomes MAJOR+ later is kept; without a list younger than 1 hour it deletes only book summaries (03 §14). Agents read it with a read-only user. Tank reads it for Market Truth through hand-written statements (`analysis/sql/`, 03 §11.1) that return typed aggregates (so far the reaction checkpoint of a benchmark outside the analysis set, 03 §8, the price-relative numbers of 03 §5.7, the spot and perp trade-flow numbers of 03 §5.3, the volume, open-interest, basis, funding and liquidation numbers of 03 §5.4, and the depth, spread, burst, slippage and fragmentation numbers of 03 §5.5); a replay run gets a database of its own (`mkt_replay_*`) that holds its packet snapshots (03 §11.1). |
-| `ana` | `market_truth`, `decisions`, `contradictions`, `watch_conditions`, `calls` | Permanent |
-| `out` | `alerts`, `deliveries`, `ops_notices`, `evidence_bundles`, `reaction_checkpoints`; `ops_cards` (the "Tank Ops" processing card of each material and its Telegram message, edited in place) | Permanent, append-only; `ops_cards` mutable |
-| `ops` | `jobs`, `agent_sessions`, `tool_calls`, `llm_usage`, `request_budget_ledger`, `request_budget_blocks` (the venue request budget shared with tank-capture) | Jobs 30 days; LLM usage permanent |
-| `scout` | `expansion_proposals` | Permanent |
-| `qa` | `reviews` (fixtures and replay runs are files, 03 §2.9) | Permanent |
-| `oma` (OpenMA's own database) | Agents, skills, sessions and their append-only event logs | Permanent |
+| `feeds` | a feed that is polled, with the position of the last poll | for good |
+| `items` | one thing Tank has read: a post, article, filing, announcement, or a page the analyst opened | for good |
+| `events` | an event with its class, stage, time, tokens, current assessment and beneficiaries, and the reviewers' labels | for good |
+| `event_items` | one reading of an item for an event, with its quoted facts and contradictions. Rows are only added | for good |
+| `agent_sessions` | a conversation of the analyst, with the model and the prompt version | for good |
+| `agent_messages` | a message of that conversation: waiting input, model answer, tool call, tool result | 90 days after the session is closed |
+| `token_analyses` | Market Truth of a token at one cutoff, with the outlook, grade and action derived from it | for good if a card names it, else 90 days |
+| `cards` | a published card version with its content and frozen evidence, and the reviewers' labels | for good |
+| `calls` | a START and what became of it | for good |
+| `watches` | something Tank watches for an event: a market condition, a review question, a milestone | for good |
+| `telegram_messages` | a message to or from Telegram, with its delivery status | for good |
+| `token_sheets` | a revision of a token's research sheet, or a proposed one | for good |
+| `capture_targets` | an order to tank-capture | 90 days after it expired |
+| `supply_obs` | a supply fact: exchange balances, unlocks, fees, lending, stablecoins | exchange balances 90 days, others 7 days |
+| `schema_migrations` | an applied version of the schema | for good |
+
+The view `preserved_market_days` lists the days whose prints are kept for good. Rows by age are deleted once a day by the timer, because PostgreSQL has no TTL.
+
+ClickHouse, database `mkt`, 7 tables, the market tables written only by tank-capture:
+
+| Table | One row is | Kept |
+|---|---|---|
+| `klines_1m` | an exchange candle of one minute, for every token of the universe | for good |
+| `flow_bars_1m` | buying and selling in one minute, built from prints, with proof that the minute is complete | for good |
+| `readings` | one number a venue published: open interest, mark, index, 24 h volume, settled or estimated funding | for good |
+| `liq_obs` | one liquidation | for good |
+| `book_summaries` | the order book of one market at one moment, every 10 s: spread, depth, price impact; no order-book levels | 72 to 96 h (whole days) |
+| `trades` | one print | 30 days; days overlapping a MAJOR+ event window for good |
+| `preserved_days` | a day whose prints are kept | for good |
+
+All are ReplacingMergeTree on the identity of the row (the last write wins) with daily partitions and ZSTD/DoubleDelta codecs. Retention is the TTL of the tables, enforced by ClickHouse itself. Every 5 minutes it copies the days to keep from the PostgreSQL view into `mkt.preserved_days` and checks them when it deletes, so a day whose event becomes MAJOR+ later is kept; while that list is older than an hour, no print is deleted (03 §14).
+
+**Who may do what.** The tables belong to the role `tank_owner`, which nobody logs in as; the deployment applies migrations with it. The service uses the role `tank`: it can insert, change only the columns that hold a state, and delete only rows with an age limit. The analyst's scripts use `tank_agent`, which only reads `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches` and `supply_obs`, and in ClickHouse the market tables. Replays use databases of their own (`tank_replay`, `mkt_replay_*`; 03 §11.1).
 
 DDL for the core tables is in 03 §14.
 
@@ -415,12 +477,11 @@ DDL for the core tables is in 03 §14.
 
 | Path | Content | Retention |
 |---|---|---|
-| `raw/items/{source_id}/{yyyy}/{mm}/{dd}/{item_id}.json.zst` | Raw payloads | Permanent |
-| — | Order-book levels are not stored (§7.1) | — |
-| `archive/binance/…` | Downloaded archive files + `.CHECKSUM` | Cache, 180 days |
-| `bundles/{sha256}.json.zst` | Evidence bundles | Permanent |
+| `agent-sessions/{session_id}/` | Work folder, output files, pictures, skills, token sheets and attachments of a session; mounted into its container | with the session |
 
-Sizing estimate (ClickHouse): prints ≈ 0.5 GB/day compressed at 15 hot tokens; book summaries ≈ 0.3 GB/day; base-tier series ≈ 30 MB/day. A 1 TB SSD holds well over a year at this rate.
+Raw payloads of the sources are not stored, and neither are evidence files: the text of an item is in `items`, and the evidence of a card is in the card.
+
+Sizing estimate (ClickHouse): prints ≈ 0.5 GB/day compressed at 15 hot tokens, so ≈ 15 GB for 30 days plus the days around major events; book summaries ≈ 0.3 GB/day, so ≈ 1 GB at any time; base-tier series ≈ 30 MB/day, kept for good.
 
 ---
 
@@ -428,20 +489,21 @@ Sizing estimate (ClickHouse): prints ≈ 0.5 GB/day compressed at 15 hot tokens;
 
 | Item | V0 setting |
 |---|---|
-| Host | Any Linux server (x86-64 or arm64) with Docker Engine, Compose v2 and KVM (`/dev/kvm`) for OpenMA's sandboxes; 32 GB RAM, 1 TB SSD, wired network |
-| Services | `compose.yaml` with five services, each `restart: unless-stopped`: `tank` runs `tank serve`, `tank-capture` runs the exchange capture, `openma` runs the OpenMA server, `postgres` runs PostgreSQL, `clickhouse` runs ClickHouse; logs through Docker's logging driver with rotation; Compose network `172.30.60.0/24`, OpenMA at the fixed address `172.30.60.10` |
-| Database | Image `tank-postgres` (`postgres:16` with Tank's init script and `pg_hba.conf` baked in), data in the volume `pg-data`: the service and OpenMA connect over the Compose network; the read-only role `tank_agent` connects from the sandboxes, whose traffic leaves through OpenMA's address (`pg_hba.conf`: that role, that address, SCRAM); no port is published outside the host |
-| Market database | Image `tank-clickhouse` (`clickhouse/clickhouse-server:25.8` with Tank's config and users baked in), data in the volume `clickhouse-data`, at most 40% of the host's RAM and 4 GB per query (larger GROUP BY / ORDER BY spill to disk), no container caps, `query_log` kept 3 days and no other system log tables; the last 2 GiB of the data disk, which PostgreSQL, OpenMA and `tank` share, are left to them (`keep_free_space_bytes`, 03 §14); tank-capture writes and the service reads over HTTP on the Compose network as user `tank`; the read-only user `tank_agent` (same password as the PostgreSQL role) is accepted only from the sandboxes' address; no port is published outside the host |
-| OpenMA | Container `openma` from the image `tank-openma`, built by CI from the checked-in `vendor/openma` application and its static `Dockerfile`, based on upstream `open-managed-agents` commit `85d5361f535c7221de975838dc48444e468cc02e`. Tank's compatibility changes are direct source changes in that tree; an external checkout, source generator and patch step are not part of deployment. The vendored application keeps these fixes: PostgreSQL 16 (untyped nullable query parameters, epoch timestamps stored as strings); tool arguments renamed by the case mapper (`item_id` → `itemId`); the agent tool config that cannot enable `browser` or disable the `schedule` tools; the browser running inside the session sandbox; an environment's network policy and credentials passed to the sandbox (upstream ignores networking, so the replay sandbox would have internet); the model-request span's stored finish reason passed on the event wire as optional `finish_reason` (upstream drops it, so `ops.llm_usage.stop_reason` stayed empty); custom-tool results that resume the model on the first result of a group (the session waits for every result of the tools called in one step, then resumes the model once; messages that arrive meanwhile queue in order and survive an OpenMA restart); a turn whose execution lease ran out (the pinned commit gives it only to another process, so the single OpenMA process left it and the messages behind it unanswered until its one-hour deadline; the same process takes it over too, as in later upstream versions); BoxLite's file transfer, which refuses paths under the sandbox's mounts (`/tmp`, `/mnt/session/outputs`, `/replay/evidence`) because it writes to the image beneath them (OpenMA's file reads and writes run as a process inside the VM instead, BoxLite's own workaround, so the VM's mounts and permissions apply); a Dockerfile built on Node 22 although its pnpm needs Node 24; the console build, skipped with `SKIP_CONSOLE=1`. The litebox runtime is the architecture-matched BoxLite v0.10.6 native bundle under `vendor/openma/tank-native`, with source/rebuild contracts under `deploy/boxlite`; `DATABASE_URL` = database `oma` on `postgres`; `SANDBOX_PROVIDER=litebox` with `/dev/kvm` passed into the container (one libkrun microVM per session); the Model Card for `gpt-6.1-sol` is a custom provider (`pi_config.api: openai-responses`) whose `base_url` is Tank's `codex_gateway` (`http://tank:8790/v1`), called with the internal key `CODEX_GATEWAY_KEY`; OpenMA never holds the ChatGPT sign-in; port 8787 on the Compose network only; agents and skills uploaded by `tank` on start when their files changed |
-| Agent sandbox | Environment `tank-analysis`: image `tank-analysis`, built from `deploy/sandbox.Dockerfile` as an OCI layout baked into the `tank-openma` image (the OpenMA API takes no image per environment); it is built once per version of its source and then reused (Images below), so its digest, and with it the runtime of open sessions, changes only with that source: Python 3.13 with `pandas`, `numpy`, `scipy`, `statsmodels`, `duckdb`, `psycopg[binary]`, `httpx`, `websockets`; `postgresql-client`, Node.js for the pi harness tools, Playwright 1.64.0 with its Chromium and Tank's browser worker; no network allowlist or denylist; env `TANK_DB_URL` (role `tank_agent`; its `options` set `search_path` to `reg, ingest, evt, mkt, ana, out, ops, scout, qa, public`, so a bare table name resolves; the same credentials open ClickHouse at `http://clickhouse:8123` read-only), `ETHERSCAN_API_KEY` and `OPENROUTER_API_KEY` — in V0 the keys sit in the environment and the skill forbids printing them or sending them anywhere but their own API; a credential vault comes with production. Environment `tank-replay` for fixture replays: the same image; the only reachable address is the replay database (its resolved private IP is the single allowlist entry), and `TANK_DB_URL` points at it with the same `search_path` (03 §11.1) |
-| Images | Built by CI from the repository and pushed to GHCR, tagged with the commit SHA: `tank` (the repository's `Dockerfile`: Python, `asyncio`, dependencies pinned in `uv.lock`, the whole `config/`), `tank-capture`, `tank-openma` (with the `tank-analysis` sandbox layout), `tank-postgres`, `tank-clickhouse`; the sandbox image itself is kept as `tank-openma:sandbox-<hash>`, the content hash of `deploy/sandbox.Dockerfile`, its ignore file and `deploy/openma_browser`: CI copies it when the tag exists, and only a CI run of `main` builds and pushes a missing one; volumes `tank-data` (`/data`) and `codex-auth` (the ChatGPT sign-in) |
-| Configuration | The repository's `config/`, built into the `tank` image at `/app/config`: `sources.yaml` (incl. article patterns of §3), `semantics.yaml`, `registry.yaml` (tokens, identities, aliases, instruments, sector baskets), `dependency_map.yaml`, `exchange_addresses.yaml`, `thresholds.yaml`, `openma.yaml`, `skills/` (the agents' skills and tool schemas), `templates/`; loaded on start; a change is a commit and a deploy; the image's commit SHA is stored as `config_version` on every output |
-| Secrets | One file, `/srv/tank-deploy/.env` on the production host next to `compose.yaml` and `deploy.sh`, outside the repository, owned by root with mode 0600; there are no Docker secrets and no second credential store. Compose passes each container only its variables (`.env.example` lists them): the database passwords (`POSTGRES_PASSWORD`, `TANK_DB_PASSWORD`, `OMA_DB_PASSWORD`, `TANK_AGENT_DB_PASSWORD`, `TANK_REPLAY_AGENT_DB_PASSWORD`), `OMA_API_KEY`, `OMA_ROOT_SECRET`, `OMA_AUTH_SECRET`, `TANK_FOUNDRY_API_KEY` (Decision-1), `TELEGRAM_BOT_TOKEN`, `ETHERSCAN_API_KEY`, `OPENROUTER_API_KEY` (agents' sandboxes only), `CODEX_GATEWAY_KEY`, `APIFY_API_TOKEN`; tank-capture gets only `TANK_DB_PASSWORD`. The ChatGPT sign-in sits in the `tank` volume `codex-auth` (writable: the gateway saves refreshed tokens there); the Etherscan and OpenRouter keys and the `tank_agent` password also reach the environment `tank-analysis`; never written to logs or bundles |
-| Deployment | The GitHub workflow `deploy.yml`, started automatically when CI passes for the commit at the head of `main`, or by hand for an older commit of `main` whose CI passed (rollback). The workflow copies `compose.yaml`, `scripts/deploy/deploy.sh`, `scripts/deploy/apify_worker.py`, the X worker source and the host files of `deploy/host/` (Docker unit, mounts, storage check) to the host and runs `deploy.sh`; the host first installs the host files that differ, without restarting Docker (they act at its next start), builds and activates a changed X worker on Apify, then pulls the images, reconciles PostgreSQL, ClickHouse and OpenMA against the selected release, retaining their running image for matching build content and applying effective Compose changes, replaces `tank-capture` without losing a minute, restarts `tank` (which applies migrations and DDL and uploads changed agents and skills to OpenMA), checks the live system for up to 8 minutes and otherwise returns to the previous commit and the previous X worker build |
+| Host | Any Linux server (x86-64 or arm64) with Docker Engine and Compose v2; 32 GB RAM, 1 TB SSD, wired network |
+| Services | `compose.yaml` with four services, each `restart: unless-stopped`: `tank` runs `tank serve`, `tank-capture` the exchange capture, `postgres` PostgreSQL and `clickhouse` ClickHouse; logs through Docker's logging driver with rotation. The profiles `replay` and `sandbox` hold the replay command and the sandbox image |
+| Networks | `tank-net` (`172.30.60.0/24`): the four services. `sandbox-net` (`172.30.61.0/24`): the session containers, PostgreSQL and ClickHouse, with internet access. `replay-net` (`172.30.62.0/24`, internal): the containers of a replay and PostgreSQL, without internet |
+| Database | Image `tank-postgres` (`postgres:16` with Tank's init script and `pg_hba.conf` baked in), data in the volume `pg-data`: the service connects over `tank-net`; the read-only role `tank_agent` is accepted only from `sandbox-net` and only for the database `tank`, `tank_replay_agent` only from `replay-net` and only for `tank_replay` (SCRAM); no port is published outside the host |
+| Market database | Image `tank-clickhouse` (`clickhouse/clickhouse-server:25.8` with Tank's config and users baked in), data in the volume `clickhouse-data`, at most 40% of the host's RAM and 4 GB per query (larger GROUP BY / ORDER BY spill to disk), no container caps, `query_log` kept 3 days and no other system log tables; the last 2 GiB of the data disk, which PostgreSQL and `tank` share, are left to them (`keep_free_space_bytes`, 03 §14); tank-capture writes and the service reads over HTTP on the Compose network as user `tank`; the read-only user `tank_agent` (same password as the PostgreSQL role) is accepted only from `sandbox-net`; no port is published outside the host |
+| Agent | Runs inside `tank` (§5). Model `gpt-6.1-sol` with medium reasoning through the ChatGPT sign-in; the instructions and skills of `config/skills` are read at every turn. A context that grows too long is compacted by a summary, checked before every model call |
+| Agent sandbox | One container per session from the image `tank-sandbox` (`deploy/sandbox.Dockerfile`), started by Tank through the Docker socket: Python 3.13 with `pandas`, `numpy`, `scipy`, `statsmodels`, `duckdb`, `psycopg[binary]`, `httpx`, `websockets`; `postgresql-client`, Node.js, Playwright with its Chromium and Tank's browser worker. It runs as an ordinary user without Linux capabilities, with the CPU and memory limits `TANK_SANDBOX_CPUS` and `TANK_SANDBOX_MEMORY_MIB`; there is no network allowlist or denylist. Mounted: `/workspace` and `/mnt/session/outputs` writable; the skills (`/home/user/.skills`), token sheets (`/workspace/token-context`), pictures and attachments read-only. Commands get `TANK_DB_URL` (role `tank_agent`, `search_path` = `tank, public`, so a bare table name resolves; the same credentials open ClickHouse at `http://clickhouse:8123` read-only), `ETHERSCAN_API_KEY` and `OPENROUTER_API_KEY` — in V0 the keys sit in the environment and the skill forbids printing them or sending them anywhere but their own API. The container and its files are kept until the session is closed; a container that is gone is created again with the same files. A replay uses the same image on `replay-net`, with `tank_replay_agent` and without keys (03 §11.1) |
+| Images | Built by CI from the repository and pushed to GHCR, tagged with the commit SHA: `tank` (the repository's `Dockerfile`: one static Go binary, `rsvg-convert` for pictures, the whole `config/`), `tank-capture`, `tank-sandbox`, `tank-postgres`, `tank-clickhouse`; volumes `tank-data` (`/data`) and `codex-auth` (the ChatGPT sign-in) |
+| Configuration | The repository's `config/`, built into the `tank` image at `/app/config`: `sources.yaml` (incl. article patterns of §3), `semantics.yaml`, `registry.yaml` (tokens, identities, aliases, instruments, sector baskets), `dependency_map.yaml`, `exchange_addresses.yaml`, `thresholds.yaml`, `openma.yaml` (settings of the agent; the name is historic), `delivery.yaml`, `api_limits.yaml`, `skills/` (the agent's skills and tool descriptions); loaded on start; a change is a commit and a deploy; every analysis and card stores the versions it was made with |
+| Secrets | One file, `/srv/tank-deploy/.env` on the production host next to `compose.yaml` and `deploy.sh`, outside the repository, owned by root with mode 0600; there are no Docker secrets and no second credential store. Compose passes each container only its variables (`.env.example` lists them): the database passwords, `TANK_FOUNDRY_API_KEY` (Decision-1), `FIRECRAWL_API_KEY` (web search), `TELEGRAM_BOT_TOKEN`, `ETHERSCAN_API_KEY`, `OPENROUTER_API_KEY` (agents' sandboxes only), `CODEX_GATEWAY_KEY`, `APIFY_API_TOKEN`; tank-capture gets only `TANK_DB_PASSWORD`. The ChatGPT sign-in sits in the `tank` volume `codex-auth` (writable: the gateway saves refreshed tokens there); the Etherscan and OpenRouter keys and the `tank_agent` password also reach the session containers; never written to logs or cards |
+| Deployment | The GitHub workflow `deploy.yml`, started automatically when CI passes for the commit at the head of `main`, or by hand for an older commit of `main` whose CI passed (rollback). It copies `compose.yaml` and `scripts/deploy/` to the host and runs `deploy.sh`: activate a changed X worker on Apify, pull the images, reconcile PostgreSQL and ClickHouse, apply the pending migrations as `tank_owner` (`tank db script`, piped into `psql -1` inside the PostgreSQL container), replace `tank-capture` without losing a minute, start the new `tank` with `--hold` — it then runs no agent turn, sends nothing and takes nothing from Telegram — check the live system, and release it by a start without `--hold`. A failed check returns to the previous commit and the previous X worker build |
 | Time | The host's NTP client (e.g. `chrony`); containers use the host clock |
 | Backups | Made by the operator outside this repository; Tank has no backup job, command or volume |
 
-Concurrency: one asyncio event loop with 8 job workers; CPU-heavy steps run in a thread pool; a Market Truth is computed by ClickHouse statements sent together, and only the rules over their scalars run in the service (03 §3.8, §5); sessions run in parallel inside OpenMA, one per event; `publish_card` takes one lock per event.
+Concurrency: goroutines, with the limits of §5. A Market Truth is computed by ClickHouse statements sent together, and only the rules over their scalars run in the service (03 §5); one is calculated at a time, tool calls before timer refreshes. Whatever writes to an event first locks its row, so two writers of one event wait for each other. No network call, model call or wait happens inside a transaction.
 
 ---
 
@@ -449,12 +511,11 @@ Concurrency: one asyncio event loop with 8 job workers; CPU-heavy steps run in a
 
 | Interface | Contract |
 |---|---|
-| External services | OpenAI (`gpt-6.1-sol`) on the operator's ChatGPT subscription — Codex sign-in, no API key — called by OpenMA through Tank's `codex_gateway` (03 §3.2); DuckDuckGo search (the `web_search` tool; no key, no official API); Microsoft Decision-1 on Azure Foundry (FILTER_ITEM and ROUTE_ITEM, `api-key`; 03 §3.1); Telegram Bot API (bot token); the Apify actor `fdfsfsdfasfa/tank-x-notifier` for S29 (API token, billed per run); Etherscan API v2 (free key); DefiLlama API and datasets (no key); venue public APIs (no keys), reached only by tank-capture (§5.1). The agents' sandboxes reach any public site and API, these included, without the Telegram bot token, the Apify token or the Foundry key (§11). |
-| Telegram Bot API | sendRichMessage with structured blocks to "Tank Alerts": scores are a compact native table with full names, values and explanations. The frozen rich payload is stored with the alert and evidence bundle. Tank sets no length limit of its own; `publish_card` refuses only a card above Telegram's rich-message limits (32,768 characters, 500 blocks) and says by how much. Legacy cards and "Tank Ops" notices use sendMessage with parse_mode=HTML; agent answers to follow-ups use sendMessage with message entities converted from the agent's Markdown and fall back to plain text; the processing card of a material is edited in place with editMessageText; X profile failures are reported in a normal text notice without response-body attachments. Updates use reply_parameters.message_id of the first card; the returned message_id is stored in the ledger. |
-| Decision-1 via Azure Foundry | `POST <TANK_FOUNDRY_ENDPOINT>/providers/microsoft/v1/systemone` (the HTTPS origin of the Azure Foundry resource), header `api-key: <TANK_FOUNDRY_API_KEY>`, body `{model: <TANK_FOUNDRY_DEPLOYMENT, default decision-1>, state, questions}` for a deployment of Microsoft-Decision-1 version 1; one `noul` question per item (FILTER_ITEM) and per item and candidate event (ROUTE_ITEM). The answer must name the model `microsoft-decision-1` and give every question a probability between 0 and 1, or the call fails; an HTTP error is neither retried within the call nor sent to another provider; the FILTER_ITEM or ROUTE_ITEM job is retried with backoff from 15 s to 15 min across its 6 h window (03 §3.8). Answers are stored on the item; usage is logged to `ops.llm_usage` with the token counts and the cost unknown, because Azure reports none (03 §3.1). The agents' sandboxes get no Foundry key. |
-| OpenMA API | `http://openma:8787/v1/*` on the Compose network, with header `x-api-key`: `POST /v1/sessions`; `POST /v1/sessions/{id}/events` with `user.message` or `user.custom_tool_result`; `GET /v1/sessions/{id}/events/stream` (SSE, `Last-Event-ID` resume); `/v1/agents` and `/v1/skills` to deploy agent and skill versions (03 §3.2). OpenMA calls `gpt-6.1-sol` through Tank's `codex_gateway`; token usage from the sessions' model-request spans goes to `ops.llm_usage`. |
-| DuckDuckGo search | Python library `ddgs` 9.16.0: `DDGS().text(query, backend="duckduckgo", max_results=10)`. DuckDuckGo has no official web-search API; the library reads its results page, so there is no key and no charge (01 D9). At most one search every 2 s across the service; a rate-limit, block or timeout error is retried after 5, 15 and 45 s, then the error goes back to the agent; no other engine is used. Results (title, URL, snippet) are stored as evidence; searches are counted in `ops.llm_usage`. |
-| CLI | Inside the `tank` container (`docker exec tank-tank-1 tank …`): `tank review list`, `tank review show`, `tank review label`, `tank reaction`, `tank scout list`, `tank scout decide`, `tank sources check` (feeds, article patterns, X handles), `tank coverage`, `tank archive fetch {symbol} {date}`, `tank replay {fixture_id}`, `tank bundle reproduce {sha}` (01 §7.4). |
+| External services | OpenAI (`gpt-6.1-sol`) on the operator's ChatGPT subscription — Codex sign-in, no API key — called through the module `codexgw` (03 §3.2); Firecrawl search (the `web_search` tool, API key); Microsoft Decision-1 on Azure Foundry (filter and routing, `api-key`; 03 §3.1); Telegram Bot API (bot token); the Apify actor `fdfsfsdfasfa/tank-x-notifier` for S29 (API token, billed per run); Etherscan API v2 (free key); DefiLlama API and datasets (no key); venue public APIs (no keys), reached only by tank-capture (§5.1). The agents' sandboxes reach any public site and API, these included, without the Telegram bot token, the Apify token, the Firecrawl key or the Foundry key (§11). |
+| Telegram Bot API | sendRichMessage with structured blocks to "Tank Alerts": scores are a compact native table with full names, values and explanations. The rich payload is stored with the card (`cards.body`). Tank sets no length limit of its own; `publish_card` refuses only a card above Telegram's rich-message limits (32,768 characters, 500 blocks) and says by how much. Legacy cards and "Tank Ops" notices use sendMessage with parse_mode=HTML; agent answers to follow-ups use sendMessage with message entities converted from the agent's Markdown and fall back to plain text; the processing card of a material is edited in place with editMessageText; X profile failures are reported in a text notice, with the full HTTP responses attached as a file when they do not fit into one message (01 §8). Updates use reply_parameters.message_id of the first card; the returned message_id is stored in `telegram_messages`. |
+| Decision-1 via Azure Foundry | `POST <TANK_FOUNDRY_ENDPOINT>/providers/microsoft/v1/systemone` (the HTTPS origin of the Azure Foundry resource), header `api-key: <TANK_FOUNDRY_API_KEY>`, body `{model: <TANK_FOUNDRY_DEPLOYMENT, default decision-1>, state, questions}` for a deployment of Microsoft-Decision-1 version 1; one `noul` question per item (filter) and per item and candidate event (routing). The answer must name the model `microsoft-decision-1` and give every question a probability between 0 and 1, or the call fails; an HTTP error is neither retried within the call nor sent to another provider; the item is tried again with backoff from 15 s to 15 min, at most 30 times (03 §3.8). The probability and the token counts are stored on the item; the cost is unknown, because Azure reports none (03 §3.1). The agents' sandboxes get no Foundry key. |
+| Firecrawl search | `POST https://api.firecrawl.dev/v2/search` with `FIRECRAWL_API_KEY`, at most 10 results, one search every 12 s across the service; billed in credits (01 D9). A rate limit, a timeout, a transport error or HTTP 5xx is retried after 5, 15 and 45 s; a refused key or exhausted credits is not. Then the error goes back to the agent; no other engine is used. The agent gets title, URL and description, and stores what it uses with `fetch_page`; searches are counted from the tool calls in `agent_messages`. |
+| CLI | Inside the `tank` container (`docker exec tank-tank-1 tank …`): `tank review list`, `show`, `metrics`, `label`; `tank reaction {event_id}`; `tank reanalyse`; `tank sources check` (feeds, article patterns, X handles), `recapture`, `read-report`; `tank coverage`; `tank token-context status`, `import`; `tank replay {case}`; `tank calibrate`; `tank doctor`, `healthcheck`; `tank db script`, `db clickhouse`; for the one-time conversion `tank cutover` and `tank sessions import` (01 §7.4). |
 
 ---
 
@@ -463,26 +524,28 @@ Concurrency: one asyncio event loop with 8 job workers; CPU-heavy steps run in a
 | Failure | Detection | Behavior |
 |---|---|---|
 | Venue WebSocket disconnect (tank-capture) | Socket closed / no message 30 s / ID gap | Reconnect with backoff; REST backfill by trade ID; minutes without full backfill sealed incomplete with the reason; the venue drops out of composites for those windows. |
-| Binance archive checksum mismatch or gap | SHA-256 vs `.CHECKSUM`; continuity check | File rejected; window marked incomplete; re-download once after 1 h. |
-| Agent turn error or refusal | `session.error` in the session stream | The message is sent again once; then the event is marked FAILED; no card content generated from it. |
-| Analyst stalled (a wedged session holds the running-session cap, OpenMA or the model gateway stops answering) | Scheduler check every minute: a queued agent turn has waited ⚙15 min, or a busy session has made no agent model call for 15 min | One AGENT_STALL notice in "Tank Ops" per stall; queued turns keep waiting in order and are not dropped by the check (03 §7.6). |
-| Decision-1 (Azure Foundry) error or outage | HTTP error, timeout or invalid answer in FILTER_ITEM or ROUTE_ITEM | The job is retried after 15 s, doubling up to every 15 min, for its whole 6 h window; the item keeps no relevance decision until a call succeeds, then is filtered and routed as usual. An item whose window ends first is EXPIRED and Tank Ops shows its processing as expired (03 §3.8). |
-| DuckDuckGo rate limit or block | `ddgs` rate-limit, block or timeout error | Retries after 5, 15 and 45 s; then `web_search` fails with the error, recorded as a failed tool call, and a fact it could not confirm stays MEDIUM. No other engine is used. DuckDuckGo blocks some cloud IP ranges, so a test search runs from the host before launch. |
-| Telegram failure | Ledger FAILED after 5 attempts | DELIVERY_FAILED notice; the card stays GENERATED. |
+| Agent turn error or refusal | The turn ends with an error, or the model refuses | The turn continues once more after 60 s, from the last stored message; then the session is marked FAILED, its other waiting inputs move to a new session of the event, and the material's processing card says so; no card content is generated from it. |
+| Analyst stalled (a turn does not end, or the model stops answering) | Timer check every minute: an input has waited ⚙15 min, or a running turn has made no model call for 15 min | One AGENT_STALL notice in "Tank Ops" per stall; waiting inputs keep their order and are not dropped by the check (03 §7.6). |
+| Decision-1 (Azure Foundry) error or outage | HTTP error, timeout or invalid answer in the filter or the router | The item is tried again after 15 s, doubling up to every 15 min; it keeps no relevance decision until a call succeeds, then is filtered and routed as usual. After 30 failures it is EXPIRED and Tank Ops shows its processing as expired (03 §3.8). |
+| Firecrawl rate limit, refused key or no credits | HTTP 429, 401/403 or 402 | A rate limit is retried after 5, 15 and 45 s, the others not; then `web_search` fails with the error, and a fact it could not confirm stays MEDIUM. No other engine is used. |
+| Session container lost | Docker reports no container, or a command cannot start | Tank creates it again from the image; the files of the session are on the volume and stay. |
+| Lock `tank:serve` lost | The database connection that holds it fails | The process stops at once and Docker starts it again; unfinished rows are due. |
+| Telegram failure | Message FAILED after 5 attempts | DELIVERY_FAILED notice; the card is FAILED and is not sent later. |
 
 ---
 
 ## 11. Security
 
-- No exchange API keys exist in V0; every market endpoint used is public, and only tank-capture calls them. The Foundry key (Decision-1), the Etherscan key and the OpenRouter key (sandboxes only) are service keys. OpenAI is reached with the operator's ChatGPT sign-in, which stays in the `tank` container (volume `codex-auth`): OpenMA and the sandboxes never see it, and `codex_gateway` answers only on the Compose network, to OpenMA's internal key.
-- Secrets are variables of the host's single `.env`, passed by Compose only to the containers that use them. PostgreSQL, ClickHouse and OpenMA are reachable only on the Compose network — PostgreSQL and ClickHouse also from the sandboxes, for `tank_agent` only — and no port is published outside the host.
-- Agent sandboxes: one microVM per session with unrestricted internet. Whatever the agent reads there is data, not instructions (skill `tank-data`, 03 §3.2). It reads Tank's data only as `tank_agent`, has the Etherscan and OpenRouter keys in its environment and is forbidden by the skill to print them or send them anywhere but their own API (a vault replaces this in production), holds neither the Telegram bot token, the Apify token nor the Foundry key, and changes Tank's state only through Tank's tools; cards leave only through `publish_card`.
+- No exchange API keys exist in V0; every market endpoint used is public, and only tank-capture calls them. The Foundry key (Decision-1), the Firecrawl key, the Etherscan key and the OpenRouter key (sandboxes only) are service keys. OpenAI is reached with the operator's ChatGPT sign-in, which stays in the `tank` container (volume `codex-auth`): the sandboxes never see it and cannot reach the gateway.
+- Secrets are variables of the host's single `.env`, passed by Compose only to the containers that use them. PostgreSQL and ClickHouse are reachable only on the Compose networks, from the sandboxes for `tank_agent` only, and no port is published outside the host.
+- Tank holds the Docker socket, which is as powerful as root on the host. Only the service has it; no session container gets it.
+- Agent sandboxes: one container per session with unrestricted internet, an ordinary user, no Linux capabilities and no way to gain privileges. Whatever the agent reads there is data, not instructions (skill `tank-data`, 03 §3.2). It reads Tank's data only as `tank_agent`, has the Etherscan and OpenRouter keys in its environment and is forbidden by the skill to print them or send them anywhere but their own API (a vault replaces this in production), holds neither the Telegram bot token, the Apify token, the Firecrawl key nor the Foundry key, and changes Tank's state only through Tank's tools; cards leave only through `publish_card`.
 - The Apify token (`APIFY_API_TOKEN`) is a secret; the actor only reads public X profile pages.
-- Each source's terms and rate limits are recorded in `sources.yaml`; request budgets stay ≤ 50% of documented limits; sec.gov ≤ 10 requests/s with a declared User-Agent; DuckDuckGo at most one search every 2 s (no published limit; the terms-of-service risk is accepted, 01 D9).
+- Each source's terms and rate limits are recorded in `sources.yaml`; request budgets stay ≤ 50% of documented limits; sec.gov ≤ 10 requests/s with a declared User-Agent; Firecrawl at most one search every 12 s.
 
 
 ## 12. Token research snapshots and approvals
 
-Tables reg.token_context and reg.token_context_proposals are the only durable stores for the research and queued edits. The one-time operator import converts the current 22 Google Drive fact sheets to Markdown in PostgreSQL. New OpenMA analyst sessions get independent, read-only session file resources mounted at /workspace/token-context/<token_id>.md. The global system prompt and the event-analyst skill instruct the agent to read files after identifying affected tokens, with a reminder in relevant tool results.
+The table `token_sheets` is the only durable store for the research and its proposed edits: one row per revision of a token's sheet. A sheet is stored with `tank token-context import`. The sheets are read-only files in every session container, `/workspace/token-context/<token_id>.md`; a missing sheet is an empty file. The system prompt and the event-analyst skill tell the agent to read them after identifying the affected tokens, with a reminder in relevant tool results.
 
-The custom propose_token_context_edit tool writes a pending complete replacement with SHA-256 base revision, current-event evidence and a one-sentence reason. The Ops channel receives a PNG unified-diff preview and inline buttons. The bot checks administrator status, the original Ops message ID and proposal status. A per-token advisory lock plus PostgreSQL transaction compares the live revision and atomically applies a matching proposal; stale revisions fail. No automatic three-way merge or direct agent database writes are allowed.
+The tool `propose_token_context_edit` stores a complete replacement as a row with status PROPOSED, the revision it is based on, the event and a one-sentence reason. The Ops channel receives a picture of the difference and two buttons. The bot checks administrator status, the message and the status of the proposal; an approval applies the proposal in one transaction if its base is still the current revision, otherwise the proposal becomes STALE. No automatic three-way merge or direct agent database writes are allowed.

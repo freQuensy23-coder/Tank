@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/books"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 type Mark struct {
@@ -136,7 +136,7 @@ func Process(sink Sink, mem *Member, raw any) error {
 				if err != nil {
 					return err
 				}
-				return sink.Funding(inst, map[string]any{"lastFundingRate": r, "time": e}, "CURRENT_ESTIMATE", inst.FundingIntervalH)
+				return sink.Funding(inst, map[string]any{"lastFundingRate": r, "time": e, "nextFundingTime": dm["T"]}, "CURRENT_ESTIMATE", inst.FundingIntervalH)
 			}
 		}
 		return nil

@@ -2,11 +2,12 @@
 FROM --platform=$BUILDPLATFORM golang:1.25-bookworm AS build
 WORKDIR /src
 ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly
-COPY capture/go.mod capture/go.sum ./
+COPY go.mod go.sum ./
 RUN --mount=type=cache,id=tank-capture-go-mod,target=/go/pkg/mod \
     go mod download
-COPY capture/cmd/ ./cmd/
-COPY capture/internal/ ./internal/
+COPY internal/ ./internal/
+COPY capture/cmd/ ./capture/cmd/
+COPY capture/internal/ ./capture/internal/
 ARG TARGETOS
 ARG TARGETARCH
 ARG GIT_SHA=dev
@@ -14,7 +15,7 @@ RUN --mount=type=cache,id=tank-capture-go-mod,target=/go/pkg/mod \
     --mount=type=cache,id=tank-capture-go-build-${TARGETOS}-${TARGETARCH},target=/root/.cache/go-build \
     GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
     -ldflags "-s -w -X github.com/freQuensy23-coder/Tank/capture/internal/config.Build=${GIT_SHA}" \
-    -o /out/tank-capture ./cmd/tank-capture
+    -o /out/tank-capture ./capture/cmd/tank-capture
 COPY config/ /out/config/
 
 FROM gcr.io/distroless/static-debian12:nonroot

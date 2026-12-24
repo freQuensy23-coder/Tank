@@ -11,5 +11,5 @@
   "required": [
     "query"
   ],
-  "description": "Search public web text using pinned ddgs with DuckDuckGo only. Requests are spaced by at least 2 seconds; rate-limit, block and timeout failures retry after 5,15,45 seconds, then return an explicit error without another search engine. Returns up to 10 titles, URLs and snippets stored as evidence. Search snippets are discovery data; fetch the source page before using a factual quote."
+  "description": "Search the public web with Firecrawl. Requests are spaced by at least 12 seconds; rate limits, timeouts and server errors are retried after 5, 15 and 45 seconds, then the search returns an explicit error; no other search engine is tried. Returns up to 10 titles, URLs and descriptions stored as evidence. Search results are discovery data; fetch the source page before using a factual quote."
 }

@@ -1,0 +1,141 @@
+{
+ "version": "baseline-2.3",
+ "sources": [
+  {
+   "source_id": "S01",
+   "name": "SEC"
+  },
+  {
+   "source_id": "S02",
+   "name": "SEC EDGAR"
+  },
+  {
+   "source_id": "S03",
+   "name": "Federal Register"
+  },
+  {
+   "source_id": "S04",
+   "name": "CFTC"
+  },
+  {
+   "source_id": "S05",
+   "name": "Federal Reserve"
+  },
+  {
+   "source_id": "S06",
+   "name": "OCC"
+  },
+  {
+   "source_id": "S07",
+   "name": "US Treasury + OFAC"
+  },
+  {
+   "source_id": "S08",
+   "name": "DTCC"
+  },
+  {
+   "source_id": "S09",
+   "name": "Binance"
+  },
+  {
+   "source_id": "S10",
+   "name": "OKX"
+  },
+  {
+   "source_id": "S11",
+   "name": "Bybit"
+  },
+  {
+   "source_id": "S12",
+   "name": "Kraken"
+  },
+  {
+   "source_id": "S13",
+   "name": "Robinhood"
+  },
+  {
+   "source_id": "S14",
+   "name": "Venue instrument lists"
+  },
+  {
+   "source_id": "S15",
+   "name": "Uniswap"
+  },
+  {
+   "source_id": "S16",
+   "name": "Ondo Finance"
+  },
+  {
+   "source_id": "S17",
+   "name": "LayerZero"
+  },
+  {
+   "source_id": "S18",
+   "name": "BlackRock"
+  },
+  {
+   "source_id": "S19",
+   "name": "Franklin Templeton"
+  },
+  {
+   "source_id": "S20",
+   "name": "Circle"
+  },
+  {
+   "source_id": "S21",
+   "name": "Tether"
+  },
+  {
+   "source_id": "S22",
+   "name": "Paxos"
+  },
+  {
+   "source_id": "S23",
+   "name": "Governance forums"
+  },
+  {
+   "source_id": "S24",
+   "name": "Snapshot"
+  },
+  {
+   "source_id": "S25",
+   "name": "GitHub"
+  },
+  {
+   "source_id": "S26",
+   "name": "BNY"
+  },
+  {
+   "source_id": "S27",
+   "name": "The Clearing House"
+  },
+  {
+   "source_id": "S28",
+   "name": "Anchorage Digital"
+  },
+  {
+   "source_id": "S29",
+   "name": "X"
+  },
+  {
+   "source_id": "S30",
+   "name": "BBC News"
+  },
+  {
+   "source_id": "S31",
+   "name": "Bloomberg"
+  },
+  {
+   "source_id": "S32",
+   "name": "Reuters"
+  },
+  {
+   "source_id": "S33",
+   "name": "CoinDesk"
+  },
+  {
+   "source_id": "S34",
+   "name": "The Block"
+  }
+ ]
+}

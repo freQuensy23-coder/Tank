@@ -1,74 +1,68 @@
 # Tank V0 — Major Event Hunter
 
-The main branch contains the specifications and production code together. CI builds images from main; the Deploy workflow deploys each merged commit after its CI passes.
+The main branch contains the specifications and the production code together. CI builds images from `main`; the Deploy workflow deploys each merged commit after its CI passes.
 
-Tank collects public information and market data, maintains one OpenMA analysis session per event, computes market assessments and long-position guidance in Python, and delivers evidence-backed decision cards to Telegram. It has no exchange trading credentials or order execution path. The deployment runs five Docker Compose services on one Linux host: Tank, tank-capture (the Go exchange capture), ClickHouse (exchange market history), PostgreSQL 16 and OpenMA. Tank's internal Codex gateway connects OpenMA to the operator's ChatGPT subscription; there are no local token or spending caps.
+Tank collects public information and market data, keeps one agent session per event, calculates market assessments and long-position guidance, and delivers evidence-backed decision cards to Telegram. It has no exchange trading credentials and no way to place an order.
 
-Tank filtering and event routing use Microsoft-Decision-1 version 1 through Azure Foundry, as requested on 2026-10-25. The service posts typed `state`/`questions` to the resource's `/providers/microsoft/v1/systemone` endpoint with `api-key` authentication and deployment name `decision-1`. Analyst/scout models continue through the Codex subscription gateway. See [Foundry setup](docs/FOUNDRY_DECISION.md). Current acceptance evidence is tracked in [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+It is one Go program, `tank serve`, with the exchange client `tank-capture` beside it, PostgreSQL 16 and ClickHouse. The agent runs inside Tank on the Eino ADK and uses `gpt-6.1-sol` through the operator's ChatGPT subscription. Each session has a Docker container of its own for scripts, files and a browser. There are no local token or spending caps.
+
+Filtering and event routing use Microsoft-Decision-1 version 1 through Azure Foundry ([setup](docs/FOUNDRY_DECISION.md)). Web search uses Firecrawl ([SEARCH.md](docs/SEARCH.md)).
+
+| Read | For |
+|---|---|
+| [01 PRD](01_Tank_V0_PRD.md) | What Tank does and what it must never do |
+| [02 HLD](02_Tank_V0_HLD.md) | Sources, architecture, loops, retention |
+| [03 Technical Design](03_Tank_V0_Technical_Design.md) | Data, rules and formulas |
+| [Operations](docs/OPERATIONS.md) | Deployment, checks, recovery, operator commands |
+| [Sources and X accounts](Tank_V0_Sources_Links.md) | Every source with its link |
+| Diagrams | [product](diagrams/tank_v0_product_view.svg), [technical](diagrams/tank_v0_technical_view.svg), [PostgreSQL](diagrams/tank_postgres_schema.svg), [ClickHouse](diagrams/tank_clickhouse_schema.svg) |
+| [Status](docs/IMPLEMENTATION_STATUS.md) | What is accepted and what is not |
 
 ## Development and tests
 
 ```sh
-uv sync --python 3.13.13 --frozen --extra dev
-uv run tank --help
-uv run tank doctor
-uv run pytest -q -n auto --dist loadfile
+export GOFLAGS=-mod=readonly
+go build ./cmd/tank
+go test ./...
+go test -tags integration ./...
 ```
 
-Run development commands in a local checkout; servers are not development environments, and production changes only through the Deploy workflow. The pytest command runs the offline unit selection across available CPUs with a 10-second per-case timeout. Normal test runs use no artificial CPU or memory quotas. [Testing conventions and separate integration commands](docs/TESTING.md) include the p90 <1s check, resource prerequisites, and Node lanes.
+The second test command needs a disposable PostgreSQL 16 and ClickHouse 25.8; [TESTING.md](docs/TESTING.md) says how to name them. `GOFLAGS` is needed for every Go command while the directory `vendor/` holds OpenMA instead of Go modules.
 
-`doctor` reports missing deployment configuration without printing credentials. Credentials remain outside the repository. Filter and routing cutoffs remain the user-selected **uncalibrated 0.5 midpoint**; Decision-1 needs its own labeled calibration.
+Develop in a local checkout; servers are not development environments, and production changes only through the Deploy workflow.
 
-For runs outside Compose, set `TANK_FOUNDRY_API_KEY` (or `FOUNDRY_API_KEY`), `TANK_FOUNDRY_ENDPOINT` and `TANK_FOUNDRY_DEPLOYMENT`; `.env.example` gives the defaults. Codex authorization defaults to `$CODEX_HOME/auth.json` when set, otherwise `~/.codex/auth.json`; `TANK_CODEX_AUTH_PATH` overrides it. Compose uses its private `/codex-auth/auth.json` volume for the analyst.
+`tank doctor` checks the configuration, the databases, tank-capture and a session container, without printing credentials. `.env.example` lists the settings. For runs outside Compose, set `TANK_FOUNDRY_API_KEY` (or `FOUNDRY_API_KEY`); the ChatGPT sign-in is read from `TANK_CODEX_AUTH_PATH`, else `$CODEX_HOME/auth.json`, else `~/.codex/auth.json`.
 
-The production **Deploy** action provisions [Tank Grafana](deploy/grafana/README.md) on the existing PostgreSQL. The same guide covers access, rollback and isolated local verification.
+## Where things are
 
-For database tests, use isolated PostgreSQL 16 databases. Test databases must never contain production data:
-
-```sh
-TANK_TEST_DATABASE_URL=postgresql:///tank_test \
-TANK_E2E_DATABASE_URL=postgresql:///tank_test_e2e \
-uv run pytest -q -m 'integration and postgres' --timeout=300
-```
-
-For parallel integration, precreate separate worker databases and use the opt-in portable plugin recipe in [Testing](docs/TESTING.md). Do not share the serial DSNs across xdist workers.
-
-The end-to-end tests use the real repository, job workers, source parser, session/tool bridge, market calculations, agent-authored event persistence, card composition, and delivery ledger. External source, model and Telegram responses are explicitly mocked. Public adapter smoke checks, live source latency, model quality, and unattended acceptance are recorded separately.
-
-Pytest disables operator dotenv files, credential paths and external Python network access. [The offline test policy](docs/verification/offline-policy.md) explains its boundaries and the explicit opt-ins for disposable databases and upstream OpenMA probes. Static checks use `uv run ruff check --select E4,E7,E9,F,I src tests deploy` and `uv run ruff format --check src tests deploy`.
-
-## Service modules
-
-| Module | Responsibility |
+| Directory | Content |
 |---|---|
-| `sources` | RSS/Atom/REST/GraphQL/HTML ingestion and the Apify X actor; raw evidence and source checkpoints |
-| `agents` | Decision-1 filtering/routing and durable OpenMA sessions with tool-result recovery |
-| `codex_gateway` | Internal Responses endpoint, subscription authentication, atomic OAuth refresh and streaming |
-| `event_tools` | Persistence of agent claims and judgments, registry identity resolution, beneficiary records and publication gate |
-| `market` | Hot set and capture obligations for tank-capture, market snapshots read from ClickHouse, supply and fundamentals (DefiLlama, Etherscan) |
-| `capture/` (Go, `tank-capture`) | The only exchange client: venue WebSocket streams, REST pollers and gap repairs, 1m flow bars and book summaries written to ClickHouse, and every other request to an exchange host |
-| `analysis` | Market Truth, confidence, outlook, grades, actions, card composition |
-| `storage` | PostgreSQL migrations, immutable records and durable jobs; market series and prints routed to ClickHouse (`clickhouse_market`) |
-| `runtime`, `scheduler`, `delivery` | Eight job workers, conditions, milestones, reactions, operations and Telegram delivery |
-| `replay`, `calibration` | Isolated replay and reviewed threshold calibration |
-| `review` | Frozen evidence, horizon outcomes, versioned labels and S1–S9 with explicit coverage |
-
-The service and gateway use one asyncio process. tank-capture, PostgreSQL, ClickHouse and OpenMA run beside it in separate containers. CPU-heavy analysis runs outside the ingestion event loop. Module interfaces and ownership are recorded in [docs/IMPLEMENTATION_CONTRACT.md](docs/IMPLEMENTATION_CONTRACT.md). Secrets (the host `.env`) and the subscription sign-in stay outside versioned configuration and evidence artifacts.
-
-## Token research context
-
-Migration `src/tank/migrations/012_token_context.sql` contains all 22 Google Drive token and protocol research fact sheets as versioned Markdown. It seeds the PostgreSQL `reg.token_context` table at deployment without accessing Drive or requesting any Google credentials. Registered tokens without an entry receive an empty Markdown file.
-
-At analyst session creation, Tank mounts a snapshot of each token file at `/workspace/token-context/<token_id>.md`. Agents must read the relevant files after determining affected tokens. Changes are proposed through `propose_token_context_edit`, displayed as a GitHub-style diff in Tank Ops and written to PostgreSQL only after approval. A stale proposal fails with an error rather than merging changes. Use `tank token-context status` to inspect populated tokens.
+| `cmd/tank`, `internal/cli`, `internal/app`, `internal/serve` | The program, its commands, and how its parts are put together |
+| `internal/sources`, `internal/sourceparse`, `internal/xsensor` | Reading the sources and the X accounts |
+| `internal/pipeline`, `internal/decision1` | Filter and router |
+| `internal/agent` | Sessions, the model loop, prompts, session containers |
+| `internal/eventtools` | The 20 tools of the agent |
+| `internal/truth`, `internal/decision`, `internal/market`, `internal/supply` | Market Truth, grades and actions, market history around an event, supply data |
+| `internal/card`, `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Cards, Telegram in both directions, Tank Ops |
+| `internal/timer`, `internal/watch`, `internal/workloop` | The minute timer, conditions, and the helper of all work loops |
+| `internal/store`, `internal/marketdb`, `internal/rows` | PostgreSQL and ClickHouse: schema files, statements, row types |
+| `internal/codexgw`, `internal/websearch`, `internal/webpage` | Model gateway, web search, page reader |
+| `internal/review`, `internal/reaction`, `internal/replay`, `internal/calibration`, `internal/cutover` | Operator commands |
+| `capture` | `tank-capture`, the only client of the exchanges ([README](capture/README.md)) |
+| `config` | Sources, registry, thresholds, and the skills of the agent |
+| `apify/x-reader` | The Apify actor that reads X |
+| `deploy`, `scripts/deploy` | Images, Grafana, the deploy scripts |
+| `fixture_check` | Recomputes the market numbers of the fixtures from exchange data |
+| `src`, `tests`, `vendor/openma` | The first implementation in Python and its agent platform; they are removed after the cutover has been confirmed |
 
 ## Operator commands
 
-Follow [the deployment runbook](docs/OPERATIONS.md). The existing 0.5 midpoint remains explicitly uncalibrated; use `tank calibrate` on labeled data to propose Decision-1 cutoffs. `serve` is the service command. Operator commands include `doctor`, `db migrate`, `sources check`, `coverage`, `archive fetch`, `review list/show/label/metrics`, `reaction`, `scout list/decide`, `replay`, `bundle reproduce`, and `calibrate`; each exposes arguments through `--help`.
+`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `reaction`, `review list`, `review show`, `review label`, `review metrics`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse`, `healthcheck`, `cutover` and `sessions import`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
 
-Replay requires a fresh, isolated database. Calibration produces a report and proposed threshold changes; it does not apply thresholds automatically. The saved historical fixture checks retain their original source distinctions, including REST open-interest snapshots and archive-based historical distributions.
+## Token sheets
 
-## Acceptance status
+Tank keeps a research sheet in Markdown for each token in `tank.token_sheets`. A session gets a read-only copy at `/workspace/token-context/<token_id>.md`. The agent can propose a change; it takes effect only after an administrator approves the preview in Tank Ops. See [TOKEN_CONTEXT.md](docs/TOKEN_CONTEXT.md).
 
-The specifications require more than local tests: 72 hours of source operation, labeled routing/calibration evidence, complete fixture packets, a live source-to-Telegram run, and 14 days of shadow review. These gates remain visible in the implementation ledger. Current F-16 expects STRESS, matching Technical Design §5.7; the rule was not adjusted to fit a test. The removed daily-budget policy is absent from runtime behavior, while historical records remain readable.
+## Acceptance
 
-Development verification uses synthetic credentials, mock provider responses, real local HTTP listeners, PostgreSQL and isolated containers. It does not read the operator's sign-in or make authenticated external calls. [The requirements delta](docs/verification/requirements-delta.json) maps the revised specifications to implementation and tests; [the gateway notes](docs/CODEX_GATEWAY.md) record the verified protocol and integration limits.
+Tests do not replace acceptance: the specifications also require 72 hours of source operation, labeled evidence for filter and routing, complete fixture packets, a live run from a source to Telegram, and 14 days of shadow review. The filter and routing cutoffs are still the **uncalibrated 0.5 midpoint**. [The status](docs/IMPLEMENTATION_STATUS.md) says what has been shown so far.

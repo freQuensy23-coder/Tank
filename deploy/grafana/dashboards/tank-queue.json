@@ -1,8 +1,8 @@
 {
   "uid": "tank-queue",
-  "title": "Tank / Job queue",
+  "title": "Tank / Work queue",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "timezone": "utc",
   "editable": false,
   "refresh": "1m",
@@ -18,7 +18,7 @@
       "id": 1,
       "title": "Waiting now",
       "type": "stat",
-      "description": "Queued work waiting now, including eligible recovery reclaims and jobs waiting for an agent slot.",
+      "description": "Work that is due and has not started: news items, analyst turns, Telegram messages and price backfills.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
@@ -26,7 +26,7 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 6,
+        "w": 8,
         "h": 4
       },
       "fieldConfig": {
@@ -51,7 +51,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT coalesce(sum(due),0)::bigint AS jobs FROM tank_metrics.queue_now",
+          "rawSql": "SELECT coalesce(sum(due),0)::bigint AS work FROM tank_metrics.work_now",
           "rawQuery": true,
           "editorMode": "code",
           "format": "table"
@@ -62,15 +62,15 @@
       "id": 2,
       "title": "Running now",
       "type": "stat",
-      "description": "Database status RUNNING; not a measure of worker CPU use.",
+      "description": "Analyst turns and price backfills in progress. News items and Telegram messages do not record that they are running.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
       },
       "gridPos": {
-        "x": 6,
+        "x": 8,
         "y": 0,
-        "w": 6,
+        "w": 8,
         "h": 4
       },
       "fieldConfig": {
@@ -95,7 +95,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT coalesce(sum(running),0)::bigint AS jobs FROM tank_metrics.queue_now",
+          "rawSql": "SELECT coalesce(sum(running),0)::bigint AS work FROM tank_metrics.work_now",
           "rawQuery": true,
           "editorMode": "code",
           "format": "table"
@@ -106,15 +106,15 @@
       "id": 3,
       "title": "Scheduled for later",
       "type": "stat",
-      "description": "Future work is excluded from waiting now.",
+      "description": "Future work and work that waits for its next attempt; not counted in waiting now.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
       },
       "gridPos": {
-        "x": 12,
+        "x": 16,
         "y": 0,
-        "w": 6,
+        "w": 8,
         "h": 4
       },
       "fieldConfig": {
@@ -139,51 +139,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT coalesce(sum(scheduled),0)::bigint AS jobs FROM tank_metrics.queue_now",
-          "rawQuery": true,
-          "editorMode": "code",
-          "format": "table"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "title": "Awaiting cleanup",
-      "type": "stat",
-      "description": "Queued with an expired deadline or an exhausted attempt limit and no recovery reclaim.",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "tank-postgres"
-      },
-      "gridPos": {
-        "x": 18,
-        "y": 0,
-        "w": 6,
-        "h": 4
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "options": {
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "values": false
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "tank-postgres"
-          },
-          "rawSql": "SELECT coalesce(sum(awaiting_cleanup),0)::bigint AS jobs FROM tank_metrics.queue_now",
+          "rawSql": "SELECT coalesce(sum(scheduled),0)::bigint AS work FROM tank_metrics.work_now",
           "rawQuery": true,
           "editorMode": "code",
           "format": "table"
@@ -192,9 +148,9 @@
     },
     {
       "id": 5,
-      "title": "Queue by job type",
+      "title": "Work by kind",
       "type": "table",
-      "description": "Live snapshot. Waiting age starts at the recorded admission wait for a cap-deferred job, or its due time for ordinary queued work. Null means none waiting.",
+      "description": "Live snapshot; the time picker does not apply. Waiting age starts when the work was due. Empty means that nothing waits, or that this kind does not record running work.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
@@ -219,7 +175,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT job_type, due, running, scheduled, awaiting_cleanup, round(oldest_due_seconds, 1) AS oldest_due_seconds FROM tank_metrics.queue_now ORDER BY due DESC, job_type",
+          "rawSql": "SELECT work, due, running, scheduled, round(oldest_due_seconds, 1) AS oldest_due_seconds FROM tank_metrics.work_now ORDER BY due DESC, work",
           "rawQuery": true,
           "editorMode": "code",
           "format": "table"
@@ -228,9 +184,9 @@
     },
     {
       "id": 6,
-      "title": "Terminal failures and expirations",
+      "title": "Failed and expired work",
       "type": "timeseries",
-      "description": "By recorded finish time. The attempt counter can be refunded after interruption or deferral. A zero counter does not prove the job never started.",
+      "description": "By the time of the news item or message, and by closing time for analyst sessions. The time of the failure itself is only in the log.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
@@ -255,7 +211,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT $__timeGroupAlias(finished_at,$__interval), outcome AS metric, count(*)::bigint AS value FROM tank_metrics.queue_terminal WHERE $__timeFilter(finished_at) GROUP BY 1,2 ORDER BY 1,2",
+          "rawSql": "SELECT $__timeGroupAlias(at,$__interval), outcome AS metric, count(*)::bigint AS value FROM tank_metrics.work_failed WHERE $__timeFilter(at) GROUP BY 1,2 ORDER BY 1,2",
           "rawQuery": true,
           "editorMode": "code",
           "format": "time_series"
@@ -264,9 +220,9 @@
     },
     {
       "id": 7,
-      "title": "Failed or expired jobs by type",
+      "title": "Failed or expired work by kind",
       "type": "table",
-      "description": "Counts within the selected time range. Excludes records without a finish timestamp.",
+      "description": "Counts within the selected time range.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "tank-postgres"
@@ -291,7 +247,7 @@
             "type": "grafana-postgresql-datasource",
             "uid": "tank-postgres"
           },
-          "rawSql": "SELECT job_type, outcome, count(*) AS jobs FROM tank_metrics.queue_terminal WHERE $__timeFilter(finished_at) GROUP BY 1,2 ORDER BY jobs DESC, job_type, outcome",
+          "rawSql": "SELECT work, outcome, count(*) AS failures FROM tank_metrics.work_failed WHERE $__timeFilter(at) GROUP BY 1,2 ORDER BY failures DESC, work, outcome",
           "rawQuery": true,
           "editorMode": "code",
           "format": "table"

@@ -5,10 +5,11 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
 const prec = pydec.Precise
@@ -42,40 +43,11 @@ func (p Proof) sameKind(o Proof) bool {
 	return p.Start.Equal(o.Start) && p.Complete == o.Complete && p.Source == o.Source && p.Reason == o.Reason
 }
 
-type TradePoint struct {
-	TradeID      string
-	Price        string
-	TS           time.Time
-	TSPrec       string
-	TSPrecReason string
-}
-
-func (p *TradePoint) Map() any {
-	if p == nil {
-		return nil
-	}
-	return map[string]any{
-		"trade_id": p.TradeID, "price": p.Price, "ts": pytime.ISO(p.TS),
-		"ts_prec": nilIf(p.TSPrec), "ts_prec_reason": nilIf(p.TSPrecReason),
-	}
-}
-
 func PointOf(t *normalize.Trade) *TradePoint {
 	if t == nil {
 		return nil
 	}
-	p := &TradePoint{TradeID: t.TradeID, Price: t.Price.String(), TS: t.TS, TSPrec: t.TSPrec}
-	if p.TSPrec == "" {
-		p.TSPrecReason = pytime.Incomplete
-	}
-	return p
-}
-
-func nilIf(s string) any {
-	if s == "" {
-		return nil
-	}
-	return s
+	return &TradePoint{TradeID: t.TradeID, Price: AmountOf(t.Price), TS: t.TS}
 }
 
 type bucket struct {
@@ -83,37 +55,18 @@ type bucket struct {
 	n                                          int64
 }
 
-func (b *bucket) dict() map[string]any {
-	return map[string]any{
-		"buy_qty": b.buyQty.String(), "sell_qty": b.sellQty.String(),
-		"buy_notional": b.buyNotional.String(), "sell_notional": b.sellNotional.String(), "n": b.n,
-	}
-}
-
 type Bar struct {
-	InstrumentID, TokenID string
-	Venue, MarketType     any
-	QuoteAsset            any
-	MinuteStart           string
+	marketdata.Instrument
 
 	BuyQty, SellQty, SumSq    pydec.Dec
 	BuyNotional, SellNotional *pydec.Dec
-	NotionalReason            string
 	NBuy, NSell               int64
-	Open, High, Low, Close    *pydec.Dec
-	VWAP                      *pydec.Dec
+	High, Low, Close          *pydec.Dec
 	Buckets                   *[5]bucket
 	FirstTradeID, LastTradeID *string
-	FirstTrade, LastTrade     *TradePoint
+	LastTrade                 *TradePoint
 	Complete                  bool
 	GapReason                 string
-	TradeAggregation          string
-	QuoteVolume               pydec.Dec
-	VolumeUSD                 *pydec.Dec
-	ZeroTrade                 bool
-	fromEmpty                 bool
-	notionalReasonSet         bool
-	qty, quote                pydec.Dec
 	firstTS, lastTS           *time.Time
 	Trades                    []*normalize.Trade
 	Coverage                  []Proof
@@ -125,7 +78,7 @@ type Accumulator struct {
 	Bars           map[Key]*Bar
 	Last           map[string]*normalize.Trade
 	Boundaries     map[Key]map[int64]time.Time
-	References     map[string]map[string]any
+	References     map[string]Reference
 	CoverageRanges map[string][]Proof
 	Dirty          map[Key]bool
 }
@@ -135,7 +88,7 @@ func New() *Accumulator {
 		Bars:           map[Key]*Bar{},
 		Last:           map[string]*normalize.Trade{},
 		Boundaries:     map[Key]map[int64]time.Time{},
-		References:     map[string]map[string]any{},
+		References:     map[string]Reference{},
 		CoverageRanges: map[string][]Proof{},
 		Dirty:          map[Key]bool{},
 	}
@@ -187,11 +140,9 @@ func (a *Accumulator) EmptyMinute(inst *venue.Instrument, minute time.Time) {
 	a.Dirty[key] = true
 	zero := pydec.Zero
 	b := &Bar{
-		InstrumentID: key.IID, TokenID: inst.TokenID, Venue: inst.Venue, MarketType: inst.MarketType,
-		MinuteStart: key.MinuteISO(), QuoteAsset: inst.QuoteValue(),
-		BuyQty: zero, SellQty: zero, SumSq: zero, BuyNotional: &zero, SellNotional: &zero,
-		QuoteVolume: zero, VolumeUSD: &zero, ZeroTrade: true, fromEmpty: true,
-		Buckets: newBuckets(), qty: zero, quote: zero,
+		Instrument: normalize.Identity(inst),
+		BuyQty:     zero, SellQty: zero, SumSq: zero, BuyNotional: &zero, SellNotional: &zero,
+		Buckets:  newBuckets(),
 		Coverage: append([]Proof(nil), a.CoverageRanges[key.IID]...),
 	}
 	if last := a.Last[key.IID]; last != nil && last.TS.Before(key.MinuteTime()) {
@@ -303,12 +254,10 @@ func (a *Accumulator) Add(t *normalize.Trade, continuity bool) {
 	if !ok {
 		zero := pydec.Zero
 		b = &Bar{
-			InstrumentID: iid, TokenID: t.TokenID, MarketType: t.MarketType, Venue: t.Venue,
-			QuoteAsset: t.QuoteAsset, MinuteStart: key.MinuteISO(),
-			BuyQty: zero, SellQty: zero, SumSq: zero,
-			Open: &p, High: &p, Low: &p, Close: &p, VWAP: &p,
-			Buckets: newBuckets(), GapReason: gap, TradeAggregation: t.TradeAggregation,
-			qty: zero, quote: zero, Coverage: append([]Proof(nil), a.CoverageRanges[iid]...),
+			Instrument: marketdata.Instrument{InstrumentID: iid, TokenID: t.TokenID, Venue: t.Venue},
+			BuyQty:     zero, SellQty: zero, SumSq: zero,
+			High: &p, Low: &p, Close: &p,
+			Buckets: newBuckets(), GapReason: gap, Coverage: append([]Proof(nil), a.CoverageRanges[iid]...),
 		}
 		id := t.TradeID
 		b.FirstTradeID, b.LastTradeID = &id, &id
@@ -317,8 +266,6 @@ func (a *Accumulator) Add(t *normalize.Trade, continuity bool) {
 		if usd != nil {
 			z1, z2 := pydec.Zero, pydec.Zero
 			b.BuyNotional, b.SellNotional = &z1, &z2
-		} else {
-			b.NotionalReason = "HISTORICAL_QUOTE_USD_RATE_UNAVAILABLE"
 		}
 		if prior != nil && prior.TS.Before(pytime.MinuteFloor(t.TS)) {
 			b.PriorTrade = PointOf(prior)
@@ -326,7 +273,6 @@ func (a *Accumulator) Add(t *normalize.Trade, continuity bool) {
 		a.Bars[key] = b
 	}
 	a.Dirty[key] = true
-	b.ZeroTrade = false
 	b.Trades = append(b.Trades, t)
 	buy := t.Side == "BUY"
 	if buy {
@@ -338,7 +284,6 @@ func (a *Accumulator) Add(t *normalize.Trade, continuity bool) {
 	}
 	b.SumSq = pydec.Add(b.SumSq, pydec.Mul(q, q, prec), prec)
 	if usd == nil {
-		b.NotionalReason, b.notionalReasonSet = "HISTORICAL_QUOTE_USD_RATE_UNAVAILABLE", true
 		b.BuyNotional, b.SellNotional, b.Buckets = nil, nil, nil
 	} else if (buy && b.BuyNotional != nil) || (!buy && b.SellNotional != nil) {
 		if buy {
@@ -381,250 +326,15 @@ func (a *Accumulator) Add(t *normalize.Trade, continuity bool) {
 	}
 	if b.firstTS == nil || t.TS.Before(*b.firstTS) {
 		ts, id := t.TS, t.TradeID
-		b.firstTS, b.Open, b.FirstTradeID, b.FirstTrade = &ts, &p, &id, PointOf(t)
+		b.firstTS, b.FirstTradeID = &ts, &id
 	}
 	if b.lastTS == nil || !t.TS.Before(*b.lastTS) {
 		ts, id := t.TS, t.TradeID
 		b.lastTS, b.Close, b.LastTradeID, b.LastTrade = &ts, &p, &id, PointOf(t)
 	}
-	if !b.fromEmpty && b.FirstTrade == nil {
-		b.FirstTrade = PointOf(t)
-	}
-	b.qty = pydec.Add(b.qty, q, prec)
-	b.quote = pydec.Add(b.quote, pydec.Mul(q, p, prec), prec)
-	b.QuoteVolume = b.quote
-	if b.BuyNotional != nil && b.SellNotional != nil {
-		v := pydec.Add(*b.BuyNotional, *b.SellNotional, prec)
-		b.VolumeUSD = &v
-	} else {
-		b.VolumeUSD = nil
-	}
-	vwap := pydec.MustDiv(b.quote, b.qty, prec)
-	b.VWAP = &vwap
 	if gap != "" {
 		b.GapReason = gap
 	}
-}
-
-func decOrNil(d *pydec.Dec) any {
-	if d == nil {
-		return nil
-	}
-	return d.String()
-}
-
-func strOrNil(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func (b *Bar) fields() map[string]any {
-	r := map[string]any{
-		"instrument_id": b.InstrumentID, "token_id": b.TokenID, "venue": b.Venue,
-		"market_type": b.MarketType, "quote_asset": b.QuoteAsset, "minute_start": b.MinuteStart,
-		"buy_qty": b.BuyQty.String(), "sell_qty": b.SellQty.String(),
-		"buy_notional": decOrNil(b.BuyNotional), "sell_notional": decOrNil(b.SellNotional),
-		"n_buy": b.NBuy, "n_sell": b.NSell, "sum_sq_qty": b.SumSq.String(),
-		"open": decOrNil(b.Open), "high": decOrNil(b.High), "low": decOrNil(b.Low),
-		"close": decOrNil(b.Close), "vwap": decOrNil(b.VWAP),
-		"first_trade_id": strOrNil(b.FirstTradeID), "last_trade_id": strOrNil(b.LastTradeID),
-		"complete": b.Complete, "gap_reason": nilIf(b.GapReason),
-		"first_trade": b.FirstTrade.Map(), "last_trade": b.LastTrade.Map(),
-		"quote_volume": b.QuoteVolume.String(), "volume_usd": decOrNil(b.VolumeUSD),
-	}
-	if b.Buckets == nil {
-		r["size_buckets"] = nil
-	} else {
-		buckets := map[string]any{}
-		for i := range b.Buckets {
-			buckets["B"+string(rune('1'+i))] = b.Buckets[i].dict()
-		}
-		r["size_buckets"] = buckets
-	}
-	if !b.fromEmpty || b.notionalReasonSet {
-		r["notional_reason"] = nilIf(b.NotionalReason)
-	}
-	if !b.fromEmpty {
-		r["trade_aggregation"] = b.TradeAggregation
-	}
-	if b.ZeroTrade {
-		r["zero_trade_minute"] = true
-	}
-	return r
-}
-
-func emptySegment() map[string]any {
-	buckets := map[string]any{}
-	for i := 0; i < 5; i++ {
-		buckets["B"+string(rune('1'+i))] = map[string]any{
-			"buy_qty": "0", "sell_qty": "0", "buy_notional": "0", "sell_notional": "0", "n": int64(0),
-		}
-	}
-	return map[string]any{
-		"buy_qty": "0", "sell_qty": "0", "buy_notional": "0", "sell_notional": "0",
-		"n_buy": int64(0), "n_sell": int64(0), "sum_sq_qty": "0",
-		"open": nil, "high": nil, "low": nil, "close": nil, "vwap": nil,
-		"size_buckets": buckets, "first_trade": nil, "last_trade": nil,
-	}
-}
-
-func copyMap(m map[string]any) map[string]any {
-	out := make(map[string]any, len(m))
-	for k, v := range m {
-		if inner, ok := v.(map[string]any); ok {
-			v = copyMap(inner)
-		}
-		out[k] = v
-	}
-	return out
-}
-
-func (a *Accumulator) Record(key Key, complete *bool, segments bool, now time.Time) map[string]any {
-	b := a.Bars[key]
-	if complete != nil {
-		b.Complete = *complete && b.GapReason == ""
-	}
-	r := b.fields()
-	for k, v := range pytime.Fields("minute_start", r["minute_start"], pytime.Bucket60s) {
-		r[k] = v
-	}
-	pytime.CollectionClock(now).Into(r, "received_ts")
-	reasons := map[string]any{}
-	for _, pair := range [][2]string{{"buy_usd", "buy_notional"}, {"sell_usd", "sell_notional"}, {"size_buckets", "size_buckets"}} {
-		if r[pair[1]] == nil {
-			reasons[pair[0]], reasons[pair[1]] = "INCOMPLETE", "INCOMPLETE"
-		}
-	}
-	r["null_reasons"] = reasons
-	if !segments {
-		return r
-	}
-	minuteStart := key.MinuteTime()
-	end := minuteStart.Add(time.Minute)
-	var points []time.Time
-	for _, p := range a.Boundaries[key] {
-		if !p.Before(minuteStart) && !p.After(end) {
-			points = append(points, p)
-		}
-	}
-	sort.Slice(points, func(i, j int) bool { return points[i].Before(points[j]) })
-	type interval struct{ lo, hi time.Time }
-	seen := map[[2]int64]interval{}
-	addInterval := func(lo, hi time.Time) { seen[[2]int64{lo.UnixMicro(), hi.UnixMicro()}] = interval{lo, hi} }
-	for _, p := range points {
-		if p.After(minuteStart) {
-			addInterval(minuteStart, p)
-		}
-		if p.Before(end) {
-			addInterval(p, end)
-		}
-	}
-	adjacent := uniqueSorted(append([]time.Time{minuteStart, end}, points...))
-	for i := 0; i+1 < len(adjacent); i++ {
-		addInterval(adjacent[i], adjacent[i+1])
-	}
-	segmentsList := []any{}
-	if len(points) > 0 {
-		intervals := make([]interval, 0, len(seen))
-		for _, iv := range seen {
-			intervals = append(intervals, iv)
-		}
-		sort.Slice(intervals, func(i, j int) bool {
-			if !intervals[i].lo.Equal(intervals[j].lo) {
-				return intervals[i].lo.Before(intervals[j].lo)
-			}
-			return intervals[i].hi.Before(intervals[j].hi)
-		})
-		for _, iv := range intervals {
-			var captured []*normalize.Trade
-			for _, t := range b.Trades {
-				if !t.TS.Before(iv.lo) && t.TS.Before(iv.hi) {
-					captured = append(captured, t)
-				}
-			}
-			var segment map[string]any
-			if len(captured) > 0 {
-				sub := New()
-				for _, t := range captured {
-					sub.Add(t, false)
-				}
-				segment = sub.Record(KeyOf(key.IID, captured[0].TS), nil, false, now)
-			} else {
-				segment = emptySegment()
-			}
-			known := Covered(iv.lo, iv.hi, b.Coverage)
-			segment["instrument_id"] = key.IID
-			for k, v := range pytime.Fields("start", pytime.ISO(iv.lo), pytime.Exact) {
-				segment[k] = v
-			}
-			for k, v := range pytime.Fields("end", pytime.ISO(iv.hi), pytime.Exact) {
-				segment[k] = v
-			}
-			segment["complete"] = known
-			pytime.CollectionClock(now).Into(segment, "observed_at")
-			segment["coverage_reason"] = nil
-			if !known {
-				segment["coverage_reason"] = "INCOMPLETE"
-			}
-			segmentsList = append(segmentsList, segment)
-		}
-	}
-	r["boundary_segments"] = segmentsList
-	refs := []any{}
-	boundaries := append([]time.Time(nil), points...)
-	if b.LastTrade == nil {
-		boundaries = append(boundaries, end)
-	}
-	for _, boundary := range uniqueSorted(boundaries) {
-		explicit := a.References[RefKey(key.IID, boundary)]
-		var lastTrade *normalize.Trade
-		for _, t := range b.Trades {
-			if t.TS.Before(boundary) && (lastTrade == nil || t.TS.After(lastTrade.TS)) {
-				lastTrade = t
-			}
-		}
-		var earlier []*TradePoint
-		if lastTrade != nil {
-			earlier = append(earlier, PointOf(lastTrade))
-		}
-		if b.PriorTrade != nil {
-			earlier = append(earlier, b.PriorTrade)
-		}
-		var latest *TradePoint
-		for _, p := range earlier {
-			if latest == nil || p.TS.After(latest.TS) {
-				latest = p
-			}
-		}
-		known := latest != nil && Covered(minuteStart, boundary, b.Coverage)
-		if explicit != nil && known && latest != nil {
-			lt := pyval.Map(explicit["last_trade"])
-			if lt == nil {
-				explicit = nil
-			} else if ets, err := pytime.Parse(lt["ts"]); err == nil && latest.TS.After(ets) {
-				explicit = nil
-			}
-		}
-		var point map[string]any
-		if explicit != nil {
-			point = copyMap(explicit)
-		} else {
-			point = map[string]any{"last_trade": latest.Map(), "complete": known, "coverage_reason": nil}
-			if !known {
-				point["coverage_reason"] = "INCOMPLETE"
-			}
-			for k, v := range pytime.Fields("boundary", pytime.ISO(boundary), pytime.Exact) {
-				point[k] = v
-			}
-			pytime.CollectionClock(now).Into(point, "observed_at")
-		}
-		point["instrument_id"] = key.IID
-		refs = append(refs, point)
-	}
-	r["reference_points"] = refs
-	return r
 }
 
 func uniqueSorted(ts []time.Time) []time.Time {

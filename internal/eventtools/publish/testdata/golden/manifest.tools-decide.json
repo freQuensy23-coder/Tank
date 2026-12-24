@@ -1,0 +1,33 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "decisions.jsonl.gz": {
+      "cases": 36,
+      "sha256": "f7fa4dae9099241cdfe22b08254c4ec2dfcee0160236d1c0f05fd100f6152e69"
+    },
+    "leads.jsonl.gz": {
+      "cases": 15,
+      "sha256": "656f1a671b39bd10eed6fd879cae233716f7e96a76b79756decfcd6a3d36f8b8"
+    },
+    "markets.jsonl.gz": {
+      "cases": 46,
+      "sha256": "79fdb643372363674597ac2d59ac99472577c8da55d2871d3426a5a894676a59"
+    },
+    "publications.jsonl.gz": {
+      "cases": 47,
+      "sha256": "140298098027557577a2bfc847e1d9356a46abcc9d7b84e3884c1b456d3ab832"
+    },
+    "random.jsonl.gz": {
+      "cases": 243,
+      "sha256": "8604b3e0d2bff4fb2b2c8318042fdc84609d522cd452cc91c08b8de4be700917"
+    },
+    "selections.jsonl.gz": {
+      "cases": 81,
+      "sha256": "e1615dac026b5761d9fac331d5cbf083c177dd596a95c9a8358c6e89c86711f2"
+    }
+  }
+}

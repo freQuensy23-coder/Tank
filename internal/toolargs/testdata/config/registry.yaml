@@ -1,0 +1,970 @@
+{
+ "version": "baseline-2.3",
+ "tokens": [
+  {
+   "token_id": "bitcoin:BTC",
+   "symbol": "BTC",
+   "name": "bitcoin",
+   "project": "Bitcoin",
+   "entity_id": "bitcoin"
+  },
+  {
+   "token_id": "ethereum:ETH",
+   "symbol": "ETH",
+   "name": "ethereum",
+   "project": "Ethereum",
+   "entity_id": "ethereum"
+  },
+  {
+   "token_id": "uniswap:UNI",
+   "symbol": "UNI",
+   "name": "uniswap",
+   "project": "Uniswap",
+   "entity_id": "uniswap"
+  },
+  {
+   "token_id": "pancakeswap:CAKE",
+   "symbol": "CAKE",
+   "name": "pancakeswap",
+   "project": "PancakeSwap",
+   "entity_id": "pancakeswap"
+  },
+  {
+   "token_id": "aerodrome:AERO",
+   "symbol": "AERO",
+   "name": "aerodrome",
+   "project": "Aerodrome",
+   "entity_id": "aerodrome"
+  },
+  {
+   "token_id": "curve:CRV",
+   "symbol": "CRV",
+   "name": "curve",
+   "project": "Curve",
+   "entity_id": "curve"
+  },
+  {
+   "token_id": "1inch:1INCH",
+   "symbol": "1INCH",
+   "name": "1inch",
+   "project": "1inch",
+   "entity_id": "1inch"
+  },
+  {
+   "token_id": "0x:ZRX",
+   "symbol": "ZRX",
+   "name": "0x",
+   "project": "0x",
+   "entity_id": "0x"
+  },
+  {
+   "token_id": "cow:COW",
+   "symbol": "COW",
+   "name": "cow",
+   "project": "CoW Protocol",
+   "entity_id": "cow"
+  },
+  {
+   "token_id": "hyperliquid:HYPE",
+   "symbol": "HYPE",
+   "name": "hyperliquid",
+   "project": "Hyperliquid",
+   "entity_id": "hyperliquid"
+  },
+  {
+   "token_id": "lighter:LIT",
+   "symbol": "LIT",
+   "name": "lighter",
+   "project": "Lighter",
+   "entity_id": "lighter"
+  },
+  {
+   "token_id": "aave:AAVE",
+   "symbol": "AAVE",
+   "name": "aave",
+   "project": "Aave",
+   "entity_id": "aave"
+  },
+  {
+   "token_id": "morpho:MORPHO",
+   "symbol": "MORPHO",
+   "name": "morpho",
+   "project": "Morpho",
+   "entity_id": "morpho"
+  },
+  {
+   "token_id": "euler:EUL",
+   "symbol": "EUL",
+   "name": "euler",
+   "project": "Euler",
+   "entity_id": "euler"
+  },
+  {
+   "token_id": "ondo:ONDO",
+   "symbol": "ONDO",
+   "name": "ondo",
+   "project": "Ondo",
+   "entity_id": "ondo"
+  },
+  {
+   "token_id": "layerzero:ZRO",
+   "symbol": "ZRO",
+   "name": "layerzero",
+   "project": "LayerZero",
+   "entity_id": "layerzero"
+  },
+  {
+   "token_id": "quant:QNT",
+   "symbol": "QNT",
+   "name": "quant",
+   "project": "Quant",
+   "entity_id": "quant"
+  },
+  {
+   "token_id": "avalanche:AVAX",
+   "symbol": "AVAX",
+   "name": "avalanche",
+   "project": "Avalanche",
+   "entity_id": "avalanche"
+  },
+  {
+   "token_id": "near:NEAR",
+   "symbol": "NEAR",
+   "name": "near",
+   "project": "NEAR",
+   "entity_id": "near"
+  },
+  {
+   "token_id": "plasma:XPL",
+   "symbol": "XPL",
+   "name": "plasma",
+   "project": "Plasma",
+   "entity_id": "plasma"
+  },
+  {
+   "token_id": "ethena:ENA",
+   "symbol": "ENA",
+   "name": "ethena",
+   "project": "Ethena",
+   "entity_id": "ethena"
+  },
+  {
+   "token_id": "world:WLD",
+   "symbol": "WLD",
+   "name": "world",
+   "project": "World",
+   "entity_id": "world"
+  }
+ ],
+ "entities": [
+  {
+   "entity_id": "bitcoin",
+   "kind": "PROTOCOL",
+   "names": [
+    "bitcoin"
+   ],
+   "aliases": [
+    "Bitcoin"
+   ]
+  },
+  {
+   "entity_id": "ethereum",
+   "kind": "PROTOCOL",
+   "names": [
+    "ethereum"
+   ],
+   "aliases": [
+    "Ethereum"
+   ]
+  },
+  {
+   "entity_id": "uniswap",
+   "kind": "PROTOCOL",
+   "names": [
+    "uniswap"
+   ],
+   "aliases": [
+    "Uniswap",
+    "Uniswap Labs",
+    "Uniswap Foundation",
+    "Unichain"
+   ]
+  },
+  {
+   "entity_id": "pancakeswap",
+   "kind": "PROTOCOL",
+   "names": [
+    "pancakeswap"
+   ],
+   "aliases": [
+    "PancakeSwap"
+   ]
+  },
+  {
+   "entity_id": "aerodrome",
+   "kind": "PROTOCOL",
+   "names": [
+    "aerodrome"
+   ],
+   "aliases": [
+    "Aerodrome"
+   ]
+  },
+  {
+   "entity_id": "curve",
+   "kind": "PROTOCOL",
+   "names": [
+    "curve"
+   ],
+   "aliases": [
+    "Curve Finance",
+    "Curve DAO",
+    "crvUSD"
+   ]
+  },
+  {
+   "entity_id": "1inch",
+   "kind": "PROTOCOL",
+   "names": [
+    "1inch"
+   ],
+   "aliases": [
+    "1inch",
+    "1inch Network"
+   ]
+  },
+  {
+   "entity_id": "0x",
+   "kind": "PROTOCOL",
+   "names": [
+    "0x"
+   ],
+   "aliases": [
+    "0x Protocol",
+    "0x Labs",
+    "Matcha"
+   ]
+  },
+  {
+   "entity_id": "cow",
+   "kind": "PROTOCOL",
+   "names": [
+    "cow"
+   ],
+   "aliases": [
+    "CoW Protocol",
+    "CoW Swap",
+    "CoW DAO"
+   ]
+  },
+  {
+   "entity_id": "hyperliquid",
+   "kind": "PROTOCOL",
+   "names": [
+    "hyperliquid"
+   ],
+   "aliases": [
+    "Hyperliquid",
+    "HyperEVM",
+    "HyperCore"
+   ]
+  },
+  {
+   "entity_id": "lighter",
+   "kind": "PROTOCOL",
+   "names": [
+    "lighter"
+   ],
+   "aliases": [
+    "Lighter.xyz",
+    "Lighter DEX",
+    "Lighter exchange"
+   ],
+   "qualified_aliases": [
+    {
+     "alias": "Lighter",
+     "requires_any": [
+      "LIT"
+     ]
+    }
+   ]
+  },
+  {
+   "entity_id": "aave",
+   "kind": "PROTOCOL",
+   "names": [
+    "aave"
+   ],
+   "aliases": [
+    "Aave",
+    "Aave Labs",
+    "Aave DAO",
+    "GHO"
+   ]
+  },
+  {
+   "entity_id": "morpho",
+   "kind": "PROTOCOL",
+   "names": [
+    "morpho"
+   ],
+   "aliases": [
+    "Morpho",
+    "Morpho Blue"
+   ]
+  },
+  {
+   "entity_id": "euler",
+   "kind": "PROTOCOL",
+   "names": [
+    "euler"
+   ],
+   "aliases": [
+    "Euler Finance",
+    "Euler v2"
+   ]
+  },
+  {
+   "entity_id": "ondo",
+   "kind": "PROTOCOL",
+   "names": [
+    "ondo"
+   ],
+   "aliases": [
+    "Ondo",
+    "Ondo Finance",
+    "Ondo Global Markets",
+    "USDY",
+    "OUSG"
+   ]
+  },
+  {
+   "entity_id": "layerzero",
+   "kind": "PROTOCOL",
+   "names": [
+    "layerzero"
+   ],
+   "aliases": [
+    "LayerZero",
+    "LayerZero Labs"
+   ]
+  },
+  {
+   "entity_id": "quant",
+   "kind": "PROTOCOL",
+   "names": [
+    "quant"
+   ],
+   "aliases": [
+    "Quant Network",
+    "Overledger"
+   ]
+  },
+  {
+   "entity_id": "avalanche",
+   "kind": "PROTOCOL",
+   "names": [
+    "avalanche"
+   ],
+   "aliases": [
+    "Ava Labs",
+    "Avalanche network",
+    "Avalanche C-Chain"
+   ]
+  },
+  {
+   "entity_id": "near",
+   "kind": "PROTOCOL",
+   "names": [
+    "near"
+   ],
+   "aliases": [
+    "NEAR Protocol",
+    "NEAR Foundation"
+   ]
+  },
+  {
+   "entity_id": "plasma",
+   "kind": "PROTOCOL",
+   "names": [
+    "plasma"
+   ],
+   "aliases": [
+    "Plasma chain",
+    "Plasma network"
+   ],
+   "qualified_aliases": [
+    {
+     "alias": "Plasma",
+     "requires_any": [
+      "XPL"
+     ]
+    }
+   ]
+  },
+  {
+   "entity_id": "ethena",
+   "kind": "PROTOCOL",
+   "names": [
+    "ethena"
+   ],
+   "aliases": [
+    "Ethena",
+    "Ethena Labs",
+    "USDe",
+    "sUSDe"
+   ]
+  },
+  {
+   "entity_id": "world",
+   "kind": "PROTOCOL",
+   "names": [
+    "world"
+   ],
+   "aliases": [
+    "Worldcoin",
+    "World Network",
+    "World App",
+    "World Chain",
+    "World ID",
+    "Tools for Humanity"
+   ]
+  },
+  {
+   "entity_id": "blackrock",
+   "kind": "OTHER",
+   "names": [
+    "BlackRock"
+   ],
+   "aliases": [
+    "BlackRock"
+   ]
+  },
+  {
+   "entity_id": "franklin-templeton",
+   "kind": "OTHER",
+   "names": [
+    "Franklin Templeton"
+   ],
+   "aliases": [
+    "Franklin Templeton"
+   ]
+  },
+  {
+   "entity_id": "securitize",
+   "kind": "OTHER",
+   "names": [
+    "Securitize"
+   ],
+   "aliases": [
+    "Securitize"
+   ]
+  },
+  {
+   "entity_id": "circle",
+   "kind": "OTHER",
+   "names": [
+    "Circle"
+   ],
+   "aliases": [
+    "Circle"
+   ]
+  },
+  {
+   "entity_id": "tether",
+   "kind": "OTHER",
+   "names": [
+    "Tether"
+   ],
+   "aliases": [
+    "Tether"
+   ]
+  },
+  {
+   "entity_id": "paxos",
+   "kind": "OTHER",
+   "names": [
+    "Paxos"
+   ],
+   "aliases": [
+    "Paxos"
+   ]
+  },
+  {
+   "entity_id": "dtcc",
+   "kind": "OTHER",
+   "names": [
+    "DTCC"
+   ],
+   "aliases": [
+    "DTCC"
+   ]
+  },
+  {
+   "entity_id": "the-clearing-house",
+   "kind": "OTHER",
+   "names": [
+    "The Clearing House"
+   ],
+   "aliases": [
+    "The Clearing House"
+   ]
+  },
+  {
+   "entity_id": "bny",
+   "kind": "OTHER",
+   "names": [
+    "BNY"
+   ],
+   "aliases": [
+    "BNY"
+   ]
+  },
+  {
+   "entity_id": "anchorage-digital",
+   "kind": "OTHER",
+   "names": [
+    "Anchorage Digital"
+   ],
+   "aliases": [
+    "Anchorage Digital"
+   ]
+  },
+  {
+   "entity_id": "binance",
+   "kind": "EXCHANGE",
+   "names": [
+    "Binance"
+   ],
+   "aliases": [
+    "Binance"
+   ]
+  },
+  {
+   "entity_id": "coinbase",
+   "kind": "EXCHANGE",
+   "names": [
+    "Coinbase"
+   ],
+   "aliases": [
+    "Coinbase"
+   ]
+  },
+  {
+   "entity_id": "okx",
+   "kind": "EXCHANGE",
+   "names": [
+    "OKX"
+   ],
+   "aliases": [
+    "OKX"
+   ]
+  },
+  {
+   "entity_id": "bybit",
+   "kind": "EXCHANGE",
+   "names": [
+    "Bybit"
+   ],
+   "aliases": [
+    "Bybit"
+   ]
+  },
+  {
+   "entity_id": "kraken",
+   "kind": "EXCHANGE",
+   "names": [
+    "Kraken"
+   ],
+   "aliases": [
+    "Kraken"
+   ]
+  },
+  {
+   "entity_id": "robinhood",
+   "kind": "COMPANY",
+   "names": [
+    "Robinhood"
+   ],
+   "aliases": [
+    "Robinhood"
+   ]
+  },
+  {
+   "entity_id": "chainlink",
+   "kind": "OTHER",
+   "names": [
+    "Chainlink"
+   ],
+   "aliases": [
+    "Chainlink"
+   ]
+  },
+  {
+   "entity_id": "msci",
+   "kind": "COMPANY",
+   "name": "MSCI",
+   "names": [
+    "MSCI",
+    "MSCI Inc."
+   ],
+   "aliases": [
+    "MSCI",
+    "MSCI Inc."
+   ]
+  },
+  {
+   "entity_id": "openai",
+   "kind": "COMPANY",
+   "name": "OpenAI",
+   "names": [
+    "OpenAI"
+   ],
+   "aliases": [
+    "OpenAI",
+    "OpenAI Inc.",
+    "OpenAI, Inc."
+   ]
+  },
+  {
+   "entity_id": "sec",
+   "kind": "REGULATOR",
+   "names": [
+    "Securities and Exchange Commission",
+    "SEC"
+   ],
+   "aliases": [
+    "Securities and Exchange Commission",
+    "SEC"
+   ]
+  },
+  {
+   "entity_id": "cftc",
+   "kind": "REGULATOR",
+   "names": [
+    "Commodity Futures Trading Commission",
+    "CFTC"
+   ],
+   "aliases": [
+    "Commodity Futures Trading Commission",
+    "CFTC"
+   ]
+  },
+  {
+   "entity_id": "federal-reserve",
+   "kind": "REGULATOR",
+   "names": [
+    "Federal Reserve",
+    "Federal Reserve Board",
+    "Fed"
+   ],
+   "aliases": [
+    "Federal Reserve",
+    "Federal Reserve Board",
+    "Fed"
+   ]
+  },
+  {
+   "entity_id": "occ",
+   "kind": "REGULATOR",
+   "names": [
+    "Office of the Comptroller of the Currency",
+    "OCC"
+   ],
+   "aliases": [
+    "Office of the Comptroller of the Currency",
+    "OCC"
+   ]
+  },
+  {
+   "entity_id": "us-treasury",
+   "kind": "REGULATOR",
+   "names": [
+    "U.S. Department of the Treasury",
+    "US Treasury",
+    "Treasury Department"
+   ],
+   "aliases": [
+    "U.S. Department of the Treasury",
+    "US Treasury",
+    "Treasury Department"
+   ]
+  },
+  {
+   "entity_id": "ofac",
+   "kind": "REGULATOR",
+   "names": [
+    "Office of Foreign Assets Control",
+    "OFAC"
+   ],
+   "aliases": [
+    "Office of Foreign Assets Control",
+    "OFAC"
+   ]
+  },
+  {
+   "entity_id": "fincen",
+   "kind": "REGULATOR",
+   "names": [
+    "Financial Crimes Enforcement Network",
+    "FinCEN"
+   ],
+   "aliases": [
+    "Financial Crimes Enforcement Network",
+    "FinCEN"
+   ]
+  },
+  {
+   "entity_id": "fdic",
+   "kind": "REGULATOR",
+   "names": [
+    "Federal Deposit Insurance Corporation",
+    "FDIC"
+   ],
+   "aliases": [
+    "Federal Deposit Insurance Corporation",
+    "FDIC"
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "instrument_id": "binance:spot:BTCUSDT",
+   "token_id": "bitcoin:BTC",
+   "venue": "binance",
+   "market_type": "SPOT",
+   "venue_symbol": "BTCUSDT"
+  },
+  {
+   "instrument_id": "coinbase:spot:BTC-USD",
+   "token_id": "bitcoin:BTC",
+   "venue": "coinbase",
+   "market_type": "SPOT",
+   "venue_symbol": "BTC-USD"
+  },
+  {
+   "instrument_id": "okx:spot:BTC-USDT",
+   "token_id": "bitcoin:BTC",
+   "venue": "okx",
+   "market_type": "SPOT",
+   "venue_symbol": "BTC-USDT"
+  },
+  {
+   "instrument_id": "bybit:spot:BTCUSDT",
+   "token_id": "bitcoin:BTC",
+   "venue": "bybit",
+   "market_type": "SPOT",
+   "venue_symbol": "BTCUSDT"
+  },
+  {
+   "instrument_id": "kraken:spot:XBT/USD",
+   "token_id": "bitcoin:BTC",
+   "venue": "kraken",
+   "market_type": "SPOT",
+   "venue_symbol": "XBT/USD"
+  },
+  {
+   "instrument_id": "binance:perp_linear:BTCUSDT",
+   "token_id": "bitcoin:BTC",
+   "venue": "binance",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "BTCUSDT"
+  },
+  {
+   "instrument_id": "okx:perp_linear:BTC-USDT-SWAP",
+   "token_id": "bitcoin:BTC",
+   "venue": "okx",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "BTC-USDT-SWAP"
+  },
+  {
+   "instrument_id": "bybit:perp_linear:BTCUSDT",
+   "token_id": "bitcoin:BTC",
+   "venue": "bybit",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "BTCUSDT"
+  },
+  {
+   "instrument_id": "hyperliquid:perp_linear:BTC",
+   "token_id": "bitcoin:BTC",
+   "venue": "hyperliquid",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "BTC"
+  },
+  {
+   "instrument_id": "binance:spot:UNIUSDT",
+   "token_id": "uniswap:UNI",
+   "venue": "binance",
+   "market_type": "SPOT",
+   "venue_symbol": "UNIUSDT"
+  },
+  {
+   "instrument_id": "coinbase:spot:UNI-USD",
+   "token_id": "uniswap:UNI",
+   "venue": "coinbase",
+   "market_type": "SPOT",
+   "venue_symbol": "UNI-USD"
+  },
+  {
+   "instrument_id": "okx:spot:UNI-USDT",
+   "token_id": "uniswap:UNI",
+   "venue": "okx",
+   "market_type": "SPOT",
+   "venue_symbol": "UNI-USDT"
+  },
+  {
+   "instrument_id": "bybit:spot:UNIUSDT",
+   "token_id": "uniswap:UNI",
+   "venue": "bybit",
+   "market_type": "SPOT",
+   "venue_symbol": "UNIUSDT"
+  },
+  {
+   "instrument_id": "kraken:spot:UNI/USD",
+   "token_id": "uniswap:UNI",
+   "venue": "kraken",
+   "market_type": "SPOT",
+   "venue_symbol": "UNI/USD"
+  },
+  {
+   "instrument_id": "binance:perp_linear:UNIUSDT",
+   "token_id": "uniswap:UNI",
+   "venue": "binance",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "UNIUSDT"
+  },
+  {
+   "instrument_id": "okx:perp_linear:UNI-USDT-SWAP",
+   "token_id": "uniswap:UNI",
+   "venue": "okx",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "UNI-USDT-SWAP"
+  },
+  {
+   "instrument_id": "bybit:perp_linear:UNIUSDT",
+   "token_id": "uniswap:UNI",
+   "venue": "bybit",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "UNIUSDT"
+  },
+  {
+   "instrument_id": "hyperliquid:perp_linear:UNI",
+   "token_id": "uniswap:UNI",
+   "venue": "hyperliquid",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "UNI"
+  },
+  {
+   "instrument_id": "binance:spot:WLDUSDT",
+   "token_id": "world:WLD",
+   "venue": "binance",
+   "market_type": "SPOT",
+   "venue_symbol": "WLDUSDT"
+  },
+  {
+   "instrument_id": "coinbase:spot:WLD-USD",
+   "token_id": "world:WLD",
+   "venue": "coinbase",
+   "market_type": "SPOT",
+   "venue_symbol": "WLD-USD"
+  },
+  {
+   "instrument_id": "okx:spot:WLD-USDT",
+   "token_id": "world:WLD",
+   "venue": "okx",
+   "market_type": "SPOT",
+   "venue_symbol": "WLD-USDT"
+  },
+  {
+   "instrument_id": "bybit:spot:WLDUSDT",
+   "token_id": "world:WLD",
+   "venue": "bybit",
+   "market_type": "SPOT",
+   "venue_symbol": "WLDUSDT"
+  },
+  {
+   "instrument_id": "kraken:spot:WLD/USD",
+   "token_id": "world:WLD",
+   "venue": "kraken",
+   "market_type": "SPOT",
+   "venue_symbol": "WLD/USD"
+  },
+  {
+   "instrument_id": "binance:perp_linear:WLDUSDT",
+   "token_id": "world:WLD",
+   "venue": "binance",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "WLDUSDT"
+  },
+  {
+   "instrument_id": "okx:perp_linear:WLD-USDT-SWAP",
+   "token_id": "world:WLD",
+   "venue": "okx",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "WLD-USDT-SWAP"
+  },
+  {
+   "instrument_id": "bybit:perp_linear:WLDUSDT",
+   "token_id": "world:WLD",
+   "venue": "bybit",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "WLDUSDT"
+  },
+  {
+   "instrument_id": "hyperliquid:perp_linear:WLD",
+   "token_id": "world:WLD",
+   "venue": "hyperliquid",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "WLD"
+  },
+  {
+   "instrument_id": "okx:spot:LIT-USDT",
+   "token_id": "lighter:LIT",
+   "venue": "okx",
+   "market_type": "SPOT",
+   "venue_symbol": "LIT-USDT"
+  },
+  {
+   "instrument_id": "bybit:spot:LITUSDT",
+   "token_id": "lighter:LIT",
+   "venue": "bybit",
+   "market_type": "SPOT",
+   "venue_symbol": "LITUSDT"
+  },
+  {
+   "instrument_id": "kraken:spot:LIT/USD",
+   "token_id": "lighter:LIT",
+   "venue": "kraken",
+   "market_type": "SPOT",
+   "venue_symbol": "LIT/USD"
+  },
+  {
+   "instrument_id": "binance:perp_linear:LITUSDT",
+   "token_id": "lighter:LIT",
+   "venue": "binance",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "LITUSDT"
+  },
+  {
+   "instrument_id": "okx:perp_linear:LIT-USDT-SWAP",
+   "token_id": "lighter:LIT",
+   "venue": "okx",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "LIT-USDT-SWAP"
+  },
+  {
+   "instrument_id": "bybit:perp_linear:LITUSDT",
+   "token_id": "lighter:LIT",
+   "venue": "bybit",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "LITUSDT"
+  },
+  {
+   "instrument_id": "hyperliquid:perp_linear:LIT",
+   "token_id": "lighter:LIT",
+   "venue": "hyperliquid",
+   "market_type": "PERP_LINEAR",
+   "venue_symbol": "LIT"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -17,7 +18,7 @@ func main() {
 
 		var p *restparity.Payload
 		if p, err = restparity.Load(os.Args[2]); err == nil {
-			out, err = restparity.Run(p)
+			out, err = restparity.Run(context.Background(), p)
 		}
 	case len(os.Args) == 2:
 		var fx *parity.Fixture

@@ -4,7 +4,7 @@
 
 Run **Deploy** on `main`. No Grafana password, separate database, manual SQL or post-deploy command is required. The action ships the selected commit's Compose files, SQL, provisioning and dashboards. The PostgreSQL image admits the two Grafana logins only from `172.30.60.11` on `tank-net` using SCRAM. The first rollout replaces the Postgres container to load that rule; it preserves `pg-data`.
 
-Tank applies its migrations first. Deploy waits for `013_source_poll_counts.sql`, bootstraps the roles and schemas, refreshes the metric views in a transaction, then starts the pinned Grafana image. Before marking a release deployed it verifies the configured PostgreSQL reader's datasource health and both provisioned dashboards in the **Tank** folder through authenticated HTTP. Those API endpoints must deny anonymous access.
+Tank applies its migrations first. Deploy waits for the baseline of the schema `tank`, bootstraps the roles and schemas, refreshes the metric views in a transaction, then starts the pinned Grafana image. Before marking a release deployed it verifies the configured PostgreSQL reader's datasource health and both provisioned dashboards in the **Tank** folder through authenticated HTTP. Those API endpoints must deny anonymous access.
 
 ### Browser access
 
@@ -34,22 +34,18 @@ The infrastructure owner can recover the initial `admin` credential from `GRAFAN
 
 ### Rollback
 
-A failed rollout returns to the previous recorded Tank release. For a Grafana-enabled release it uses that release's files, reinstalls its views and checks Grafana. Only `deploy/grafana/production-version` with version `1` enables the production overlay. A release without the marker (even one with a local `compose.grafana.yaml`) removes the Grafana container and reinstates its original Postgres HBA via the previous image. A release without the HTTPS overlay first removes the public proxy, including on rollback to loopback-only Grafana. Neither path drops database objects, deletes `pg-data`, or changes passwords. To deliberately select a prior release, use the same Deploy action with its `main` commit SHA. Future Grafana major upgrades or incompatible metric view changes need an explicit database backup and compatibility plan; selecting an older image is not a database downgrade.
+A failed rollout returns to the previous recorded Tank release. For a Grafana-enabled release it uses that release's files, reinstalls its views and checks Grafana. Only `deploy/grafana/production-version` with version `1` enables the production overlay. A release without the marker (even one with a local `compose.grafana.yaml`) removes the Grafana container and reinstates its original Postgres HBA via the previous image. A release without the HTTPS overlay first removes the public proxy, including on rollback to loopback-only Grafana. A return to the Python release installs the metric views of that release again; the views of the Go release have other names and stay beside them, unused. Neither path drops database objects, deletes `pg-data`, or changes passwords. To deliberately select a prior release, use the same Deploy action with its `main` commit SHA. Future Grafana major upgrades or incompatible metric view changes need an explicit database backup and compatibility plan; selecting an older image is not a database downgrade.
 
 ## HEL HTTPS staging
 
 The [HEL recipe](staging/hel/README.md) serves both dashboards to named Viewers over publicly trusted HTTPS without SSH. It is a temporary, isolated **synthetic** preview. The production Deploy workflow never installs its nginx site, fixture or staging credentials.
 
-## Disposable HTTPS verification (local only)
+## What the views read
 
-Run `bash deploy/grafana/verify.sh staging` from a committed checkout on a local Linux Docker daemon with the Tank test subnet free. In addition to the tools below, put `google-chrome`, NSS `certutil` and a Python 3 with Playwright and PyYAML on `PATH`. No staging secret or remote host is required.
-
-The staging target is `grafana.127-0-0-1.sslip.io` on a Docker-assigned **loopback** port. The stand loads `deploy/grafana/staging` from the tested commit; the production workflow does not stage it. Caddy accepts TLS 1.2/1.3, requests a DNS-name certificate via TLS-ALPN-01 from the stand's Pebble CA, and renews it automatically. The 90-second fixture lifetime makes renewal observable. Both the primary and retry CA are local. Do not install the generated root in your system trust store.
-
-The check stages the selected Deploy release in a disposable project, runs real PostgreSQL and Grafana with synthetic data, and opens Queue and Pipeline in a fresh Chrome profile as a named Viewer. It checks denied anonymous and admin requests, secure cookies, replacement, failed-release rollback, removal of Grafana on a legacy release, restoration and a changed, trusted leaf certificate. Unrelated Tank services and SSH are simulated. Exiting removes the stand; a passing run is not a public deployment or a publicly trusted certificate.
+`queue-views.sql` and `pipeline-views.sql` define eight views in `tank_metrics` on the tables of the schema `tank`: `work_now`, `work_failed`, `feed_health`, `sessions`, `model_turns`, `analyst_watches`, `card_activity` and `publish_calls`. Three things of the old dashboards have no table any more and are gone: the count of reads over time, the state of the minute checks, and jobs that ended without an attempt. The log of `tank` has one line for each read of a feed.
 
 ## Local verification
 
-Use `deploy/grafana/verify.sh fresh-browser` with the local browser prerequisites above to verify a Viewer through the release edge without issuing a certificate. The fixture substitutes localhost, a loopback port and the pinned Pebble image’s existing test certificate; production ACME is not exercised.
+Run `bash deploy/grafana/verify.sh` with a local Docker daemon, Compose, Python 3 and OpenSSL while the subnet `172.30.60.0/24` is free. It starts PostgreSQL from `deploy/postgres` and Grafana under a random project name, loads the schema and `tests/grafana/seed.sql`, runs the query of every panel through Grafana and compares the rows with `tests/grafana/panels.json`, checks that the reader sees nothing but the views, and removes everything. After a deliberate change of a panel run it with `--write` and review the difference of `panels.json`.
 
-Run `deploy/grafana/verify.sh` on a local Docker daemon with the Tank subnet free. It requires Bash, Docker Compose, `curl`, `jq` and OpenSSL. It uses disposable credentials and PostgreSQL, tests dashboard targets and reader permissions, replaces Grafana to check persistence, and removes only its test project. Do not point it at a production stack.
+`python3 tests/grafana/shared-nginx/edge-run.py` checks HTTPS through the shared nginx with a real certificate exchange against a local test authority, a Viewer's login and both dashboards. `tools/ci/rehearsal` replaces, rolls back and restores Grafana together with the whole release.

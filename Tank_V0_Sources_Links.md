@@ -2,7 +2,7 @@
 
 Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Links point to what Tank reads; for APIs a human page is given next to it. Every link was opened on 19 Oct 2026 (X handles through X's oEmbed; SEC, Quant and Snapshot in a browser, since they refuse scripted requests).
 
-**Who watches what.** The agent does not monitor anything. Tank's `sources` module polls S01–S28 and S30–S34 at the intervals below, `xsensor` reads the X list (S29) every 60 s, and Jev filters each new item and routes it. Only items routed to an event reach the agent's session; inside it the agent can also open pages (`fetch_page`) and search the web (`web_search`).
+**Who watches what.** The agent does not monitor anything. Tank polls S01–S28 and S30–S34 at the intervals below and reads the X accounts (S29) every 120 s through an Apify actor. Microsoft-Decision-1 filters the items of the sources that are filtered (03 §3.1) and routes every relevant one. Only items routed to an event reach the agent's session; inside it the agent can also open pages (`fetch_page`) and search the web (`web_search`).
 
 ## Regulators and market structure
 
@@ -106,7 +106,7 @@ Built from 02 HLD §3 (sources) and 01 PRD §4.3 (X accounts), 19 Oct 2026. Link
 | Synthetic dollar | [ENA](https://ethena.fi/) |
 | Identity / payments | [WLD](https://world.org/) |
 
-## X (S29): 86 accounts in one private list, read every 60 s
+## X (S29): 86 accounts, read every 120 s
 
 ### Organizations (41) and founders / C-level (37)
 

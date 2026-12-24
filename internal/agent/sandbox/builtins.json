@@ -1,0 +1,327 @@
+[
+  {
+    "name": "browser_navigate",
+    "description": "Navigate the browser to a URL and wait for the page to load (network idle, 30s timeout). Returns the final URL after redirects.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Absolute URL, e.g. https://example.com/path"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_screenshot",
+    "description": "Capture a PNG screenshot of the current page (visible viewport). Returns the image so you can read text, layout, charts, etc. directly. Use this when text extraction (browser_get_text) isn't enough — e.g. images, PDFs rendered in browser, charts, complex layout.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "full_page": {
+          "type": "boolean",
+          "description": "If true, capture the entire scrollable page (slower)."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_click",
+    "description": "Click an element matched by a CSS selector or text. Auto-waits up to 30s. Examples: 'button[type=submit]', 'a:has-text(\"Sign in\")', '#submit'.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "type": "string",
+          "description": "Playwright selector (CSS, :has-text, etc.)"
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_type",
+    "description": "Type text into an input/textarea matched by a selector. Clears existing value first. Use submit:true to press Enter after typing.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "type": "string",
+          "description": "Playwright selector for the input/textarea"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text to type"
+        },
+        "submit": {
+          "type": "boolean",
+          "description": "Press Enter after typing (default false)"
+        }
+      },
+      "required": [
+        "selector",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_get_text",
+    "description": "Extract visible text from the page. Without selector returns the whole <body> innerText (may be long — truncated to 30k chars). With selector returns text from matching element.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "type": "string",
+          "description": "Optional Playwright selector to scope extraction"
+        },
+        "max_chars": {
+          "type": "number",
+          "description": "Truncation limit (default 30000)"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_eval",
+    "description": "Run a JavaScript expression in the page context. Returns the JSON-stringified result. Use for fetching computed properties, hidden state, or DOM queries the other tools can't reach. Example: 'document.querySelectorAll(\"a\").length'.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "JavaScript expression (sync or async). Result is serialized to JSON."
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "browser_close",
+    "description": "Close the browser session. Use only when you're truly done — subsequent browser_* calls reopen the configured backend; persistent profiles retain cookies/state.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "bash",
+    "description": "Execute a bash command in the sandbox. Returns exit code + stdout/stderr. Bounded by `timeout` (default 120s, max 600s) — on timeout the process is SIGTERM'd and any partial output is returned. For long-running work, run the command yourself with `nohup ... &` writing to a file, then poll the file with the read tool across turns.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "The bash command to execute"
+        },
+        "timeout": {
+          "type": "number",
+          "description": "Timeout in milliseconds (default 120000, max 600000)"
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read",
+    "description": "Read a file from the sandbox filesystem. Supports text files (with optional offset/limit for chunked reads), image files (PNG, JPG, JPEG, GIF, WEBP), and PDF documents — all returned as visual/document content blocks for multimodal models. By default reads the entire file. Use offset (1-based line number) and limit (number of lines) to read large text files in chunks.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The absolute file path to read, e.g. /workspace/index.html"
+        },
+        "offset": {
+          "type": "number",
+          "description": "1-based line number to start reading from (text only)"
+        },
+        "limit": {
+          "type": "number",
+          "description": "Number of lines to read (text only)"
+        }
+      },
+      "required": [
+        "file_path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "write",
+    "description": "Write content to a file in the sandbox. Creates parent directories automatically. Overwrites the file if it already exists.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The absolute file path to write to, e.g. /workspace/index.html"
+        },
+        "content": {
+          "type": "string",
+          "description": "The complete file content to write"
+        }
+      },
+      "required": [
+        "file_path",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "edit",
+    "description": "Performs exact string replacements in files. old_string must be unique in the file unless replace_all is true. Use replace_all when you want to rename a variable or replace every occurrence.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The absolute file path to edit"
+        },
+        "old_string": {
+          "type": "string",
+          "description": "Exact string to find and replace"
+        },
+        "new_string": {
+          "type": "string",
+          "description": "Replacement string"
+        },
+        "replace_all": {
+          "type": "boolean",
+          "description": "Replace all occurrences (default false)"
+        }
+      },
+      "required": [
+        "file_path",
+        "old_string",
+        "new_string"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "glob",
+    "description": "Fast file pattern matching tool. Supports glob patterns like \"**/*.js\" or \"src/**/*.ts\". Returns matching file paths sorted by modification time (most recent first).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Glob pattern (e.g. \"**/*.ts\", \"src/**/*.js\")"
+        },
+        "path": {
+          "type": "string",
+          "description": "Directory to search in (defaults to /workspace)"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "grep",
+    "description": "A powerful search tool built on ripgrep (falls back to grep if rg unavailable). Supports full regex syntax, file type / glob filters, three output modes, multiline matching, and context lines. Output modes: \"files_with_matches\" (default) shows file paths; \"content\" shows matching lines (supports -A/-B/-C context, -n line numbers, head_limit); \"count\" shows match counts per file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "The regular expression pattern to search for in file contents"
+        },
+        "path": {
+          "type": "string",
+          "description": "File or directory to search (defaults to /workspace)"
+        },
+        "output_mode": {
+          "type": "string",
+          "enum": [
+            "content",
+            "files_with_matches",
+            "count"
+          ],
+          "description": "Output mode (default: \"files_with_matches\")"
+        },
+        "glob": {
+          "type": "string",
+          "description": "Glob pattern to filter files (e.g. \"*.js\", \"*.{ts,tsx}\")"
+        },
+        "type": {
+          "type": "string",
+          "description": "File type to search (rg --type, e.g. js, py, rust)"
+        },
+        "-i": {
+          "type": "boolean",
+          "description": "Case insensitive search"
+        },
+        "-n": {
+          "type": "boolean",
+          "description": "Show line numbers (defaults true for output_mode=\"content\")"
+        },
+        "-A": {
+          "type": "number",
+          "description": "Lines to show after each match (content mode)"
+        },
+        "-B": {
+          "type": "number",
+          "description": "Lines to show before each match (content mode)"
+        },
+        "-C": {
+          "type": "number",
+          "description": "Lines to show before AND after each match (content mode)"
+        },
+        "multiline": {
+          "type": "boolean",
+          "description": "Enable multiline mode (. matches newlines, patterns can span lines)"
+        },
+        "head_limit": {
+          "type": "number",
+          "description": "Limit output to first N lines/entries (default 250; pass 0 for unlimited)"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "web_fetch",
+    "description": "Fetch a URL and return clean markdown — strips boilerplate (nav/ads/scripts), preserves headings and links. Use this as the default way to read web pages; fall back to browser_* tools only if you need to interact (click, fill forms) or if the page is JS-rendered (SPA) and returns empty markdown. Large pages may be auto-summarized when an aux model is configured on the agent — the full raw markdown is then saved to /workspace/.web/, readable via the `read` tool when you need detail beyond the summary.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "URL to fetch"
+        },
+        "max_length": {
+          "type": "number",
+          "description": "Truncate returned markdown to this many chars (default 50000)"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

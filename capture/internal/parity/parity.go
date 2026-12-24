@@ -6,7 +6,6 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"os"
 	"sort"
@@ -17,19 +16,14 @@ import (
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
 	"github.com/freQuensy23-coder/Tank/capture/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/capture/internal/points"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyval"
-	"github.com/freQuensy23-coder/Tank/capture/internal/schema"
 	"github.com/freQuensy23-coder/Tank/capture/internal/stream"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
+	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
-const (
-	ConfigVersion = "parity-config"
-	CodeVersion   = "parity-code"
-	USDTRate      = "0.99950"
-)
+const USDTRate = "0.99950"
 
 type Frame struct {
 	T            string `json:"t"`
@@ -108,19 +102,12 @@ func (c *FrameClock) Monotonic() time.Duration  { return c.T.Sub(c.T0) }
 func (c *FrameClock) set(value string)          { c.T = pytime.MustParse(value) }
 func (c *FrameClock) monotonicSeconds() float64 { return pipeline.Seconds(c.Monotonic()) }
 
-type RowOut struct {
-	Collection string         `json:"collection"`
-	Key        string         `json:"key"`
-	Row        map[string]any `json:"row"`
-}
-
 type Output struct {
-	Trades       []map[string]any  `json:"trades"`
-	Rows         []RowOut          `json:"rows"`
-	Bars         []map[string]any  `json:"bars"`
-	Fingerprints map[string]string `json:"fingerprints"`
-	Watermarks   map[string]any    `json:"watermarks"`
-	Errors       [][]any           `json:"errors"`
+	Trades     []map[string]any     `json:"trades"`
+	Rows       []marketdata.Row     `json:"rows"`
+	Bars       []marketdata.FlowBar `json:"bars"`
+	Watermarks map[string]any       `json:"watermarks"`
+	Errors     [][]any              `json:"errors"`
 }
 
 func Run(fx *Fixture) (*Output, error) {
@@ -130,19 +117,17 @@ func Run(fx *Fixture) (*Output, error) {
 	}
 	recordedAt := fx.Meta["recorded_at"].(string)
 	clock := &FrameClock{T0: pytime.MustParse(recordedAt), T: pytime.MustParse(recordedAt)}
-	out := &Output{Fingerprints: map[string]string{}, Watermarks: map[string]any{}, Trades: []map[string]any{}, Rows: []RowOut{}, Errors: [][]any{}}
+	out := &Output{Watermarks: map[string]any{}, Trades: []map[string]any{}, Errors: [][]any{}}
 	fxHistory := normalize.NewFX()
 	fxHistory.Remember("USDT", map[time.Time]string{pytime.MustParse(recordedAt): USDTRate})
-	pts := points.New(clock, func(r points.Row) {
-		out.Rows = append(out.Rows, RowOut{r.Collection, r.Key, r.Record})
-	}, ConfigVersion, CodeVersion, fxHistory)
+	pts := points.New(clock, func(row marketdata.Row) { out.Rows = append(out.Rows, row) })
 	acc := flow.New()
 	var deferred []func()
 	pipe := pipeline.New(pts, fxHistory, clock, func(inst *venue.Instrument, t *normalize.Trade) {
 		out.Trades = append(out.Trades, t.Record())
 		acc.Add(t, true)
-	}, func(*venue.Instrument, map[string]any) (map[string]any, error) {
-		return nil, errors.New("PARITY_NO_SECOND_PATH")
+	}, func(*venue.Instrument, marketdata.Book) (books.SecondPath, error) {
+		return books.SecondPath{}, errors.New("PARITY_NO_SECOND_PATH")
 	})
 	pipe.Async = func(f func()) { deferred = append(deferred, f) }
 	venueName := instruments[0].VenueName()
@@ -168,7 +153,7 @@ func Run(fx *Fixture) (*Output, error) {
 	marks := stream.NewWatermarks()
 	process := func(number int, inst *venue.Instrument, payload any) {
 		mem := members[inst.ID]
-		err := stream.Process(pipe, mem, payload)
+		err := pipe.Process(mem, payload)
 		switch {
 		case errors.Is(err, stream.ErrSkip):
 		case err != nil:
@@ -274,23 +259,6 @@ func Run(fx *Fixture) (*Output, error) {
 		}
 	}
 	out.Bars = Bars(acc, instruments, clock.Now())
-	for _, r := range out.Rows {
-		fp, err := fingerprint(r.Collection, r.Row)
-		if err != nil {
-			return nil, fmt.Errorf("%s %s: %w", r.Collection, r.Key, err)
-		}
-		out.Fingerprints[r.Collection+"|"+r.Key] = fp
-	}
-	barPoints := points.New(clock, func(points.Row) {}, ConfigVersion, CodeVersion, fxHistory)
-	for _, bar := range out.Bars {
-		key := bar["instrument_id"].(string) + ":" + bar["minute_start"].(string)
-		stored := barPoints.Put("mkt.flow_bars_1m", key, bar)
-		fp, err := fingerprint("mkt.flow_bars_1m", stored)
-		if err != nil {
-			return nil, err
-		}
-		out.Fingerprints["mkt.flow_bars_1m|"+key] = fp
-	}
 	return out, nil
 }
 
@@ -336,16 +304,8 @@ func (o *orderedLevels) levels() []any {
 	return out
 }
 
-func fingerprint(collection string, row map[string]any) (string, error) {
-	encoded, err := schema.Encode(collection, row)
-	if err != nil {
-		return "", err
-	}
-	return schema.Fingerprint(encoded, collection), nil
-}
-
-func Bars(acc *flow.Accumulator, instruments []*venue.Instrument, now time.Time) []map[string]any {
-	var out []map[string]any
+func Bars(acc *flow.Accumulator, instruments []*venue.Instrument, now time.Time) []marketdata.FlowBar {
+	var out []marketdata.FlowBar
 	for _, inst := range instruments {
 		var minutes []flow.Key
 		for key := range acc.Bars {
@@ -379,35 +339,8 @@ func Bars(acc *flow.Accumulator, instruments []*venue.Instrument, now time.Time)
 		for _, key := range keys {
 			minute := key.MinuteTime()
 			complete := flow.Covered(minute, minute.Add(time.Minute), acc.Bars[key].Coverage)
-			out = append(out, acc.Record(key, &complete, true, now))
+			out = append(out, acc.Record(key, &complete, now))
 		}
 	}
 	return out
-}
-
-func Digests(o *Output) map[string]any {
-	trades := make([]any, len(o.Trades))
-	for i, t := range o.Trades {
-		trades[i] = pyjson.SHA256(t)
-	}
-	rows := make([]any, len(o.Rows))
-	for i, r := range o.Rows {
-		rows[i] = map[string]any{"collection": r.Collection, "key": r.Key, "sha256": pyjson.SHA256(r.Row)}
-	}
-	bars := make([]any, len(o.Bars))
-	for i, b := range o.Bars {
-		bars[i] = pyjson.SHA256(b)
-	}
-	fps := map[string]any{}
-	for k, v := range o.Fingerprints {
-		fps[k] = v
-	}
-	errs := make([]any, len(o.Errors))
-	for i, e := range o.Errors {
-		errs[i] = e
-	}
-	return map[string]any{
-		"trades": trades, "rows": rows, "bars": bars, "fingerprints": fps,
-		"watermarks": o.Watermarks, "errors": errs,
-	}
 }

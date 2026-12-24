@@ -2,36 +2,18 @@ package config
 
 import (
 	"os"
-	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
 
-func pythonVersion(t *testing.T, root string) string {
-	t.Helper()
-	cmd := exec.Command("uv", "run", "--no-sync", "python", "-c", `import sys
-from pathlib import Path
-from tank.settings import _CONFIG_SUFFIXES, _capture_tree, _config_version, _digest
-root = Path(sys.argv[1])
-print(_config_version(None, _digest(_capture_tree(root, _CONFIG_SUFFIXES))), end="")`, root)
-	cmd.Dir = repoRoot()
-	out, err := cmd.Output()
-	if err != nil {
-		t.Skipf("tank Python environment unavailable: %v", err)
-	}
-	return string(out)
-}
-
 func TestCaptureTreeAndDigest(t *testing.T) {
 	dir := t.TempDir()
-	write(t, dir, "a.yaml", "a: 1\n")
-	write(t, dir, "sub/b.json", "{}")
-	write(t, dir, "sub/notes.md", "x")
-	write(t, dir, "ignored.txt", "x")
-	write(t, dir, ".hidden.yaml", "x")
-	write(t, dir, ".git/config.yaml", "x")
-	write(t, dir, "__pycache__/c.yaml", "x")
+	want := loadVectors(t).Tree
+	for name, content := range want.Files {
+		write(t, dir, name, content)
+	}
 	captured, err := CaptureTree(dir)
 	if err != nil {
 		t.Fatal(err)
@@ -40,7 +22,7 @@ func TestCaptureTreeAndDigest(t *testing.T) {
 	for name := range captured {
 		names = append(names, name)
 	}
-	if strings.Join(sorted(names), ",") != "a.yaml,sub/b.json,sub/notes.md" {
+	if !reflect.DeepEqual(sorted(names), want.Captured) || strings.Join(want.Captured, ",") != "a.yaml,sub/b.json,sub/notes.md" {
 		t.Fatalf("captured %v", names)
 	}
 
@@ -48,8 +30,8 @@ func TestCaptureTreeAndDigest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := pythonVersion(t, dir); version != want {
-		t.Fatalf("version %q, Python %q", version, want)
+	if version != want.Version {
+		t.Fatalf("version %q, Python %q", version, want.Version)
 	}
 	if err := os.Symlink(filepath.Join(dir, "a.yaml"), filepath.Join(dir, "link.yaml")); err != nil {
 		t.Fatal(err)

@@ -1,28 +1,36 @@
-CREATE OR REPLACE VIEW tank_metrics.queue_now AS
-WITH active AS (
-    SELECT type, status, run_after,
-           (expires_at IS NULL OR expires_at > now()) AND (attempts < max_attempts OR coalesce(document->>'recovery_reclaim' = 'true', false)) AS live,
-           CASE WHEN document->>'slot_admitted' IS DISTINCT FROM 'true'
-                THEN nullif(document->>'slot_waiting_since', '')::timestamptz END AS slot_wait
-    FROM ops.jobs WHERE status IN ('QUEUED', 'RUNNING')
-), classified AS (
-    SELECT *, CASE WHEN status = 'RUNNING' THEN 'running'
-                   WHEN NOT live THEN 'cleanup'
-                   WHEN run_after <= now() OR slot_wait <= now() THEN 'waiting'
-                   ELSE 'scheduled' END AS state
-    FROM active
-)
-SELECT type AS job_type,
-       count(*) FILTER (WHERE state = 'waiting') AS due,
-       count(*) FILTER (WHERE state = 'running') AS running,
-       count(*) FILTER (WHERE state = 'scheduled') AS scheduled,
-       count(*) FILTER (WHERE state = 'cleanup') AS awaiting_cleanup,
-       extract(epoch FROM now() - min(least(slot_wait, run_after)) FILTER (WHERE state = 'waiting')) AS oldest_due_seconds
-FROM classified GROUP BY type;
+CREATE OR REPLACE VIEW tank_metrics.work_now AS
+SELECT 'news item' AS work,
+       count(*) FILTER (WHERE next_attempt_at <= now()) AS due,
+       NULL::bigint AS running,
+       count(*) FILTER (WHERE next_attempt_at > now()) AS scheduled,
+       extract(epoch FROM now() - min(next_attempt_at) FILTER (WHERE next_attempt_at <= now())) AS oldest_due_seconds
+FROM tank.items WHERE status = 'NEW'
+UNION ALL
+SELECT 'analyst turn',
+       count(*) FILTER (WHERE s.turn_started_at IS NULL AND coalesce(s.next_turn_at, w.since) <= now()),
+       count(*) FILTER (WHERE s.turn_started_at IS NOT NULL),
+       count(*) FILTER (WHERE s.turn_started_at IS NULL AND s.next_turn_at > now()),
+       extract(epoch FROM now() - min(greatest(s.next_turn_at, w.since))
+           FILTER (WHERE s.turn_started_at IS NULL AND coalesce(s.next_turn_at, w.since) <= now()))
+FROM tank.agent_sessions s
+JOIN LATERAL (SELECT min(m.created_at) AS since FROM tank.agent_messages m WHERE m.session_id = s.session_id AND m.seq IS NULL) w
+  ON w.since IS NOT NULL OR s.turn_started_at IS NOT NULL
+WHERE s.status = 'OPEN'
+UNION ALL
+SELECT 'Telegram message', count(*) FILTER (WHERE next_attempt_at <= now()), NULL,
+       count(*) FILTER (WHERE next_attempt_at > now()),
+       extract(epoch FROM now() - min(next_attempt_at) FILTER (WHERE next_attempt_at <= now()))
+FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'PENDING'
+UNION ALL
+SELECT 'price backfill', count(*) FILTER (WHERE backfill_status = 'PENDING'), count(*) FILTER (WHERE backfill_status = 'RUNNING'), 0,
+       extract(epoch FROM now() - min(active_from) FILTER (WHERE backfill_status = 'PENDING'))
+FROM tank.capture_targets WHERE expires_at IS NULL OR expires_at > now();
 
-CREATE OR REPLACE VIEW tank_metrics.queue_terminal AS
-SELECT finished_at, type AS job_type,
-       CASE WHEN status = 'FAILED' THEN 'Failed'
-            WHEN attempts = 0 THEN 'Expired · zero recorded attempts'
-            ELSE 'Expired · positive recorded attempts' END AS outcome
-FROM ops.jobs WHERE status IN ('FAILED', 'EXPIRED');
+CREATE OR REPLACE VIEW tank_metrics.work_failed AS
+SELECT observed_at AS at, 'news item' AS work, initcap(status) AS outcome FROM tank.items WHERE status IN ('FAILED', 'EXPIRED')
+UNION ALL
+SELECT closed_at, 'analyst session', 'Failed' FROM tank.agent_sessions WHERE status = 'FAILED'
+UNION ALL
+SELECT created_at, 'Telegram message', 'Failed' FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'FAILED';
+
+GRANT SELECT ON tank_metrics.work_now, tank_metrics.work_failed TO tank_grafana_reader;

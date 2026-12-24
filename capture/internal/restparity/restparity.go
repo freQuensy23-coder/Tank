@@ -2,12 +2,14 @@ package restparity
 
 import (
 	"bytes"
+	"cmp"
 	"compress/gzip"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"os"
 	"sort"
@@ -15,15 +17,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
 	"github.com/freQuensy23-coder/Tank/capture/internal/capture"
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
 	"github.com/freQuensy23-coder/Tank/capture/internal/parity"
-	"github.com/freQuensy23-coder/Tank/capture/internal/points"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pytime"
 	"github.com/freQuensy23-coder/Tank/capture/internal/rest"
-	"github.com/freQuensy23-coder/Tank/capture/internal/schema"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
 type Exchange struct {
@@ -126,80 +128,71 @@ func (t *transport) RoundTrip(req *http.Request) (*http.Response, error) {
 	}, nil
 }
 
-type fixedClock struct{ t time.Time }
-
-func (c fixedClock) Now() time.Time           { return c.t }
-func (c fixedClock) Monotonic() time.Duration { return 0 }
-
-type sink struct {
+type collected struct {
 	mu   sync.Mutex
-	rows []parity.RowOut
+	rows []marketdata.Row
+	gaps [][]any
 }
 
-func (s *sink) Sink(r points.Row) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.rows = append(s.rows, parity.RowOut{Collection: r.Collection, Key: r.Key, Row: r.Record})
+func (c *collected) Sink(row marketdata.Row) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.rows = append(c.rows, row)
 }
 
-func (s *sink) Flush(context.Context) error { return nil }
+func (c *collected) Flush(context.Context) error { return nil }
 
-type noStore struct{}
+func (c *collected) Enabled(context.Context, slog.Level) bool { return true }
+func (c *collected) WithAttrs([]slog.Attr) slog.Handler       { return c }
+func (c *collected) WithGroup(string) slog.Handler            { return c }
 
-func (noStore) Get(context.Context, string, string) (map[string]any, error) { return nil, nil }
-func (noStore) Range(context.Context, string, string, time.Time, time.Time, map[string]any) ([]map[string]any, error) {
-	return nil, nil
+func (c *collected) Handle(_ context.Context, record slog.Record) error {
+	line := map[string]string{}
+	record.Attrs(func(attr slog.Attr) bool {
+		line[attr.Key] = attr.Value.String()
+		return true
+	})
+	if line["kind"] == "" {
+		return nil
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.gaps = append(c.gaps, []any{line["instrument"], line["kind"], cmp.Or(line["reason"], line["class"])})
+	return nil
 }
-func (noStore) Projection(context.Context, string, []string, string, time.Time, time.Time, []string) ([]map[string]any, error) {
-	return nil, nil
-}
-func (noStore) Earliest(context.Context, string, string, time.Time, time.Time, map[string]any) (time.Time, bool, error) {
-	return time.Time{}, false, nil
-}
-func (noStore) PruneFetches(context.Context, time.Time) (int64, error) { return 0, nil }
-func (noStore) LatestTrades(context.Context, []string, time.Time) (map[string]map[string]any, error) {
-	return nil, nil
-}
-func (noStore) LatestRecords(context.Context, string, []string, string, []string) ([]map[string]any, error) {
-	return nil, nil
-}
-func (noStore) HotTokens(context.Context) ([]map[string]any, error)              { return nil, nil }
-func (noStore) BackfillRuns(context.Context, []string) ([]map[string]any, error) { return nil, nil }
-func (noStore) ClaimRequest(context.Context, string, time.Time) (map[string]any, error) {
-	return nil, nil
-}
-func (noStore) FinishRequest(context.Context, map[string]any) error { return nil }
 
-func Run(p *Payload) (*parity.Output, error) {
-	meta := map[string]any{"instruments": p.Instruments, "recorded_at": p.RecordedAt}
-	instruments := parity.Instruments(meta)
+func recorded(exchanges []Exchange) *http.Client {
+	answers := &transport{byKey: map[string][]Exchange{}, served: map[string]int{}}
+	for _, ex := range exchanges {
+		key := Match(ex.Method, ex.URL, ex.Params, ex.JSON)
+		answers.byKey[key] = append(answers.byKey[key], ex)
+	}
+	return &http.Client{Transport: answers}
+}
+
+func Run(ctx context.Context, p *Payload) (*parity.Output, error) {
+	instruments := parity.Instruments(map[string]any{"instruments": p.Instruments, "recorded_at": p.RecordedAt})
 	if len(instruments) == 0 {
 		return nil, errors.New("fixture without instruments")
 	}
 	now := pytime.MustParse(p.RecordedAt)
-	clock := fixedClock{now}
-	tr := &transport{byKey: map[string][]Exchange{}, served: map[string]int{}}
-	for _, ex := range p.Exchanges {
-		key := Match(ex.Method, ex.URL, ex.Params, ex.JSON)
-		tr.byKey[key] = append(tr.byKey[key], ex)
-	}
-	client := rest.NewClient("TankV0/1.0 (parity)", budget.NewGate(budget.NewMemoryLedger(time.Now), "parity"), clock.Now)
-	client.HTTP = &http.Client{Transport: tr}
+	clk := clock.NewFake(now)
+	gate := budget.NewGate(budget.NewMemoryLedger(nil), "parity")
+	gate.Interval = func(string) time.Duration { return 0 }
+	client := rest.NewClient("TankV0/1.0 (parity)", gate, clk)
+	client.HTTP = recorded(p.Exchanges)
 	venues := capture.RESTVenues(client)
-	out := &parity.Output{Fingerprints: map[string]string{}, Watermarks: map[string]any{}, Trades: []map[string]any{}, Rows: []parity.RowOut{}, Bars: []map[string]any{}, Errors: [][]any{}}
-	rows := &sink{}
+	found := &collected{}
 	byID := map[string]*venue.Instrument{}
 	var order []string
 	for _, inst := range instruments {
 		byID[inst.ID] = inst
 		order = append(order, inst.ID)
 	}
-	svc := capture.New(capture.Options{
-		Instruments: byID, Order: order, ConfigVersion: parity.ConfigVersion, CodeVersion: parity.CodeVersion,
-	}, noStore{}, rows, venues, nil, clock)
-	ctx := context.Background()
+	service := capture.New(capture.Options{Instruments: byID, Order: order, Log: slog.New(found)}, nil, nil, found, venues, nil, clk)
+	out := &parity.Output{Watermarks: map[string]any{}, Trades: []map[string]any{}, Bars: []marketdata.FlowBar{}, Errors: [][]any{}}
 	for _, inst := range instruments {
-		svc.PollOnce(ctx, inst.ID)
+		service.PollOnce(ctx, inst.ID)
 		page, _, err := venues.Venue(inst, 0).Trades(ctx, nil, nil, nil)
 		if err != nil {
 			continue
@@ -213,18 +206,6 @@ func Run(p *Payload) (*parity.Output, error) {
 			out.Trades = append(out.Trades, t.Record())
 		}
 	}
-	for _, r := range rows.rows {
-		if r.Collection == "mkt.capture_gaps" {
-
-			out.Errors = append(out.Errors, []any{r.Row["instrument_id"], r.Row["kind"], r.Row["reason"]})
-			continue
-		}
-		out.Rows = append(out.Rows, r)
-		encoded, err := schema.Encode(r.Collection, r.Row)
-		if err != nil {
-			return nil, fmt.Errorf("%s %s: %w", r.Collection, r.Key, err)
-		}
-		out.Fingerprints[r.Collection+"|"+r.Key] = schema.Fingerprint(encoded, r.Collection)
-	}
+	out.Rows, out.Errors = found.rows, append(out.Errors, found.gaps...)
 	return out, nil
 }

@@ -1,0 +1,33 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "feeds.jsonl.gz": {
+      "cases": 168,
+      "sha256": "3bc4ff69ae102b27edef7bb4ed227c7e3e40640957aade3b90745e65e90848e0"
+    },
+    "instruments.jsonl.gz": {
+      "cases": 180,
+      "sha256": "52db1afea99d3b0d854f9d6245c4b6d721f870219f61983c7f9e6cb7ef3ea499"
+    },
+    "json.jsonl.gz": {
+      "cases": 407,
+      "sha256": "b9a65f7ee40e8b6a0f7db8a3169f27a4d4b1fbf902918293887a0eb8d49df74e"
+    },
+    "pages.jsonl.gz": {
+      "cases": 459,
+      "sha256": "79aa045eb8fbf1a5ecc65e3400268bd589ea2cad827b1be488bdb2da2c3bbf29"
+    },
+    "ported.jsonl.gz": {
+      "cases": 375,
+      "sha256": "784b90b59ccfa252202d2dae985d8eb04d5197fb9317fe9c5485cd2400cbdd89"
+    },
+    "values.jsonl.gz": {
+      "cases": 497,
+      "sha256": "b8bab9720a0e7e478e737ce772d44ace0db1f99190d378776bea3d52badf8fdb"
+    }
+  }
+}

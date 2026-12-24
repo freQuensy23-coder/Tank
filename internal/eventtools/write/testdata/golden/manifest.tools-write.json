@@ -1,0 +1,25 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "add_observation.jsonl.gz": {
+      "cases": 117,
+      "sha256": "290d06954a458e19fe9bd8438180acc0d875c43eb9374a3b9705757b2613dd6a"
+    },
+    "record_event.jsonl.gz": {
+      "cases": 53,
+      "sha256": "4f5fedfc2aca4ee86ad55faf5d76a06594d1f0a64575623cfcd60cc7e03524a7"
+    },
+    "set_assessment.jsonl.gz": {
+      "cases": 225,
+      "sha256": "802ac4ac8cde112347429e2e720c95a5bfef565446dc6c6372b0acd9120fd07c"
+    },
+    "set_beneficiaries.jsonl.gz": {
+      "cases": 327,
+      "sha256": "1b99a8598903f2124d10b00274ad59f3675f2ebadf979a6fef1facfcaf4da289"
+    }
+  }
+}

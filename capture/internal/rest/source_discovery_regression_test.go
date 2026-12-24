@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/budget"
 )
 
 func TestSourceDiscoveryFetchChargesSharedMarketWeights(t *testing.T) {

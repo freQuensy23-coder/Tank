@@ -5,11 +5,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
-	"github.com/freQuensy23-coder/Tank/capture/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/capture/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 )
 
 const Table = "mkt.trades"
@@ -20,6 +23,7 @@ type Inserter interface {
 
 type Trades struct {
 	ch           Inserter
+	clock        clock.Clock
 	code, config string
 	log          *slog.Logger
 	mu           sync.Mutex
@@ -27,12 +31,15 @@ type Trades struct {
 	stamps       map[string]time.Time
 }
 
-const stampKeep = 26 * time.Hour
+const (
+	stampKeep = 26 * time.Hour
+	flushTime = 60 * time.Second
+)
 
 var restStamped = map[string]bool{"coinbase": true, "kraken": true}
 
-func New(ch Inserter, code, config string, log *slog.Logger) *Trades {
-	return &Trades{ch: ch, code: code, config: config, log: log}
+func New(ch Inserter, clk clock.Clock, code, config string, log *slog.Logger) *Trades {
+	return &Trades{ch: ch, clock: clk, code: code, config: config, log: log}
 }
 
 func text(v any) any {
@@ -101,7 +108,7 @@ func (t *Trades) stamp(tr *normalize.Trade) *normalize.Trade {
 
 func (t *Trades) Add(tr *normalize.Trade) {
 	tr = t.stamp(tr)
-	line, err := json.Marshal(t.Row(tr, uint64(time.Now().UnixNano())))
+	line, err := json.Marshal(t.Row(tr, uint64(t.clock.Now().UnixNano())))
 	if err != nil {
 		t.log.Warn("raw trade not stored", "instrument", tr.InstrumentID, "error", err.Error())
 		return
@@ -111,7 +118,7 @@ func (t *Trades) Add(tr *normalize.Trade) {
 	t.mu.Unlock()
 }
 
-func (t *Trades) Flush(now time.Time) error {
+func (t *Trades) Flush(ctx context.Context, now time.Time) error {
 	t.mu.Lock()
 	lines := t.buf
 	t.buf = nil
@@ -124,13 +131,43 @@ func (t *Trades) Flush(now time.Time) error {
 	if len(lines) == 0 {
 		return nil
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, flushTime)
 	defer cancel()
-	if err := t.ch.Insert(ctx, Table, lines); err != nil {
+	left, err := t.insert(ctx, lines)
+	if err != nil {
 		t.mu.Lock()
-		t.buf = append(lines, t.buf...)
+		t.buf = append(left, t.buf...)
 		t.mu.Unlock()
-		return err
 	}
-	return nil
+	return err
+}
+
+func identity(line []byte) string {
+	var trade struct {
+		Instrument string `json:"instrument_id"`
+		ID         string `json:"trade_id"`
+	}
+	if err := json.Unmarshal(line, &trade); err != nil {
+		return ""
+	}
+	return trade.Instrument + "|" + trade.ID
+}
+
+func (t *Trades) insert(ctx context.Context, lines [][]byte) (left [][]byte, err error) {
+	err = t.ch.Insert(ctx, Table, lines)
+	class, refused := store.Refused(err)
+	switch {
+	case err == nil:
+		return nil, nil
+	case !refused:
+		return lines, err
+	case len(lines) == 1:
+		t.log.Error("raw trade refused and dropped", "table", Table, "class", class, "row", identity(lines[0]))
+		return nil, nil
+	}
+	half := len(lines) / 2
+	if left, err := t.insert(ctx, lines[:half]); err != nil {
+		return slices.Concat(left, lines[half:]), err
+	}
+	return t.insert(ctx, lines[half:])
 }

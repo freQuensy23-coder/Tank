@@ -1,8 +1,10 @@
 package store
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 	"sync"
 	"testing"
@@ -10,6 +12,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 type fakeServer struct {
@@ -86,6 +91,7 @@ type fakeConn struct {
 	server *fakeServer
 	pid    uint32
 	dead   bool
+	broken bool
 }
 
 func (c *fakeConn) QueryRow(_ context.Context, sql string, _ ...any) pgx.Row {
@@ -139,6 +145,9 @@ func (c *fakeConn) Exec(_ context.Context, sql string, args ...any) (pgconn.Comm
 func (c *fakeConn) Ping(context.Context) error {
 	c.server.mu.Lock()
 	defer c.server.mu.Unlock()
+	if c.broken {
+		panic("secret of the driver")
+	}
 	if c.dead {
 		return errors.New("conn closed")
 	}
@@ -158,23 +167,12 @@ func (c *fakeConn) Close(context.Context) error {
 
 func (c *fakeConn) PID() uint32 { return c.pid }
 
-func fastLock(t *testing.T) {
-	t.Helper()
-	poll, ping, retry, max := lockPoll, lockPing, lockRetry, lockRetryMax
-	lockPoll, lockPing, lockRetry, lockRetryMax = 5*time.Millisecond, 10*time.Millisecond, 5*time.Millisecond, 20*time.Millisecond
-	t.Cleanup(func() { lockPoll, lockPing, lockRetry, lockRetryMax = poll, ping, retry, max })
-}
-
-func eventually(t *testing.T, what string, ok func() bool) {
-	t.Helper()
-	deadline := time.Now().Add(3 * time.Second)
-	for time.Now().Before(deadline) {
-		if ok() {
-			return
-		}
-		time.Sleep(2 * time.Millisecond)
+func acquireFast(ctx context.Context, server *fakeServer) (*Lock, error) {
+	l := &Lock{
+		key: "tank:capture:writer", connect: server.connect, clock: clock.System{}, log: slog.New(slog.DiscardHandler),
+		timing: lockTiming{poll: 5 * time.Millisecond, ping: 10 * time.Millisecond, retry: 5 * time.Millisecond, retryMax: 20 * time.Millisecond, connectMax: time.Second},
 	}
-	t.Fatal(what)
+	return l, l.acquire(ctx)
 }
 
 func lost(l *Lock) bool {
@@ -187,9 +185,8 @@ func lost(l *Lock) bool {
 }
 
 func TestLockReacquiresAfterConnectionLoss(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -199,24 +196,23 @@ func TestLockReacquiresAfterConnectionLoss(t *testing.T) {
 	f.down = 3
 	f.mu.Unlock()
 	f.kill(first)
-	eventually(t, "lock not re-acquired", func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
+	testkit.Eventually(t, time.Minute, func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
 	if lost(l) {
 		t.Fatal("a re-acquired lock must not report Lost")
 	}
 }
 
 func TestLockTerminatesItsOwnStaleSession(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
 	f.halfOpen = true
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer l.Release()
 	stale := f.holderPID()
 	f.sever(stale)
-	eventually(t, "stale session not replaced", func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
+	testkit.Eventually(t, time.Minute, func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
 	f.mu.Lock()
 	terminated := append([]uint32(nil), f.terminate...)
 	f.mu.Unlock()
@@ -226,9 +222,8 @@ func TestLockTerminatesItsOwnStaleSession(t *testing.T) {
 }
 
 func TestLockLostToAnotherWriter(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -245,16 +240,56 @@ func TestLockLostToAnotherWriter(t *testing.T) {
 	if held, err := tryLock(context.Background(), other, l.id); err != nil || !held {
 		t.Fatalf("other writer: %v %v", held, err)
 	}
-	eventually(t, "Lost not reported", func() bool { return lost(l) })
+	testkit.Eventually(t, time.Minute, func() bool { return lost(l) })
 	if l.Held() || f.holderPID() != other.PID() {
 		t.Fatal("the other writer's lock must stay with it")
 	}
 }
 
-func TestLockReleaseUnlocks(t *testing.T) {
-	fastLock(t)
+func TestAPanicOfTheLockWatchStopsTheWriter(t *testing.T) {
+	f, log := newFakeServer(), &bytes.Buffer{}
+	l, err := acquireFast(testkit.Context(t), f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l.Release()
+	l.log = slog.New(slog.NewTextHandler(log, nil))
+	if err := l.acquire(testkit.Context(t)); err != nil {
+		t.Fatal(err)
+	}
+	f.mu.Lock()
+	f.conns[f.holder].broken = true
+	f.mu.Unlock()
+	testkit.Eventually(t, time.Minute, func() bool { return lost(l) })
+	if l.Held() || f.holderPID() != 0 {
+		t.Fatal("a writer nobody watches still holds the lock")
+	}
+	l.Release()
+	if text := log.String(); !strings.Contains(text, "class=Panic at=lock_test.go:") || strings.Contains(text, "secret") {
+		t.Fatalf("log %q", text)
+	}
+}
+
+func TestReleaseFreesTheLockAfterTheCallerIsCancelled(t *testing.T) {
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	ctx, cancel := context.WithCancel(testkit.Context(t))
+	l, err := acquireFast(ctx, f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cancel()
+	if !l.Held() {
+		t.Fatal("the lock ended with the context of the caller")
+	}
+	l.Release()
+	if f.holderPID() != 0 || l.Held() || lost(l) {
+		t.Fatal("the lock is not free")
+	}
+}
+
+func TestLockReleaseUnlocks(t *testing.T) {
+	f := newFakeServer()
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}

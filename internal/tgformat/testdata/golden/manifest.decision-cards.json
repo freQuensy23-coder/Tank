@@ -1,0 +1,17 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "markdown.jsonl.gz": {
+      "cases": 6197,
+      "sha256": "deac734b48434930d252d20f6c79e41382eacd1c7d93c77ca88f34f653bc65f6"
+    },
+    "text.jsonl.gz": {
+      "cases": 1197,
+      "sha256": "e3ae5c459d51da63d4ec1a2daa5c3ec63cff88e2d712ebd2bcff65b09de8f872"
+    }
+  }
+}

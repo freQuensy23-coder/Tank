@@ -1,0 +1,175 @@
+{
+  "event": {
+    "statement": "Approval changes access.",
+    "token_labels": {
+      "world:WLD": "World (WLD)",
+      "lighter:LIT": "Lighter (LIT)",
+      "uniswap:UNI": "Uniswap (UNI)",
+      "cow:COW": "CoW Protocol (COW)"
+    },
+    "event_state": "APPROVED",
+    "state_verified": true,
+    "freshness": "FRESH",
+    "public_at": "2026-10-18T12:30:00Z",
+    "public_at_prec": "EXACT",
+    "known_to_us_at": "2026-10-18T12:31:00Z",
+    "known_to_us_at_prec": "EXACT",
+    "claims": [
+      {
+        "subject": "World",
+        "predicate": "approved",
+        "object": "product",
+        "accepted": true,
+        "verified": true,
+        "state_claim": "APPROVED",
+        "evidence": [
+          {
+            "item_id": "source-proof",
+            "quote": "World approved product"
+          }
+        ]
+      }
+    ],
+    "beneficiary_map": {
+      "no_credible_secondary_reason": "No eligible dependency rail",
+      "layers": {
+        "ISSUER_PRODUCT": {
+          "note": "Issuer is the primary"
+        },
+        "VENUE_DEX": {
+          "note": "No listing identified"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "No settlement rail identified"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "No execution dependency identified"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No lending pool identified"
+        },
+        "ORACLE_DATA": {
+          "note": "No oracle dependency identified"
+        },
+        "INTEROPERABILITY": {
+          "note": "No cross-chain dependency identified"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No custody provider identified"
+        }
+      }
+    }
+  },
+  "assessment": {
+    "class": "MAJOR",
+    "certainty": "HIGH",
+    "dims": {
+      "economic_directness": {
+        "value": 8
+      },
+      "magnitude": {
+        "value": 7
+      },
+      "permanence": {
+        "value": 6
+      },
+      "distribution_expansion": {
+        "value": 5
+      },
+      "mechanical_flows": {
+        "value": 4
+      },
+      "surprise": {
+        "value": 3
+      },
+      "implementation": {
+        "value": 2
+      }
+    }
+  },
+  "beneficiaries": [
+    {
+      "token_id": "world:WLD",
+      "entity_name": "World",
+      "role": "PRIMARY",
+      "credible": true,
+      "capture_class": "DIRECT",
+      "causal_chain": "Required token gas",
+      "mechanism_evidence": [
+        "mechanism"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "token_id": "world:WLD",
+      "action": "WAIT",
+      "thesis_grade": "A",
+      "trade_grade": "B",
+      "outlook": {
+        "direction": "BULLISH",
+        "potential": "MEDIUM",
+        "best_horizon": "H4",
+        "horizon_reason": "event window",
+        "confidence": "HIGH",
+        "scenarios": {
+          "base": "Product remains available",
+          "upside": "Deployment verified",
+          "failure": "Approval reversed"
+        }
+      },
+      "conditions": [
+        {
+          "role": "UPGRADE",
+          "human_text": "Spot BUY persists"
+        },
+        {
+          "role": "DOWNGRADE",
+          "human_text": "Spot SELL persists"
+        }
+      ]
+    }
+  ],
+  "market_truths": [
+    {
+      "token_id": "world:WLD",
+      "cutoff": "2026-10-18T12:31:00Z",
+      "move_class": "ORGANIC_MIXED",
+      "data_confidence": {
+        "class": "HIGH"
+      },
+      "primary_window": "W4H",
+      "decisive_facts": [
+        {
+          "metric": "price",
+          "value": ".05",
+          "unit": "DECIMAL_RETURN",
+          "window": "W4H"
+        },
+        {
+          "metric": "spot.cvd",
+          "value": "2000",
+          "unit": "NATIVE_TOKEN",
+          "window": "W4H"
+        }
+      ],
+      "relative": {
+        "repricing_band": "EARLY",
+        "windows": {
+          "EVENT": {
+            "r_raw": ".03",
+            "r_btc_adj": ".01"
+          }
+        },
+        "market_context": "NEUTRAL",
+        "context_inputs": {
+          "btc_return_24h": 0.01,
+          "return_normal_range": [
+            -0.02,
+            0.03
+          ]
+        }
+      }
+    }
+  ]
+}

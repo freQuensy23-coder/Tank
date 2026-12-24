@@ -1,38 +1,38 @@
 # syntax=docker/dockerfile:1.7
-FROM ghcr.io/astral-sh/uv:0.11.7 AS uv
-FROM python:3.13.13-slim-bookworm AS runtime-base
-COPY --from=uv /uv /usr/local/bin/uv
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git tini librsvg2-bin && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
-ENV UV_PROJECT_ENVIRONMENT=/opt/tank/venv \
-    UV_LINK_MODE=copy \
-    PATH=/opt/tank/venv/bin:$PATH \
-    PYTHONUNBUFFERED=1
+FROM --platform=$BUILDPLATFORM golang:1.25-bookworm AS build
+WORKDIR /src
+ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly
+COPY go.mod go.sum ./
+RUN --mount=type=cache,id=tank-go-mod,target=/go/pkg/mod \
+    go mod download
+COPY internal/ ./internal/
+COPY cmd/ ./cmd/
+ARG TARGETOS
+ARG TARGETARCH
+ARG GIT_SHA=dev
+RUN --mount=type=cache,id=tank-go-mod,target=/go/pkg/mod \
+    --mount=type=cache,id=tank-go-build-${TARGETOS}-${TARGETARCH},target=/root/.cache/go-build \
+    GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
+    -ldflags "-s -w -X github.com/freQuensy23-coder/Tank/internal/buildinfo.Commit=${GIT_SHA}" \
+    -o /out/tank ./cmd/tank
 
-FROM runtime-base AS dependencies
-COPY pyproject.toml uv.lock ./
-RUN --mount=type=cache,id=tank-uv,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-install-project
-
-FROM runtime-base AS runtime
-COPY --from=dependencies /opt/tank/venv /opt/tank/venv
-COPY pyproject.toml uv.lock ./
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates librsvg2-bin && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 1000 tank \
-    && mkdir -p /data/replay/evidence /codex-auth \
-    && chown -R tank:tank /data /codex-auth
-COPY src ./src
-RUN --mount=type=cache,id=tank-uv,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
-COPY config /app/config
+    && mkdir -p /data /codex-auth \
+    && chown tank:tank /data /codex-auth
+COPY --from=build /out/tank /usr/local/bin/tank
+COPY config/ /app/config/
+RUN chmod -R a+rX /app/config
+WORKDIR /app
 ARG GIT_SHA
 ENV TANK_BUILD_SHA=${GIT_SHA} \
     TANK_CONFIG_DIR=/app/config \
     TANK_DATA_DIR=/data \
-    TANK_OPENMA_URL=http://openma:8787 \
     TANK_CODEX_GATEWAY_HOST=0.0.0.0 \
     TANK_CODEX_GATEWAY_PORT=8790 \
     TANK_CODEX_AUTH_PATH=/codex-auth/auth.json \
     TANK_CLICKHOUSE_URL=http://tank@clickhouse:8123
 USER tank
-ENTRYPOINT ["/usr/bin/tini", "--"]
+HEALTHCHECK --interval=15s --timeout=5s --retries=4 --start-period=120s CMD ["tank", "healthcheck"]
 CMD ["tank", "serve"]

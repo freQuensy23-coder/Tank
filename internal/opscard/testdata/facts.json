@@ -1,0 +1,3179 @@
+{
+ "agent_never_took_it": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "EXPIRED",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "agent_working": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "article_with_summary": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Tether \u0026 Tron \u003cnews\u003e",
+  "Body": "Subscribe\n\n## Summary\n**Tether** froze [funds](https://a.b) \u003cbr\u003e on Tron. More text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "assessment_exhausted": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "ASSESSMENT_INCOMPLETE",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "below_major": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "LOW",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [
+    "Small regional partner",
+    "No new users",
+    "Already public"
+   ],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "beneficiaries_never_chosen": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "blocked_incomplete": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "ANALYSIS_INCOMPLETE",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "blocked_low": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "LOW",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "BELOW_MAJOR",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "blocked_no_map": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "ANALYSIS_INCOMPLETE",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "blocked_then_analysed": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "ANALYSIS_INCOMPLETE",
+   "At": "2026-12-20T10:03:00Z"
+  }
+ },
+ "blocked_then_reassessed": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:07:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "BELOW_MAJOR",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "blocked_with_unknown_reason": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "SOME_NEW_REASON",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "blocked_without_one_decision": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD",
+    "aave:AAVE"
+   ],
+   "TruthTokens": [
+    "aave:AAVE",
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "aave:AAVE"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": {
+   "Reason": "ANALYSIS_INCOMPLETE",
+   "At": "2026-12-20T10:06:00Z"
+  }
+ },
+ "card_failed_http": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "FAILED",
+   "Attempts": 5,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "HTTP 400",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
+  "Refusal": null
+ },
+ "card_failed_transport": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "FAILED",
+   "Attempts": 5,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "ReadTimeout",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
+  "Refusal": null
+ },
+ "card_queued": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
+  "Refusal": null
+ },
+ "card_retrying": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 2,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "HTTP 503",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
+  "Refusal": null
+ },
+ "card_scheduled": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 2,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2099-01-01T09:07:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 41
+  },
+  "Refusal": null
+ },
+ "card_sent": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "corroboration": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": true
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T09:55:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T09:56:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T09:56:30Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T09:57:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T09:57:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "delisted": {
+  "ItemID": "I",
+  "SourceID": "S14",
+  "SourceName": "",
+  "Title": "XGS",
+  "Body": "{\"before\": {\"venue\": \"okx\", \"symbol\": \"XGS-USDT\", \"market_type\": \"SPOT\", \"status\": \"preopen\"}, \"after\": null}",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "event_recorded": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "filter_expired": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "EXPIRED",
+  "Outcome": "GatewayError",
+  "Fetched": true,
+  "Relevance": null,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "filter_failed": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FAILED",
+  "Outcome": "TimeoutError",
+  "Fetched": true,
+  "Relevance": null,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "filter_passed": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 0.62,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "filter_rejected": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FILTERED_OUT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 0.015,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "instrument_event": {
+  "ItemID": "I",
+  "SourceID": "S14",
+  "SourceName": "",
+  "Title": "XGS",
+  "Body": "{\"before\": {\"venue\": \"okx\", \"symbol\": \"XGS-USDT\", \"market_type\": \"SPOT\", \"status\": \"preopen\"}, \"after\": {\"venue\": \"okx\", \"symbol\": \"XGS-USDT\", \"market_type\": \"SPOT\", \"status\": \"live\"}}",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "last_reminder_is_being_answered": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 20
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "later_item_added": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T09:55:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T09:56:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T09:56:30Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T09:57:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T09:57:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "later_item_waiting": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": false,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T09:55:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T09:56:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T09:56:30Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T09:57:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T09:57:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "long_emoji_text": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "**A \u003cb\u003etitle\u003c/b\u003e \u0026 text**",
+  "Body": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "long_statement": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "**Tether** \u003cb\u003e\u0026\u003c/b\u003e 😀 слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово ",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "low_with_codes": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MATERIAL",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [
+    "LOW_CERTAINTY",
+    "LOW_CERTAINTY",
+    "STALE"
+   ],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "market_never_read": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD",
+    "aave:AAVE",
+    "BTC"
+   ],
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "native_turn_without_observation": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "NATIVE_TURN_COMPLETED_WITHOUT_OBSERVATION",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "needs_beneficiaries": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "needs_decision": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": null,
+   "AnalysedAt": "2026-12-20T10:04:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "needs_decision_running": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": null,
+   "AnalysedAt": "2026-12-20T10:04:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "needs_market": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD",
+    "aave:AAVE"
+   ],
+   "TruthTokens": [
+    "aave:AAVE"
+   ],
+   "DecidedTokens": null,
+   "AnalysedAt": "2026-12-20T10:04:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "needs_publication": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "STRUCTURAL_SHOCK",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "no_assessment_after_turn": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "no_decision": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "no_tokens_to_analyse": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [],
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "nothing_but_a_source": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "",
+  "Body": "",
+  "URL": "ftp://a.b/c",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "nothing_published": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "old_reason_without_decision": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "Просто причина",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "progress_after_assessment_exhausted": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 20
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "proposal_with_markdown": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "[ARFC] Onboard mWIN to Aave Horizon",
+  "Body": "**Title:** [ARFC] Onboard mWIN to Aave Horizon **Author:** AaveLabs **Date:** 2026-10-22 ## Summary This proposal adds mWIN as collateral in Aave Horizon. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. ",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "queued_for_agent": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": false,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "quoted_post": {
+  "ItemID": "I",
+  "SourceID": "S29",
+  "SourceName": "",
+  "Title": "Vitalik",
+  "Body": "",
+  "URL": "https://robinhood.com/a",
+  "Quoted": "Vitalik quoted @a: *Big* news. More.",
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reassessed_after_card": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:07:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "reassessed_while_the_card_waits": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:07:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
+  "Refusal": null
+ },
+ "received_direct": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "received_filtered": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": null,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "received_instrument": {
+  "ItemID": "I",
+  "SourceID": "S14",
+  "SourceName": "",
+  "Title": "XGS",
+  "Body": "{\"before\": {\"venue\": \"okx\", \"symbol\": \"XGS-USDT\", \"market_type\": \"SPOT\", \"status\": \"preopen\"}, \"after\": {\"venue\": \"okx\", \"symbol\": \"XGS-USDT\", \"market_type\": \"SPOT\", \"status\": \"live\"}}",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "rejected_with_markup": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "NO_EVENT: \u003cb\u003eПовтор\u003c/b\u003e поста \u0026 *реклама* слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово ",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "rejected_with_reason": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "NO_EVENT: Нет нового события",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "rejected_without_reason": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "NO_EVENT: ",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminded_assessment": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 7,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 7
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminded_result": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 3,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 3,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminded_result_not_read_yet": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 2,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 2,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminded_then_assessed": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 7,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 7
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:11:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminder_of_another_item": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 1,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "reminders_exhausted": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FAILED",
+  "Outcome": "AGENT_INCOMPLETE",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "route_expired": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "EXPIRED",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "route_failed_scored": {
+  "ItemID": "I",
+  "SourceID": "S30",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FAILED",
+  "Outcome": "ValueError",
+  "Fetched": true,
+  "Relevance": 0.9,
+  "Bypassed": false,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "second_analysis_ignores_old_reminders": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 3,
+   "Working": true,
+   "Accepted": false,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "second_card_sent": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 2,
+   "At": "2026-12-20T10:07:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:07:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 43
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 43
+  },
+  "Refusal": null
+ },
+ "session_failed": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FAILED",
+  "Outcome": "SESSION_FAILED",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "GatewayError",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "session_failed_without_class": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "FAILED",
+  "Outcome": "SESSION_FAILED",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "turn_failed_after_card": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "SESSION_FAILED",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": null
+ },
+ "turn_failed_after_event": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "SESSION_FAILED",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "turn_failed_after_rejection": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "SESSION_FAILED",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "unfiltered_item_compared_with_events": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "unfiltered_item_given_to_the_agent": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "update_failed_after_sent_card": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 2,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "FAILED",
+   "Attempts": 5,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "HTTP 403",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 41
+  },
+  "Refusal": null
+ },
+ "update_refused": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "SENT",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 42
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 42
+  },
+  "Refusal": {
+   "Reason": "NO_MATERIAL_CHANGE",
+   "At": "2026-12-20T10:09:00Z"
+  }
+ },
+ "update_waits_after_sent_card": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 2,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 41
+  },
+  "Refusal": null
+ },
+ "url_with_password": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://user:pw@example.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "url_with_quotes": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://example.com/a?b=\"1\"\u0026c='2'\u003c3\u003e",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "without_url": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ }
+}

@@ -1,0 +1,55 @@
+name: rehearsal
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Dockerfile
+      - capture/Dockerfile
+      - compose.yaml
+      - compose.grafana.yaml
+      - deploy/clickhouse/**
+      - deploy/grafana/**
+      - deploy/postgres/**
+      - deploy/sandbox.Dockerfile
+      - internal/cutover/**
+      - internal/store/migrations/**
+      - scripts/deploy/**
+      - tools/ci/rehearsal/**
+      - tools/openma_export/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rehearsal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cutover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+      - name: Build the image of the session containers
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
+        with:
+          context: .
+          file: deploy/sandbox.Dockerfile
+          load: true
+          tags: tank-sandbox:test
+          cache-from: type=gha,scope=tank-sandbox
+      - name: From the Python release to the Go release and back
+        env:
+          BUILDX_BUILDER: default
+        run: python3 tools/ci/rehearsal/rehearse.py --work "$RUNNER_TEMP/rehearsal" --sandbox-image tank-sandbox:test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: rehearsal-logs
+          path: ${{ runner.temp }}/rehearsal/*.log
+          if-no-files-found: error

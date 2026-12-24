@@ -1,19 +1,20 @@
 # Codex subscription gateway
 
-Tank serves `POST /v1/responses` on `http://tank:8790` in its existing Python
-asyncio process. OpenMA's `gpt-6.1-sol` Model Card uses `api: openai-responses`,
-`base_url: http://tank:8790/v1`, and `CODEX_GATEWAY_KEY` from the host `.env` as its
-Bearer key. The gateway compares that key in constant time before reading the
-request body or the OAuth file. No host port is published.
+The model calls of the agent go through `internal/codexgw`, a part of Tank's own process. It
+adds the operator's ChatGPT sign-in to the request and sends it to the Codex backend. The agent
+loop calls it directly, without HTTP and without a key.
 
-The configured `TANK_CODEX_AUTH_PATH` points to the operator-provisioned
-`/codex-auth/auth.json` in the writable `codex-auth` volume. The application does
-not search the host's Codex configuration, launch `codex login`, fall back to an
-API key, or initiate login. OpenMA and its sandboxes have no mount for this volume.
-Startup and staged reload preflight read only this configured file and validate
-its shape; neither sends a model/authentication request. Missing or invalid
-credentials prevent startup. A valid access token without a refresh token works
-until refresh is needed, then returns `codex_login_required`.
+The same gateway can also be offered over HTTP, for a tool beside Tank: `POST /v1/responses` on
+port 8790, with `CODEX_GATEWAY_KEY` as Bearer key, compared in constant time before the request
+body or the sign-in file is read. Without this key there is no listener. The port is not
+published on the host.
+
+`TANK_CODEX_AUTH_PATH` points to `/codex-auth/auth.json` in the writable volume `codex-auth`,
+provided by the operator. Tank does not search the host's Codex configuration, start
+`codex login`, fall back to an API key, or begin a sign-in. The session containers have no mount
+of this volume. At start Tank only reads the file and checks its form; it sends nothing. Missing
+or invalid credentials prevent the start. An access token that is still valid works without a
+refresh token until a refresh is needed; then the answer is `codex_login_required`.
 
 ## Protocol evidence
 
@@ -23,8 +24,7 @@ checks used real credentials or authenticated endpoints.
 * [Sign in with ChatGPT through a gateway](https://learn.chatgpt.com/docs/enterprise/sign-in-with-chatgpt-through-a-gateway)
   documents `https://chatgpt.com/backend-api/codex`, the ChatGPT Bearer credential,
   `ChatGPT-Account-ID`, and separating the gateway credential from provider auth.
-  This implementation reverses the documented client credential handoff:
-  OpenMA supplies only Tank's internal key; Tank loads and adds the OAuth headers.
+  Here the caller has no credential of the provider; Tank loads it and adds the OAuth headers.
 * Public [openai/codex](https://github.com/openai/codex/tree/ce0323f2f2d3b25e82806cd555237da3db4e1897),
   pinned at `ce0323f2f2d3b25e82806cd555237da3db4e1897` for this inspection:
   [auth storage](https://github.com/openai/codex/blob/ce0323f2f2d3b25e82806cd555237da3db4e1897/codex-rs/login/src/auth/storage.rs)
@@ -43,44 +43,37 @@ checks used real credentials or authenticated endpoints.
   sends streaming `/responses` with SSE acceptance;
   [rate-limit headers](https://github.com/openai/codex/blob/ce0323f2f2d3b25e82806cd555237da3db4e1897/codex-rs/codex-api/src/rate_limits.rs)
   define the provider's usage/reset headers.
-* OpenMA is pinned separately at `85d5361f535c7221de975838dc48444e468cc02e`.
-  Its locked `@earendil-works/pi-ai@1.1.0` package was inspected from the public npm
-  tarball. `dist/api/openai-responses.js` builds generic Responses requests;
-  `dist/api/openai-codex-responses.js` builds subscription requests. The generic
-  provider removes unsupported API-platform parameters only when it sees ChatGPT
-  auth, which OpenMA deliberately does not receive. Tank therefore moves initial
-  system/developer instructions from input to top-level `instructions`, sends
-  `store: false` and `stream: true`, and removes `max_output_tokens`, `temperature`,
-  `prompt_cache_retention` and `prompt_cache_options`. Tools, reasoning effort,
-  encrypted reasoning, service tier, usage, function calls and remaining Responses
-  data pass through. No spending, token or daily quota is imposed by the gateway.
+* The request is an ordinary Responses request. The Codex backend does not accept all of its
+  fields, so Tank moves the first system and developer instructions from the input to the
+  top-level `instructions`, sends `store: false` and `stream: true`, and removes
+  `max_output_tokens`, `temperature`, `prompt_cache_retention` and `prompt_cache_options`.
+  Tools, reasoning effort, encrypted reasoning, service tier, usage, function calls and
+  everything else pass through. The gateway sets no spending, token or daily limit.
 
 These sources establish protocol compatibility, not account entitlement to a model.
 The initial offline suite did not establish live access. Authorized live probes on
 18 October 2026 subsequently verified `gpt-6.1-sol`, SSE, a synthetic tool call and
-result, and nonstream JSON through the actual gateway; see
+result, and nonstream JSON through the first implementation of this gateway; see
 [`verification/live-codex-gateway-2026-10-18.json`](verification/live-codex-gateway-2026-10-18.json).
 The provider omitted Content-Type on its SSE responses, so nonstream collection
 uses body framing while preserving actual JSON objects. OAuth refresh and the
-production container deployment were not exercised.
+production container deployment were not exercised, and the Go version has had no live run yet.
 
 ## Refresh and isolation
 
 Provider destinations are fixed module constants and cannot be changed by request
 headers, body parameters or environment proxy settings. Redirects are never
-followed. Requests are built explicitly so HTTPX's response cookie jar cannot
-send cookies to another upstream request. Incoming cookies, authorization,
+followed. There is no cookie jar. Incoming cookies, authorization,
 account, routing and arbitrary headers are never forwarded. The internal key
 never leaves Tank.
 
 Every model call reloads the auth file, observing an operator's replacement.
-Refreshes serialize in one asyncio lock and recheck current credentials. A 401
+Refreshes run one at a time and recheck current credentials. A 401
 triggers at most one refresh/retry; concurrent 401s reuse the replacement. A wave
 of simultaneous failed refreshes shares the same failure for one second to avoid
 replaying a rejected refresh token immediately. This is refresh-failure
 coalescing, not a model usage limit. A request disconnect does not cancel an
-in-flight refresh: its shielded task can persist rotated tokens and is drained
-before HTTP client shutdown.
+in-flight refresh: it still stores the rotated tokens, and the shutdown waits for it.
 
 The refresh response is validated before replacement. Optional absent refresh and
 ID tokens retain their previous values. Tank reloads and merges the file before
@@ -101,7 +94,7 @@ cookies, authorization and arbitrary upstream headers.
 
 ## Streaming and usage limits
 
-SSE bytes are forwarded as they arrive with awaited writes for backpressure.
+SSE bytes are forwarded as they arrive, at the speed of the reader.
 Downstream disconnect cancels the upstream model stream; all paths close the
 upstream response. Existing `response.failed`/`error` events pass through, including
 usage-limit reset data. A broken upstream stream adds a static SSE error instead
@@ -113,23 +106,16 @@ Codex primary/secondary usage/reset headers are retained. A provider 429 remains
 429; Tank invents no retry/reset time and does not automatically retry it. It
 never converts usage limits into a local budget.
 
-## Offline validation
-
-Run:
+## Tests
 
 ```sh
-.venv/bin/pytest tests/test_codex_gateway.py -q
-.venv/bin/ruff check src/tank/codex_gateway.py tests/test_codex_gateway.py
+go test ./internal/codexgw
 ```
 
-The suite starts the actual aiohttp gateway on ephemeral localhost ports, supplies
-only temporary `FAKE-auth.json` files and fake internal keys, and replaces every
-provider/auth HTTP exchange with HTTPX MockTransport. It covers internal auth
-before credential access; header and cookie isolation; request translation;
-provider error and 429/reset preservation; expired-token and concurrent-401
-singleflight refresh; account fallback; optional token retention; external login
-replacement; malformed/expired refresh responses; atomic-write failure; mode-0600
-persistence; redirect refusal; split-secret and rotated-token redaction; SSE failure,
-backpressure/cancellation; nonstream completion/truncation; and lifecycle startup
-without provider traffic. Live model requests, live refresh, operator auth files,
-subscription entitlement and production networking are intentionally not tested.
+The tests use temporary files with false tokens and false keys, and scripted servers instead of
+the provider. They cover the check of the internal key before anything is read, the isolation of
+headers and cookies, the translation of requests, provider errors and limits, expired tokens,
+several failed calls at once with one refresh, an operator who replaces the file meanwhile,
+invalid answers, file mode 0600, refused redirects, secrets split between two chunks, and
+interrupted streams. Live calls, a live refresh and the entitlement of the account are not
+tested.

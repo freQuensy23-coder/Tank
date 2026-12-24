@@ -3,13 +3,14 @@
      over its own limit fails instead of the server being killed. query_log is kept 3 days to find
      heavy queries; the other system log tables are off. tank_postgres is how the server reads the
      days of MAJOR+ events, which the table TTLs keep (HLD §7.1). keep_free_space_bytes leaves the last
-     2 GiB of the shared data disk to PostgreSQL and OpenMA: closer to full, ClickHouse refuses
-     inserts and merges (03 §14). -->
+     2 GiB of the shared data disk to PostgreSQL and Tank: closer to full, ClickHouse refuses inserts
+     and merges (03 §14). The host name database exists only on
+     tank-net: the name postgres could give the address on sandbox-net, where the user tank is refused. -->
 <clickhouse>
     <max_server_memory_usage_to_ram_ratio>0.4</max_server_memory_usage_to_ram_ratio>
     <named_collections>
         <tank_postgres>
-            <host>postgres</host>
+            <host>database</host>
             <port>5432</port>
             <database>tank</database>
             <user>tank</user>

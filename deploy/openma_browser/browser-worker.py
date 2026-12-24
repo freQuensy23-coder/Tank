@@ -27,6 +27,7 @@ REQUEST_TIMEOUT = 75.0
 
 
 RESPONSE_GRACE = 5.0
+CRASH_NOTICE = 2.0
 REPLY_PREFIX = "__TANK_BROWSER_RPC_V1__ "
 
 
@@ -139,6 +140,20 @@ async def serve(state):
     lock = asyncio.Lock()
     context = None
     page = None
+    silent = None
+    crashed = []
+
+    def forget_context(closed):
+        nonlocal context, page
+        if context is closed:
+            context = page = None
+
+    def forget_page(broken):
+        nonlocal page
+        crashed.append(broken)
+        if page is broken:
+            page = None
+
     async with async_playwright() as playwright:
 
         async def operation(request, deadline):
@@ -175,9 +190,15 @@ async def serve(state):
                     )
                 except Exception as error:
                     raise BrowserLaunchFailure(str(error)) from error
+                crashed.clear()
+                context.on("close", forget_context)
                 context.set_default_timeout(30_000)
             if page is None or page.is_closed():
-                page = context.pages[0] if context.pages else await context.new_page()
+                page = (
+                    next((known for known in context.pages if known not in crashed), None)
+                    or await context.new_page()
+                )
+                page.on("crash", forget_page)
             if op == "open":
                 return None
             if op == "goto":
@@ -206,6 +227,38 @@ async def serve(state):
                 return await locator.press(args["key"], timeout=timeout)
             return await locator.inner_text(timeout=timeout)
 
+        async def settled(request, deadline):
+            """Run one action; a page that crashed does not fail the next one.
+
+            A crash is announced after the action that met it has failed: wait for it, so the next action gets a
+            new page. A system that writes a core dump announces it seconds later, inside the next action; if that
+            opens an address, it runs again in a new page.
+            """
+            nonlocal silent
+            again = page is not None and page is silent and request.get("op") == "goto"
+            silent = None
+            try:
+                return await operation(request, deadline)
+            except Exception:
+                answered = await answers(deadline)
+                if again and page is None:
+                    return await operation(request, deadline)
+                silent = None if answered else page
+                raise
+
+        async def answers(deadline):
+            if page is None:
+                return True
+            try:
+                await asyncio.wait_for(
+                    page.evaluate("0"), min(CRASH_NOTICE, max(0, deadline - time.monotonic()))
+                )
+            except TimeoutError:
+                return False
+            except Exception:
+                return True
+            return True
+
         async def handle(reader, writer):
             fatal = acquired = False
             task = None
@@ -222,7 +275,7 @@ async def serve(state):
                     raise TimeoutError("Browser request exceeded its budget during action queue") from error
                 acquired = True
                 seconds = remaining(deadline, "browser action")
-                task = asyncio.create_task(operation(request, deadline))
+                task = asyncio.create_task(settled(request, deadline))
 
                 done, _ = await asyncio.wait({task}, timeout=seconds)
                 if not done:
@@ -256,7 +309,15 @@ async def serve(state):
                     lock.release()
 
             try:
-                encoded = json.dumps(response, ensure_ascii=True, allow_nan=False).encode() + b"\n"
+                try:
+                    encoded = json.dumps(response, ensure_ascii=True, allow_nan=False).encode() + b"\n"
+                except (TypeError, ValueError, RecursionError) as error:
+                    encoded = (
+                        json.dumps(
+                            {"version": 1, "ok": False, "error": f"The result is not JSON: {error}"[:4000]}
+                        ).encode()
+                        + b"\n"
+                    )
                 if len(encoded) > MAX_MESSAGE:
                     encoded = b'{"version":1,"ok":false,"error":"Browser response exceeds size limit"}\n'
                 writer.write(encoded)

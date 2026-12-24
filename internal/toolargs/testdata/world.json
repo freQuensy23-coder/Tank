@@ -1,0 +1,158 @@
+{
+ "items": [
+  {
+   "item_id": "ITM-00000000000000000000000001",
+   "source_id": "S01",
+   "url": "https://example.org/launch",
+   "title": "Product launch",
+   "text": "Product is live.",
+   "observed_at": "2026-12-23T10:00:00Z",
+   "source_class": "PRIMARY"
+  },
+  {
+   "item_id": "ITM-00000000000000000000000002",
+   "source_id": "S14",
+   "text": "Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. Второй документ. ",
+   "observed_at": "2026-12-23T11:00:00.123456Z"
+  },
+  {
+   "item_id": "ITM-00000000000000000000000009",
+   "source_id": "S14",
+   "title": "Agent_status of EVT-00000000000000000000000001",
+   "observed_at": "2026-12-22T11:00:00Z"
+  },
+  {
+   "item_id": "web-1",
+   "source_id": "S14",
+   "url": "https://example.org/release/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "title": "x",
+   "observed_at": "2026-12-22T12:00:00Z"
+  }
+ ],
+ "events": [
+  {
+   "event_id": "EVT-00000000000000000000000001",
+   "statement": "Statement 1",
+   "lifecycle": "OPEN",
+   "public_at": "2026-12-23T09:00:00Z"
+  },
+  {
+   "event_id": "EVT-00000000000000000000000002",
+   "statement": "Statement 2",
+   "lifecycle": "OPEN"
+  },
+  {
+   "event_id": "EVT-00000000000000000000000003",
+   "statement": "Statement 3",
+   "lifecycle": "CLOSED"
+  },
+  {
+   "event_id": "EVT-00000000000000000000000004",
+   "statement": "Statement 4",
+   "lifecycle": "MERGED"
+  },
+  {
+   "event_id": "EVT-00000000000000000000000005",
+   "statement": "Statement 5",
+   "lifecycle": "INVALIDATED"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "CLM-00000000000000000000000001",
+   "event_id": "EVT-00000000000000000000000001",
+   "type": "STATE",
+   "quote": "Product is live.",
+   "subject": "World",
+   "predicate": "launched",
+   "object": "product",
+   "verified": true,
+   "directionality": "BOTH",
+   "evidence_class": "PRIMARY_FACT",
+   "accepted": true,
+   "evidence": [
+    {
+     "item_id": "ITM-00000000000000000000000001",
+     "quote": "Product is live."
+    }
+   ]
+  },
+  {
+   "claim_id": "CLM-00000000000000000000000002",
+   "event_id": "EVT-00000000000000000000000001",
+   "type": "STATE",
+   "quote": "Second quote",
+   "subject": "World",
+   "predicate": "launched",
+   "object": "product",
+   "verified": false,
+   "directionality": "BOTH",
+   "evidence_class": "PRIMARY_FACT",
+   "accepted": true,
+   "evidence": [
+    {
+     "item_id": "ITM-00000000000000000000000002",
+     "quote": "Second quote"
+    },
+    {
+     "item_id": "ITM-00000000000000000000000001",
+     "quote": "Second quote"
+    },
+    {
+     "item_id": "ITM-00000000000000000000000001",
+     "quote": "Second quote"
+    }
+   ],
+   "state_claim": "LIVE"
+  },
+  {
+   "claim_id": "CLM-00000000000000000000000003",
+   "event_id": "EVT-00000000000000000000000002",
+   "type": "STATE",
+   "quote": "Foreign",
+   "subject": "World",
+   "predicate": "launched",
+   "object": "product",
+   "verified": true,
+   "directionality": "BOTH",
+   "evidence_class": "PRIMARY_FACT",
+   "accepted": true,
+   "evidence": [
+    {
+     "item_id": "ITM-00000000000000000000000099",
+     "quote": "Foreign"
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "cond_id": "CND-00000000000000000000000001",
+   "event_id": "EVT-00000000000000000000000001",
+   "token_id": "uniswap:UNI",
+   "role": "UPGRADE",
+   "human_text": "Data confidence becomes high",
+   "expr": {
+    "metric": "dc.class",
+    "op": "==",
+    "value": "HIGH"
+   },
+   "status": "ARMED",
+   "created_at": "2026-12-23T10:00:00Z"
+  },
+  {
+   "cond_id": "CND-00000000000000000000000002",
+   "event_id": "EVT-00000000000000000000000002",
+   "token_id": "uniswap:UNI",
+   "role": "UPGRADE",
+   "human_text": "Data confidence becomes high",
+   "expr": {
+    "metric": "dc.class",
+    "op": "==",
+    "value": "HIGH"
+   },
+   "status": "ARMED",
+   "created_at": "2026-12-23T10:00:00Z"
+  }
+ ]
+}
