@@ -1,224 +1,760 @@
-# Tank data guide — current subscription/Compose/DuckDuckGo baseline
+# Tank data guide
 
-
+Two read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».
 
 | Topic | Rule |
 |---|---|
-| IDs | ULID-based, typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` observation, `CLM-` claim, `EMS-`, `EDG-` beneficiary edge, `MTA-` Market Truth assessment, `DEC-` decision, `CND-` watch condition, `CAL-` call, `ALR-` alert (+ integer version), `RWP-` reaction pack, `JOB-`, `PRP-` proposal, `FIX-` fixture. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Evidence bundles are content-addressed: `EVB-<sha256>`. Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |
-| Time | UTC everywhere; stored with microsecond resolution. Every timestamp field has a sibling precision: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |
-| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as rate per interval + `interval_h`, with derived `rate_8h_eq`. Basis in bps. |
-| Missing data | Never 0. Every measurable is `Measured{value, unit, window, observed_at, precision, coverage, reason}`; when `value = null`, `reason ∈ {NOT_SUPPORTED, SOURCE_FAILED, INCOMPLETE, NOT_APPLICABLE, NOT_ESTIMABLE, PENDING}`. |
+| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id`), `MTA-` one market calculation with its decision (`analysis_id`), `EDG-` beneficiary edge, `CND-` watch (`watch_id`, the `cond_id` of the tools), `CAL-` call. A claim ID is the ID of its reading and a number: `OBS-….1`; an older claim is named `CLM-…`. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |
+| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |
+| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-hour equivalent is `value / interval_h * 8`. Basis in bps. |
+| Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIMABLE`, `PENDING`. |
 | Scores | 0–10 rubric levels (§4.1–4.2, §4.5, §4.7), or `null` with a reason. Scores are never averaged into one number. |
 | Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realized volatility — the normal range is the middle 95% of the token's own values for the same window length over its stored history (up to 90 days, 01 §9; at least 7 days, one weekly cycle, else n/a). "Beyond normal" means outside it. Each token is judged against itself; 95% is the usual significance level. |
 | Majority | "Most" means more than half — of volume, of net flow, of a USD change. |
 | Significant flow | A net flow counts as BUY or SELL only when `\|CVD\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens in only 5% of windows. Otherwise it is NEUTRAL. |
-| Versioning | Every derived record stores `config_version` and `code_version`; every agent-derived record also stores `model_id`, `prompt_version` (the agent and skill version in OpenMA) and the OpenMA session id, whose log holds the raw responses. |
+| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |
 
 ---
 
+# Executable sandbox access
+
+- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql "$TANK_DB_URL"`. Read-only. Eight tables of the schema `tank` can be read: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.
+- **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`, `liq_obs`, `book_summaries` and `trades`.
+  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.
+  - Always filter on `instrument_id` and the time column: only the partitions needed are read.
+  - Queries run read-only, at most 120 s and 1.5 GB each.
+- **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.
+
+Never print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.
+
+```python
+import json, os, urllib.parse
+import httpx, psycopg
+from psycopg.rows import dict_row
+
+def q(sql, **params):
+    with psycopg.connect(os.environ["TANK_DB_URL"], row_factory=dict_row) as connection:
+        return connection.execute(sql, params).fetchall()
+
+def ch(sql, **params):
+    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ["TANK_DB_URL"]).password)
+    answer = httpx.post(
+        "http://clickhouse:8123/", content=sql, timeout=130,
+        params={"default_format": "JSONEachRow", **{f"param_{name}": value for name, value in params.items()}},
+        headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": password},
+    )
+    if answer.is_error:
+        raise RuntimeError(answer.text)
+    return [json.loads(line) for line in answer.text.splitlines()]
+```
+
+A `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id="EVT-…")`, `ch(sql, instrument="binance:spot:BTCUSDT", start="2026-12-24 00:00:00", end="2026-12-24 01:00:00")`. In `q` a literal percent sign is written `%%`. `pandas.DataFrame(q(sql))` gives a data frame. `ch` returns decimals as Python floats and times as text; for exact decimals use `json.loads(line, parse_float=Decimal)`.
+
+Tank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded `items.relevance` and `items.route` instead of calling a substitute classifier. The current 0.5 cutoffs are uncalibrated for Decision-1.
+
+Web search: use Tank's `web_search(query)`. It searches with Firecrawl, returns at most 10 results and stores titles, URLs and descriptions as durable evidence (`items`, source `WEB`, `evidence_kind = SEARCH_RESULT`). A failed or empty search returns an explicit error; there is no other search engine behind it. The search key belongs to the service and is not in the sandbox. Read a page with `fetch_page`.
+
+Etherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ["ETHERSCAN_API_KEY"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.
+
+The sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt` tables, written only by tank-capture; read it there.
 
 
+# Finding record IDs for tool arguments
+
+Tank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.
+
+- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.
+- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.
+- **Implicit records take no ID:** the current event (in every tool scoped to it) and the incoming source (`record_event`, `add_observation`, `get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, the `merge_into` target, the `add_observation` document of a callback without an incoming source (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), claim evidence from another document, assessment and beneficiary evidence (claims of the current event), `supersedes_claim_ids`, the watch to DISARM.
+- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.
+
+## Source document by URL
+
+```sql
+SELECT item_id, source_id, meta ->> 'evidence_kind' AS kind, observed_at, title
+FROM tank.items
+WHERE url = %(url)s
+ORDER BY observed_at DESC;
+```
+
+A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).
+
+A document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:
+
+```sql
+SELECT item_id, source_id, observed_at, title
+FROM tank.items
+WHERE search @@ phraseto_tsquery('simple', %(excerpt)s)
+  AND strpos(coalesce(title, '') || ' ' || coalesce(body, ''), %(excerpt)s) > 0
+ORDER BY observed_at DESC
+LIMIT 20;
+```
+
+## The current event
+
+```sql
+SELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle
+FROM tank.events e
+JOIN tank.event_items r USING (event_id)
+JOIN tank.items i USING (item_id)
+WHERE i.url = %(url)s;
+```
+
+`url` is the URL of the incoming source.
+
+## Claims of an event
+
+```sql
+SELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,
+       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,
+       (f ->> 'verified')::boolean AS verified
+FROM tank.event_items r
+CROSS JOIN LATERAL jsonb_array_elements(r.facts) f
+WHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL
+ORDER BY r.created_at, r.reading_id;
+```
+
+Claims of the event that contains a source URL, without its event_id first:
+
+```sql
+SELECT r.event_id, f ->> 'fact_id' AS claim_id, f ->> 'quote' AS quote, f ->> 'subject' AS subject,
+       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,
+       (f ->> 'verified')::boolean AS verified
+FROM tank.event_items r
+CROSS JOIN LATERAL jsonb_array_elements(r.facts) f
+WHERE f ->> 'milestone_id' IS NULL
+  AND r.event_id IN (
+    SELECT o.event_id FROM tank.event_items o JOIN tank.items i USING (item_id) WHERE i.url = %(url)s)
+ORDER BY r.created_at, r.reading_id;
+```
+
+Narrow to one claim with `AND strpos(f ->> 'quote', %(quote)s) > 0`. The rows come in the order in which the claims were recorded. A fact with a `milestone_id` is the recorded outcome of a milestone and not a claim, so it cannot be cited. After `merge_into`, the claims belong to the surviving event.
+
+## Events by statement, time or token
+
+```sql
+SELECT event_id, statement, public_at, known_at, lifecycle, stage
+FROM tank.events
+WHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')
+  AND to_tsvector('simple', statement) @@ plainto_tsquery('simple', %(words)s)
+ORDER BY known_at DESC
+LIMIT 20;
+```
+
+Every word of `words` must occur in the statement, in any order and as a whole word. By public time:
+
+```sql
+SELECT event_id, statement, public_at, known_at, lifecycle, stage
+FROM tank.events
+WHERE public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz
+ORDER BY public_at DESC
+LIMIT 20;
+```
+
+By token; `token_ids` holds the tokens the event mentions and those of its assessment and beneficiaries:
+
+```sql
+SELECT event_id, statement, public_at, known_at, lifecycle, stage, class
+FROM tank.events
+WHERE token_ids @> ARRAY[%(token_id)s]
+ORDER BY known_at DESC
+LIMIT 20;
+```
+
+By entity:
+
+```sql
+SELECT event_id, statement, public_at, known_at, lifecycle, stage
+FROM tank.events
+WHERE entities @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))
+ORDER BY known_at DESC
+LIMIT 20;
+```
+
+A merged event names its survivor in `merged_into`.
+
+## Watch conditions of an event
+
+```sql
+SELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, created_at
+FROM tank.watches
+WHERE event_id = %(event_id)s AND status = 'ARMED' AND kind <> 'MILESTONE'
+ORDER BY created_at;
+```
+
+`expr` is the market condition of kind `METRIC`; for kind `REVIEW`, `text` is the question and `due_at` the time to look at it again.
+
+## Registry keys
+
+The registries are files, not tables:
+
+```python
+import yaml
+
+registry = yaml.safe_load(open("/home/user/.skills/tank-data/registry/registry.yaml"))
+sources = yaml.safe_load(open("/home/user/.skills/tank-data/registry/sources.yaml"))
+
+def tokens(name):
+    return [(t["token_id"], t["symbol"], t["project"]) for t in registry["tokens"]
+            if name.lower() in (t["symbol"].lower(), t["project"].lower())]
+
+def entities(name):
+    return [(e["entity_id"], e["names"]) for e in registry["entities"]
+            if name.lower() in [known.lower() for known in e["names"] + e["aliases"]]]
+
+def instruments(token_id):
+    return [(i["instrument_id"], i["venue"], i["market_type"]) for i in registry["instruments"] if i["token_id"] == token_id]
+
+source_names = {s["source_id"]: s["name"] for s in sources["sources"]}
+```
+
+`get_registry` answers the same questions, resolves names through all aliases and also returns the dependency map. A project or token outside the registry has no key: name it (`entities[].name`, `token_names`, `entity_name`, `token_name`); Tank refuses a name its registry resolves and asks for the key. To look one up, pass its name or ticker in `name` of `list_open_events` or `get_registry`; never compose a key for it.
+
+
+# Tables in PostgreSQL
+
+Schema `tank`. `?` marks a column that may be NULL. Columns not listed are for the work of the service.
+
+## tank.items
+
+One piece of news, or one page or search result the analyst read as evidence.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `item_id` | text | Key |
+| `source_id` | text | Registry key of the source, or `WEB` for evidence read by the analyst |
+| `external_id` | text | ID given by the source (GUID, post ID, filing accession, commit) |
+| `feed` | text? | Feed of the source |
+| `url`, `title` | text? | |
+| `body` | text? | The only copy of the text; NULL until the article page is fetched |
+| `meta` | jsonb | Source-specific: quoted posts, vote status, instrument details. For `WEB`: `evidence_kind` `FETCHED_PAGE` or `SEARCH_RESULT` |
+| `published_at`, `published_precision` | timestamptz?, text? | Time given by the source |
+| `observed_at` | timestamptz | When Tank saw it |
+| `status` | text | `BASELINE` (already in the feed at its first read), `EVIDENCE` (read by the analyst), `NEW` (waits for filtering and routing), `DUPLICATE`, `FILTERED_OUT`, `WITH_AGENT`, `DONE`, `FAILED`, `EXPIRED` |
+| `outcome` | text? | Why it stopped |
+| `duplicate_of` | text? | The item stored first with the same text |
+| `relevance` | double precision? | Score of the filter, 0 to 1 |
+| `route` | jsonb? | `{decision, basis, event_id, candidates: [event_id], scores: {event_id: 0..1}}` |
+| `search` | tsvector | Whole words of the title and the first 100,000 characters of the text, configuration `simple` |
+
+Items by words, newest first (`search_tank_items` does the same):
+
+```sql
+SELECT item_id, source_id, observed_at, status, title, url
+FROM tank.items
+WHERE search @@ plainto_tsquery('simple', %(words)s) AND observed_at > now() - interval '90 days'
+ORDER BY observed_at DESC
+LIMIT 50;
+```
+
+## tank.events
+
+One real-world change.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `event_id` | text | Key |
+| `statement` | text | One neutral factual sentence |
+| `token_ids` | text[] | Tokens mentioned or affected |
+| `entities` | jsonb | `[{entity_id, name, role: ACTOR, COUNTERPARTY, SUBJECT or REGULATOR}]`; `name` for one outside the registry |
+| `lifecycle` | text | `OPEN`; `CLOSED` after 7 quiet days with nothing left to wait for; `INVALIDATED` by an official denial; `MERGED` into an earlier event |
+| `merged_into` | text? | The event that absorbed this one |
+| `stage`, `stage_verified` | text, boolean | Highest stage stated by a HIGH or MEDIUM claim; true when it rests on a verified claim. The history is `stage_after` of `tank.event_items` |
+| `negative_marker` | text? | `CANCELLED`, `REVERSED`, `REJECTED`, `PAUSED` |
+| `certainty`, `certainty_reason` | text, text? | `HIGH`, `MEDIUM`, `LOW` |
+| `freshness` | text? | `FRESH`, `NORMAL`, `MEDIUM`, `POOR`, `OLD`, `STALE` |
+| `event_time` | timestamptz? | When it happened or will happen, only if the exact time is known |
+| `public_at`, `public_precision` | timestamptz?, text? | When it became public |
+| `known_at` | timestamptz | When Tank first knew of it; only ever moves earlier |
+| `last_news_at` | timestamptz | Start of the 3-day routing window |
+| `class` | text? | `LOW`, `MATERIAL`, `MAJOR`, `STRUCTURAL_SHOCK` |
+| `major_at` | timestamptz? | First time the class was MAJOR or higher |
+| `assessment` | jsonb? | Current assessment, see below |
+| `beneficiaries` | jsonb? | Current beneficiary map, see below |
+| `reviews` | jsonb | Human labels of an event without a card |
+
+```
+assessment
+  dims: {economic_directness, magnitude, permanence, distribution_expansion,
+         mechanical_flows, surprise, implementation :
+         {value: 0..10?, reason: str?, rationale: str, evidence: [claim_id]}}
+  class_reasons: [str]               # reasons for events.class
+  magnitude_basis: {...}?
+  horizon: {impact_start, ramp_shape, dependencies: [str], time_to_materiality, timing_confidence}
+  capture_chains: [{
+    token_id
+    headline_activity, eligible_activity, effective_fees, protocol_capture : measured value with unit and reason
+    capture_recipient: str?
+    token_mechanism: {type, active: bool, conditional_on: str?, evidence: [claim_id]}
+    capture_score: 0..10?; capture_class: DIRECT | INDIRECT | NARRATIVE_ONLY | UNKNOWN
+    conditional: bool; caps_applied: [rule_id] }]
+  assessed_at: ts
+
+beneficiaries
+  mapped_at: ts
+  layers: {StackLayer: {status: FOUND | NONE | UNKNOWN, edges: [edge_id], note: str?}}
+  edges: [{
+    edge_id, entity_id?, token_id?
+    role: PRIMARY | SECONDARY | COMPETITOR | LOSER; layer; direction: POSITIVE | NEGATIVE
+    causal_chain: str
+    integration_state: str?          # highest supported; null for PRIMARY (event stage applies)
+    exposure_score: 0..10; edge_certainty; tradable: bool; credible: bool
+    evidence: [claim_id]
+    current: false }]                # only on an entry that left the map but is still referred to
+  analysis_set: [token_id]           # tokens sent to Market Truth
+  least_repriced: {edge_id?, reason: str}?
+  no_credible_secondary_reason: str?
+```
+
+Scores and class of past events of a token:
+
+```sql
+SELECT e.event_id, e.statement, e.known_at, e.class, d.key AS dimension, (d.value ->> 'value')::numeric AS score
+FROM tank.events e
+CROSS JOIN LATERAL jsonb_each(e.assessment -> 'dims') d
+WHERE e.token_ids @> ARRAY[%(token_id)s] AND e.assessment IS NOT NULL
+ORDER BY e.known_at DESC, d.key
+LIMIT 70;
+```
+
+## tank.event_items
+
+One reading of an item for an event, with its quoted facts. Rows are only added.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `reading_id` | text | Key |
+| `event_id`, `item_id` | text | |
+| `link` | text | `ORIGIN`, `CORROBORATION`, `STATE_UPDATE`, `CONTRADICTION`, `DENIAL` |
+| `public_at`, `public_precision`, `public_basis` | timestamptz?, text?, text? | When the fact of this item became public, and why that time |
+| `freshness` | text? | Grade for this item |
+| `stage_after` | text? | The stage this reading moved the event to, if it did |
+| `facts` | jsonb | The claims, see below |
+| `contradictions` | jsonb | `[{severity: FATAL or UNRESOLVED, token_id?, text, fact_ids: [claim_id]}]` |
+| `created_at` | timestamptz | |
+
+```
+facts[]
+  fact_id                            # the claim ID of the tools
+  type: FACT | STATE | NUMBER | RELATION | TIMESTAMP | MECHANISM | MILESTONE
+  subject, predicate, object, quote: str
+  state_claim: str?                  # event stage, integration state or negative marker
+  directionality, evidence_class: str
+  verified: bool; verification_missing: str?
+  evidence: [{item_id, quote}]
+  supersedes: [claim_id]
+  approval_dependency: {scope, token_ids, claim_ids}?
+  milestone_id: watch_id?            # set only on the outcome of a milestone
+```
+
+Stage history of an event:
+
+```sql
+SELECT r.created_at, r.stage_after, r.link, i.source_id, i.url
+FROM tank.event_items r
+JOIN tank.items i USING (item_id)
+WHERE r.event_id = %(event_id)s AND r.stage_after IS NOT NULL
+ORDER BY r.created_at, r.reading_id;
+```
+
+## tank.token_analyses
+
+One market calculation for an event and a token at one moment, with the decision based on exactly these numbers. Rows that no card uses are deleted after 90 days.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `analysis_id` | text | Key |
+| `event_id`, `token_id` | text | |
+| `cutoff` | timestamptz | Only data known at this moment was used |
+| `created_at` | timestamptz | When the calculation began |
+| `move_class`, `data_confidence` | text? | Copied from `truth` |
+| `truth` | jsonb | The Market Truth document, §2.6 |
+| `action` | text? | `START`, `WAIT`, `EXIT` and so on; NULL until a decision was asked for |
+| `decision` | jsonb? | The decision document, §2.6 |
+| `decided_at` | timestamptz? | |
+| `build` | text | |
+
+`truth` runs to hundreds of kilobytes: select the parts you need.
+
+```sql
+SELECT event_id, cutoff, move_class, data_confidence, action,
+       truth -> 'spot' -> 'W4H' ->> 'direction' AS spot_4h,
+       truth -> 'relative' ->> 'repricing_band' AS repricing_band,
+       decision ->> 'thesis_grade' AS thesis, decision ->> 'trade_grade' AS trade
+FROM tank.token_analyses
+WHERE token_id = %(token_id)s
+ORDER BY created_at DESC
+LIMIT 20;
+```
+
+## tank.cards
+
+One published version of a card. Frozen.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `event_id`, `version` | text, int | Key |
+| `kind` | text | `PRELIMINARY`, `PARTIAL`, `FULL`, `UPDATE` |
+| `class` | text | Class of the event at that moment |
+| `token_ids`, `analysis_ids` | text[] | Tokens and calculations it shows |
+| `body` | jsonb | `{text, rich_message}`: what was sent |
+| `evidence` | jsonb | Frozen copy of the event, claims (`facts`), contradictions, assessment, beneficiaries, and `decisions` by token: `{analysis_id, action, entry_price, invalidation_price, decision}` |
+| `model`, `prompt_version`, `build` | text | |
+| `created_at` | timestamptz | |
+| `reviews` | jsonb | Human labels `{label, reason, at}`: `CATCH`, `LATE`, `FALSE_ALARM`, `NOISE` |
+
+```sql
+SELECT version, kind, class, created_at, body ->> 'text' AS text
+FROM tank.cards
+WHERE event_id = %(event_id)s
+ORDER BY version;
+```
+
+## tank.calls
+
+One START that Tank follows, at most 7 days.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `call_id` | text | Key |
+| `event_id`, `card_version`, `token_id` | text, int, text | The card that said START |
+| `opened_at` | timestamptz | When the reader got it |
+| `entry_price`, `invalidation_price` | numeric? | From the decision of that card |
+| `closed_at`, `closed_by` | timestamptz?, text? | `EXIT` or `EXPIRED`; NULL while the call is open |
+
+```sql
+SELECT c.call_id, c.token_id, c.opened_at, c.entry_price, c.invalidation_price, c.closed_at, c.closed_by, e.statement
+FROM tank.calls c
+JOIN tank.events e USING (event_id)
+WHERE c.token_id = %(token_id)s
+ORDER BY c.opened_at DESC
+LIMIT 20;
+```
+
+## tank.watches
+
+One thing Tank waits for.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `watch_id` | text | Key, the `cond_id` of the tools |
+| `event_id`, `token_id` | text, text? | |
+| `kind` | text | `METRIC` market condition, `REVIEW` question to look at again, `MILESTONE` known date of the event |
+| `origin` | text | `DECISION` or `ANALYST` |
+| `role` | text? | `UPGRADE`, `DOWNGRADE`, `INVALIDATION` |
+| `text` | text | The condition, question or milestone in words |
+| `expr` | jsonb? | `METRIC`: `{metric, window, op, value, persist: {count, unit}}`, or `{all: […]}` with several such conditions |
+| `source_id` | text? | `MILESTONE`: the source that will confirm it |
+| `due_at`, `expires_at` | timestamptz?, timestamptz | |
+| `status` | text | `ARMED`, `FIRED`, `CONFIRMED` (a milestone with an official outcome), `EXPIRED`, `CANCELLED` |
+| `fired_at`, `created_at` | timestamptz?, timestamptz | |
+
+Milestones ahead:
+
+```sql
+SELECT w.due_at, w.text, w.source_id, e.event_id, e.statement
+FROM tank.watches w
+JOIN tank.events e USING (event_id)
+WHERE w.kind = 'MILESTONE' AND w.status = 'ARMED'
+ORDER BY w.due_at
+LIMIT 50;
+```
+
+## tank.supply_obs
+
+One supply reading of a token. `EXCHANGE_INVENTORY` is kept 90 days, the other kinds 7 days.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `token_id`, `kind`, `chain`, `ts` | text, text, text, timestamptz | Key; `chain` is empty when the reading is not about one chain |
+| `reason` | text? | Why nothing could be read; NULL means that the reading is available |
+| `payload` | jsonb | By kind, see below |
+
+| `kind` | `payload` |
+|---|---|
+| `EXCHANGE_INVENTORY` | `balances: [{venue, chainid, contract, qty_native, observed_wallets, expected_wallets, complete}]`, `coverage_errors`, `unsupported_venues` |
+| `WALLET_FLOWS` | `flows: [{chainid, tx_hash, from, to, ts, qty_native, classification, exchange, reaches_exchange}]`, `coverage_errors`, `transfer_queries_succeeded` |
+| `UNLOCKS` | `unlocks`: the whole published schedule, with past dates |
+| `LENDING` | `pools: [{pool_id, project, chain, utilization, borrow_apy, total_supply_usd, total_borrow_usd}]`, `identity_evidence` |
+| `CHAIN_LIQUIDITY` | `series`: the last 8 days of the stablecoin supply of `chain` |
+| `FUNDAMENTALS` | `metrics: {dailyFees, dailyRevenue, dailyHoldersRevenue}` with `available`, `complete`, `total24h`, `total30d`; `protocols` with the last 8 days of each series; `fee_scope`; `inference_limits` |
+
+An unlock is potential supply, never a sale. `get_token_facts` gives the unlock schedule and the fundamentals ready to use. Newest reading of every kind:
+
+```sql
+SELECT DISTINCT ON (kind, chain) kind, chain, ts, reason, payload
+FROM tank.supply_obs
+WHERE token_id = %(token_id)s
+ORDER BY kind, chain, ts DESC;
+```
+
+Balances on exchange wallets over time:
+
+```sql
+SELECT s.ts, b ->> 'venue' AS venue, (b ->> 'chainid')::int AS chainid, (b ->> 'qty_native')::numeric AS qty_native
+FROM tank.supply_obs s
+CROSS JOIN LATERAL jsonb_array_elements(s.payload -> 'balances') b
+WHERE s.token_id = %(token_id)s AND s.kind = 'EXCHANGE_INVENTORY' AND (b ->> 'complete')::boolean
+ORDER BY s.ts, venue, chainid;
+```
+
+
+# Market tables in ClickHouse
+
+Database `mkt`, written only by tank-capture. Every table keeps the newest version of a row: read it with `FINAL`. `recorded_at` is when Tank knew the row; to see what was known at a moment, add `recorded_at <= {cutoff:DateTime64(6, 'UTC')}` (`mkt.trades` has `received_ts` instead). All tables have `instrument_id`, `token_id` and `venue`.
+
+**Numbers.** Columns are `Decimal(76, 18)`. Two of them may be multiplied or divided with an exact result. For more operations in one expression, and always for `sum_sq_qty` and for the numbers of `mkt.trades`, convert with `toFloat64` first: a decimal overflow gives a wrong number without an error. `NULL` means unknown, never zero.
+
+**JSON columns** are text: `JSONExtractString(last_trade, 'price')`.
+
+## mkt.klines_1m
+
+One exchange candle of one minute, for every instrument of the registry. Kept for good.
+
+| Column | Meaning |
+|---|---|
+| `open_time` | Start of the minute |
+| `o`, `h`, `l`, `c` | Prices in the quote currency |
+| `volume_native` | Volume in the token |
+| `volume_usd`? | NULL when the quote currency had no USD rate |
+| `quote_usd_rate`? | USD per unit of the quote currency |
+| `complete` | false while the minute is still open |
+| `recorded_at` | |
+
+Hourly candles:
+
+```sql
+SELECT toStartOfHour(open_time) AS hour, argMin(o, open_time) AS open, max(h) AS high, min(l) AS low,
+       argMax(c, open_time) AS close, sum(volume_native) AS volume_native, sum(volume_usd) AS volume_usd
+FROM mkt.klines_1m FINAL
+WHERE instrument_id = {instrument:String} AND complete
+  AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')}
+GROUP BY hour
+ORDER BY hour;
+```
+
+Return of a token on every instrument between two times:
+
+```sql
+SELECT instrument_id, argMin(o, open_time) AS first_price, argMax(c, open_time) AS last_price,
+       toFloat64(last_price) / toFloat64(first_price) - 1 AS r
+FROM mkt.klines_1m FINAL
+WHERE instrument_id IN (SELECT DISTINCT instrument_id FROM mkt.klines_1m WHERE token_id = {token:String}
+                          AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')})
+  AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')}
+GROUP BY instrument_id
+ORDER BY instrument_id;
+```
+
+## mkt.flow_bars_1m
+
+Buying and selling in one minute, built from trades, for tokens under close watch. Kept for good.
+
+| Column | Meaning |
+|---|---|
+| `minute_start` | Start of the minute |
+| `buy_qty`, `sell_qty` | Quantity in the token; the aggressor bought or sold |
+| `buy_usd`?, `sell_usd`? | The same in USD |
+| `n_buy`, `n_sell` | Number of trades |
+| `sum_sq_qty` | Sum of squared trade sizes, `Decimal(76, 36)`, for the significance of the flow |
+| `h`?, `l`?, `c`? | Prices; NULL in a minute without trades |
+| `size_buckets`? | JSON `{B1..B5: {buy_qty, sell_qty, buy_notional, sell_notional, n}}`; limits of a trade in USD: 1k, 10k, 100k, 1m |
+| `boundary_segments`?, `reference_points`? | JSON: parts of the minute and prices at asked moments, for windows that start or end inside it |
+| `last_trade`? | JSON `{trade_id, price, ts}` |
+| `first_trade_id`?, `last_trade_id`? | |
+| `complete` | Proven that no trade of the minute is missing |
+| `gap_reason`? | Why it is not complete |
+| `recorded_at` | |
+
+Net flow of a window with its significance:
+
+```sql
+SELECT count() AS minutes, countIf(NOT complete) AS incomplete, sum(buy_qty) AS buy, sum(sell_qty) AS sell,
+       buy - sell AS cvd, sum(toFloat64(sum_sq_qty)) AS sum_sq,
+       multiIf(incomplete > 0, 'INCOMPLETE', abs(toFloat64(cvd)) < 2 * sqrt(sum_sq), 'NEUTRAL', cvd > 0, 'BUY', 'SELL') AS direction
+FROM mkt.flow_bars_1m FINAL
+WHERE instrument_id = {instrument:String}
+  AND minute_start >= {start:DateTime64(6, 'UTC')} AND minute_start < {end:DateTime64(6, 'UTC')};
+```
+
+A window is complete only when it has one complete bar for every minute.
+
+## mkt.readings
+
+One number a venue published for an instrument. Kept for good.
+
+| Column | Meaning |
+|---|---|
+| `metric` | `OI`, `MARK`, `INDEX`, `VOLUME_24H`, `FUNDING_SETTLED`, `FUNDING_ESTIMATE` |
+| `ts` | Time given by the venue; for a value over an interval, its end |
+| `source` | `rest:<path>` or `ws:<channel>`. With the suffix `@received` the venue gave no time and `ts` is the time of receipt |
+| `value` | `OI` and `VOLUME_24H` in the token, prices in the quote currency, funding as the rate of its interval |
+| `value_usd`? | |
+| `interval_h`? | Funding: hours between payments |
+| `funding_time`? | Funding: when it is or was paid |
+| `ts_bucket_s`? | Length of the interval when the venue gives only intervals |
+| `recorded_at` | |
+
+The same moment can come by two paths as two rows, so count every `ts` once. A settled rate is read from `rest:` first, an estimate from `ws:` first.
+
+```sql
+SELECT ts, argMax(value, (startsWith(source, 'rest:'), source)) AS settled_rate,
+       argMax(interval_h, (startsWith(source, 'rest:'), source)) AS hours, settled_rate / hours * 8 AS rate_8h
+FROM mkt.readings FINAL
+WHERE instrument_id = {instrument:String} AND metric = 'FUNDING_SETTLED'
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+GROUP BY ts
+ORDER BY ts;
+```
+
+Open interest in the token, once per moment. Compare a series only with itself: `binance.usdm.openInterest` is a snapshot, `binance.usdm.openInterestHist` the value of a 5-minute bucket:
+
+```sql
+SELECT source, ts, value AS oi_native, value_usd AS oi_usd
+FROM mkt.readings FINAL
+WHERE instrument_id = {instrument:String} AND metric = 'OI'
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+ORDER BY source, ts;
+```
+
+Basis of a perpetual in bps, from a mark and an index price of one message:
+
+```sql
+SELECT m.ts AS ts, m.value AS mark, i.value AS index_price, (toFloat64(m.value) / toFloat64(i.value) - 1) * 10000 AS basis_bps
+FROM (SELECT ts, source, value FROM mkt.readings FINAL
+      WHERE instrument_id = {instrument:String} AND metric = 'MARK'
+        AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}) AS m
+JOIN (SELECT ts, source, value FROM mkt.readings FINAL
+      WHERE instrument_id = {instrument:String} AND metric = 'INDEX'
+        AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}) AS i
+  ON m.ts = i.ts AND m.source = i.source
+ORDER BY ts;
+```
+
+## mkt.liq_obs
+
+One liquidation. Kept for good.
+
+| Column | Meaning |
+|---|---|
+| `ts` | Time given by the venue |
+| `side` | `LONG_LIQ` or `SHORT_LIQ`: whose position was closed |
+| `price`?, `qty_native`, `notional_usd`? | |
+| `complete_feed` | false when the venue publishes only a sample of its liquidations: such a total is a minimum |
+| `event_hash` | Identity of the row; the venue gives no ID |
+| `recorded_at` | |
+
+```sql
+SELECT venue, side, count() AS n, sum(qty_native) AS qty_native, sum(notional_usd) AS known_usd,
+       countIf(notional_usd IS NULL) AS without_usd, min(complete_feed) AS complete_feed
+FROM mkt.liq_obs FINAL
+WHERE instrument_id IN {instruments:Array(String)}
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+GROUP BY venue, side
+ORDER BY venue, side;
+```
+
+`instruments` is written as `"['binance:perp_linear:WLDUSDT', 'bybit:perp_linear:WLDUSDT']"`.
+
+## mkt.book_summaries
+
+The order book at one moment, every 10 s, for tokens under close watch. Kept 72 to 96 hours; the levels themselves are not stored.
+
+| Column | Meaning |
+|---|---|
+| `exchange_ts` | Time of the book |
+| `mid`, `spread_bps` | |
+| `depth`? | JSON `{bid, ask: {p0_5, p1, p2: {native, usd}}}`: amount within 0.5, 1 and 2% of mid; null when the received levels do not reach that far |
+| `range_covered_pct`? | JSON `{bid, ask}`: how far from mid the received levels reach |
+| `ask_impact`? | JSON `[{usd, impact_bps}]`: average price impact in bps of buying 1k, 3k, 10k, 30k, 100k, 250k, 500k, 1m, 2.5m and 5m USD at once; `impact_bps` null where the book is too thin |
+| `quote_usd_rate`? | |
+| `integrity_ok`, `second_path_confirmed` | Sequence and checksum held; the same book was read by another path (`independent_rest`) |
+| `recorded_at` | |
+
+Spread, depth and the price impact of a purchase of 100,000 USD:
+
+```sql
+SELECT exchange_ts, spread_bps,
+       toFloat64OrNull(JSONExtractString(depth, 'bid', 'p1', 'usd')) AS bid_1pct_usd,
+       toFloat64OrNull(JSONExtractString(depth, 'ask', 'p1', 'usd')) AS ask_1pct_usd,
+       toFloat64OrNull(JSONExtractString(arrayFirst(step -> JSONExtractUInt(step, 'usd') = 100000,
+         JSONExtractArrayRaw(ifNull(ask_impact, '[]'))), 'impact_bps')) AS impact_100k_bps
+FROM mkt.book_summaries FINAL
+WHERE instrument_id = {instrument:String} AND integrity_ok
+  AND exchange_ts >= {start:DateTime64(6, 'UTC')} AND exchange_ts < {end:DateTime64(6, 'UTC')}
+ORDER BY exchange_ts;
+```
+
+## mkt.trades
+
+Every print of the tokens under close watch, 30 days; the days around a MAJOR or bigger event are kept for good. Per-trade questions (sizes, bursts, who traded first) read it directly; minute totals come from `mkt.flow_bars_1m`.
+
+| Column | Meaning |
+|---|---|
+| `trade_id`, `ts` | ID and time given by the venue |
+| `market_type`, `venue_symbol`, `quote_asset` | |
+| `side` | Side of the aggressor: `BUY` or `SELL` |
+| `price`, `qty_native` | `Decimal(38, 18)`: convert with `toFloat64` before calculating |
+| `quote_notional`?, `notional_usd`? | Value in the quote currency and in USD |
+| `usd_reason`? | Why there is no USD value |
+| `trade_aggregation` | What one row is: one fill, or the fills of one order at one price |
+| `raw_first_id`?, `raw_last_id`?, `sequence`?, `sequence_semantics`? | |
+| `received_ts`? | When tank-capture received it |
+
+```sql
+SELECT ts, side, price, qty_native, notional_usd
+FROM mkt.trades FINAL
+WHERE instrument_id = {instrument:String}
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+ORDER BY ts, trade_id;
+```
+
+Largest prints of a token on all venues:
+
+```sql
+SELECT ts, venue, market_type, side, toFloat64(price) AS trade_price, toFloat64(qty_native) AS qty,
+       coalesce(toFloat64(notional_usd), trade_price * qty) AS usd_or_quote
+FROM mkt.trades FINAL
+WHERE token_id = {token:String}
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+ORDER BY usd_or_quote DESC
+LIMIT 50;
+```
+
+
+# Records and registries
 
 Notation: `field: type` · `?` = nullable · `[T]` = list · comments after `#`.
 
 ### 2.1 Registries
 
-```
-SourceRegistryEntry
-  source_id: str                     # slug, e.g. "sec_press"
-  name, provider, endpoint: str
-  bucket: SourceBucket
-  priority: SourcePriority
-  capabilities: [str]                # announcements, filings, governance, trades, oi, funding, ...
-  mode: RSS | ATOM | REST | WS | GRAPHQL | HTML_DIFF | SOCIAL_API | BROWSER | FILE | RPC
-  latency_class: REALTIME | NEAR_REALTIME | DELAYED | HISTORICAL
-  historical_depth: str
-  cost_class: FREE_OPEN | FREE_ACCOUNT | FREE_TIER | PAID
-  paid_gap_ref: str?                 # required when cost_class = PAID
-  auth: NONE | API_KEY | OAUTH | BROWSER_SESSION
-  limits: {rate_per_min: int?, burst: int?, pagination: str?, retention: str?}
-  source_class: SourceClass
-  redundancy_tier: 0 | 1 | 2
-  headless_ok: bool
-  terms_notes: str
-  expected_cadence_s: int
-  adapter_status: AdapterStatus
-
-Entity
-  entity_id: str
-  kind: COMPANY | PROTOCOL | REGULATOR | ISSUER | EXCHANGE | CUSTODIAN | CHAIN | DAO | OTHER
-  names: [str]; aliases: [str]
-  tokens: [token_id]
-  official_sources: [source_id]      # where the Verifier looks first
-  github_repos: [owner/repo]         # S25 repositories this entity publishes; routing identity (§3.1)
-  layers_served: [StackLayer]        # dependency map
-  competes_with: [entity_id]
-  chains: [str]
-
-Token
-  token_id: str                      # e.g. "uniswap:UNI"
-  symbol, name: str
-  entity_id: str?
-  sector: str?
-  chains: [str]
-
-Instrument
-  instrument_id: str                 # e.g. "okx:perp_linear:UNI-USDT-SWAP"
-  token_id, venue: str
-  market_type: MarketType
-  venue_symbol, quote_asset: str
-  contract_multiplier: decimal?      # base units per contract (perps)
-  funding_interval_h: decimal?
-  tick_size, lot_size: decimal
-  active: bool; resolved_at: ts
-
-SectorBasket
-  sector: str; constituents: [token_id]; weighting: EQUAL
-```
-
-### 2.2 Ingestion
+The files under `/home/user/.skills/tank-data/registry/`. Fields that matter for research:
 
 ```
-SourceItem
-  item_id
-  source_id
-  external_id: str?                  # GUID, post ID, filing accession, commit SHA
-  raw_ref: str; raw_sha256: str
-  content_hash: str                  # hash of normalized text, for exact-duplicate detection
-  url: str?
-  title, text: str                   # normalized
-  published_at: ts? (+precision)
-  observed_at: ts
-  source_class: SourceClass
-  relevance: {decision: ALWAYS | SEND | SKIP, p_relevant: 0..1?, model: str?}   # §3.1
-  route: {decision: NEW_SESSION | ADDED, event_id: str?, p_same: 0..1?}?        # §3.1
-  extraction_status: PENDING | DONE | SKIPPED | FAILED
-  extraction_reason: str?
-  # SKIPPED: rejected by the agent (record_event is_event=false, its no_event_reason) or by the filter.
-  # A turn that ends without record_event, add_observation or merge_into for the item leaves it PENDING
-  # with extraction_reason AGENT_REMINDED while Tank reminds the agent; FAILED with AGENT_INCOMPLETE
-  # once the session's reminders are spent (tank reanalyse can queue it again).
+registry.yaml
+  tokens: [{token_id, symbol, name, project, entity_id, identity, contracts, native, sector,
+            coingecko_id, unlock_slug?, defillama_protocol_slugs, official_accounts}]
+  instruments: [{instrument_id, token_id, venue, market_type: SPOT | PERP_LINEAR, venue_symbol, quote_asset,
+                 contract_multiplier?, funding_interval_h?, active}]
+  entities: [{entity_id, kind, names, aliases, tokens, official_sources: [source_id],
+              layers_served: [StackLayer], competes_with: [entity_id], chains}]
+  sector_baskets: [{sector, constituents: [token_id], weighting: EQUAL}]
+  x_accounts: [{handle, role, entity_id, token_id?}]
+  lending_pool_catalog: {source_url, captured_at, source_sha256, pools}
+
+sources.yaml
+  sources: [{source_id, name, bucket, source_class, priority, interval_s, feeds: [{url, kind, interval_s}], limits}]
+
+exchange_addresses.yaml
+  wallet_lists: [{venue, repository, path, commit, addresses}]
+  unavailable: {venue: reason}
 ```
 
-### 2.3 Events
+The dependency map (§2.12) and the metric semantics (§2.10) are not among the files: `get_registry` returns the dependency map.
 
-```
-Event
-  event_id
-  statement: str                     # one neutral factual sentence
-  theme_tags: [str]                  # obvious themes only; never scored
-  entities: [{entity_id | "UNRESOLVED:<name>", role: ACTOR | COUNTERPARTY | SUBJECT | REGULATOR}]
-  tokens_mentioned: [token_id]
-  event_time: ts? (+precision)       # T0
-  public_at: ts (+precision, basis)  # T1: when the event really became public (model estimate, §3.4)
-  known_to_us_at: ts                 # permanent; only ever moves earlier (merge)
-  verified_at: ts?
-  freshness: Freshness
-  event_state: EventState            # highest stage stated by a HIGH or MEDIUM claim
-  state_verified: bool               # true when that stage rests on a HIGH-certainty claim
-  negative_marker: NegativeMarker?
-  certainty: Certainty               # facts
-  timing_confidence: Certainty
-  best_source_class: SourceClass
-  next_milestone: {kind: str, due_at: ts, source_id: str}?
-  lifecycle: EventLifecycle
-  merged_into: event_id?
-  current_ems_id: str?
+### 2.5 Metric semantics
 
-EventObservation
-  obs_id, event_id, item_id
-  link_type: ORIGIN | CORROBORATION | STATE_UPDATE | CONTRADICTION | DENIAL
-  public_at: ts; freshness: Freshness   # model estimate for this item (§3.4)
-  match_method: EXTERNAL_ID | EXACT_HASH | AGENT
-  observed_at: ts
-
-Claim
-  claim_id, obs_id
-  type: FACT | STATE | NUMBER | RELATION | TIMESTAMP | MECHANISM | MILESTONE
-  subject: entity_id | str; predicate: str; object: str
-  value: {number: decimal, unit: str}?
-  state_claim: EventState | IntegrationState | NegativeMarker | null
-  directionality: Directionality
-  evidence: [{item_id, quote: str}]  # quote must be a verbatim substring of the item text
-  evidence_class: EvidenceClass
-  verified: bool                     # rests on a HIGH-certainty source (§4.4)
-  accepted: bool; rejection_reason: str?
-
-StateChange                          # append-only
-  event_id, edge_id?
-  ladder: EVENT | INTEGRATION
-  from_state, to_state
-  evidence: [claim_id]
-  changed_at: ts
-
-ImpactHorizon
-  impact_start: ImpactStart
-  ramp_shape: RampShape
-  dependencies: [str]
-  time_to_materiality: str
-  timing_confidence: Certainty
-
-EMSAssessment
-  ems_id, event_id, version, cutoff
-  dims: {
-    economic_directness, magnitude, permanence, distribution_expansion,
-    mechanical_flows, surprise, implementation : DimScore }
-  class: EMSClass                    # the agent's class, stored as set (01 §6.3)
-  class_reasons: [str]               # the agent's reasons for the class
-  impact_horizon: ImpactHorizon
-
-DimScore
-  value: 0..10?; reason: str?
-  rationale: str
-  evidence: [claim_id]
-  proposed_by: LLM | RULE
-  caps_applied: [rule_id]
-
-CaptureChain                         # per event × token
-  event_id, token_id, version
-  headline_activity: Measured        # what is advertised/reported
-  eligible_activity: Measured        # portion actually subject to fees/mechanism
-  effective_fees: Measured           # after discounts, rebates, incentives, exemptions
-  protocol_capture: Measured; capture_recipient: str?
-  token_mechanism: {
-    type: BUYBACK | BURN | STAKING_REWARD | FEE_SHARE | GAS | COLLATERAL | REQUIRED_LOCK | NONE | UNKNOWN,
-    active: bool, conditional_on: str?, evidence: [claim_id] }
-  token_flow_annual_usd: Measured
-  token_flow_pct_mcap: Measured
-  capture_score: 0..10?
-  capture_class: CaptureClass
-  conditional: bool
-  caps_applied: [rule_id]
-```
-
-### 2.4 Beneficiaries
-
-```
-BeneficiaryEdge
-  edge_id, event_id, map_version
-  entity_id, token_id?
-  role: BeneficiaryRole
-  layer: StackLayer
-  direction: POSITIVE | NEGATIVE
-  causal_chain: str
-  integration_state: IntegrationState?   # highest verified; null for PRIMARY (event state applies)
-  directionality: Directionality
-  exposure_score: 0..10
-  capture_ref: (event_id, token_id, version)
-  tradable: bool                     # instruments on covered venues
-  edge_certainty: Certainty
-  credible: bool; credibility_reasons: [str]
-  evidence: [claim_id]
-
-BeneficiaryMap
-  event_id, map_version, cutoff
-  layers: {StackLayer: {status: FOUND | NONE | UNKNOWN, edges: [edge_id], note: str}}
-  least_repriced_edge: edge_id?; least_repriced_reason: str?
-  no_credible_secondary_reason: str?
-  analysis_set: [token_id]           # tokens sent to Market Truth
-```
-
-### 2.5 Market data
+Every metric has one entry with these fields; §2.10 gives the entries that matter.
 
 ```
 MetricSemantics
@@ -241,52 +777,11 @@ MetricSemantics
   inference_limits: [str]            # what this metric cannot prove
   verified_at: ts?; verified_by: str?; doc_ref: str?
   critical: bool
-
-FlowBar1m                            # per instrument per minute (hot tier, from trades)
-  instrument_id, minute_start
-  buy_qty, sell_qty                  # native, aggressor side
-  buy_notional, sell_notional        # quote → USD
-  n_buy, n_sell
-  sum_sq_qty                         # Σ q² of the minute's trades (§0 significant flow)
-  open, high, low, close, vwap       # trade-based
-  size_buckets: {B1..B5: {buy_qty, sell_qty, buy_notional, sell_notional, n}}
-  first_trade_id, last_trade_id
-  complete: bool; gap_reason: str?
-
-Kline1m                              # base tier
-  instrument_id, open_time, o, h, l, c
-  volume_native, quote_volume, n_trades
-  taker_buy_native?, taker_buy_quote?
-  complete: bool
-
-BookSummary                          # hot tier, every ⚙10 s per venue
-  instrument_id, exchange_ts, received_ts
-  mid, best_bid, best_ask, spread_bps
-  depth: {bid|ask: {p0_5|p1|p2: {native, usd}?}}   # null when the band is not covered
-  range_covered_pct: {bid, ask}
-  levels_received: int
-  integrity_ok: bool                 # sequence/checksum where the venue provides it
-
-OIObservation
-  instrument_id, ts (+precision), received_ts
-  raw_value, raw_unit, sidedness, metric_key
-  oi_native: decimal?                # normalized via semantics (contracts × multiplier)
-  oi_usd: decimal?                   # reported, or oi_native × mark
-
-FundingObservation
-  instrument_id
-  kind: SETTLED | CURRENT_ESTIMATE
-  rate, interval_h, rate_8h_eq
-  settlement_time | as_of: ts
-  metric_key
-
-LiquidationObservation
-  instrument_id, ts, side: LONG_LIQ | SHORT_LIQ
-  qty_native, notional_usd, price
-  coverage: LiqCoverage
 ```
 
 ### 2.6 Analysis outputs
+
+`MarketTruthAssessment` is `tank.token_analyses.truth` and the content of the Market Truth file; `Decision` is `tank.token_analyses.decision` and, frozen, `tank.cards.evidence -> 'decisions' -> <token_id> -> 'decision'`. The blocks name the main fields; a document has more of them, and a `<field>_prec` next to every time.
 
 ```
 SpotTruth                            # per token × window × cutoff
@@ -351,7 +846,7 @@ DataConfidence
   limiting: {condition, reason}      # printed as the card's "main unknown"
 
 MarketTruthAssessment
-  mta_id, token_id, event_id?, cutoff, primary_window
+  token_id, event_id, cutoff, primary_window
   spot: {window: SpotTruth}
   derivatives: DerivativesTruth | NOT_APPLICABLE
   liquidity: LiquidityTruth
@@ -366,153 +861,23 @@ MarketTruthAssessment
   data_confidence: DataConfidence
   class_confidence: Certainty
 
-MovementOutlook                      # stored as the decision's `outlook`, no id of its own
+MovementOutlook                      # the decision's `outlook`
   direction: DirectionBias; direction_rule: str      # §6.1 row matched
   potential: MovePotential; potential_rule: str      # §6.2 row matched
   best_horizon: Horizon; horizon_reason: str
   scenarios: {base, upside, failure}                 # sentences, no numbers
   confidence: Certainty; caps: {data, event, market_truth}
   tactical: bool
-  conditions: {upgrade: [cond_id], downgrade: [cond_id]}
-```
-
-### 2.7 Decision, alert and audit
-
-```
-Contradiction
-  contradiction_id, event_id, token_id?
-  type: ContradictionType
-  description: str; evidence: [claim_id | metric ref]
-  detected_at; resolved_at?; resolution: str?
-
-WatchCondition
-  cond_id, event_id, token_id
-  role: UPGRADE | DOWNGRADE | INVALIDATION | MILESTONE
-  expr: {metric: str, window: str, op: str, value: any, persist: {count: int, unit: str}}
-     | {milestone: str, due_at: ts}
-  human_text: str
-  created_by: dec_id
-  expires_at: ts
-  status: ARMED | FIRED | EXPIRED | CANCELLED; fired_at: ts?
 
 Decision
-  dec_id, event_id, token_id, cutoff
   thesis_grade: Grade; thesis_rule: str             # §4.8 row matched
   trade_grade: Grade; trade_reasons: [rule_id]
   action: Action; action_rule: rule_id; tactical: bool; investigate: bool
-  call_id: str?
-  contradictions: [contradiction_id]
-  conditions_shown: [cond_id]        # at most 2
-
-Call                                 # open-call store
-  call_id, event_id, token_id
-  opened_by: (alert_id, version); opened_at
-  entry_ref_price: decimal           # reference-venue price at card generation
-  invalidation_price: decimal
-  status: OPEN | CLOSED; closed_by: EXIT | EXPIRED; closed_at?
-
-Alert                                # append-only; one row per version
-  alert_id, version, kind: AlertKind
-  event_id, generated_at
-  card_text: str; card_struct: {section: content}
-  decisions: [dec_id]
-  evidence_bundle_id: str
-  supersedes_version: int?
-
-DeliveryRecord                       # append-only ledger; one row per transition
-  subject: (alert_id, version) | notice_id    # exactly one of the two
-  channel, status: DeliveryStatus
-  message_ref: str?; attempt: int; at: ts; error: str?
-
-OpsNotice                            # append-only; one "Tank Ops" message
-  notice_id, kind: OpsNoticeKind
-  subject_id: str?                   # alert_id of a DELIVERY_FAILED
-  text: str; created_at
-  created_by: scheduler (HEARTBEAT) | delivery (DELIVERY_FAILED)
-
-EvidenceBundle                       # content-addressed JSON
-  bundle_id = sha256(canonical_json)
-  cutoff, request_log, source_items, observations, claims, state_changes,
-  ems, capture_chains, beneficiary_map, market_truth[], outlooks[], decisions[],
-  contradictions[], data_confidence[], unresolved_fields[],
-  config_hash, code_version, model_ids, agent_version, skill_version, session_id, tool_call_ids
-
-ReactionWindowPack                         # scheduler owns the five POST jobs; PRE windows computed immediately
-  rwp_id, event_id, token_id
-  anchor: {type: T0 | T1 | KNOWN_TO_US_AT, ts}
-  checkpoints: [{label: PRE_24H | PRE_4H | PRE_1H | POST_15M | POST_1H | POST_4H | POST_24H | POST_72H,
-                 captured_at, retro: bool, revision: int,
-                 r_raw, r_btc_adj, pctile,
-                 spot_cvd, spot_method: TRADES | NONE, spot_coverage,
-                 oi_native_chg_pct, oi_class,
-                 funding: [{venue, settled, estimate}],
-                 liquidations: {long, short, coverage}}]
+  confidence_limiting: {condition, reason}
+  conditions: [{cond_id, role, expr, human_text}]   # armed as tank.watches of origin DECISION
+  outlook: MovementOutlook
+  entry_ref_price, invalidation_price: decimal?     # reference-venue price; null when no reference price is known
 ```
-
-### 2.8 Control, sidecar, QA
-
-```
-Job
-  job_id, type, priority: 0..4 (0 highest)
-  idem_key: str (unique)
-  payload: json
-  status: QUEUED | RUNNING | DONE | FAILED | EXPIRED
-  attempts, max_attempts
-  run_after, expires_at: ts
-  last_error: str?
-
-HotToken                             # hot-set membership (§9)
-  token_id, event_id
-  priority: int                      # EMS class rank
-  since: ts; expires_at: ts?         # null while an open call or armed condition exists
-
-ExpansionProposal
-  prp_id, hook: ScoutHook
-  concept_name, definition, why_existing_fails, mechanism: str
-  evidence: [ref]; overlap: str
-  recommendation: ScoutRecommendation; confidence: Certainty
-  occurrences: int
-  adversarial_review: {overlap, observability, reusability, decision_value, verdict}
-  human_action: HumanScoutAction?; decided_at?
-
-ReviewRecord
-  review_id, subject: alert_id | event_id
-  label: CATCH | LATE | FALSE_ALARM | NOISE | CORRECT_SILENCE | MISS
-  miss_reason: LATE | WRONG_BENEFICIARY | BAD_DATA | OLD_NEWS | STATE_ERROR |
-               MARKET_TRUTH_ERROR | DELIVERY_FAILURE | SOURCE_NOT_COVERED ?
-  notes; reviewer; at
-
-Fixture
-  fixture_id, name, cutoff
-  anonymized: bool; name_map_ref: str?
-  source_items: [ref]; market_data: [ref]; registry_snapshot: ref; config_version
-  assertions: [{id, target, op, expected}]
-  sealed_outcome_ref: str            # not readable by the pipeline
-```
-
-### 2.9 Storage mapping (ClickHouse: exchange series and prints; PostgreSQL: everything else)
-
-| Table | Key | Notes |
-|---|---|---|
-| `sources`, `entities`, `entity_aliases`, `tokens`, `instruments`, `sector_baskets`, `exchange_addresses` | natural slugs | Loaded from the config repository; version stamped. The dependency map and metric semantics stay in their YAML files; `get_registry` gives agents the dependency map. |
-| `source_items` | `item_id`; unique (`source_id`, `external_id`) | Index `content_hash`, `observed_at`. |
-| `events` | `event_id` | Index `known_to_us_at`, `lifecycle`. |
-| `event_observations`, `claims` | `obs_id`, `claim_id` | FK to events/items. |
-| `state_changes` | serial | Append-only. |
-| `ems_assessments`, `capture_chains`, `beneficiary_maps`, `beneficiary_edges` | id + version | Versioned rows. |
-| `klines_1m`, `flow_bars_1m` | (`instrument_id`, minute) | ClickHouse `mkt.*` (ReplacingMergeTree, daily partitions); base tier 90 days ⚙. |
-| `book_summaries` | (`instrument_id`, ts) | ClickHouse; kept 72 hours; summary fields only (no order-book levels). |
-| `oi_obs`, `funding_obs`, `liq_obs`, `tickers_24h`, `trades` | (`instrument_id`, ts) | ClickHouse (daily partitions); `trades` (every print) 30 days. |
-| `market_truth`, `decisions`, `contradictions`, `watch_conditions`, `calls` | ids | `market_truth` indexed by (`token_id`, `cutoff`); a decision carries its outlook. |
-| `alerts`, `deliveries`, `ops_notices`, `evidence_bundles`, `reaction_checkpoints`, `reviews` | ids | Append-only (UPDATE/DELETE rejected by trigger). A reaction checkpoint embeds its whole Market Truth (about 1 MB); its column `metadata` is the same row without `market_truth`: read and filter checkpoint fields through `metadata`, and `document` only when you need the Market Truth. |
-| `ops_cards` | (`chat_id`, `item_id`) | The "Tank Ops" card of each material and its Telegram message; mutable, edited as notices arrive (§7.6). |
-| `hot_tokens` | (`token_id`, `event_id`) | Hot set (§9); read on start to subscribe the hot tokens again. |
-| `jobs` | `job_id`; unique `idem_key` | The service's job queue (§3.8). |
-| `agent_sessions`, `tool_calls` | `session_id`, `call_id` | The OpenMA sessions of each event (one live session; closed earlier generations keep their rows and `event_id`, indexed, not unique), and every tool call with its input, result and timing (§3.2). |
-| `expansion_proposals` | `prp_id` | Only table the scout role may write, together with its own logs. |
-| `fixtures`, `replay_runs` | — | Files, not tables: fixtures are listed in `tests/fixtures/manifest.json`; a replay run freezes its inputs and outputs in its output directory. Sealed outcomes stay outside anything the pipeline reads. |
-
-Core DDL: §14.
 
 ### 2.10 Metric Semantics registry — initial content (`semantics.yaml`)
 
@@ -659,7 +1024,7 @@ Seed for the beneficiary walk (§4.7). An edge supported only by this map starts
 # Source and market APIs, shared limits
  (S01–S34)
 
-Common to all HTTP sources: header `User-Agent: TankV0/1.0 (<operator contact e-mail>)`; conditional GET (`If-None-Match` / `If-Modified-Since`) where the server returns `ETag` / `Last-Modified`; timeout 20 s; 3 retries with 2/4/8 s backoff; escalated interval 15 s (01 FR-D-02). Each payload is stored raw with SHA-256 before parsing; items are deduplicated by the item key in the tables below.
+Common to all HTTP sources: header `User-Agent: TankV0/1.0 (<operator contact e-mail>)`; conditional GET (`If-None-Match` / `If-Modified-Since`) where the server returns `ETag` / `Last-Modified`; timeout 20 s; 3 retries with 2/4/8 s backoff; escalated interval 15 s (01 FR-D-02). Tank keeps the parsed item and not the raw payload; items are deduplicated by the item key in the tables below.
 
 HTML page sources: Tank collects every link on the page that matches the source's article pattern below, resolves it to an absolute URL, and treats each URL not seen before as a new item; the article page is then fetched for its full text. Zero matches on a successful fetch marks the source DEGRADED (layout change). Every source works from plain HTTP; Tank runs no browser. S19 reads the JSON search behind its page.
 
@@ -844,7 +1209,6 @@ The separate futures depth route follows Binance's [WebSocket change notice](htt
 
 | Source | Endpoint | Use |
 |---|---|---|
-| Binance public data archive | `https://data.binance.vision/data/spot/daily/klines/{S}/1m/{S}-1m-{YYYY-MM-DD}.zip`, `…/spot/daily/aggTrades/{S}/{S}-aggTrades-{date}.zip`, `…/futures/um/daily/klines/{S}/1m/…`, `…/futures/um/daily/metrics/{S}/{S}-metrics-{date}.zip` (5m OI), `…/futures/um/monthly/fundingRate/{S}/{S}-fundingRate-{YYYY-MM}.zip`; each with `.CHECKSUM` = `"<sha256>  <file name>"` — downloaded only by tank-capture (`ARCHIVE_FETCH` capture request), checksum-verified and stored at `/data/archive/binance/<path after /data/>`; read the stored file | Pre-event windows older than REST retention, retro reaction checkpoints, fixture replay (03 §5.2) |
 | DefiLlama API | `https://api.llama.fi/summary/fees/{protocol}?dataType=dailyFees` / `dailyRevenue` / `dailyHoldersRevenue` (`total24h`, `total30d`, `totalDataChart`); `https://stablecoins.llama.fi/stablecoincharts/{chain}`; `https://yields.llama.fi/lendBorrow` (DefiLlama shuts down the free yield endpoints `/pools` and `/chart/{pool}` on 13 Nov 2026, moving them to the paid API; Tank uses only `/lendBorrow`, which the notice does not name and which still answered on 19 Oct 2026) | Capture chain, stablecoin supply of the settlement chain, lending utilization |
 | DefiLlama unlock datasets | `https://defillama-datasets.llama.fi/emissions/{slug}` (list: `…/emissionsProtocolsList`, 371 protocols on 16 Oct 2026); slugs per token in 03 §2.11; none published for 1INCH, ZRX, QNT | `unlocks` for supply context, refreshed daily |
 | Exchange wallets | DefiLlama-Adapters `projects/binance/index.js` at commit `4a6ef31a4eed4f24882a7d82bff50306b40b6d6c` (17 EVM addresses) and `projects/okex/index.js` at commit `b70f0fb4dc9ff463866d676c14d21b0ed0930d76` (323 EVM addresses) → `exchange_addresses.yaml` | Exchange inventory and wallet flows (Bybit, Coinbase, Kraken: no public list → n/a) |
@@ -877,1005 +1241,6 @@ Y = active USDT/USDC/USD market for spot, USDT-margined perpetual for perp. Rege
 Every token has at least three spot venues and two perpetual venues. Binance spot `LITUSDT` is excluded (Litentry history, §4.1).
 
 ---
-
-
-# Design table contracts and deployed schema (PostgreSQL 16 and ClickHouse)
-
-The DDL excerpt below records the design document's table vocabulary and field meanings. It is not an executable dump of the deployed database. Versioned migrations define the implementation. Non-market registry/event/operational rows retain JSONB `document` plus typed projections. Nested objects such as EMS `dims`, Market Truth `divergence` and `data_confidence`, the decision `outlook`, the alert `card_struct`, the job `payload` and tool call `input`/`result` are only in `document`: read them as `document->'outlook'`. GIN indexes exist only on `evt.claims`, `ops.agent_sessions`, `ops.tool_calls`, `out.deliveries` and `out.user_questions`, and serve `document @> '{"key": "value"}'`, not `document->>'key' = 'value'`. Market series and prints are typed ClickHouse tables (the section "Market tables in ClickHouse"): no whole-row `document` or `extras`. Their named JSONB fields hold domain structures such as boundary segments, coverage and per-field missing reasons. Inspect the live read-only schema before composing a query; do not assume that an illustrative primary-key declaration is the physical storage key.
-
-```sql
-SELECT table_schema, table_name
-FROM information_schema.tables
-WHERE table_schema IN ('reg','ingest','evt','mkt','ana','out','ops','scout','qa')
-  AND table_type = 'BASE TABLE'
-ORDER BY table_schema, table_name;
-
-SELECT column_name, data_type, is_nullable
-FROM information_schema.columns
-WHERE table_schema = 'evt' AND table_name = 'events'
-ORDER BY ordinal_position;
-```
-
-Market series are in ClickHouse (the section "Market tables in ClickHouse"):
-
-```sql
-SELECT instrument_id, metric_key, ts, ts_prec, received_ts, oi_native, oi_usd, oi_usd_reason
-FROM mkt.oi_obs FINAL
-WHERE instrument_id = {i:String} AND ts <= {cutoff:DateTime64(6, 'UTC')}
-ORDER BY ts DESC
-LIMIT 20;
-```
-
-Every declared timestamp column, in PostgreSQL and in ClickHouse, has nullable `<field>_prec` and `<field>_prec_reason` columns; exactness is never assigned from ISO formatting. A NULL precision means unknown, with its reason (`INCOMPLETE` when the source did not declare it). Read the precision and its reason with the timestamp. Registry clocks remain in JSONB: bootstrap recursively preserves captured `verified_at`, `resolved_at`, `checked_at` and `identity_reviewed_at` values and their declared precision; it never replaces a historical date with the current collection clock.
-
-```sql
-SELECT ts, ts_prec, ts_prec_reason,
-       received_ts, received_ts_prec, received_ts_prec_reason
-FROM mkt.oi_obs FINAL
-WHERE instrument_id = {i:String} AND ts <= {cutoff:DateTime64(6, 'UTC')}
-ORDER BY ts DESC LIMIT 20;
-```
-
-```sql
-SELECT published_at, published_prec, published_prec_reason,
-       published_at_bucket_size_s, observed_at, observed_at_prec
-FROM ingest.source_items
-WHERE source_id = %s
-ORDER BY observed_at DESC LIMIT 20;
-
-SELECT token_id,
-       document #> '{fundamentals_evidence,verified_at}' AS verified_at,
-       document #> '{fundamentals_evidence,verified_at_prec}' AS verified_at_prec,
-       document #> '{fundamentals_evidence,verified_at_prec_reason}' AS precision_reason
-FROM reg.tokens WHERE token_id = %s;
-```
-
-Source publication is the compatibility exception: SQL `published_prec` retains the existing enum `EXACT`, `BUCKET`, `COLLECTION_ONLY`; bucket duration is explicit in `published_at_bucket_size_s`, while JSON `published_at_precision` carries rich `BUCKET(size)` provenance. A missing publication time can be `COLLECTION_ONLY` with a missing-value reason; it is not the observation time. Other canonical projections use `<field>_prec` (for example `received_ts_prec`) and `<field>_prec_reason`. Never infer occurrence precision from collection time, field formatting, or database microsecond storage.
-
-Use bound parameters for values. Market provenance and null reasons are explicit typed columns or named domain JSONB fields. Missing `buy_usd`, `sell_usd` or USD size buckets require their own standard `null_reasons` entry; valid native quantities and coverage survive missing quote/USD conversion. Never substitute USD zero. Open-interest `ts_prec` and funding `as_of` remain required. Read the actual columns/constraints when a design excerpt and the live projection differ; report the difference rather than inventing a value or altering the schema.
-
-```sql
-CREATE SCHEMA reg; CREATE SCHEMA ingest; CREATE SCHEMA evt; CREATE SCHEMA mkt;
-CREATE SCHEMA ana; CREATE SCHEMA out; CREATE SCHEMA ops; CREATE SCHEMA scout; CREATE SCHEMA qa;
-
-CREATE TABLE ingest.source_items (
-  item_id            text PRIMARY KEY,                 -- ITM-<ulid>
-  source_id          text NOT NULL,                    -- S01..S34
-  feed               text NOT NULL,                    -- e.g. 'binance:catalog48', 'sec:press', 'x:list'
-  external_id        text NOT NULL,                    -- guid / code / document_number / status id / block sha
-  url                text,
-  title              text,
-  body               text,
-  published_at       timestamptz,
-  published_prec     text NOT NULL CHECK (published_prec IN ('EXACT','BUCKET','COLLECTION_ONLY')),
-  observed_at        timestamptz NOT NULL,
-  raw_path           text NOT NULL,
-  raw_sha256         char(64) NOT NULL,
-  content_hash       char(64) NOT NULL,
-  source_class       text NOT NULL,
-  relevance_decision text NOT NULL CHECK (relevance_decision IN ('ALWAYS','SEND','SKIP')),
-  relevance_p        real,
-  route_decision     text CHECK (route_decision IN ('NEW_SESSION','ADDED')),
-  route_event_id     text,
-  route_p            real,
-  extraction_status  text NOT NULL DEFAULT 'PENDING',
-  UNIQUE (source_id, feed, external_id)
-);
-CREATE INDEX ON ingest.source_items (content_hash);
-CREATE INDEX ON ingest.source_items (observed_at);
-
-CREATE TABLE evt.events (
-  event_id           text PRIMARY KEY,                 -- EVT-<ulid>
-  statement          text NOT NULL,
-  theme_tags         text[] NOT NULL DEFAULT '{}',
-  event_time         timestamptz,
-  event_time_prec    text,
-  public_at          timestamptz NOT NULL,
-  public_at_prec     text NOT NULL,
-  public_at_basis    text NOT NULL,
-  known_to_us_at     timestamptz NOT NULL,
-  verified_at        timestamptz,
-  freshness          text NOT NULL CHECK (freshness IN ('FRESH','NORMAL','MEDIUM','POOR','OLD','STALE')),
-  event_state        text NOT NULL,
-  state_verified     boolean NOT NULL,
-  negative_marker    text,
-  certainty          text NOT NULL,
-  timing_confidence  text NOT NULL,
-  best_source_class  text NOT NULL,
-  lifecycle          text NOT NULL,
-  merged_into        text REFERENCES evt.events(event_id),
-  current_ems_id     text
-);
-CREATE INDEX ON evt.events (known_to_us_at);
-CREATE INDEX ON evt.events (lifecycle);
-
-CREATE TABLE evt.event_observations (
-  obs_id        text PRIMARY KEY,
-  event_id      text NOT NULL REFERENCES evt.events(event_id),
-  item_id       text NOT NULL REFERENCES ingest.source_items(item_id),
-  link_type     text NOT NULL,
-  public_at     timestamptz NOT NULL,
-  freshness     text NOT NULL,
-  match_method  text NOT NULL,
-  observed_at   timestamptz NOT NULL
-);
-
-CREATE TABLE evt.claims (
-  claim_id          text PRIMARY KEY,
-  obs_id            text NOT NULL REFERENCES evt.event_observations(obs_id),
-  claim_type        text NOT NULL,
-  subject           text, predicate text, object text,
-  value_num         numeric, value_unit text,
-  state_claim       text,
-  directionality    text NOT NULL,
-  evidence_class    text NOT NULL,
-  verified          boolean NOT NULL,
-  quote             text NOT NULL,
-  accepted          boolean NOT NULL,
-  rejection_reason  text
-);
-
-CREATE TABLE evt.state_changes (                       -- append-only
-  id          bigserial PRIMARY KEY,
-  event_id    text NOT NULL REFERENCES evt.events(event_id),
-  edge_id     text,
-  ladder      text NOT NULL CHECK (ladder IN ('EVENT','INTEGRATION')),
-  from_state  text,
-  to_state    text NOT NULL,
-  evidence    text[] NOT NULL,                         -- claim_ids
-  changed_at  timestamptz NOT NULL
-);
-
-CREATE TABLE evt.ems_assessments (
-  ems_id          text PRIMARY KEY,
-  event_id        text NOT NULL REFERENCES evt.events(event_id),
-  version         int  NOT NULL,
-  cutoff          timestamptz NOT NULL,
-  class           text NOT NULL,
-  class_reasons   text[] NOT NULL,
-  config_version  text NOT NULL,
-  model_id        text NOT NULL,
-  prompt_version  text NOT NULL,
-  UNIQUE (event_id, version)
-);
-
-CREATE TABLE ana.market_truth (
-  mta_id            text PRIMARY KEY,
-  token_id          text NOT NULL,
-  event_id          text REFERENCES evt.events(event_id),
-  cutoff            timestamptz NOT NULL,
-  primary_window    text NOT NULL,
-  move_class        text NOT NULL,
-  support           int,
-  alternatives      text[] NOT NULL,                  -- other eligible move classes (§5.8)
-  flags             text[] NOT NULL,
-  decisive_facts    text[] NOT NULL,
-  class_confidence  text NOT NULL,
-  config_version    text NOT NULL,
-  code_version      text NOT NULL
-);
-CREATE INDEX ON ana.market_truth (token_id, cutoff);
-
-CREATE TABLE ana.decisions (
-  dec_id        text PRIMARY KEY,
-  event_id      text NOT NULL REFERENCES evt.events(event_id),
-  token_id      text NOT NULL,
-  mta_id        text NOT NULL REFERENCES ana.market_truth(mta_id),
-  cutoff        timestamptz NOT NULL,
-  thesis_grade  char(1) NOT NULL, thesis_rule text NOT NULL,
-  trade_grade   char(1) NOT NULL, trade_reasons text[] NOT NULL,
-  action        text NOT NULL,
-  action_rule   text NOT NULL,                         -- A0..A12, B1..B4
-  tactical      boolean NOT NULL,
-  investigate   boolean NOT NULL,
-  call_id       text,
-  conditions    text[] NOT NULL                        -- cond_ids shown on the card (≤ 2)
-);
-
-CREATE TABLE ana.calls (
-  call_id             text PRIMARY KEY,
-  event_id            text NOT NULL REFERENCES evt.events(event_id),
-  token_id            text NOT NULL,
-  opened_by_alert     text NOT NULL,
-  opened_by_version   int  NOT NULL,
-  opened_at           timestamptz NOT NULL,
-  entry_ref_price     numeric NOT NULL,
-  invalidation_price  numeric NOT NULL,
-  status              text NOT NULL CHECK (status IN ('OPEN','CLOSED')),
-  closed_by           text CHECK (closed_by IN ('EXIT','EXPIRED')),
-  closed_at           timestamptz
-);
-
-CREATE TABLE out.alerts (                              -- append-only, one row per version
-  alert_id            text NOT NULL,
-  version             int  NOT NULL,
-  kind                text NOT NULL CHECK (kind IN ('PARTIAL','FULL','UPDATE')),
-  event_id            text NOT NULL REFERENCES evt.events(event_id),
-  generated_at        timestamptz NOT NULL,
-  card_text           text NOT NULL,
-  decisions           text[] NOT NULL,
-  evidence_bundle_id  char(64) NOT NULL,
-  supersedes_version  int,
-  config_version      text NOT NULL,
-  code_version        text NOT NULL,
-  model_id            text,
-  prompt_version      text,
-  PRIMARY KEY (alert_id, version)
-);
-
-CREATE TABLE out.ops_notices (                         -- append-only
-  notice_id   text PRIMARY KEY,
-  kind        text NOT NULL CHECK (kind IN ('ITEM_PROGRESS','ENTRY_ERRORS','ENTRY_ERROR',
-                                            'DELIVERY_FAILED','HEARTBEAT')),
-  subject_id  text,                                    -- item_id / source_id / alert_id
-  text        text NOT NULL,
-  created_at  timestamptz NOT NULL,
-  created_by  text NOT NULL                            -- ops-progress | source-poller | delivery | scheduler
-);
-
-CREATE TABLE out.ops_cards (                           -- mutable: the Ops card of one material
-  item_id      text NOT NULL,
-  chat_id      text NOT NULL,
-  message_ref  text,                                   -- Telegram message edited in place
-  UNIQUE (chat_id, item_id)
-);
-
-CREATE TABLE out.deliveries (                          -- append-only ledger, one row per transition
-  id           bigserial PRIMARY KEY,
-  alert_id     text,
-  version      int,
-  notice_id    text REFERENCES out.ops_notices(notice_id),
-  channel      text NOT NULL,                          -- 'telegram:alerts' | 'telegram:ops'
-  status       text NOT NULL CHECK (status IN ('GENERATED','SENT','FAILED')),
-  message_ref  text,                                   -- Telegram message_id
-  attempt      int  NOT NULL,
-  at           timestamptz NOT NULL,
-  error        text,
-  FOREIGN KEY (alert_id, version) REFERENCES out.alerts(alert_id, version),
-  CHECK ((alert_id IS NOT NULL AND version IS NOT NULL AND notice_id IS NULL)
-      OR (alert_id IS NULL AND version IS NULL AND notice_id IS NOT NULL))
-);
-
-CREATE TABLE ops.jobs (
-  job_id        text PRIMARY KEY,
-  type          text NOT NULL,
-  priority      smallint NOT NULL,
-  idem_key      text NOT NULL UNIQUE,
-  status        text NOT NULL DEFAULT 'QUEUED'
-                CHECK (status IN ('QUEUED','RUNNING','DONE','FAILED','EXPIRED')),
-  attempts      int NOT NULL DEFAULT 0,
-  max_attempts  int NOT NULL,
-  run_after     timestamptz NOT NULL DEFAULT now(),
-  expires_at    timestamptz NOT NULL,
-  last_error    text
-);
-CREATE INDEX ON ops.jobs (status, priority, run_after);
-
--- A column without NOT NULL is null only with its reason in document.missing_fields.<column>;
--- an unknown cost is never stored as 0.
-CREATE TABLE ops.llm_usage (
-  id                  bigserial PRIMARY KEY,
-  at                  timestamptz NOT NULL,
-  call                text NOT NULL,                   -- FILTER | ROUTE (Decision-1) | SESSION | SCOUT
-  subject_id          text NOT NULL,                   -- item_id / event_id / alert_id / prp_id
-  model               text NOT NULL,
-  effort              text,                            -- null for Decision-1
-  input_tokens        int,
-  cache_read_tokens   int,                             -- null for Decision-1
-  cache_write_tokens  int,                             -- null for Decision-1
-  output_tokens       int,
-  cost_usd            numeric(10,6),                   -- null for Decision-1: Azure reports no cost
-  web_searches        int NOT NULL DEFAULT 0,
-  stop_reason         text NOT NULL
-);
-
-CREATE TABLE ops.agent_sessions (
-  session_id      text PRIMARY KEY,                    -- OpenMA session id
-  event_id        text REFERENCES evt.events(event_id),   -- set by record_event; a closed session's event gets a fresh generation, so earlier closed sessions share it
-  opened_by_item  text NOT NULL REFERENCES ingest.source_items(item_id),
-  agent_version   text NOT NULL,                       -- tank-event-analyst@<version>
-  status          text NOT NULL CHECK (status IN ('OPEN','ENDED','FAILED')),
-  opened_at       timestamptz NOT NULL,
-  last_item_at    timestamptz NOT NULL,                -- routing window, §3.1
-  last_event_seq  bigint NOT NULL DEFAULT 0            -- stream resume point
-);
-
-CREATE TABLE ops.tool_calls (
-  call_id         text PRIMARY KEY,                    -- OpenMA custom tool_use id
-  session_id      text NOT NULL REFERENCES ops.agent_sessions(session_id),
-  tool            text NOT NULL,
-  status          text NOT NULL CHECK (status IN ('PENDING','DONE','REFUSED','ERROR')),
-  requested_at    timestamptz NOT NULL,
-  answered_at     timestamptz
-);
-
--- Append-only enforcement
-CREATE FUNCTION ops.forbid_change() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN RAISE EXCEPTION 'append-only table: %', TG_TABLE_NAME; END $$;
-CREATE TRIGGER alerts_ro        BEFORE UPDATE OR DELETE ON out.alerts        FOR EACH ROW EXECUTE FUNCTION ops.forbid_change();
-CREATE TRIGGER deliveries_ro    BEFORE UPDATE OR DELETE ON out.deliveries    FOR EACH ROW EXECUTE FUNCTION ops.forbid_change();
-CREATE TRIGGER state_changes_ro BEFORE UPDATE OR DELETE ON evt.state_changes FOR EACH ROW EXECUTE FUNCTION ops.forbid_change();
--- same trigger on out.ops_notices, out.evidence_bundles, out.reaction_checkpoints, qa.reviews
-
--- Read-only role for the agents' sandboxes (02 §8, §11); password: §13; statement timeout and connection limit: §12
-CREATE ROLE tank_agent LOGIN;
-GRANT USAGE ON SCHEMA reg, ingest, evt, mkt, ana, out, ops, scout, qa TO tank_agent;
-GRANT SELECT ON ALL TABLES IN SCHEMA reg, ingest, evt, mkt, ana, out, ops, scout, qa TO tank_agent;
-ALTER DEFAULT PRIVILEGES IN SCHEMA reg, ingest, evt, mkt, ana, out, ops, scout, qa GRANT SELECT ON TABLES TO tank_agent;
-ALTER ROLE tank_agent SET default_transaction_read_only = on;
--- The sandbox URL TANK_DB_URL carries options=-c search_path=reg,ingest,evt,mkt,ana,out,ops,scout,qa,public: a bare table name resolves
-
--- Job claim by one of the service's workers (§3.8); on start: UPDATE ops.jobs SET status = 'QUEUED' WHERE status = 'RUNNING';
-UPDATE ops.jobs
-   SET status = 'RUNNING', attempts = attempts + 1
- WHERE job_id = (SELECT job_id FROM ops.jobs
-                  WHERE status = 'QUEUED' AND run_after <= now() AND expires_at > now()
-                  ORDER BY priority, run_after
-                  FOR UPDATE SKIP LOCKED
-                  LIMIT 1)
-RETURNING *;
-```
-
-Metric meaning and units come from the authoritative field registry, without runtime semantic-confidence or self-test gates. Any `semantic_confidence` columns retained in the physical schema are legacy storage and do not gate interpretation, Data Confidence or decisions.
-
-
-# Finding record IDs for tool arguments
-
-Tank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.
-
-- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.
-- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`, proposal IDs) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.
-- **Implicit records take no ID:** the current event (in every tool scoped to it), the incoming source (`record_event`, `add_observation`, `get_item`) and the current proposal (`record_review`). Pass an ID only for a different record: `get_item` or `get_event` of another record, the `merge_into` target, the `add_observation` document of a callback without an incoming source (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), claim evidence from another document, assessment and beneficiary evidence (claims of the current event), `supersedes_claim_ids`, the watch to DISARM, `propose_pattern` evidence.
-- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.
-
-```python
-import os
-import psycopg
-
-def q(sql, **params):
-    with psycopg.connect(os.environ["TANK_DB_URL"]) as connection:
-        return connection.execute(sql, params).fetchall()
-```
-
-## Source document by URL
-
-```python
-q("""SELECT item_id, source_id, document->>'evidence_kind' AS kind, observed_at, title
-     FROM ingest.source_items WHERE url = %(url)s ORDER BY observed_at DESC""", url="https://…")
-```
-
-A page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`). A document without a URL: `WHERE strpos(document->>'text', %(excerpt)s) > 0`.
-
-## The current event
-
-```python
-q("""SELECT e.event_id, e.statement, e.public_at, e.lifecycle
-     FROM evt.events e
-     JOIN evt.event_observations o ON o.event_id = e.event_id
-     JOIN ingest.source_items i ON i.item_id = o.item_id
-     WHERE i.url = %(url)s""", url="<URL of the incoming source>")
-```
-
-## Claims of an event
-
-```python
-q("""SELECT claim_id, claim_type, quote, subject, predicate, object, state_claim, verified
-     FROM evt.claims WHERE document->>'event_id' = %(event_id)s ORDER BY claim_id""", event_id="EVT-…")
-```
-
-Claims of the event that contains a source URL, without its event_id first:
-
-```python
-q("""SELECT c.claim_id, c.quote, c.subject, c.predicate, c.object, c.state_claim, c.verified
-     FROM evt.claims c
-     WHERE c.document->>'event_id' IN (
-       SELECT o.event_id FROM evt.event_observations o
-       JOIN ingest.source_items i ON i.item_id = o.item_id WHERE i.url = %(url)s)
-     ORDER BY c.claim_id""", url="https://…")
-```
-
-Narrow to one claim with `AND strpos(c.quote, %(quote)s) > 0`. Claim IDs sort in creation order. After `merge_into`, the claims belong to the surviving event.
-
-## Events by statement, time or token
-
-```python
-q("""SELECT event_id, statement, public_at, known_to_us_at, lifecycle, event_state
-     FROM evt.events
-     WHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')
-       AND strpos(lower(statement), lower(%(words)s)) > 0
-     ORDER BY known_to_us_at DESC LIMIT 20""", words="LIBRA")
-```
-
-By public time: `AND public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz`. By token: `AND document->'tokens_mentioned' @> jsonb_build_array(%(token_id)s::text)`. By entity: `AND document->'entities' @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))`. A merged event names its survivor in `merged_into`.
-
-## Watch conditions of an event
-
-```python
-q("""SELECT cond_id, token_id, status, document->>'role' AS role, document->>'human_text' AS text,
-            document->'expr' AS expr, document->>'created_at' AS created_at
-     FROM ana.watch_conditions WHERE event_id = %(event_id)s AND status = 'ARMED'
-     ORDER BY document->>'created_at'""", event_id="EVT-…")
-```
-
-## Proposals by subject
-
-```python
-q("""SELECT prp_id, hook, concept_name, document->>'duplicate_of' AS duplicate_of,
-            document->>'occurrences' AS occurrences, document->'evidence' AS evidence
-     FROM scout.expansion_proposals
-     WHERE human_action IS NULL AND strpos(lower(concept_name), lower(%(subject)s)) > 0
-     ORDER BY prp_id""", subject="…")
-```
-
-## Registry keys
-
-```python
-q("SELECT token_id, symbol, document->>'project' FROM reg.tokens WHERE upper(symbol) = upper(%(ticker)s) OR lower(document->>'project') = lower(%(name)s)", ticker="UNI", name="Uniswap")
-q("""SELECT DISTINCT e.entity_id, e.name FROM reg.entities e
-     LEFT JOIN reg.entity_aliases a ON a.entity_id = e.entity_id
-     WHERE lower(e.name) = lower(%(name)s) OR lower(a.alias) = lower(%(name)s)""", name="Uniswap Labs")
-q("SELECT instrument_id, venue, market_type, venue_symbol FROM reg.instruments WHERE token_id = %(token_id)s ORDER BY venue, market_type", token_id="bitcoin:BTC")
-q("SELECT source_id, name FROM reg.sources ORDER BY source_id")
-```
-
-A project or token outside the registry has no key: name it (`entities[].name`, `token_names`, `entity_name`, `token_name`); Tank refuses a name its registry resolves and asks for the key. To look one up, pass its name or ticker in `name` of `list_open_events` or `get_registry`; never compose a key for it.
-
-
-# Executable sandbox access
-
-Two read-only databases:
-- **ClickHouse, the market data** (HLD §7.1): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL` (never print it). Tables `klines_1m`, `flow_bars_1m`, `oi_obs`, `funding_obs`, `liq_obs`, `tickers_24h`, `book_summaries` (columns below) and `trades` (every print: `instrument_id`, `trade_id`, `ts`, `side`, `price`, `qty_native`, `quote_notional`, `notional_usd`, …).
-  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.
-  - Always filter on the time column and `instrument_id`: only the partitions needed are read.
-  - Numbers are stored as their exact decimal text: compute with `toDecimal256(c, 18)` or `toFloat64(c)`. JSON columns are text: `JSONExtractString(last_trade, 'trade_id')`.
-  - Queries run read-only, at most 120 s and 1.5 GB each.
-- **PostgreSQL, everything else** (events, items, cards, decisions, jobs, sessions): `TANK_DB_URL` as below.
-
-```python
-import os, json, urllib.parse, httpx
-password = urllib.parse.urlsplit(os.environ["TANK_DB_URL"]).password
-def ch(query, **params):
-    r = httpx.post("http://clickhouse:8123/", params={"query": query + " FORMAT JSONEachRow", **{"param_" + k: v for k, v in params.items()}},
-                   headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": urllib.parse.unquote(password)}, timeout=130)
-    r.raise_for_status()
-    return [json.loads(line) for line in r.text.splitlines()]
-bars = ch("SELECT minute_start, buy_qty, sell_qty FROM mkt.flow_bars_1m FINAL WHERE instrument_id = {i:String} AND minute_start >= now() - INTERVAL 1 HOUR ORDER BY minute_start", i="binance:spot:BTCUSDT")
-```
-
-Connect only through the injected read-only `TANK_DB_URL`; never print that URL. PostgreSQL access is read-only as `tank_agent`. Its `search_path` covers every Tank schema (`reg, ingest, evt, mkt, ana, out, ops, scout, qa, public`), so `FROM claims` reads `evt.claims`; schema-qualified names work as well. The following examples perform reads; results from own scripts inform analysis and are not card numbers. Facts still require quotes stored through Tank tools.
-
-```python
-import os
-import psycopg
-import pandas as pd
-with psycopg.connect(os.environ["TANK_DB_URL"]) as connection:
-    recent = pd.read_sql_query("SELECT item_id,source_id,observed_at FROM ingest.source_items ORDER BY observed_at DESC LIMIT 20", connection)
-```
-
-Tank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded relevance, routing scores and `ops.llm_usage` provenance instead of calling a substitute classifier. Analyst/scout models use the Codex subscription gateway. There is no automatic model/provider fallback; replay only reuses an exact saved request. Historical Jev rows remain historical evidence, and the current 0.5 cutoffs are uncalibrated for Decision-1.
-
-DuckDuckGo search needs **no API key** and costs zero. Use Tank's custom `web_search(query)` for facts: it stores titles, URLs and snippets as durable evidence. It uses pinned `ddgs==9.16.0`, exact DuckDuckGo backend only, 10 results, declared source User-Agent, at least 2 seconds between requests, and retry delays 5/15/45 seconds for the specified rate-limit/block/timeout failures. Its audited transport permits one `POST https://html.duckduckgo.com/html/` per attempt, does not follow redirects and does not load ambient proxies/credentials. It prevents DDGS metasearch fallback; a generic `DDGS().text(backend="duckduckgo")` is not a safe substitute because the library can substitute engines internally. Empty/failure results return explicit errors, never a paid or alternate-engine search. Search has no credential secret.
-
-Etherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ["ETHERSCAN_API_KEY"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.
-
-The sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt.*` tables below, written only by tank-capture; read it there.
-
-
-# Market tables in ClickHouse
-
-The seven series and every print are in ClickHouse database `mkt` (HLD §7.1); the column lists below are generated from the producer contract (`MARKET_COLUMNS`). Each series is a `ReplacingMergeTree` on its identity: read it with `FINAL` so a rewritten row (a repair, a late print) reads as its last version, and filter on `instrument_id` and the time column so only the needed daily partitions are read. Decimal values are exact decimal text: compute with `toDecimal256(x, 18)` or `toFloat64(x)`, and never turn an unavailable USD value into zero. JSON columns are text: `JSONExtractString(last_trade, 'trade_id')`.
-
-Every print is in `mkt.trades` (30 days; days of MAJOR+ events kept, listed in `mkt.preserved_days`): per-trade questions (sizes, bursts, who traded first) read it directly, minute aggregates come from `mkt.flow_bars_1m`.
-
-```sql
-SELECT minute_start, minute_start_prec, buy_qty, sell_qty, sum_sq_qty,
-       first_trade_id, last_trade_id, complete, gap_reason
-FROM mkt.flow_bars_1m FINAL
-WHERE instrument_id = {i:String} AND minute_start >= {start:DateTime64(6, 'UTC')} AND minute_start < {end:DateTime64(6, 'UTC')}
-ORDER BY minute_start;
-
-SELECT instrument_id, kind, as_of, as_of_prec, rate, rate_8h_eq,
-       funding_time, funding_time_prec, source_observations, null_reasons
-FROM mkt.funding_obs FINAL
-WHERE instrument_id = {i:String} AND as_of <= {cutoff:DateTime64(6, 'UTC')}
-ORDER BY as_of DESC LIMIT 20;
-
-SELECT ts, side, price, qty_native, notional_usd
-FROM mkt.trades FINAL
-WHERE instrument_id = {i:String} AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
-ORDER BY ts, trade_id;
-```
-
-Ticker natural identity is instrument plus timestamp; funding identity is instrument plus kind plus as-of. Preserve component clocks and source observations when combining a mark/index/ticker point. Named structures such as `first_trade`, `boundary_segments`, `reference_points`, `source_observations`, `integrity`, `capture_proof` and `null_reasons` are evidence/provenance, not arbitrary row copies. Point/receipt/recording precision remains explicit; legacy unknown is null with its reason.
-
-## mkt.klines_1m
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `c` | `Nullable(String)` |
-| `code_version` | `Nullable(String)` |
-| `complete` | `Nullable(Bool)` |
-| `config_version` | `Nullable(String)` |
-| `h` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `interval_s` | `Nullable(Int64)` |
-| `l` | `Nullable(String)` |
-| `market_type` | `Nullable(String)` |
-| `n_trades` | `Nullable(Int64)` |
-| `o` | `Nullable(String)` |
-| `open_time` | `DateTime64(6, 'UTC')` |
-| `open_time_prec` | `Nullable(String)` |
-| `open_time_prec_reason` | `Nullable(String)` |
-| `quote_asset` | `Nullable(String)` |
-| `quote_usd_rate` | `Nullable(String)` |
-| `quote_usd_rate_as_of` | `Nullable(DateTime64(6, 'UTC'))` |
-| `quote_usd_rate_as_of_prec` | `Nullable(String)` |
-| `quote_usd_rate_as_of_prec_reason` | `Nullable(String)` |
-| `quote_volume` | `Nullable(String)` |
-| `quote_volume_method` | `Nullable(String)` |
-| `quote_volume_usd` | `Nullable(String)` |
-| `quote_volume_usd_reason` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `source_archive` | `Nullable(String)` |
-| `taker_buy_native` | `Nullable(String)` |
-| `taker_buy_quote` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `venue` | `Nullable(String)` |
-| `volume_native` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.flow_bars_1m
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `backfill_verified` | `Nullable(Bool)` |
-| `bar_version` | `Nullable(Int64)` |
-| `buy_qty` | `Nullable(String)` |
-| `buy_usd` | `Nullable(String)` |
-| `c` | `Nullable(String)` |
-| `capture_method` | `Nullable(String)` |
-| `code_version` | `Nullable(String)` |
-| `complete` | `Nullable(Bool)` |
-| `config_version` | `Nullable(String)` |
-| `first_trade_id` | `Nullable(String)` |
-| `gap_reason` | `Nullable(String)` |
-| `h` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `l` | `Nullable(String)` |
-| `last_trade_id` | `Nullable(String)` |
-| `market_type` | `Nullable(String)` |
-| `minute_start` | `DateTime64(6, 'UTC')` |
-| `minute_start_prec` | `Nullable(String)` |
-| `minute_start_prec_reason` | `Nullable(String)` |
-| `n_buy` | `Nullable(Int64)` |
-| `n_sell` | `Nullable(Int64)` |
-| `notional_reason` | `Nullable(String)` |
-| `o` | `Nullable(String)` |
-| `quote_asset` | `Nullable(String)` |
-| `quote_volume` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `revised` | `Nullable(Bool)` |
-| `sell_qty` | `Nullable(String)` |
-| `sell_usd` | `Nullable(String)` |
-| `source_archive` | `Nullable(String)` |
-| `sum_sq_qty` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `trade_aggregation` | `Nullable(String)` |
-| `venue` | `Nullable(String)` |
-| `volume_usd` | `Nullable(String)` |
-| `vwap` | `Nullable(String)` |
-| `zero_trade_minute` | `Nullable(Bool)` |
-| `size_buckets` | `Nullable(String)` |
-| `null_reasons` | `Nullable(String)` |
-| `capture_proof` | `Nullable(String)` |
-| `first_trade` | `Nullable(String)` |
-| `last_trade` | `Nullable(String)` |
-| `boundary_segments` | `Nullable(String)` |
-| `reference_points` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.book_summaries
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `best_ask` | `Nullable(String)` |
-| `best_bid` | `Nullable(String)` |
-| `code_version` | `Nullable(String)` |
-| `config_version` | `Nullable(String)` |
-| `confirmation_observed_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `confirmation_observed_at_prec` | `Nullable(String)` |
-| `confirmation_observed_at_prec_reason` | `Nullable(String)` |
-| `exchange_ts` | `DateTime64(6, 'UTC')` |
-| `exchange_ts_prec` | `Nullable(String)` |
-| `exchange_ts_prec_reason` | `Nullable(String)` |
-| `gap_reason` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `integrity_method` | `Nullable(String)` |
-| `integrity_ok` | `Nullable(Bool)` |
-| `levels_received` | `Nullable(Int64)` |
-| `metric_key` | `Nullable(String)` |
-| `mid` | `Nullable(String)` |
-| `quote_asset` | `Nullable(String)` |
-| `quote_usd_rate` | `Nullable(String)` |
-| `raw_levels_range_pct` | `Nullable(String)` |
-| `raw_levels_scope` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `second_path_confirmed` | `Nullable(Bool)` |
-| `second_path_reason` | `Nullable(String)` |
-| `spread_bps` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `depth` | `Nullable(String)` |
-| `bids` | `Nullable(String)` |
-| `asks` | `Nullable(String)` |
-| `range_covered_pct` | `Nullable(String)` |
-| `independent_rest` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.oi_obs
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `code_version` | `Nullable(String)` |
-| `config_version` | `Nullable(String)` |
-| `gap_reason` | `Nullable(String)` |
-| `index_as_of` | `Nullable(DateTime64(6, 'UTC'))` |
-| `index_as_of_prec` | `Nullable(String)` |
-| `index_as_of_prec_reason` | `Nullable(String)` |
-| `index_price` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `mark_as_of` | `Nullable(DateTime64(6, 'UTC'))` |
-| `mark_as_of_prec` | `Nullable(String)` |
-| `mark_as_of_prec_reason` | `Nullable(String)` |
-| `mark_price` | `Nullable(String)` |
-| `metric_key` | `String` |
-| `oi_native` | `Nullable(String)` |
-| `oi_usd` | `Nullable(String)` |
-| `oi_usd_reason` | `Nullable(String)` |
-| `raw_unit` | `Nullable(String)` |
-| `raw_value` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `semantic_confidence` | `Nullable(String)` |
-| `sidedness` | `Nullable(String)` |
-| `source_archive` | `Nullable(String)` |
-| `synchronized_eligible` | `Nullable(Bool)` |
-| `timestamp_precision` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `ts` | `DateTime64(6, 'UTC')` |
-| `ts_prec` | `Nullable(String)` |
-| `ts_prec_reason` | `Nullable(String)` |
-| `ts_bucket_size_s` | `Nullable(String)` |
-| `ts_bucket_anchor` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.funding_obs
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `as_of` | `DateTime64(6, 'UTC')` |
-| `as_of_prec` | `Nullable(String)` |
-| `as_of_prec_reason` | `Nullable(String)` |
-| `capture_source` | `Nullable(String)` |
-| `code_version` | `Nullable(String)` |
-| `config_version` | `Nullable(String)` |
-| `funding_time` | `Nullable(DateTime64(6, 'UTC'))` |
-| `funding_time_prec` | `Nullable(String)` |
-| `funding_time_prec_reason` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `interval_h` | `Nullable(String)` |
-| `kind` | `String` |
-| `metric_key` | `Nullable(String)` |
-| `primary_source` | `Nullable(String)` |
-| `rate` | `Nullable(String)` |
-| `rate_8h_eq` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `semantic_confidence` | `Nullable(String)` |
-| `source_archive` | `Nullable(String)` |
-| `source_path` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `source_observations` | `Nullable(String)` |
-| `source_disagreement` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `null_reasons` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.liq_obs
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `id` | `Nullable(Int64)` |
-| `code_version` | `Nullable(String)` |
-| `config_version` | `Nullable(String)` |
-| `coverage` | `Nullable(String)` |
-| `instrument_id` | `Nullable(String)` |
-| `metric_key` | `Nullable(String)` |
-| `notional_usd` | `Nullable(String)` |
-| `price` | `Nullable(String)` |
-| `price_kind` | `Nullable(String)` |
-| `qty_native` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `side` | `Nullable(String)` |
-| `token_id` | `Nullable(String)` |
-| `ts` | `DateTime64(6, 'UTC')` |
-| `ts_prec` | `Nullable(String)` |
-| `ts_prec_reason` | `Nullable(String)` |
-| `usd_reason` | `Nullable(String)` |
-| `null_reasons` | `Nullable(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.tickers_24h
-
-| Column | ClickHouse type |
-|---|---|
-| `storage_key` | `String` |
-| `capture_source` | `Nullable(String)` |
-| `code_version` | `Nullable(String)` |
-| `config_version` | `Nullable(String)` |
-| `index_as_of` | `Nullable(DateTime64(6, 'UTC'))` |
-| `index_as_of_prec` | `Nullable(String)` |
-| `index_as_of_prec_reason` | `Nullable(String)` |
-| `index_price` | `Nullable(String)` |
-| `index_reason` | `Nullable(String)` |
-| `instrument_id` | `String` |
-| `kind` | `Nullable(String)` |
-| `last` | `Nullable(String)` |
-| `mark_as_of` | `Nullable(DateTime64(6, 'UTC'))` |
-| `mark_as_of_prec` | `Nullable(String)` |
-| `mark_as_of_prec_reason` | `Nullable(String)` |
-| `mark_price` | `Nullable(String)` |
-| `quote_asset` | `Nullable(String)` |
-| `quote_volume` | `Nullable(String)` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `Nullable(String)` |
-| `received_ts_prec_reason` | `Nullable(String)` |
-| `recorded_at` | `Nullable(DateTime64(6, 'UTC'))` |
-| `recorded_at_prec` | `Nullable(String)` |
-| `recorded_at_prec_reason` | `Nullable(String)` |
-| `source_provenance_complete` | `Nullable(Bool)` |
-| `token_id` | `Nullable(String)` |
-| `ts` | `DateTime64(6, 'UTC')` |
-| `ts_prec` | `Nullable(String)` |
-| `ts_prec_reason` | `Nullable(String)` |
-| `usd_reason` | `Nullable(String)` |
-| `volume_native` | `Nullable(String)` |
-| `volume_usd` | `Nullable(String)` |
-| `field_sources` | `Nullable(String)` |
-| `unclocked_components` | `Nullable(String)` |
-| `capture_sources` | `Array(String)` |
-| `semantic_fingerprint` | `Nullable(String)` |
-| `_version` | `UInt64` |
-
-## mkt.trades
-
-| Column | ClickHouse type |
-|---|---|
-| `instrument_id` | `String` |
-| `trade_id` | `String` |
-| `ts` | `DateTime64(6, 'UTC')` |
-| `token_id` | `LowCardinality(String)` |
-| `venue` | `LowCardinality(String)` |
-| `market_type` | `LowCardinality(String)` |
-| `venue_symbol` | `LowCardinality(String)` |
-| `side` | `LowCardinality(String)` |
-| `price` | `Decimal(38, 18)` |
-| `qty_native` | `Decimal(38, 18)` |
-| `quote_notional` | `Nullable(Decimal(38, 18))` |
-| `notional_usd` | `Nullable(Decimal(38, 18))` |
-| `quote_asset` | `LowCardinality(String)` |
-| `usd_reason` | `LowCardinality(Nullable(String))` |
-| `metric_key` | `LowCardinality(String)` |
-| `trade_aggregation` | `LowCardinality(String)` |
-| `raw_first_id` | `Nullable(String)` |
-| `raw_last_id` | `Nullable(String)` |
-| `sequence` | `Nullable(String)` |
-| `sequence_semantics` | `LowCardinality(Nullable(String))` |
-| `capture_source` | `LowCardinality(String)` |
-| `ts_prec` | `LowCardinality(Nullable(String))` |
-| `ts_prec_reason` | `LowCardinality(Nullable(String))` |
-| `received_ts` | `Nullable(DateTime64(6, 'UTC'))` |
-| `received_ts_prec` | `LowCardinality(Nullable(String))` |
-| `received_ts_prec_reason` | `LowCardinality(Nullable(String))` |
-| `code_version` | `LowCardinality(String)` |
-| `config_version` | `LowCardinality(String)` |
-| `_version` | `UInt64` |
-
-# Market control and fundamentals tables in PostgreSQL
-
-Read with `TANK_DB_URL`. These hold no exchange series or prints.
-
-## mkt.supply_obs
-
-| Column | PostgreSQL type |
-|---|---|
-| `available` | `boolean` |
-| `chain` | `text` |
-| `classification_required` | `boolean` |
-| `code_version` | `text` |
-| `config_version` | `text` |
-| `fee_scope` | `text` |
-| `instrument_id` | `text` |
-| `kind` | `text` |
-| `reason` | `text` |
-| `received_ts` | `timestamptz` |
-| `received_ts_prec` | `text` |
-| `received_ts_prec_reason` | `text` |
-| `recorded_at` | `timestamptz` |
-| `recorded_at_prec` | `text` |
-| `recorded_at_prec_reason` | `text` |
-| `token_id` | `text` |
-| `transfer_queries_succeeded` | `bigint` |
-| `ts` | `timestamptz` |
-| `ts_prec` | `text` |
-| `ts_prec_reason` | `text` |
-| `unlocks` | `jsonb` |
-| `flows` | `jsonb` |
-| `coverage_errors` | `jsonb` |
-| `balances` | `jsonb` |
-| `pools` | `jsonb` |
-| `series` | `jsonb` |
-| `metrics` | `jsonb` |
-| `protocols` | `jsonb` |
-| `identity_evidence` | `jsonb` |
-| `inference_limits` | `text[]` |
-| `unsupported_venues` | `text[]` |
-| `semantic_fingerprint` | `text` |
-
-## mkt.unlocks
-
-| Column | PostgreSQL type |
-|---|---|
-| `code_version` | `text` |
-| `config_version` | `text` |
-| `date` | `timestamptz` |
-| `date_prec` | `text` |
-| `date_prec_reason` | `text` |
-| `evidence_mode` | `text` |
-| `instrument_id` | `text` |
-| `kind` | `text` |
-| `label` | `text` |
-| `observed_at` | `timestamptz` |
-| `observed_at_prec` | `text` |
-| `observed_at_prec_reason` | `text` |
-| `qty` | `numeric` |
-| `received_ts` | `timestamptz` |
-| `received_ts_prec` | `text` |
-| `received_ts_prec_reason` | `text` |
-| `recorded_at` | `timestamptz` |
-| `recorded_at_prec` | `text` |
-| `recorded_at_prec_reason` | `text` |
-| `sale_inferred` | `boolean` |
-| `schedule_as_of` | `timestamptz` |
-| `schedule_as_of_prec` | `text` |
-| `schedule_as_of_prec_reason` | `text` |
-| `token_id` | `text` |
-| `semantic_fingerprint` | `text` |
-
-`evidence_mode` = `HISTORICAL_RECONSTRUCTION` marks a schedule captured after the fact (`observed_at` is the capture time) that was public by `schedule_as_of`; such a row is known from the end of its `schedule_as_of` bucket. An unlock is potential supply, never a sale.
-
-## mkt.hot_tokens
-
-| Column | PostgreSQL type |
-|---|---|
-| `code_version` | `text` |
-| `config_version` | `text` |
-| `event_id` | `text` |
-| `expires_at` | `timestamptz` |
-| `expires_at_prec` | `text` |
-| `expires_at_prec_reason` | `text` |
-| `instrument_id` | `text` |
-| `priority` | `bigint` |
-| `received_ts` | `timestamptz` |
-| `received_ts_prec` | `text` |
-| `received_ts_prec_reason` | `text` |
-| `recorded_at` | `timestamptz` |
-| `recorded_at_prec` | `text` |
-| `recorded_at_prec_reason` | `text` |
-| `since` | `timestamptz` |
-| `since_prec` | `text` |
-| `since_prec_reason` | `text` |
-| `token_id` | `text` |
-| `semantic_fingerprint` | `text` |
-
-## mkt.capture_gaps
-
-| Column | PostgreSQL type |
-|---|---|
-| `code_version` | `text` |
-| `config_version` | `text` |
-| `end` | `timestamptz` |
-| `end_prec` | `text` |
-| `end_prec_reason` | `text` |
-| `gap_id` | `text` |
-| `instrument_id` | `text` |
-| `kind` | `text` |
-| `observed_at` | `timestamptz` |
-| `observed_at_prec` | `text` |
-| `observed_at_prec_reason` | `text` |
-| `reason` | `text` |
-| `received_ts` | `timestamptz` |
-| `received_ts_prec` | `text` |
-| `received_ts_prec_reason` | `text` |
-| `recorded_at` | `timestamptz` |
-| `recorded_at_prec` | `text` |
-| `recorded_at_prec_reason` | `text` |
-| `start` | `timestamptz` |
-| `start_prec` | `text` |
-| `start_prec_reason` | `text` |
-| `status` | `text` |
-| `token_id` | `text` |
-| `semantic_fingerprint` | `text` |
-
-Each row is one append-only report by tank-capture that a collection failed or a range could not be proven at `observed_at` (`kind`, `reason`, `start`–`end`). Rows are never updated, so `status` is always `OPEN` and the table is not a list of outstanding holes: a later repair shows on the data itself (`complete` and `gap_reason` of `mkt.flow_bars_1m`, `complete` of `mkt.klines_1m`, `status` of `mkt.backfill_runs`). Rows older than 90 days are deleted, except days overlapping a MAJOR+ event window. Market Truth does not read this table. Query it by `token_id` with an `observed_at` range; there is no `instrument_id` index.
-
-## mkt.backfill_runs
-
-| Column | PostgreSQL type |
-|---|---|
-| `anchor` | `timestamptz` |
-| `anchor_prec` | `text` |
-| `anchor_prec_reason` | `text` |
-| `backfill_id` | `text` |
-| `code_version` | `text` |
-| `config_version` | `text` |
-| `event_id` | `text` |
-| `finished_at` | `timestamptz` |
-| `finished_at_prec` | `text` |
-| `finished_at_prec_reason` | `text` |
-| `instrument_id` | `text` |
-| `reason` | `text` |
-| `received_ts` | `timestamptz` |
-| `received_ts_prec` | `text` |
-| `received_ts_prec_reason` | `text` |
-| `recorded_at` | `timestamptz` |
-| `recorded_at_prec` | `text` |
-| `recorded_at_prec_reason` | `text` |
-| `started_at` | `timestamptz` |
-| `started_at_prec` | `text` |
-| `started_at_prec_reason` | `text` |
-| `status` | `text` |
-| `token_id` | `text` |
-| `result` | `jsonb` |
-| `semantic_fingerprint` | `text` |
 
 # Current executable information-source manifest
 
@@ -1961,7 +1326,7 @@ This manifest is generated from current `sources.yaml` and takes precedence for 
 
 ## Verified endpoint limit detail
 
-Binance spot/futures weights depend on endpoint and limit; see config/api_limits.yaml and the documented used-weight headers. USD-M fundingRate/fundingInfo have a shared500requests/5minutes cap (Tank≤250), and openInterestHist has a separate1000requests/5minutes cap (Tank≤500). The native archive endpoints remain read-only and checksum verified.
+Binance spot/futures weights depend on endpoint and limit; see config/api_limits.yaml and the documented used-weight headers. USD-M fundingRate/fundingInfo have a shared500requests/5minutes cap (Tank≤250), and openInterestHist has a separate1000requests/5minutes cap (Tank≤500).
 
 Bybit official HTTP IP quota is600requests/5seconds, so tank-capture budgets at most300/5seconds. Hyperliquid official aggregate HTTP quota is1200weight/minute, Tank≤600: l2Book/allMids cost2; the ordinary info requests Tank uses cost20; userRole costs60. fundingHistory/recentTrades add weight per20returned items and candleSnapshot per60. Preserve these response-size weights. Etherscan free tier documents3calls/second and100000/day on selected chains; the service half-budget is1.5/second and50000/day; all sandbox sessions share the remaining half. An unsupported free-tier chain remains n/a.
 
