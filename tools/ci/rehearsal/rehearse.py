@@ -85,6 +85,7 @@ class Rehearsal:
         self.finished = threading.Event()
         self.started = time.monotonic()
         self.steps = []
+        self.rows = ""
 
     def say(self, text):
         print(f"[{time.monotonic() - self.started:6.0f} s] {text}", flush=True)
@@ -411,9 +412,9 @@ class Rehearsal:
         repeated = {text: found for text, found in numbers.items() if len(found) > 1}
 
         def lost():
-            rows = self.remembered()
+            self.rows += self.remembered()
             return [
-                text[:300] for text, found in repeated.items() if any(str(one) not in rows for one in found)
+                text[:300] for text, found in repeated.items() if any(str(one) not in self.rows for one in found)
             ]
 
         self.until("a message was sent twice for one row", lambda: not lost(), limit=30)
@@ -506,6 +507,7 @@ def scenario(r):
         checks_of_the_next_release,
         checks_of_the_old_release,
         checks_of_the_replay_step,
+        checks_of_the_second_change,
         checks_of_the_way_back,
         one_capture_takes_over,
         silent_in_hold,
@@ -553,6 +555,10 @@ def scenario(r):
     r.say("the way back")
     r.deploy(PYTHON)
     checks_of_the_way_back(r)
+
+    r.say("the change once more")
+    r.deploy(GO)
+    checks_of_the_second_change(r)
 
 
 def main():

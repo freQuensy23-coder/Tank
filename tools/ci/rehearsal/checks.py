@@ -245,7 +245,8 @@ def checks_of_the_next_release(r, applied):
 def checks_of_the_way_back(r):
     deployed(r, PYTHON)
     assert not (r.host / "new-schema").exists()
-    assert cutover_state(r) == ""
+    state = json.loads(cutover_state(r))
+    assert "returned" in state and "released_at" not in state, state
     assert "oi_obs" in tables(r, "mkt") and "readings" not in tables(r, "mkt")
     assert r.container("openma")
     left = json.loads(
@@ -263,3 +264,14 @@ def checks_of_the_way_back(r):
     r.say(
         f"the Python release sent {len(r.sent()) - before} of {len(left)} messages that were left, none twice"
     )
+
+
+def checks_of_the_second_change(r):
+    deployed(r, GO)
+    assert (r.host / "new-schema").read_text().split() == [GO]
+    state = json.loads(cutover_state(r))
+    assert "released_at" in state and "returned" not in state, state
+    r.until("the new service asks for updates", lambda: r.polled(time.time() - 10))
+    time.sleep(10)
+    r.once()
+    r.say("the Go release works again after the way back, nothing was sent twice")
