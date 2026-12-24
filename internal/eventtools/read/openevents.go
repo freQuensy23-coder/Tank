@@ -25,17 +25,21 @@ const (
 	pageRows  = 50
 	pageBytes = 39_000
 
-	openEvents = `SELECT e.*, GREATEST(e.known_at, s.last_input, w.reviewed) AS activity, s.sessions
+	openEvents = `SELECT e.*, GREATEST(e.known_at, coalesce(n.given, e.last_news_at), w.reviewed) AS activity, s.sessions
 FROM tank.events e
 LEFT JOIN LATERAL (
-	SELECT max(last_input_at) AS last_input, count(*) AS n, count(*) FILTER (WHERE status = 'FAILED') AS failed,
+	SELECT count(*) AS n, count(*) FILTER (WHERE status = 'FAILED') AS failed,
 		COALESCE(jsonb_agg(jsonb_build_object('session_id', session_id, 'status', status)
 			ORDER BY opened_at, session_id COLLATE "C"), '[]'::jsonb) AS sessions
 	FROM tank.agent_sessions WHERE event_id = e.event_id) s ON true
 LEFT JOIN LATERAL (
+	SELECT max(m.created_at) AS given FROM tank.agent_messages m JOIN tank.agent_sessions x USING (session_id)
+	WHERE x.event_id = e.event_id AND m.kind = 'INPUT'
+		AND (starts_with(m.dedup_key, 'item:') OR starts_with(m.dedup_key, 'merge:'))) n ON true
+LEFT JOIN LATERAL (
 	SELECT max(fired_at) AS reviewed FROM tank.watches WHERE event_id = e.event_id AND kind = 'REVIEW') w ON true
 WHERE e.lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED') AND NOT (s.n > 0 AND s.n = s.failed)
-	AND GREATEST(e.known_at, s.last_input, w.reviewed) >= @since::timestamptz`
+	AND GREATEST(e.known_at, coalesce(n.given, e.last_news_at), w.reviewed) >= @since::timestamptz`
 )
 
 type openEvent struct {

@@ -163,6 +163,26 @@ func TestPort_pages_return_every_match_once_with_the_total(t *testing.T) {
 	}
 }
 
+func TestOnlyNewsKeepsAnEventInTheListOfOpenEvents(t *testing.T) {
+	s, set := testkit.Postgres(t), tools(t, noMarket{})
+	now, known := testkit.Now(), testkit.Now().AddDate(0, 0, -9)
+	given := map[string]string{"EVT-WATCHED": "watch:CND-1", "EVT-GIVEN": "item:ITM-1", "EVT-MERGED": "merge:EVT-0"}
+	for eventID, key := range given {
+		addEvents(t, s, event(eventID, known))
+		addSession(t, s, "SES-"+eventID, &eventID, rows.SessionOpen, now)
+		addInput(t, s, "SES-"+eventID, "item:ITM-0", known)
+		addInput(t, s, "SES-"+eventID, key, now.Add(-time.Hour))
+	}
+	converted, alone := event("EVT-Z", known), "EVT-Z"
+	converted.LastNewsAt = now.Add(-2 * time.Hour)
+	addEvents(t, s, converted)
+	addSession(t, s, "SES-Z", &alone, rows.SessionOpen, now)
+	page := read(t, s, set, "list_open_events", record.Record{})
+	expect(t, "events", ids(page["events"], "event_id"), []string{"EVT-GIVEN", "EVT-MERGED", "EVT-Z"})
+	expect(t, "activity", ids(page["events"], "last_activity_at"),
+		[]string{"2026-12-23T23:00:00Z", "2026-12-23T23:00:00Z", "2026-12-23T22:00:00Z"})
+}
+
 func TestAMergedEventLeavesTheListAndStaysReadable(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
 	addEvents(t, s, event("EVT-1", testkit.Now()), event("EVT-2", testkit.Now().Add(-time.Minute)))

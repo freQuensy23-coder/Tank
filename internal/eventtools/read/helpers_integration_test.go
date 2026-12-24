@@ -107,6 +107,16 @@ func addSession(t *testing.T, s *store.Store, id string, eventID *string, status
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return agentdb.AddSession(ctx, tx, row) })
 }
 
+func addInput(t *testing.T, s *store.Store, sessionID, key string, at time.Time) {
+	t.Helper()
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		_, err := agentdb.AddInput(ctx, tx, rows.Message{
+			SessionID: sessionID, DedupKey: &key, Content: json.RawMessage(`{}`), CreatedAt: at,
+		})
+		return err
+	})
+}
+
 func addItem(t *testing.T, s *store.Store, item rows.Item) {
 	t.Helper()
 	if item.ExternalID == "" {

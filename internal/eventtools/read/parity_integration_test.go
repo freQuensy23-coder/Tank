@@ -64,8 +64,11 @@ func putListed(t *testing.T, s *store.Store, number int, row record.Record) {
 	addEvents(t, s, e)
 	for i, value := range record.List(row, "sessions") {
 		pair := value.([]any)
-		last := instantOr(t, pair[1], known)
-		addSession(t, s, fmt.Sprintf("SES-%03d-%d", number, i), &e.EventID, rows.SessionStatus(text(pair[0])), last)
+		id := fmt.Sprintf("SES-%03d-%d", number, i)
+		addSession(t, s, id, &e.EventID, rows.SessionStatus(text(pair[0])), testkit.Now())
+		if pair[1] != nil {
+			addInput(t, s, id, "item:ITM-1", instant(t, pair[1]))
+		}
 	}
 	if asked := row["review_requested_at"]; asked != nil {
 		fired := instant(t, asked)
