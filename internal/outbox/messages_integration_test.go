@@ -97,6 +97,12 @@ func TestAwaitReportsHowASendEnded(t *testing.T) {
 	if !errors.Is(err, context.DeadlineExceeded) || state.Status != rows.TelegramPending {
 		t.Fatalf("%+v %v", state, err)
 	}
+	ended, end := context.WithCancel(ctx)
+	end()
+	state, err = w.box.Await(ended, id)
+	if !errors.Is(err, context.Canceled) || state.Status != rows.TelegramPending {
+		t.Fatalf("%+v %v", state, err)
+	}
 	done := make(chan contracts.SendState, 1)
 	go func() {
 		state, _ := w.box.Await(ctx, id)
@@ -399,4 +405,20 @@ func TestDrainWithoutRunReturns(t *testing.T) {
 	must(t, stop())
 	id := w.queue(notice("late", "x"))
 	same(t, w.status(id), "PENDING/0")
+}
+
+func TestAFailedNoticeCreatesNoOther(t *testing.T) {
+	w := newWorld(t)
+	w.answers(func(call, int) (int, string) { return refuse(500) })
+	id := w.queue(notice("delivery-failed:7", "x"))
+	w.run()
+	for n := 1; n < 5; n++ {
+		w.until(id, fmt.Sprintf("PENDING/%d/HTTP 500", n))
+		w.quiet()
+		w.rest(time.Second << (n - 1))
+	}
+	w.until(id, "FAILED/5/HTTP 500")
+	w.quiet()
+	same(t, len(w.requests()), 5)
+	same(t, w.query(`SELECT count(*)::text FROM tank.telegram_messages`), "1")
 }

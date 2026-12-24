@@ -231,6 +231,8 @@ def cases():
     yield OUTBOX, "notice-document", notice, ("Ошибки <S01>", "entry-errors.txt", "строка <1>\nстрока & 2\r\n")
     yield OUTBOX, "notice-empty-document-name", notice, ("t", "a b.txt", "x")
     yield OUTBOX, "proposal", proposal, (7, "uniswap:UNI", "## Old\n", "## New\n", "Fees <changed> & grew.")
+    yield OUTBOX, "proposal-long-reason", proposal, (8, "uniswap:UNI", "", "## New\n", "Причина 😀 " * 30)
+    yield OUTBOX, "notice-odd-document-name", notice, ("t", 'a"b\\c\r\nX-Y: 1\t%.txt', "x")
     not_modified = {"ok": False, "description": "Bad Request: Message is NOT modified: same content"}
     limited = {"ok": False, "description": "Too Many Requests", "parameters": {"retry_after": 20}}
     for message in (None, 55):
@@ -254,6 +256,7 @@ def cases():
     yield OUTBOX, "answer-limited", answer, ("bo pre  li", ENTITIES, 5, [(429, limited)])
     yield OUTBOX, "file", file, ("report.csv", b"a,b\n\x00\xff", "Отчёт <1>", 5)
     yield OUTBOX, "file-without-caption", file, ("data.unknown", b"", None, None)
+    yield OUTBOX, "file-odd-name", file, ('отчёт "май"\r\nX-Y: 1.unknown', b"x", None, 5)
     yield OUTBOX, "file-long-caption", file, ("a.txt", b"x", "x" * 1023 + "\U0001f600", 5)
     updates = {"offset": 12, "timeout": 20, "allowed_updates": ["message", "callback_query"]}
     yield CLIENT, "updates", method, ("getUpdates", updates, 200, {"ok": True, "result": []})

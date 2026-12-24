@@ -41,10 +41,12 @@ type Client struct {
 
 var _ contracts.TelegramClient = (*Client)(nil)
 
+var errNotConfigured = fault.Value("Telegram token and destination must be configured")
+
 func New(d Deps) (*Client, error) {
 	token := string(d.Gen.Settings().TelegramToken)
 	if token == "" {
-		return nil, fault.Value("Telegram token and destination must be configured")
+		return nil, errNotConfigured
 	}
 	sending, err := newCaller(token, sendWait, d.Transport)
 	if err != nil {
@@ -58,6 +60,9 @@ func New(d Deps) (*Client, error) {
 }
 
 func (c *Client) Chat(ctx context.Context, name string) (int64, error) {
+	if name == "" {
+		return 0, errNotConfigured
+	}
 	if id, err := strconv.ParseInt(name, 10, 64); err == nil {
 		return id, nil
 	}

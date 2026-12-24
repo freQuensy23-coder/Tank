@@ -369,3 +369,43 @@ func TestARecordThatNeverSucceedsEndsTenSecondsAfterTheStop(t *testing.T) {
 	same(t, w.status(id), "PENDING/0")
 	same(t, len(w.requests()), 1)
 }
+
+func TestAHeldUpdateIsNotSentAfterANewerExit(t *testing.T) {
+	w := newWorld(t)
+	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	w.run()
+	w.until(first, "SENT/1")
+	held := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, after: 15 * time.Minute})
+	last := w.publish(cardSpec{version: 3, kind: rows.CardUpdate, immediate: true, evidence: decisions(map[string]string{"a:A": exit})})
+	w.until(last, "SENT/1")
+	w.rest(time.Hour)
+	same(t, w.status(held), "SUPERSEDED/0")
+	same(t, w.texts(), []string{"<b>FULL v1</b>", "<b>UPDATE v3</b>"})
+	same(t, w.openCalls(), "E1/a:A/1/100.5/90/EXIT")
+}
+
+func TestItemsAreLockedBeforeTheMessageRow(t *testing.T) {
+	w := newWorld(t)
+	var tries atomic.Int32
+	w.answers(func(_ call, n int) (int, string) {
+		if n == 1 {
+			return refuse(500)
+		}
+		return 0, ""
+	})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull})
+	busy := make(chan error, 10)
+	w.whenTouched(func(context.Context, store.Tx, string) error {
+		tries.Add(1)
+		_, err := w.store.Exec(testkit.Context(t), `SELECT id FROM tank.telegram_messages WHERE id = $1 FOR NO KEY UPDATE NOWAIT`, id)
+		busy <- err
+		return nil
+	})
+	w.run()
+	w.until(id, "PENDING/1/HTTP 500")
+	w.rest(time.Second)
+	w.until(id, "SENT/2")
+	same(t, tries.Load(), 2)
+	must(t, <-busy)
+	must(t, <-busy)
+}

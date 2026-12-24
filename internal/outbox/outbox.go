@@ -65,16 +65,20 @@ func (o *Outbox) SupersedeCards(ctx context.Context, tx store.Tx, eventID string
 }
 
 func (o *Outbox) Await(ctx context.Context, id int64) (contracts.SendState, error) {
+	state := contracts.SendState{Status: rows.TelegramPending}
 	for {
 		settled := o.nextSettled()
 		row, err := telegramdb.Get(ctx, o.Store, id)
+		if ctx.Err() != nil {
+			return state, ctx.Err()
+		}
 		if err != nil {
 			return contracts.SendState{}, err
 		}
 		if row == nil {
 			return contracts.SendState{}, fault.Value("Delivery subject does not exist")
 		}
-		state := contracts.SendState{Status: row.Status}
+		state = contracts.SendState{Status: row.Status}
 		if row.MessageID != nil {
 			state.MessageID = *row.MessageID
 		}

@@ -17,6 +17,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
@@ -26,6 +27,7 @@ import (
 const (
 	parseHTML    = "HTML"
 	captionLimit = 1024
+	reasonLimit  = 240
 	textFile     = "text/plain"
 	previewName  = "token-context-diff.png"
 	previewType  = "image/png"
@@ -239,7 +241,7 @@ func (l *lane) proposalRequest(
 		return contracts.TelegramReceipt{}, err
 	}
 	return l.Client.SendPhoto(ctx, contracts.FileMessage{
-		ChatID: chat, Filename: previewName, ContentType: previewType, Content: preview, Caption: sheet.Reason,
+		ChatID: chat, Filename: previewName, ContentType: previewType, Content: preview, Caption: pytext.Slice(sheet.Reason, 0, reasonLimit),
 		ReplyMarkup: buttons,
 	})
 }

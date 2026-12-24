@@ -177,6 +177,9 @@ func TestChatNamesBecomeNumbers(t *testing.T) {
 	if err != nil || id != -1004408952606 || len(seen) != 0 {
 		t.Fatalf("%d %v %v", id, err, seen)
 	}
+	if _, err := api.Chat(testkit.Context(t), ""); fault.KindOf(err) != "ValueError" || len(seen) != 0 {
+		t.Fatalf("%v %v", err, seen)
+	}
 	id, err = api.Chat(testkit.Context(t), "@tank_alerts")
 	if err != nil || id != -1007 || seen[0]["path"] != "/botTOKEN/getChat" {
 		t.Fatalf("%d %v %v", id, err, seen)

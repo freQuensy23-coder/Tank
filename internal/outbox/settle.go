@@ -25,6 +25,7 @@ import (
 const (
 	sendLimit   = 150 * time.Second
 	settleLimit = 10 * time.Second
+	lastAttempt = 4
 
 	expired = "EXPIRED"
 )
@@ -226,21 +227,17 @@ func (l *lane) Fail(
 			if _, err = eventsdb.Lock(ctx, tx, *row.EventID); err != nil {
 				return err
 			}
-		}
-		status, err = telegramdb.SetFailed(ctx, tx, row.ID, row.WantedRev, class, final, retryAfter, now)
-		if err != nil || !card {
-			return err
-		}
-		lost := status == rows.TelegramFailed
-		if lost {
-			if err = l.Notices.DeliveryFailed(ctx, tx, row.ID, *row.EventID, *row.CardVersion); err != nil {
-				return err
+			if final || row.Attempts == 0 || row.Attempts >= lastAttempt {
+				if err = l.OpsCards.Event(ctx, tx, *row.EventID); err != nil {
+					return err
+				}
 			}
 		}
-		if lost || row.Attempts == 0 {
-			return l.OpsCards.Event(ctx, tx, *row.EventID)
+		status, err = telegramdb.SetFailed(ctx, tx, row.ID, row.WantedRev, class, final, retryAfter, now)
+		if err != nil || !card || status != rows.TelegramFailed {
+			return err
 		}
-		return nil
+		return l.Notices.DeliveryFailed(ctx, tx, row.ID, *row.EventID, *row.CardVersion)
 	})
 	if err != nil {
 		return err

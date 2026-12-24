@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"math"
 	"mime"
 	"mime/multipart"
@@ -180,7 +181,7 @@ func (constructor) MultipartRequest(fields map[string]string, files map[string]t
 			return nil, fault.Type("Telegram file %s has an unknown form", name)
 		}
 		part, err := form.CreatePart(textproto.MIMEHeader{
-			"Content-Disposition": {multipart.FileContentDisposition(name, file.name)},
+			"Content-Disposition": {fmt.Sprintf(`form-data; name="%s"; filename="%s"`, name, headerName(file.name))},
 			"Content-Type":        {file.contentType},
 		})
 		if err != nil {
@@ -197,6 +198,21 @@ func (constructor) MultipartRequest(fields map[string]string, files map[string]t
 		ContentType: mime.FormatMediaType("multipart/form-data", map[string]string{"boundary": form.Boundary()}),
 		BodyRaw:     body.Bytes(),
 	}, nil
+}
+
+func headerName(name string) string {
+	var clean strings.Builder
+	for _, r := range name {
+		switch {
+		case r == '\\':
+			clean.WriteString(`\\`)
+		case r == '"', r < ' ' && r != '\x1b':
+			fmt.Fprintf(&clean, "%%%02X", r)
+		default:
+			clean.WriteRune(r)
+		}
+	}
+	return clean.String()
 }
 
 func sorted[V any](values map[string]V) []string {
