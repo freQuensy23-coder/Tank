@@ -15,6 +15,9 @@ services:
         - api.telegram.org
         - chatgpt.com
         - auth.openai.com
+        - api.binance.com
+        - fapi.binance.com
+        - www.okx.com
         - api.hyperliquid.xyz
         - data-stream.binance.vision
         - fstream.binance.com

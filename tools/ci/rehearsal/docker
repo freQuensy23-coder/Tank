@@ -9,8 +9,7 @@ fetch() {
   local name
   for name in "${names[@]}"; do
     if "$REAL_DOCKER" image inspect "$STORE/$name:$TANK_VERSION" >/dev/null 2>&1; then
-      "$REAL_DOCKER" image inspect "$registry/$name:$TANK_VERSION" >/dev/null 2>&1 ||
-        "$REAL_DOCKER" tag "$STORE/$name:$TANK_VERSION" "$registry/$name:$TANK_VERSION"
+      "$REAL_DOCKER" tag "$STORE/$name:$TANK_VERSION" "$registry/$name:$TANK_VERSION"
     fi
   done
 }

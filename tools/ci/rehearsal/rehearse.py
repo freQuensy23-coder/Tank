@@ -239,6 +239,9 @@ class Rehearsal:
             self.world / "server.pem",
         )
         shutil.copyfile(HERE / "world.py", self.world / "world.py")
+        registry = (self.work / "source/go/config/registry.yaml").read_text()
+        perps = sorted(set(re.findall(r"hyperliquid:perp_linear:([\w-]+)", registry)))
+        (self.world / "hyperliquid.json").write_text(json.dumps(perps))
         for file in self.world.iterdir():
             file.chmod(0o644)
 
@@ -295,7 +298,7 @@ class Rehearsal:
             shutil.copy(HERE / name, self.shims / name)
         for name, text in (
             ("hostname", "echo rehearsal"),
-            ("sleep", '[ "${1%.*}" -le 3 ] || set -- 3; exec /bin/sleep "$1"'),
+            ("sleep", '[ "${1%.*}" -le 3 ] || [ "${1%.*}" -ge 60 ] || set -- 3; exec /bin/sleep "$1"'),
         ):
             (self.shims / name).write_text(f"#!/bin/bash\n{text}\n")
             (self.shims / name).chmod(0o755)
@@ -337,14 +340,21 @@ class Rehearsal:
     def deploy(self, sha, limit=240, expect=0):
         began = time.monotonic()
         name = f"{len(self.steps):02d}-{sha[0]}.log"
-        with (self.work / name).open("w") as log:
-            result = subprocess.run(
-                ["bash", str(self.host / "deploy.sh"), sha],
-                cwd=self.host,
-                stdout=log,
-                stderr=subprocess.STDOUT,
-                env=self.environment(sha, LIMIT=str(limit)),
-            )
+        result = subprocess.run(
+            [
+                "bash",
+                "-o",
+                "pipefail",
+                "-c",
+                'bash ./deploy.sh "$1" 2>&1 | tee -ip "$2"',
+                "-",
+                sha,
+                self.work / name,
+            ],
+            cwd=self.host,
+            stdout=subprocess.DEVNULL,
+            env=self.environment(sha, LIMIT=str(limit)),
+        )
         output = (self.work / name).read_text()
         self.steps.append(name)
         self.say(
@@ -497,6 +507,7 @@ def scenario(r):
         checks_of_the_old_release,
         checks_of_the_replay_step,
         checks_of_the_way_back,
+        one_capture_takes_over,
         silent_in_hold,
     )
 
@@ -536,7 +547,7 @@ def scenario(r):
     assert f"rolled back to {GO}" in output, output[-6000:]
     r.feeding.set()
     checks_of_the_next_release(r, applied=False)
-    r.deploy(NEXT)
+    one_capture_takes_over(r, r.deploy(NEXT))
     checks_of_the_next_release(r, applied=True)
 
     r.say("the way back")

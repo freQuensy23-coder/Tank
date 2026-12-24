@@ -101,6 +101,38 @@ def silent_in_hold(r, output, end):
     r.say(f"the Go release said nothing to Telegram in {last - first} s of hold")
 
 
+def one_capture_takes_over(r, output):
+    ready = re.search(r"tank-capture ready=yes ([0-9:]{8})", output)
+    stopped = re.search(r"old tank-capture stopped ([0-9:]{8})", output)
+    assert ready and stopped, output[-6000:]
+    first, last = (
+        calendar.timegm(time.strptime("1970-01-01 " + one[1], "%Y-%m-%d %H:%M:%S"))
+        for one in (ready, stopped)
+    )
+    assert (last - first) % 86400 >= 75, (ready[1], stopped[1])
+    capture = r.container("tank-capture")
+    assert (
+        len(
+            r.docker(
+                "ps",
+                "-q",
+                "--filter",
+                f"label=com.docker.compose.project={r.project}",
+                "--filter",
+                "label=com.docker.compose.service=tank-capture",
+            ).split()
+        )
+        == 1
+    )
+
+    def flushed():
+        health = r.run(r.docker_path, "exec", capture, "/tank-capture", "healthcheck", check=False)
+        return health.returncode == 0
+
+    r.until("the new tank-capture holds the lock and writes", flushed, limit=60)
+    r.say(f"the new tank-capture was ready and took over after {(last - first) % 86400} s")
+
+
 def session_box(r, network, database, *command):
     return r.run(
         r.docker_path,

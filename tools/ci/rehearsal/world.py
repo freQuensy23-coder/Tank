@@ -8,6 +8,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs
 
 FOLDER = Path("/world")
 MAGIC = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
@@ -61,6 +62,8 @@ class World(BaseHTTPRequestHandler):
             self.openma()
         elif host == "api.telegram.org":
             self.telegram(body)
+        elif exchange := self.exchange(host, body):
+            self.answer(exchange)
         else:
             self.answer({"error": "the rehearsal has no answer"}, 503)
 
@@ -78,8 +81,22 @@ class World(BaseHTTPRequestHandler):
                 if not self.connection.recv(65536):
                     break
             except TimeoutError:
-                self.connection.sendall(b"\x81\x02{}")
+                pass
+            self.connection.sendall(b"\x81\x02{}")
         self.close_connection = True
+
+    def exchange(self, host, body):
+        path, _, query = self.path.partition("?")
+        if host in ("api.binance.com", "fapi.binance.com") and path.endswith("/depth"):
+            return {"lastUpdateId": 1, "bids": [["1", "1"]], "asks": [["2", "1"]]}
+        if host == "www.okx.com" and path == "/api/v5/public/instruments":
+            name = parse_qs(query).get("instId", [""])[0]
+            fields = {"instId": name, "ctValCcy": name.split("-")[0], "ctVal": "1", "ctMult": "1"}
+            return {"code": "0", "data": [{**fields, "tickSz": "0.1", "lotSz": "1", "state": "live"}]}
+        if host == "api.hyperliquid.xyz" and b"metaAndAssetCtxs" in body:
+            names = json.loads((FOLDER / "hyperliquid.json").read_text())
+            return [{"universe": [{"name": name, "szDecimals": 2} for name in names]}, [{} for _ in names]]
+        return None
 
     def telegram(self, body):
         method = self.path.split("?")[0].rsplit("/", 1)[-1]
