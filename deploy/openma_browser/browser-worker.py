@@ -20,7 +20,6 @@ import socket
 import subprocess
 import sys
 import time
-from contextlib import suppress
 from pathlib import Path
 
 MAX_MESSAGE = 32 * 1024 * 1024
@@ -141,6 +140,7 @@ async def serve(state):
     lock = asyncio.Lock()
     context = None
     page = None
+    silent = None
     crashed = []
 
     def forget_context(closed):
@@ -228,16 +228,36 @@ async def serve(state):
             return await locator.inner_text(timeout=timeout)
 
         async def settled(request, deadline):
-            """A crash is announced after the action that met it has failed: wait for it, so the next one gets a new page."""
+            """Run one action; a page that crashed does not fail the next one.
+
+            A crash is announced after the action that met it has failed: wait for it, so the next action gets a
+            new page. A system that writes a core dump announces it seconds later, inside the next action; if that
+            opens an address, it runs again in a new page.
+            """
+            nonlocal silent
+            again = page is not None and page is silent and request.get("op") == "goto"
+            silent = None
             try:
                 return await operation(request, deadline)
             except Exception:
-                if page is not None:
-                    with suppress(Exception):
-                        await asyncio.wait_for(
-                            page.evaluate("0"), min(CRASH_NOTICE, max(0, deadline - time.monotonic()))
-                        )
+                answered = await answers(deadline)
+                if again and page is None:
+                    return await operation(request, deadline)
+                silent = None if answered else page
                 raise
+
+        async def answers(deadline):
+            if page is None:
+                return True
+            try:
+                await asyncio.wait_for(
+                    page.evaluate("0"), min(CRASH_NOTICE, max(0, deadline - time.monotonic()))
+                )
+            except TimeoutError:
+                return False
+            except Exception:
+                return True
+            return True
 
         async def handle(reader, writer):
             fatal = acquired = False

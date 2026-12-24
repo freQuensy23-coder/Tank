@@ -34,6 +34,11 @@ func TestBrowserRecovers(t *testing.T) {
 		t.Errorf("a crash gave %q", text)
 	}
 	works("a crashed page")
+	run(t, box, "pkill -STOP -f '[t]ype=renderer'; (sleep 6; pkill -CONT -f '[t]ype=renderer') > /dev/null 2>&1 &")
+	if text, _ := builtin(t, s, box, "browser_navigate", values{"url": "chrome://crash"}); !strings.HasPrefix(text, "Navigate error: ") {
+		t.Errorf("a crash gave %q", text)
+	}
+	works("a crash that is announced late")
 	run(t, box, "pkill -9 -f headless_shell")
 	works("a killed browser")
 	run(t, box, "pkill -9 -f '[b]rowser-worker'")
