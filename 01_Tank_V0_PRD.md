@@ -397,7 +397,7 @@ WHAT TO DO: DON'T CHASE
 
 ### 7.2 "Tank Ops" notices
 
-"Tank Ops" receives exactly these five notices:
+"Tank Ops" receives exactly these six notices, and the proposals to change a token fact sheet, which an administrator approves there:
 
 | Notice | When | What it contains |
 |---|---|---|
@@ -406,6 +406,7 @@ WHAT TO DO: DON'T CHASE
 | DELIVERY FAILED | A card or update for "Tank Alerts" was not delivered after 5 attempts | The card and its version; the material's processing card shows the same failure. A notice that itself fails to reach "Tank Ops" creates no further notice. |
 | HEARTBEAT | Daily at 08:00 UTC | The figures of FR-P-02. |
 | AGENT STALL | The analyst stopped working while work waits for it (FR-P-05) | How many messages wait for the agent and since when, how many sessions are at work, how many agent model calls were made in the window, and which condition fired. Sent once per stall. |
+| MESSAGE NOT HANDLED | The analyst failed on a message that belongs to no material: a fired watch, a milestone or an expired call | Which kind of message, the event and the class of the error. A failure on a material is shown on its ITEM PROGRESS card. |
 
 A reply in "Tank Ops" to the card of a material reaches the agent that handled it (FR-P-03); a reply to a notice that concerns no material, such as the heartbeat, gets a short explanation.
 

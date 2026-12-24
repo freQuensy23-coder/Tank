@@ -1441,6 +1441,10 @@ A0  if ems.class == STRUCTURAL_SHOCK and role == PRIMARY
        and repricing == HEAVY:                                   DONT_CHASE (+ secondaries mandatory)
 A2  if role == LOSER or outlook.direction == BEARISH:           WAIT     (long-exposure action set)
 A3  if thesis == D or any FATAL contradiction:                   WAIT
+WATCH_ANCHOR_LOST     if a DOWNGRADE or INVALIDATION watch has fired
+        because the price closed below its level:                WAIT
+WATCH_SELL_DOWNGRADE  if a DOWNGRADE watch has fired
+        because the spot cohort sells:                           WAIT
     if trade == A:
 A5      if thesis in {A, B} and no UNRESOLVED contradiction:     START
 A6      if thesis in {A, B}:                                     WATCH_TO_START
@@ -1456,7 +1460,7 @@ A11 if thesis in {A, B} and (move_class in {PERP_LED_CHASE, SHORT_SQUEEZE,
 A12 else:                                                        WAIT    (UNKNOWN, fragmentation → investigate flag, distribution, weak thesis)
 ```
 
-A1 runs first, then A0, then A2 onward. This implements the Addendum 002-B mapping: PERP-LED → DON'T CHASE or WAIT; absorption unconfirmed → WATCH-TO-START or WAIT; absorption confirmed may raise the Trade Grade but is never an automatic START; LIQUIDITY VACUUM → DON'T CHASE; FRAGMENTATION → WAIT with investigation; UNKNOWN → WAIT.
+A1 runs first, then A0, then A2 onward. Any START with an UNRESOLVED contradiction becomes WATCH_TO_START (START_UNRESOLVED_GUARD). This implements the Addendum 002-B mapping: PERP-LED → DON'T CHASE or WAIT; absorption unconfirmed → WATCH-TO-START or WAIT; absorption confirmed may raise the Trade Grade but is never an automatic START; LIQUIDITY VACUUM → DON'T CHASE; FRAGMENTATION → WAIT with investigation; UNKNOWN → WAIT.
 
 ### 7.2 Open-call lifecycle
 
@@ -1535,7 +1539,7 @@ Wording rules. They are written in the skill: the agent follows them in the verd
 - Every message is a row of `telegram_messages`, written in the transaction that decided to send it, under a key that exists once. Three lanes send them independently: cards, Ops cards and notices, everything else. A card waits while a lower version of the same event is still to be sent, so an EXIT cannot overtake its START. A message whose sending was interrupted by a crash is sent again: it can arrive twice, but is never lost.
 - When Telegram has accepted a card, one transaction records it as SENT and applies its effects: it opens or closes calls and marks the announced milestones as told.
 - Retries with exponential backoff (1, 2, 4, 8 s), honoring rate-limit `retry_after`. After the last attempt the status is FAILED and Tank Ops gets DELIVERY_FAILED.
-- "Tank Ops" gets five kinds of notice (01 §7.2):
+- "Tank Ops" gets six kinds of notice (01 §7.2) and the proposals of token fact sheets with their buttons:
 
 | Kind | When | Content and delivery |
 |---|---|---|
@@ -1545,7 +1549,7 @@ Wording rules. They are written in the skill: the agent follows them in the verd
 | HEARTBEAT | The first minute at or after ⚙08:00 UTC each day | Cards delivered in the last 24 h, tokens watched closely, the backlog (waiting and running) and the age of the oldest waiting row, filter calls and tokens since 00:00 UTC, free disk space, Ops cards that could not be delivered or updated, overdue deletion of old rows, and the failing feeds: those with at least ⚙`source_failed_read_alarm` (10%) of their last 50 reads failed |
 | AGENT_STALL | Checked every minute against ⚙`agent_stall_alarm_min` (15). QUEUE_WAIT: an input has waited that long in a session without a running turn. LLM_SILENCE: a turn has run that long and no model answer was stored in the window | The reasons, how many inputs wait and since when, how many turns run and since when, and the model calls in the window. One notice per stall. The check only reports; it changes nothing |
 
-A failed turn about a watch, a milestone or an expired call has no material, so it gives a notice of its own.
+The sixth kind: a failed turn about a watch, a milestone or an expired call has no material whose card could show it, so it gives a notice of its own with the kind of the message, the event and the class of the error.
 
 **Reads of a feed.** `feeds.recent_reads` holds the results of the last 50 reads, `last_ok_at` the time of the last good one and `last_error` the error of the last one. An HTTP 304 is a success, a failed actor run of S29 a failure. `tank sources read-report` prints them.
 
