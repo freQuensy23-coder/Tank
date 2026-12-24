@@ -225,7 +225,7 @@ func TestParity_statements(t *testing.T) {
 	}
 }
 
-func compareSupply(t *testing.T, s sources, step map[string]any, wanted []any) {
+func compareSupply(t *testing.T, s sources, step map[string]any, called []string, wanted []any) {
 	q := requestOf(t, step)
 	given := step["given"].(map[string]any)
 	found, err := New(Deps{Postgres: s.pg}).Supply(testkit.Context(t), q, windowsOf(given["windows"]))
@@ -236,9 +236,14 @@ func compareSupply(t *testing.T, s sources, step map[string]any, wanted []any) {
 	pools, _ := documents(found.Pools, nil)
 	chains, _ := documents(found.Chains, nil)
 	var c comparison
-	for i, rows := range [][]map[string]any{inventory, pools, chains} {
-		at := whole(t, step["calls"].([]any)[i])
-		c.rows([]string{"supply_inventory", "supply_lending", "supply_chains"}[i], wanted[at].([]any), rows)
+	rows := map[string][]map[string]any{"supply_inventory": inventory, "supply_lending": pools, "supply_chains": chains}
+	for _, item := range step["calls"].([]any) {
+		at := whole(t, item)
+		c.rows(called[at], wanted[at].([]any), rows[called[at]])
+		delete(rows, called[at])
+	}
+	if len(rows) != 0 {
+		t.Errorf("not recorded: %v", rows)
 	}
 	for _, problem := range c.problems {
 		t.Error(problem)
@@ -260,19 +265,20 @@ func replay(t *testing.T, c golden.Case, asked map[string]query) {
 	} else {
 		s.ch = testkit.ClickHouse(t)
 	}
-	next := 0
+	next, statements := 0, []string{}
 	for _, item := range args[0].([]any) {
 		step := item.(map[string]any)
 		if step["insert"] != nil {
 			s.insert(t, step)
 		}
 		if step["evidence"] == "supply_evidence" && len(acceptedDifferences(c.Name)) == 0 {
-			compareSupply(t, s, step, wanted)
+			compareSupply(t, s, step, statements, wanted)
 		}
 		statement, called := step["call"].(string)
 		if !called {
 			continue
 		}
+		statements = append(statements, statement)
 		rows, err := asked[statement](testkit.Context(t), s, parameters(step["values"].(map[string]any)))
 		if err != nil {
 			t.Fatalf("%s: %v", statement, err)
