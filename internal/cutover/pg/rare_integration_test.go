@@ -2,7 +2,13 @@
 
 package pg
 
-import "testing"
+import (
+	"encoding/json"
+	"testing"
+
+	"github.com/freQuensy23-coder/Tank/internal/cutover/pg/olddb"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
+)
 
 func TestAQuestionWhoseMessageIsLostIsStillAnswered(t *testing.T) {
 	c, _, admin := opened(t)
@@ -54,5 +60,20 @@ WHERE storage_key = 'ITM-SEED-noevent'`)
 	convert(t, c)
 	if found := faults(t, c); len(found) > 0 {
 		t.Errorf("%+v", found)
+	}
+}
+
+func TestLargeFieldsOfItemsAreNotHeldInMemory(t *testing.T) {
+	c, s, admin := opened(t)
+	olddb.Exec(t, admin, `UPDATE ingest.source_items SET document = document || jsonb_build_object('media', jsonb_build_array(repeat('m', 200000)))
+WHERE storage_key = 'ITM-SEED-open'`)
+	old, err := readArchive(testkit.Context(t), s, c.Now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range old.items {
+		if raw, err := json.Marshal(item); err != nil || len(raw) > 5000 {
+			t.Errorf("%v takes %d bytes in the plan: %v", item["item_id"], len(raw), err)
+		}
 	}
 }

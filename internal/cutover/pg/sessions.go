@@ -308,7 +308,7 @@ func (p *plan) itemInput(job, payload record.Record, at time.Time) {
 		return
 	}
 	if item.row.Status != rows.ItemWithAgent {
-		p.leave("ops.jobs", record.Str(job, "job_id"), "item "+id+" is already finished: "+string(item.row.Status))
+		p.leave("ops.jobs", record.Str(job, "job_id"), "item "+id+" does not wait for the agent: "+string(item.row.Status))
 		return
 	}
 	eventID := record.Str(payload, "event_id")

@@ -13,7 +13,13 @@ import (
 const (
 	sortedDocuments = ` ORDER BY storage_key COLLATE "C"`
 
-	itemsSQL = `SELECT document - 'text' AS document FROM ingest.source_items` + sortedDocuments
+	itemsSQL = `SELECT jsonb_build_object('item_id', document -> 'item_id', 'source_id', document -> 'source_id',
+	'external_id', document -> 'external_id', 'observed_at', document -> 'observed_at', 'deferrable', document -> 'deferrable',
+	'evidence_kind', document -> 'evidence_kind', 'relevance', document -> 'relevance', 'filter_score', document -> 'filter_score',
+	'extraction_status', document -> 'extraction_status', 'extraction_reason', document -> 'extraction_reason',
+	'assessment_incomplete', document -> 'assessment_incomplete', 'route', document -> 'route',
+	'reanalysis_attempt', document -> 'reanalysis_attempt', 'routing_scores', document -> 'routing_scores') AS document
+FROM ingest.source_items` + sortedDocuments
 
 	truthsSQL = `SELECT jsonb_build_object('mta_id', document -> 'mta_id', 'event_id', document -> 'event_id',
 	'token_id', document -> 'token_id') AS document FROM ana.market_truth` + sortedDocuments
