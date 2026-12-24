@@ -1,46 +1,59 @@
-# Replay evidence
+# Test fixtures
 
-## Mandatory acceptance
+Retained inputs for the Python tests. Do not edit or regenerate the payloads: tests and manifests bind many of them by SHA256.
 
-Run `uv run pytest -q tests/test_fixture_acceptance.py` for V0-C/V0-D. This
-checks all 27 canonical input packets and separately requires completed,
-integrity-bound output evaluated against pre-run sealed expectations. The older
-`test_manifest_honest` checks inventory honesty only; its success does not mean a
-fixture is executable or passed. Missing packets, empty market declarations,
-unmasked names, absent external expectations and undeclared shifted minute cutoffs fail
-acceptance. The new gate currently fails on the incomplete retained corpus;
-that failure must not be converted to a skip or an expected failure.
+## Files the tests read
 
-A ready manifest entry names `acceptance_input`, `private_name_map` and
-`sealed_outcomes` as `{path, sha256}` references. The map and expectations live
-outside the pipeline input directory. Expectations bind the exact whole input
-envelope hash and the unchanged `assertion_spec`, and contain `sealed_at` plus
-executable predicates for the independent acceptance evaluator in `fixture_acceptance.py`. Predicates support literal equality, allowed/excluded sets, numeric bounds, collection length, `all`/`any`, and conditional checks. A `*` path checks every element and requires a nonempty collection; `satisfies` applies a nested predicate to each selected value; `some` requires at least one matching array element. Missing required fields fail. A completed entry
-also names an `acceptance_run` receipt with `started_at` and a hash-bound
-`frozen_output`. The evaluator verifies the output checksum, input generation,
-sealing chronology and actual assertions; a `passed: true` label alone is not
-evidence. Every sealed `manual_predicates` clause also requires a hash-bound
-`manual_review` on that run. The review binds the input and frozen output,
-preserves each requirement verbatim, and records a decision, reasoning and
-retained evidence for each clause. Missing or failed manual checks fail acceptance.
-Date-only cases retain their day precision; F24's later confirmation
-does not replace its original first-phase cutoff. Whole-minute references must retain the original literal, `BUCKET(1m)` precision, and the explicitly declared exclusive boundary; they do not establish an exact original call instant.
+| Path | Read by |
+|---|---|
+| `manifest.json` | `test_fixture_reference.py` (cutoff literals of the replay cases) |
+| `authoritative-definitions-v1.json` | `test_fixture_reference.py` |
+| `retained-market/` | Market captures. `scripts/ci/stage_retained_fixtures.py` checks and unpacks them into `fixture_check/data` for `test_truth.py` and `test_truth_oi_sql.py` |
+| `supplementary-sources/` | Source captures. Its `stage.py` unpacks them for the Anchorage, DTCC and Uniswap source tests |
+| `s13-cms-recovery/`, `s22-paxos-newsroom/`, `treasury-authored/` | `test_source_cms_recovery.py`, `test_source_paxos_newsroom.py`, `test_source_treasury_authored.py` |
+| `openma/` | `test_agents_openma_codec.py` |
+| `telegram-near-answer.md` | `test_telegram_answer_markdown.py` |
 
-`tests/test_fixture_acceptance_controls.py` tests this gate using explicitly
-synthetic small inputs. Passing those controls is not a historical-fixture pass.
+## Replay evidence
 
-`manifest.json` transcribes all 27 pre-run assertion specifications from Technical Design §11.3. Twenty cases now reference prepared masked inputs, private maps and pre-run sealed outcomes. Preparation does not mean acceptance passed; actual run receipts and unmet requirements are recorded separately. The remaining seven full cases are incomplete; F11–16 have separately retained formula components. Captured REST/archive files under `fixture_check/` are authentic partial market inputs. F-16 follows the updated authoritative fixture: STRESS, one Trade Grade downgrade for non-STRUCTURAL events, and no BULLISH direction for a non-STRUCTURAL beneficiary. F-14 uses the clarified price-bar timestamps. Superseded assertions appear only in `assertion_audit_history.json`; current manifests follow the current Technical Design. Synthetic cases are labeled explicitly.
+`manifest.json` lists the 27 replay cases F-01 to F-27 with their assertions from Technical Design §11.3 and the evidence recorded for each. Most of the evidence files it references are not in the tree, and no test runs the acceptance check over this manifest. A manifest entry does not mean that its case passed.
 
-Offline replay JSON inputs contain `cutoff`, `config_version`, `code_version`, `registry`, `config`, `records`, `tool_results`. Each record is `{collection,key,available_at,record}`. Captured analyst calls are ordered in `config.replay_tool_calls`, each `{call_id,tool,arguments,context,available_at}`; arguments follow deployed tool schemas. Captured external tool HTTP results carry `method,url,status_code,result,available_at`. `replay.market_snapshots` records contain the complete normalized market snapshot with exact `token_id` and `cutoff`. These are passed through production Market Truth and decision code. Snapshot history must contain only observations before the cutoff; null/incomplete inputs retain their reasons.
+`tests/fixture_acceptance.py` is the evaluator for completed replay runs. `test_fixture_acceptance_controls.py` tests it on small synthetic inputs only, so a pass there says nothing about the historical cases.
 
-Replay requires an empty isolated repository. Reproduction requires a second empty repository and re-executes tools; it never compares an output to itself. The CLI must run in its own process because its simulated clock and deterministic ID bindings temporarily affect module symbols. HTTP has no network fallback. A complete captured packet is required; missing captured tools/snapshots fail explicitly.
+`components/`, `history/`, `market/`, `authoritative-definitions-v2.json` and `assertion_audit_history.json` are retained records that no test reads.
 
-Sealed outcomes belong outside input packets, outside the agent's accessible replay environment. `evaluate_frozen` reads them only after output artifacts have been written. Input packets containing outcome fields are rejected. Mask identifying names before historical model behavior runs and retain the reversible map outside pipeline inputs. Model recall tests cannot establish historical investment performance.
+## Replay input packets
 
-Integration tests use synthetic inputs and mocked HTTP/SSE/Telegram. The opt-in PostgreSQL integration test runs with `TANK_E2E_DATABASE_URL` pointing at a disposable PostgreSQL16 database. It is not proof of live V0-G latency or any sustained V0-A/V0-H acceptance gate.
+`tank replay F-NN` (Technical Design §11.1) reads `<data_dir>/replay/inputs/F-NN.json`. `load_inputs` in `src/tank/replay.py` checks the packet before anything runs.
 
-`replay_agent_session` is the separate fresh-session path: it requires an explicitly supplied offline control-plane transport, a real EventToolService with captured market readers, and a registered `replay_environment_id`. It creates a new replay-run identity, sends the source message through SessionService, waits for a protocol end-turn/IDLE, reruns domain verdict tools, and freezes newly computed outputs. A regression deliberately seeds a wrong stored START; the fresh session recomputes Market Truth and returns WAIT. Unit tests use a captured model transcript. Actual fresh native sessions have also run through the retained Colima/OpenMA controller; see `docs/verification/f08-cli-r35b-2026-10-19/result.json` and current `masked-*-r36-*` results for their specific outcomes and limitations. Remote session provenance differs across runs; exact immutable reproduction uses `replay_bundle` on the stored tool transcript.
+Required top-level fields:
 
-`prepare_masked_packet` writes a derived masked packet without overwriting original captures. The explicit one-to-one reversible name map is written outside the replay input directory and must not be mounted into the replay environment. The loader rejects injected private maps. Masked historical LLM runs remain behavior checks, never investment-performance evidence.
+| Field | Content |
+|---|---|
+| `cutoff` | The latest instant the replay may see |
+| `config_version`, `code_version` | Must equal the versions of the running code |
+| `registry` | The registry snapshot; a fresh session requires it to equal the running registry |
+| `config` | The configuration snapshots by name (`thresholds`, `semantics`, `dependency_map`, `openma`; a fresh session requires each one present to equal the running file) and the replay inputs below |
+| `records` | A list of `{collection, key, available_at, record}` |
+| `tool_results` | Captured external results for the captured-tools diagnostic: `{call_id, tool, arguments, available_at, result}`, or `{method, url, status_code, available_at, result}` for an HTTP answer |
 
-Late market archive receipts require an explicit top-level `assembled_at` at or after every actual collection/receipt timestamp. These timestamps remain unchanged. Market observations and full bar bucket ends must be no later than the replay cutoff (normalized bars require `interval_s`; canonical `mkt.klines_1m` has a fixed 60-second bucket). Such outputs carry `evidence_mode=HISTORICAL_RECONSTRUCTION`, never latency evidence. Source, web, and agent evidence has no late-receipt exception. Missing assembly bounds, post-assembly receipts, future market points and partially future bars are rejected.
+`assembled_at` and `input_sha256` (the digest of the packet without this field) are optional. An authored reference packet (`replay_mode` `FIXTURE_REFERENCE_RECONSTRUCTION`) has further fields, checked in `src/tank/fixture_reference.py`.
+
+Replay inputs by mode:
+
+- **Fresh session** (`tank replay`, and `tank bundle reproduce` by default): `config.replay_messages`, the original messages in time order. Without it, the messages come from the `message_log` of the one `ops.agent_sessions` record, or of the one named by `config.replay_source_session_id`. Results of `web_search` and `fetch_page` come from the `ops.tool_calls` records of that session, not from `tool_results`; a reference packet takes them from `tool_results`.
+- **Captured tools** (`replay_bundle`, and `tank bundle reproduce --mode captured-tools`): `config.replay_tool_calls`, an ordered list of `{call_id, tool, arguments, context, available_at}`. The arguments follow the current tool schemas.
+
+Market data comes from records of the collection `replay.market_snapshots`. Each holds one complete normalized snapshot, and Market Truth gets it only for its exact `token_id` and `cutoff`. There is no network fallback: a missing snapshot or captured result is an error, and in a reference packet a missing search or page is a tool error to the agent.
+
+### Late receipts
+
+No observation and no end of a bar bucket may be later than the cutoff. A bar with `open_time` needs `interval_s`; only a `mkt.klines_1m` record has a fixed 60 seconds. Market data collected after the cutoff keeps its real receipt times and needs a top-level `assembled_at` at or after all of them. An unlock record collected late also needs `schedule_as_of` no later than the cutoff and `evidence_mode` `HISTORICAL_RECONSTRUCTION` on its row. The output then carries `evidence_mode=HISTORICAL_RECONSTRUCTION` and is not latency evidence. Other records and tool results have no such exception outside a reference packet.
+
+### Outcomes and name maps
+
+Sealed outcomes stay outside the packet; `evaluate_frozen` reads them only after the output is frozen. `prepare_masked_packet` replaces names through a one-to-one map, leaves the original capture unchanged and writes the map outside the replay input directory. The loader refuses a packet that contains outcomes or a private name map. A masked run is a behavior check, not performance evidence.
+
+### Repositories
+
+A replay needs an empty database of its own, given with `--database-url`. It freezes its inputs and output in `<data_dir>/replay/bundles/<sha256 of the packet's canonical JSON>/`. `tank bundle reproduce <sha256>` runs them again and needs a second empty database.

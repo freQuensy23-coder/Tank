@@ -5,8 +5,11 @@ Run commands in a local development checkout with Python 3.13.13. Never use prod
 ## Commands
 
     uv sync --python 3.13.13 --frozen --extra dev
+    uv pip install --python .venv/bin/python -r apify/x-reader/requirements.txt
     uv run python scripts/ci/stage_retained_fixtures.py
     uv run pytest -q -n auto --dist loadfile
+
+The X worker tests import the worker's own requirements, which `uv.lock` does not hold.
 
 Run normal tests with the available CPUs and memory; do not add artificial CPU or memory quotas or affinity limits. pytest-xdist uses one worker per available CPU. Loadfile keeps each module on one worker, preserving module-scoped baseline reuse. In the same-source audit, all 1,671 units passed under both schedulers; loadfile took 55.395s including startup versus 72.039s for worksteal. Use `-n 0` for a serial diagnostic run.
 
@@ -26,8 +29,7 @@ The explicit -m expression overrides the default unit selection. Normal pytest d
 Resource markers allow narrower integration runs:
 
     uv run pytest -q -m 'integration and postgres' --timeout=300
-    uv run pytest -q -m 'integration and browser' --timeout=300
-    uv run pytest -q -m 'integration and not postgres and not browser and not node and not historical' --timeout=300
+    uv run pytest -q -m 'integration and not postgres and not node and not historical' --timeout=300
 
 The postgres marker requires caller-owned disposable PostgreSQL 16 databases and explicit TANK_TEST_DATABASE_URL, TANK_E2E_DATABASE_URL, or TANK_SOURCE_TEST_DATABASE_URL as used by the selected fixtures. Each database name must start with tank_test. The shared lazy PostgresTemplate helper migrates a template once per worker and opens a fresh cloned database for each non-migration repository context. Migration regressions request a blank database explicitly. Pools close before clone cleanup; the descriptor holds no live pool across event loops. Keep the credential/database safety checks intact. CI additionally prepares one immutable, UUID-named schema seed through prepare_schema_template and passes --postgres-schema-template to collection and execution. The helper verifies the tank_test_ prefix, disabled connections, zero active sessions and the exact SQL/Python fingerprint before cloning. Every case still gets a fresh database; migrated=False remains blank, and tests never drop the caller-owned seed. Without the option, the lazy per-worker migration behavior is unchanged.
 
@@ -61,10 +63,13 @@ The node marker may require a prepared upstream package tree. The historical mar
 
 The standalone local lanes require Node 24 or later:
 
+    export TANK_FILE_IO_TEST_PYTHON="$(uv python find --managed-python 3.13.13)"
     node scripts/test-node.mjs local-unit
     node scripts/test-node.mjs local-contract
 
-The runner stages generated fixtures in an owned temporary directory. The contract lane is separate from the local unit lane. On Node 24.22.0, the local unit lane passed all 43 cases in 1.134s (p90 0.012735s, maximum 0.131806s); the local contract lane passed all 21 cases in 0.566s. Historical frozen test assets are evidence, not duplicate current unit runs.
+`TANK_FILE_IO_TEST_PYTHON` names the Python that stands in for the guest interpreter. The provider and file I/O tests in the local unit lane run the real guest file worker with it and fail without it. The lane also checks, in `tests/openma/execution`, the session history codec, the execution status store, callback-first claiming, tool-call ownership and output writes after a lost fence; `tests/openma/lifecycle/runner-finalization.test.mjs` checks how the runner finalizes the retained runtime. `tests/openma/modules.mjs` resolves OpenMA workspace packages to their source for these tests and stubs third-party packages, including `effect` without its retries.
+
+The runner stages generated fixtures in an owned temporary directory. The contract lane is separate from the local unit lane. Historical frozen test assets are evidence, not duplicate current unit runs.
 
 The local unit lane includes `tests/openma/lifecycle/session-continues.test.mjs`. It runs the managed session runner, the retained-session controller, the litebox sandbox adapter, the prompt-building code and the SQL event log, fence and projection adapters over an in-memory SQLite database with the real migrations; BoxLite and the model endpoint are in-process fakes, the agent loop is a stand-in that posts the built system prompt and messages to that endpoint, the lines of `node-managed.ts` that take the replacement reminder into the prompt are repeated inside the test, the restart cases claim the execution with a mirrored `UPDATE`, and third-party modules are stubbed. For every state a restart can leave a runtime publication in (retained, interrupted removal, interrupted allocation with and without a created runtime, interrupted upgrade, broken integrity hash, unknown state, unreadable manifest) the next turn must run in a fresh sandbox and the request sent to the model must carry the earlier messages and the one-time replacement reminder. Three more cases run the real execution worker and claim store, over stand-ins for `effect` and the database error helpers, and let the 30 s lease run out inside the live process. When that happens before the turn starts or while the model is answering, the same process must answer that turn and the message queued behind it; while the lapsed attempt is still running, the turn must not be started a second time. It does not start a virtual machine and does not use PostgreSQL.
 
@@ -74,12 +79,12 @@ The local unit lane also includes `tests/openma/events/stream-release.test.mjs`.
 
 Prepared upstream TypeScript suites use Vitest 4.1.4 and Node 24.22.0. All eight prepared suites passed 71 cases with zero skips: serial wall time 22.459s, case p90 0.567288s, maximum 2.064464s. The run preserved all 75 original source hashes and used 1 CPU, 1.5 GiB, no swap, and an isolated network namespace. These package contracts do not qualify a VM.
 
-Reproduction requires an isolated pinned OpenMA workcopy with the actual frozen dependencies and public package exports. Set OPENMA_ROOT to that tree, TARGET_TEST to one staged test path from node-lane-upstream-test-assets.json, AUDIT_CONFIG to the matching workspace-specific Vitest configuration, and REPORT to an owned output path. The verified invocation pattern is:
+Reproduction requires an isolated pinned OpenMA workcopy with the actual frozen dependencies and public package exports. Set OPENMA_ROOT to that tree, TARGET_TEST to one staged upstream test path, AUDIT_CONFIG to the matching workspace-specific Vitest configuration, and REPORT to an owned output path. The verified invocation pattern is:
 
     cd "$OPENMA_ROOT"
     node "$OPENMA_ROOT/node_modules/vitest/vitest.mjs" run "$TARGET_TEST" --config "$AUDIT_CONFIG" --configLoader runner --reporter json --outputFile "$REPORT"
 
-Run staged targets serially. The audit configuration uses absolute paths for its private workspace, so prepare a matching configuration for the new workcopy. The existing macOS Docker manifest is not a portable Linux staging command. Exact timings and frozen-source checks are retained in node-lane-upstream-final-timings.json and node-lane-upstream-final-results.json.
+Run staged targets serially. The audit configuration uses absolute paths for its private workspace, so prepare a matching configuration for the new workcopy. The existing macOS Docker manifest is not a portable Linux staging command.
 
 ## Go assets
 
@@ -97,7 +102,7 @@ Explicit cache paths survive pytest's synthetic HOME/XDG settings. The Go child 
 
 Historical bridge audit:
 
-The Go lane uses the standard testing package. All five top-level tests and ten table subtests passed offline with Go 1.25.14 and pinned gvisor-tap-vsock 0.8.7; every individual test took less than one second. The two package commands took 75.81s and 42.18s including initial compilation, separate from individual test timing. The reproducible receipt is evidence/go-lane-review.json. Running again requires an isolated prepared bridge, its pinned dependency tree, that Go toolchain, and a complete offline module cache.
+The Go lane uses the standard testing package. All five top-level tests and ten table subtests passed offline with Go 1.25.14 and pinned gvisor-tap-vsock 0.8.7; every individual test took less than one second. The two package commands took 75.81s and 42.18s including initial compilation, separate from individual test timing. Running again requires an isolated prepared bridge, its pinned dependency tree, that Go toolchain, and a complete offline module cache.
 
 In the prepared bridge:
 

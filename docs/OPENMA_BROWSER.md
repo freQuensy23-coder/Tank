@@ -178,11 +178,9 @@ The separate BoxLite initialization helper resolved `debian:bookworm-slim` to
 arm64 manifest `sha256:a1b86db52ce3daef089e45aabe36dfec4091f82464c25c1fdcf03de197cbe82a`;
 it is a separate runtime input from Tank's supplied sandbox OCI.
 
-The dated 0.10.6 browser controls and exact artifact/log hashes are in
-`docs/verification/browser-runtime-0.10.6-controls-2026-10-18`. The failed controls and accepted-cache evidence remain preserved. The final
-supported default-shell control passed in a real VM; its baseline worker did
-not yet include the daemon deadline patch. Exact baseline and coherent cold/warm
-proofs are frozen in `docs/verification/browser-coherent-2026-10-18`. Warm guest
+The final supported default-shell control of the dated 0.10.6 browser runs
+passed in a real VM; its baseline worker did not yet include the daemon deadline
+patch. The recorded evidence of these runs is no longer in the tree. Warm guest
 verification improved to 18.09 seconds from 177.37 seconds cold, but first open
 still timed out after 80.61 seconds (cold84.00). All18 prepared caches were
 opened and recursively hash-verified unchanged, with no font-file reads.

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-const root=process.env.TANK_AUDIT_OPENMA_ROOT;
-assert.ok(root);
-const {DefaultNodeManagedSessionRunner}=await import(root+'/packages/control-plane-node/src/lib/node-managed-session-runner.ts');
+import test from 'node:test';
+import { load } from '../modules.mjs';
+
+const {DefaultNodeManagedSessionRunner}=await load('packages/control-plane-node/src/lib/node-managed-session-runner.ts');
 const session={id:'runner_session',agent:{id:'runner_agent',description:null,mcpServers:[],model:{id:'offline-no-model'},multiagent:null,name:'offline',skills:[],system:null,tools:[],version:1},archivedAt:null,budget:null,createdAt:'2026-10-18T00:00:00.000Z',environmentId:'runner_env',metadata:{},outcomeEvaluations:[],resources:[],stats:{},status:'running',title:null,updatedAt:'2026-10-18T00:00:00.000Z',usage:{},vaultIds:[]};
 const environment={id:'runner_env',archivedAt:null,config:{type:'self_hosted'},createdAt:'2026-10-18T00:00:00.000Z',description:null,metadata:{},name:'offline',updatedAt:'2026-10-18T00:00:00.000Z'};
-for(const scenario of ['lease_lost','interrupt','after_failure']){
+for(const scenario of ['lease_lost','interrupt','after_failure'])test(`a turn ended by ${scenario} finalizes the retained runtime once, after its tools`,async()=>{
   const calls=[];let next=0,started;
   const ready=new Promise(resolve=>{started=resolve;});
   const runner=new DefaultNodeManagedSessionRunner({
@@ -30,5 +31,4 @@ for(const scenario of ['lease_lost','interrupt','after_failure']){
   assert.equal(calls.includes(scenario==='lease_lost'?'retained-idle':'retained-abandon'),false);
   assert.ok(calls.indexOf(hook)>calls.indexOf('tools-disposed'));
   assert.ok(calls.indexOf(hook)>calls.indexOf('after-execution'));
-}
-console.log(JSON.stringify({status:'PASS',actual_patched_node_runner:true,lease_lost_abandon_after_draining:true,publication_failure_finalization:true,concurrent_user_interrupt_preserved:true,native_vm:'NOT_RUN'}));
+});

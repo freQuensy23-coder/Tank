@@ -35,7 +35,7 @@ For parallel integration, precreate separate worker databases and use the opt-in
 
 The end-to-end tests use the real repository, job workers, source parser, session/tool bridge, market calculations, agent-authored event persistence, card composition, and delivery ledger. External source, model and Telegram responses are explicitly mocked. Public adapter smoke checks, live source latency, model quality, and unattended acceptance are recorded separately.
 
-Pytest disables operator dotenv files, credential paths and external Python network access. [The offline test policy](docs/verification/offline-policy.md) explains its boundaries and the explicit opt-ins for disposable databases and upstream OpenMA probes. Static checks use `uv run ruff check --select E4,E7,E9,F,I src tests deploy` and `uv run ruff format --check src tests deploy`.
+Pytest disables operator dotenv files, credential paths and external Python network access. `tests/conftest.py` implements these limits; disposable test databases must be configured explicitly. Static checks use the commands CI runs: `uv run ruff check src tests scripts deploy apify/x-reader`, `uv run ruff format --check src tests scripts deploy apify/x-reader` and `uv run mypy`.
 
 ## Service modules
 
@@ -71,4 +71,11 @@ Replay requires a fresh, isolated database. Calibration produces a report and pr
 
 The specifications require more than local tests: 72 hours of source operation, labeled routing/calibration evidence, complete fixture packets, a live source-to-Telegram run, and 14 days of shadow review. These gates remain visible in the implementation ledger. Current F-16 expects STRESS, matching Technical Design §5.7; the rule was not adjusted to fit a test. The removed daily-budget policy is absent from runtime behavior, while historical records remain readable.
 
-Development verification uses synthetic credentials, mock provider responses, real local HTTP listeners, PostgreSQL and isolated containers. It does not read the operator's sign-in or make authenticated external calls. [The requirements delta](docs/verification/requirements-delta.json) maps the revised specifications to implementation and tests; [the gateway notes](docs/CODEX_GATEWAY.md) record the verified protocol and integration limits.
+Development verification uses synthetic credentials, mock provider responses, real local HTTP listeners, PostgreSQL and isolated containers. It does not read the operator's sign-in or make authenticated external calls. [The gateway notes](docs/CODEX_GATEWAY.md) record the verified protocol and integration limits.
+
+## More documents
+
+- [Model context and record IDs](docs/CLEANER_CONTEXT.md): what text the agents receive and how Tank checks the IDs they pass.
+- [Shadow review](docs/REVIEW.md): the `tank review` commands and the outcome evaluator.
+- [Token research context](docs/TOKEN_CONTEXT.md): how token files are stored, mounted, edited and approved.
+- [Telegram card formatting](docs/TELEGRAM_RICH_MESSAGES.md): the rich message payload and its limits.

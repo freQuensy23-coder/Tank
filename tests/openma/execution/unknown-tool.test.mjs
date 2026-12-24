@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { emitHarnessToolUseFromCall } from '/app/apps/agent/src/harness/default-loop.ts';
-import { planSessionContinuation } from '/app/packages/session-runtime-contract/src/continuation.ts';
-import { buildTools } from '/app/apps/agent/src/harness/tools.ts';
+import { load } from '../modules.mjs';
+
+const { emitHarnessToolUseFromCall } = await load('apps/agent/src/harness/default-loop.ts');
+const { planSessionContinuation } = await load('packages/session-runtime-contract/src/continuation.ts');
+const { buildTools } = await load('apps/agent/src/harness/tools.ts');
 
 const emit = (name, tools, id = 'call') => {
   const events = [];

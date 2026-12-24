@@ -1,6 +1,5 @@
 """Explicit §14 typed market schemas; no document or catch-all record column.
 
-The checked producer field contract is docs/verification/market-typed-field-contract.json.
 Natural JSONB columns represent named domain structures, never a copy of the whole row.
 """
 
