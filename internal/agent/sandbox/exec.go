@@ -44,6 +44,7 @@ type command struct {
 type finished struct {
 	code     int
 	timedOut bool
+	started  bool
 }
 
 func (s *Sandbox) exec(ctx context.Context, id string, c command) (finished, error) {
@@ -99,15 +100,15 @@ func (s *Sandbox) exec(ctx context.Context, id string, c command) (finished, err
 	<-sent
 	if stopped {
 		if ctx.Err() != nil {
-			return finished{}, ctx.Err()
+			return finished{started: true}, ctx.Err()
 		}
-		return finished{code: timedOutCode, timedOut: true}, err
+		return finished{code: timedOutCode, timedOut: true, started: true}, err
 	}
 	if err != nil {
-		return finished{}, failed(err, "The output of the sandbox command was cut off")
+		return finished{started: true}, failed(err, "The output of the sandbox command was cut off")
 	}
 	code, err := s.exitCode(ctx, created.ID)
-	return finished{code: code}, err
+	return finished{code: code, started: true}, err
 }
 
 func guarded(work func() error) (err error) {

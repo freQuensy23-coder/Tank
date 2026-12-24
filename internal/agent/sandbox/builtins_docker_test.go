@@ -166,7 +166,8 @@ func TestWebFetch(t *testing.T) {
 		says(t, s, box, "web_fetch", values{"url": address + path}, want)
 	}
 	says(t, s, box, "web_fetch", values{"url": address + "/page", "max_length": 5}, "# Loc\n\n…[truncated to 5 chars]")
-	says(t, s, box, "web_fetch", values{"url": address + "/missing", "max_length": 6}, note+"<html>")
+	says(t, s, box, "web_fetch", values{"url": address + "/missing", "max_length": 6}, "[NOTE:\n\n…[truncated to 6 chars]")
+	says(t, s, box, "web_fetch", values{"url": " " + address + "/a b/100% "}, "# Local page\n\nHello [other](/other)")
 	says(t, s, box, "web_fetch", values{"url": "ftp://site/x"}, `Error: URL protocol "ftp:" is not allowed (only http/https)`)
 	says(t, s, box, "web_fetch", values{"url": "no address"}, "Error: Invalid URL")
 	if text, _ := builtin(t, s, box, "web_fetch", values{"url": "http://absent.invalid/"}); !strings.HasPrefix(text, "Error: curl: (6) Could not resolve host") {

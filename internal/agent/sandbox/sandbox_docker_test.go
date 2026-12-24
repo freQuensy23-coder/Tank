@@ -176,6 +176,31 @@ func TestChangedSettingsReplaceTheContainer(t *testing.T) {
 	}
 }
 
+func TestCommandLostWithItsContainerIsNotRepeated(t *testing.T) {
+	t.Parallel()
+	s := newSetup(t, nil).start(t)
+	id := session(t)
+	box := open(t, s, id, contracts.SessionFiles{})
+	type outcome struct {
+		result contracts.ExecResult
+		err    error
+	}
+	done := make(chan outcome, 1)
+	go func() {
+		result, err := box.Exec(testkit.Context(t), "echo x >> count; sleep 20", time.Minute)
+		done <- outcome{result, err}
+	}()
+	testkit.Eventually(t, time.Minute, func() bool {
+		found, err := box.Exists(testkit.Context(t), "count")
+		return err == nil && found
+	})
+	docker(t, "rm", "-f", containerOf(t, id))
+	if got := <-done; got.err == nil && got.result.ExitCode == 0 {
+		t.Errorf("a lost command succeeded: %+v", got.result)
+	}
+	prints(t, box, "cat count", "x")
+}
+
 func TestMemoryLimit(t *testing.T) {
 	t.Parallel()
 	s := newSetup(t, variables{"TANK_SANDBOX_MEMORY_MIB": "128"}).start(t)
@@ -237,6 +262,10 @@ func TestFilesOfASession(t *testing.T) {
 	}
 	prints(t, box, "head -2 /home/user/.skills/tank-data/SKILL.md | tail -1; ls /home/user/.skills/tank-data/references /home/user/.skills",
 		"name: tank-data\n/home/user/.skills:\ntank-data\ntank-event-analyst\n\n/home/user/.skills/tank-data/references:\nDATA_GUIDE.md")
+	prints(t, box, `python3 -c "
+import yaml
+registry = yaml.safe_load(open('`+sandbox.RegistryDir+`/registry.yaml'))
+print(any(token['token_id'] == 'uniswap:UNI' for token in registry['tokens']))"`, "True")
 	for _, target := range []string{"token-context/uniswap:UNI.md", "token-context/new.md", "uploads/x", "/home/user/.skills/x", "/mnt/session/images/x"} {
 		if got := run(t, box, "echo changed > "+target); got.ExitCode == 0 {
 			t.Errorf("the agent changed %s", target)

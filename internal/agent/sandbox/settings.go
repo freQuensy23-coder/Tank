@@ -71,6 +71,7 @@ func scriptEnv(settings config.Settings) ([]string, error) {
 	if key := settings.OpenRouterAPIKey.Reveal(); key != "" {
 		env = append(env, "OPENROUTER_API_KEY="+key)
 	}
+	env = append(env, "TANK_JEV_PROVIDER=openrouter")
 	if key := settings.EtherscanAPIKey.Reveal(); key != "" {
 		env = append(env, "ETHERSCAN_API_KEY="+key)
 	}

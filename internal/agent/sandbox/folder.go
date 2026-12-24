@@ -27,6 +27,7 @@ const (
 	SheetsDir      = "/workspace/token-context"
 	UploadsDir     = "/workspace/uploads"
 	SkillsDir      = "/home/user/.skills"
+	RegistryDir    = SkillsDir + "/tank-data/registry"
 
 	workspacePart = "workspace"
 	outputsPart   = "outputs"
@@ -43,6 +44,7 @@ const (
 var (
 	sessionName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$`)
 	skillNames  = [...]string{"tank-data", "tank-event-analyst"}
+	registries  = [...]string{"registry.yaml", "sources.yaml", "exchange_addresses.yaml"}
 )
 
 func Folder(dataDir, sessionID string) string {
@@ -154,17 +156,27 @@ func (f folder) writeSheets(sheets map[string]string) error {
 
 func (f folder) writeSkills(gen *config.Generation) error {
 	wanted := map[string]bool{}
+	write := func(file, target string) error {
+		content, err := gen.Bytes(file)
+		if err != nil {
+			return err
+		}
+		wanted[target] = true
+		return syncFile(target, content)
+	}
 	for _, name := range skillNames {
 		for _, file := range gen.Files("skills/" + name + "/") {
-			content, err := gen.Bytes(file)
-			if err != nil {
+			if err := write(file, f.path(filepath.FromSlash(file))); err != nil {
 				return err
 			}
-			target := f.path(filepath.FromSlash(file))
-			wanted[target] = true
-			if err := syncFile(target, content); err != nil {
-				return err
-			}
+		}
+	}
+	for _, name := range registries {
+		if !gen.Has(name) {
+			continue
+		}
+		if err := write(name, f.path(skillsPart, "tank-data", "registry", name)); err != nil {
+			return err
 		}
 	}
 	return filepath.WalkDir(f.path(skillsPart), func(name string, entry fs.DirEntry, err error) error {

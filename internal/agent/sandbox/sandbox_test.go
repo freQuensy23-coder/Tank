@@ -8,6 +8,8 @@ import (
 	"io/fs"
 	"log/slog"
 	"maps"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -99,7 +101,7 @@ func TestScriptsGetOnlyTheReadingRole(t *testing.T) {
 	if parsed.RawQuery != "options=-c%20search_path%3Dtank%2Cpublic" {
 		t.Errorf("got query %q", parsed.RawQuery)
 	}
-	if want := []string{"OPENROUTER_API_KEY=FAKE o", "ETHERSCAN_API_KEY=FAKE e"}; !slices.Equal(s.env[1:], want) {
+	if want := []string{"OPENROUTER_API_KEY=FAKE o", "TANK_JEV_PROVIDER=openrouter", "ETHERSCAN_API_KEY=FAKE e"}; !slices.Equal(s.env[1:], want) {
 		t.Error("the service keys are wrong")
 	}
 
@@ -205,6 +207,15 @@ func TestSessionFolder(t *testing.T) {
 	}
 	if _, err := os.Stat(f.path(skillsPart, "tank-data", "references", "DATA_GUIDE.md")); err != nil {
 		t.Error(err)
+	}
+	for _, name := range []string{"registry.yaml", "sources.yaml", "exchange_addresses.yaml"} {
+		want, err := s.gen.Bytes(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := os.ReadFile(f.path(skillsPart, "tank-data", "registry", name)); err != nil || string(got) != string(want) {
+			t.Errorf("%s: %d bytes, %v", name, len(got), err)
+		}
 	}
 	if _, err := f.copyUploads([]contracts.Attachment{{Path: "/etc/passwd"}}); err == nil || err.Error() != "The attached file is unavailable" {
 		t.Errorf("got %v", err)
@@ -313,6 +324,48 @@ func TestErrorsAreShortened(t *testing.T) {
 	}
 	if got := shorten("short"); got != "short" {
 		t.Error(got)
+	}
+}
+
+func TestStartedCommandIsNeverRepeated(t *testing.T) {
+	started, opened := 0, 0
+	docker := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case strings.HasSuffix(r.URL.Path, "/containers/c1/exec"):
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusCreated)
+			_, _ = io.WriteString(w, `{"Id":"e1"}`)
+		case strings.HasSuffix(r.URL.Path, "/exec/e1/start"):
+			started++
+			_, _ = io.Copy(io.Discard, r.Body)
+			connection, _, err := http.NewResponseController(w).Hijack()
+			if err != nil {
+				t.Error(err)
+				return
+			}
+			_, _ = io.WriteString(connection, "HTTP/1.1 101 UPGRADED\r\nConnection: Upgrade\r\nUpgrade: tcp\r\n\r\n")
+			_ = connection.Close()
+		case strings.HasSuffix(r.URL.Path, "/_ping"):
+			w.Header().Set("Api-Version", "1.47")
+		default:
+			if strings.Contains(r.URL.Path, "/images/") {
+				opened++
+			}
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = io.WriteString(w, `{"message":"No such exec instance"}`)
+		}
+	}))
+	defer docker.Close()
+	s := mustBuild(t, variables{"TANK_SANDBOX_DOCKER_HOST": "tcp://" + docker.Listener.Addr().String()})
+	f := s.folder("SES-1")
+	if err := f.prepare(); err != nil {
+		t.Fatal(err)
+	}
+	box := &Box{sandbox: s, folder: f, session: "SES-1", id: "c1"}
+	_, err := box.Exec(t.Context(), "echo once", 0)
+	if err == nil || err.Error() != "The exit code of the sandbox command is unknown" || started != 1 || opened != 0 {
+		t.Errorf("got %v after %d starts and %d new containers", err, started, opened)
 	}
 }
 

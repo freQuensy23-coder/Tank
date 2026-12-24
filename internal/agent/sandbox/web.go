@@ -40,18 +40,19 @@ type fetched struct {
 	body              []byte
 }
 
-func checkAddress(raw string) (*url.URL, error) {
-	parsed, err := url.Parse(strings.TrimSpace(raw))
+func pageAddress(raw string) (string, error) {
+	address := strings.NewReplacer("\t", "", "\n", "", "\r", "").Replace(strings.TrimSpace(raw))
+	parsed, err := url.Parse(strings.ReplaceAll(address, "%", "%25"))
 	if err != nil || parsed.Scheme == "" {
-		return nil, fault.Value("Invalid URL")
+		return "", fault.Value("Invalid URL")
 	}
 	if parsed.Scheme != "http" && parsed.Scheme != "https" {
-		return nil, fault.Value("URL protocol \"%s:\" is not allowed (only http/https)", parsed.Scheme)
+		return "", fault.Value("URL protocol \"%s:\" is not allowed (only http/https)", parsed.Scheme)
 	}
 	if parsed.Host == "" {
-		return nil, fault.Value("Invalid URL")
+		return "", fault.Value("Invalid URL")
 	}
-	return parsed, nil
+	return strings.ReplaceAll(address, " ", "%20"), nil
 }
 
 func curlArguments(address string, left time.Duration) []string {
@@ -100,11 +101,12 @@ func timedOutFetch() error {
 	return fault.Timeout("Request timed out after %dms", fetchTime.Milliseconds())
 }
 
-func (b *Box) fetch(ctx context.Context, address string) (fetched, error) {
+func (b *Box) fetch(ctx context.Context, next string) (fetched, error) {
 	clock := b.sandbox.clock
 	start := clock.Mono()
 	for range maxRedirects + 1 {
-		if _, err := checkAddress(address); err != nil {
+		address, err := pageAddress(next)
+		if err != nil {
 			return fetched{}, err
 		}
 		left := fetchTime - (clock.Mono() - start)
@@ -118,15 +120,12 @@ func (b *Box) fetch(ctx context.Context, address string) (fetched, error) {
 		if page.status < 300 || page.status >= 400 || page.next == "" {
 			return page, nil
 		}
-		address = page.next
+		next = page.next
 	}
 	return fetched{}, fault.Runtime("Too many redirects (max %d)", maxRedirects)
 }
 
 func fetchTool(ctx context.Context, b *Box, a fetchArgs) (answer, error) {
-	if _, err := checkAddress(a.URL); err != nil {
-		return answer{}, err
-	}
 	page, err := b.fetch(ctx, a.URL)
 	if err != nil {
 		return answer{}, err
@@ -165,14 +164,18 @@ func present(page fetched, limit int) string {
 		if readable {
 			text = decodeBody(page)
 		}
-		return rawNote + truncateResult(pytext.UTF16Prefix(text, limit), 0)
+		return shortPage(rawNote+truncateResult(pytext.UTF16Prefix(text, limit), 0), limit)
 	}
 	text := decodeBody(page)
 	if strings.Contains(media, "html") {
 		text = markdown(text)
 	}
-	if pytext.UTF16Len(text) > limit {
-		text = pytext.UTF16Prefix(text, limit) + "\n\n…[truncated to " + itoa(limit) + " chars]"
+	return shortPage(text, limit)
+}
+
+func shortPage(text string, limit int) string {
+	if pytext.UTF16Len(text) <= limit {
+		return text
 	}
-	return text
+	return pytext.UTF16Prefix(text, limit) + "\n\n…[truncated to " + itoa(limit) + " chars]"
 }

@@ -69,7 +69,7 @@ func (b *Box) container() string {
 func (b *Box) run(ctx context.Context, c command) (finished, error) {
 	id := b.container()
 	result, err := b.sandbox.exec(ctx, id, c)
-	if !gone(err) {
+	if result.started || !gone(err) {
 		return result, named(ctx, err)
 	}
 	if err := b.reopen(ctx, id); err != nil {

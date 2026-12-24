@@ -97,6 +97,31 @@ func TestMarkdown(t *testing.T) {
 	}
 }
 
+func TestPageAddresses(t *testing.T) {
+	for given, want := range map[string]string{
+		" HTTPS://x.org/a b?c=d e\n": "HTTPS://x.org/a%20b?c=d%20e",
+		"http://x.org/100%":          "http://x.org/100%",
+		"http://x.org/%zz?q=5%":      "http://x.org/%zz?q=5%",
+		"http://x.org/a%20b":         "http://x.org/a%20b",
+		"http://x.\torg/новости":     "http://x.org/новости",
+	} {
+		if got, err := pageAddress(given); err != nil || got != want {
+			t.Errorf("%q: got %q, %v", given, got, err)
+		}
+	}
+	for given, want := range map[string]string{
+		"x.org":          "Invalid URL",
+		"http://":        "Invalid URL",
+		"http://a b/c":   "Invalid URL",
+		"file:///etc/x":  "URL protocol \"file:\" is not allowed (only http/https)",
+		"mailto:a@b.org": "URL protocol \"mailto:\" is not allowed (only http/https)",
+	} {
+		if _, err := pageAddress(given); err == nil || err.Error() != want {
+			t.Errorf("%q: got %v", given, err)
+		}
+	}
+}
+
 func TestPageForms(t *testing.T) {
 	for _, c := range []struct {
 		page fetched
@@ -108,9 +133,13 @@ func TestPageForms(t *testing.T) {
 		{fetched{status: 500, contentType: "text/html", body: []byte("<p>x</p>")}, rawNote + "<p>x</p>"},
 		{fetched{status: 200, contentType: "application/pdf", body: []byte("%PDF\xff")}, rawNote + "%PDF\uFFFD"},
 	} {
-		if got := present(c.page, 100); got != c.want {
+		if got := present(c.page, 1000); got != c.want {
 			t.Errorf("%+v: got %q", c.page, got)
 		}
+	}
+	const cut = "\n\n…[truncated to 50000 chars]"
+	if got := present(fetched{status: 200, contentType: "application/json", body: []byte(strings.Repeat("x", 60000))}, 50000); got != rawNote+strings.Repeat("x", 50000-len([]rune(rawNote)))+cut {
+		t.Errorf("a long raw page ends with %q", got[len(got)-60:])
 	}
 	if got := present(fetched{status: 404, contentType: "text/plain", body: []byte(strings.Repeat("x", 60000))}, 60000); got != rawNote+strings.Repeat("x", 50000)+"\n...(truncated, total 60000 chars)" {
 		t.Errorf("got %d characters", len(got))
