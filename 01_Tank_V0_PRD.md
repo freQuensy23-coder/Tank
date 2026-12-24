@@ -8,6 +8,7 @@
 | Version | 2.3 — fixed MVP baseline |
 | Date | 2026-10-16 |
 | Amendment | 2026-10-26 — preliminary cards and timed event reviews (MR #42); open implementation gaps: 03 §11.6 |
+| Amendment | 2026-12-24 — one Go service and the reduced data model: no proposals about unknown patterns, the market reaction is calculated when it is asked for, web search through Firecrawl |
 | Scope | Tank V0 only (spec v0.4-1 incl. Rev 0.2, Addendum 001, Addendum 002-A "promoted changes", Addendum 002-B "capital-weighted breadth & price-flow divergence") |
 | Verification | Sources, accounts, tokens and venue listings named here were checked live on 16 Oct 2026. |
 
@@ -224,7 +225,7 @@ On the list: every official account of a universe project's organizations (proje
 
 - From each venue Tank reads trades with their aggressor side, order books, candles, open interest, funding, mark and index prices, and liquidations where the venue publishes them.
 - Every universe token trades on at least three of these spot markets and two of these perpetual markets (matrix in 02 §4.10).
-- History before an event comes from the venues and from Binance's public data archive.
+- History before an event comes from the venues.
 - Fundamentals and supply come from public data: protocol fees and revenue, unlock schedules, lending markets, stablecoin supply by chain (DefiLlama), and exchange wallet balances where exchanges' wallet lists are public (Binance, OKX).
 
 ---
@@ -241,11 +242,9 @@ On the list: every official account of a universe project's organizations (proje
 | 5 | Measure the market response | What is moving the price, with the decisive facts and data confidence |
 | 6 | Forecast movement | Direction, potential, horizon, scenarios, what would change the view |
 | 7 | Decide and notify | Ordinary Telegram card with an action, preliminary card without market/action blocks, or silence |
-| 8 | Record the reaction | Market record from 24 h before to 72 h after each major event |
+| 8 | Show the reaction | On request, the market from 24 h before to 72 h after each major event |
 
 Stages 2–7 are one continuous analysis per event (D8). The first item starts it; later news about the event, fired conditions (including timed review questions), milestones and expiring calls are added to the same analysis. Published versions stay in one Telegram thread. After a preliminary card, the first ordinary card still meets the ordinary publication requirements (FR-A-03–04, FR-A-08). During the analysis Tank can read any public site or API, query everything it has stored and run its own calculations; the figures on a card still come only from its fixed market formulas.
-
-Side capability: flagging events that fit no known pattern (scout).
 
 ---
 
@@ -345,16 +344,9 @@ Each requirement describes behavior the operator can observe or a test can check
 
 | ID | Requirement |
 |---|---|
-| FR-R-01 | For every MAJOR+ event and each analyzed token, Tank MUST record the market 24 h, 4 h and 1 h before and 15 min, 1 h, 4 h, 24 h and 72 h after the event: price move (raw and net of BTC), spot buying/selling, open interest in token units, funding and liquidations — each frozen once recorded. |
+| FR-R-01 | For every MAJOR+ event and each analyzed token, Tank MUST be able to show the market 24 h, 4 h and 1 h before and 15 min, 1 h, 4 h, 24 h and 72 h after the event: price move (raw and net of BTC), spot buying/selling, open interest in token units, funding and liquidations. The record is calculated from the kept market data each time the reviewer asks for it; it is not stored, so data that arrived late can change a number slightly. The market data it needs is kept permanently (§9). |
 
-### 6.9 Unknown patterns (scout)
-
-| ID | Requirement |
-|---|---|
-| FR-X-01 | When a beneficiary layer, market behavior or discovery path fits no known pattern, or the explanation of a move stays weak, Tank MUST record a proposal for the operator, without changing its own logic or delaying any card. |
-| FR-X-02 | Only the operator can approve a proposal for testing; nothing is promoted automatically. |
-
-### 6.10 Operations
+### 6.9 Operations
 
 | ID | Requirement |
 |---|---|
@@ -423,7 +415,7 @@ Every card version can be reproduced from what Tank stored with it: the source i
 
 ### 7.4 Review
 
-The reviewer can: list cards and updates for a period; open a card with its versions, evidence and delivery status, plus the realized move at the outlook horizon; label a card CATCH, LATE, FALSE ALARM or NOISE, and an event that got no card CORRECT SILENCE or MISS, with a reason; view an event's reaction record; list scout proposals and decide on them. (Commands: 02 §9.)
+The reviewer can: list cards and updates for a period; open a card with its versions, evidence and delivery status, plus the realized move at the outlook horizon; label a card CATCH, LATE, FALSE ALARM or NOISE, and an event that got no card CORRECT SILENCE or MISS, with a reason; view the market reaction to an event (FR-R-01). (Commands: 02 §9.)
 
 ---
 
@@ -442,10 +434,9 @@ The reviewer can: list cards and updates for a period; open a card with its vers
 11. Figures that measure different things are never combined; funding is never averaged; sampled liquidations are never shown as totals.
 12. No probabilities.
 13. "Unknown" is a valid answer.
-14. The scout never changes what Tank tells the operator.
-15. Every card is timestamped, unchanged after sending, and reproducible from its evidence.
-16. A token is identified by its project, never by ticker alone.
-17. An unverified fact is never presented as verified.
+14. Every card is timestamped, unchanged after sending, and reproducible from its evidence.
+15. A token is identified by its project, never by ticker alone.
+16. An unverified fact is never presented as verified.
 
 ---
 
@@ -456,10 +447,10 @@ The reviewer can: list cards and updates for a period; open a card with its vers
 | Availability | Tank runs continuously, ≥ 99% of each month; nothing it has read is lost on restart. |
 | Speed | New item → event within 7 min (95% of items); STRUCTURAL SHOCK first card ≤ 3 min after Tank learns of it; MAJOR full card ≤ 8 min; update ≤ 60 s after a decisive condition fires (after the event's current analysis step, if one is running); delivery ≤ 10 s. When analysis falls behind, official sources and work on MAJOR+ events go first; news, GitHub commits and posts of the other X accounts wait. |
 | Time | All times in UTC. |
-| Cost | Data sources free, except the Apify runs that read X (D3, billed per run); the analysis model runs on the operator's ChatGPT subscription; web search (DuckDuckGo, D9) is free; the only other paid call is the filter and routing model, whose provider reports no cost, so Tank records its usage with the cost unknown (03 §3.1). Token and spending limits are out of V0 scope. |
+| Cost | Data sources free, except the Apify runs that read X (D3, billed per run); the analysis model runs on the operator's ChatGPT subscription; web search is billed by Firecrawl (D9); the only other paid call is the filter and routing model, whose provider reports no cost, so Tank records its usage with the cost unknown (03 §3.1). Token and spending limits are out of V0 scope. |
 | Safety | Tank only reads data; it holds no exchange credentials and cannot trade or move funds. |
-| History kept | Events, cards, delivery records and evidence: permanently. Detailed market data around major events: permanently. Other detailed market data: 30 days. Order-book summaries: 72 hours. Minute-level market history of the universe: 90 days. |
-| Auditability | Cards, delivery records, evidence, state changes, reaction records and reviews are never edited, only appended. |
+| History kept | Events with their facts and quotes, cards, delivery records and the analyses behind cards: permanently. Minute-level market history of the universe, open interest, funding and liquidations: permanently. Single trades: 30 days, and permanently around major events. Order-book summaries: 72 hours, removed by whole days, so up to 96. Analyses that no card used, and the working conversation of the analyst after its session is closed: 90 days. |
+| Auditability | The content of a card, the facts and quotes of an event and the analyses behind cards are never edited: a correction is a new card, a new fact or a new analysis. Only states change in place, such as the delivery status of a card or the current grade of an event; every grade remains readable in the readings it was given in. |
 | Failures | No silent fallbacks: when something Tank depends on fails, it waits and retries; it never switches on its own to a broader, cheaper or rougher way of working. Missing data is shown as n/a with the reason. |
 
 ---
@@ -468,7 +459,7 @@ The reviewer can: list cards and updates for a period; open a card with its vers
 
 | Checkpoint | Pass condition |
 |---|---|
-| V0-A Sources | All 34 sources and both market-data paths run unattended 72 h with < 1% failed reads per source; the X list holds exactly the 86 accounts of §4.3; every metric of 03 §2.10 passes its meaning check; archive history passes integrity checks for 5 tokens × 7 days. |
+| V0-A Sources | All 34 sources and both market-data paths run unattended 72 h with < 1% failed reads per source; the X list holds exactly the 86 accounts of §4.3; every metric of 03 §2.10 passes its meaning check; the kept minute history is complete for 5 tokens × 7 days. |
 | V0-B Events | On 200 labeled items from S01–S34 (≥ 30 repeats of a known event, ≥ 10 across different sources): repeats and developments join their event's analysis with precision and recall ≥ 0.90 (FR-E-02); ≥ 95% of the items labeled as about crypto reach the full analysis (FR-D-06); first-known times correct; Tank's freshness grade matches the reviewer's on ≥ 90% of items; no state overstated. |
 | V0-C Grading | The 27 test cases of 03 §11.3 pass; no proposed event is graded STRUCTURAL SHOCK. |
 | V0-D Beneficiaries | The CoW case names CoW as a secondary beneficiary on liquidity/execution; the World and Ondo cases show capture no stronger than indirect; the Quant case names credible secondaries or explains per layer why none qualifies. |
@@ -511,7 +502,7 @@ Social/narrative scoring (virality, community spread); persistent narrative trac
 | D6 | Rule settings in 03 §12 change only at a checkpoint, as a recorded configuration change, and are re-tested on cases that did not motivate the change. |
 | D7 | The analysis model runs on the operator's ChatGPT subscription (Codex sign-in, no API key). Token and spending limits are out of V0 scope. |
 | D8 | One event, one analysis: the first item starts it, and every later item that repeats or develops the event within 3 days, every fired condition and every milestone joins it, even while it is running. |
-| D9 | The agents' web search uses DuckDuckGo, with no key and no cost. DuckDuckGo has no official search API, so Tank reads its results page; the terms-of-service and blocking risk is accepted. |
+| D9 | The agents' web search uses Firecrawl, a paid service with an API key. Every search costs credits of the operator's plan; no other search engine is used. |
 
 
 ## Addendum: Token research context and approvals (2026-11-11)
