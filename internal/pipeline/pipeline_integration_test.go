@@ -296,6 +296,39 @@ func TestJoiningOnlyRaisesTheTimeOfTheLastNews(t *testing.T) {
 		pgx.NamedArgs{"now": testkit.Now().Add(time.Minute)}), "a")
 }
 
+func TestNewsOfAnEventWhoseSessionFailedOpensANewSessionOfTheSameEvent(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"e": 0.9})
+	w.event("e", "aave", time.Hour)
+	fail := func(session string) {
+		w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', status_reason = 'x', closed_at = $2 WHERE session_id = $1`, session, w.env.Clock.Now())
+	}
+	fail("s-e")
+	w.item("i", "S30", "Aave")
+	w.settle()
+	same(t, w.state("i"), "WITH_AGENT - ADDED e 0")
+	second := *w.get("i").SessionID
+	same(t, w.session(second), "OPEN")
+	same(t, w.list(`SELECT event_id FROM tank.agent_sessions WHERE status = 'OPEN'`, nil), "e")
+	same(t, string(w.message("i")), `{"kind":"ITEM_ADDED","item_id":"i","event_id":"e"}`)
+}
+
+func TestInstrumentNewsFollowsTheEventWhoseSessionFailed(t *testing.T) {
+	w := newWorld(t)
+	w.event("e", "elixir", time.Hour)
+	change := func(id, symbol string) {
+		body := `{"after": {"base": "ELX", "status": "cancel_only", "symbol": "` + symbol + `", "venue": "kraken"}, "before": {"base": "ELX", "status": "online", "symbol": "` + symbol + `", "venue": "kraken"}}`
+		w.item(id, "S14", symbol+" change", func(item *rows.Item) { item.Body = &body })
+	}
+	change("prior", "ELXUSD")
+	w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', status_reason = 'x', closed_at = $1 WHERE session_id = 's-e'`, w.env.Clock.Now())
+	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'SESSION_FAILED', session_id = 's-e', route = '{"decision": "NEW_SESSION"}' WHERE item_id = 'prior'`)
+	change("next", "ELXEUR")
+	w.settle()
+	same(t, w.state("next"), "WITH_AGENT - ADDED e 0")
+	same(t, w.list(`SELECT event_id FROM tank.agent_sessions WHERE status = 'OPEN'`, nil), "e")
+}
+
 func TestItemSettledDuringScoringChangesNothing(t *testing.T) {
 	w := newWorld(t)
 	w.event("a", "aave", time.Hour)

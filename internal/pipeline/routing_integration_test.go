@@ -48,6 +48,9 @@ func (w *world) load(s goldenScenario) {
 		if lifecycle == "TRACKED" {
 			lifecycle = "OPEN"
 		}
+		if session == "FAILED" {
+			lifecycle, e.MergedInto = "INVALIDATED", nil
+		}
 		var closed *time.Time
 		if session != "OPEN" {
 			closed = &at

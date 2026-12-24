@@ -21,7 +21,7 @@ ORDER BY s.observed_at, s.item_id COLLATE "C" LIMIT 1`
 
 	instrumentSQL = `WITH RECURSIVE related AS (
 	SELECT i.item_id, i.observed_at, coalesce(i.route->>'event_id', a.event_id) AS event_id
-	FROM tank.items i LEFT JOIN tank.agent_sessions a ON a.session_id = i.session_id AND a.status <> 'FAILED'
+	FROM tank.items i LEFT JOIN tank.agent_sessions a ON a.session_id = i.session_id
 	WHERE i.source_id = @source AND i.item_id <> @id
 		AND i.observed_at BETWEEN @since::timestamptz AND @now::timestamptz
 		AND i.meta->'assets' ?| @assets::text[]),
@@ -37,7 +37,6 @@ ORDER BY observed_at DESC, item_id COLLATE "C" DESC LIMIT 1`
 	candidatesSQL = `SELECT e.event_id, e.statement, e.token_ids, e.entities, e.stage, e.assessment, e.beneficiaries
 FROM tank.events e
 WHERE e.last_news_at BETWEEN @since::timestamptz AND @now::timestamptz AND e.lifecycle = 'OPEN'
-	AND EXISTS (SELECT 1 FROM tank.agent_sessions a WHERE a.event_id = e.event_id AND a.status <> 'FAILED')
 ORDER BY e.event_id COLLATE "C"`
 
 	freshNewsSQL = `UPDATE tank.events SET last_news_at = greatest(last_news_at, @now::timestamptz) WHERE event_id = @id`
