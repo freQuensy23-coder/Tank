@@ -64,7 +64,9 @@ def main():
                 seen[f"{file.stem} {panel['id']} {panel['title']}"] = columns(grafana.query(target))
     if sys.argv[2:] == ["--write"]:
         EXPECTED.write_text(json.dumps(seen, indent=1, ensure_ascii=False) + "\n")
-    wrong = {name: value for name, value in seen.items() if json.loads(EXPECTED.read_text()).get(name) != value}
+    wrong = {
+        name: value for name, value in seen.items() if json.loads(EXPECTED.read_text()).get(name) != value
+    }
     assert not wrong and len(seen) == len(json.loads(EXPECTED.read_text())), json.dumps(wrong, indent=1)
     print(f"{len(seen)} panels show the expected rows")
 
