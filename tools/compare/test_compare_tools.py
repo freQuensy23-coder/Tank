@@ -1,6 +1,7 @@
 import copy
 import importlib
 import json
+import math
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -10,6 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "src")]
 
+make_cases = importlib.import_module("make_cases")
+python_result = importlib.import_module("python_result")
+python_world = importlib.import_module("python_world")
 export_case = importlib.import_module("export_case")
 market_rows = importlib.import_module("market_rows")
 neutral_rows = importlib.import_module("neutral_rows")
@@ -257,3 +261,30 @@ def test_packet_becomes_a_neutral_case(tmp_path, packet):
     (schedule,) = case["supply"]
     assert schedule["row"]["kind"] == "UNLOCKS"
     assert schedule["row"]["payload"]["unlocks"][0]["qty"] == "1000"
+
+
+def test_ticks_come_every_minute_and_later_every_hour():
+    first = market_rows.moment("2026-10-01T00:00:14Z")
+    quiet, last = (market_rows.moment(text) for text in ("2026-10-01T00:02:00Z", "2026-10-01T03:00:00Z"))
+    found = [at.strftime("%H:%M:%S") for at in python_world.ticks(first, last, quiet)]
+    assert found == ["00:01:00", "00:02:00", "01:02:00", "02:02:00"]
+    assert len(list(python_world.ticks(first, last))) == 180
+
+
+def test_planted_moves_add_up_and_give_the_lean_of_the_flow():
+    start = market_rows.moment("2026-10-01T00:00:00Z")
+    given = make_cases.Market({}, "seed", start, start, moves=[(5, 10, 0.01, 0.6), (10, 20, -0.02, 0.3)])
+    minute = python_world.MINUTE
+    assert given.planted(start) == (1, None)
+    assert given.planted(start + 7 * minute) == (pytest.approx(math.exp(0.02)), 0.6)
+    assert given.planted(start + 12 * minute) == (pytest.approx(math.exp(0.01)), 0.3)
+    assert given.planted(start + 60 * minute) == (pytest.approx(math.exp(-0.15)), None)
+
+
+def test_a_decision_is_compared_without_versions():
+    row = {"action": "WAIT", "provenance": {}, "code_version": "1", "thresholds_version": "2"}
+    row["conditions"] = [{"cond_id": "a", "created_by": "b", "last_shown_by": "c", "model_id": "d"}]
+    assert python_result.verdict(row, "thresholds_version") == {
+        "action": "WAIT",
+        "conditions": [{"cond_id": "a"}],
+    }

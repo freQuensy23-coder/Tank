@@ -348,15 +348,19 @@ async def play(case, clock, repo, folder):
         await world.close()
 
 
+def ticks(first, last, quiet=None):
+    minute = first.replace(second=0, microsecond=0) + MINUTE
+    while minute <= last:
+        yield minute
+        minute += MINUTE if quiet is None or minute < quiet else HOUR
+
+
 async def steps(world, case):
     known = market_rows.moment
     plan = [(known(step["at"]), 1, number, step) for number, step in enumerate(case["steps"])]
     first, last = plan[0][0], known(case["cutoff"])
     quiet = known(case["quiet_after"]) if case.get("quiet_after") else None
-    minute = first.replace(second=0, microsecond=0) + MINUTE
-    while minute <= last:
-        plan.append((minute, 0, 0, {"tick": True}))
-        minute += MINUTE if quiet is None or minute < quiet else HOUR
+    plan += [(minute, 0, 0, {"tick": True}) for minute in ticks(first, last, quiet)]
     plan.sort(key=lambda entry: entry[:3])
     await world.prepare()
     world.clock.now = first
