@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -29,7 +30,9 @@ func TestParity_lookups(t *testing.T) {
 		"open_events": given(func(args []any) (any, error) {
 			s := testkit.Postgres(t)
 			for i, row := range asRecords(args[0]) {
-				putListed(t, s, i, row)
+				if !onlyFailedSessions(row) {
+					putListed(t, s, i, row)
+				}
 			}
 			return call(t, s, tools(t, noMarket{}), "list_open_events", args[1].(record.Record))
 		}),
@@ -46,6 +49,13 @@ func TestParity_lookups(t *testing.T) {
 			return record.Record{"stored": stored, "shown": object(t, shownEvent(t, string(recorded.Stored)))}, nil
 		},
 	}, golden.CompareOptions{})
+}
+
+func onlyFailedSessions(row record.Record) bool {
+	sessions := record.List(row, "sessions")
+	return len(sessions) > 0 && !slices.ContainsFunc(sessions, func(value any) bool {
+		return text(value.([]any)[0]) != string(rows.SessionFailed)
+	})
 }
 
 func putListed(t *testing.T, s *store.Store, number int, row record.Record) {

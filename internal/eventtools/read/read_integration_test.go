@@ -183,6 +183,17 @@ func TestOnlyNewsKeepsAnEventInTheListOfOpenEvents(t *testing.T) {
 		[]string{"2026-12-23T23:00:00Z", "2026-12-23T23:00:00Z", "2026-12-23T22:00:00Z"})
 }
 
+func TestAnOpenEventIsListedAlsoWhenItsSessionsFailed(t *testing.T) {
+	s, set := testkit.Postgres(t), tools(t, noMarket{})
+	now, failed := testkit.Now(), "EVT-FAILED"
+	addEvents(t, s, event(failed, now.Add(-time.Hour)), event("EVT-OTHER", now.Add(-2*time.Hour)))
+	addSession(t, s, "SES-1", &failed, rows.SessionFailed, now)
+	addSession(t, s, "SES-2", &failed, rows.SessionFailed, now)
+	page := read(t, s, set, "list_open_events", record.Record{})
+	expect(t, "events", ids(page["events"], "event_id"), []string{failed, "EVT-OTHER"})
+	expect(t, "sessions", ids(asRecords(page["events"])[0]["sessions"], "status"), []string{"FAILED", "FAILED"})
+}
+
 func TestAMergedEventLeavesTheListAndStaysReadable(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
 	addEvents(t, s, event("EVT-1", testkit.Now()), event("EVT-2", testkit.Now().Add(-time.Minute)))
