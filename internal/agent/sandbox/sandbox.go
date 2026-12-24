@@ -267,5 +267,5 @@ func (s *Sandbox) Close(context.Context) error {
 }
 
 func gone(err error) bool {
-	return errdefs.IsNotFound(err) || errdefs.IsConflict(err) && strings.Contains(err.Error(), "is not running")
+	return errors.Is(err, errStopped) || errdefs.IsNotFound(err) || errdefs.IsConflict(err) && strings.Contains(err.Error(), "is not running")
 }

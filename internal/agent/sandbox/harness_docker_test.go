@@ -5,8 +5,10 @@ package sandbox_test
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log/slog"
 	"maps"
+	"math/rand/v2"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -67,9 +69,19 @@ func dockerLater(t testing.TB, args ...string) {
 func network(t testing.TB, options ...string) string {
 	t.Helper()
 	name := uniqueName("net")
-	docker(t, append(append([]string{"network", "create"}, options...), name)...)
-	dockerLater(t, "network", "rm", name)
-	return name
+	for range 50 {
+		subnet := fmt.Sprintf("10.%d.%d.%d/28", 201+rand.IntN(50), rand.IntN(256), 16*rand.IntN(16))
+		output, err := exec.Command("docker", append(append([]string{"network", "create", "--subnet", subnet}, options...), name)...).CombinedOutput()
+		if err == nil {
+			dockerLater(t, "network", "rm", name)
+			return name
+		}
+		if !strings.Contains(string(output), "overlap") {
+			t.Fatalf("docker network create: %v\n%s", err, output)
+		}
+	}
+	t.Fatal("no free subnet for a test network")
+	return ""
 }
 
 type setup struct {

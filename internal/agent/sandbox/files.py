@@ -6,6 +6,8 @@ import sys
 import tempfile
 
 CHUNK = 1 << 20
+CONTINUATION = bytes(range(0x80, 0xC0))
+SURROGATES = bytes(range(0xF0, 0x100))
 
 
 def source(path):
@@ -30,6 +32,40 @@ def read(path, limit):
                 raise OSError(errno.EFBIG, os.strerror(errno.EFBIG), path)
             sys.stdout.buffer.write(chunk)
         sys.stdout.buffer.flush()
+
+
+def units(chunk):
+    return len(chunk.translate(None, CONTINUATION)) + len(chunk) - len(chunk.translate(None, SURROGATES))
+
+
+def view(path, keep):
+    keep, extra = int(keep), 0
+    with source(path) as file:
+        while chunk := file.read(CHUNK):
+            sys.stdout.buffer.write(chunk[:keep])
+            extra += units(chunk[keep:])
+            keep = max(keep - len(chunk), 0)
+        sys.stdout.buffer.flush()
+    print(json.dumps(extra), file=sys.stderr)
+
+
+def lines(path, end):
+    left, extra = int(end), 0
+    with source(path) as file:
+        while chunk := file.read(CHUNK):
+            found = chunk.count(b"\n")
+            if found < left:
+                sys.stdout.buffer.write(chunk)
+                left -= found
+                continue
+            at = 0
+            for _ in range(left):
+                at = chunk.index(b"\n", at) + 1
+            sys.stdout.buffer.write(chunk[:at])
+            extra += found - left
+            left = 0
+        sys.stdout.buffer.flush()
+    print(json.dumps(extra), file=sys.stderr)
 
 
 def store(path, chunks, read_only):
@@ -106,7 +142,7 @@ def exists(path):
 
 if __name__ == "__main__":
     try:
-        {"read": read, "write": write, "edit": edit, "exists": exists}[sys.argv[1]](*sys.argv[2:])
+        {"read": read, "view": view, "lines": lines, "write": write, "edit": edit, "exists": exists}[sys.argv[1]](*sys.argv[2:])
     except Exception as error:
         sys.stdout.flush()
         print(json.dumps({"kind": type(error).__name__, "errno": getattr(error, "errno", None), "text": str(error)}), file=sys.stderr)

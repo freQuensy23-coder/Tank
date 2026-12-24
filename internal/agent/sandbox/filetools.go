@@ -70,15 +70,18 @@ func readTool(ctx context.Context, b *Box, a readArgs) (answer, error) {
 	}
 	if a.Offset == nil && a.Limit == nil {
 		content := &sink{limit: keepOutput}
-		if err := b.files(ctx, nil, content, "read", name, strconv.Itoa(noLimit)); err != nil {
+		rest, err := b.look(ctx, content, "view", name, strconv.Itoa(keepOutput))
+		if err != nil {
 			return answer{}, err
 		}
-		return answer{text: truncateResult(content.text(), content.extra)}, nil
+		return answer{text: truncateResult(content.text(), content.extra+rest)}, nil
 	}
 	lines := newSlicer(a.Offset, a.Limit)
-	if err := b.files(ctx, nil, lines, "read", name, strconv.Itoa(noLimit)); err != nil {
+	rest, err := b.look(ctx, lines, "lines", name, strconv.Itoa(lines.end))
+	if err != nil {
 		return answer{}, err
 	}
+	lines.count += rest
 	return answer{text: lines.text()}, nil
 }
 

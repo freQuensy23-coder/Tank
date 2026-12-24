@@ -33,6 +33,8 @@ done
 kill -KILL "-$0"`
 )
 
+var errStopped = errors.New("the sandbox container is not running")
+
 type command struct {
 	argv           []string
 	env            []string
@@ -108,6 +110,9 @@ func (s *Sandbox) exec(ctx context.Context, id string, c command) (finished, err
 		return finished{started: true}, failed(err, "The output of the sandbox command was cut off")
 	}
 	code, err := s.exitCode(ctx, created.ID)
+	if err == nil && output.refused {
+		return finished{}, errStopped
+	}
 	return finished{code: code, started: true}, err
 }
 

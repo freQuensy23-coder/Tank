@@ -25,6 +25,8 @@ const (
 	shell        = "/bin/bash"
 	failedScript = 3
 	noLimit      = -1
+
+	startAttempts = 10
 )
 
 //go:embed files.py
@@ -67,16 +69,21 @@ func (b *Box) container() string {
 }
 
 func (b *Box) run(ctx context.Context, c command) (finished, error) {
-	id := b.container()
-	result, err := b.sandbox.exec(ctx, id, c)
-	if result.started || !gone(err) {
-		return result, named(ctx, err)
+	for attempt := 1; ; attempt++ {
+		id := b.container()
+		result, err := b.sandbox.exec(ctx, id, c)
+		if result.started || !gone(err) || attempt == startAttempts {
+			return result, named(ctx, err)
+		}
+		if attempt > 1 {
+			if err := b.sandbox.clock.Sleep(ctx, settlePause); err != nil {
+				return finished{}, err
+			}
+		}
+		if err := b.reopen(ctx, id); err != nil {
+			return finished{}, err
+		}
 	}
-	if err := b.reopen(ctx, id); err != nil {
-		return finished{}, err
-	}
-	result, err = b.sandbox.exec(ctx, b.container(), c)
-	return result, named(ctx, err)
 }
 
 func named(ctx context.Context, err error) error {
@@ -178,7 +185,19 @@ func absolute(name string) (string, error) {
 }
 
 func (b *Box) files(ctx context.Context, input []byte, stdout io.Writer, args ...string) error {
-	stderr := &sink{limit: maxResultUnits}
+	return b.filesReport(ctx, input, stdout, &sink{limit: maxResultUnits}, args...)
+}
+
+func (b *Box) look(ctx context.Context, stdout io.Writer, args ...string) (rest int, err error) {
+	report := &sink{limit: maxResultUnits}
+	if err := b.filesReport(ctx, nil, stdout, report, args...); err != nil {
+		return 0, err
+	}
+	err = json.Unmarshal(report.data, &rest)
+	return rest, err
+}
+
+func (b *Box) filesReport(ctx context.Context, input []byte, stdout io.Writer, stderr *sink, args ...string) error {
 	done, err := b.run(ctx, command{
 		argv:  append([]string{python, "-I", "-S", "-c", filesScript}, args...),
 		input: input, timeout: fileTimeout, stdout: stdout, stderr: stderr,

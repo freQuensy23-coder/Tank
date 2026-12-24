@@ -254,14 +254,36 @@ func (f folder) knowContainer(id string) error {
 
 func (f folder) remove() error {
 	err := os.RemoveAll(f.root)
-	if err == nil || !errors.Is(err, fs.ErrPermission) {
+	if err == nil {
+		return nil
+	}
+	root, opened := os.OpenRoot(filepath.Dir(f.root))
+	if opened != nil {
+		return errors.Join(err, opened)
+	}
+	defer closeQuietly(root)
+	return errors.Join(unlock(root, filepath.Base(f.root)), os.RemoveAll(f.root))
+}
+
+func unlock(parent *os.Root, name string) error {
+	if err := parent.Chmod(name, folderMode); err != nil {
 		return err
 	}
-	walk := filepath.WalkDir(f.root, func(name string, entry fs.DirEntry, err error) error {
-		if entry == nil || !entry.IsDir() {
-			return nil
+	root, err := parent.OpenRoot(name)
+	if err != nil {
+		return err
+	}
+	defer closeQuietly(root)
+	listing, err := root.Open(".")
+	if err != nil {
+		return err
+	}
+	entries, err := listing.ReadDir(-1)
+	closeQuietly(listing)
+	for _, entry := range entries {
+		if entry.IsDir() {
+			err = errors.Join(err, unlock(root, entry.Name()))
 		}
-		return os.Chmod(name, folderMode)
-	})
-	return errors.Join(walk, os.RemoveAll(f.root))
+	}
+	return err
 }

@@ -178,3 +178,25 @@ func TestSearchCommands(t *testing.T) {
 		}
 	}
 }
+
+func TestAnswerOfAStoppedContainerIsNotOutput(t *testing.T) {
+	for _, text := range []string{
+		"FailedPrecondition: container a0 init process is not running: failed precondition",
+		"OCI runtime exec failed: exec failed: cannot exec in a stopped container\r\n",
+		"cannot exec in a stopped state",
+		"Error response from daemon: no running task found: task a0 not found\n",
+	} {
+		kept := &sink{limit: 1000}
+		w := &firstLine{found: func(string) { t.Error("a process number was found") }, next: kept}
+		_, _ = w.Write([]byte(text))
+		if err := w.flush(); err != nil || !w.refused || kept.text() != "" {
+			t.Errorf("%q: refused %v, kept %q, %v", text, w.refused, kept.text(), err)
+		}
+	}
+	kept := &sink{limit: 1000}
+	w := &firstLine{found: func(string) {}, next: kept}
+	_, _ = w.Write([]byte("17\nthe container is not running\n"))
+	if err := w.flush(); err != nil || w.refused || kept.text() != "the container is not running\n" {
+		t.Errorf("refused %v, kept %q, %v", w.refused, kept.text(), err)
+	}
+}

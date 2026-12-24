@@ -96,10 +96,11 @@ func (w *lineWriter) end() {
 }
 
 type firstLine struct {
-	found func(line string)
-	next  io.Writer
-	line  []byte
-	done  bool
+	found   func(line string)
+	next    io.Writer
+	line    []byte
+	done    bool
+	refused bool
 }
 
 func (w *firstLine) Write(p []byte) (int, error) {
@@ -116,10 +117,11 @@ func (w *firstLine) Write(p []byte) (int, error) {
 			w.found(line)
 			p = p[at+1:]
 		} else {
+			w.refused = stoppedContainer(line)
 			p = append([]byte(line), p[at:]...)
 		}
 	}
-	if len(p) > 0 {
+	if len(p) > 0 && !w.refused {
 		if _, err := w.next.Write(p); err != nil {
 			return 0, err
 		}
@@ -131,6 +133,18 @@ func (w *firstLine) flush() error {
 	if w.done || len(w.line) == 0 {
 		return nil
 	}
+	if w.refused = stoppedContainer(string(w.line)); w.refused {
+		return nil
+	}
 	_, err := w.next.Write(w.line)
 	return err
+}
+
+func stoppedContainer(answer string) bool {
+	for _, sign := range [...]string{"is not running", "exec in a stopped", "no running task"} {
+		if strings.Contains(answer, sign) {
+			return true
+		}
+	}
+	return false
 }
