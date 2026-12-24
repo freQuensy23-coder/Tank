@@ -115,6 +115,7 @@ jobs:
           fi
           if git cat-file -e "$SHA:deploy/grafana/nginx/compose.yaml" 2>/dev/null; then files+=(deploy/grafana/nginx/compose.yaml); fi
           if git cat-file -e "$SHA:apify/x-reader" 2>/dev/null; then files+=(apify/x-reader); fi
+          if git cat-file -e "$SHA:deploy/host" 2>/dev/null; then files+=(deploy/host); fi
           if git cat-file -e "$SHA:deploy/schema-version" 2>/dev/null; then
             git show "$SHA:deploy/schema-version" | cmp -s - <(printf '1\n') || { echo 'Unsupported schema version'; exit 1; }
             files+=(deploy/schema-version tools/openma_export/export.py)

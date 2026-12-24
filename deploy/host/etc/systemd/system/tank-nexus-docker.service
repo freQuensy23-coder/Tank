@@ -1,0 +1,21 @@
+[Unit]
+Description=Tank-only Docker Engine for Nexus s274159
+Wants=network-online.target
+After=network-online.target
+ConditionHost=s274159*
+ConditionPathIsDirectory=/srv/tank-nexus/engine
+Conflicts=docker.service docker.socket
+
+[Service]
+Type=notify
+RuntimeDirectory=tank-nexus-engine
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/dockerd --config-file=/srv/tank-nexus/daemon.json --host=unix:///run/docker.sock --group=root --data-root=/srv/tank-nexus/engine --exec-root=/run/tank-nexus-engine/exec --pidfile=/run/tank-nexus-engine/dockerd.pid --bridge=none --iptables=false --ip6tables=false --ip-forward=false --ip-masq=false --userland-proxy=false --storage-driver=overlay2 --feature=containerd-snapshotter=false
+Delegate=yes
+KillMode=control-group
+TimeoutStopSec=45s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

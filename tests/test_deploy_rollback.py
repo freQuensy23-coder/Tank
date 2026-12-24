@@ -1,6 +1,7 @@
 import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -274,3 +275,229 @@ python3() {
         assert order.index(f"publish releases/{CANDIDATE}/stack/apify/x-reader") < order.index(
             f"roll {CANDIDATE}"
         )
+
+
+UNIT = "etc/systemd/system/srv-tank\\x2ddeploy.mount"
+DROPIN = "etc/systemd/system/tank-nexus-docker.service.d/50-production-storage.conf"
+CHECK = "srv/tank-nexus/tools/check-production-storage"
+
+
+@pytest.mark.parametrize(
+    "mode,machine,expected_status,expected_rolls,expected_reloads,installed",
+    [
+        ("identical", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("changed", "s274159", 0, [CANDIDATE], 1, "new"),
+        ("changed", "oracle-vps", 0, [CANDIDATE], 0, "old"),
+        ("changed_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
+        ("changed_reload_failed", "s274159", 1, [], 2, "old"),
+        ("changed_unbound", "s274159", 1, [], 0, "old"),
+        ("changed_not_moved", "s274159", 1, [], 2, "old"),
+        ("absent", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("identical_noexec", "s274159", 0, [CANDIDATE], 0, "old"),
+        ("changed_added", "s274159", 0, [CANDIDATE], 1, "new"),
+        ("changed_added_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
+    ],
+)
+def test_deploy_delivers_host_files_without_restarting_docker(
+    tmp_path, mode, machine, expected_status, expected_rolls, expected_reloads, installed
+):
+    """Only changed files are replaced, only on their own host, before Tank changes, and systemd is only reloaded."""
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+
+    def write(root, value):
+        for name in (UNIT, DROPIN, CHECK):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"BindsTo=live.mount\n{value}\n" if name == DROPIN else value)
+            path.chmod(0o755 if name == CHECK else 0o644)
+
+    host = tmp_path / "host"
+    write(host, "old")
+    write(tmp_path / "releases" / PREVIOUS / "stack/deploy/host", "old")
+    if mode != "absent":
+        value = "new" if mode.startswith("changed") else "old"
+        write(tmp_path / "releases" / CANDIDATE / "stack/deploy/host", value)
+
+    def state():
+        stats = {name: (host / name).stat() for name in (UNIT, DROPIN, CHECK)}
+        return {name: (stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns) for name, stat in stats.items()}
+
+    added = "etc/systemd/system/added.mount"
+    if "added" in mode:
+        (tmp_path / "releases" / CANDIDATE / "stack/deploy/host" / added).write_text("added")
+    if mode == "identical_noexec":
+        (host / CHECK).chmod(0o600)
+    before = state()
+    hook = """roll() { printf '%s\\n' "$1" >> roll-calls; }
+verify() { [[ "$MODE" != *not_verified ]]; }
+docker() { return 0; }
+hostname() { printf '%s\\n' "$FIXTURE_MACHINE"; }
+systemctl() {
+  printf '%s\\n' "$*" >> systemctl-calls
+  case "$1" in
+    is-active) [[ "$MODE" != *unbound ]] ;;
+    *) [[ "$MODE" != *reload_failed ]] ;;
+  esac
+}
+mv() {
+  if [[ "$MODE" == *not_moved && $2 == */50-production-storage.conf.next ]]; then return 1; fi
+  command mv "$@"
+}
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    target = "target=/${file#"
+    assert source.count(marker) == 1 and source.count(target) == 2
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker).replace(target, 'target="$HOST_ROOT"/${file#'))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    result = subprocess.run(
+        ["bash", str(script), CANDIDATE],
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={
+            **os.environ,
+            "MODE": mode,
+            "FIXTURE_MACHINE": machine,
+            "HOST_ROOT": str(host),
+            "LIMIT": "0" if "not_verified" in mode else "30",
+        },
+    )
+    assert result.returncode == expected_status, result.stdout + result.stderr
+    assert ("restore failed" in result.stdout) == (mode == "changed_reload_failed")
+    rolls = tmp_path / "roll-calls"
+    assert (rolls.read_text().splitlines() if rolls.exists() else []) == expected_rolls
+    calls_file = tmp_path / "systemctl-calls"
+    calls = calls_file.read_text().splitlines() if calls_file.exists() else []
+    assert calls.count("daemon-reload") == expected_reloads
+    assert set(calls) <= {"daemon-reload", "is-active --quiet live.mount"}
+    assert (host / DROPIN).read_text() == f"BindsTo=live.mount\n{installed}\n"
+    assert (host / CHECK).read_text() == (host / UNIT).read_text() == installed
+    assert os.access(host / CHECK, os.X_OK)
+    assert (host / added).exists() == (mode == "changed_added")
+    if expected_status == 0 and expected_reloads:
+        assert (host / f"{UNIT}.previous").read_text() == "old"
+    elif mode == "identical_noexec":
+        assert (host / f"{CHECK}.previous").exists() and state()[UNIT] == before[UNIT]
+    elif expected_reloads:
+        assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
+    else:
+        assert state() == before
+        assert not [*host.rglob("*.previous"), *host.rglob("*.next")]
+
+
+@pytest.mark.parametrize(
+    "mode,expected_status,verified",
+    [
+        ("pipe", 141, False),
+        ("hangup", 129, False),
+        ("failed", 1, False),
+        ("publish_pipe", 141, False),
+        ("publish_hangup", 129, False),
+        ("publish_terminated", 143, False),
+        ("verified_pipe", 0, True),
+        ("verified_signals", 0, True),
+    ],
+)
+def test_lost_connection_recovers_like_a_failure_and_keeps_a_verified_deploy(
+    tmp_path, mode, expected_status, verified
+):
+    """Nobody reads the output any more: host files, the X worker and Tank still return to the previous
+    commit, although the recovery and its helpers write to it, unless the deploy was already verified."""
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+    host = tmp_path / "host"
+    for root, value in ((host, "old"), (tmp_path / "releases" / CANDIDATE / "stack/deploy/host", "new")):
+        (root / CHECK).parent.mkdir(parents=True)
+        (root / CHECK).write_text(value)
+        (root / CHECK).chmod(0o755)
+    publishing = mode.startswith("publish_")
+    if publishing:
+        (tmp_path / "releases" / CANDIDATE / "stack/apify/x-reader").mkdir(parents=True)
+        (tmp_path / ".env").write_text("APIFY_API_TOKEN=fixture\n")
+        publisher = (Path(__file__).parents[1] / "scripts/deploy/apify_worker.py").read_text()
+        guard = 'if __name__ == "__main__":'
+        assert publisher.count(guard) == 1
+        fake = """import os
+import signal
+
+
+class Worker:
+    def __init__(self, api):
+        pass
+
+    def tag(self, build_id):
+        Path("direct").write_text(build_id)
+
+    def publish(self, root, sha):
+        self.tag("NewBuild000000002")
+        Path("waiting").touch()
+        while not Path("lost").exists():
+            time.sleep(0.02)
+        signals = {"publish_hangup": signal.SIGHUP, "publish_terminated": signal.SIGTERM}
+        if os.environ["MODE"] in signals:
+            os.kill(int(os.environ["DEPLOY_PID"]), signals[os.environ["MODE"]])
+        return "OldBuild000000001", "NewBuild000000002"
+
+
+"""
+        (tmp_path / "apify_worker.py").write_text(publisher.replace(guard, fake + guard))
+    hook = """export DEPLOY_PID=$$
+lose_connection() {
+  touch waiting
+  while [ ! -e lost ]; do sleep 0.02; done
+}
+roll() {
+  if [ "$1" = "$CANDIDATE" ]; then
+    case "$MODE" in
+      pipe) lose_connection; echo "candidate" ;;
+      hangup) lose_connection; kill -HUP $$ ;;
+      failed) return 1 ;;
+    esac
+    return 0
+  fi
+  if [ "$MODE" = failed ]; then lose_connection; fi
+  command python3 -c 'import sys; print("helper", flush=True); print("helper", file=sys.stderr, flush=True)' || return 1
+  env echo helper || return 1
+  printf '%s\n' "$1" >> rolled-back
+}
+verify() { if [ "$MODE" = verified_pipe ]; then lose_connection; fi; }
+docker() {
+  if [ "$MODE $1" = "verified_signals image" ]; then lose_connection; kill -HUP $$; kill -TERM $$; fi
+}
+hostname() { echo s274159; }
+systemctl() { return 0; }
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    target = "target=/${file#"
+    assert source.count(marker) == 1 and source.count(target) == 2
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker).replace(target, 'target="$HOST_ROOT"/${file#'))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    with subprocess.Popen(
+        ["bash", str(script), CANDIDATE],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        env={**os.environ, "MODE": mode, "CANDIDATE": CANDIDATE, "HOST_ROOT": str(host), "LIMIT": "30"},
+    ) as process:
+        assert process.stdout is not None
+        deadline = time.monotonic() + 4
+        while not (tmp_path / "waiting").exists() and time.monotonic() < deadline:
+            time.sleep(0.02)
+        process.stdout.close()
+        (tmp_path / "lost").touch()
+        try:
+            status = process.wait(timeout=4)
+        finally:
+            process.kill()
+    assert status == expected_status
+    assert (tmp_path / "deployed").read_text() == (CANDIDATE if verified else PREVIOUS) + "\n"
+    assert (host / CHECK).read_text() == ("new" if verified else "old")
+    rolled_back = tmp_path / "rolled-back"
+    assert (rolled_back.read_text() if rolled_back.exists() else None) == (
+        None if verified or publishing else PREVIOUS + "\n"
+    )
+    if publishing:
+        assert (tmp_path / "direct").read_text() == "OldBuild000000001"

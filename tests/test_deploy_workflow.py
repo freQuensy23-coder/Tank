@@ -35,6 +35,7 @@ def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_
         "deploy/schema-version": "1\n",
         "tools/openma_export/export.py": "export\n",
         "deploy/cutover-chats": "a=1\n",
+        "deploy/host/etc/systemd/system/srv-tank\\x2ddeploy.mount": "[Mount]\n",
     }
     for name, text in shipped.items():
         (repository / name).parent.mkdir(parents=True, exist_ok=True)

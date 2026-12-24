@@ -1,0 +1,63 @@
+#!/bin/bash
+set -euo pipefail
+set +x
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+unset DOCKER_HOST DOCKER_CONTEXT DOCKER_TLS_VERIFY DOCKER_CERT_PATH
+[[ $(hostname -f) == s274159.love-is.nexus && $(id -u) == 0 && $# == 1 && $1 =~ ^(initialize|open)$ ]]
+base=/srv/tank-nexus
+image=$base/tank-nexus-data.luks
+mountdir=$base/live
+name=tank-nexus-data
+exec 9>"$base/txn/live-store.lock"; flock -n 9
+[[ $(realpath -e "$base") == "$base" && ! -L $image && ! -L $mountdir ]]
+if [[ -S /run/docker.sock ]]; then
+    [[ ! -e $base/txn/production-ticket && $(docker info --format '{{.DockerRootDir}}') == "$base/engine" && -z $(docker ps -aq --filter label=com.docker.compose.project=tank) ]]
+else
+    [[ $(systemctl show -p ActiveState --value tank-nexus-docker.service) =~ ^(inactive|failed)$ ]]
+fi
+[[ ! -e /dev/mapper/$name ]] && ! mountpoint -q "$mountdir"
+install -d -m 0700 "$mountdir"
+[[ -z $(find "$mountdir" -mindepth 1 -maxdepth 1 -print -quit) ]]
+key() { /usr/bin/python3 -I -c 'import hmac,re,sys; s=sys.stdin.buffer.readline().rstrip(b"\n"); assert re.fullmatch(b"[0-9a-f]{96}",s); sys.stdout.buffer.write(hmac.digest(bytes.fromhex(s.decode()),b"Tank Nexus s274159 LUKS2 live store v1", "sha256"))'; }
+secret=$(key | base64 -w0)
+[[ $secret =~ ^[A-Za-z0-9+/]{43}=$ ]]
+if [[ $1 == initialize ]]; then
+    [[ ! -e $image && ! -e $base/txn/live-store.uuid ]]
+    [[ $(df -B1 --output=avail "$base" | tail -n +2) -gt 150323855360 ]]
+    (set -C; : > "$image")
+    truncate -s 96G "$image"
+else
+    [[ -f $image && $(stat -c '%u:%a:%s' "$image") == 0:600:103079215104 ]]
+    [[ $(cryptsetup luksUUID "$image") == "$(<"$base/txn/live-store.uuid")" ]]
+fi
+[[ -z $(losetup -j "$image") ]]
+loop=$(losetup --find --show "$image")
+cleanup() {
+    r=$?
+    if mountpoint -q "$mountdir"; then umount "$mountdir" || exit "$r"; fi
+    if [[ -e /dev/mapper/$name ]]; then cryptsetup close "$name" || exit "$r"; fi
+    losetup -d "$loop" || exit "$r"
+    exit "$r"
+}
+trap cleanup EXIT
+if [[ $1 == initialize ]]; then
+    cryptsetup --batch-mode luksFormat --type luks2 --key-file - "$loop" < <(printf '%s' "$secret" | base64 -d)
+fi
+cryptsetup open --key-file - "$loop" "$name" < <(printf '%s' "$secret" | base64 -d)
+unset secret
+if [[ $1 == initialize ]]; then
+    mkfs.ext4 -q -m 0 -L tank-nexus-live "/dev/mapper/$name"
+fi
+mount -o nodev,nosuid "/dev/mapper/$name" "$mountdir"
+[[ $(findmnt -n -M "$mountdir" -o SOURCE) == /dev/mapper/$name ]]
+cryptsetup status "$name" | grep -Eq 'type:[[:space:]]*LUKS2$'
+if [[ $1 == initialize ]]; then
+    chmod 0700 "$mountdir"
+    tmp=$(mktemp "$base/txn/.live-uuid.XXXXXXXX")
+    cryptsetup luksUUID "$loop" > "$tmp"
+    sync -f "$mountdir"; sync -f "$base"; mv -T "$tmp" "$base/txn/live-store.uuid"; sync -f "$base/txn"
+fi
+trap - EXIT
+printf '%s\n' 'Target-bound LUKS2 ext4 mounted; escrow not stored on target; sparse backing is not capacity reservation.'
+findmnt -n -M "$mountdir" -o TARGET,SOURCE,FSTYPE,OPTIONS

@@ -61,6 +61,50 @@ preflight_release() {
   fi
 }
 
+binds_only_active() {
+  local unit
+  for unit in $(sed -n 's/^BindsTo=//p' "$1"); do
+    systemctl is-active --quiet "$unit" || { echo "$1 binds to $unit, which is not active: loading it would stop Docker"; return 1; }
+  done
+}
+
+install_host_files() {
+  local source="releases/$1/stack/deploy/host" file target mode files=() reload=no failed=no
+  [ "$machine" = s274159 ] && [ -d "$source" ] || return 0
+  while IFS= read -r -d '' file; do
+    target=/${file#"$source/"}
+    mode=644
+    if [ -x "$file" ]; then mode=755; fi
+    if cmp -s "$file" "$target" && [ "$mode" = "$([ -x "$target" ] && echo 755 || echo 644)" ]; then continue; fi
+    files+=("$file")
+    if [[ $file == */etc/systemd/system/* ]]; then binds_only_active "$file" || return 1; reload=yes; fi
+  done < <(find "$source" -type f -print0)
+  for file in "${files[@]}"; do
+    target=/${file#"$source/"}
+    mode=644
+    if [ -x "$file" ]; then mode=755; fi
+    host_next=$target.next
+    install -D -m "$mode" "$file" "$target.next" &&
+      if [ -e "$target" ]; then ln -f "$target" "$target.previous" && host_replaced+=("$target"); else host_added+=("$target"); fi &&
+      mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
+    echo "installed $target; it takes effect at the next start of Docker"
+  done
+  if [ "$reload" = yes ]; then systemctl daemon-reload || failed=yes; fi
+  [ "$failed" = no ]
+}
+
+undo_host_files() {
+  local target failed=no
+  if [ -n "$host_next" ]; then rm -f "$host_next" || failed=yes; fi
+  for target in "${host_replaced[@]}"; do
+    if [ "$target.previous" -ef "$target" ]; then rm -f "$target.previous" || failed=yes; continue; fi
+    mv -T "$target.previous" "$target" && echo "restored $target" || failed=yes
+  done
+  for target in "${host_added[@]}"; do rm -f "$target" && echo "removed $target" || failed=yes; done
+  if [[ " ${host_replaced[*]} ${host_added[*]} " == */etc/systemd/system/* ]]; then systemctl daemon-reload || failed=yes; fi
+  [ "$failed" = no ]
+}
+
 compose() {
   local v=$1 stack="releases/$1/stack" files=()
   shift
@@ -296,11 +340,20 @@ previous=$(cat deployed 2>/dev/null || true)
 [[ -z "$previous" || "$previous" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid previous release SHA"; exit 1; }
 tank_started=no
 held=no
-worker_previous=""
-worker_current=""
+host_started=no
+host_replaced=()
+host_added=()
+host_next=""
+worker=""
 recover() {
-  local status=$?
+  local status=$? worker_previous worker_current
+  trap '' HUP PIPE
   trap - EXIT INT TERM
+  read -r worker_previous worker_current <<< "$worker"
+  if [ "$status" -ne 0 ]; then exec > >(exec tee -p /dev/null 9>&-) 2>&1; fi
+  if [ "$status" -ne 0 ] && [ "$host_started" = yes ]; then
+    undo_host_files || { echo "host file restore failed"; status=1; }
+  fi
   if [ "$status" -ne 0 ] && [ -n "$worker_previous" ] && [ "$worker_previous" != "$worker_current" ]; then
     python3 apify_worker.py restore "$worker_previous" || { echo "X worker restore failed"; status=1; }
   fi
@@ -321,7 +374,9 @@ recover() {
   exit "$status"
 }
 trap recover EXIT
+trap 'exit 129' HUP
 trap 'exit 130' INT
+trap 'exit 141' PIPE
 trap 'exit 143' TERM
 preflight_release "$SHA"
 if [ -n "$previous" ]; then preflight_release "$previous"; fi
@@ -346,11 +401,12 @@ compose "$SHA" config -q >/dev/null 2>&1 || { echo 'Invalid candidate Compose co
 if [ -n "$previous" ]; then
   compose "$previous" config -q >/dev/null 2>&1 || { echo 'Invalid recovery Compose configuration'; exit 1; }
 fi
+host_started=yes
+install_host_files "$SHA" || { echo "host file installation failed; Tank unchanged"; exit 1; }
 worker_source="releases/$SHA/x-reader"
 if [ -d "releases/$SHA/stack" ]; then worker_source="releases/$SHA/stack/apify/x-reader"; fi
 if [ -d "$worker_source" ]; then
   worker=$(python3 apify_worker.py publish "$worker_source" "$SHA") || { echo "X worker publication failed; Tank unchanged"; exit 1; }
-  read -r worker_previous worker_current <<< "$worker"
 fi
 start=$(date +%s)
 since=$(date -u +%FT%TZ)
@@ -361,9 +417,10 @@ if roll "$SHA"; then
   if [ "$held" = yes ]; then start=$(date +%s); fi
   while [ $(( $(date +%s) - start )) -lt "$LIMIT" ]; do
     if out=$(verify "$since" 2>&1); then
+      trap '' HUP INT PIPE TERM
       if [ "$held" = yes ]; then release "$SHA" || { echo "release of $SHA failed"; exit 1; }; fi
       printf '%s\n' "$SHA" > deployed.next && mv deployed.next deployed
-      echo "VERIFIED $SHA after $(( $(date +%s) - start ))s"
+      echo "VERIFIED $SHA after $(( $(date +%s) - start ))s" || true
       docker image ls --format '{{.Repository}}:{{.Tag}}' | grep '^ghcr.io/frequensy23-coder/tank/' \
         | grep -v -E ":(${SHA}|${previous:-none})\$" | xargs -r docker rmi >/dev/null 2>&1 || true
       exit 0
