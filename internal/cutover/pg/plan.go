@@ -120,6 +120,7 @@ type plan struct {
 	said       map[string]bool
 	places     map[string]string
 	askedChats map[string]bool
+	toAgent    []record.Record
 	alertsChat int64
 	opsChat    int64
 }

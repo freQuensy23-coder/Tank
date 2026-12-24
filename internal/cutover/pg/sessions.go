@@ -35,7 +35,10 @@ func (p *plan) waiting(job record.Record) bool {
 }
 
 func (p *plan) agentJobs() []record.Record {
-	var waiting []record.Record
+	if p.toAgent != nil {
+		return p.toAgent
+	}
+	waiting := []record.Record{}
 	for _, job := range p.old.jobs {
 		if record.Str(job, "type") == agentMessageJob && p.waiting(job) {
 			waiting = append(waiting, job)
@@ -44,6 +47,7 @@ func (p *plan) agentJobs() []record.Record {
 	slices.SortStableFunc(waiting, func(a, b record.Record) int {
 		return cmp.Compare(instant(a, "created_at"), instant(b, "created_at"))
 	})
+	p.toAgent = waiting
 	return waiting
 }
 

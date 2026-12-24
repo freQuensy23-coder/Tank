@@ -68,6 +68,7 @@ type returner struct {
 	answers map[int64][]rows.TelegramMessage
 	planned map[string]rows.TelegramMessage
 	sheets  map[string]int64
+	asked   map[string]string
 	result  Returned
 }
 
@@ -81,6 +82,7 @@ func (c *Converter) Back(ctx context.Context, at time.Time) (Returned, error) {
 		r := &returner{
 			Converter: c, plan: p, tx: tx, at: at, byKey: map[string]rows.TelegramMessage{},
 			answers: map[int64][]rows.TelegramMessage{}, planned: map[string]rows.TelegramMessage{}, sheets: map[string]int64{},
+			asked: map[string]string{},
 			result: Returned{
 				OpenCalls: []Finding{}, ClosedCalls: []Finding{}, Cards: []Finding{}, Events: []Finding{}, Unanswered: []Finding{},
 				DecidedSheets: []Finding{},
@@ -119,6 +121,13 @@ func (r *returner) load(ctx context.Context) error {
 	}
 	for _, message := range r.plan.messages {
 		r.planned[message.key] = message.row
+		if message.row.Direction != rows.In {
+			continue
+		}
+		id, err := questionID(strconv.FormatInt(message.row.ChatID, 10), *message.row.MessageID)
+		if _, known := r.asked[id]; err == nil && !known {
+			r.asked[id] = message.key
+		}
 	}
 	ids, err := store.Collect[int64](ctx, r.tx, `SELECT sheet_id FROM tank.token_sheets ORDER BY sheet_id LIMIT @n`,
 		pgx.NamedArgs{"n": len(r.plan.sheets)})
@@ -138,17 +147,8 @@ func isSettled(message rows.TelegramMessage) bool {
 }
 
 func (r *returner) incoming(questionKey string) (rows.TelegramMessage, bool) {
-	for _, message := range r.plan.messages {
-		if message.row.Direction != rows.In {
-			continue
-		}
-		id, err := questionID(strconv.FormatInt(message.row.ChatID, 10), *message.row.MessageID)
-		if err == nil && id == questionKey {
-			stored, ok := r.byKey[message.key]
-			return stored, ok
-		}
-	}
-	return rows.TelegramMessage{}, false
+	stored, ok := r.byKey[r.asked[questionKey]]
+	return stored, ok
 }
 
 func (r *returner) answered(incoming rows.TelegramMessage) bool {
