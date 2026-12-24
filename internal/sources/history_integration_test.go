@@ -270,3 +270,19 @@ func TestPort_instrument_baseline_diff_and_bybit_cursor(t *testing.T) {
 		t.Error(row.LastOkAt)
 	}
 }
+
+func TestPort_paginated_instrument_change_uses_actual_page_time(t *testing.T) {
+	w := newWorld(t, instrumentsFeed())
+	w.instrumentPages(bybit("n", "AAA Trading"), bybit("", "BBB Trading"))
+	w.poll("S14", 0)
+	w.site.on("/v5/market/instruments-info", func(rw http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("cursor") == "n" {
+			w.clock.Advance(7 * time.Second)
+			_, _ = io.WriteString(rw, bybit("", "BBB Trading"))
+			return
+		}
+		_, _ = io.WriteString(rw, bybit("n", "AAA Closed"))
+	})
+	w.poll("S14", 0)
+	same(t, w.list(`SELECT (observed_at - @now::timestamptz)::text FROM tank.items`, map[string]any{"now": testkit.Now()}), "00:00:00")
+}
