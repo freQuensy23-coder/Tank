@@ -172,6 +172,50 @@ func TestPort_snapshot_closed_proposal_checked_after_leaving_latest(t *testing.T
 	same(t, *w.feed(0).LastError, proposalLost)
 }
 
+func TestALostProposalDoesNotHoldTheBoundary(t *testing.T) {
+	w := newWorld(t, snapshotFeed())
+	w.known()
+	w.exec(`UPDATE tank.feeds SET cursor = '{"boundary": "b", "pending_proposals": ["p"]}'`)
+	newest, asked, returned := []string{"b", "a"}, 0, proposals()
+	w.site.on(hub, func(rw http.ResponseWriter, r *http.Request) {
+		sent, _ := io.ReadAll(r.Body)
+		if strings.Contains(string(sent), "id_in") {
+			_, _ = io.WriteString(rw, returned)
+			return
+		}
+		asked++
+		skip := 0
+		if _, after, found := strings.Cut(string(sent), "skip: "); found {
+			_, _ = fmt.Sscan(after, &skip)
+		}
+		page := []string{}
+		for _, id := range newest[min(skip, len(newest)):min(skip+2, len(newest))] {
+			page = append(page, strings.Replace(proposal(id, "closed"), `"id":""`, `"id":null`, 1))
+		}
+		_, _ = io.WriteString(rw, proposals(page...))
+	})
+	for _, id := range []string{"c", "d", "e", "f"} {
+		newest, asked = append([]string{id}, newest...), 0
+		w.poll("S24", 0)
+		same(t, compact(t, w.feed(0).Cursor), `{"boundary":"`+id+`","pending_proposals":["p"]}`)
+		same(t, *w.feed(0).LastError, proposalLost)
+		same(t, fmt.Sprint(asked), "1")
+	}
+	same(t, w.notices.take(), "S24 PENDING_PROPOSAL_UNAVAILABLE p")
+
+	newest = append([]string{"h", "g"}, newest...)
+	whole := newest
+	newest = append([]string{"h", ""}, newest[2:]...)
+	w.poll("S24", 0)
+	same(t, compact(t, w.feed(0).Cursor), `{"boundary":"f","pending_proposals":["p"]}`)
+
+	newest, returned = whole, proposals(proposal("p", "closed"))
+	w.poll("S24", 0)
+	same(t, compact(t, w.feed(0).Cursor), `{"boundary":"h","pending_proposals":[]}`)
+	same(t, w.list(`SELECT title FROM tank.items ORDER BY title`, nil),
+		"Proposal b | Proposal c | Proposal d | Proposal e | Proposal f | Proposal g | Proposal h | Proposal p")
+}
+
 func TestTheOldPagesOfSnapshotStayNews(t *testing.T) {
 	w := newWorld(t, snapshotFeed())
 	w.known()

@@ -85,7 +85,7 @@ func (p *poll) finish(ctx context.Context, found *reading) error {
 		noted = append(slices.Clone(found.failures), refused...)
 	} else if len(found.errors) > 0 {
 		found.cursor = found.cursor.unvalidated()
-		if !found.gap {
+		if !found.gap && slices.ContainsFunc(found.errors, holdsBoundary) {
 			found.cursor = found.cursor.with("boundary", p.cursor.fields["boundary"])
 		}
 	}
@@ -109,6 +109,8 @@ func (p *poll) finish(ctx context.Context, found *reading) error {
 	p.stored.add(done)
 	return nil
 }
+
+func holdsBoundary(e contracts.EntryError) bool { return e.Reason != proposalLost }
 
 func (p *poll) fail(ctx context.Context, cause error) error {
 	changed, err := p.cursor.unvalidated().changed(p.cursor)
