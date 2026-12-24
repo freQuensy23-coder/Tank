@@ -89,6 +89,10 @@ func TestTheOperatorReadsAndCorrects(t *testing.T) {
 	if text, _ := json.Marshal(probed); !strings.Contains(string(text), "S21") {
 		t.Errorf("sources check: %s", text)
 	}
+	if text, code := w.output("sources", "check", "--accounts"); code != 0 || !strings.Contains(text, `"identity_status": "REQUIRES_OWNER_EVIDENCE"`) ||
+		w.called("publish.twitter.com") == 0 {
+		t.Errorf("sources check --accounts: %d %s", code, text)
+	}
 	w.told(0, "sources", "read-report")
 	w.told(0, "sources", "recapture", "S21", "https://"+company+"/news/fee")
 	w.told(0, "coverage")
