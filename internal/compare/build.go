@@ -13,7 +13,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/plan"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/read"
-	"github.com/freQuensy23-coder/Tank/internal/eventtools/web"
+	webtools "github.com/freQuensy23-coder/Tank/internal/eventtools/web"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/write"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
 	"github.com/freQuensy23-coder/Tank/internal/market"
@@ -27,6 +27,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/tokensheet"
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
 	"github.com/freQuensy23-coder/Tank/internal/truth"
+	"github.com/freQuensy23-coder/Tank/internal/webpage"
 )
 
 const (
@@ -36,6 +37,7 @@ const (
 
 type engines struct {
 	world    *replay.World
+	pages    web
 	log      *slog.Logger
 	names    *identity.Registry
 	contract *toolargs.Contract
@@ -52,8 +54,8 @@ type engines struct {
 	tools    *eventtools.Dispatcher
 }
 
-func assemble(_ context.Context, w *replay.World) (*engines, error) {
-	e := &engines{world: w, log: w.Log}
+func assemble(_ context.Context, w *replay.World, pages web) (*engines, error) {
+	e := &engines{world: w, log: w.Log, pages: pages}
 	for _, make := range []func() error{e.base, e.analysis, e.agent, e.news, e.dispatcher} {
 		if err := make(); err != nil {
 			if e.truth != nil {
@@ -131,8 +133,12 @@ func (e *engines) dispatcher() error {
 	if err != nil {
 		return err
 	}
-	pages, err := web.New(web.Deps{
-		Gen: w.Gen, Clock: w.Clock, Searcher: w.Searcher, PageFetcher: w.PageFetcher, Log: e.log,
+	fetcher, err := webpage.New(webpage.Deps{Gen: w.Gen, Clock: w.Clock, Capture: w.Capture, Transport: e.pages})
+	if err != nil {
+		return err
+	}
+	pages, err := webtools.New(webtools.Deps{
+		Gen: w.Gen, Clock: w.Clock, Searcher: w.Searcher, PageFetcher: fetcher, Log: e.log,
 	})
 	if err != nil {
 		return err
@@ -162,9 +168,10 @@ func (e *engines) dispatcher() error {
 		return err
 	}
 	var sets []contracts.ToolSet
-	for _, set := range []contracts.ToolSet{reads, pages, writes, computed, published, planned} {
+	for _, set := range []contracts.ToolSet{reads, writes, computed, published, planned} {
 		sets = append(sets, w.Tools(set))
 	}
+	sets = append(sets, pages)
 	e.tools, err = eventtools.New(eventtools.Deps{
 		Store: w.Store, Contract: e.contract, Sets: sets, Secrets: redact.NewSet(), Log: e.log,
 	})

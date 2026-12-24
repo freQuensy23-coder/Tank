@@ -17,6 +17,7 @@ const (
 	Watches     = "watches"
 	Calls       = "calls"
 	OpsCards    = "ops_cards"
+	Telegram    = "telegram"
 )
 
 type list struct {
@@ -36,6 +37,7 @@ func lists() []list {
 		{Watches, 7, []string{"token_id", "origin", "role", "text", "created_at"}},
 		{Calls, 7, []string{"token_id", "opened_at"}},
 		{OpsCards, 8, []string{"source_id", "external_id"}},
+		{Telegram, 5, []string{"n"}},
 	}
 }
 

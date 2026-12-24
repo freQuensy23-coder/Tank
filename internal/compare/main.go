@@ -30,6 +30,8 @@ const (
       plays a case with the Go code and writes its result document; needs ` + postgresVariable + ` and ` + clickhouseVariable + `
   tank-compare intake CASE OUTPUT [--config FOLDER] [--verbose]
       reads recorded source bodies with the Go code, filters and routes the news; needs ` + postgresVariable + `
+  tank-compare decide EVALUATIONS OUTPUT [--config FOLDER]
+      decides on the inputs that the Python run recorded, without databases
   tank-compare diff [--json FILE] FOLDER...
       compares python.json with go.json in every folder; ends with 1 when a difference is not accepted or an entry has no hit`
 )
@@ -57,6 +59,8 @@ func Main(ctx context.Context, args []string, out, problems io.Writer) int {
 		err = runCommand(ctx, args[1:], problems, Play)
 	case "intake":
 		err = runCommand(ctx, args[1:], problems, Intake)
+	case "decide":
+		err = decideCommand(args[1:], problems)
 	case "diff":
 		code, err = diffCommand(args[1:], out, problems)
 	default:
@@ -122,6 +126,41 @@ func runCommand(ctx context.Context, args []string, problems io.Writer, play wor
 		Gen: gen, DatabaseURL: database, ClickHouse: market, Log: log, Deadline: playLimit, Evaluations: evaluations,
 	})
 	if err != nil {
+		return err
+	}
+	text, err := document.MarshalJSON()
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(paths[1], text, 0o600)
+}
+
+func decideCommand(args []string, problems io.Writer) (err error) {
+	flags := flag.NewFlagSet("decide", flag.ContinueOnError)
+	flags.SetOutput(problems)
+	folder := flags.String("config", "config", "folder with the configuration")
+	paths, err := positional(flags, args)
+	if err != nil {
+		return err
+	}
+	if len(paths) != 2 {
+		return misuse{}
+	}
+	raw, err := os.ReadFile(paths[0])
+	if err != nil {
+		return err
+	}
+	data, err := os.MkdirTemp("", "tank-compare-")
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, os.RemoveAll(data)) }()
+	gen, err := generation(data, *folder, slog.New(slog.DiscardHandler))
+	if err != nil {
+		return err
+	}
+	document := NewDocument()
+	if err := evaluate(document, gen, raw); err != nil {
 		return err
 	}
 	text, err := document.MarshalJSON()

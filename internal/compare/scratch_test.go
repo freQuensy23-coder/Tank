@@ -2,6 +2,7 @@ package compare
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -23,9 +24,15 @@ func TestScratchRefusesOtherDatabases(t *testing.T) {
 func TestMessengerSendsNothingElse(t *testing.T) {
 	m := &messenger{}
 	first, err := m.SendText(t.Context(), contracts.TextMessage{})
-	second, again := m.SendRich(t.Context(), alertsChat, nil, nil)
+	second, again := m.SendRich(t.Context(), alertsChat, json.RawMessage(`{"blocks":[]}`), &first.MessageID)
 	if err != nil || again != nil || first.MessageID != 1 || second.MessageID != 2 {
 		t.Errorf("messages %+v %v, %+v %v", first, err, second, again)
+	}
+	if kept := m.sent[1]; kept["chat"] != "-1001" || kept["reply_to"] != int64(1) || kept["n"] != int64(2) {
+		t.Errorf("kept %v", kept)
+	}
+	if _, err := m.SendRich(t.Context(), alertsChat, json.RawMessage(`{`), nil); err == nil {
+		t.Error("a broken message was kept")
 	}
 	for name, call := range map[string]func(context.Context) error{
 		"document": func(ctx context.Context) error { _, err := m.SendDocument(ctx, contracts.FileMessage{}); return err },

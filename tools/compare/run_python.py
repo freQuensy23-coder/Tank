@@ -21,6 +21,19 @@ async def played(case, clock):
         await template.close()
 
 
+def write(output, case, world, calls, document):
+    renamed = [{**item, "ref": world.refs[item["ref"]]} for item in case["items"]]
+    case.pop("steps")
+    case |= {"items": renamed, "messages": world.inputs, "calls": calls}
+    output.mkdir(parents=True, exist_ok=True)
+    for name, value in (
+        ("case.json", case),
+        ("evaluations.json", world.evaluations),
+        ("python.json", document),
+    ):
+        (output / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Play a comparison case with the Python service code.")
     parser.add_argument("case", type=Path)
@@ -31,16 +44,7 @@ def main():
     output = options.output.resolve()
     clock = python_world.freeze(options.reference.resolve())
     calls, world, document = asyncio.run(played(case, clock))
-    renamed = [{**item, "ref": world.refs[item["ref"]]} for item in case["items"]]
-    case.pop("steps")
-    case |= {"items": renamed, "messages": world.inputs, "calls": calls}
-    output.mkdir(parents=True, exist_ok=True)
-    for name, value in (
-        ("case.json", case),
-        ("python.json", document),
-        ("evaluations.json", world.evaluations),
-    ):
-        (output / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+    write(output, case, world, calls, document)
     print(output)
 
 

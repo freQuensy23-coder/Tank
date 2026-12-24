@@ -126,7 +126,7 @@ func (c *comparison) object(path string, old, fresh record.Record) {
 func (c *comparison) value(path, key string, old, fresh any) {
 	switch before := old.(type) {
 	case record.Record:
-		if after, ok := fresh.(record.Record); ok {
+		if after, ok := fresh.(record.Record); ok && refusal(before) == refusal(after) && due(key, before) == due(key, after) {
 			c.object(path, before, after)
 			return
 		}
@@ -139,6 +139,18 @@ func (c *comparison) value(path, key string, old, fresh any) {
 	if !c.scalar(key, old, fresh) {
 		c.add(Changed, path, old, fresh)
 	}
+}
+
+func refusal(answer record.Record) bool {
+	_, explained := answer["error"].(string)
+	return explained && answer["accepted"] == false || answer["ok"] == false
+}
+
+func due(key string, milestone record.Record) string {
+	if key != "next_milestone" {
+		return ""
+	}
+	return record.PyStr(milestone["due_at"])
 }
 
 func (c *comparison) scalar(key string, old, fresh any) bool {

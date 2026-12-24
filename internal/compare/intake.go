@@ -2,6 +2,7 @@ package compare
 
 import (
 	"bytes"
+	"cmp"
 	"compress/gzip"
 	"context"
 	"encoding/json"
@@ -61,11 +62,17 @@ type intakeCase struct {
 		Gzip  []byte `json:"gzip"`
 	} `json:"pages"`
 	Events []struct {
-		EntityID  string `json:"entity_id"`
-		TokenID   string `json:"token_id"`
-		Statement string `json:"statement"`
-		Stage     string `json:"stage"`
+		EntityID  string        `json:"entity_id"`
+		TokenID   string        `json:"token_id"`
+		Statement string        `json:"statement"`
+		Stage     string        `json:"stage"`
+		Entities  []rows.Entity `json:"entities"`
+		TokenIDs  []string      `json:"tokens_mentioned"`
+		KnownAt   *time.Time    `json:"known_at"`
+		Lifecycle string        `json:"lifecycle"`
+		Session   string        `json:"session"`
 	} `json:"events"`
+	Items []record.Record `json:"items"`
 }
 
 type still struct{ at time.Time }
@@ -173,6 +180,8 @@ type intake struct {
 	store    *store.Store
 	clock    still
 	sources  *sources.Service
+	policy   contracts.SourcePolicy
+	parser   contracts.SourceParser
 	pipeline *pipeline.Pipeline
 	views    *pipeline.Views
 	site     *site
@@ -195,7 +204,7 @@ func Intake(ctx context.Context, raw []byte, d Deps) (_ *Document, err error) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, d.Deadline)
 	defer cancel()
-	for _, step := range []func(context.Context) error{i.seed, i.read, i.decide} {
+	for _, step := range []func(context.Context) error{i.seed, i.read, i.place, i.decide} {
 		if err := step(ctx); err != nil {
 			return nil, err
 		}
@@ -234,6 +243,10 @@ func (i *intake) assemble(gen *config.Generation, log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	i.parser = parser
+	if i.policy, err = sources.NewPolicy(gen); err != nil {
+		return err
+	}
 	if i.sources, err = sources.New(sources.Deps{
 		Store: i.store, Gen: gen, Clock: i.clock, Log: log, Budgets: ratebudget.New(clock.NewFake(i.given.At)),
 		Transport: i.site, Capture: i.site, SourceParser: parser, XPosts: silence{}, OpsCards: silence{}, Notices: silence{},
@@ -266,19 +279,31 @@ func (i *intake) assemble(gen *config.Generation, log *slog.Logger) error {
 }
 
 func (i *intake) seed(ctx context.Context) error {
-	known, ids := i.clock.at.Add(-entryAge), clock.SystemIDs{}
+	ids := clock.SystemIDs{}
 	for _, given := range i.given.Events {
-		id := ids.NewID("EVT")
+		id, known := ids.NewID("EVT"), i.clock.at.Add(-entryAge)
 		i.names[id] = given.Statement
-		if _, err := i.store.Exec(ctx, `INSERT INTO tank.events
-	(event_id, statement, entities, token_ids, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ($1, $2, jsonb_build_array(jsonb_build_object('entity_id', $3::text, 'role', 'ACTOR')), ARRAY[$4::text], 'OPEN', $5,
-	false, 'LOW', $6, $6)`, id, given.Statement, given.EntityID, given.TokenID, given.Stage, known); err != nil {
+		if given.KnownAt != nil {
+			known = *given.KnownAt
+		}
+		if given.Entities == nil {
+			given.Entities, given.TokenIDs = []rows.Entity{{EntityID: given.EntityID, Role: "ACTOR"}}, []string{given.TokenID}
+		}
+		entities, err := json.Marshal(given.Entities)
+		if err != nil {
 			return err
 		}
+		if _, err := i.store.Exec(ctx, `INSERT INTO tank.events
+	(event_id, statement, entities, token_ids, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
+VALUES ($1, $2, $3::text::jsonb, $4, $5, $6, false, 'LOW', $7, $7)`, id, given.Statement, string(entities), given.TokenIDs,
+			cmp.Or(given.Lifecycle, string(rows.LifecycleOpen)), given.Stage, known); err != nil {
+			return err
+		}
+		status := cmp.Or(given.Session, string(rows.SessionOpen))
 		if _, err := i.store.Exec(ctx, `INSERT INTO tank.agent_sessions
-	(session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
-VALUES ($1, $2, 'OPEN', $3, $3, '{}', 'compare', 'compare')`, ids.NewID("SES"), id, known); err != nil {
+	(session_id, event_id, status, opened_at, last_input_at, closed_at, sheet_revisions, model, prompt_version)
+VALUES ($1, $2, $3, $4, $4, CASE WHEN $3 <> 'OPEN' THEN $4::timestamptz END, '{}', 'compare', 'compare')`,
+			ids.NewID("SES"), id, status, known); err != nil {
 			return err
 		}
 	}

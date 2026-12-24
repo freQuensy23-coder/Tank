@@ -19,6 +19,9 @@ func (p *player) collect(ctx context.Context) error {
 			return err
 		}
 	}
+	if err := p.add(Telegram, p.messenger.sent); err != nil {
+		return err
+	}
 	return p.opsCards(ctx, w.Store, found)
 }
 

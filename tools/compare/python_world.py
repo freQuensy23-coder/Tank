@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import functools
 import importlib
 import json
@@ -24,7 +25,8 @@ SNAPSHOT = {
     "tools": [],
     "model": {"id": "compare"},
 }
-REMOTE = {"id": SESSION, "status": "idle", "agent": SNAPSHOT}
+UNKNOWN = "UNKNOWN-RESULT"
+PRECISIONS = {"DAY": "BUCKET(1d)"}
 FINISHED = ("DONE", "FAILED", "EXPIRED")
 ALERTS, OPS = "-1001", "-1002"
 TOKEN = "1:compare"
@@ -80,8 +82,13 @@ def settings_of(case, folder):
 
 
 class Transport:
-    def __init__(self):
-        self.files, self.sent, self.accepted = {}, [], 0
+    def __init__(self, pages=()):
+        self.files, self.sent, self.accepted, self.session = {}, [], 0, SESSION
+        self.pages = {page["url"]: page for page in pages}
+
+    @staticmethod
+    def remote(key):
+        return {"id": key, "status": "idle", "agent": deepcopy(SNAPSHOT)}
 
     async def openma(self, method, path, **options):
         if path == "files":
@@ -91,9 +98,9 @@ class Transport:
         if method == "GET" and path.endswith("/resources"):
             return {"data": []}
         if path == "sessions":
-            return deepcopy(REMOTE) if method == "POST" else {"data": []}
+            return self.remote(self.session) if method == "POST" else {"data": []}
         if method == "GET":
-            return {"data": deepcopy(REMOTE)}
+            return {"data": self.remote(path.split("/")[1])}
         self.accepted += 1
         return {"data": [{"id": f"accepted-{self.accepted}"}]}
 
@@ -101,7 +108,11 @@ class Transport:
         import httpx
 
         if request.url.host != "api.telegram.org":
-            raise httpx.ConnectError(NOWHERE, request=request)
+            page = self.pages.get(str(request.url))
+            if page is None:
+                raise httpx.ConnectError(NOWHERE, request=request)
+            body = base64.b64decode(page.get("body", ""))
+            return httpx.Response(page.get("status", 200), headers=page.get("headers"), content=body)
         body = json.loads(request.content) if request.content.startswith(b"{") else None
         self.sent.append({"method": request.url.path.rpartition("/")[2], "body": body})
         return httpx.Response(200, json={"ok": True, "result": {"message_id": len(self.sent)}})
@@ -154,7 +165,7 @@ class World:
 
         self.case, self.clock, self.repo = case, clock, repo
         self.settings = settings_of(case, folder)
-        self.transport = Transport()
+        self.transport = Transport(case.get("pages", ()))
         self.http = httpx.AsyncClient(transport=httpx.MockTransport(self.transport.telegram))
         market = MarketService(repo, self.settings, http=self.http)
         self.market = market
@@ -173,6 +184,10 @@ class World:
         self.supply = sorted(case["supply"], key=lambda entry: entry["known_at"])
         self.items = sorted(case["items"], key=lambda entry: entry["known_at"])
         self.refs, self.inputs, self.calls = {}, [], []
+        self.session = SESSION
+
+    def switch(self, name):
+        self.session = self.transport.session = SESSION if name == "1" else f"{SESSION}-{name}"
 
     async def prepare(self):
         from tank.models import MARKET_COLUMNS
@@ -221,7 +236,9 @@ class World:
         self.refs[entry["ref"]] = key
         published = {
             "published_at": entry["published_at"],
-            "published_at_precision": entry["published_precision"],
+            "published_at_precision": PRECISIONS.get(
+                entry["published_precision"], entry["published_precision"]
+            ),
         }
         source = self.sources.sources[entry["source_id"]]
         row = {name: entry[name] for name in ("external_id", "feed", "url", "title", "observed_at")}
@@ -239,20 +256,34 @@ class World:
             if stored.get(name):
                 entry["meta"][name] = stored[name]
 
-    async def message(self, payload):
-        session = await self.repo.get("ops.agent_sessions", SESSION)
+    async def finish_turn(self, key):
+        from tank.ops_progress import session_progress
+
+        session = await self.repo.get("ops.agent_sessions", key)
         if session:
             for entry in session["message_log"]:
                 entry["turn_status"] = "DONE"
             session.update(active_message_id=None, runtime_status="IDLE")
-            await self.repo.put("ops.agent_sessions", SESSION, session)
+            await self.repo.put("ops.agent_sessions", key, session)
+            await self.finish_items(session)
+            await session_progress(self.repo, self.settings, session)
+
+    async def finish_items(self, session):
+        given = {(entry.get("payload") or {}).get("item_id") for entry in session["message_log"]}
+        for key in sorted(given - {None}) if session.get("event_id") else ():
+            item = await self.repo.get("ingest.source_items", key)
+            if item["extraction_status"] not in ("SKIPPED", "DONE"):
+                await self.repo.put("ingest.source_items", key, item | {"extraction_status": "DONE"})
+
+    async def message(self, payload):
+        await self.finish_turn(self.session)
         await self.sessions.send_message(payload)
         entry = {"at": market_rows.shown(self.clock.now), "kind": payload["kind"]}
         self.inputs.append(entry | ({"item": payload["item_id"]} if payload.get("item_id") else {}))
 
     async def incoming(self, kind, item):
         payload = {"kind": kind, "item_id": item}
-        session = await self.repo.get("ops.agent_sessions", SESSION)
+        session = await self.repo.get("ops.agent_sessions", self.session)
         if session and session.get("event_id"):
             payload["event_id"] = session["event_id"]
         return payload
@@ -260,7 +291,7 @@ class World:
     async def call(self, number, tool, arguments):
         from tank.util import iso
 
-        session = await self.repo.get("ops.agent_sessions", SESSION)
+        session = await self.repo.get("ops.agent_sessions", self.session)
         key = f"call-{number}"
         worker = asyncio.create_task(self.work())
         try:
@@ -272,7 +303,7 @@ class World:
             ended = await asyncio.gather(worker, return_exceptions=True)
         if isinstance(ended[0], Exception):
             raise ended[0]
-        stored = await self.repo.get("ops.tool_calls", f"{SESSION}:{key}")
+        stored = await self.repo.get("ops.tool_calls", f"{self.session}:{key}")
         shown = json.loads(stored["native_result_body"]["content"][0]["text"])
         return stored["status"], shown, stored["result"]
 
@@ -337,17 +368,37 @@ class World:
         await self.http.aclose()
 
 
-def resolved(value, results):
+def accepted(name, most, results):
+    claims = (results.get(name) or {}).get("accepted_claims") or []
+    return [claim["claim_id"] for claim in claims[:most]] or [UNKNOWN]
+
+
+def as_sent(value):
     if isinstance(value, dict):
+        return {key: as_sent(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [as_sent(item) for item in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+def resolved(value, results, lenient=False):
+    if isinstance(value, dict):
+        if set(value) == {"$claims"}:
+            return accepted(*value["$claims"], results)
         if set(value) == {"$from"}:
             name, *path = value["$from"]
-            found = results[name]
-            for part in path:
-                found = found[part]
+            try:
+                found = results[name]
+                for part in path:
+                    found = found[part]
+            except (KeyError, IndexError, TypeError):
+                if not lenient:
+                    raise
+                return UNKNOWN
             return found
-        return {key: resolved(item, results) for key, item in value.items()}
+        return {key: resolved(item, results, lenient) for key, item in value.items()}
     if isinstance(value, list):
-        return [resolved(item, results) for item in value]
+        return [resolved(item, results, lenient) for item in value]
     return value
 
 
@@ -376,7 +427,7 @@ async def steps(world, case):
     await world.prepare()
     world.clock.now = first
     await world.start()
-    results, calls = {}, []
+    results, calls, done = {}, [], set()
     for moment, _, _, step in plan:
         await world.reach(moment)
         if "message" in step:
@@ -386,19 +437,31 @@ async def steps(world, case):
             calls.append({**entry, "tool": "@item", "arguments": {"item_id": item}})
             continue
         entry = {"n": len(calls) + 1, "at": market_rows.shown(moment)}
+        if step.get("again") and step["name"] in done:
+            continue
+        if "session" in step:
+            world.switch(step["session"])
+            arguments = {"name": step["session"]}
+            calls.append(
+                {**entry, "tool": "@session", "arguments": arguments, "result": None, "status": "OK"}
+            )
+            continue
         if "tick" in step:
             await world.tick()
             calls.append({**entry, "tool": "@tick", "arguments": {}, "result": None, "status": "OK"})
             continue
         try:
-            arguments = resolved(step["arguments"], results)
+            arguments = as_sent(resolved(step["arguments"], results, case.get("lenient", False)))
         except (KeyError, IndexError, TypeError) as error:
             refusals = [call["result"] for call in calls if call["status"] in ("REFUSED", "ERROR")]
             raise ValueError(f"{step['name']}: an earlier result has no {error}; {refusals}") from error
         status, shown, stored = await world.call(entry["n"], step["tool"], arguments)
         results[step["name"]] = stored
+        done |= {step["name"]} if status == "DONE" else set()
         entry |= {"tool": step["tool"], "arguments": arguments, "result": stored, "status": status}
         calls.append({**entry, "name": step["name"], "shown": shown})
+    for row in await world.repo.list("ops.agent_sessions", limit=1000):
+        await world.finish_turn(row["session_id"])
     return calls
 
 

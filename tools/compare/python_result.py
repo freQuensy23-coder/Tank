@@ -109,11 +109,20 @@ def condition(row):
     return found
 
 
-def milestones(jobs, moment):
+def milestones(jobs, moment, events, end):
+    from tank.util import parse_time
+
+    settled = {
+        (event["event_id"], entry.get("milestone") or entry.get("kind"), moment(entry["due_at"]))
+        for event in events
+        for entry in event.get("milestone_resolutions") or []
+        if entry.get("due_at")
+    }
     fired = {
         (job["payload"]["event_id"], job["payload"]["milestone"]): job["created_at"]
         for job in jobs
         if job["type"] == "AGENT_MESSAGE" and job["payload"]["kind"] == "MILESTONE"
+        if isinstance(job["payload"]["milestone"], str)
     }
     rows = []
     for job in jobs:
@@ -122,6 +131,10 @@ def milestones(jobs, moment):
         given = job["payload"]
         at = fired.get((given["event_id"], given["milestone"]))
         status = "FIRED" if at else "EXPIRED" if job["status"] == "EXPIRED" else "ARMED"
+        if (given["event_id"], given["milestone"], moment(given["due_at"])) in settled:
+            status = "CONFIRMED"
+        elif at and parse_time(job["expires_at"]) <= end:
+            status = "EXPIRED"
         rows.append(
             {
                 "watch_id": job["job_id"],
@@ -170,6 +183,25 @@ def tool_results(calls):
     ]
 
 
+def telegram(sent):
+    numbers, rows = {}, []
+    for number, message in enumerate(sent, 1):
+        body = message["body"] or {}
+        if message["method"] != "sendRichMessage":
+            continue
+        numbers[number] = len(rows) + 1
+        reply = (body.get("reply_parameters") or {}).get("message_id")
+        rows.append(
+            {
+                "n": len(rows) + 1,
+                "chat": str(body["chat_id"]),
+                "reply_to": numbers[reply] if reply else None,
+                "rich": body["rich_message"],
+            }
+        )
+    return rows
+
+
 async def ops_cards(repo):
     from tank.ops_cards import render, snapshot
 
@@ -185,7 +217,7 @@ async def ops_cards(repo):
 
 
 async def collect(world, calls):
-    from tank.util import iso, parse_time
+    from tank.util import iso, parse_time, utcnow
 
     async def rows(name):
         return await world.repo.list(name, limit=100000)
@@ -198,7 +230,8 @@ async def collect(world, calls):
         "cards": [card(row) for row in cards],
         "tool_results": tool_results(calls),
         "watches": [condition(row) for row in await rows("ana.watch_conditions")]
-        + milestones(jobs, lambda text: iso(parse_time(text))),
+        + milestones(jobs, lambda text: iso(parse_time(text)), await rows("evt.events"), utcnow()),
         "calls": [call(row) for row in await rows("ana.calls")],
         "ops_cards": await ops_cards(world.repo),
+        "telegram": telegram(world.transport.sent),
     }

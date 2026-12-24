@@ -39,15 +39,16 @@ func evaluate(d *Document, gen *config.Generation, raw []byte) error {
 			row, _ := condition.(record.Record)
 			in.Conditions = append(in.Conditions, row)
 		}
-		answer, err := engine.Evaluate(in)
-		if err != nil {
-			return err
-		}
-		if err := d.Add(Decisions, record.Record{
+		row := record.Record{
 			"feed": feedPython, "event": in.Event["event_id"], "token_id": in.Beneficiary["token_id"],
-			"cutoff":   in.MarketTruth["cutoff"],
-			"decision": without(answer, "provenance", "code_version", "config_version", "thresholds_version"),
-		}); err != nil {
+			"cutoff": in.MarketTruth["cutoff"],
+		}
+		if answer, err := engine.Evaluate(in); err != nil {
+			row["refused"] = err.Error()
+		} else {
+			row["decision"] = without(answer, "provenance", "code_version", "config_version", "thresholds_version")
+		}
+		if err := d.Add(Decisions, row); err != nil {
 			return err
 		}
 	}

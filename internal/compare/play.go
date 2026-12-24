@@ -21,8 +21,9 @@ import (
 )
 
 const (
-	tickTool = "@tick"
-	itemTool = "@item"
+	tickTool    = "@tick"
+	itemTool    = "@item"
+	sessionTool = "@session"
 
 	noTransport = "The comparison has no Telegram transport for this call"
 	deliverWait = 5 * time.Millisecond
@@ -43,7 +44,11 @@ func Play(ctx context.Context, raw []byte, d Deps) (*Document, error) {
 	if err != nil {
 		return nil, err
 	}
-	p := &player{document: NewDocument(), wait: clock.System{}}
+	pages, err := pagesOf(raw)
+	if err != nil {
+		return nil, err
+	}
+	p := &player{document: NewDocument(), wait: clock.System{}, pages: pages, sessions: map[string]string{}}
 	report, err := replay.Run(ctx, c, replay.CapturedTools, replay.Deps{
 		Gen: d.Gen, DatabaseURL: d.DatabaseURL, ClickHouse: d.ClickHouse, Build: p.build, Log: d.Log, Deadline: d.Deadline,
 	})
@@ -65,12 +70,15 @@ type player struct {
 	wait     clock.Clock
 	calls    int
 	failure  error
+	pages    web
+	sessions map[string]string
+	session  string
 
 	messenger messenger
 }
 
 func (p *player) build(ctx context.Context, w *replay.World) (*replay.Services, error) {
-	e, err := assemble(ctx, w)
+	e, err := assemble(ctx, w, p.pages)
 	if err != nil {
 		return nil, err
 	}
@@ -90,13 +98,16 @@ func (p *player) close(ctx context.Context, _ []string) error {
 }
 
 func (p *player) Has(tool string) bool {
-	return tool == tickTool || tool == itemTool || p.engines.tools.Has(tool)
+	return tool == tickTool || tool == itemTool || tool == sessionTool || p.engines.tools.Has(tool)
 }
 
 func (p *player) Dispatch(
 	ctx context.Context, call contracts.ToolCall, write contracts.ResultWriter,
 ) (contracts.ToolResult, error) {
+	call, write = p.addressed(call, write)
 	switch call.Tool {
+	case sessionTool:
+		return contracts.ToolResult{Status: rows.ToolOK, Text: "null"}, p.remember(p.change(ctx, call))
 	case tickTool:
 		return contracts.ToolResult{Status: rows.ToolOK, Text: "null"}, p.remember(p.tick(ctx))
 	case itemTool:
@@ -135,8 +146,10 @@ func (p *player) give(ctx context.Context, call contracts.ToolCall) error {
 		return err
 	}
 	return p.engines.world.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		_, err := newsdb.GiveToAgent(ctx, tx, arguments.ItemID, call.SessionID, rows.Route{Decision: "NEW"})
-		return err
+		if _, err := newsdb.GiveToAgent(ctx, tx, arguments.ItemID, call.SessionID, rows.Route{Decision: "NEW"}); err != nil {
+			return err
+		}
+		return p.received(ctx, tx, call.SessionID, arguments.ItemID)
 	})
 }
 

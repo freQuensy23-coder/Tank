@@ -33,12 +33,13 @@ func sample(event, other, planted string) string {
 "tool_results":[{"n":1,"tool":"get_event","result":{"event_id":"EVENT","linked":["OTHER"]}}],
 "watches":[{"token_id":"t","origin":"ANALYST","role":null,"text":"w","created_at":"c","fired_at":"m"}],
 "calls":[{"token_id":"t","opened_at":"c","closed_at":null}],
+"telegram":[{"n":1,"chat":"-1","reply_to":null,"rich":{"blocks":["Card"]}}],
 "ops_cards":[{"source_id":"S01","external_id":"a","html":"<b>x</b>"}]}`
 	text = strings.NewReplacer("EVENT", event, "OTHER", other).Replace(text)
 	if planted == "" {
 		return text
 	}
-	before, after, _ := strings.Cut(planted, "=>")
+	before, after, _ := strings.Cut(strings.NewReplacer("EVENT", event, "OTHER", other).Replace(planted), "=>")
 	return strings.Replace(text, before, after, 1)
 }
 
@@ -58,6 +59,8 @@ func TestPlantedDifferenceOfEveryResultKindIsFound(t *testing.T) {
 		{`"tool":"get_event","result":{=>"tool":"get_event","result":{"more":null,`, "tool_results.get_event.result.more", 6, Extra},
 		{`,"fired_at":"m"=>`, "watches.fired_at", 7, Missing},
 		{`"closed_at":null=>"closed_at":"z"`, "calls.closed_at", 7, Changed},
+		{`"blocks":["Card"]=>"blocks":["Card "]`, "telegram.rich.blocks[]", 5, Changed},
+		{`"result":{"event_id":"EVENT","linked":["OTHER"]}=>"result":{"accepted":false,"error":"No"}`, "tool_results.get_event.result", 6, Changed},
 		{`<b>x</b>=><b>y</b>`, "ops_cards.html", 8, Changed},
 	} {
 		t.Run(one.path, func(t *testing.T) {
@@ -70,6 +73,27 @@ func TestPlantedDifferenceOfEveryResultKindIsFound(t *testing.T) {
 				t.Errorf("found %+v", d)
 			}
 		})
+	}
+}
+
+func TestAnotherMilestoneIsOneDifference(t *testing.T) {
+	answer := `{"tool_results":[{"n":1,"tool":"get_event","result":{"next_milestone":{"kind":"Vote","due_at":"DUE","status":"MISSED"}}}]}`
+	later := strings.NewReplacer("DUE", "2026-12-25", "MISSED", "ARMED").Replace(answer)
+	for changed, path := range map[string]string{
+		later: "tool_results.get_event.result.next_milestone",
+		strings.Replace(answer, "MISSED", "GONE", 1): "tool_results.get_event.result.next_milestone.status",
+	} {
+		if found := Diff("case", parsed(t, answer), parsed(t, changed)); len(found) != 1 || found[0].Path != path {
+			t.Errorf("found %+v", found)
+		}
+	}
+}
+
+func TestTwoRefusalsAreComparedFieldByField(t *testing.T) {
+	answer := `{"tool_results":[{"n":1,"tool":"merge_into","result":{"accepted":false,"error":"TEXT","reason":"EVENT_SCOPE"}}]}`
+	found := Diff("case", parsed(t, answer), parsed(t, strings.Replace(answer, "TEXT", "Other", 1)))
+	if len(found) != 1 || found[0].Path != "tool_results.merge_into.result.error" || found[0].New != "Other" {
+		t.Errorf("found %+v", found)
 	}
 }
 

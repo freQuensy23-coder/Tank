@@ -29,6 +29,7 @@ BOOKKEEPING = (
     "status",
 )
 ENTRY_AGE = timedelta(hours=2)
+LIFECYCLES = {"OPEN": "MONITORING"}
 
 
 class Site:
@@ -114,16 +115,17 @@ class Intake:
     async def seed(self):
         from tank.util import iso, new_id
 
-        known = iso(self.clock.now - ENTRY_AGE)
-        for given in self.case["events"]:
+        for number, given in enumerate(self.case["events"]):
+            known = given.get("known_at") or iso(self.clock.now - ENTRY_AGE)
             key = new_id("event", timestamp=known)
+            entities = given.get("entities") or [{"entity_id": given["entity_id"], "role": "ACTOR"}]
             event = {
                 "event_id": key,
                 "statement": given["statement"],
-                "entities": [{"entity_id": given["entity_id"], "role": "ACTOR"}],
-                "tokens_mentioned": [given["token_id"]],
+                "entities": entities,
+                "tokens_mentioned": given["tokens_mentioned"] if "entities" in given else [given["token_id"]],
                 "event_state": given["stage"],
-                "lifecycle": "MONITORING",
+                "lifecycle": LIFECYCLES.get(given.get("lifecycle"), given.get("lifecycle") or "MONITORING"),
                 "theme_tags": [],
                 "timing_confidence": "HIGH",
                 "best_source_class": "PRIMARY",
@@ -137,14 +139,14 @@ class Intake:
                 "known_to_us_at_prec": "COLLECTION_ONLY",
             }
             await self.repo.put("evt.events", key, event)
-            opener = await self.opener(given, known)
+            opener = await self.opener(number, known)
             session = {
-                "session_id": "SES-" + given["entity_id"],
+                "session_id": f"SES-{number}",
                 "event_id": key,
                 "opened_by_item": opener,
                 "agent_version": "1",
                 "last_event_seq": 0,
-                "status": "OPEN",
+                "status": {"CLOSED": "ENDED"}.get(given.get("session"), given.get("session", "OPEN")),
                 "opened_at": known,
                 "opened_at_prec": "COLLECTION_ONLY",
                 "last_item_at": known,
@@ -152,12 +154,12 @@ class Intake:
             }
             await self.repo.put("ops.agent_sessions", session["session_id"], session)
 
-    async def opener(self, given, known):
+    async def opener(self, number, known):
         from tank.util import new_id
 
         key = new_id("item", timestamp=known)
         source = next(iter(self.sources.sources.values()))
-        row = {"item_id": key, "external_id": "opener " + given["entity_id"], "title": "Opener " + key}
+        row = {"item_id": key, "external_id": f"opener {number}", "title": "Opener " + key}
         row |= {"observed_at": known, "text": "", "raw_ref": "compare", "raw_sha256": "0" * 64}
         await self.sources.ingest(source, row)
         self.openers.add(key)
@@ -174,6 +176,15 @@ class Intake:
         self.site.round = 2
         for feed in self.case["feeds"]:
             await poller.drain(self.sources.sources[feed["source_id"]], feed["index"], force=True)
+
+    async def place(self):
+        from tank.util import new_id
+
+        for given in self.case.get("items", ()):
+            source = self.sources.sources[given["source_id"]]
+            row = {name: value for name, value in given.items() if name != "source_id"}
+            row |= {"item_id": new_id("item", timestamp=given["observed_at"]), "source": source["name"]}
+            await self.sources.ingest(source, row | {"raw_ref": "compare", "raw_sha256": "0" * 64})
 
     async def decide(self):
         from tank.agents.pipeline import RoutingDeferred
@@ -246,6 +257,7 @@ async def played(case, clock, reference):
                 intake = Intake(case, repo, settings, clock)
                 await intake.seed()
                 await intake.read()
+                await intake.place()
                 await intake.decide()
                 await intake.http.aclose()
                 return await intake.document()
