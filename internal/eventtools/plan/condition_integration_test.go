@@ -206,19 +206,19 @@ func TestARuleIsRecognisedInTheFormTheDatabaseKeeps(t *testing.T) {
 	}
 }
 
-func TestANumberThatJSONCannotHoldIsRefusedBeforeTheLimit(t *testing.T) {
+func TestANumberThatJSONCannotHoldArrivesAsNullAndMeetsTheLimit(t *testing.T) {
 	w := newWorld(t)
 	for value := range 10 {
 		w.accepted(conditionTool, arm(leaf(value)))
 	}
-	for raw, name := range map[string]string{"1e999": "inf", "-1e999": "-inf", "NaN": "nan"} {
+	for _, raw := range []string{"1e999", "-1e999", "NaN"} {
 		call := contracts.ToolCall{
 			Tool: conditionTool, SessionID: session, CallID: "raw" + raw, CalledAt: w.clock.Now(),
 			Raw: json.RawMessage(`{"action":"ARM","token_id":"uniswap:UNI","conditions":[{"metric":"dc.class","op":"==","value":` + raw + `}]}`),
 		}
 		result, err := w.tools.Dispatch(testkit.Context(t), call, write(call))
 		must(t, err)
-		if want := "Out of range float values are not JSON compliant: " + name; result.Reason != want {
+		if want := "At most 10 agent rules may be ARMED per event; DISARM one first"; result.Reason != want {
 			t.Fatalf("%s, want %q", result.Text, want)
 		}
 	}

@@ -289,6 +289,14 @@ def proposal_cases():
         yield SHEETS + "proposals.jsonl.gz", name, propose, (call,)
 
 
+def through_the_old_agent_service(value):
+    if isinstance(value, dict):
+        return {name: through_the_old_agent_service(child) for name, child in value.items()}
+    if isinstance(value, list):
+        return [through_the_old_agent_service(child) for child in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
 async def bound_calls(lifecycle, calls):
     configured = Settings(data_dir=Path(tempfile.gettempdir()) / "tools-plan-vectors")
     repo = MemoryRepository()
@@ -301,7 +309,7 @@ async def bound_calls(lifecycle, calls):
     tools = EventToolService(repo, configured, None, None)
     created, shown = [], []
     for tool, arguments in calls:
-        arguments = dict(arguments)
+        arguments = through_the_old_agent_service(arguments)
         if str(arguments.get("cond_id", "")).startswith("$"):
             arguments["cond_id"] = created[int(arguments["cond_id"][1:]) - 1]
         try:
