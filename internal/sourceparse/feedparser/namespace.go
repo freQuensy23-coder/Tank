@@ -141,8 +141,14 @@ func (p *xmlParser) doctype(start int, repeated bool) (next int, failure *xmlErr
 		return 0, &xmlError{badSyntax, start}
 	}
 	at := p.skip(t.next)
-	_, t, ok = p.name(at, true)
+	next, t, ok = p.name(at, true)
 	if !ok && t.kind == tokenBroken && at < len(p.data) {
+		return 0, p.misplaced(at, badSyntax)
+	}
+	if ok && !isXMLSpace(p.data[next]) && p.data[next] != '[' && p.data[next] != '>' {
+		if strings.IndexByte(",)|", p.data[next]) >= 0 {
+			at = next
+		}
 		return 0, p.misplaced(at, badSyntax)
 	}
 	inside := false

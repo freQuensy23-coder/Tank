@@ -31,6 +31,15 @@ var (
 
 	wideNames = strings.Fields("u16 utf-16 utf16 utf_16 u32 utf-32 utf32 utf_32 iso-10646-ucs-2 " +
 		"iso-10646-ucs-4 csucs4 csunicode ucs-2 ucs-4")
+	browserNames = strings.Fields("cn-big5 cseuckr cseucpkdfmtjapanese csgb2312 csiso88596e csiso88596i csiso88598e csiso88598i " +
+		"csisolatin9 csksc56011987 csmacintosh csunicode dos-874 iso-10646-ucs-2 iso-2022-cn " +
+		"iso-2022-cn-ext iso-8859-6-e iso-8859-6-i iso-8859-8-e iso-8859-8-i iso-ir-149 iso88591 " +
+		"iso885910 iso885911 iso885913 iso885914 iso885915 iso88592 iso88593 iso88594 iso88595 iso88596 " +
+		"iso88597 iso88598 iso88599 koi koi8 koi8-ru logical mac replacement ucs-2 unicode " +
+		"unicode-1-1-utf-8 unicode11utf8 unicode20utf8 unicodefeff unicodefffe visual windows-874 " +
+		"windows-949 x-cp1250 x-cp1251 x-cp1252 x-cp1253 x-cp1254 x-cp1255 x-cp1256 x-cp1257 x-cp1258 " +
+		"x-euc-jp x-gbk x-mac-cyrillic x-mac-roman x-mac-ukrainian x-sjis x-unicode20utf8 x-user-defined " +
+		"x-x-big5")
 )
 
 func sniff(data []byte) (encodingName string, rest []byte) {
@@ -65,7 +74,10 @@ func convertToUTF8(data []byte) (text, problem string) {
 	mark, data := sniff(data)
 	sample := string(data)
 	if mark != "" {
-		sample, _ = decodeAs(mark, data)
+		var ok bool
+		if sample, ok = decodeAs(mark, data); !ok {
+			sample = ""
+		}
 	}
 	declared := ""
 	if match := declaredEncoding.FindStringSubmatch(sample); match != nil {
@@ -102,7 +114,13 @@ func convertToUTF8(data []byte) (text, problem string) {
 
 func decodeAs(name string, data []byte) (text string, ok bool) {
 	key := strings.NewReplacer("_", "-", " ", "-").Replace(strings.ToLower(name))
+	if slices.Contains(browserNames, key) {
+		return "", false
+	}
 	switch key {
+	case "utf-8-sig":
+		data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
+		return string(data), utf8.Valid(data)
 	case "utf-8", "utf8", "u8", "cp65001":
 		return string(data), utf8.Valid(data)
 	case "ascii", "us-ascii", "646":

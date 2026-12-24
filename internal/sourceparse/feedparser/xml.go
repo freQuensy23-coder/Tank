@@ -15,6 +15,7 @@ const (
 	badSyntax     = "syntax error"
 	noElement     = "no element found"
 	unclosedToken = "unclosed token"
+	afterName     = " \t\r\n>)|,?*+[%"
 )
 
 type xmlName struct {
@@ -135,14 +136,14 @@ func (p *xmlParser) misplaced(at int, message string) *xmlError {
 	case p.nameChar(at) > 0 || c == ':':
 		for next := at; next < len(p.data); {
 			size := p.nameChar(next)
-			if size == 0 && next == at {
+			if size == 0 && p.data[next] == ':' {
+				if next > at && next+1 == len(p.data) {
+					return &xmlError{unclosedToken, at}
+				}
 				size = 1
 			}
 			if size == 0 {
-				if next+1 == len(p.data) && p.data[next] == ':' {
-					return &xmlError{unclosedToken, at}
-				}
-				if strings.IndexByte(" \t\r\n>)|,?*+:[%", p.data[next]) < 0 {
+				if strings.IndexByte(afterName, p.data[next]) < 0 {
 					return &xmlError{badToken, next}
 				}
 				break
@@ -177,6 +178,8 @@ func (p *xmlParser) misplaced(at int, message string) *xmlError {
 		return &xmlError{message, at}
 	case c == '%' && at+1 == len(p.data):
 		return &xmlError{unclosedToken, at}
+	case c == ')' && at+1 < len(p.data) && strings.IndexByte(" \t\r\n>),|*+?", p.data[at+1]) < 0:
+		return &xmlError{badToken, at + 1}
 	case strings.IndexByte(",[]()|>", c) >= 0:
 		return &xmlError{message, at}
 	}

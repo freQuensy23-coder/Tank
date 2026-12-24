@@ -9,7 +9,16 @@ import (
 )
 
 func TestParity_parse(t *testing.T) {
-	golden.Run(t, filepath.Join("testdata", "golden", "documents.jsonl.gz"),
+	replay(t, "documents")
+}
+
+func TestParity_damaged_documents(t *testing.T) {
+	replay(t, "damaged")
+}
+
+func replay(t *testing.T, name string) {
+	t.Helper()
+	golden.Run(t, filepath.Join("testdata", "golden", name+".jsonl.gz"),
 		map[string]func(golden.Case) (any, error){
 			"document": func(c golden.Case) (any, error) {
 				args, err := golden.Args(c)

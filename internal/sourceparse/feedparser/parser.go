@@ -236,6 +236,9 @@ func (p *parser) startTag(tag string, attrs []attribute) {
 	for _, attr := range attrs {
 		if prefix, ok := strings.CutPrefix(attr.name, "xmlns:"); ok {
 			p.trackNamespace(prefix, attr.value)
+			if known, ok := knownNamespaces[strings.ToLower(attr.value)]; ok {
+				p.prefixes[prefix] = known
+			}
 		} else if attr.name == "xmlns" {
 			p.trackNamespace("", attr.value)
 		}
