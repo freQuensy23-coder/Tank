@@ -1,10 +1,12 @@
 package toolargs_test
 
 import (
+	"context"
 	"math"
 	"strings"
 	"testing"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
@@ -85,6 +87,42 @@ func TestResultsNeverShowPrecisionFieldsOrDigests(t *testing.T) {
 	})
 	if err != nil || shown != `{"detected_at":"x","nested":[{}],"precision":"EXACT"}` {
 		t.Errorf("got %s, %v", shown, err)
+	}
+}
+
+func TestASourceNamedByItsAddressKeepsIt(t *testing.T) {
+	named := files(t)
+	feed := "https://example.org/" + strings.Repeat("a", 32)
+	named["sources.yaml"] = []byte(`{"sources": [{"source_id": "S99", "url": "` + feed + `"}]}`)
+	c, err := build(t, named)
+	if err != nil {
+		t.Fatal(err)
+	}
+	shown, err := c.Result("test", record.Record{"reason": "S99 failed at " + strings.Repeat("b", 32)})
+	if want := `{"reason":"` + feed + ` · S99 failed at [internal reference omitted]"}`; err != nil || shown != want {
+		t.Errorf("got %s, %v", shown, err)
+	}
+}
+
+func TestAFileForTheReaderIsNotCheckedByTheContract(t *testing.T) {
+	c := contract(t)
+	for _, raw := range []string{
+		`{"filename":"chart-` + strings.Repeat("a", 32) + `.png","caption":"Event EVT-00000000000000000000000001"}`,
+		`{"filename":"","caption":null}`, `{"filename":"../x"}`, `{"filename":5,"caption":"` + strings.Repeat("x", 2000) + `"}`,
+		`{"caption":"x"}`,
+	} {
+		want, err := record.Decode([]byte(raw))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := c.Arguments(context.Background(), nil, contracts.ToolCall{Tool: "send_telegram_file", Raw: []byte(raw)})
+		if err != nil || !record.Equal(got, want) {
+			t.Errorf("%s: got %v, %v", raw, got, err)
+		}
+	}
+	_, err := c.Arguments(context.Background(), nil, contracts.ToolCall{Tool: "send_telegram_file", Raw: []byte(`[]`)})
+	if err == nil || err.Error() != "Tool arguments must be an object" {
+		t.Errorf("got %v", err)
 	}
 }
 

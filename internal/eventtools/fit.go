@@ -31,13 +31,10 @@ func fit(value any, limit int) (any, error) {
 		return nil, err
 	}
 	note := record.Record{"original_bytes": size, "note": shortened}
-	fields, isObject := fitted.(record.Record)
-	switch {
-	case now > limit && isObject:
-		return record.Record{"_truncated": note, "keys": names(fields)}, nil
-	case now > limit:
-		return record.Record{"_truncated": note, "keys": nil}, nil
-	case isObject:
+	if now > limit {
+		return record.Record{"_truncated": note, "keys": names(whole)}, nil
+	}
+	if fields, isObject := fitted.(record.Record); isObject {
 		fields["_truncated"] = note
 		return fields, nil
 	}
@@ -97,7 +94,11 @@ func clip(value any, limit int) any {
 	})
 }
 
-func names(fields record.Record) []any {
+func names(value any) any {
+	fields, isObject := value.(record.Record)
+	if !isObject {
+		return nil
+	}
 	keys := make([]string, 0, len(fields))
 	for key := range fields {
 		keys = append(keys, key)

@@ -278,6 +278,27 @@ func TestEventViewShowsWhatTheReaderHasNotBeenTold(t *testing.T) {
 	}
 }
 
+func TestOriginOfAMergedEventIsItsOwn(t *testing.T) {
+	early, late := now(), now().Add(3*time.Hour)
+	origin := func(id string, public *time.Time, freshness string, created time.Time) rows.Reading {
+		return rows.Reading{ReadingID: id, Link: rows.LinkOrigin, PublicAt: public, Freshness: &freshness,
+			PublicBasis: ptr("basis " + id), CreatedAt: created, Facts: []rows.Fact{{ID: id + ".1", Verified: true}}}
+	}
+	absorbed := origin("OBS-1", &early, "FIRST_PUBLIC", early)
+	own := origin("OBS-2", ptr(late.UTC()), "FIRST_PUBLIC", late)
+	snapshot := eventsdb.Snapshot{
+		Event:    rows.Event{EventID: "EVT-2", PublicAt: &late, Freshness: ptr("FIRST_PUBLIC")},
+		Readings: []rows.Reading{absorbed, own},
+	}
+	view := eventdom.EventView(snapshot, eventdom.Derived{})
+	same(t, view["public_at_basis"], any("basis OBS-2"))
+	same(t, view["certainty_evidence_claims"], any([]string{"OBS-2.1"}))
+	snapshot.Event.PublicAt = nil
+	same(t, eventdom.EventView(snapshot, eventdom.Derived{})["public_at_basis"], any("basis OBS-1"))
+	snapshot.Readings[1].PublicAt = nil
+	same(t, eventdom.EventView(snapshot, eventdom.Derived{})["public_at_basis"], any("basis OBS-2"))
+}
+
 func TestFactIDs(t *testing.T) {
 	same(t, eventdom.FactID("OBS-1", 12), "OBS-1.12")
 	reading, n, ok := eventdom.ParseFactID("OBS-1.12")

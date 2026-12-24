@@ -263,6 +263,7 @@ def argument_cases():
         ("get_item", "text"),
         ("get_item", None),
         *[(tool, example(row["input_schema"])) for tool, row in TOOLS.items() if tool != "propose_pattern"],
+        ("propose_nothing", []),
     ]
     for index, (tool, value) in enumerate(given):
         raw = json.dumps(value, ensure_ascii=False)

@@ -62,6 +62,8 @@ def fit_cases():
     yield "one-over", ({"text": "x" * 100}, 110)
     yield "escaped", ({"text": '"\n\U0001f600' * 900}, 3000)
     yield "text-value", (long, 2500)
+    yield "long-list-too-large", (["x" * 300] * 20, 500)
+    yield "long-list-of-long-texts", (["x" * 3000] * 20, 6000)
 
 
 def failure_cases():

@@ -138,7 +138,7 @@ func (r registry) of(kind string) map[string]string {
 }
 
 func (r registry) diagnostic(text string) string {
-	return outsideAddresses(text, func(part string) string { return hideIDs(r.named(part)) })
+	return outsideAddresses(text, func(part string) string { return cleanText(r.named(part)) })
 }
 
 func (r registry) named(text string) string {

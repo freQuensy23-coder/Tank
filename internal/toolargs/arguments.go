@@ -16,11 +16,15 @@ import (
 )
 
 func (c *Contract) Arguments(ctx context.Context, q store.Querier, call contracts.ToolCall) (record.Record, error) {
-	schema, err := c.schema(call.Tool)
+	given, err := decodeArguments(call)
 	if err != nil {
 		return nil, err
 	}
-	given, err := decodeArguments(call)
+	if call.Tool == "send_telegram_file" {
+		arguments, _ := flatten(given).(record.Record)
+		return arguments, nil
+	}
+	schema, err := c.schema(call.Tool)
 	if err != nil {
 		return nil, err
 	}

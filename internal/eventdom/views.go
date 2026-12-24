@@ -70,12 +70,27 @@ func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 }
 
 func originReading(s eventsdb.Snapshot) *rows.Reading {
+	var first *rows.Reading
 	for _, reading := range Readings(s) {
-		if reading.Link == rows.LinkOrigin {
+		if reading.Link != rows.LinkOrigin {
+			continue
+		}
+		if sameTime(reading.PublicAt, s.Event.PublicAt) && sameText(reading.Freshness, s.Event.Freshness) {
 			return &reading
 		}
+		if first == nil {
+			first = &reading
+		}
 	}
-	return nil
+	return first
+}
+
+func sameTime(a, b *time.Time) bool {
+	return (a == nil) == (b == nil) && (a == nil || a.Equal(*b))
+}
+
+func sameText(a, b *string) bool {
+	return (a == nil) == (b == nil) && (a == nil || *a == *b)
 }
 
 func resolutionViews(s eventsdb.Snapshot) []any {
