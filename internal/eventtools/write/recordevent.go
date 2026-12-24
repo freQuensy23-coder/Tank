@@ -61,7 +61,7 @@ func (s *Set) recordEvent(
 	}
 	if found == nil {
 		outcome := newsdb.OutcomeNoEventPrefix + record.Str(args, "no_event_reason")
-		if _, err := newsdb.Finish(ctx, tx, item.ItemID, rows.ItemDone, outcome); err != nil {
+		if err := newsdb.Reject(ctx, tx, item.ItemID, outcome); err != nil {
 			return nil, err
 		}
 		return record.Record{"is_event": false}, s.OpsCards.Items(ctx, tx, item.ItemID)

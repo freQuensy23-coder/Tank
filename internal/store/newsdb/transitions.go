@@ -78,6 +78,17 @@ func Finish(ctx context.Context, tx store.Tx, itemID string, to rows.ItemStatus,
 		pgx.NamedArgs{"id": itemID, "to": string(to), "outcome": store.CleanText(outcome)})
 }
 
+func Reject(ctx context.Context, tx store.Tx, itemID, outcome string) error {
+	finished, err := Finish(ctx, tx, itemID, rows.ItemDone, outcome)
+	if err != nil || finished {
+		return err
+	}
+	_, err = store.Affected(ctx, tx, `UPDATE tank.items SET outcome = @outcome WHERE item_id = @id AND status = 'DONE'
+			AND NOT EXISTS (SELECT 1 FROM tank.event_items r WHERE r.item_id = items.item_id)`,
+		pgx.NamedArgs{"id": itemID, "outcome": store.CleanText(outcome)})
+	return err
+}
+
 func SetOutcome(ctx context.Context, tx store.Tx, itemID, outcome string) (bool, error) {
 	if outcome != OutcomeSessionFailed && outcome != OutcomeAssessmentIncomplete {
 		return false, fault.Value("A finished item cannot get the outcome %s", outcome)

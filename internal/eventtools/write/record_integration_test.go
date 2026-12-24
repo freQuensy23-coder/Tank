@@ -62,6 +62,8 @@ func TestNoEventFinishesTheItem(t *testing.T) {
 	same(t, w.list(itemStates, "id", item), "DONE NO_EVENT: A recap")
 	same(t, w.list(`SELECT event_id FROM tank.events`), "")
 	same(t, w.cards.taken(), "item "+item)
+	w.ok("A", item, "record_event", extraction(`"is_event": false, "no_event_reason": "Second reason"`))
+	same(t, w.list(itemStates, "id", item), "DONE NO_EVENT: Second reason")
 	w.ok("A", item, "record_event", extraction())
 	same(t, w.list(itemStates, "id", item), "DONE -")
 }
