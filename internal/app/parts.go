@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"log/slog"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
@@ -152,7 +153,7 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract) (*loop.Runne
 	if err != nil {
 		return nil, err
 	}
-	model, err := llm.New(llm.Deps{Gen: w.gen, Transport: w.gateway.RoundTripper(), Clock: w.clock, Log: w.log})
+	model, err := llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: w.gateway.RoundTripper(), Clock: w.clock, Log: w.log})
 	if err != nil {
 		return nil, err
 	}

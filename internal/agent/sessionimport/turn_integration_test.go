@@ -57,7 +57,7 @@ func (w *world) turn(session, answer string) []item {
 		}, nil
 	})
 	gen, clock, log := testkit.Generation(w.t), testkit.Clock(), slog.New(slog.DiscardHandler)
-	client, err := llm.New(llm.Deps{Gen: gen, Transport: transport, Clock: clock, Log: log})
+	client, err := llm.New(context.Background(), llm.Deps{Gen: gen, Transport: transport, Clock: clock, Log: log})
 	must(w.t, err)
 	runner, err := loop.New(loop.Deps{Store: w.store, Gen: gen, Clock: clock, Log: log, Model: client})
 	must(w.t, err)

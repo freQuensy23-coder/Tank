@@ -1,6 +1,7 @@
 package llm_test
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -57,7 +58,7 @@ func TestThroughTheCodexGateway(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c, err := llm.New(llm.Deps{
+	c, err := llm.New(context.Background(), llm.Deps{
 		Gen: gen, Transport: gateway.RoundTripper(), Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler),
 	})
 	if err != nil {

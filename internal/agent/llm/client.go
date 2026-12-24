@@ -53,7 +53,7 @@ type Answer struct {
 	Cut                 bool
 }
 
-func New(d Deps) (*Client, error) {
+func New(ctx context.Context, d Deps) (*Client, error) {
 	settings, err := d.Gen.Agent()
 	if err != nil {
 		return nil, err
@@ -62,7 +62,7 @@ func New(d Deps) (*Client, error) {
 		return nil, fault.Config("The model client needs a transport")
 	}
 	store, parallel, retries := false, true, 0
-	model, err := agenticopenai.NewResponsesModel(context.Background(), &agenticopenai.ResponsesConfig{
+	model, err := agenticopenai.NewResponsesModel(ctx, &agenticopenai.ResponsesConfig{
 		BaseURL:           address,
 		HTTPClient:        &http.Client{Transport: &transport{next: d.Transport}},
 		MaxRetries:        &retries,

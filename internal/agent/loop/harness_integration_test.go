@@ -409,7 +409,7 @@ func (w *world) runner() *loop.Runner {
 	if w.transport != nil {
 		transport = w.transport
 	}
-	client, err := llm.New(llm.Deps{Gen: w.gen, Transport: transport, Clock: w.clock, Log: log})
+	client, err := llm.New(context.Background(), llm.Deps{Gen: w.gen, Transport: transport, Clock: w.clock, Log: log})
 	must(w.t, err)
 	builtin := func(name string) contracts.BuiltinTool {
 		return contracts.BuiltinTool{
@@ -508,7 +508,7 @@ func same(t *testing.T, what string, got, want any) {
 
 func (w *world) assistant(items ...string) json.RawMessage {
 	w.t.Helper()
-	client, err := llm.New(llm.Deps{
+	client, err := llm.New(context.Background(), llm.Deps{
 		Gen: w.gen, Transport: &wire{think: inOrder(complete(items...))}, Clock: w.clock, Log: slog.New(slog.DiscardHandler),
 	})
 	must(w.t, err)

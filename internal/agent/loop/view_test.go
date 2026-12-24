@@ -2,6 +2,7 @@ package loop
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -53,7 +54,7 @@ func reply(seq int32, tokens int) *group {
 
 func TestStoredRowOfThePinnedEino(t *testing.T) {
 	var bodies [][]byte
-	client, err := llm.New(llm.Deps{
+	client, err := llm.New(context.Background(), llm.Deps{
 		Gen: testkit.Generation(t), Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler),
 		Transport: testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
 			body, err := io.ReadAll(req.Body)
