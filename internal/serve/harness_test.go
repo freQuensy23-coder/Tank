@@ -123,6 +123,9 @@ type world struct {
 	hit      chan string
 	think    func(r request) string
 	asked    int
+
+	outputs   string
+	replaying bool
 }
 
 func newWorld(t *testing.T, databaseURL, marketURL, marketDatabase string) *world {

@@ -112,8 +112,11 @@ func (w *world) model(out http.ResponseWriter, req *http.Request) {
 	w.mu.Lock()
 	w.asked++
 	number := w.asked
-	w.mu.Unlock()
 	kind, _, made := asked.turn()
+	for _, one := range made {
+		w.outputs += one.output + "\n"
+	}
+	w.mu.Unlock()
 	tool, arguments := w.next(asked, kind, made)
 	w.step(req.Context(), "model:"+kind+":"+tool)
 	answer := object{
@@ -147,8 +150,17 @@ var plans = map[string][]string{
 	"QUESTION":        {"bash"},
 }
 
+func (w *world) seen() string {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.outputs
+}
+
 func (w *world) next(r request, kind string, made []call) (tool, arguments string) {
 	plan, known := plans[kind]
+	if w.replaying {
+		plan = []string{"bash", "record_event"}
+	}
 	if !known {
 		w.problem("unexpected input %s", kind)
 	}
@@ -178,6 +190,14 @@ func at(after time.Duration) string {
 
 func (w *world) arguments(tool string, r request) string {
 	made := object{}
+	if w.replaying && tool == "record_event" {
+		made = noEvent()
+		tool = ""
+	}
+	if w.replaying && tool == "bash" {
+		made = object{"command": replayScript}
+		tool = ""
+	}
 	switch tool {
 	case "web_search":
 		made = object{"query": "Uniswap fee switch"}

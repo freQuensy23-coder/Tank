@@ -289,3 +289,37 @@ func TestDoctorLooksInsideTheSandbox(t *testing.T) {
 		t.Errorf("doctor left the container %s", left)
 	}
 }
+
+func TestAFreshReplayReadsItsOwnDatabase(t *testing.T) {
+	w := newDockerWorld(t)
+	w.replaying = true
+	w.settings["TANK_REPLAY_AGENT_DB_PASSWORD"] = agentSecret
+	template := testkit.PostgresURL(t)
+	loaded, err := pgx.ParseConfig(template)
+	must(t, err)
+	admin, err := pgx.Connect(testkit.Context(t), os.Getenv("TANK_TEST_DATABASE_URL"))
+	must(t, err)
+	defer func() { _ = admin.Close(testkit.Context(t)) }()
+	for _, sql := range []string{
+		`CREATE DATABASE tank_replay OWNER tank TEMPLATE ` + loaded.Database,
+		`ALTER ROLE tank_replay_agent PASSWORD '` + agentSecret + `'`,
+	} {
+		_, err := admin.Exec(testkit.Context(t), sql)
+		must(t, err)
+	}
+	shown, code := w.output("replay", w.replayCase(), "--database-url", strings.Replace(template, "/"+loaded.Database, "/tank_replay", 1))
+	if code != 0 || !strings.Contains(shown, `"COMPLETED"`) {
+		t.Fatalf("exit %d\n%s\n%s", code, shown, w.seen())
+	}
+	if !strings.Contains(w.seen(), "news 1 as tank_replay_agent") {
+		t.Errorf("the script read\n%s", w.seen())
+	}
+	if n := w.called("api.telegram.org"); n != 0 {
+		t.Errorf("the replay called Telegram %d times", n)
+	}
+	w.is("0", `SELECT count(*) FROM items`)
+	if left := docker(t, "ps", "-aq", "--filter", labels, "--filter", "network="+w.settings["TANK_SANDBOX_NETWORK"]); left != "" {
+		t.Errorf("left behind: %s", left)
+	}
+	w.sound()
+}
