@@ -27,13 +27,6 @@ var (
 	asList = pyval.List
 )
 
-func none(s string) any {
-	if s == "" {
-		return nil
-	}
-	return s
-}
-
 type Trade struct {
 	InstrumentID      string
 	TokenID           string

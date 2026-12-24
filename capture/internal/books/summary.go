@@ -55,20 +55,6 @@ func (b *Book) multiplier() (pydec.Dec, error) {
 	return pyval.Decimal(b.Inst.ContractMultiplier)
 }
 
-func (b *Book) usdRate() (*pydec.Dec, error) {
-	if b.Inst.QuoteValue() == "USD" {
-		return &one, nil
-	}
-	if b.Inst.QuoteUSDRate == nil {
-		return nil, nil
-	}
-	rate, err := pyval.Decimal(b.Inst.QuoteUSDRate)
-	if err != nil {
-		return nil, err
-	}
-	return &rate, nil
-}
-
 func percentFrom(price, mid pydec.Dec) pydec.Dec {
 	return pydec.Mul(pydec.Sub(pydec.MustDiv(price, mid, prec), one, prec).Abs(prec), hundred, prec)
 }
@@ -87,7 +73,7 @@ func (b *Book) Summary() (marketdata.Book, error) {
 	if err != nil {
 		return none, err
 	}
-	rate, err := b.usdRate()
+	rate, err := normalize.USDRate(b.Inst)
 	if err != nil {
 		return none, err
 	}

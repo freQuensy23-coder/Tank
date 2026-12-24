@@ -50,17 +50,17 @@ func (p *Points) Ticker(inst *venue.Instrument, raw map[string]any) error {
 	if err != nil {
 		return err
 	}
+	rate, err := normalize.USDRate(inst)
+	if err != nil {
+		return err
+	}
 	var usd *pydec.Dec
-	if quote != nil && inst.QuoteUSDRate != nil {
+	if quote != nil && rate != nil {
 		amount, err := pyval.Decimal(quote)
 		if err != nil {
 			return err
 		}
-		rate, err := pyval.Decimal(inst.QuoteUSDRate)
-		if err != nil {
-			return err
-		}
-		value := pydec.Mul(amount, rate, pydec.DefaultPrec)
+		value := pydec.Mul(amount, *rate, pydec.DefaultPrec)
 		usd = &value
 	}
 	clocked := raw["ts"] != nil || raw["closeTime"] != nil

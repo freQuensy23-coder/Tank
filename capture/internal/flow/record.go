@@ -144,7 +144,8 @@ func (a *Accumulator) references(key Key, b *Bar, points []time.Time, now time.T
 		latest := b.latestBefore(boundary)
 		known := latest != nil && Covered(start, boundary, b.Coverage)
 		explicit, given := a.References[RefKey(key.IID, boundary)]
-		if given && !(known && (explicit.LastTrade == nil || latest.TS.After(explicit.LastTrade.TS))) {
+		newer := known && (explicit.LastTrade == nil || latest.TS.After(explicit.LastTrade.TS))
+		if given && !newer {
 			found = append(found, explicit)
 			continue
 		}

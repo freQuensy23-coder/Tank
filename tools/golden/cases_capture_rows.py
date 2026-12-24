@@ -16,11 +16,13 @@ HOME = "capture/internal"
 RECORDS = f"{HOME}/normalize/testdata/golden/records.jsonl.gz"
 SUMMARIES = f"{HOME}/books/testdata/golden/summaries.jsonl.gz"
 BARS = f"{HOME}/flow/testdata/golden/bars.jsonl.gz"
+TICKERS = f"{HOME}/points/testdata/golden/tickers.jsonl.gz"
 FRAMES = f"{HOME}/parity/testdata/golden/frames.jsonl.gz"
 
 TS = 1781654400000
 RATE = "0.9995"
 SAMPLE = 40
+STATS_RATE = "0.99878"
 
 
 def load(path):
@@ -235,6 +237,55 @@ def rest_cases():
                     yield RECORDS, f"oi-{name}", oi, [market, raw, options]
 
 
+def ticker(fixture, instrument, raw, now):
+    row = next(
+        item["row"]
+        for item in load(f"scripts/capture/goldens/rest-{fixture}.json.gz")["rows"]
+        if item["collection"] == "mkt.tickers_24h"
+        and item["row"]["instrument_id"] == instrument["instrument_id"]
+        and item["row"].get("last") is not None
+    )
+    values = parsed(raw)
+    clocked = values.get("ts") is not None or values.get("closeTime") is not None
+    key = project.venue_path(row)
+    named = {"hyperliquid": "metaAndAssetCtxs", "bybit": "tickers"}
+    path = project.source(f"{key}.{named.get(instrument['venue'], 'ticker')}", "rest", not clocked)
+    native, usd = row.get("volume_native") or values.get("dayBaseVlm"), project.number(row.get("volume_usd"))
+    found = [project.reading(row, "VOLUME_24H", row["ts"], path, native, value_usd=usd)]
+    if row.get("mark_price") is not None:
+        found.append(project.reading(row, "MARK", row["mark_as_of"], path, row["mark_price"]))
+    return found
+
+
+def ticker_cases():
+    for path in sorted((ROOT / "capture/testdata/rest").glob("*.json.gz")):
+        fixture, found = path.name.removesuffix(".json.gz"), load(path.relative_to(ROOT))
+        for value in found["instruments"]:
+            venue, _, symbol = value["instrument_id"].split(":", 2)
+            quote = value.get("quote_asset") or "USD"
+            known = {"venue": venue, "venue_symbol": symbol, "quote_asset": quote}
+            if quote == "USDT":
+                known["quote_usd_rate"] = STATS_RATE
+            for exchange in found["exchanges"]:
+                request = json.dumps([exchange["params"], exchange["url"]])
+                if not any(name in request for name in ("icker", "/stats", "xyz/info")):
+                    continue
+                if venue != "hyperliquid" and symbol.replace("/", "") not in request:
+                    continue
+                rows = parsed(exchange["body"])
+                if venue == "hyperliquid":
+                    if (exchange["json"] or {}).get("type") != "metaAndAssetCtxs":
+                        continue
+                    rows = [rows[1][[coin["name"] for coin in rows[0]["universe"]].index(symbol)]]
+                elif venue == "kraken":
+                    rows = list(rows["result"].values())
+                else:
+                    rows = rest_rows(venue, exchange["url"], exchange["body"])
+                args = [fixture, {**value, **known}, project.text(rows[0]), found["recorded_at"]]
+                yield TICKERS, value["instrument_id"], ticker, args
+                break
+
+
 def kline_cases():
     minute = iso(TS)
     rows = {
@@ -441,6 +492,7 @@ def cases():
     yield from funding_cases()
     yield from liquidation_cases()
     yield from rest_cases()
+    yield from ticker_cases()
     yield from summary_cases()
     for seed in range(120):
         yield BARS, f"scenario-{seed}", flow_bars, flow_scenario(seed)
