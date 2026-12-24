@@ -273,3 +273,51 @@ func TestImagesOfResults(t *testing.T) {
 	same(t, "second request", w.wire.requests()[1].output("c1"), want)
 	same(t, "third request", w.wire.requests()[2].output("c1"), want)
 }
+
+func TestDocumentsAndUnknownFilesOfResults(t *testing.T) {
+	w := newWorld(t, inOrder(complete(calls("c1", "read", `{"command":"x"}`)), complete(says("m", "ok"))))
+	w.box.files["/images/a.pdf"], w.box.files["/images/b.png"] = "%PDF-1.7", "not a picture"
+	w.bash = func(context.Context, string) (string, []contracts.ImageRef, error) {
+		return "", []contracts.ImageRef{{Path: "/images/a.pdf"}, {Path: "/images/b.png"}}, nil
+	}
+	_, err := w.run(testkit.Context(t), w.input("q"))
+	must(t, err)
+	same(t, "result", w.wire.requests()[1].output("c1"),
+		`[{"file_data":"data:application/pdf;base64,JVBERi0xLjc=","filename":"a.pdf","type":"input_file"},`+
+			`{"text":"[the file is not a PNG, JPEG, GIF, WEBP or PDF file]","type":"input_text"}]`)
+}
+
+func TestCredentialsOfATankCallAreNotStored(t *testing.T) {
+	w := newWorld(t, inOrder(
+		complete(calls("c1", "save", `{"name":"a","password":"hunter2"}`),
+			calls("c2", "save", `{"name":"https://example.com/?token=hunter2"}`),
+			calls("c3", "bash", `{"command":"echo \u0076ery-secret-value-0123456789","password":"kept"}`),
+			calls("c4", "save", `{"name":"z", "n":1.10}`)),
+		complete(says("m2", "done")),
+	))
+	w.bash = func(_ context.Context, command string) (string, []contracts.ImageRef, error) {
+		same(t, "the command that ran", command, "echo "+secret)
+		return "", nil, nil
+	}
+	_, err := w.run(testkit.Context(t), w.input("q"))
+	must(t, err)
+	same(t, "effects", w.effects(), "z")
+	for _, id := range []string{"c1", "c2"} {
+		same(t, id, strings.Contains(w.result(id).Text, "Tool arguments contain credentials"), true)
+	}
+	for _, m := range w.journal() {
+		if content := string(m.Content); strings.Contains(content, "hunter2") || strings.Contains(content, "ery-secret") {
+			t.Errorf("%s holds a credential", m.Kind)
+		}
+	}
+	sent := map[string]string{}
+	for _, i := range w.wire.requests()[1].Input {
+		if i.Type == "function_call" {
+			sent[i.CallID] = i.Arguments
+		}
+	}
+	same(t, "field", sent["c1"], `{"name": "a", "password": "[REDACTED]"}`)
+	same(t, "address", sent["c2"], `{"name": "https://example.com/?token=%5BREDACTED%5D"}`)
+	same(t, "built-in", sent["c3"], `{"command": "echo [REDACTED]", "password": "kept"}`)
+	same(t, "untouched", sent["c4"], `{"name":"z", "n":1.10}`)
+}

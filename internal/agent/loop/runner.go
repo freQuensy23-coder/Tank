@@ -26,6 +26,7 @@ const (
 
 var databaseOutages = []string{
 	"OperationalError", "AdminShutdown", "CrashShutdown", "CannotConnectNow", "TooManyConnections",
+	string(fault.TimeoutError),
 }
 
 type Model interface {

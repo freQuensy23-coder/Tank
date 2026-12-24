@@ -10,6 +10,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
@@ -86,12 +87,47 @@ func (t *turn) cleaned(m llm.Message) llm.Message {
 			changed.Reasoning = &reasoning
 		case block.FunctionToolCall != nil:
 			call := *block.FunctionToolCall
-			call.Arguments = t.clean(call.Arguments)
+			call.Arguments = t.cleanArguments(call)
 			changed.FunctionToolCall = &call
 		}
 		shown.ContentBlocks[i] = &changed
 	}
 	return &shown
+}
+
+func (t *turn) cleanArguments(call schema.FunctionToolCall) string {
+	given, err := record.DecodeOrdered([]byte(call.Arguments))
+	if t.Secrets == nil || err != nil {
+		return t.clean(call.Arguments)
+	}
+	shown, found := any(nil), false
+	if _, builtin := t.builtins[call.Name]; builtin {
+		shown, found = t.Secrets.Value(given), t.holdsSecret(given)
+	} else {
+		var reason string
+		shown, reason = t.Secrets.Arguments(given)
+		found = reason != ""
+	}
+	if !found {
+		return call.Arguments
+	}
+	text, err := record.Dumps(shown, record.Style{})
+	if err != nil {
+		return t.Secrets.Text(call.Arguments)
+	}
+	return string(text)
+}
+
+func (t *turn) holdsSecret(value any) bool {
+	switch value := value.(type) {
+	case string:
+		return t.Secrets.Contains(value)
+	case []any:
+		return slices.ContainsFunc(value, t.holdsSecret)
+	case record.Object:
+		return slices.ContainsFunc(value, func(f record.Field) bool { return t.holdsSecret(f.Value) })
+	}
+	return false
 }
 
 func resultRow(call *schema.FunctionToolCall, r contracts.ToolResult) (rows.Message, error) {

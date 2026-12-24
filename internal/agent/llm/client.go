@@ -105,7 +105,7 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
 	ctx, cancel := context.WithTimeout(ctx, requestTimeout)
 	defer cancel()
-	x := &exchange{phases: phasesOf(r.Messages)}
+	x := newExchange(r.Messages)
 	options := []option{agenticopenai.WithResponsesPromptCacheKey(r.CacheKey)}
 	if len(r.Tools) > 0 {
 		options = append(options, agenticopenai.WithExtraFields(map[string]any{"tools": r.Tools}))

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/base64"
 	"net/http"
+	"path"
 
 	"github.com/cloudwego/eino/schema"
 
@@ -15,6 +16,7 @@ import (
 const (
 	noOutput     = "(completed with no output)"
 	lostImage    = "[image is no longer available]"
+	unknownImage = "[the file is not a PNG, JPEG, GIF, WEBP or PDF file]"
 	strippedMark = "[image stripped for compaction]"
 )
 
@@ -115,8 +117,17 @@ func (t *turn) image(ctx context.Context, ref rows.ImageRef) (*schema.FunctionTo
 	if found == nil {
 		return textBlock(lostImage), nil
 	}
-	return &schema.FunctionToolResultContentBlock{
-		Type:  schema.FunctionToolResultContentBlockTypeImage,
-		Image: &schema.UserInputImage{Base64Data: found.data, MIMEType: found.kind},
-	}, nil
+	switch found.kind {
+	case "image/png", "image/jpeg", "image/gif", "image/webp":
+		return &schema.FunctionToolResultContentBlock{
+			Type:  schema.FunctionToolResultContentBlockTypeImage,
+			Image: &schema.UserInputImage{Base64Data: found.data, MIMEType: found.kind},
+		}, nil
+	case "application/pdf":
+		return &schema.FunctionToolResultContentBlock{
+			Type: schema.FunctionToolResultContentBlockTypeFile,
+			File: &schema.UserInputFile{Name: path.Base(ref.Path), Base64Data: found.data, MIMEType: found.kind},
+		}, nil
+	}
+	return textBlock(unknownImage), nil
 }

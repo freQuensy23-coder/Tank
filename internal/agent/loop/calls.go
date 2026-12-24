@@ -97,7 +97,7 @@ func (t *turn) dispatch(ctx context.Context, b *batch, call *schema.FunctionTool
 	err := t.steady(ctx, func(ctx context.Context) (err error) {
 		result, err = t.dispatcher.Dispatch(ctx, asked,
 			func(ctx context.Context, tx store.Tx, r contracts.ToolResult) error {
-				r.Text = t.clean(r.Text)
+				r.Text, r.Reason = t.clean(r.Text), t.clean(r.Reason)
 				row, err := resultRow(call, r)
 				if err != nil {
 					return err
@@ -111,7 +111,7 @@ func (t *turn) dispatch(ctx context.Context, b *batch, call *schema.FunctionTool
 	if err != nil {
 		return "", err
 	}
-	result.Text = t.clean(result.Text)
+	result.Text, result.Reason = t.clean(result.Text), t.clean(result.Reason)
 	row, err := resultRow(call, result)
 	if err != nil {
 		return "", err

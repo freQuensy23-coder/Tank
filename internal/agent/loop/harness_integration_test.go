@@ -246,6 +246,7 @@ type world struct {
 	wire      *wire
 	transport http.RoundTripper
 	box       *box
+	silent    int
 	log       *bytes.Buffer
 	secrets   *redact.Set
 
@@ -371,6 +372,23 @@ func (d watched) Dispatch(
 	return d.ToolDispatcher.Dispatch(ctx, c, write)
 }
 
+type hanging struct {
+	contracts.ToolDispatcher
+	left int
+}
+
+func (d *hanging) Dispatch(
+	ctx context.Context, c contracts.ToolCall, write contracts.ResultWriter,
+) (contracts.ToolResult, error) {
+	if d.left > 0 {
+		d.left--
+		late, cancel := context.WithTimeout(ctx, 0)
+		defer cancel()
+		return contracts.ToolResult{}, store.Classify(late, late.Err())
+	}
+	return d.ToolDispatcher.Dispatch(ctx, c, write)
+}
+
 type modelHook struct {
 	loop.Model
 	w *world
@@ -418,7 +436,7 @@ func (w *world) runner() *loop.Runner {
 		Store: w.store, Contract: contract{}, Sets: []contracts.ToolSet{w.handlers()}, Secrets: w.secrets, Log: log,
 	})
 	must(w.t, err)
-	r.SetDispatcher(watched{d, w})
+	r.SetDispatcher(watched{&hanging{d, w.silent}, w})
 	return r
 }
 

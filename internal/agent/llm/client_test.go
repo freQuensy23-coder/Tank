@@ -223,6 +223,9 @@ func TestFailures(t *testing.T) {
 		"refusal":   {reply{status: 200, body: refusal}, "refusal", "", 1, false},
 		"server": {reply{status: 200, body: status("failed", `,"error":{"code":"server_error","message":"secret prompt text"}`)},
 			"server_error", "", 3, false},
+		"overloaded": {reply{status: 200, body: status("failed", `,"error":{"code":"server_is_overloaded","message":"x"}`)},
+			"server_is_overloaded", "", 3, false},
+		"failed without a code": {reply{status: 200, body: status("failed", "")}, "failed", "", 3, false},
 		"prompt": {reply{status: 200, body: status("failed", `,"error":{"code":"invalid_prompt","message":"x"}`)},
 			"invalid_prompt", "", 1, false},
 		"overflow":        {reply{status: 400, body: overflowing}, "context_length_exceeded", "", 1, true},
@@ -291,5 +294,41 @@ func TestCancelledRequestIsNotAFailure(t *testing.T) {
 	var failure *contracts.TurnFailure
 	if !errors.Is(err, context.Canceled) || errors.As(err, &failure) {
 		t.Fatalf("got %v", err)
+	}
+}
+
+func TestPartsOfOneMessageAreSentAsOneItem(t *testing.T) {
+	c, s, _ := client(t, reply{status: 200, body: `{"id":"r1","object":"response","status":"completed","output":[
+		{"type":"message","id":"m1","role":"assistant","status":"completed","phase":"final_answer","content":[
+		 {"type":"output_text","text":"one","annotations":[]},{"type":"output_text","text":"two","annotations":[]}]},
+		{"type":"message","id":"m2","role":"assistant","status":"completed","content":[
+		 {"type":"output_text","text":"three","annotations":[]}]}]}`}, reply{status: 200, body: answered})
+	first, err := c.Generate(testkit.Context(t), hello())
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := hello()
+	r.Messages = append(r.Messages, first.Message)
+	if _, err := c.Generate(testkit.Context(t), r); err != nil {
+		t.Fatal(err)
+	}
+	var sent struct {
+		Input []struct {
+			ID, Phase string
+			Content   json.RawMessage
+		}
+	}
+	if err := json.Unmarshal([]byte(s.raw[1]), &sent); err != nil {
+		t.Fatal(err)
+	}
+	if len(sent.Input) != 3 || sent.Input[1].ID != "m1" || sent.Input[1].Phase != "final_answer" || sent.Input[2].ID != "m2" {
+		t.Fatalf("sent %s", s.raw[1])
+	}
+	var parts []struct{ Text string }
+	if err := json.Unmarshal(sent.Input[1].Content, &parts); err != nil {
+		t.Fatal(err)
+	}
+	if len(parts) != 2 || parts[0].Text != "one" || parts[1].Text != "two" {
+		t.Errorf("parts %+v", parts)
 	}
 }

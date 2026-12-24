@@ -189,3 +189,13 @@ func TestACommitWithoutAnAnswerIsNotRepeated(t *testing.T) {
 	same(t, "commits", cable.commits, 6)
 	same(t, "requests", len(w.wire.requests()), 3)
 }
+
+func TestADatabaseThatDoesNotAnswerIsAnOutage(t *testing.T) {
+	w := newWorld(t, script)
+	w.silent = 2
+	got, err := w.run(testkit.Context(t), w.input("q"))
+	must(t, err)
+	same(t, "answer", got, "done")
+	same(t, "effects", w.effects(), "a b")
+	same(t, "waits", w.clock.waits, "[2s 4s]")
+}

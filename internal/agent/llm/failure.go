@@ -26,8 +26,6 @@ const (
 var (
 	code = regexp.MustCompile(`^[A-Za-z0-9_.-]{1,64}$`)
 
-	serverCodes = []string{"server_error", "rate_limit_exceeded"}
-
 	overflowTexts = []string{"context window", "context_length", "maximum context length"}
 )
 
@@ -100,7 +98,7 @@ func diagnose(err error, now time.Time) problem {
 		overflow := tooLong(known.code, known.message)
 		return problem{
 			class: named(overflow, known.code, known.status, "invalid"), finish: known.finish, overflow: overflow,
-			transient: known.status == "failed" && slices.Contains(serverCodes, known.code),
+			transient: known.status == "failed" && !overflow && !strings.HasPrefix(known.code, "invalid_"),
 		}
 	case errors.As(err, &answered):
 		overflow := tooLong(answered.Code, answered.Message)
