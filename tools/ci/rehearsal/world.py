@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import itertools
 import json
 import ssl
 import sys
@@ -12,6 +13,8 @@ FOLDER = Path("/world")
 MAGIC = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 LOCK = threading.Lock()
 BOT = 7
+
+NUMBERS = itertools.count(int(time.time()) % 1_000_000 * 1000)
 
 
 def note(**entry):
@@ -94,10 +97,11 @@ class World(BaseHTTPRequestHandler):
         if method == "getMe":
             self.answer({"ok": True, "result": {"id": BOT, "is_bot": True, "username": "rehearsal"}})
         elif method.startswith("send") and method != "sendChatAction":
-            number = time.time_ns() // 1_000_000 % 1_000_000_000
+            number = next(NUMBERS)
             chat = {"id": int(request.get("chat_id") or 0), "type": "supergroup"}
             result = {"message_id": number, "date": int(time.time()), "chat": chat}
             self.answer({"ok": True, "result": result})
+            note(host="telegram", method="sent", body=request, number=number)
         else:
             self.answer({"ok": True, "result": True})
 

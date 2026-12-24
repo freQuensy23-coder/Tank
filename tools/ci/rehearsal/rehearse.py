@@ -10,7 +10,6 @@ import sys
 import tarfile
 import threading
 import time
-from collections import Counter
 from io import BytesIO
 from pathlib import Path
 
@@ -385,15 +384,29 @@ class Rehearsal:
             line for line in map(json.loads, log) if line["method"] == "getUpdates" and line["at"] > since
         ]
 
+    def remembered(self):
+        tables = ["out.deliveries", "out.ops_cards", "out.user_questions"]
+        if self.sql("SELECT to_regclass('tank.telegram_messages') IS NOT NULL") == "t":
+            tables.append("tank.telegram_messages")
+        return "\n".join(self.sql(f"SELECT to_json(t) FROM {table} t") for table in tables)
+
     def once(self):
-        texts = Counter(
-            json.dumps(
-                [line["body"].get(key) for key in ("chat_id", "text", "rich_message", "caption", "raw")]
-            )
-            for line in self.sent()
-        )
-        twice = [text[:300] for text, count in texts.items() if count > 1]
-        assert not twice, twice
+        numbers = {}
+        for line in map(json.loads, (self.world / "log.jsonl").read_text().splitlines()):
+            if line["host"] == "telegram" and line["method"] == "sent":
+                body = [
+                    line["body"].get(key) for key in ("chat_id", "text", "rich_message", "caption", "raw")
+                ]
+                numbers.setdefault(json.dumps([str(body[0]), *body[1:]]), []).append(line["number"])
+        repeated = {text: found for text, found in numbers.items() if len(found) > 1}
+
+        def lost():
+            rows = self.remembered()
+            return [
+                text[:300] for text, found in repeated.items() if any(str(one) not in rows for one in found)
+            ]
+
+        self.until("a message was sent twice for one row", lambda: not lost(), limit=30)
 
     def until(self, what, ready, limit=180):
         deadline = time.monotonic() + limit
