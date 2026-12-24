@@ -92,8 +92,8 @@ func TestThreeYearsKeepEveryCountAndSum(t *testing.T) {
 		"VOLUME_24H":       {"tickers_24h", "ts", "volume_native"},
 	} {
 		s.same(metric,
-			"SELECT month, count() AS n, round(sum(v), 6) AS total FROM "+latest(old[0], old[1], "toFloat64("+old[2]+") AS v")+" WHERE v IS NOT NULL GROUP BY month ORDER BY month",
-			"SELECT toYYYYMM(ts) AS month, count() AS n, round(sum(toFloat64(value)), 6) AS total FROM mkt.readings FINAL WHERE metric = '"+metric+"' GROUP BY month ORDER BY month")
+			"SELECT month, count() AS n, round(sum(v), 9) AS total FROM "+latest(old[0], old[1], "toFloat64("+old[2]+") AS v")+" WHERE v IS NOT NULL GROUP BY month ORDER BY month",
+			"SELECT toYYYYMM(ts) AS month, count() AS n, round(sum(toFloat64(value)), 9) AS total FROM mkt.readings FINAL WHERE metric = '"+metric+"' GROUP BY month ORDER BY month")
 	}
 	if got := s.value("SELECT groupArray((metric, source, n)) FROM (SELECT metric, source, count() AS n FROM mkt.readings FINAL WHERE metric IN ('MARK', 'INDEX') GROUP BY ALL ORDER BY ALL)"); got !=
 		"[('INDEX','rest:okx.swap.open-interest',625),('INDEX','ws:bybit.perp_linear.unrecorded',1875),('MARK','rest:okx.swap.open-interest',1250),('MARK','ws:bybit.perp_linear.unrecorded',1875),('MARK','ws:okx.spot.unrecorded',1875)]" {
