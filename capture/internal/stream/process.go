@@ -136,7 +136,7 @@ func Process(sink Sink, mem *Member, raw any) error {
 				if err != nil {
 					return err
 				}
-				return sink.Funding(inst, map[string]any{"lastFundingRate": r, "time": e}, "CURRENT_ESTIMATE", inst.FundingIntervalH)
+				return sink.Funding(inst, map[string]any{"lastFundingRate": r, "time": e, "nextFundingTime": dm["T"]}, "CURRENT_ESTIMATE", inst.FundingIntervalH)
 			}
 		}
 		return nil
