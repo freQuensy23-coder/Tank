@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"regexp"
 	"strings"
 	"testing"
@@ -56,24 +55,6 @@ func oldService(t *testing.T) *service {
 	t.Helper()
 	client := testkit.ClickHouse(t)
 	s := &service{t: t, ctx: testkit.Context(t), client: client, archive: client.Database() + "_old"}
-	t.Cleanup(func() {
-		admin, err := clickhouse.New(os.Getenv("CLICKHOUSE_TEST_URL"), nil, nil, client.Database())
-		if err != nil {
-			t.Error(err)
-			return
-		}
-		defer admin.Close()
-		found, err := admin.Rows(context.Background(), "SELECT name FROM system.databases WHERE startsWith(name, {prefix:String})",
-			clickhouse.Params{"prefix": client.Database() + "_"})
-		if err != nil {
-			t.Error(err)
-		}
-		for _, row := range found {
-			if err := admin.Exec(context.Background(), "DROP DATABASE "+record.Str(row, "name")+" SYNC", nil); err != nil {
-				t.Error(err)
-			}
-		}
-	})
 	for _, name := range newTables {
 		s.exec("DROP TABLE mkt." + name + " SYNC")
 	}

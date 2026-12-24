@@ -12,7 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const threeYears = "toDateTime64('2023-12-25 00:00:00', 6, 'UTC') + toIntervalHour(number * 7) AS at, " +
+const threeYears = "toDateTime64('2023-12-25 00:00:00', 6, 'UTC') + toIntervalDay(intDiv(number * 7, 96) * 4) + toIntervalHour(number % 15) AS at, " +
 	"concat(['okx:spot:', 'bybit:perp_linear:'][number % 2 + 1], 'ONDO') AS instrument FROM numbers(3750)"
 
 const manyDays = " SETTINGS max_partitions_per_insert_block = 0"
@@ -32,7 +32,7 @@ func (s *service) fillThreeYears() {
 		" concat(toString(number), '.25'), '0', if(number % 4 = 0, NULL, toString(number)), '0', number, 0, concat(toString(number), '.', repeat('1', 40))," +
 		" if(number % 6 = 0, NULL, '2.5'), if(number % 6 = 0, NULL, '1.5'), NULL, '{\"1000\":{\"buy\":\"1\"}}', true, NULL, at + 61, 1 FROM (SELECT number, " + threeYears + ")" + manyDays)
 	s.exec("INSERT INTO mkt.book_summaries (storage_key, instrument_id, token_id, exchange_ts, mid, recorded_at, _version)" +
-		" SELECT concat(instrument, toString(at)), instrument, 'ondo:ONDO', at, '1', at, 1 FROM (SELECT number, " + threeYears + ") WHERE number > 3700" + manyDays)
+		" SELECT toString(number), 'okx:spot:ONDO', 'ondo:ONDO', now64(6, 'UTC') - toIntervalMinute(number), '1', now(), 1 FROM numbers(50)")
 	s.exec("INSERT INTO mkt.oi_obs (storage_key, instrument_id, token_id, metric_key, ts, ts_prec, oi_native, oi_usd, mark_price, index_price, recorded_at, _version)" +
 		" SELECT concat(instrument, toString(at)), instrument, 'ondo:ONDO', 'okx.swap.open-interest', at, 'EXACT', concat(toString(number), '.75'), if(number % 2 = 0, NULL, toString(number))," +
 		" if(number % 3 = 0, '0.5', NULL), if(number % 6 = 0, '0.25', NULL), at + 2, 1 FROM (SELECT number, " + threeYears + ")" + manyDays)
@@ -99,7 +99,7 @@ func TestThreeYearsKeepEveryCountAndSum(t *testing.T) {
 		"[('INDEX','rest:okx.swap.open-interest',625),('INDEX','ws:bybit.perp_linear.unrecorded',1875),('MARK','rest:okx.swap.open-interest',1250),('MARK','ws:bybit.perp_linear.unrecorded',1875),('MARK','ws:okx.spot.unrecorded',1875)]" {
 		t.Fatal(got)
 	}
-	if got := s.value("SELECT (o, h, l, sum_sq_qty) FROM mkt.klines_1m AS k FINAL JOIN mkt.flow_bars_1m AS f FINAL ON k.open_time = f.minute_start WHERE k.open_time = '2023-12-25 07:00:00'"); got !=
+	if got := s.value("SELECT (o, h, l, sum_sq_qty) FROM mkt.klines_1m AS k FINAL JOIN mkt.flow_bars_1m AS f FINAL ON k.open_time = f.minute_start WHERE k.open_time = '2023-12-25 01:00:00'"); got !=
 		"(1.000000000000000002,100,0.0000001,1.111111111111111111111111111111111111)" {
 		t.Fatal(got)
 	}
