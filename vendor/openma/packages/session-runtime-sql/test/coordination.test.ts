@@ -470,17 +470,19 @@ describe("SqlSessionExecutionCoordinator", () => {
     await expect(coordinator.claim({
       ownerId: "node_live",
       attemptId: "attempt_duplicate",
+      excludeAttemptIds: ["attempt_old"],
       claimedAt: at(5),
       leaseTtlMs: 30_000,
     })).resolves.toEqual({ type: "empty" });
     await expect(coordinator.claim({
-      ownerId: "node_replacement",
+      ownerId: "node_live",
       attemptId: "attempt_replacement",
+      excludeAttemptIds: [],
       claimedAt: at(5),
       leaseTtlMs: 30_000,
     })).resolves.toMatchObject({
       type: "claimed",
-      fence: { ownerId: "node_replacement", generation: 2 },
+      fence: { ownerId: "node_live", generation: 2 },
     });
   });
 

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { RuntimeIdentity } from './runtime-identity.js';
-import { RetainedSessionLifecycle, type Fences, type Options, type Scope } from './retained-session.js';
+import { RetainedSessionLifecycle, retiredFingerprint, type Fences, type Manifest, type Options, type Scope } from './retained-session.js';
 import { RetainedBoxOperations, pinnedBoxLiteProvider, type Allocation, type BoxLiteRuntime, type PinnedBoxLiteModule } from './boxlite-provider.js';
 
 type Box = RetainedBoxOperations & { stop(): Promise<void> };
@@ -90,6 +90,9 @@ export class NodeRetainedLifecycle {
             sandbox, reason: 'failed', error: new Error('retained_initial_cleanup_failed') });
         } }) });
   }
+  async retire(scope: Omit<Scope, 'workId'>, replaceable: (manifest: Manifest) => boolean): Promise<boolean> {
+    return this.controller(scope, retiredFingerprint, { image: 'cleanup-only-no-allocation' }).retire(replaceable, new AbortController().signal);
+  }
   private assertOpen(lifetime: Lifetime): void {
     if (lifetime.final) throw Error('retained_session_archiving');
   }
@@ -111,15 +114,16 @@ export class NodeRetainedLifecycle {
     if (!context.executionFence) throw Error('retained_execution_fence_required');
     await this.options.assertExecutionCurrent(context.executionFence);
     this.assertOpen(lifetime);
+    const held = this.entries.get(key(scope));
+    if (held && (held.context.sandbox !== context.sandbox || held.context.executionFence !== context.executionFence)) {
+      await this.abandonEntry(held);
+      this.assertOpen(lifetime);
+    }
     let entry = this.sandboxes.get(context.sandbox);
     if (entry) {
       this.assertOpen(entry.lifetime);
       if (key(scopeOf(entry.context)) !== key(scope)) throw Error('retained_sandbox_scope_changed');
       if (entry.beginning) throw Error('retained_previous_turn_not_quiescent');
-      if (entry.started && entry.controller?.isStopped()) {
-        await this.idleEntry(entry, () => this.options.assertExecutionCurrent(context.executionFence));
-        this.assertOpen(lifetime);
-      }
       if (entry.started) throw Error('retained_previous_turn_not_quiescent');
       if (entry.allocation) {
         const fingerprint = await this.options.fingerprint(context, entry.allocation);
@@ -135,6 +139,7 @@ export class NodeRetainedLifecycle {
     const owned = entry;
     context.sandbox.setRetainedBoxFactory(async allocation => {
       this.assertOpen(lifetime);
+      if (owned.started) throw Error('retained_previous_turn_not_quiescent');
       owned.allocation = allocation;
       const fingerprint = await this.options.fingerprint(owned.context, allocation);
       this.assertOpen(lifetime);
@@ -178,8 +183,10 @@ export class NodeRetainedLifecycle {
   }
   async abandon(context: Pick<Context, 'workspaceId' | 'sessionId' | 'session' | 'environment'>): Promise<void> {
     const entry = this.entries.get(key(scopeOf(context)));
-    if (!entry) return;
-    await entry.beginning;
+    if (entry) await this.abandonEntry(entry);
+  }
+  private async abandonEntry(entry: Entry): Promise<void> {
+    await entry.beginning?.catch(() => undefined);
     try { await entry.controller?.abandon(); } finally { entry.started = false; }
   }
   async archive(input: { workspaceId: string; sessionId: string; session: { id: string; environmentId: string }; reason: string }): Promise<void> {

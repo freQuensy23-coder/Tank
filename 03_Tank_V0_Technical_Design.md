@@ -1722,6 +1722,7 @@ Every number the rules use, with its basis. A number without a basis is not used
 | Alerting | Update rate limit | 15 min | 01 FR-A-04 |
 | | Heartbeat | 08:00 UTC | 01 §7.2 |
 | | Heartbeat failing-feed rate | ≥ 10% failed of a feed's last 50 reads | 01 §10 asks < 1% over 72 h; 5 of 50 recent failures is a sustained fault, not one transient error |
+| | Heartbeat low disk space | < 10 GiB free | `disk_free_low_gib`. A new image of the session containers takes several GiB of the shared 94 GiB disk, and ClickHouse stops 2 GiB before full |
 | Capture & polling | Per-source intervals; escalated interval; escalation expiry | 01 §4.2 max delays (02 §3); 15 s; 2 h | 01 §4.2, FR-D-02 |
 | | Hot-set cap | 15 | 01 FR-B-03 |
 | | Base klines; base OI/funding poll; hot OI/funding poll | 60 s; 300 s; 60 s | The kline resolution, so the latest minute of every token, the BTC and ETH benchmarks included, is stored at any cutoff, checkpoint or escalation; the venues' OI history resolution (5 min); one 1-minute bar |

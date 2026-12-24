@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { assertCompatible, stableDigest, validateRuntimeIdentity, type RuntimeIdentity } from './runtime-identity.js';
-type Manifest = { handle: Handle; state: string; archived: boolean; fingerprint?: string; identity?: RuntimeIdentity; retired?: Handle[]; upgrade?: { source: Handle; target: Handle; owner: string; identity: RuntimeIdentity } };
+export type Manifest = { handle: Handle; state: string; archived: boolean; fingerprint?: string; identity?: RuntimeIdentity; retired?: Handle[]; upgrade?: { source: Handle; target: Handle; owner: string; identity: RuntimeIdentity } };
 
 export type Scope = { workspaceId: string; environmentId: string; sessionId: string; workId: string };
 export type Handle = { provider: string; runtimeId: string; ownershipName?: string };
@@ -44,6 +44,7 @@ export class RetainedLifecycleError extends Error {
 }
 function fail(code: string): never { throw new RetainedLifecycleError(code); }
 const digest = (value: unknown) => 'sha256:' + createHash('sha256').update(JSON.stringify(value)).digest('hex');
+export const retiredFingerprint = 'sha256:' + createHash('sha256').update('runtime-retired').digest('hex');
 
 export class RetainedSessionLifecycle<R extends RetainedRuntime> {
   readonly scope: Scope;
@@ -142,7 +143,12 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
     return manifest.identity ? stableDigest(manifest.identity) !== stableDigest(this.options.identity)
       : manifest.fingerprint !== this.options.fingerprint;
   }
-  private async publish(state: 'allocating' | 'aborted' | 'retained' | 'archived'): Promise<void> {
+  private async publishRetiring(manifest: Manifest): Promise<void> {
+    this.handle = manifest.handle;
+    this.manifest = manifest.identity ? { ...manifest, identity: { ...manifest.identity, image: retiredFingerprint } } : null;
+    await this.publish('retained', retiredFingerprint);
+  }
+  private async publish(state: 'allocating' | 'aborted' | 'retained' | 'archived', fingerprint = this.options.fingerprint): Promise<void> {
     if (this.manifest?.identity) {
       const manifest = { ...this.manifest, handle: this.handle!, state, archived: state === 'archived',
         ...(state === 'archived' ? { retired: [], upgrade: undefined } : {}) };
@@ -159,11 +165,11 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
     const fence = await this.current();
     const handle = this.handle!;
     const identity = { scope: this.scope, provider: handle.provider, runtimeId: handle.runtimeId,
-      fingerprint: this.options.fingerprint, state };
+      fingerprint, state };
     const result = await this.options.fences.publish({ fence,
       workspaceCandidate: { id: `retained-${handle.runtimeId}`, contentHash: digest(identity),
         metadata: { schema: 1, scope: JSON.stringify(this.scope), provider: handle.provider,
-          runtimeId: handle.runtimeId, fingerprint: this.options.fingerprint, state } }, outputCandidate: null });
+          runtimeId: handle.runtimeId, fingerprint, state } }, outputCandidate: null });
     if (result.type === 'lost') { this.lost = true; fail('retained_fence_lost'); }
   }
   async begin(assertExecutionCurrent: () => Promise<void>, signal: AbortSignal): Promise<void> {
@@ -193,6 +199,7 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
         }
         for (const handle of stale) {
           signal.throwIfAborted(); await assertExecutionCurrent();
+          if (manifest?.state === 'retained' && handle === stale[0]) await this.publishRetiring(manifest);
           await this.options.provider.reap(handle, this.scope, await this.current(), signal);
         }
         if (manifest && stale.length) {
@@ -274,7 +281,6 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       throw error;
     }
   }
-  isStopped(): boolean { return this.phase === 'stopped'; }
   takeRuntimeReplaced(): boolean {
     const replaced = this.runtimeReplaced;
     this.runtimeReplaced = false;
@@ -322,6 +328,34 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       this.runtime = null; this.handle = null; this.phase = 'idle';
       await this.release('lease_lost', false);
     }
+  }
+  /**
+   * Removes a stopped runtime this session can only replace. Before the removal the publication gets this controller's
+   * fingerprint in place of its image, so an interrupted removal is finished by the next turn under any image instead of
+   * resuming a runtime that may be gone. The aborted publication carries this controller's
+   * fingerprint and no image, so whichever image runs next allocates a fresh runtime and reminds the agent.
+   */
+  async retire(replaceable: (manifest: Manifest) => boolean, signal: AbortSignal): Promise<boolean> {
+    if (this.phase !== 'idle') fail('retained_already_active');
+    this.phase = 'starting';
+    try {
+      const acquired = await this.options.fences.acquire({ scope: this.scope, ownerId: this.ownerId, ttlMs: this.options.leaseTtlMs });
+      if (acquired.type !== 'acquired') return false;
+      this.fence = acquired.fence; this.lost = false; this.startHeartbeat();
+      const manifest = acquired.publication ? this.decode(acquired.publication.workspaceCandidate) : null;
+      const retire = manifest?.state === 'retained' && replaceable(manifest);
+      if (retire) {
+        await this.publishRetiring(manifest);
+        for (const handle of [...manifest.retired ?? [], manifest.handle]) {
+          await this.options.provider.reap(handle, this.scope, await this.current(), signal);
+        }
+        this.manifest = null;
+        await this.publish('aborted');
+      }
+      await this.release('completed');
+      return retire;
+    } catch (error) { await this.release(this.lost ? 'lease_lost' : 'failed'); throw error; }
+    finally { this.phase = 'idle'; this.handle = null; this.manifest = null; }
   }
   async archive(assertArchiveAuthorized: () => Promise<void>, signal: AbortSignal): Promise<void> {
     if (this.phase !== 'idle') fail('retained_archive_while_active');

@@ -301,6 +301,40 @@ describe("NodeSessionExecutionWorker", () => {
     })).resolves.toMatchObject({ state: "running" });
   });
 
+  it("runs a turn again after the process outlived its own lease", async () => {
+    runtime.run = async (input) => {
+      runs.push(structuredClone(input));
+      if (runs.length === 1) now = new Date(now.getTime() + 60_000);
+    };
+    const executor = worker("node_01", { maxConcurrent: 1 });
+    await executor.sessionEventsAccepted(accepted("event_01"));
+    await executor.waitForIdle();
+
+    expect(runs.map((run) => run.fence.generation)).toEqual([1, 2]);
+    expect(cancellations).toEqual(["lease_lost"]);
+    await expect(coordinator.find({
+      workspaceId: "workspace_01",
+      executionId: "event_01",
+    })).resolves.toMatchObject({ state: "completed", attemptCount: 2 });
+  });
+
+  it("does not claim a lapsed turn while its own attempt is still running", async () => {
+    let release: (() => void) | undefined;
+    const running = new Promise<void>((resolve) => { release = resolve; });
+    runtime.run = async () => { await running; };
+    const executor = worker();
+    await executor.sessionEventsAccepted(accepted("event_01"));
+    now = new Date(now.getTime() + 60_000);
+    await executor.poll();
+
+    await expect(coordinator.find({
+      workspaceId: "workspace_01",
+      executionId: "event_01",
+    })).resolves.toMatchObject({ state: "running", attemptCount: 1 });
+    release?.();
+    await executor.waitForIdle();
+  });
+
   it("keeps a healthy turn when renew fails transiently", async () => {
     let release: (() => void) | undefined;
     const running = new Promise<void>((resolve) => { release = resolve; });

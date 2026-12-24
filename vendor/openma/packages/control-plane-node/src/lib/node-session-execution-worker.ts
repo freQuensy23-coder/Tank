@@ -219,6 +219,7 @@ export class NodeSessionExecutionWorker implements SessionEventDispatchPort {
       const claimed = await this.dependencies.coordinator.claim({
         ownerId: this.dependencies.ownerId,
         attemptId: this.dependencies.ids.nextAttemptId(),
+        excludeAttemptIds: [...this.#active.values()].map((active) => active.fence.attemptId),
         claimedAt,
         leaseTtlMs: this.#leaseTtlMs,
       });
@@ -343,7 +344,7 @@ export class NodeSessionExecutionWorker implements SessionEventDispatchPort {
     }
     catch (error) {
       // The settle transaction rolled back. Leave the row running so the
-      // lease can expire and another replica can recover it. Do not crash.
+      // lease can expire and a later claim can recover it. Do not crash.
       this.#reportError(error);
     }
   }

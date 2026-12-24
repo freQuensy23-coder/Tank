@@ -216,7 +216,7 @@ export class DefaultNodeManagedSessionRunner
     private readonly dependencies: DefaultNodeManagedSessionRunnerDependencies,
   ) { }
 
-  /** `lease_lost` means another owner will reclaim and re-run this execution:
+  /** `lease_lost` means a later claim will take over and re-run this execution:
    * the stale attempt must not tell the client its turn failed. */
   cancel(input: { workspaceId: string; sessionId: string; reason?: string }): void {
     this.abortControllers.get(input)?.abort(input.reason ?? "cancelled");

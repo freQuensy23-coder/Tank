@@ -74,6 +74,8 @@ export interface ClaimSessionExecution {
   laneId?: string;
   ownerId: string;
   attemptId: string;
+  /** Only attempts still executing locally; a stopped attempt may be reclaimed. */
+  excludeAttemptIds?: readonly string[];
   claimedAt: string;
   leaseTtlMs: number;
 }

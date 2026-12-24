@@ -75,6 +75,7 @@ import { ensureRuntimeResourceFenceSchema, SqlRuntimeResourceFencePort, SqlRunti
 import * as retainedBoxLiteProvider from "@open-managed-agents/managed-runtime-boxlite";
 import { verifyReplayEvidence } from "@open-managed-agents/sandbox-adapter-litebox";
 import { validateReplayAttachment } from "../lib/tank-retained/replay-attachment.js";
+import { removeUnusedImages } from "../lib/tank-retained/image-cleanup.js";
 import { NodeRetainedLifecycle, type AttachableSandbox } from "../lib/tank-retained/node-lifecycle.js";
 import { join } from "node:path";
 import { nanoid } from "nanoid";
@@ -353,10 +354,11 @@ export async function createManagedNodeRuntime(foundation: NodeFoundation, compo
       : item !== null && typeof item === "object" ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)).map(([name, child]) => [name, normalize(child)])) : item;
     return "sha256:" + createHash("sha256").update(JSON.stringify(normalize(value))).digest("hex");
   };
+  const retainedClient = retainedSdk.JsBoxlite.withDefaultConfig();
   const retainedImageIdentities = new Map<string, Promise<string>>();
   const retainedLifecycle = new NodeRetainedLifecycle({
     fences: new SqlRuntimeResourceFencePort(sql), orphans: new SqlRuntimeOrphanPort(sql), providerModule: retainedBoxLiteProvider,
-    client: retainedSdk.JsBoxlite.withDefaultConfig(), ownerId: config.execution.ownerId, leaseTtlMs: 30000,
+    client: retainedClient, ownerId: config.execution.ownerId, leaseTtlMs: 30000,
     assertExecutionCurrent: async (candidate) => {
       if (!candidate || !await isManagedSessionExecutionFenceActive(candidate as Parameters<typeof isManagedSessionExecutionFenceActive>[0]))
         throw new Error("Retained Session execution fence lost");
@@ -423,6 +425,18 @@ export async function createManagedNodeRuntime(foundation: NodeFoundation, compo
     },
   });
   await retainedLifecycle.reconcileOrphans();
+  const sandboxHome = process.env.BOXLITE_HOME, sandboxRootfs = process.env.SANDBOX_ROOTFS_PATH;
+  if (sandboxHome && sandboxRootfs) {
+    const failed = (error: unknown) => logger.warn({ err: error, op: "main-node.sandbox_images.cleanup_failed" }, "unused sandbox images kept");
+    try {
+      const removed = await removeUnusedImages({
+        home: sandboxHome, rootfsPath: sandboxRootfs, sql, lifecycle: retainedLifecycle, failed,
+        client: retainedClient as Parameters<typeof removeUnusedImages>[0]["client"],
+        executableImage: () => executableImageIdentity(sandboxRootfs),
+      });
+      logger.info({ ...removed, op: "main-node.sandbox_images.cleanup" }, "unused sandbox images removed");
+    } catch (error) { failed(error); }
+  }
   const managedRuntimeRunner = new DefaultNodeManagedSessionRunner({
     retainedLifecycle: {
       bind: input => {
