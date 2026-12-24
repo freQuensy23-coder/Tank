@@ -5,6 +5,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
@@ -26,11 +27,11 @@ WHERE event_id = @absorbed AND kind = 'METRIC' AND status = 'ARMED'`
 
 	mergeWatches = `UPDATE tank.watches SET event_id = @survivor WHERE event_id = @absorbed AND kind <> 'METRIC'`
 
-	mergeMilestones = `UPDATE tank.watches o SET status = 'CANCELLED'
-WHERE o.event_id = @survivor AND o.kind = 'MILESTONE' AND o.status IN ('ARMED', 'FIRED')
-	AND EXISTS (SELECT 1 FROM tank.watches n
-		WHERE n.event_id = o.event_id AND n.kind = 'MILESTONE' AND n.text = o.text AND n.status IN ('ARMED', 'FIRED')
-			AND (n.created_at, n.watch_id COLLATE "C") > (o.created_at, o.watch_id COLLATE "C"))`
+	mergeMilestones = `SELECT watch_id, text FROM tank.watches
+WHERE event_id = @survivor AND kind = 'MILESTONE' AND status IN ('ARMED', 'FIRED')
+ORDER BY created_at DESC, watch_id COLLATE "C" DESC`
+
+	mergeRepeated = `UPDATE tank.watches SET status = 'CANCELLED' WHERE watch_id = ANY(@repeated::text[])`
 
 	mergeAbsorbed = `UPDATE tank.events SET lifecycle = 'MERGED', merged_into = @survivor WHERE event_id = @absorbed`
 )
@@ -60,10 +61,28 @@ func Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID string) (mov
 	if movedReadings, err = store.Collect[string](ctx, tx, mergeReadings, args); err != nil {
 		return nil, err
 	}
-	for _, step := range []string{mergeTimes, mergeConditions, mergeWatches, mergeMilestones, mergeAbsorbed} {
+	for _, step := range []string{mergeTimes, mergeConditions, mergeWatches, mergeAbsorbed} {
 		if _, err = store.Affected(ctx, tx, step, args); err != nil {
 			return nil, err
 		}
 	}
-	return movedReadings, nil
+	return movedReadings, cancelRepeated(ctx, tx, args)
+}
+
+func cancelRepeated(ctx context.Context, tx store.Tx, args pgx.NamedArgs) error {
+	type milestone struct{ WatchID, Text string }
+	live, err := store.Collect[milestone](ctx, tx, mergeMilestones, args)
+	if err != nil {
+		return err
+	}
+	repeated, named := []string{}, map[string]bool{}
+	for _, one := range live {
+		name := pytext.CaseFold(pytext.CollapseSpace(one.Text))
+		if named[name] {
+			repeated = append(repeated, one.WatchID)
+		}
+		named[name] = true
+	}
+	_, err = store.Affected(ctx, tx, mergeRepeated, pgx.NamedArgs{"repeated": repeated})
+	return err
 }

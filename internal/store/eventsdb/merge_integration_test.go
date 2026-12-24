@@ -86,9 +86,9 @@ func TestMergeOfTwoMilestonesOfOneMomentKeepsOne(t *testing.T) {
 	t.Parallel()
 	s := testkit.Postgres(t)
 	addEvents(t, s, "EVT-1", "EVT-2")
-	fired := dated(rows.WatchMilestone, "CND-b", "EVT-1", "VOTE_END", at)
+	fired := dated(rows.WatchMilestone, "CND-b", "EVT-1", " VOTE_END ", at)
 	fired.Status, fired.FiredAt = rows.WatchFired, ptr(at)
-	addWatches(t, s, fired, dated(rows.WatchMilestone, "CND-C", "EVT-2", "VOTE_END", at))
+	addWatches(t, s, fired, dated(rows.WatchMilestone, "CND-C", "EVT-2", "Vote_end", at))
 	mergeInto(t, s, "EVT-1", "EVT-2")
 	expect(t, "milestones", text(t, s, `SELECT watch_id || ' ' || status FROM tank.watches ORDER BY watch_id COLLATE "C"`), "CND-C CANCELLED, CND-b FIRED")
 }
