@@ -10,6 +10,7 @@ import sys
 import tarfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
 
@@ -254,16 +255,12 @@ class Rehearsal:
         following = self.tree(
             self.new_commit, "next", {"internal/store/migrations/0002_rehearsal.sql": MIGRATION}
         )
-        builds = [
-            threading.Thread(target=self.build, args=pair)
-            for pair in ((python, PYTHON), (go, GO), (following, NEXT))
-        ]
-        for one in builds:
-            one.start()
-        for one in builds:
-            one.join()
-        for sha in (PYTHON, GO, NEXT):
-            self.docker("image", "inspect", f"{self.store}/tank-clickhouse:{sha}")
+        with ThreadPoolExecutor() as pool:
+            builds = [
+                pool.submit(self.build, *pair) for pair in ((python, PYTHON), (go, GO), (following, NEXT))
+            ]
+            for one in builds:
+                one.result()
         self.docker("tag", f"{self.store}/tank:{PYTHON}", f"{self.store}/world")
         self.docker("tag", f"{self.store}/tank:{PYTHON}", f"{self.store}/tank-openma:{PYTHON}")
         for sha in (GO, NEXT):
