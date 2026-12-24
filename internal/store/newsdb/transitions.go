@@ -78,6 +78,13 @@ func Finish(ctx context.Context, tx store.Tx, itemID string, to rows.ItemStatus,
 		pgx.NamedArgs{"id": itemID, "to": string(to), "outcome": store.CleanText(outcome)})
 }
 
+func Accept(ctx context.Context, tx store.Tx, itemID string) error {
+	_, err := store.Affected(ctx, tx, `UPDATE tank.items SET status = 'DONE', outcome = NULL WHERE item_id = @id
+			AND (status IN ('WITH_AGENT', 'FAILED') OR status = 'DONE' AND starts_with(outcome, @rejected))`,
+		pgx.NamedArgs{"id": itemID, "rejected": OutcomeNoEventPrefix})
+	return err
+}
+
 func Reject(ctx context.Context, tx store.Tx, itemID, outcome string) error {
 	finished, err := Finish(ctx, tx, itemID, rows.ItemDone, outcome)
 	if err != nil || finished {

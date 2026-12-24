@@ -6,8 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -24,9 +22,6 @@ const (
 	voteSource      = "S24"
 	voteEnds        = "Snapshot vote ends"
 	undeclared      = "CALLER_DID_NOT_DECLARE_DUE_PRECISION"
-
-	clearRejection = `UPDATE tank.items SET outcome = NULL
-WHERE item_id = @id AND status = 'DONE' AND starts_with(outcome, @prefix)`
 )
 
 func extractionFields() []string {
@@ -76,7 +71,7 @@ func (s *Set) recordEvent(
 	if err := s.Sessions.BindEvent(ctx, tx, call.SessionID, eventID); err != nil {
 		return nil, err
 	}
-	if err := finishItem(ctx, tx, item.ItemID); err != nil {
+	if err := newsdb.Accept(ctx, tx, item.ItemID); err != nil {
 		return nil, err
 	}
 	if found.milestone != nil {
@@ -210,13 +205,4 @@ func itemOf(ctx context.Context, q store.Querier, itemID string) (rows.Item, err
 		return rows.Item{}, fault.Value("Missing ingest.source_items: %s", itemID)
 	}
 	return *item, nil
-}
-
-func finishItem(ctx context.Context, tx store.Tx, itemID string) error {
-	if _, err := newsdb.Finish(ctx, tx, itemID, rows.ItemDone, ""); err != nil {
-		return err
-	}
-	_, err := store.Affected(ctx, tx, clearRejection,
-		pgx.NamedArgs{"id": itemID, "prefix": newsdb.OutcomeNoEventPrefix})
-	return err
 }

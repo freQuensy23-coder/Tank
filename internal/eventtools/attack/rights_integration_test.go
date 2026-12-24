@@ -123,3 +123,12 @@ func TestADisarmDuringTheFiringEndsInOneState(t *testing.T) {
 		}
 	}
 }
+
+func TestNewsThatTheAgentLeftUnfinishedIsDoneOnceItIsRecorded(t *testing.T) {
+	w := newWorld(t)
+	item := w.item(50, "SES-1")
+	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'AGENT_INCOMPLETE' WHERE item_id = $1`, item)
+	raw := strings.Replace(observation("CORROBORATION"), "{", `{"item_id": "`+item+`", `, 1)
+	same(t, w.dispatch(w.call("SES-1", "add_observation", raw)).Status, rows.ToolOK)
+	same(t, w.list(`SELECT concat(status, outcome) FROM tank.items WHERE item_id = $1`, item), "DONE")
+}

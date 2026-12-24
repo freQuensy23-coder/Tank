@@ -12,6 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 )
 
 const (
@@ -53,7 +54,7 @@ func (s *Set) addObservation(
 	if err := eventsdb.Save(ctx, tx, found.event); err != nil {
 		return nil, err
 	}
-	if err := finishItem(ctx, tx, item.ItemID); err != nil {
+	if err := newsdb.Accept(ctx, tx, item.ItemID); err != nil {
 		return nil, err
 	}
 	if found.reached != nil {
