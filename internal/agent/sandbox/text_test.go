@@ -226,6 +226,11 @@ func TestHostilePagesAreConvertedInTime(t *testing.T) {
 	if !strings.HasPrefix(got, rawNote+"<blockquote>") || calls > 501 {
 		t.Errorf("got %.200q after %d calls", got, calls)
 	}
+	calls = 0
+	slow := strings.Repeat("a</x>", 1<<17)
+	if got, finished := markdown(slow, func() bool { calls++; return calls > 5 }); got != slow || finished || calls != 6 {
+		t.Errorf("a page stopped while it is read gave %.200q, finished %t after %d calls", got, finished, calls)
+	}
 	wide, _ := markdown("<table><tr><td>a<td>b<tr><td>c</table>", never)
 	if wide != "| a | b |\n| --- | --- |\n| c |  |" {
 		t.Errorf("got %q", wide)

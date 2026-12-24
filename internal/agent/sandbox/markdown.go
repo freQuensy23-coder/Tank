@@ -1,6 +1,7 @@
 package sandbox
 
 import (
+	"io"
 	"regexp"
 	"strings"
 
@@ -36,10 +37,24 @@ type writer struct {
 	stopped bool
 }
 
+type stoppable struct {
+	io.Reader
+	stop    func() bool
+	stopped bool
+}
+
+func (s *stoppable) Read(p []byte) (int, error) {
+	if s.stopped = s.stopped || s.stop(); s.stopped {
+		return 0, io.ErrUnexpectedEOF
+	}
+	return s.Reader.Read(p)
+}
+
 func markdown(page string, stop func() bool) (text string, finished bool) {
-	root, err := html.Parse(strings.NewReader(page))
+	source := &stoppable{Reader: strings.NewReader(page), stop: stop}
+	root, err := html.Parse(source)
 	if err != nil {
-		return page, true
+		return page, !source.stopped
 	}
 	w := &writer{stop: stop}
 	text = tidy(w.inside(root, 0))
