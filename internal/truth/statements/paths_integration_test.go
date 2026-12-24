@@ -5,6 +5,7 @@ package statements
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
@@ -126,5 +127,61 @@ func TestRestWinsWhenTwoPathsHaveOneTime(t *testing.T) {
 		if rows := series.Tickers; len(rows) != 1 || rows[0].VolumeNative == nil || rows[0].VolumeNative.Float64() != 20 {
 			t.Errorf("%v: %+v", order, rows)
 		}
+	}
+}
+
+func namesOf(calls []sent) []string {
+	names := make([]string, len(calls))
+	for i, call := range calls {
+		names[i] = call.statement
+	}
+	slices.Sort(names)
+	return names
+}
+
+func TestDispersionIsAskedOnlyOfTwoVenuesWithARate(t *testing.T) {
+	t.Parallel()
+	for priced, want := range map[int][]string{
+		1: {"funding", "liquidations"},
+		2: {"funding", "funding_confirmations", "funding_dispersion", "liquidations"},
+	} {
+		fake := &fakeMarket{answer: func(call sent) []any {
+			if call.statement != "funding" {
+				return nil
+			}
+			var rows []any
+			for i, id := range []string{perp, other} {
+				row := line{}
+				for name := range newDecoder[model.FundingVenue]("funding").fields {
+					row[name] = nil
+				}
+				row["window"], row["instrument_id"], row["samples"] = model.W1H, id, 0
+				if i < priced {
+					row["estimate_rate"], row["estimate_interval_h"], row["estimate_eq"], row["estimate_at"] = "0.0001", "8", 0.0001, ago(0)
+				}
+				rows = append(rows, row)
+			}
+			return rows
+		}}
+		q := request(t, model.AsOfAll(), perp, other)
+		if _, err := reader(t, fake).Funding(testkit.Context(t), q, FundingOptions{Windows: hour(), State: true}); err != nil {
+			t.Fatal(err)
+		}
+		if got := namesOf(fake.calls); !slices.Equal(got, want) {
+			t.Errorf("%d venues with a rate: sent %v, want %v", priced, got, want)
+		}
+	}
+}
+
+func TestATokenWithOnlyTheOtherMarketAsksNothing(t *testing.T) {
+	t.Parallel()
+	fake := &fakeMarket{answer: func(sent) []any { return nil }}
+	r, ctx := reader(t, fake), testkit.Context(t)
+	onlySpot, onlyPerp := request(t, model.AsOfAll(), spot), request(t, model.AsOfAll(), perp)
+	_, funding := r.Funding(ctx, onlySpot, FundingOptions{Windows: hour(), State: true})
+	_, oi := r.OI(ctx, onlySpot, OIOptions{Windows: hour(), History: true})
+	_, liquidity := r.Liquidity(ctx, onlyPerp, LiquidityOptions{Windows: hour(), State: true})
+	if funding != nil || oi != nil || liquidity != nil || len(fake.calls) != 0 {
+		t.Errorf("%v %v %v, sent %v", funding, oi, liquidity, namesOf(fake.calls))
 	}
 }
