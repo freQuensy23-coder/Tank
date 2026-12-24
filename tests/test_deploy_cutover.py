@@ -60,6 +60,9 @@ if words[0] == "compose":
             (host / "cutover.json").write_text('{"released_at": "now"}')
     elif " config --format" in text:
         print(json.dumps({"services": {words[-1]: {"image": "x:1"}}}))
+elif words[0] == "ps" and "status=exited" in text:
+    left = host / "stopped"
+    print(left.read_text() if left.exists() and "service=tank-capture" in text else "")
 elif words[0] == "ps":
     found = re.search(r"service=([a-z-]+)", text)
     if found and found[1] in running:
@@ -67,6 +70,8 @@ elif words[0] == "ps":
 elif words[0] == "inspect":
     print({True: "2026-01-01T00:00:00Z"}.get("StartedAt" in text, "healthy" if "Health" in text else "running"))
 elif words[0] in ("stop", "rm"):
+    if words[1:] == ["left-over"]:
+        note("rm left-over")
     for name in words[1:]:
         service = name.removeprefix("tank-").removesuffix("-1")
         if service in running and words[0] == "stop":
@@ -284,6 +289,14 @@ def test_the_next_release_migrates_before_capture_starts(host):
         "stop tank-capture",
         "new up tank",
     ]
+
+
+def test_a_stopped_capture_of_an_interrupted_deploy_goes_before_the_new_one_starts(host):
+    assert deploy(host, NEW)[0].returncode == 0
+    (host / "stopped").write_text("left-over\n")
+    result, calls = deploy(host, NEW)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "rm left-over" in calls and calls.index("rm left-over") < calls.index("new up tank-capture")
 
 
 def test_a_new_release_without_its_export_program_is_refused_before_any_change(host):

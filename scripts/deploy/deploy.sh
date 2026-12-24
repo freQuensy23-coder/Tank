@@ -221,7 +221,10 @@ capture_ready() {
 }
 
 roll_capture() {
-  local v=$1 old_cap new_cap ready handoff wait
+  local v=$1 stopped old_cap new_cap ready handoff wait
+  stopped=$(docker ps -aq --filter status=created --filter status=exited --filter status=dead \
+    --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=tank-capture) || return 1
+  if [ -n "$stopped" ]; then docker rm $stopped >/dev/null || return 1; fi
   old_cap=$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=tank-capture)
   echo "tank-capture standby next to ${old_cap:-none} $(date -u +%T)"
   compose "$v" up -d --no-deps --no-recreate --scale tank-capture=$(( $(echo "$old_cap" | grep -c .) + 1 )) tank-capture || return 1
