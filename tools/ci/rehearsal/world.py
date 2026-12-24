@@ -69,8 +69,13 @@ class World(BaseHTTPRequestHandler):
         self.send_header("Sec-WebSocket-Accept", accept.decode())
         self.end_headers()
         self.wfile.flush()
-        while self.connection.recv(65536):
-            pass
+        self.connection.settimeout(5)
+        while True:
+            try:
+                if not self.connection.recv(65536):
+                    break
+            except TimeoutError:
+                self.connection.sendall(b"\x81\x02{}")
         self.close_connection = True
 
     def telegram(self, body):

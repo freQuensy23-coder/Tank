@@ -23,6 +23,7 @@ RUN useradd --create-home --uid 1000 tank \
     && chown tank:tank /data /codex-auth
 COPY --from=build /out/tank /usr/local/bin/tank
 COPY config/ /app/config/
+RUN chmod -R a+rX /app/config
 WORKDIR /app
 ARG GIT_SHA
 ENV TANK_BUILD_SHA=${GIT_SHA} \

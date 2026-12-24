@@ -4,11 +4,11 @@ x-world: &world
   image: ${STORE:?}/world
   init: true
   restart: unless-stopped
-  volumes: ['${WORLD:?}:/world', '${REHEARSAL:?}/world.py:/world.py:ro']
+  volumes: ['${WORLD:?}:/world']
 services:
   world:
     <<: *world
-    command: [python, /world.py]
+    command: [python, /world/world.py]
     networks:
       tank-net:
         aliases: &hosts
@@ -30,7 +30,7 @@ services:
     volumes: ['${WORLD:?}/ca.pem:/world/ca.pem:ro']
   openma:
     <<: *world
-    command: [python, /world.py, openma]
+    command: [python, /world/world.py, openma]
     healthcheck:
       test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8787/health")']
       interval: 2s

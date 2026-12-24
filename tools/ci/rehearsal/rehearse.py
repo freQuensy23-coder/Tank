@@ -127,6 +127,7 @@ class Rehearsal:
             archive.extractall(folder, filter="data")
         for path, content in (extra or {}).items():
             (folder / path).write_text(content)
+        self.run("chmod", "-R", "u+rwX,go+rX", folder)
         return folder
 
     def build(self, folder, sha):
@@ -158,6 +159,7 @@ class Rehearsal:
                 shutil.copyfile(source, target)
         if go:
             (stack / "deploy/cutover-chats").write_text("mock=-2001\nmock-alerts=-2002\n")
+        self.run("chmod", "-R", "u+rwX,go+rX", self.host)
 
     def certificates(self):
         self.world.mkdir(parents=True)
@@ -165,13 +167,15 @@ class Rehearsal:
         names = re.findall(r"^\s+- ([a-z0-9.-]+\.[a-z]+)$", (HERE / "override-go.yaml").read_text(), re.M)
         ssl = ("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2")
         self.run(
-            *ssl, "-subj", "/CN=rehearsal", "-keyout", self.world / "ca.key", "-out", self.world / "ca.pem"
-        )
+            *ssl, "-subj", "/CN=rehearsal", "-addext", "keyUsage=critical,keyCertSign,cRLSign",
+            "-keyout", self.world / "ca.key", "-out", self.world / "ca.pem",
+        )  # fmt: skip
         self.run(
             *ssl, "-subj", "/CN=world", "-CA", self.world / "ca.pem", "-CAkey", self.world / "ca.key", "-addext",
             "subjectAltName=" + ",".join("DNS:" + name for name in names), "-addext", "basicConstraints=critical,CA:FALSE",
             "-keyout", self.world / "server.key", "-out", self.world / "server.pem",
         )  # fmt: skip
+        shutil.copyfile(HERE / "world.py", self.world / "world.py")
         for file in self.world.iterdir():
             file.chmod(0o644)
 
@@ -249,12 +253,13 @@ class Rehearsal:
 
     def deploy(self, sha, limit=240, expect=0):
         began = time.monotonic()
-        result = self.run(
-            "bash", self.host / "deploy.sh", sha, check=False, cwd=self.host, env=self.environment(sha, LIMIT=str(limit))
-        )  # fmt: skip
-        output = result.stdout + result.stderr
         name = f"{len(self.steps):02d}-{sha[0]}.log"
-        (self.work / name).write_text(output)
+        with (self.work / name).open("w") as log:
+            result = subprocess.run(
+                ["bash", str(self.host / "deploy.sh"), sha], cwd=self.host, stdout=log, stderr=subprocess.STDOUT,
+                env=self.environment(sha, LIMIT=str(limit)),
+            )  # fmt: skip
+        output = (self.work / name).read_text()
         self.steps.append(name)
         self.say(f"deploy {sha[0]} ended with {result.returncode} after {time.monotonic() - began:.0f} s, see {name}")
         if result.returncode != expect:
@@ -370,7 +375,9 @@ def scenario(r):
     r.prepare()
     r.feeding.set()
     threading.Thread(target=r.feed, daemon=True).start()
-    r.compose(PYTHON, "up", "-d", "--wait", "world", "postgres")
+    r.compose(PYTHON, "pull")
+    r.compose(PYTHON, "up", "-d", "--wait", "world", "postgres", "clickhouse")
+    r.compose(PYTHON, "run", "--rm", "--no-deps", "-T", "tank", "tank", "db", "migrate")
     r.sign_in(PYTHON)
     r.say("install the Python release")
     r.deploy(PYTHON)
