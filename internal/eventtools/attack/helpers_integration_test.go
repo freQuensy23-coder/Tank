@@ -123,6 +123,8 @@ type world struct {
 	gen   *config.Generation
 	tools *eventtools.Dispatcher
 	cards *opscard.Cards
+	box   *outbox.Outbox
+	work  *session.Service
 
 	mu    sync.Mutex
 	calls int
@@ -146,12 +148,14 @@ func newWorld(t *testing.T) *world {
 	must(t, err)
 	box, err := outbox.New(outbox.Deps{Store: w.base.Store, Clock: now})
 	must(t, err)
+	w.box = box
 	sheets, err := tokensheet.New(tokensheet.Deps{Store: w.base.Store, Gen: w.gen, Clock: now, Outbox: box, OpsChat: opsChat})
 	must(t, err)
 	sessions, err := session.New(session.Deps{
 		Store: w.base.Store, Gen: w.gen, Clock: now, IDs: w.ids, OpsCards: w.cards, Prompts: prompts{}, TokenSheets: sheets,
 	})
 	must(t, err)
+	w.work = sessions
 	engine, err := decision.New(decision.Deps{Generation: w.gen, IDs: w.ids})
 	must(t, err)
 	reads, err := read.New(read.Deps{Gen: w.gen, Clock: now, Identity: names, Market: market{}})
