@@ -91,6 +91,56 @@ func TestFilterAndRouterGiveUpAfterThirtyFailures(t *testing.T) {
 	}
 }
 
+func TestAnswersOfAnExpiredItemAreForgotten(t *testing.T) {
+	w := newWorld(t)
+	w.event("a", "aave", time.Hour)
+	w.event("b", "aave", time.Hour)
+	w.item("i", "S30", "Aave")
+	w.exec(`UPDATE tank.items SET attempts = 28 WHERE item_id = 'i'`)
+	w.onScore(func(ctx context.Context, _, text string) (float64, contracts.Usage, error) {
+		if text == "b" {
+			return outage(ctx, "", "")
+		}
+		return 0.9, contracts.Usage{TokensIn: 1}, nil
+	})
+	w.settle()
+	same(t, w.state("i"), "NEW HTTPStatusError - - 29")
+	same(t, fmt.Sprint(len(w.p.router.answers)), "1")
+	w.env.Clock.Advance(15 * time.Minute)
+	w.settle()
+	same(t, w.state("i"), "EXPIRED HTTPStatusError - - 30")
+	same(t, fmt.Sprint(len(w.p.router.answers)), "0")
+}
+
+func TestFilterDecisionIsOneTransactionAndLosesToASettledItem(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"i": 0.1})
+	w.item("i", "S30", "i", unscored)
+	w.cards.refuse(errors.New("private text"))
+	filter{w.p}.Do(w.ctx(), w.get("i"))
+	same(t, w.state("i"), "NEW - - - 0")
+	same(t, w.paid("i"), "0 0 0")
+	w.cards.refuse(nil)
+	w.onScore(func(context.Context, string, string) (float64, contracts.Usage, error) {
+		w.exec(`UPDATE tank.items SET status = 'EXPIRED', outcome = 'x' WHERE item_id = 'i'`)
+		return 0.1, contracts.Usage{}, nil
+	})
+	filter{w.p}.Do(w.ctx(), w.get("i"))
+	same(t, w.state("i"), "EXPIRED x - - 0")
+}
+
+func TestPort_routing_requires_calibration_only_with_candidates(t *testing.T) {
+	w := newWorld(t)
+	w.thresholds("routing_cutoff: null")
+	w.event("a", "aave", time.Hour)
+	w.item("related", "S30", "Aave")
+	w.item("unrelated", "S30", "x")
+	w.settle()
+	same(t, w.state("related"), "NEW ConfigurationError - - 1")
+	same(t, w.state("unrelated"), "WITH_AGENT - NEW_SESSION - 0")
+	same(t, w.model.take(), "")
+}
+
 func TestPort_filter_requires_calibration(t *testing.T) {
 	w := newWorld(t)
 	w.thresholds("filter_cutoff: null")

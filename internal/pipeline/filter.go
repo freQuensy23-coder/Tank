@@ -66,5 +66,6 @@ func (f filter) Later(ctx context.Context, item rows.Item, at time.Time) error {
 }
 
 func (f filter) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {
-	return f.fail(ctx, item, class, newsdb.StageFilter, after)
+	_, err := f.fail(ctx, item, class, newsdb.StageFilter, after)
+	return err
 }

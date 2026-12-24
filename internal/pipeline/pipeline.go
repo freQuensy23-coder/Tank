@@ -136,12 +136,14 @@ func (p *Pipeline) cutoff(name string) (float64, error) {
 	return value, nil
 }
 
-func (p *Pipeline) fail(ctx context.Context, item rows.Item, class string, stage newsdb.Stage, after time.Duration) error {
-	return p.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		status, err := newsdb.Fail(ctx, tx, item.ItemID, class, stage, after, p.Clock.Now())
+func (p *Pipeline) fail(ctx context.Context, item rows.Item, class string, stage newsdb.Stage, after time.Duration) (rows.ItemStatus, error) {
+	var status rows.ItemStatus
+	err := p.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) (err error) {
+		status, err = newsdb.Fail(ctx, tx, item.ItemID, class, stage, after, p.Clock.Now())
 		if err != nil || status == "" {
 			return err
 		}
 		return p.OpsCards.Items(ctx, tx, item.ItemID)
 	})
+	return status, err
 }

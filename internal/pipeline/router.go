@@ -229,5 +229,9 @@ func (r *router) Later(ctx context.Context, item rows.Item, at time.Time) error 
 }
 
 func (r *router) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {
-	return r.fail(ctx, item, class, newsdb.StageRoute, after)
+	status, err := r.fail(ctx, item, class, newsdb.StageRoute, after)
+	if err == nil && status != rows.ItemNew {
+		r.forget(item.ItemID)
+	}
+	return err
 }
