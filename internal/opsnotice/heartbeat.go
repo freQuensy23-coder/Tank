@@ -125,9 +125,7 @@ func (n *Notices) diskLabel() string {
 
 func (n *Notices) cleanupProblems(ctx context.Context, now time.Time) []string {
 	var problems []string
-	overdue, _, err := store.One[bool](ctx, n.store, overdueSQL, pgx.NamedArgs{
-		"old": now.AddDate(0, 0, -keepDays-lateDays), "week": now.AddDate(0, 0, -keepSupplyDays-lateDays),
-	})
+	overdue, err := n.overdue(ctx, now)
 	switch {
 	case err != nil:
 		n.log.Error("The age of the kept rows could not be read", "error", fault.KindOf(err))
@@ -147,6 +145,15 @@ func (n *Notices) cleanupProblems(ctx context.Context, now time.Time) []string {
 		problems = append(problems, "ClickHouse deletion stopped, list of kept days last refreshed: "+refreshed)
 	}
 	return problems
+}
+
+func (n *Notices) overdue(ctx context.Context, now time.Time) (bool, error) {
+	ctx, cancel := context.WithTimeout(ctx, n.checkTimeout)
+	defer cancel()
+	found, _, err := store.One[bool](ctx, n.store, overdueSQL, pgx.NamedArgs{
+		"old": now.AddDate(0, 0, -keepDays-lateDays), "week": now.AddDate(0, 0, -keepSupplyDays-lateDays),
+	})
+	return found, err
 }
 
 func (n *Notices) keptDays(ctx context.Context) (fresh bool, refreshed string, err error) {

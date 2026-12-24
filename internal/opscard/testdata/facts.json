@@ -1173,6 +1173,49 @@
   "LastSent": null,
   "Refusal": null
  },
+ "last_reminder_is_being_answered": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 20
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
  "later_item_added": {
   "ItemID": "I",
   "SourceID": "S16",
@@ -1291,6 +1334,27 @@
    "ChatID": -100456,
    "MessageID": 42
   },
+  "Refusal": null
+ },
+ "long_emoji_text": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "**A \u003cb\u003etitle\u003c/b\u003e \u0026 text**",
+  "Body": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
   "Refusal": null
  },
  "long_statement": {
@@ -1904,6 +1968,70 @@
   "LastSent": null,
   "Refusal": null
  },
+ "progress_after_assessment_exhausted": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 20,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 20
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "",
+   "AssessedAt": "0001-01-01T00:00:00Z",
+   "ClassReasons": null,
+   "Mapped": false,
+   "MappedAt": "0001-01-01T00:00:00Z",
+   "AnalysisSet": null,
+   "TruthTokens": null,
+   "DecidedTokens": null,
+   "AnalysedAt": "0001-01-01T00:00:00Z"
+  },
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "proposal_with_markdown": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "[ARFC] Onboard mWIN to Aave Horizon",
+  "Body": "**Title:** [ARFC] Onboard mWIN to Aave Horizon **Author:** AaveLabs **Date:** 2026-10-22 ## Summary This proposal adds mWIN as collateral in Aave Horizon. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. Motivation and source text. ",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
  "queued_for_agent": {
   "ItemID": "I",
   "SourceID": "S16",
@@ -2014,6 +2142,66 @@
    "ChatID": -100456,
    "MessageID": 42
   },
+  "Refusal": null
+ },
+ "reassessed_while_the_card_waits": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:07:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 1,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": null,
   "Refusal": null
  },
  "received_direct": {
@@ -2684,6 +2872,55 @@
   "LastSent": null,
   "Refusal": null
  },
+ "unfiltered_item_compared_with_events": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "NEW",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": null,
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
+ "unfiltered_item_given_to_the_agent": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "WITH_AGENT",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": null,
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": true,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": null,
+  "Card": null,
+  "LastSent": null,
+  "Refusal": null
+ },
  "update_failed_after_sent_card": {
   "ItemID": "I",
   "SourceID": "S16",
@@ -2812,6 +3049,69 @@
    "Reason": "NO_MATERIAL_CHANGE",
    "At": "2026-12-20T10:09:00Z"
   }
+ },
+ "update_waits_after_sent_card": {
+  "ItemID": "I",
+  "SourceID": "S16",
+  "SourceName": "",
+  "Title": "Robinhood chooses DIFC",
+  "Body": "Body text.",
+  "URL": "https://robinhood.com/a",
+  "Quoted": null,
+  "Status": "DONE",
+  "Outcome": "",
+  "Fetched": true,
+  "Relevance": 1,
+  "Bypassed": true,
+  "ObservedAt": "2026-12-20T10:00:00Z",
+  "Reading": {
+   "At": "2026-12-20T10:01:00Z",
+   "Corroborates": false
+  },
+  "Session": {
+   "Reason": "",
+   "Reminders": 0,
+   "Working": false,
+   "Accepted": true,
+   "ResultReminder": 0,
+   "AssessmentReminder": 0
+  },
+  "Event": {
+   "EventID": "E",
+   "Statement": "Robinhood получила разрешение DFSA.",
+   "Class": "MAJOR",
+   "AssessedAt": "2026-12-20T10:02:00Z",
+   "ClassReasons": [],
+   "Mapped": true,
+   "MappedAt": "2026-12-20T10:03:00Z",
+   "AnalysisSet": [
+    "world:WLD"
+   ],
+   "TruthTokens": [
+    "world:WLD"
+   ],
+   "DecidedTokens": [
+    "world:WLD"
+   ],
+   "AnalysedAt": "2026-12-20T10:05:00Z"
+  },
+  "Card": {
+   "Version": 2,
+   "At": "2026-12-20T10:06:00Z",
+   "Status": "PENDING",
+   "Attempts": 0,
+   "Due": "2026-12-20T10:06:00Z",
+   "Error": "",
+   "Sent": {
+    "ChatID": -100456,
+    "MessageID": 0
+   }
+  },
+  "LastSent": {
+   "ChatID": -100456,
+   "MessageID": 41
+  },
+  "Refusal": null
  },
  "url_with_password": {
   "ItemID": "I",

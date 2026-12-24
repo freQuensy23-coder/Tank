@@ -54,7 +54,6 @@ func newNotices(t *testing.T, d Deps) *Notices {
 	if d.Gen == nil {
 		d.Gen = generation(t, nil, "")
 	}
-	d.Clock = testkit.Clock()
 	n, err := New(d)
 	if err != nil {
 		t.Fatal(err)
@@ -177,7 +176,7 @@ func TestSettingsOfTheAlarms(t *testing.T) {
 	if n = newNotices(t, Deps{Gen: generation(t, nil, "filter_cutoff: 0.5\n")}); n.stallLabel != "15" || n.hour != 8 {
 		t.Errorf("got %+v", n)
 	}
-	_, err := New(Deps{Gen: generation(t, nil, "heartbeat_utc: morning\n"), Clock: testkit.Clock()})
+	_, err := New(Deps{Gen: generation(t, nil, "heartbeat_utc: morning\n")})
 	if err == nil || err.Error() != "heartbeat_utc must look like 08:00, not morning" {
 		t.Errorf("got %v", err)
 	}

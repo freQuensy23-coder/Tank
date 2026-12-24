@@ -73,6 +73,7 @@ class World:
         quoted=None,
         route=None,
         fetched=True,
+        routed=False,
     ):
         scored = relevance is not None
         if not scored and source != "S30":
@@ -90,7 +91,7 @@ class World:
             status=status,
             outcome=outcome,
             relevance=relevance,
-            scored_at=stamp(0) if scored else None,
+            scored_at=stamp(0) if scored else stamp(0.2) if routed else None,
             observed_at=stamp(0),
             session_id=session,
             route=route,
@@ -287,12 +288,12 @@ class World:
             self.put("out.deliveries", f"f{version}{number}", row)
 
     def refused(self, minute, reason, **missing):
-        shown = {"published": False, "reason": reason, **missing}
+        shown = {"published": False, "reason": reason}
         self.message(
             50 + minute,
             "TOOL_RESULT",
             minute,
-            {"text": json.dumps(shown), "reason": reason},
+            {"text": json.dumps(shown)},
             tool="publish_card",
             status="REFUSED",
         )

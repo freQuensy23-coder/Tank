@@ -117,7 +117,7 @@ func (w *world) want(expected, sql string, args ...any) {
 
 func (w *world) code() string {
 	w.t.Helper()
-	facts, err := Load(w.ctx, w.store, "I")
+	facts, err := Load(w.ctx, w.store, policy{}, "I")
 	if err != nil {
 		w.t.Fatal(err)
 	}
@@ -146,7 +146,7 @@ func TestParity_snapshot(t *testing.T) {
 				return nil, err
 			}
 			w.load(args[1].(record.Record))
-			loaded, err := Load(w.ctx, w.store, "I")
+			loaded, err := Load(w.ctx, w.store, policy{}, "I")
 			if err != nil {
 				return nil, err
 			}
@@ -341,6 +341,25 @@ func TestPageThatCouldNotBeLoaded(t *testing.T) {
 	w.exec(`UPDATE tank.items SET content_hash = NULL, outcome = 'HTTPStatusError'`)
 	if html := w.html(); !strings.Contains(html, "Этап загрузка страницы; HTTPStatusError") {
 		t.Errorf("got\n%s", html)
+	}
+}
+
+func TestFilterLineFollowsTheSourceAndNotTheRouting(t *testing.T) {
+	w := newWorld(t)
+	w.scene("unfiltered_item_compared_with_events")
+	const passed, skipped = "пройден · релевантность 100%, порог 50%", "пропущен"
+	for _, c := range []struct{ source, meta, line string }{
+		{"S16", `{}`, skipped},
+		{"S25", `{"subtype": "releases"}`, skipped},
+		{"S25", `{"subtype": "commits"}`, passed},
+		{"S29", `{"author_role": "ORGANIZATION"}`, skipped},
+		{"S29", `{"author_role": "OTHER"}`, passed},
+		{"S30", `{}`, passed},
+	} {
+		w.exec(`UPDATE tank.items SET source_id = $1, meta = $2::jsonb`, c.source, c.meta)
+		if html := w.html(); !strings.Contains(html, "<b>Фильтр:</b> "+c.line+"\n") {
+			t.Errorf("%s %s: got\n%s", c.source, c.meta, html)
+		}
 	}
 }
 

@@ -11,7 +11,6 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
-	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/entryerrors"
@@ -29,9 +28,9 @@ const (
 	defaultLowDiskGiB    = 10
 	defaultHeartbeatTime = "08:00"
 
-	productionMarket  = "mkt"
-	clickhouseTimeout = 10 * time.Second
-	stepTimeout       = time.Minute
+	productionMarket = "mkt"
+	checkTimeout     = 10 * time.Second
+	stepTimeout      = time.Minute
 )
 
 type RunningItems interface {
@@ -41,7 +40,6 @@ type RunningItems interface {
 type Deps struct {
 	Store      *store.Store
 	Gen        *config.Generation
-	Clock      clock.Clock
 	Log        *slog.Logger
 	Outbox     contracts.Outbox
 	ClickHouse *clickhouse.Client
@@ -59,7 +57,6 @@ type feed struct {
 
 type Notices struct {
 	store   *store.Store
-	clock   clock.Clock
 	log     *slog.Logger
 	outbox  contracts.Outbox
 	items   RunningItems
@@ -89,14 +86,14 @@ func New(d Deps) (*Notices, error) {
 	}
 	settings := d.Gen.Settings()
 	n := &Notices{
-		store: d.Store, clock: d.Clock, log: d.Log.With(redact.LoggerKey, "tank.opsnotice"), outbox: d.Outbox,
+		store: d.Store, log: d.Log.With(redact.LoggerKey, "tank.opsnotice"), outbox: d.Outbox,
 		items: d.Items, chat: d.OpsChat, names: map[string]string{},
 		entries:      settings.OpsProgressEnabled && !settings.Replay && d.OpsChat != 0,
 		stallMinutes: d.Gen.ThresholdFloat("agent_stall_alarm_min", defaultStallMinutes),
 		readAlarm:    d.Gen.ThresholdFloat("source_failed_read_alarm", defaultReadAlarm),
 		lowDisk:      d.Gen.ThresholdFloat("disk_free_low_gib", defaultLowDiskGiB),
 		dataDir:      settings.DataDir, disk: diskSpace,
-		market: d.ClickHouse, checkTimeout: clickhouseTimeout,
+		market: d.ClickHouse, checkTimeout: checkTimeout,
 		checkDeletes: d.ClickHouse != nil && d.ClickHouse.Database() == productionMarket,
 	}
 	thresholds := d.Gen.Thresholds()

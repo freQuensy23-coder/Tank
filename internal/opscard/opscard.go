@@ -9,6 +9,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
@@ -22,14 +23,20 @@ const (
 	eventItemsSQL   = `SELECT DISTINCT item_id COLLATE "C" FROM tank.event_items WHERE event_id = @event ORDER BY 1`
 )
 
+type PolicyPort interface {
+	IsFiltered(sourceID, subtype, role string) bool
+}
+
 type Deps struct {
 	Gen     *config.Generation
 	Clock   clock.Clock
+	Policy  PolicyPort
 	OpsChat int64
 }
 
 type Cards struct {
 	clock   clock.Clock
+	policy  PolicyPort
 	chat    int64
 	delay   time.Duration
 	enabled bool
@@ -40,6 +47,9 @@ type Cards struct {
 var _ contracts.OpsCards = (*Cards)(nil)
 
 func New(d Deps) (*Cards, error) {
+	if d.Gen == nil || d.Clock == nil || d.Policy == nil {
+		return nil, fault.Config("The Ops cards need the configuration, a clock and the source policy")
+	}
 	sources, err := d.Gen.YAML("sources")
 	if err != nil {
 		return nil, err
@@ -56,7 +66,7 @@ func New(d Deps) (*Cards, error) {
 		limits.Cutoff = &cutoff
 	}
 	return &Cards{
-		clock: d.Clock, chat: d.OpsChat, delay: settings.OpsProgressDelay, names: names, limits: limits,
+		clock: d.Clock, policy: d.Policy, chat: d.OpsChat, delay: settings.OpsProgressDelay, names: names, limits: limits,
 		enabled: settings.OpsProgressEnabled && !settings.Replay && d.OpsChat != 0,
 	}, nil
 }
@@ -94,7 +104,7 @@ func (c *Cards) Event(ctx context.Context, tx store.Tx, eventID string) error {
 }
 
 func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string, now time.Time) (string, error) {
-	facts, err := Load(ctx, q, itemID)
+	facts, err := Load(ctx, q, c.policy, itemID)
 	if err != nil {
 		return "", err
 	}

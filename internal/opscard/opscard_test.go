@@ -19,6 +19,13 @@ func vectors(name string) string {
 	return filepath.Join("testdata", "golden", name+".jsonl.gz")
 }
 
+type policy struct{}
+
+func (policy) IsFiltered(sourceID, subtype, role string) bool {
+	return sourceID >= "S30" && sourceID <= "S34" || sourceID == "S25" && subtype == "commits" ||
+		sourceID == "S29" && role != "ORGANIZATION"
+}
+
 func newCards(t *testing.T, change func(*config.Settings)) *Cards {
 	t.Helper()
 	gen := testkit.Generation(t)
@@ -38,7 +45,7 @@ func newCards(t *testing.T, change func(*config.Settings)) *Cards {
 			t.Fatal(err)
 		}
 	}
-	cards, err := New(Deps{Gen: gen, Clock: testkit.Clock(), OpsChat: opsChat})
+	cards, err := New(Deps{Gen: gen, Clock: testkit.Clock(), Policy: policy{}, OpsChat: opsChat})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,5 +137,12 @@ func TestDisabledCardsTouchNothing(t *testing.T) {
 				t.Error(err)
 			}
 		})
+	}
+}
+
+func TestTheCardsNeedTheSourcePolicy(t *testing.T) {
+	_, err := New(Deps{Gen: testkit.Generation(t), Clock: testkit.Clock(), OpsChat: opsChat})
+	if err == nil || err.Error() != "The Ops cards need the configuration, a clock and the source policy" {
+		t.Errorf("got %v", err)
 	}
 }

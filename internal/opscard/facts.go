@@ -184,7 +184,7 @@ type factRow struct {
 	PublicationTimes []time.Time
 }
 
-func Load(ctx context.Context, q store.Querier, itemID string) (Facts, error) {
+func Load(ctx context.Context, q store.Querier, policy PolicyPort, itemID string) (Facts, error) {
 	row, found, err := store.One[factRow](ctx, q, factsSQL, pgx.NamedArgs{"item": itemID})
 	if err != nil {
 		return Facts{}, err
@@ -196,7 +196,7 @@ func Load(ctx context.Context, q store.Querier, itemID string) (Facts, error) {
 		ItemID: itemID, SourceID: row.SourceID, SourceName: record.Str(row.Meta, "source_name"),
 		Title: value(row.Title), Body: value(row.Body), URL: value(row.URL), Quoted: row.Meta["quoted"],
 		Status: rows.ItemStatus(row.Status), Outcome: value(row.Outcome), Fetched: row.Fetched,
-		Relevance: row.Relevance, Bypassed: row.Relevance != nil && row.ScoredAt == nil, ObservedAt: row.ObservedAt,
+		Relevance: row.Relevance, Bypassed: row.bypassed(policy), ObservedAt: row.ObservedAt,
 	}
 	if row.ReadAt != nil {
 		f.Reading = &Reading{At: *row.ReadAt, Corroborates: row.Corroborates}
@@ -221,6 +221,11 @@ func Load(ctx context.Context, q store.Querier, itemID string) (Facts, error) {
 	}
 	f.Refusal = refusal(row.Publications, row.PublicationTimes)
 	return f, nil
+}
+
+func (r factRow) bypassed(policy PolicyPort) bool {
+	filtered := policy.IsFiltered(r.SourceID, record.Str(r.Meta, "subtype"), record.Str(r.Meta, "author_role"))
+	return r.Relevance != nil && (r.ScoredAt == nil || !filtered)
 }
 
 func (r factRow) session(itemID string) *Session {

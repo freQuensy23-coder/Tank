@@ -324,7 +324,7 @@ func (l *ladder) reminded() (result, bool) {
 			"ожидает результата агента", "Агенту напомнено вернуть результат в требуемом формате")
 	}
 	if l.f.Status == rows.ItemDone && l.f.Reading != nil && l.f.Event != nil && l.class() == "" &&
-		session.AssessmentReminder > 0 {
+		session.AssessmentReminder > 0 && (session.Working || session.Reminders < l.limits.Reminders) {
 		l.agent("событие выделено; оценка не получена, отправлено напоминание")
 		return l.end(codeReminded, "Агент не оценил событие, напоминание "+l.reminders(session.AssessmentReminder),
 			"ожидает оценки значимости", "Агенту напомнено оценить событие или объединить его с более ранним")

@@ -117,6 +117,20 @@ def agent_never_took_it(w):
 
 
 @scenario
+def unfiltered_item_compared_with_events(w):
+    w.item("NEW", routed=True)
+    w.note("JEV_BYPASSED", 0)
+
+
+@scenario
+def unfiltered_item_given_to_the_agent(w):
+    w.session(turn=True)
+    w.given(1)
+    w.item("WITH_AGENT", session="S", routed=True)
+    w.accepted()
+
+
+@scenario
 def queued_for_agent(w):
     w.session()
     w.given(None)
@@ -278,6 +292,24 @@ def assessment_exhausted(w):
     old = {"assessment_incomplete": True, "assessment_reminders": 20, "assessment_reminder_limit": LIMIT}
     analysed(w, turn=False, completed=True, reminders=20, outcome="ASSESSMENT_INCOMPLETE", old=old)
     w.note("PROCESSING_FAILED", 11, "ASSESSMENT_INCOMPLETE", True)
+
+
+@scenario
+def progress_after_assessment_exhausted(w):
+    old = {"assessment_incomplete": True, "assessment_reminders": 20, "assessment_reminder_limit": LIMIT}
+    analysed(w, turn=False, completed=True, reminders=20, old=old)
+    w.reminder(20, 5, missing="ASSESSMENT", minute=9)
+    w.note("PROCESSING_FAILED", 11, "ASSESSMENT_INCOMPLETE", True)
+    w.note("OBSERVATION_ADDED", 12, "x", True, key="later")
+
+
+@scenario
+def last_reminder_is_being_answered(w):
+    old = {"assessment_reminders": 20, "assessment_reminder_limit": LIMIT}
+    analysed(w, turn=True, completed=True, reminders=20, old=old)
+    w.reminder(20, 5, missing="ASSESSMENT", minute=9)
+    w.note("AGENT_REMINDED", 9, "x", True)
+    w.accepted(10)
 
 
 @scenario
@@ -452,6 +484,19 @@ def reassessed_after_card(w):
     w.card(1, 6, "SENT", message=42)
 
 
+@scenario
+def reassessed_while_the_card_waits(w):
+    published(w, assessed=7)
+    w.card(1, 6)
+
+
+@scenario
+def update_waits_after_sent_card(w):
+    published(w)
+    w.card(1, 1.5, "SENT", message=41)
+    w.card(2, 6)
+
+
 def later_item(w, *, seq, turn):
     w.event("MAJOR", assessed=-5, tokens=["world:WLD"], mapped=-4)
     w.session(event=True, turn=turn)
@@ -527,6 +572,21 @@ def quoted_post(w):
 def article_with_summary(w):
     body = "Subscribe\n\n## Summary\n**Tether** froze [funds](https://a.b) <br> on Tron. More text."
     w.item("NEW", title="Tether & Tron <news>", body=body)
+
+
+@scenario
+def proposal_with_markdown(w):
+    title = "[ARFC] Onboard mWIN to Aave Horizon"
+    body = (
+        f"**Title:** {title} **Author:** AaveLabs **Date:** 2026-10-22 ## Summary "
+        "This proposal adds mWIN as collateral in Aave Horizon. " + "Motivation and source text. " * 100
+    )
+    w.item("NEW", title=title, body=body)
+
+
+@scenario
+def long_emoji_text(w):
+    w.item("NEW", title="**A <b>title</b> & text**", body="\U0001f600" * 5000)
 
 
 @scenario

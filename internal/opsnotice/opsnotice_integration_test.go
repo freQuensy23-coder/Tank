@@ -429,6 +429,26 @@ func TestOverdueCleanupIsReported(t *testing.T) {
 	}
 }
 
+func TestSlowCleanupCheckDoesNotHoldTheHeartbeat(t *testing.T) {
+	w := newWorld(t, Deps{})
+	if w.checkTimeout != 10*time.Second {
+		t.Errorf("got %v", w.checkTimeout)
+	}
+	w.checkTimeout = 100 * time.Millisecond
+	w.exec(`BEGIN`)
+	w.exec(`LOCK TABLE tank.token_analyses IN ACCESS EXCLUSIVE MODE`)
+	ctx, cancel := context.WithTimeout(w.ctx, 5*time.Second)
+	defer cancel()
+	err := w.heartbeat(ctx, morning)
+	w.exec(`ROLLBACK`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, content := w.one(); content.Text != quiet+"; PostgreSQL cleanup check failed" {
+		t.Errorf("got %s", content.Text)
+	}
+}
+
 func TestPort_test_a_stale_list_of_kept_days_is_reported_as_stopped_deletion(t *testing.T) {
 	market := testkit.ClickHouse(t)
 	w := newWorld(t, Deps{ClickHouse: market})
