@@ -205,7 +205,7 @@ func (r reading) eligible() model.Ordered[int] {
 		(r.oiClass(model.OIRealNative) || r.oiClass(model.OIMixed)) && r.quietFunding {
 		found = found.Set(OrganicMixed, count(model.IsTrue(f.SpotVolumeUp) && model.IsTrue(f.PerpVolumeUp), model.IsTrue(f.BasisWithin)))
 	}
-	if r.up && r.oiUp && (r.perpMost || r.mover == moverPerp) && !(bought && r.broad) {
+	if r.up && r.oiUp && (r.perpMost || r.mover == moverPerp) && (!bought || !r.broad) {
 		found = found.Set(PerpLedChase, count(r.aboveFunding, model.IsTrue(f.BasisWidening),
 			r.direction == model.DirectionSell || r.direction == model.DirectionNeutral, model.IsTrue(f.PerpTakerBuy)))
 	}

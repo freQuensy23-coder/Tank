@@ -61,8 +61,8 @@ func (b *bench) ask(ctx context.Context, r request, urgent bool) <-chan answer {
 
 func (b *bench) queued(n int) {
 	b.t.Helper()
-	b.runner.mu.Lock()
-	defer b.runner.mu.Unlock()
+	b.mu.Lock()
+	defer b.mu.Unlock()
 	if len(b.queue) != n {
 		b.t.Fatalf("%d calculations wait, want %d", len(b.queue), n)
 	}
@@ -86,6 +86,12 @@ func (b *bench) answered(from <-chan answer, token string) *rows.Analysis {
 		b.t.Fatalf("answer %+v, want the analysis of %s", got, token)
 	}
 	return got.analysis
+}
+
+func TestAServiceNeedsAllItsParts(t *testing.T) {
+	if _, err := New(Deps{Clock: testkit.Clock(), Log: slog.New(slog.DiscardHandler)}); err == nil {
+		t.Fatal("a service without a store was built")
+	}
 }
 
 func TestToolCallsGoBeforeRefreshesAndOneAtATime(t *testing.T) {
@@ -219,9 +225,9 @@ func TestTheWholeTimeIsLimitedInTheQueueToo(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
 	running := b.ask(ctx, of("A", 0), true)
 	b.begun("A")
-	b.runner.mu.Lock()
+	b.mu.Lock()
 	b.most = 20 * time.Millisecond
-	b.runner.mu.Unlock()
+	b.mu.Unlock()
 	got := <-b.ask(ctx, of("B", 0), true)
 	if fault.KindOf(got.err) != string(fault.TimeoutError) {
 		t.Errorf("a queued request ended with %v", got.err)

@@ -3,6 +3,7 @@ package truth
 import (
 	"bytes"
 	"encoding/json"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -147,8 +148,8 @@ func TestAConditionEqualsTheSameFieldOfTheWholeTruth(t *testing.T) {
 			continue
 		}
 		compared++
-		if values["move_class"] != whole["move_class"] || values["divergence_state"] != whole["divergence_state"] {
-			t.Errorf("%v %v, whole %v %v", values["move_class"], values["divergence_state"], whole["move_class"], whole["divergence_state"])
+		if values["divergence"] == nil || values["move_class"] != whole["move_class"] || !reflect.DeepEqual(values["divergence"], whole["divergence"]) {
+			t.Errorf("%v %v, whole %v %v", values["move_class"], values["divergence"], whole["move_class"], whole["divergence"])
 		}
 	}
 	if compared == 0 {

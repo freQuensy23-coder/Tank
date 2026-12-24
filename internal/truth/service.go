@@ -162,6 +162,7 @@ type subject struct {
 	event  rows.Event
 	view   record.Record
 	anchor contracts.Anchor
+	origin record.Record
 }
 
 func (s *Service) subject(ctx context.Context, eventID string, cutoff time.Time) (subject, error) {
@@ -184,7 +185,7 @@ func (s *Service) subject(ctx context.Context, eventID string, cutoff time.Time)
 	}
 	return subject{loaded.Event, view, contracts.Anchor{
 		At: selected.TS.Time(), Kind: selected.Type, Exact: selected.TS.Precision == timeprec.Exact,
-	}}, nil
+	}, selected.Record()}, nil
 }
 
 func publicPrecision(event rows.Event) any {
@@ -203,7 +204,7 @@ func publicPrecision(event rows.Event) any {
 }
 
 func (s subject) describe(snapshot record.Record, tokenID string) error {
-	snapshot["event_id"], snapshot["token_id"] = s.event.EventID, tokenID
+	snapshot["event_id"], snapshot["token_id"], snapshot["anchor"] = s.event.EventID, tokenID, s.origin
 	if s.view["public_at"] != nil {
 		public, err := timeprec.Propagate(s.view, "public_at", timeprec.PropagateOptions{})
 		if err != nil {
@@ -286,6 +287,9 @@ func (s *Service) Conditions(
 		return nil, err
 	}
 	snapshot["event_id"], snapshot["token_id"] = eventID, tokenID
+	if anchor != nil {
+		snapshot["anchor"] = about.origin
+	}
 	if condition.NeedsDirection(reqs) {
 		about.direct(snapshot, tokenID)
 	}

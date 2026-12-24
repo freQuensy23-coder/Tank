@@ -19,6 +19,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 func anchorOf(cutoff time.Time) time.Time { return cutoff.Add(-4 * time.Hour) }
@@ -49,7 +50,7 @@ func TestAnAnalysisIsCalculatedStoredAndReturned(t *testing.T) {
 		t.Fatal(err)
 	}
 	if found.MoveClass == nil || *found.MoveClass != "SPOT_LED_ACCUMULATION" || found.DataConfidence == nil || *found.DataConfidence != "HIGH" {
-		t.Fatalf("%v %v", record.Path(found.Truth, "move_reasons"), record.Map(found.Truth, "data_confidence"))
+		t.Fatalf("%v %v", found.Truth["move_class"], record.Map(found.Truth, "data_confidence"))
 	}
 	if found.Truth["move_class"] != *found.MoveClass || record.Path(found.Truth, "data_confidence", "class") != *found.DataConfidence {
 		t.Fatal("the columns differ from the document")
@@ -272,13 +273,11 @@ func TestConditionsReadOnlyWhatTheyAskForAndStoreNothing(t *testing.T) {
 		}
 	}
 	values = ask("mt.move_class", "mt.divergence_state", "price.repricing_band", "price.vs_anchor_pct")
-	if values["move_class"] != *whole.MoveClass || !reflect.DeepEqual(values["divergence_state"], whole.Truth["divergence_state"]) {
-		t.Fatalf("%v %v", values["move_class"], values["divergence_state"])
+	if values["divergence"] == nil || values["move_class"] != *whole.MoveClass || !reflect.DeepEqual(values["divergence"], whole.Truth["divergence"]) {
+		t.Fatalf("%v %v", values["move_class"], values["divergence"])
 	}
-	for _, field := range []string{"repricing_band", "expected_direction"} {
-		if got, want := record.Path(values, "relative", field), record.Path(whole.Truth, "relative", field); !reflect.DeepEqual(got, want) {
-			t.Fatalf("%s = %v, want %v", field, got, want)
-		}
+	if got, want := record.Path(values, "relative", "repricing_band"), record.Path(whole.Truth, "relative", "repricing_band"); got == nil || !reflect.DeepEqual(got, want) {
+		t.Fatalf("repricing band %v, want %v", got, want)
 	}
 	if raw, ok := record.Path(values, "relative", "windows", "EVENT", "r_raw").(float64); !ok || raw <= 0 {
 		t.Fatalf("return %v", raw)
@@ -315,6 +314,85 @@ func TestTheNewestCurrentEdgeGivesTheExpectedDirection(t *testing.T) {
 		if snapshot["expected_direction"] != c.want {
 			t.Errorf("%s: %v", name, snapshot["expected_direction"])
 		}
+	}
+}
+
+func TestPort_test_assessment_before_a_scheduled_t0_anchors_on_t1_instead_of_failing(t *testing.T) {
+	w := newWorld(t, config.Settings{}, nil)
+	public := testkit.Now().Add(-4 * time.Hour)
+	due := public.Add(2 * time.Hour)
+	exact := rows.PrecisionExact
+	w.insert(rows.Event{PublicAt: &public, PublicPrecision: &exact, EventTime: &due, StageVerified: true, KnownAt: public.Add(time.Minute)})
+	w.captured(public)
+	for _, c := range []struct {
+		cutoff, anchor time.Time
+		kind           string
+	}{{public.Add(35 * time.Minute), public, "T1"}, {due, public, "T1"}, {due.Add(time.Hour), due, "T0"}} {
+		if c.kind == "T0" {
+			w.captured(due)
+		}
+		found, err := w.Compute(testkit.Context(t), eventID, uni, c.cutoff)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if anchor := record.Map(record.Map(found.Truth, "relative"), "anchor"); anchor["type"] != c.kind || anchor["ts"] != timeprec.ISO(c.anchor) {
+			t.Errorf("cutoff %s: anchor %v", c.cutoff, anchor)
+		}
+	}
+}
+
+func TestPort_test_assessment_calls_snapshot_with_shared_canonical_anchor(t *testing.T) {
+	w := newWorld(t, config.Settings{}, nil)
+	cutoff := testkit.Now()
+	start, public := cutoff.Add(-4*time.Hour), cutoff.Add(-3*time.Hour)
+	exact := rows.PrecisionExact
+	w.insert(rows.Event{PublicAt: &public, PublicPrecision: &exact, EventTime: &start, KnownAt: cutoff.Add(-2 * time.Hour)})
+	w.captured(public)
+	found, err := w.Compute(testkit.Context(t), eventID, uni, cutoff)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := record.Path(found.Truth, "relative", "anchor", "type"); got != "T1" {
+		t.Fatalf("an unverified start is the anchor: %v", got)
+	}
+}
+
+func TestPort_test_actual_service_preserves_event_public_and_anchor_precision_without_iso_inference(t *testing.T) {
+	public := testkit.Now().Add(-4 * time.Hour)
+	for precision, want := range map[rows.Precision]any{
+		rows.PrecisionExact: "EXACT", rows.PrecisionHour: "BUCKET(1h)", rows.PrecisionDay: "BUCKET(1d)", rows.PrecisionUnknown: nil,
+	} {
+		w := newWorld(t, config.Settings{}, nil)
+		w.insert(rows.Event{PublicAt: &public, PublicPrecision: &precision, KnownAt: public.Add(time.Minute)})
+		w.captured(public)
+		found, err := w.Compute(testkit.Context(t), eventID, uni, testkit.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		anchor := record.Map(record.Map(found.Truth, "relative"), "anchor")
+		if found.Truth["event_public_at"] != timeprec.ISO(public) || found.Truth["event_public_at_prec"] != want || anchor["ts_prec"] != want {
+			t.Errorf("%s: public %v, anchor %v", precision, found.Truth["event_public_at_prec"], anchor)
+		}
+	}
+}
+
+func TestAnEventWithoutAPublicTimeIsMeasuredFromWhenItWasKnown(t *testing.T) {
+	w := newWorld(t, config.Settings{}, nil)
+	known := testkit.Now().Add(-4 * time.Hour)
+	w.insert(rows.Event{KnownAt: known})
+	w.captured(known)
+	found, err := w.Compute(testkit.Context(t), eventID, uni, testkit.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	anchor := record.Map(record.Map(found.Truth, "relative"), "anchor")
+	if anchor["type"] != "KNOWN_TO_US_AT" || anchor["ts_prec"] != timeprec.CollectionOnly || found.Truth["event_public_at"] != nil {
+		t.Fatalf("%v %v", anchor, found.Truth["event_public_at"])
+	}
+	_, err = w.Compute(testkit.Context(t), eventID, uni, known)
+	refusal(t, err, "anchor must precede cutoff")
+	if n := w.count("tank.token_analyses"); n != 1 {
+		t.Fatalf("%d analyses", n)
 	}
 }
 
@@ -373,6 +451,15 @@ func TestABenchmarkMeasuresTheLargestSpotVenue(t *testing.T) {
 		t.Fatalf("%v", found)
 	}
 	if found, err = w.Benchmark(ctx, []string{btcBinance}, start, end, end.Add(-time.Second)); err != nil || found["r_raw"] != nil || found["r_raw_reason"] != "INCOMPLETE" {
+		t.Fatalf("%v %v", found, err)
+	}
+}
+
+func TestABenchmarkWithoutInstrumentsIsIncomplete(t *testing.T) {
+	w := newWorld(t, config.Settings{}, nil)
+	end := testkit.Now()
+	found, err := w.Benchmark(testkit.Context(t), nil, end.Add(-time.Hour), end, end)
+	if err != nil || found["r_raw"] != nil || found["r_raw_reason"] != "INCOMPLETE" || found["r_raw_venue"] != nil {
 		t.Fatalf("%v %v", found, err)
 	}
 }

@@ -58,7 +58,6 @@ type probe struct {
 	mu     sync.Mutex
 	proxy  http.Handler
 	asked  []string
-	oldest time.Time
 	before func(query string) error
 }
 
@@ -228,13 +227,17 @@ func (w *world) inTx(run func(ctx context.Context, tx store.Tx) error) {
 func (w *world) event(public time.Time, edges ...record.Record) {
 	w.t.Helper()
 	exact := rows.PrecisionExact
-	e := rows.Event{
-		EventID: eventID, Statement: "Uniswap turns the fee switch on", TokenIDs: []string{uni}, Lifecycle: rows.LifecycleOpen,
-		Stage: "PROPOSAL", Certainty: "HIGH", PublicAt: &public, PublicPrecision: &exact, KnownAt: public.Add(time.Minute), LastNewsAt: public.Add(time.Minute),
-	}
+	e := rows.Event{PublicAt: &public, PublicPrecision: &exact, KnownAt: public.Add(time.Minute)}
 	if len(edges) > 0 {
 		e.Beneficiaries = &rows.Beneficiaries{MappedAt: public.Format(time.RFC3339), Edges: edges}
 	}
+	w.insert(e)
+}
+
+func (w *world) insert(e rows.Event) {
+	w.t.Helper()
+	e.EventID, e.Statement, e.TokenIDs, e.Lifecycle = eventID, "Uniswap turns the fee switch on", []string{uni}, rows.LifecycleOpen
+	e.Stage, e.Certainty, e.LastNewsAt = "PROPOSAL", "HIGH", e.KnownAt
 	w.inTx(func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, e) })
 }
 

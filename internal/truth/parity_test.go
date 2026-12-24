@@ -205,12 +205,16 @@ func replay(t *testing.T, path string) {
 			in, requirements := inputOf(t, c)
 			return condition.Values(in, requirements)
 		},
-	}, golden.CompareOptions{IntEqFloat: true})
+	}, golden.CompareOptions{})
 }
 
 func TestParity_suite(t *testing.T) { replay(t, "testdata/golden/suite.jsonl.gz") }
 
 func TestParity_compute_market_truth(t *testing.T) { replay(t, "testdata/golden/worlds.jsonl.gz") }
+
+func TestParity_benchmark_token_and_distribution(t *testing.T) {
+	replay(t, "testdata/golden/edges.jsonl.gz")
+}
 
 func TestParity_compute_condition_values(t *testing.T) {
 	replay(t, "condition/testdata/golden/values.jsonl.gz")
