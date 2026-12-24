@@ -8,7 +8,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -49,10 +48,6 @@ var (
 
 func Folder(dataDir, sessionID string) string {
 	return filepath.Join(dataDir, SessionsFolder, sessionID)
-}
-
-func UploadPath(messageID, filename string) string {
-	return path.Join(UploadsDir, messageID, filename)
 }
 
 type folder struct {

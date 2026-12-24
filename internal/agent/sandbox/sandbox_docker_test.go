@@ -257,9 +257,6 @@ func TestFilesOfASession(t *testing.T) {
 		},
 	})
 	prints(t, box, "cat token-context/uniswap:UNI.md; stat -c %s token-context/ondo:ONDO.md; cat uploads/17/report.csv", "# UNI\n0\na,b")
-	if got := sandbox.UploadPath("17", "report.csv"); got != "/workspace/uploads/17/report.csv" {
-		t.Error(got)
-	}
 	prints(t, box, "head -2 /home/user/.skills/tank-data/SKILL.md | tail -1; ls /home/user/.skills/tank-data/references /home/user/.skills",
 		"name: tank-data\n/home/user/.skills:\ntank-data\ntank-event-analyst\n\n/home/user/.skills/tank-data/references:\nDATA_GUIDE.md")
 	prints(t, box, `python3 -c "
