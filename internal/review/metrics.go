@@ -20,7 +20,13 @@ const (
 	staleAfter  = 48 * time.Hour
 	metricsNote = "Descriptive ledger report; offline tests do not establish 14 days of live shadow operation."
 
-	metricCardsSQL = `SELECT c.event_id, c.version, c.class, c.analysis_ids, c.evidence, c.reviews FROM tank.cards c
+	metricCardsSQL = `SELECT c.event_id, c.version, c.class, c.analysis_ids, c.evidence, c.reviews,
+	c.kind = 'PRELIMINARY' AS preliminary, c.version <> coalesce((
+		SELECT o.version FROM tank.cards o
+		LEFT JOIN tank.telegram_messages m ON m.dedup_key = 'card:' || o.event_id || ':' || o.version AND m.status = 'SENT'
+		WHERE o.event_id = c.event_id AND o.kind <> 'PRELIMINARY'
+		ORDER BY m.status IS NULL, o.version LIMIT 1), c.version) AS follows
+FROM tank.cards c
 WHERE c.created_at >= @since AND c.created_at < @until
 ORDER BY c.created_at, c.event_id COLLATE "C", c.version`
 
@@ -40,6 +46,8 @@ type ledgerCard struct {
 	AnalysisIDs []string
 	Evidence    json.RawMessage
 	Reviews     []rows.Review
+	Preliminary bool
+	Follows     bool
 	Delivered   bool       `db:"-"`
 	SentAt      *time.Time `db:"-"`
 }
@@ -158,7 +166,7 @@ func metricsOf(found ledger, checks Checks, since, until, now time.Time) (record
 	secondary := t.secondaries(checks)
 	metrics = append(metrics, record.Object{
 		{Key: "S7", Value: rate(secondary, len(secondary), false, func(v float64) bool { return v >= 0.7 })},
-		{Key: "S8_low_material", Value: rate(t.low, total, true, none)},
+		{Key: "S8_low_material", Value: rate(t.low, len(t.low), true, none)},
 		{Key: "S8_major_noise", Value: rate(t.noise, len(t.noise), false, func(v float64) bool { return v <= 0.2 })},
 		{Key: "S9", Value: rate(t.reproducible, total, false, all)},
 	}...)
@@ -189,7 +197,9 @@ func (t *tally) card(card ledgerCard, truths map[string]ledgerTruth, checks Chec
 	if err := t.times(card, event); err != nil {
 		return err
 	}
-	t.low = append(t.low, ref(card.Class == string(rows.ClassLow) || card.Class == string(rows.ClassMaterial)))
+	if !card.Preliminary {
+		t.low = append(t.low, ref(card.Class == string(rows.ClassLow) || card.Class == string(rows.ClassMaterial)))
+	}
 	check := checks.cards[cardKey{card.EventID, int64(card.Version)}]
 	if major(card.Class) {
 		label, err := latestLabel(card.Reviews, now)
@@ -241,6 +251,9 @@ func (t *tally) times(card ledgerCard, event record.Record) error {
 		}
 	}
 	t.stale = append(t.stale, stale)
+	if card.Preliminary || card.Follows {
+		return nil
+	}
 	var sent *float64
 	if card.SentAt != nil && known != nil {
 		sent = ref(card.SentAt.Sub(*known).Seconds())

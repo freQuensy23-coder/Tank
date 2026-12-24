@@ -84,7 +84,7 @@ func (w world) deliver(t *testing.T, eventID string, version int32, status strin
 	_, err := w.store.Exec(testkit.Context(t), `INSERT INTO tank.telegram_messages
 	(direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status, attempts, created_at, sent_at)
 VALUES ('OUT', 'CARD', $1, -100, $2, $3, $4, $5, 2, $6, $7)`,
-		rows.TelegramKeyCard(eventID, version), int64(version)+500, eventID, version, status, opened, sent)
+		rows.TelegramKeyCard(eventID, version), 1000*int64(eventID[len(eventID)-1]-'1')+int64(version)+500, eventID, version, status, opened, sent)
 	must(t, err)
 }
 
@@ -452,6 +452,49 @@ VALUES ($1::text, $2, $1::text, $3::timestamptz, 'WITH_AGENT')`, "I"+event, sour
 	expect(t, "S1", compact(t, metrics["S1"]), `{"known_to_sent": {"coverage": 1.0, "denominator": 1, "eligible": 1, "seconds": 400.0, "status": "PASS"}, "public_to_known": {"coverage": 1.0, "denominator": 1, "eligible": 1, "precision_counts": {"DAY": 0, "EXACT": 1, "HOUR": 0, "UNKNOWN": 0}, "seconds": 30.0, "status": "PASS"}}`)
 	_, err = w.service.Metrics(ctx, opened, opened, Checks{})
 	refused(t, err, "ValueError", "a nonempty explicit period is required")
+}
+
+func TestPreliminaryCardsAndUpdatesAreNotTheFirstOrdinaryCard(t *testing.T) {
+	w := newWorld(t)
+	ctx := testkit.Context(t)
+	known := opened.Add(-time.Hour)
+	frozen := record.Record{"event": record.Record{"known_to_us_at": known.Format(time.RFC3339)}}
+	card := func(event string, version int32, kind rows.CardKind, class rows.EventClass, status string, sent time.Duration) {
+		w.card(t, event, version, opened.Add(time.Duration(version)*time.Minute), func(c *rows.Card) {
+			c.Kind, c.Class, c.Evidence = kind, class, frozen
+		})
+		var at *time.Time
+		if status == "SENT" {
+			at = ref(known.Add(sent))
+		}
+		w.deliver(t, event, version, status, at)
+	}
+	for _, id := range []string{"E1", "E2", "E3"} {
+		w.event(t, id, rows.ClassMajor, known)
+	}
+	card("E1", 1, rows.CardPreliminary, rows.ClassMaterial, "SENT", time.Second)
+	card("E1", 2, rows.CardFull, rows.ClassMajor, "FAILED", 0)
+	card("E1", 3, rows.CardFull, rows.ClassMajor, "SENT", 100*time.Second)
+	card("E1", 4, rows.CardUpdate, rows.ClassMajor, "SENT", 50*time.Hour)
+	card("E2", 1, rows.CardPreliminary, rows.ClassMaterial, "SENT", 5*time.Second)
+	card("E3", 1, rows.CardPartial, rows.ClassShock, "SENT", 200*time.Second)
+	card("E3", 2, rows.CardFull, rows.ClassShock, "SENT", 40*time.Hour)
+	metrics := func() record.Record {
+		found, err := w.service.Metrics(ctx, known, opened.Add(time.Hour), Checks{})
+		must(t, err)
+		return record.Map(plain(t, found), "metrics")
+	}
+	got := metrics()
+	expect(t, "sent", compact(t, record.Path(got, "S1", "known_to_sent")),
+		`{"coverage": 1.0, "denominator": 2, "eligible": 2, "seconds": 150.0, "status": "PASS"}`)
+	expect(t, "low", compact(t, got["S8_low_material"]),
+		`{"coverage": 1.0, "denominator": 5, "eligible": 5, "numerator": 0, "status": "PASS", "value": 0}`)
+	expect(t, "noise", record.Path(got, "S8_major_noise", "eligible"), 5)
+	card("E2", 2, rows.CardFull, rows.ClassMaterial, "FAILED", 0)
+	got = metrics()
+	expect(t, "undelivered", compact(t, record.Path(got, "S1", "known_to_sent")),
+		`{"coverage": 0.6666666666666666, "denominator": 2, "eligible": 3, "seconds": 150.0, "status": "UNVERIFIED"}`)
+	expect(t, "ordinary low", record.Path(got, "S8_low_material", "status"), "FAIL")
 }
 
 func TestOnlyAnAttemptedDeliveryCountsForTheVerdict(t *testing.T) {

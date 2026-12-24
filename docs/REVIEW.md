@@ -15,9 +15,10 @@
 
 Each metric has its value, the number of cases that could be judged, the number that should have been, and the share. Where something is missing the status is UNVERIFIED, also for an empty period; it is never guessed.
 
-- S1: the time from public to known counts the events of S01–S24 that became known in the period and have an EXACT public time; the time from known to sent counts the cards of the period.
+- S1: the time from public to known counts the events of S01–S24 that became known in the period and have an EXACT public time; the time from known to sent counts for each event its first ordinary card that was sent, if it was made in the period. Preliminary cards and later versions do not count.
 - S2 compares the age with 48 hours. A public time that is known only to the hour or the day counts only if its whole range is on one side.
 - S6 counts the token blocks shown on cards. S7 counts MAJOR+ events and leaves out the ones checked as having no secondary beneficiary.
+- S8 counts ordinary cards only; preliminary cards are reviewed separately.
 - S9 needs intact evidence, a delivery and an explicit check.
 
 S3, S4, S5, S7 and S9 need a person. `--checks-file` names a JSON list; each entry has `event_id`, `reviewer`, `reason`, for a card also `version`, and any of these fields, true or false:
