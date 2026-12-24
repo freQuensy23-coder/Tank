@@ -133,6 +133,8 @@ async def merged(payload, items, extraction, expired):
         single = {"kind": payload["kind"], "event_id": payload["event_id"], "item_id": key}
         row = next(row for row in stored if row["item_id"] == key)
         shown.append(accepted(await context.message(single, row)))
+    if len(shown) == 1:
+        return canonical_json(shown[0])
     whole = dict(shown[0])
     del whole["item"]
     del whole["message"]["document"]
@@ -181,18 +183,18 @@ def plain(title="Protocol fee goes live", text="The fee is live.", url="https://
 
 
 def claim(quote, state=None, verified=True, evidence=(1,)):
-    row = {
+    return {
         "type": "STATE" if state else "FACT",
         "subject": "World",
         "predicate": "launched",
         "object": "fee",
+        "state_claim": state,
         "quote": quote,
         "verified": verified,
         "directionality": "BOTH",
         "evidence_class": "PRIMARY_FACT",
         "evidence": [{"item_id": item_id(number), "quote": quote} for number in evidence],
     }
-    return {**row, "state_claim": state} if state else row
 
 
 def extraction(**changes):
@@ -360,5 +362,7 @@ def cases():
     }
     three = [plain(), given("post-quoted"), given("vote")]
     yield MESSAGES, "a merge of three items", merged, (union, three, extraction(), False)
+    single = {**union, "item_ids": [item_id(2)]}
+    yield MESSAGES, "a merge of one item", merged, (single, three, extraction(), False)
     for name, args in reminder_cases():
         yield REMINDERS, name, reminder, args

@@ -79,6 +79,8 @@ func (c *Context) input(ctx context.Context, q store.Querier, s rows.Session, me
 	ids := record.Strings(message, "item_ids")
 	if id := record.Str(message, "item_id"); id != "" {
 		ids = []string{id}
+	} else if len(ids) == 1 {
+		message["item_id"] = ids[0]
 	}
 	items := make([]any, 0, len(ids))
 	for _, id := range ids {

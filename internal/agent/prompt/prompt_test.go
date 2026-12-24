@@ -198,6 +198,25 @@ func TestToolsKeepTheOrderOfTheProvider(t *testing.T) {
 	}
 }
 
+func TestAReplayHasNoWebFetchAndKeepsTheOrder(t *testing.T) {
+	names := func(tools builtins) (list []string) {
+		for _, tool := range bundle(t, frozenFiles(t), tools).Tools {
+			list = append(list, tool.Name)
+		}
+		return list
+	}
+	var limited builtins
+	for _, tool := range sandboxTools(t) {
+		if tool.Schema.Name != "web_fetch" {
+			limited = append(limited, tool)
+		}
+	}
+	want := strings.Replace(strings.Join(names(sandboxTools(t)), " "), " web_fetch ", " ", 1)
+	if got := strings.Join(names(limited), " "); got != want || strings.Contains(got, "web_fetch") {
+		t.Errorf("order is %s", got)
+	}
+}
+
 func TestAToolDeclaredTwiceIsRefused(t *testing.T) {
 	twice := append(sandboxTools(t), contracts.BuiltinTool{Schema: contracts.ToolSchema{Name: "get_item"}})
 	_, err := build(t, frozenFiles(t), twice)

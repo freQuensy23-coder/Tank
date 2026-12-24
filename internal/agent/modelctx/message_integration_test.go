@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -237,6 +238,47 @@ func TestTheEventShowsWhatNoCardHasTold(t *testing.T) {
 	must(t, err)
 	if view["call_expired"] != true || view["milestone_resolved"] != true {
 		t.Errorf("the expired call or the confirmed milestone is not shown: %v", view)
+	}
+}
+
+func TestAMilestoneOutcomeIsAResolutionAndNotAClaim(t *testing.T) {
+	w := newWorld(t)
+	w.addItems(article("Body"), article("Result"))
+	source := "S01"
+	due := testkit.Now()
+	w.addEvent(extraction{Statement: "S", Certainty: "HIGH", Freshness: "FRESH"}, due)
+	watch := rows.Watch{
+		WatchID: watchID, EventID: eventID, Kind: rows.WatchMilestone, Origin: "ANALYST", Text: "Vote ends",
+		SourceID: &source, DueAt: &due, Status: rows.WatchConfirmed, ExpiresAt: due.Add(time.Hour), CreatedAt: due,
+	}
+	second := strings.TrimSuffix(itemOne, "1") + "2"
+	official := rows.Fact{
+		ID: "OBS-00000000000000000000000002.1", Type: "FACT", Quote: "The vote passed.", Subject: "Vote",
+		Predicate: "passed", Object: "today", Directionality: "NONE", EvidenceClass: "PRIMARY_FACT", Verified: true,
+		Evidence: []rows.Citation{{ItemID: second, Quote: "The vote passed."}},
+	}
+	outcome := eventdom.NewMilestoneFact(watch, "Passed", official.Evidence)
+	outcome.ID = "OBS-00000000000000000000000002.2"
+	w.inTx(func(ctx context.Context, tx store.Tx) error {
+		if err := eventsdb.AddWatch(ctx, tx, watch); err != nil {
+			return err
+		}
+		return eventsdb.AddReading(ctx, tx, rows.Reading{
+			ReadingID: "OBS-00000000000000000000000002", EventID: eventID, ItemID: second, Link: rows.LinkCorroboration,
+			Facts: []rows.Fact{official, outcome}, CreatedAt: due.Add(time.Minute),
+		})
+	})
+	event := record.Map(w.shown(contracts.Milestone, record.Record{"kind": "MILESTONE", "event_id": eventID}), "current_event")
+	claims, resolutions := record.List(event, "claims"), record.List(event, "milestone_resolutions")
+	if len(claims) != 1 || len(resolutions) != 1 || event["next_milestone"] != nil {
+		t.Fatalf("event is %v", event)
+	}
+	claim, _ := claims[0].(record.Record)
+	resolution, _ := resolutions[0].(record.Record)
+	proofs := record.List(resolution, "evidence")
+	if claim["quote"] != official.Quote || resolution["outcome"] != "Passed" || len(proofs) != 1 ||
+		record.Str(proofs[0].(record.Record), "quote") != official.Quote {
+		t.Errorf("claim %v, resolution %v", claim, resolution)
 	}
 }
 
