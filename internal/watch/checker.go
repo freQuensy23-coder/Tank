@@ -318,9 +318,17 @@ func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time
 		event["contradiction_fatal"] = eventdom.Fatal(snapshot, p.tokenID)
 	}
 	asked := condition{expr: a.expr, created: a.watch.CreatedAt, needsClear: a.watch.NeedsClear, event: event}
+	var taken []*marketRead
 	result, err := asked.evaluate(ctx, cutoff, func(ctx context.Context, at time.Time, exact bool) (reading, error) {
-		return c.read(ctx, b, p, at, exact, until)
+		found, err := c.read(ctx, b, p, at, exact, until)
+		if err == nil && exact {
+			taken = append(taken, b.begun[truthKey{pair: p, at: at.UnixMicro(), exact: exact}].marketRead)
+		}
+		return found, err
 	})
+	if errors.Is(err, errStillReading) {
+		c.reads.keepForNextMinute(taken)
+	}
 	switch {
 	case err != nil:
 		return err

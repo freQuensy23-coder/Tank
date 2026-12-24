@@ -110,6 +110,14 @@ func (m *marketReads) wait(ctx context.Context, read *marketRead, most time.Dura
 	return reading{at: read.cutoff, truth: read.truth}, nil
 }
 
+func (m *marketReads) keepForNextMinute(taken []*marketRead) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for _, read := range taken {
+		read.used = !read.exact
+	}
+}
+
 func (m *marketReads) any(ctx context.Context, running []*marketRead, most time.Duration) (finished bool, err error) {
 	limited, cancel := context.WithTimeout(ctx, max(most, 0))
 	defer cancel()

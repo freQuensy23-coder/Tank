@@ -202,6 +202,32 @@ func TestPort_production_condition_set_is_evaluated_without_restarting_cold_read
 	}
 }
 
+func TestSlowReadsOfPastWindowsAreKeptUntilTheConditionIsDecided(t *testing.T) {
+	var ended chan struct{}
+	f := newFixture(t, func(ctx context.Context, _ watchtest.Read) (record.Record, error) {
+		select {
+		case <-ended:
+			return direction("BUY"), nil
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
+	})
+	f.checker.single = 10 * time.Millisecond
+	w := metric("w", "T", `{"metric":"spot.cohort.direction","window":"W1H","op":"==","value":"BUY","persist":{"count":4}}`)
+	w.CreatedAt = hour.Add(-10 * time.Hour)
+	watchtest.AddWatches(t, f.env.Store, w)
+	for minute := range 5 {
+		ended = make(chan struct{})
+		f.ok(hour.Add(time.Duration(minute) * time.Minute))
+		close(ended)
+		f.checker.reads.running.Wait()
+	}
+	f.state("w FIRED")
+	if reads := len(f.truth.Reads()); reads != 4 {
+		t.Fatalf("four windows were read %d times", reads)
+	}
+}
+
 func TestABatchOverItsBudgetContinuesWithTheOldestNextMinute(t *testing.T) {
 	f := newFixture(t, nil)
 	f.truth.Answer = func(context.Context, watchtest.Read) (record.Record, error) {
