@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/truth/flow"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
 
@@ -109,7 +110,7 @@ func TestBurstListsOfDifferentLengthsAreRefused(t *testing.T) {
 	}
 }
 
-func TestComparingCohortsLeavesTheGivenWindowsAlone(t *testing.T) {
+func TestComparingCohortsNeedsMostOfTheVolume(t *testing.T) {
 	params := defaults(t)
 	venue := func(name string) model.FlowVenue {
 		return model.FlowVenue{Venue: name, VolumeNative: model.FromFloat(10), CVD: model.FromFloat(4), SumSqQty: model.FromFloat(1)}
@@ -123,12 +124,9 @@ func TestComparingCohortsLeavesTheGivenWindowsAlone(t *testing.T) {
 		return s
 	}
 	given := model.Ordered[model.Spot]{{Key: model.W1H, Value: spot("a", "b", "c")}, {Key: model.W4H, Value: spot("a", "b", "d", "e", "f")}}
-	compared := CompareCohorts(params, given)
-	if given[0].Value.CohortComparisons != nil {
-		t.Error("the given windows changed")
-	}
-	near, _ := compared[0].Value.CohortComparisons.Get(model.W4H)
-	far, _ := compared[1].Value.CohortComparisons.Get(model.W1H)
+	flow.CompareCohorts(params, given)
+	near, _ := given[0].Value.CohortComparisons.Get(model.W4H)
+	far, _ := given[1].Value.CohortComparisons.Get(model.W1H)
 	if near.Reason != nil || !slices.Equal(near.Cohort, []string{"a", "b"}) || near.Current.Sign != model.Buy {
 		t.Errorf("W1H with W4H: %+v", near)
 	}

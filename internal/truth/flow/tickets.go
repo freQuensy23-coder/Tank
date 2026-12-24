@@ -7,12 +7,9 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
 
-const (
-	notApplicable = "N_A"
-	fewestFlips   = 3
-)
+const notApplicable = "N_A"
 
-func (in Input) sizeProfile(spot model.Spot) *model.SizeProfile {
+func (in Input) SizeProfile(spot model.Spot) *model.SizeProfile {
 	compatible := compatibleVenues(in.Snapshot.Semantics, spot.VenueNames())
 	if len(compatible) == 0 || len(in.Params.LargeBuckets()) == 0 {
 		return nil
@@ -87,44 +84,4 @@ func notional(rows []model.FlowWindow) *model.Dec {
 		total = num.Add(total, model.FromFloat(r.BuyUSD+r.SellUSD))
 	}
 	return &total
-}
-
-func TopSignFlips(p model.Params, flips []model.FlowFlip, spot model.Spot) *bool {
-	signs := map[int64]map[string]int{}
-	var steps []int64
-	for _, f := range flips {
-		if f.Window != spot.Window {
-			continue
-		}
-		if signs[f.K] == nil {
-			signs[f.K] = map[string]int{}
-			steps = append(steps, f.K)
-		}
-		if f.Coverage().Complete() && f.Missing&model.MissingQuantities == 0 {
-			signs[f.K][f.Venue] = p.FlowSign(num.Sub(model.FromFloat(f.Buy), model.FromFloat(f.Sell)), model.FromFloat(f.SumSq))
-		}
-	}
-	if len(spot.Top.Venues) == 0 || len(steps) < fewestFlips {
-		return nil
-	}
-	slices.Sort(steps)
-	unstable := false
-	for _, venue := range spot.Top.Venues {
-		last, changes := model.Neutral, 0
-		for _, k := range steps {
-			sign, known := signs[k][venue]
-			if !known {
-				return nil
-			}
-			if sign == model.Neutral {
-				continue
-			}
-			if last != model.Neutral && sign != last {
-				changes++
-			}
-			last = sign
-		}
-		unstable = unstable || changes > 1
-	}
-	return &unstable
 }

@@ -300,7 +300,7 @@ func held(volumes map[string]string) model.Spot {
 func compared(t *testing.T, current, day map[string]string) (model.CohortComparison, bool) {
 	t.Helper()
 	spots := model.Ordered[model.Spot]{}.Set(model.W1H, held(current)).Set(model.W24H, held(day)).Set(model.W15M, held(map[string]string{"A": "1"}))
-	compareCohorts(defaults(t), spots)
+	CompareCohorts(defaults(t), spots)
 	comparison, _ := spots[0].Value.CohortComparisons.Get(model.W24H)
 	consistent, _ := spots[0].Value.CohortConsistent.Get(model.W24H)
 	return comparison, consistent
@@ -335,12 +335,12 @@ func TestTopSignFlips(t *testing.T) {
 		}
 		return found
 	}
-	holds(t, "alternating", TopSignFlips(defaults(t), flips(1, -1, 1), spot), true)
-	holds(t, "one change", TopSignFlips(defaults(t), flips(1, 0, -1), spot), false)
-	absent(t, "two steps", TopSignFlips(defaults(t), flips(1, -1), spot))
+	holds(t, "alternating", flipsOf(t, flips(1, -1, 1), spot), true)
+	holds(t, "one change", flipsOf(t, flips(1, 0, -1), spot), false)
+	absent(t, "two steps", flipsOf(t, flips(1, -1), spot))
 	broken := flips(1, -1, 1)
 	broken[1].Incomplete = 1
-	absent(t, "incomplete step", TopSignFlips(defaults(t), broken, spot))
+	absent(t, "incomplete step", flipsOf(t, broken, spot))
 }
 
 func TestPort_test_raw_alternating_top_venue_signs_do_not_invent_second_path(t *testing.T) {
@@ -365,9 +365,9 @@ func TestPort_test_raw_alternating_top_venue_signs_do_not_invent_second_path(t *
 	same(t, "classification", spot.Classification, model.SpotDivergent)
 	holds(t, "direction", spot.Direction, model.DirectionSell)
 	same(t, "top venues", spot.Top.N, 2)
-	holds(t, "flips", TopSignFlips(defaults(t), flips, spot), true)
+	holds(t, "flips", flipsOf(t, flips, spot), true)
 	flips[0].Incomplete = 1
-	absent(t, "flips with an incomplete step", TopSignFlips(defaults(t), flips, spot))
+	absent(t, "flips with an incomplete step", flipsOf(t, flips, spot))
 }
 
 func TestPort_test_t9_disconnected_minutes_are_incomplete_and_exclude_the_venue(t *testing.T) {

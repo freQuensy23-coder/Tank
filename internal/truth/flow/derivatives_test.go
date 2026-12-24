@@ -217,9 +217,9 @@ func TestPort_test_raw_funding_dispersion_fragmentation_needs_independent_comple
 	} {
 		in := input()
 		c.change(&in)
-		normal, validated := in.FundingPath(model.Event, derived(t, in, model.Event))
+		path, normal := paths(t, in, model.Event, nil, derived(t, in, model.Event))
 		holds(t, name+" beyond", normal.Beyond, true)
-		same(t, name, validated, c.want)
+		same(t, name, path.FundingPathValidated, c.want)
 	}
 }
 

@@ -42,7 +42,7 @@ func (in Input) SpotWindows(start, end time.Time) (SpotWindows, error) {
 		if len(spot.Venues) > 0 {
 			spot.ObservedAt, spot.Precision = &end, model.Ptr(minutePrecision)
 		}
-		spot.SizeProfile = in.sizeProfile(spot)
+		spot.SizeProfile = in.SizeProfile(spot)
 		w.Spots = w.Spots.Set(window.Name, spot)
 	}
 	cohort := commonVenues(w.Spots)
@@ -53,7 +53,7 @@ func (in Input) SpotWindows(start, end time.Time) (SpotWindows, error) {
 			return SpotWindows{}, err
 		}
 	}
-	compareCohorts(in.Params, w.Spots)
+	CompareCohorts(in.Params, w.Spots)
 	return w, nil
 }
 
@@ -125,7 +125,7 @@ func (in Input) cohortFlow(spot model.Spot, cohort []string, window model.Window
 	return found, nil
 }
 
-func compareCohorts(p model.Params, spots model.Ordered[model.Spot]) {
+func CompareCohorts(p model.Params, spots model.Ordered[model.Spot]) {
 	for i := range spots {
 		left := &spots[i].Value
 		left.CohortConsistent, left.CohortComparisons = model.Ordered[bool]{}, model.Ordered[model.CohortComparison]{}
@@ -134,6 +134,7 @@ func compareCohorts(p model.Params, spots model.Ordered[model.Spot]) {
 				continue
 			}
 			cohort := shared(left.VenueNames(), right.Value.VenueNames())
+			slices.Sort(cohort)
 			current := cohortOf(p, *left, cohort)
 			comparison := model.CohortComparison{Cohort: cohort, ShareOfMax: current.share, ShareMajority: current.majority}
 			if current.valid {

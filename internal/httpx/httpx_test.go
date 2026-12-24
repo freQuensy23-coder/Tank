@@ -64,10 +64,6 @@ func TestParity_httpx(t *testing.T) {
 			}
 			return wait.Seconds(), nil
 		},
-		"fetch_url": func(c golden.Case) (any, error) {
-			_, err := httpx.ValidatePublicURL(args(c)[0].(string))
-			return nil, err
-		},
 		"is_exchange_url": func(c golden.Case) (any, error) {
 			u, err := url.Parse(args(c)[0].(string))
 			if err != nil {

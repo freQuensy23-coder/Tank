@@ -8,6 +8,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/truth/flow"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
 
@@ -223,6 +224,7 @@ func enrichEvidence(c golden.Case) (any, error) {
 		anchor, lead = &args.LeadStart, model.Event
 	}
 	spot, _ := spots.Get(args.Window)
+	spot.Window = args.Window
 	short, _ := spots.Get(model.W15M)
 	leading, _ := spots.Get(lead)
 	out, err := Compute(params, Scope{
@@ -246,7 +248,8 @@ func enrichEvidence(c golden.Case) (any, error) {
 		return nil, err
 	}
 	compared := model.Ordered[cohortFields]{}
-	for _, entry := range CompareCohorts(params, spots) {
+	flow.CompareCohorts(params, spots)
+	for _, entry := range spots {
 		compared = compared.Set(entry.Key, cohortFields{entry.Value.CohortConsistent, entry.Value.CohortComparisons})
 	}
 	return model.Document(enrichment{
@@ -255,7 +258,7 @@ func enrichEvidence(c golden.Case) (any, error) {
 			Window: lead, Start: args.LeadStart, End: args.End, Instruments: snapshot.Instruments, Bars: evidence.Series.LeadLag,
 			RawReturn: args.Moved[lead].Raw, Direction: leading.Direction, HasCohort: cohorts[lead],
 		}),
-		Size:    SizeProfile(params, snapshot.Semantics, spot.VenueNames(), evidence.Flow, args.Window),
+		Size:    flow.Input{Params: params, Snapshot: snapshot, Evidence: evidence}.SizeProfile(spot),
 		Cohorts: compared,
 	})
 }

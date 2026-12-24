@@ -183,10 +183,10 @@ func compare(t *testing.T, path string, options golden.CompareOptions) {
 					return nil, err
 				}
 				spot, _ := graph.Spots.Get(w.Name)
-				normal, validated := in.FundingPath(w.Name, d)
+				path, normal := paths(t, in, w.Name, spot.Top.Venues, d)
 				shown := document(t, normal).(record.Object)
 				found[w.Name] = map[string]any{
-					"top_sign_flips": TopSignFlips(p, in.Evidence.Flow.Flips, spot), "funding_path_validated": validated,
+					"top_sign_flips": path.TopSignFlips, "funding_path_validated": path.FundingPathValidated,
 					"range": shown[0].Value, "beyond": shown[1].Value,
 				}
 			}

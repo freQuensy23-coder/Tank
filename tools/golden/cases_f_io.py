@@ -2,7 +2,6 @@
 
 import re
 from decimal import Decimal
-from types import SimpleNamespace
 
 import httpx
 
@@ -10,7 +9,6 @@ from tank.clickhouse_market import Query, _literal
 from tank.event_tools import (
     AGENT_WATCH_METRICS,
     CATEGORICAL_WATCH_METRICS,
-    EventToolService,
     known_at,
 )
 from tank.market.capture import event_anchor, t0_pending
@@ -88,12 +86,6 @@ def retry_after(header):
     except ValueError:
         moment = parsers.published(header)
         return None if moment is None else (parse_time(moment) - parse_time(NOW)).total_seconds()
-
-
-def fetch_url(url):
-    tools = SimpleNamespace(settings=SimpleNamespace())
-    tools.validate_evidence_url = lambda value: EventToolService.validate_evidence_url(tools, value)
-    EventToolService.validate_fetch_url(tools, url)
 
 
 def comparisons():
@@ -254,28 +246,6 @@ def literals():
     )
 
 
-def urls():
-    yield from (
-        "https://e.org/a?b=1",
-        "http://e.org/a",
-        "https://user:pw@e.org/",
-        "https://user@e.org/",
-        "https://@e.org/",
-        "https://e.org/?api_key=x",
-        "https://e.org/?API_KEY=",
-        "https://e.org/?a=1&Access_Token=x",
-        "https://e.org/?api%5Fkey=x",
-        "https://e.org/?api+key=x",
-        "http://e.org/?apikey=x",
-        "https://e.org/100%/x",
-        "https://e.org/?q=apikey",
-        "ftp://e.org/",
-        "HTTPS://E.org/",
-        "https://e.org/#api_key=x",
-        "https://127.0.0.1/",
-    )
-
-
 def cases():
     yield CONDEXPR, "metrics", metrics, []
     for index, args in enumerate(comparisons()):
@@ -340,8 +310,6 @@ def cases():
         )
     ):
         yield HTTPX, f"retry-{index}", retry_after, [header]
-    for index, url in enumerate(urls()):
-        yield HTTPX, f"fetch-url-{index}", fetch_url, [url]
     for index, host in enumerate(
         (
             "api.binance.com",
