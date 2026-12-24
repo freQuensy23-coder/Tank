@@ -139,6 +139,19 @@ async def serve(state):
     lock = asyncio.Lock()
     context = None
     page = None
+    crashed = []
+
+    def forget_context(closed):
+        nonlocal context, page
+        if context is closed:
+            context = page = None
+
+    def forget_page(broken):
+        nonlocal page
+        crashed.append(broken)
+        if page is broken:
+            page = None
+
     async with async_playwright() as playwright:
 
         async def operation(request, deadline):
@@ -175,9 +188,15 @@ async def serve(state):
                     )
                 except Exception as error:
                     raise BrowserLaunchFailure(str(error)) from error
+                crashed.clear()
+                context.on("close", forget_context)
                 context.set_default_timeout(30_000)
             if page is None or page.is_closed():
-                page = context.pages[0] if context.pages else await context.new_page()
+                page = (
+                    next((known for known in context.pages if known not in crashed), None)
+                    or await context.new_page()
+                )
+                page.on("crash", forget_page)
             if op == "open":
                 return None
             if op == "goto":
@@ -256,7 +275,15 @@ async def serve(state):
                     lock.release()
 
             try:
-                encoded = json.dumps(response, ensure_ascii=True, allow_nan=False).encode() + b"\n"
+                try:
+                    encoded = json.dumps(response, ensure_ascii=True, allow_nan=False).encode() + b"\n"
+                except (TypeError, ValueError, RecursionError) as error:
+                    encoded = (
+                        json.dumps(
+                            {"version": 1, "ok": False, "error": f"The result is not JSON: {error}"[:4000]}
+                        ).encode()
+                        + b"\n"
+                    )
                 if len(encoded) > MAX_MESSAGE:
                     encoded = b'{"version":1,"ok":false,"error":"Browser response exceeds size limit"}\n'
                 writer.write(encoded)

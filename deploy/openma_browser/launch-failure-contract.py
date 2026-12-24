@@ -31,9 +31,11 @@ ROOT=Path(__file__).parent.parent
 class Page:
  url='about:blank'
  def is_closed(self):return False
+ def on(self,*args):pass
  async def evaluate(self,*args):ROOT.joinpath('late-mutation').touch()
 class Context:
  pages=[Page()]
+ def on(self,*args):pass
  def set_default_timeout(self,*args):pass
  async def close(self):pass
 class Chromium:
