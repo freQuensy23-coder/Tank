@@ -178,7 +178,7 @@ func (s *Service) subject(ctx context.Context, eventID string, cutoff time.Time)
 		reached = now
 	}
 	view := eventdom.EventView(loaded, eventdom.Derived{})
-	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, publicPrecision(loaded.Event)
+	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, eventdom.PublicPrecision(loaded.Event.PublicPrecision)
 	selected, err := eventtime.EventAnchor(view, &reached)
 	if err != nil {
 		return subject{}, err
@@ -186,21 +186,6 @@ func (s *Service) subject(ctx context.Context, eventID string, cutoff time.Time)
 	return subject{loaded.Event, view, contracts.Anchor{
 		At: selected.TS.Time(), Kind: selected.Type, Exact: selected.TS.Precision == timeprec.Exact,
 	}, selected.Record()}, nil
-}
-
-func publicPrecision(event rows.Event) any {
-	if event.PublicPrecision == nil {
-		return nil
-	}
-	switch *event.PublicPrecision {
-	case rows.PrecisionExact:
-		return timeprec.Exact
-	case rows.PrecisionHour:
-		return "BUCKET(1h)"
-	case rows.PrecisionDay:
-		return "BUCKET(1d)"
-	}
-	return nil
 }
 
 func (s subject) describe(snapshot record.Record, tokenID string) error {

@@ -16,26 +16,19 @@ func AssessmentView(e rows.Event, tool string) (record.Record, error) {
 	if e.Assessment == nil || e.Class == nil {
 		return nil, fault.Value("%s needs set_assessment for this event first", tool)
 	}
-	return record.Record{
+	view := record.Record{
 		"event_id": e.EventID, "dims": e.Assessment.Dims, "class": string(*e.Class),
 		"class_reasons": e.Assessment.ClassReasons, "impact_horizon": e.Assessment.Horizon,
 		"cutoff": e.Assessment.AssessedAt,
-	}, nil
+	}
+	if len(e.Assessment.Magnitude) > 0 {
+		view["magnitude_basis"] = e.Assessment.Magnitude
+	}
+	return view, nil
 }
 
 func WithPrecision(view record.Record, e rows.Event) record.Record {
-	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, nil
-	if e.PublicPrecision == nil {
-		return view
-	}
-	switch *e.PublicPrecision {
-	case rows.PrecisionExact:
-		view["public_at_prec"] = timeprec.Exact
-	case rows.PrecisionHour:
-		view["public_at_prec"] = "BUCKET(1h)"
-	case rows.PrecisionDay:
-		view["public_at_prec"] = "BUCKET(1d)"
-	}
+	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, eventdom.PublicPrecision(e.PublicPrecision)
 	return view
 }
 

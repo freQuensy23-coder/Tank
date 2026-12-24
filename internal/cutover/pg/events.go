@@ -95,16 +95,9 @@ func fact(claim record.Record) rows.Fact {
 		}
 	}
 	if scope := record.Map(claim, "approval_dependency"); len(scope) > 0 {
-		var reason []string
-		if tokens := record.Strings(scope, "token_ids"); len(tokens) > 0 {
-			reason = append(reason, "tokens: "+strings.Join(tokens, ", "))
-		}
-		if claims := record.Strings(scope, "claim_ids"); len(claims) > 0 {
-			reason = append(reason, "facts: "+strings.Join(claims, ", "))
-		}
-		row.ApprovalDependency = &rows.ApprovalDependency{Status: record.Str(scope, "scope")}
-		if len(reason) > 0 {
-			row.ApprovalDependency.Reason = ptr(strings.Join(reason, "; "))
+		row.ApprovalDependency = &rows.ApprovalDependency{
+			Scope: record.Str(scope, "scope"), TokenIDs: record.Strings(scope, "token_ids"),
+			ClaimIDs: record.Strings(scope, "claim_ids"),
 		}
 	}
 	return row
@@ -311,7 +304,8 @@ func assess(row *rows.Event, assessments, chains []record.Record) (reason string
 		row.Class = ptr(rows.EventClass(class))
 		row.Assessment = &rows.Assessment{
 			Dims: record.Map(old, "dims"), ClassReasons: list(record.Strings(old, "class_reasons")),
-			Horizon: record.Map(old, "impact_horizon"), CaptureChains: newestChains(chains),
+			Magnitude: record.Map(old, "magnitude_basis"),
+			Horizon:   record.Map(old, "impact_horizon"), CaptureChains: newestChains(chains),
 			AssessedAt: record.Str(old, "cutoff"), AddedTokenIDs: []string{},
 		}
 	}

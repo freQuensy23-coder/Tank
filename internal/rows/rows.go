@@ -81,6 +81,7 @@ type Entity struct {
 type Assessment struct {
 	Dims          record.Record   `json:"dims"`
 	ClassReasons  []string        `json:"class_reasons"`
+	Magnitude     record.Record   `json:"magnitude_basis"`
 	Horizon       record.Record   `json:"horizon"`
 	CaptureChains []record.Record `json:"capture_chains"`
 	AssessedAt    string          `json:"assessed_at"`
@@ -144,6 +145,7 @@ type Fact struct {
 	Evidence            []Citation          `json:"evidence"`
 	Supersedes          []string            `json:"supersedes"`
 	ApprovalDependency  *ApprovalDependency `json:"approval_dependency"`
+	MilestoneID         *string             `json:"milestone_id"`
 }
 
 type Citation struct {
@@ -152,8 +154,9 @@ type Citation struct {
 }
 
 type ApprovalDependency struct {
-	Status string  `json:"status"`
-	Reason *string `json:"reason"`
+	Scope    string   `json:"scope"`
+	TokenIDs []string `json:"token_ids"`
+	ClaimIDs []string `json:"claim_ids"`
 }
 
 type Contradiction struct {

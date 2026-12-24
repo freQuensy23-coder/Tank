@@ -159,7 +159,8 @@ func frozenAssessment(shown record.Record, chains []any) *rows.Assessment {
 	}
 	return &rows.Assessment{
 		Dims: record.Map(old, "dims"), ClassReasons: list(record.Strings(old, "class_reasons")),
-		Horizon: record.Map(old, "impact_horizon"), CaptureChains: newestChains(of), AssessedAt: record.Str(old, "cutoff"),
+		Magnitude: record.Map(old, "magnitude_basis"),
+		Horizon:   record.Map(old, "impact_horizon"), CaptureChains: newestChains(of), AssessedAt: record.Str(old, "cutoff"),
 		AddedTokenIDs: []string{},
 	}
 }

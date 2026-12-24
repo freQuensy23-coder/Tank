@@ -7,7 +7,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
@@ -41,18 +40,10 @@ func (c *Context) Event(ctx context.Context, q store.Querier, eventID string) (r
 	for _, reading := range eventdom.Readings(snapshot) {
 		for _, fact := range reading.Facts {
 			if !eventdom.IsOutcome(fact) {
-				claims = append(claims, claimView(eventID, reading.ReadingID, fact))
+				claims = append(claims, eventdom.FactView(eventID, reading.ReadingID, fact))
 			}
 		}
 	}
 	view["claims"] = claims
 	return view, nil
-}
-
-func claimView(eventID, readingID string, fact rows.Fact) record.Record {
-	view := eventdom.FactView(eventID, readingID, fact)
-	if fact.State == nil {
-		view["state_claim"] = nil
-	}
-	return view
 }

@@ -94,7 +94,7 @@ func (s *Set) assessed(snapshot eventsdb.Snapshot, given record.Record, now time
 	event.Class = &class
 	event.Assessment = &rows.Assessment{
 		Dims: record.Map(shown, "dims"), ClassReasons: append([]string{}, record.Strings(shown, "class_reasons")...),
-		Horizon: record.Map(shown, "impact_horizon"), CaptureChains: currentChains(event.Assessment, chains),
+		Magnitude: record.Map(shown, "magnitude_basis"), Horizon: record.Map(shown, "impact_horizon"), CaptureChains: currentChains(event.Assessment, chains),
 		AssessedAt: timeprec.ISO(now),
 	}
 	if event.Lifecycle == rows.LifecycleClosed {

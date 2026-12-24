@@ -144,6 +144,7 @@ func FactView(eventID, readingID string, f rows.Fact) record.Record {
 		"verified":       f.Verified,
 		"evidence":       evidence,
 		"accepted":       true,
+		"state_claim":    nil,
 	}
 	if f.State != nil {
 		view["state_claim"] = *f.State
@@ -154,7 +155,27 @@ func FactView(eventID, readingID string, f rows.Fact) record.Record {
 	if len(f.Supersedes) > 0 {
 		view["supersedes_claim_ids"] = slices.Clone(f.Supersedes)
 	}
+	if d := f.ApprovalDependency; d != nil {
+		view["approval_dependency"] = record.Record{
+			"scope": d.Scope, "token_ids": slices.Clone(d.TokenIDs), "claim_ids": slices.Clone(d.ClaimIDs),
+		}
+	}
 	return view
+}
+
+func PublicPrecision(p *rows.Precision) any {
+	if p == nil {
+		return nil
+	}
+	switch *p {
+	case rows.PrecisionExact:
+		return timeprec.Exact
+	case rows.PrecisionHour:
+		return "BUCKET(1h)"
+	case rows.PrecisionDay:
+		return "BUCKET(1d)"
+	}
+	return nil
 }
 
 func ReadingView(r rows.Reading) record.Record {

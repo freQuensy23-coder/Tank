@@ -1,9 +1,7 @@
 package write
 
 import (
-	"fmt"
 	"slices"
-	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -49,7 +47,9 @@ func acceptClaims(given []record.Record, itemID, eventID, readingID string, know
 				TokenIDs: record.Strings(dependency, "token_ids"),
 				FactIDs:  record.Strings(dependency, "claim_ids"),
 			}
-			found.approvals[fact.ID], fact.ApprovalDependency = approval, storedApproval(approval)
+			found.approvals[fact.ID], fact.ApprovalDependency = approval, &rows.ApprovalDependency{
+				Scope: approval.Scope, TokenIDs: approval.TokenIDs, ClaimIDs: approval.FactIDs,
+			}
 		}
 		found.facts = append(found.facts, fact)
 		found.shown = append(found.shown, shownClaim(claim, fact, eventID, readingID))
@@ -94,14 +94,6 @@ func citations(claim record.Record, itemID string) []rows.Citation {
 		cited = append(cited, rows.Citation{ItemID: itemID, Quote: quote})
 	}
 	return cited
-}
-
-func storedApproval(a eventdom.Approval) *rows.ApprovalDependency {
-	reason := "claims: " + strings.Join(a.FactIDs, ", ")
-	if len(a.TokenIDs) > 0 {
-		reason = fmt.Sprintf("tokens: %s; %s", strings.Join(a.TokenIDs, ", "), reason)
-	}
-	return &rows.ApprovalDependency{Status: a.Scope, Reason: &reason}
 }
 
 func shownClaim(claim record.Record, fact rows.Fact, eventID, readingID string) record.Record {

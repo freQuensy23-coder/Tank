@@ -96,7 +96,7 @@ func TestDependencyOfARejectionIsKept(t *testing.T) {
 		t.Fatal(err)
 	}
 	stored := found.facts[0].ApprovalDependency
-	same(t, stored.Status+" "+*stored.Reason, "TOKEN tokens: uniswap:UNI; claims: OBS-A.1")
+	same(t, *stored, "{TOKEN [uniswap:UNI] [OBS-A.1]}")
 	same(t, found.approvals["OBS-B.1"], "{TOKEN [uniswap:UNI] [OBS-A.1]}")
 	same(t, record.Path(found.shown[0].(record.Record), "approval_dependency", "scope"), "TOKEN")
 }

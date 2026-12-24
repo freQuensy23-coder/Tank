@@ -25,7 +25,7 @@ func fullEvent(id string) rows.Event {
 	e.Class, e.MajorAt = ptr(rows.ClassMajor), ptr(at)
 	e.Assessment = &rows.Assessment{
 		Dims:         record.Record{"magnitude": record.Record{"value": 8.0, "whole": 8}},
-		ClassReasons: []string{"large"}, Horizon: record.Record{"impact_start": "NOW"},
+		ClassReasons: []string{"large"}, Magnitude: record.Record{"kind": "USAGE_REVENUE"}, Horizon: record.Record{"impact_start": "NOW"},
 		CaptureChains: []record.Record{{"token_id": "AAVE"}}, AssessedAt: "2020-03-01T12:00:00Z", AddedTokenIDs: []string{"UNI"},
 	}
 	e.Beneficiaries = &rows.Beneficiaries{
@@ -150,7 +150,7 @@ func TestReadingsAndFacts(t *testing.T) {
 		PublicPrecision: ptr(rows.PrecisionDay), PublicBasis: ptr("Earliest: x"), Freshness: ptr("STALE"), StageAfter: ptr("LIVE"),
 		Facts: []rows.Fact{
 			{ID: "OBS-B.1", Type: "STATE", State: ptr("LIVE"), Verified: true, Evidence: []rows.Citation{{ItemID: "ITM-1", Quote: "q"}},
-				Supersedes: []string{}, ApprovalDependency: &rows.ApprovalDependency{Status: "NONE"}},
+				Supersedes: []string{}, ApprovalDependency: &rows.ApprovalDependency{Scope: "EVENT", TokenIDs: []string{}, ClaimIDs: []string{"OBS-0.1"}}},
 			{ID: "OBS-B.2", Quote: "second", Evidence: []rows.Citation{}, Supersedes: []string{"OBS-B.1"}},
 			{ID: "CLM-OLD", Quote: "converted", Evidence: []rows.Citation{}, Supersedes: []string{}},
 		},

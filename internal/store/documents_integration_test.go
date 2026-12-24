@@ -27,7 +27,7 @@ func TestDocumentsInsideRowTypesKeepTheirNumbers(t *testing.T) {
 	exec(t, s, addEvent, at)
 	exec(t, s, "UPDATE tank.events SET assessment = $1", assessment)
 	const want = `{"dims": {"a": {"count": 1, "level": 1.0}}, "horizon": {"at": "2020-02-29T23:59:59.123456Z", "list": [2.0, 2], "price": "101.50"}, ` +
-		`"assessed_at": "x", "class_reasons": ["ab"], "capture_chains": [{"score": 0.5, "whole": 14400.0}], "added_token_ids": []}`
+		`"assessed_at": "x", "class_reasons": ["ab"], "capture_chains": [{"score": 0.5, "whole": 14400.0}], "added_token_ids": [], "magnitude_basis": null}`
 	if got := one[string](t, s, "SELECT assessment::text FROM tank.events", nil); got != want {
 		t.Fatalf("got  %s\nwant %s", got, want)
 	}

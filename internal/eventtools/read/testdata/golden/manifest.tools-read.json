@@ -7,7 +7,7 @@
   "files": {
     "lookups.jsonl.gz": {
       "cases": 42,
-      "sha256": "66a015addf5e7ab9dd400450845d386a9be59d4b807e1955e8f297099f1529d2"
+      "sha256": "a1ceaa7a603108525b9cdb440fc0cc11e9580051990f5973d1733a1a023e6a82"
     },
     "rules.jsonl.gz": {
       "cases": 48,

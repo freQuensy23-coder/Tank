@@ -33,11 +33,11 @@ func TestDocumentsAreWrittenExactly(t *testing.T) {
 		"no facts": {[]rows.Fact(nil), `[]`},
 		"numbers keep their kind": {
 			rows.Assessment{Dims: dims, AssessedAt: "x"},
-			`{"dims":{"none":null,"real":14400.0,"stored":2.0,"tiny":1e-05,"whole":14400},"class_reasons":[],"horizon":{},"capture_chains":[],"assessed_at":"x","added_token_ids":[]}`,
+			`{"dims":{"none":null,"real":14400.0,"stored":2.0,"tiny":1e-05,"whole":14400},"class_reasons":[],"magnitude_basis":{},"horizon":{},"capture_chains":[],"assessed_at":"x","added_token_ids":[]}`,
 		},
 		"lists inside a fact": {
 			rows.Fact{ID: "OBS-1.1", Quote: "a\x00b<&>\U0001f600\xed\xa0\x80"},
-			`{"fact_id":"OBS-1.1","type":"","quote":"ab<&>\ud83d\ude00","subject":"","predicate":"","object":"","state_claim":null,"directionality":"","evidence_class":"","verified":false,"verification_missing":null,"evidence":[],"supersedes":[],"approval_dependency":null}`,
+			`{"fact_id":"OBS-1.1","type":"","quote":"ab<&>\ud83d\ude00","subject":"","predicate":"","object":"","state_claim":null,"directionality":"","evidence_class":"","verified":false,"verification_missing":null,"evidence":[],"supersedes":[],"approval_dependency":null,"milestone_id":null}`,
 		},
 		"layers in order": {
 			rows.Beneficiaries{Layers: map[string]rows.Layer{"B": {}, "A": {Edges: []string{"EDG-1"}}}},

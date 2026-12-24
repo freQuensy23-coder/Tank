@@ -87,6 +87,9 @@ func assessmentViews(e rows.Event) []any {
 		"event_id": e.EventID, "dims": e.Assessment.Dims, "class": nil, "class_reasons": e.Assessment.ClassReasons,
 		"impact_horizon": e.Assessment.Horizon, "cutoff": e.Assessment.AssessedAt,
 	}
+	if len(e.Assessment.Magnitude) > 0 {
+		view["magnitude_basis"] = e.Assessment.Magnitude
+	}
 	if e.Class != nil {
 		view["class"] = string(*e.Class)
 	}

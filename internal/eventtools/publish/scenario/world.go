@@ -184,7 +184,7 @@ VALUES ($1, $2, $1, $3, 'EVIDENCE')`, item, record.Str(given, "source"), w.Clock
 			Subject: record.Str(fact, "subject"), Predicate: record.Str(fact, "predicate"),
 			Object: record.Str(fact, "object"), State: record.StrPtr(fact, "state_claim"),
 			Directionality: record.Str(fact, "directionality"), EvidenceClass: record.Str(fact, "evidence_class"),
-			Verified: record.Truthy(fact["verified"]), Supersedes: []string{},
+			Verified: record.Truthy(fact["verified"]), Supersedes: []string{}, MilestoneID: record.StrPtr(fact, "milestone_id"),
 			Evidence: []rows.Citation{{ItemID: item, Quote: record.Str(fact, "quote")}},
 		})
 	}

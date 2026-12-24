@@ -105,7 +105,7 @@ func TestIncompleteRowsAreConvertedAndNamed(t *testing.T) {
 	for _, one := range []struct{ sql, want string }{
 		{`SELECT status || ' ' || outcome FROM tank.items WHERE item_id = 'ITM-SEED-noevent'`, "FAILED AGENT_INCOMPLETE"},
 		{`SELECT status || ' ' || (route ->> 'reanalysis') FROM tank.items WHERE item_id = 'ITM-SEED-unfinished'`, "NEW 3"},
-		{`SELECT facts #>> '{0,approval_dependency,status}' || ' ' || (facts #>> '{0,approval_dependency,reason}') FROM tank.event_items WHERE reading_id = 'OBS-SEED-first'`, "PENDING tokens: a; facts: b"},
+		{`SELECT facts #>> '{0,approval_dependency,scope}' || ' ' || (facts #>> '{0,approval_dependency,token_ids,0}') || ' ' || (facts #>> '{0,approval_dependency,claim_ids,0}') FROM tank.event_items WHERE reading_id = 'OBS-SEED-first'`, "PENDING a b"},
 		{`SELECT (session_id IS NULL)::text FROM tank.cards WHERE event_id = 'EVT-SEED-survivor'`, "true"},
 		{`SELECT jsonb_array_length(entities)::text FROM tank.events WHERE event_id = 'EVT-SEED-open'`, "2"},
 	} {

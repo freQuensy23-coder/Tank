@@ -314,16 +314,23 @@ func TestFactIDs(t *testing.T) {
 
 func TestViewsOmitWhatIsNotKnown(t *testing.T) {
 	bare := eventdom.FactView("EVT-1", "OBS-1", rows.Fact{ID: "OBS-1.1"})
-	for _, key := range []string{"state_claim", "verification_missing", "supersedes_claim_ids"} {
+	if state, shown := bare["state_claim"]; !shown || state != nil {
+		t.Errorf("state_claim is %v", state)
+	}
+	for _, key := range []string{"verification_missing", "supersedes_claim_ids", "approval_dependency"} {
 		if _, shown := bare[key]; shown {
 			t.Errorf("%s is shown", key)
 		}
 	}
 	full := eventdom.FactView("EVT-1", "OBS-1", rows.Fact{
 		State: ptr("LIVE"), VerificationMissing: ptr("why"), Supersedes: []string{"OBS-0.1"},
-		Evidence: []rows.Citation{{ItemID: "ITM-1", Quote: "q"}},
+		ApprovalDependency: &rows.ApprovalDependency{Scope: "TOKEN", TokenIDs: []string{"a"}, ClaimIDs: []string{"OBS-0.2"}},
+		Evidence:           []rows.Citation{{ItemID: "ITM-1", Quote: "q"}},
 	})
 	same(t, full["evidence"], any([]any{record.Record{"item_id": "ITM-1", "quote": "q"}}))
+	same(t, full["approval_dependency"], any(record.Record{
+		"scope": "TOKEN", "token_ids": []string{"a"}, "claim_ids": []string{"OBS-0.2"},
+	}))
 	same(t, full["supersedes_claim_ids"], any([]string{"OBS-0.1"}))
 	reading := eventdom.ReadingView(rows.Reading{ReadingID: "OBS-1", Link: rows.LinkDenial, PublicAt: ptr(now())})
 	same(t, reading["link_type"], any("DENIAL"))

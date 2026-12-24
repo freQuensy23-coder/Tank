@@ -451,6 +451,7 @@ func TestMilestoneOutcomeIsNotAClaimOfTheCard(t *testing.T) {
 		"contradictions": []any{}, "facts": []any{record.Record{
 			"type": "MILESTONE", "subject": "Vote", "predicate": "milestone_outcome", "object": "CONFIRMED", "quote": "The vote passed",
 			"directionality": "NEUTRAL", "evidence_class": "PRIMARY", "verified": true,
+			"milestone_id": "CND-VOTE",
 		}},
 	})
 	w.Published("FULL", "GENERATED")

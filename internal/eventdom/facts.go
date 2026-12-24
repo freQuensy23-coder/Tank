@@ -79,7 +79,7 @@ func milestones(s eventsdb.Snapshot, statuses ...rows.WatchStatus) []rows.Watch 
 }
 
 func IsOutcome(f rows.Fact) bool {
-	return f.Type == FactMilestone && f.Predicate == predicateOutcome
+	return f.MilestoneID != nil
 }
 
 func NewMilestoneFact(w rows.Watch, outcome string, evidence []rows.Citation) rows.Fact {
@@ -93,6 +93,7 @@ func NewMilestoneFact(w rows.Watch, outcome string, evidence []rows.Citation) ro
 		Verified:       true,
 		Evidence:       slices.Clone(evidence),
 		Supersedes:     []string{},
+		MilestoneID:    &w.WatchID,
 	}
 	if len(evidence) > 0 {
 		fact.Quote = evidence[0].Quote

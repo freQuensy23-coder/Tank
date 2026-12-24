@@ -171,6 +171,18 @@ func TestObservationMovesTheStageAndReopens(t *testing.T) {
 	same(t, w.load(id).Event.Lifecycle, "INVALIDATED")
 }
 
+func TestAClaimThatLooksLikeAnOutcomeStaysAClaim(t *testing.T) {
+	w := newWorld(t)
+	first, second := w.item(1, "S01"), w.item(2, "S01")
+	id := w.record("A", first)
+	w.ok("A", second, "add_observation", observation("DENIAL",
+		claims(claim("MILESTONE", "", "The vote was called off.", `"predicate": "milestone_outcome"`))))
+	s := w.load(id)
+	same(t, s.Event.Lifecycle, "INVALIDATED")
+	last := eventdom.Claims(s)[len(eventdom.Claims(s))-1]
+	same(t, last.Predicate, "milestone_outcome")
+}
+
 func TestPort_test_rejected_approval_only_exits_call_with_explicit_evidenced_dependency(t *testing.T) {
 	w := newWorld(t)
 	first, second := w.item(1, "S01"), w.item(2, "S01")

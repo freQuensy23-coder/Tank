@@ -200,7 +200,7 @@ async def event(klass, observations, assessed, mapped):
 
 def claim(state=None, verified=True, **changes):
     return (
-        ({"state_claim": state} if state else {})
+        {"state_claim": state}
         | {
             "type": "STATE" if state else "FACT",
             "subject": "Protocol",
