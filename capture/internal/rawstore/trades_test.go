@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -34,6 +35,48 @@ type lines struct{ got [][]byte }
 func (l *lines) Insert(_ context.Context, _ string, batch [][]byte) error {
 	l.got = append(l.got, batch...)
 	return nil
+}
+
+type full struct {
+	lines
+	refuse bool
+}
+
+func (f *full) Insert(ctx context.Context, table string, batch [][]byte) error {
+	if f.refuse {
+		return &clickhouse.StatusError{Status: 500, Body: "Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE)"}
+	}
+	return f.lines.Insert(ctx, table, batch)
+}
+
+func TestAFullDiskKeepsThePrintsInOrder(t *testing.T) {
+	sink := &full{refuse: true}
+	w := writer(sink, &bytes.Buffer{})
+	at := time.Date(2026, 12, 23, 19, 19, 48, 0, time.UTC)
+	for _, id := range []string{"1", "2"} {
+		w.Add(print(id, at))
+		if err := w.Flush(testkit.Context(t), at); err == nil {
+			t.Fatal("a refused insert is not reported")
+		}
+	}
+	sink.refuse = false
+	w.Add(print("3", at))
+	for range 2 {
+		if err := w.Flush(testkit.Context(t), at); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var ids []string
+	for _, line := range sink.got {
+		var row map[string]any
+		if err := json.Unmarshal(line, &row); err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, row["trade_id"].(string))
+	}
+	if !slices.Equal(ids, []string{"1", "2", "3"}) {
+		t.Fatalf("every print is written once, in order, when there is space again: %v", ids)
+	}
 }
 
 func TestCoinbaseReprintKeepsTheFirstStamp(t *testing.T) {
