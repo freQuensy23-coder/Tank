@@ -5,7 +5,26 @@ BODY = (
     '<rss version="2.0"><channel><title>Новости</title>'
     "<item><guid>g</guid><title>Café</title></item></channel></rss>"
 )
-DOCTYPES = ["r&#0;ss", "r<bss>", "rss&", "rss=", "r:s&", "r:", "rss,", "rss+", "é<", "rss [", "rss>", "r:s:t", "r::s", "r|", "r)", "r?", "a:1", ":r&"]
+DOCTYPES = [
+    "r&#0;ss",
+    "r<bss>",
+    "rss&",
+    "rss=",
+    "r:s&",
+    "r:",
+    "rss,",
+    "rss+",
+    "é<",
+    "rss [",
+    "rss>",
+    "r:s:t",
+    "r::s",
+    "r|",
+    "r)",
+    "r?",
+    "a:1",
+    ":r&",
+]
 UNKNOWN_NAMES = [
     "unicode",
     "x-sjis",
@@ -27,6 +46,12 @@ def declared(name):
     return f'<?xml version="1.0" encoding="{name}"?>'
 
 
+def nested(depth):
+    links = "".join(f'<!ENTITY a{level} "{f"&a{level - 1};" * 10}">' for level in range(1, depth))
+    head = f'<?xml version="1.0"?><!DOCTYPE rss [<!ENTITY a0 "ha">{links}]>'
+    return f"{head}{BODY.replace('Café', f'&a{depth - 1};')}".encode()
+
+
 def cases():
     for name in DOCTYPES:
         yield DAMAGED, f"doctype {name}", document, [f"{declared('utf-8')}<!DOCTYPE {name}{BODY}".encode()]
@@ -42,3 +67,5 @@ def cases():
     yield DAMAGED, "a mark, another name and a broken byte", document, [marked.replace("é".encode(), b"\xe9")]
     for uri in ("http://wellformedweb.org/CommentAPI/", "http://purl.org/rss/1.0/", "http://e.org/own"):
         yield DAMAGED, f"empty prefix of {uri}", document, [RDF.format(f'xmlns:="{uri}"').encode()]
+    for depth in (3, 8, 12):
+        yield DAMAGED, f"entities nested {depth} deep", document, [nested(depth)]

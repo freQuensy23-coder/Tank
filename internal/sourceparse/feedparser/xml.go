@@ -11,6 +11,11 @@ import (
 const xmlNamespace = "http://www.w3.org/XML/1998/namespace"
 
 const (
+	freeExpansion    = 8 << 20
+	largestExpansion = 100
+)
+
+const (
 	badToken      = "not well-formed (invalid token)"
 	badSyntax     = "syntax error"
 	noElement     = "no element found"
@@ -57,6 +62,8 @@ type xmlParser struct {
 	bindings []binding
 	open     []openElement
 	expanded []string
+	outside  int
+	inserted int
 }
 
 func parseXML(data string, handler xmlHandler) (problem string) {
@@ -369,6 +376,13 @@ func (p *xmlParser) expand(start int, t token) *xmlError {
 		return &xmlError{"undefined entity", start}
 	case slices.Contains(p.expanded, name):
 		return &xmlError{"recursive entity reference", start}
+	}
+	if len(p.expanded) == 0 {
+		p.outside = t.next
+	}
+	p.inserted += len(text)
+	if total := p.outside + p.inserted; total >= freeExpansion && total > largestExpansion*p.outside {
+		return &xmlError{"limit on input amplification factor (from DTD and entities) breached", start}
 	}
 	outer := p.data
 	p.data, p.expanded = text, append(p.expanded, name)
