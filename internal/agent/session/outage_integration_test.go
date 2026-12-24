@@ -5,9 +5,12 @@ package session
 import (
 	"context"
 	"io"
+	"io/fs"
 	"net"
 	"net/url"
 	"sync"
+	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 
@@ -131,6 +134,38 @@ func TestPostgresGoesAwayAroundTheEndOfATurn(t *testing.T) {
 				t.Fatalf("%+v", session)
 			}
 			same(t, w.read(id), "watch:W | telegram:1")
+		})
+	}
+}
+
+func TestAFullDiskCostsNoAttempt(t *testing.T) {
+	for _, reason := range []error{syscall.ENOSPC, syscall.EDQUOT, syscall.EROFS, syscall.EMFILE, syscall.ENFILE, syscall.ENOMEM} {
+		t.Run(reason.Error(), func(t *testing.T) {
+			w := newWorld(t)
+			s := w.service()
+			w.event("E")
+			id := w.mustPost(s, fired("E", "W"))
+			var full atomic.Bool
+			full.Store(true)
+			w.mu.Lock()
+			w.open = func(string, contracts.SessionFiles) error {
+				if full.Load() {
+					return &fs.PathError{Op: "mkdir", Path: "agent-sessions", Err: reason}
+				}
+				return nil
+			}
+			w.mu.Unlock()
+			w.onRun(func(context.Context, contracts.Turn) (string, error) { return "answer", nil })
+			stop := w.start(s)
+			defer stop()
+			testkit.Eventually(t, patience, func() bool { return len(w.clock.waits()) >= 4 })
+			same(t, w.session(id).TurnAttempts, 0)
+			full.Store(false)
+			testkit.Eventually(t, patience, func() bool { return w.read(id) == "watch:W" && s.loop.Idle() })
+			session := w.session(id)
+			if session.TurnAttempts != 0 || session.TurnStartedAt != nil || session.Status != "OPEN" {
+				t.Fatalf("%+v", session)
+			}
 		})
 	}
 }

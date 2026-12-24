@@ -3,6 +3,8 @@ package session
 import (
 	"context"
 	"errors"
+	"strings"
+	"syscall"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -114,6 +116,24 @@ type sandboxOutage struct{ cause error }
 func (e *sandboxOutage) Error() string     { return e.cause.Error() }
 func (e *sandboxOutage) Unwrap() error     { return e.cause }
 func (e *sandboxOutage) ErrorKind() string { return "SandboxUnavailable" }
+
+const noSpace = "no space left on device"
+
+func exhausted(err error) bool {
+	for _, reason := range []error{
+		syscall.ENOSPC, syscall.EDQUOT, syscall.EROFS, syscall.EMFILE, syscall.ENFILE, syscall.ENOMEM,
+	} {
+		if errors.Is(err, reason) {
+			return true
+		}
+	}
+	for ; err != nil; err = errors.Unwrap(err) {
+		if strings.Contains(err.Error(), noSpace) {
+			return true
+		}
+	}
+	return false
+}
 
 func outage(err error) bool {
 	var sandbox *sandboxOutage

@@ -5,9 +5,27 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/jackc/pgx/v5/pgconn"
+
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
+
+func TestOnlyATroubleOfTheServerIsAnOutage(t *testing.T) {
+	for code, want := range map[string][2]bool{
+		"53100": {true, false}, "53200": {true, false}, "58030": {true, false}, "57P01": {true, false}, "08006": {true, false},
+		"53300": {true, false}, "23514": {false, true}, "23505": {false, true}, "22P02": {false, true}, "40P01": {false, false},
+		"42P01": {false, false},
+	} {
+		err := store.Classify(t.Context(), &pgconn.PgError{Code: code})
+		if got := [2]bool{store.Outage(err), store.Refused(err)}; got != want {
+			t.Errorf("%s gives %v, want %v", code, got, want)
+		}
+	}
+	if store.Outage(nil) || store.Refused(nil) {
+		t.Error("no error is an outage or a refusal")
+	}
+}
 
 func TestCleanTextRemovesWhatPostgresRefuses(t *testing.T) {
 	for input, want := range map[string]string{

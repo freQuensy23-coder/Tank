@@ -99,7 +99,7 @@ func (s *Service) openBox(ctx context.Context, session rows.Session, active inpu
 		}
 	}
 	box, err := s.Sandbox.Open(ctx, session.SessionID, files)
-	if err != nil && ctx.Err() == nil && s.Sandbox.Ready(ctx) != nil {
+	if err != nil && ctx.Err() == nil && (exhausted(err) || s.Sandbox.Ready(ctx) != nil) {
 		return nil, &sandboxOutage{cause: err}
 	}
 	return box, err

@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io/fs"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -48,6 +49,22 @@ func TestOnlyInfrastructureIsAnOutage(t *testing.T) {
 	for _, err := range []error{fault.Value("x"), errors.New("x"), fault.Wrap("UniqueViolation", nil, "x")} {
 		if outage(err) {
 			t.Error(err)
+		}
+	}
+}
+
+func TestAFullDiskOfDockerIsRecognised(t *testing.T) {
+	daemon := errors.New("Error response from daemon: mkdir /var/lib/docker/overlay2/x: no space left on device")
+	for _, c := range []struct {
+		err  error
+		want bool
+	}{
+		{fault.Wrap(fault.RuntimeError, daemon, "The sandbox container cannot be created"), true},
+		{fault.Wrap(fault.RuntimeError, errors.New("no such image"), "The sandbox container cannot be created"), false},
+		{fs.ErrPermission, false}, {nil, false},
+	} {
+		if got := exhausted(c.err); got != c.want {
+			t.Errorf("%v gives %v", c.err, got)
 		}
 	}
 }

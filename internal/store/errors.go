@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -109,6 +110,7 @@ var classKinds = map[string]fault.Kind{
 
 var outages = []string{
 	"OperationalError", "AdminShutdown", "CrashShutdown", "CannotConnectNow", "TooManyConnections",
+	"DiskFull", "OutOfMemory", "IoError",
 }
 
 type sqlError struct {
@@ -122,6 +124,11 @@ func (e *sqlError) ErrorKind() string { return e.kind }
 
 func Outage(err error) bool {
 	return err != nil && slices.Contains(outages, fault.KindOf(err))
+}
+
+func Refused(err error) bool {
+	var state *pgconn.PgError
+	return errors.As(err, &state) && (strings.HasPrefix(state.Code, "22") || strings.HasPrefix(state.Code, "23"))
 }
 
 func stateKind(code string) fault.Kind {
