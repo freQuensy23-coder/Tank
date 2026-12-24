@@ -277,6 +277,31 @@ python3() {
         )
 
 
+def test_a_slow_roll_leaves_the_whole_limit_to_the_checks(tmp_path):
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+    (tmp_path / "now").write_text("1000\n")
+    hook = """date() { if [ "$*" = +%s ]; then cat now; else command date "$@"; fi; }
+roll() { echo 1500 > now; }
+verify() { return 0; }
+docker() { return 0; }
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    assert source.count(marker) == 1
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    result = subprocess.run(
+        ["bash", str(script), CANDIDATE],
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={**os.environ, "LIMIT": "480"},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / "deployed").read_text() == CANDIDATE + "\n"
+
+
 UNIT = "etc/systemd/system/srv-tank\\x2ddeploy.mount"
 DROPIN = "etc/systemd/system/tank-nexus-docker.service.d/50-production-storage.conf"
 CHECK = "srv/tank-nexus/tools/check-production-storage"

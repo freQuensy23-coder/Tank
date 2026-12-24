@@ -408,13 +408,12 @@ if [ -d "releases/$SHA/stack" ]; then worker_source="releases/$SHA/stack/apify/x
 if [ -d "$worker_source" ]; then
   worker=$(python3 apify_worker.py publish "$worker_source" "$SHA") || { echo "X worker publication failed; Tank unchanged"; exit 1; }
 fi
-start=$(date +%s)
 since=$(date -u +%FT%TZ)
 echo "deploy $SHA at $since; previous ${previous:-none}"
 out=""
 tank_started=yes
 if roll "$SHA"; then
-  if [ "$held" = yes ]; then start=$(date +%s); fi
+  start=$(date +%s)
   while [ $(( $(date +%s) - start )) -lt "$LIMIT" ]; do
     if out=$(verify "$since" 2>&1); then
       trap '' HUP INT PIPE TERM
