@@ -928,7 +928,7 @@ Everything else about an event is read from its data, not from a state: whether 
 
 **Closing.** The minute timer closes an OPEN event when it has no open call, no armed watch, no milestone that has fired and is not settled, no card waiting to be sent, and ⚙7 days (`event_close_days`) have passed since the latest of: its last news, its newest card, a closed call, a fired watch. This holds also for an event that was never assessed.
 
-**Sessions.** A session is closed ⚙7 days after its last input when its event is not OPEN any more, or it has no event, or it FAILED; no input waits, no item is still with it, and no call or watch of the event is open. A session whose event got a card, or that received a question of a reader, stays open, so that a reply can still be answered. Closing removes the container with its files; the conversation is deleted 90 days later.
+**Sessions.** A session is closed ⚙7 days after its last input when its event is not OPEN any more, or it has no event, or it FAILED; no input waits, no item is still with it, and no call or watch of the event is open. An open call or watch does not keep a FAILED session open: what comes of it goes to another session of the event. A session whose event got a card, or that received a question of a reader, stays open, so that a reply can still be answered. Closing removes the container with its files; the conversation is deleted 90 days later.
 
 STRUCTURAL_SHOCK sends a PARTIAL card as soon as the class and certainty are settled, while the analysis continues; the FULL card is threaded to it. PRELIMINARY delivery does not set ordinary first-card delivery metrics. An armed timed review keeps its event open; when it fires, that counts as activity without changing `known_at` or `public_at`.
 
