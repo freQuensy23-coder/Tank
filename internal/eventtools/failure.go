@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -109,7 +110,14 @@ func fromTransport(err error) bool {
 		kinded  fault.Kinded
 		network net.Error
 	)
-	return errors.As(err, &kinded) || errors.As(err, &network)
+	if errors.As(err, &kinded) {
+		return true
+	}
+	if !errors.As(err, &network) {
+		return false
+	}
+	_, ofFile := network.(syscall.Errno)
+	return !ofFile
 }
 
 func statusFailure(e *httpx.StatusError) (reason, category string) {

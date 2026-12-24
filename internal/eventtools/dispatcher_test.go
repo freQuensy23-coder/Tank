@@ -4,10 +4,15 @@ import (
 	"context"
 	"errors"
 	"io"
+	"io/fs"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strconv"
+	"syscall"
 	"testing"
 	"time"
 
@@ -102,12 +107,17 @@ func failed(kind, text string, status int, after string) error {
 func TestFailuresOfGoErrors(t *testing.T) {
 	d := dispatcher(t, eventtools.Deps{})
 	unclassified := &url.Error{Op: "Get", URL: "https://example.com", Err: io.ErrUnexpectedEOF}
+	_, missing := os.OpenRoot(filepath.Join(t.TempDir(), "workspace"))
+	refused := &net.OpError{Op: "dial", Net: "tcp", Err: os.NewSyscallError("connect", syscall.ECONNREFUSED)}
 	for name, c := range map[string]struct {
 		err                    error
 		kind, category, status string
 	}{
 		"refusal":          {&contracts.Refusal{Reason: "No"}, "ValueError", "VALIDATION", "REFUSED"},
 		"plain error":      {errors.New("broken"), "RuntimeError", "TOOL_EXECUTION", "ERROR"},
+		"no such file":     {missing, "RuntimeError", "TOOL_EXECUTION", "ERROR"},
+		"full disk":        {&fs.PathError{Op: "write", Path: "/x", Err: syscall.ENOSPC}, "RuntimeError", "TOOL_EXECUTION", "ERROR"},
+		"no connection":    {refused, "ConnectError", "SOURCE_TRANSPORT", "ERROR"},
 		"transport":        {unclassified, "RuntimeError", "SOURCE_TRANSPORT", "ERROR"},
 		"part of a second": {&contracts.RateLimitedError{After: time.Second / 2}, "CaptureRateLimited", "SOURCE_RATE_LIMITED", "ERROR"},
 	} {
