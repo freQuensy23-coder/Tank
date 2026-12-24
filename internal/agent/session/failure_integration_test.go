@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -166,7 +168,7 @@ func TestAPostDuringTheFinalFailureReachesTheNewSession(t *testing.T) {
 	posted := make(chan contracts.Posted, 1)
 	failed := make(chan error, 1)
 	w.tx(func(ctx context.Context, tx store.Tx) error {
-		if err := s.failOnce(ctx, tx, &job{sessionID: old, attempts: 1}, "x", false, 0); err != nil {
+		if err := s.failOnce(ctx, tx, &job{sessionID: old, attempts: 1}, "x", false); err != nil {
 			return err
 		}
 		go func() {
@@ -240,4 +242,37 @@ func TestAReplaySendsNoReminderAndAnswersNoReader(t *testing.T) {
 	must(t, s.closeStep(w.ctx(), testkit.Now()))
 	session := w.session(id)
 	same(t, session.Status+" "+rows.SessionStatus(*session.StatusReason), "CLOSED REPLAY")
+}
+
+func TestAMovedQuestionNamesItsNewSession(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	s.loop.Slots = 1
+	w.event("E")
+	old := w.mustPost(s, fired("E", "W"))
+	ask := func(message int64) int64 {
+		var id int64
+		w.tx(func(ctx context.Context, tx store.Tx) (err error) {
+			id, _, err = store.One[int64](ctx, tx, `INSERT INTO tank.telegram_messages
+(direction, kind, dedup_key, chat_id, message_id, session_id, content, status, created_at)
+VALUES ('IN', 'QUESTION', 'in:1:' || @message::bigint, 1, @message::bigint, @session, '{}', 'HANDLED', now()) RETURNING id`,
+				pgx.NamedArgs{"message": message, "session": old})
+			return err
+		})
+		w.mustPost(s, question(old, id))
+		return id
+	}
+	ask(1)
+	ask(2)
+	w.onRun(failing("x"))
+	w.failTwice(s)
+	next := strings.TrimPrefix(w.sessions(), old+" | ")
+	same(t, w.list(`SELECT session_id FROM tank.telegram_messages ORDER BY id`, nil), old+" | "+next)
+
+	w.exec(`UPDATE tank.agent_sessions SET turn_attempts = 0, turn_started_at = NULL, next_turn_at = NULL WHERE session_id = $1`, next)
+	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "fine", nil })
+	w.settle(s)
+	w.exec(`UPDATE tank.events SET lifecycle = 'CLOSED'`)
+	must(t, s.closeStep(w.ctx(), testkit.Now().Add(2*week)))
+	same(t, w.session(next).Status, "OPEN")
 }

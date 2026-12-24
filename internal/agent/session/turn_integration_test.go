@@ -194,14 +194,14 @@ type slow struct{ error }
 
 func (slow) RetryAfter() time.Duration { return 5 * time.Minute }
 
-func TestAnAskedPauseIsKept(t *testing.T) {
+func TestThePauseIsOneMinuteWhateverTheProviderAsks(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
 	w.event("E")
 	id := w.mustPost(s, fired("E", "1"))
 	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", slow{errors.New("x")} })
 	w.settle(s)
-	same(t, w.session(id).NextTurnAt.UTC(), testkit.Now().Add(5*time.Minute))
+	same(t, w.session(id).NextTurnAt.UTC(), testkit.Now().Add(time.Minute))
 }
 
 func TestARestartAtEveryStep(t *testing.T) {

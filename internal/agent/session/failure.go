@@ -3,9 +3,9 @@ package session
 import (
 	"context"
 	"encoding/json"
-	"slices"
 	"strings"
-	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -14,17 +14,18 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 )
 
-func (s *Service) fail(ctx context.Context, j *job, class string, final bool, retryAfter time.Duration) error {
+const moveQuestionsSQL = `UPDATE tank.telegram_messages SET session_id = @to
+WHERE id = ANY(@ids::bigint[]) AND direction = 'IN'`
+
+func (s *Service) fail(ctx context.Context, j *job, class string, final bool) error {
 	return s.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 		return repeat(ctx, tx, func(ctx context.Context, tx store.Tx) error {
-			return s.failOnce(ctx, tx, j, class, final, retryAfter)
+			return s.failOnce(ctx, tx, j, class, final)
 		})
 	})
 }
 
-func (s *Service) failOnce(
-	ctx context.Context, tx store.Tx, j *job, class string, final bool, retryAfter time.Duration,
-) error {
+func (s *Service) failOnce(ctx context.Context, tx store.Tx, j *job, class string, final bool) error {
 	known, err := agentdb.Session(ctx, tx, j.sessionID)
 	if err != nil || known == nil {
 		return err
@@ -52,7 +53,7 @@ func (s *Service) failOnce(
 		return nil
 	}
 	if !final {
-		return s.firstFailure(ctx, tx, session, retryAfter)
+		return s.firstFailure(ctx, tx, session)
 	}
 	if about(session) != about(*known) {
 		return errMoved
@@ -73,9 +74,9 @@ func (s *Service) lastFailure(ctx context.Context, tx store.Tx, session rows.Ses
 	}
 	touched := []string{session.SessionID}
 	unanswered := []input{active}
+	target, questions := "", []int64{}
 	if survivor != "" {
-		target, err := s.handOver(ctx, tx, session.SessionID, survivor)
-		if err != nil {
+		if target, questions, err = s.handOver(ctx, tx, session.SessionID, survivor); err != nil {
 			return err
 		}
 		if target != "" {
@@ -90,6 +91,11 @@ func (s *Service) lastFailure(ctx context.Context, tx store.Tx, session rows.Ses
 	}
 	if err := s.failItems(ctx, tx, session.SessionID, active); err != nil {
 		return err
+	}
+	if len(questions) > 0 {
+		if _, err := store.Affected(ctx, tx, moveQuestionsSQL, pgx.NamedArgs{"to": target, "ids": questions}); err != nil {
+			return err
+		}
 	}
 	for _, in := range unanswered {
 		if in.Kind == contracts.UserQuestion {
@@ -139,23 +145,32 @@ func (s *Service) failedInput(ctx context.Context, tx store.Tx, session rows.Ses
 	return first, nil
 }
 
-func (s *Service) handOver(ctx context.Context, tx store.Tx, from, eventID string) (target string, err error) {
+func (s *Service) handOver(
+	ctx context.Context, tx store.Tx, from, eventID string,
+) (target string, questions []int64, err error) {
 	waiting, err := agentdb.Waiting(ctx, tx, from)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
-	moves := slices.ContainsFunc(waiting, func(m rows.Message) bool {
-		return !strings.HasPrefix(*m.DedupKey, reminderPrefix)
-	})
+	moves := false
+	for _, m := range waiting {
+		if strings.HasPrefix(*m.DedupKey, reminderPrefix) {
+			continue
+		}
+		moves = true
+		if in := readInput(m); in.Kind == contracts.UserQuestion {
+			questions = append(questions, in.QuestionID)
+		}
+	}
 	if !moves {
 		_, err := agentdb.DropWaiting(ctx, tx, from)
-		return "", err
+		return "", nil, err
 	}
 	to, err := s.openFor(ctx, tx, eventID)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
-	return to.SessionID, s.move(ctx, tx, from, to, agentdb.MoveFailure)
+	return to.SessionID, questions, s.move(ctx, tx, from, to, agentdb.MoveFailure)
 }
 
 func (s *Service) move(ctx context.Context, tx store.Tx, from string, to rows.Session, why agentdb.MoveReason) error {

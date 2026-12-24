@@ -104,8 +104,8 @@ func (o source) Do(ctx context.Context, j *job) workloop.Outcome {
 
 func (o source) Later(context.Context, *job, time.Time) error { return nil }
 
-func (o source) Fail(ctx context.Context, j *job, class string, final bool, retryAfter time.Duration) error {
-	return o.s.fail(ctx, j, class, final, retryAfter)
+func (o source) Fail(ctx context.Context, j *job, class string, final bool, _ time.Duration) error {
+	return o.s.fail(ctx, j, class, final)
 }
 
 func (s *Service) lastSession() string {
@@ -149,8 +149,8 @@ func classified(err error) error {
 	return &turnError{class: class, cause: err}
 }
 
-func (s *Service) firstFailure(ctx context.Context, tx store.Tx, session rows.Session, retryAfter time.Duration) error {
-	next := s.Clock.Now().Add(max(pauseAfterFailure, retryAfter))
+func (s *Service) firstFailure(ctx context.Context, tx store.Tx, session rows.Session) error {
+	next := s.Clock.Now().Add(pauseAfterFailure)
 	session.TurnAttempts, session.NextTurnAt = 1, &next
 	if err := agentdb.SaveSession(ctx, tx, session); err != nil {
 		return err
