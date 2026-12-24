@@ -168,5 +168,9 @@ func TestFoldersOfClosedSessionsAreSweptOnceADay(t *testing.T) {
 	same(t, len(w.removed), 2)
 	must(t, steps[0].Run(w.ctx(), now.Add(24*time.Hour)))
 	same(t, len(w.removed), 4)
+	must(t, steps[0].Run(w.ctx(), now.Add(-time.Hour)))
+	same(t, len(w.removed), 6)
+	must(t, steps[0].Run(w.ctx(), now.Add(22*time.Hour)))
+	same(t, len(w.removed), 6)
 	same(t, s.Folder(open), filepath.Join(w.env.Gen.Settings().DataDir, "agent-sessions", open))
 }

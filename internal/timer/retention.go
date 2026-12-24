@@ -32,7 +32,7 @@ WHERE EXISTS (SELECT 1 FROM jsonb_each(f.reported_errors) WHERE value #>> '{}' C
 func (u *upkeep) deleteOld(ctx context.Context, now time.Time) error {
 	now = now.UTC()
 	day := now.Truncate(24 * time.Hour)
-	if now.Hour() < u.retentionHour || !day.After(u.retained) {
+	if now.Hour() < u.retentionHour || day.Equal(u.retained) {
 		return nil
 	}
 	before := now.AddDate(0, 0, -keepDays)

@@ -88,7 +88,7 @@ func (s *Service) startDue(ctx context.Context, polls *sync.WaitGroup) (time.Dur
 			continue
 		}
 		fast := slices.Contains(milestones, c.SourceID) || c.FastUntil != nil && c.FastUntil.After(now)
-		at, busy := s.nextRead(f, c, fast)
+		at, busy := s.nextRead(f, c, fast, now)
 		if busy {
 			continue
 		}
@@ -105,10 +105,17 @@ func (s *Service) startDue(ctx context.Context, polls *sync.WaitGroup) (time.Dur
 	return wait, nil
 }
 
-func (s *Service) nextRead(f *feed, c control, fast bool) (at time.Time, busy bool) {
+func (s *Service) nextRead(f *feed, c control, fast bool, now time.Time) (at time.Time, busy bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return due(c, s.tried[f], s.interval(f, fast)), s.running[f]
+	tried := s.tried[f]
+	if tried.After(now) {
+		tried = time.Time{}
+	}
+	if c.LastPollAt != nil && c.LastPollAt.After(now) {
+		c.LastPollAt = nil
+	}
+	return due(c, tried, s.interval(f, fast)), s.running[f]
 }
 
 func (s *Service) interval(f *feed, fast bool) time.Duration {

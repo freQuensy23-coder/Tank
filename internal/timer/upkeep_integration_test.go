@@ -186,6 +186,9 @@ SELECT $1, n, 'ASSISTANT', '{}', $2::timestamptz FROM generate_series(1, 1500) n
 	f.read("shown,unused,young", "SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses")
 	f.ok(night.Add(day))
 	f.read("shown", "SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses")
+	f.analysis("unused", "e", "T", old)
+	f.ok(night)
+	f.read("shown", "SELECT string_agg(analysis_id, ',' ORDER BY analysis_id) FROM tank.token_analyses")
 }
 
 func TestAFailedDeletionIsRepeatedNextMinuteAndDoesNotStopTheOthers(t *testing.T) {

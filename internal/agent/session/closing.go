@@ -90,7 +90,7 @@ func (s *Service) closeBatch(ctx context.Context, now time.Time) (closed []strin
 func (s *Service) sweep(ctx context.Context, now time.Time) error {
 	s.sweeping.Lock()
 	defer s.sweeping.Unlock()
-	if now.Before(s.nextSweep) {
+	if now.Before(s.nextSweep) && !now.Before(s.nextSweep.Add(-sweepEvery)) {
 		return nil
 	}
 	err := s.Sandbox.Sweep(ctx, func(ctx context.Context, sessionID string) (bool, error) {

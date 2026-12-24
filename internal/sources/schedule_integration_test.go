@@ -290,3 +290,17 @@ func TestARowOfAFeedThatDisappearsStopsOnlyThatRead(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestAClockThatWasAheadDoesNotSilenceAFeed(t *testing.T) {
+	w := newWorld(t, slow("S05", "/rss"))
+	w.site.on("/rss", answer(rss(release("a"))))
+	if w.reads(0) != 1 || w.reads(30*24*time.Hour) != 1 {
+		t.Error("no read")
+	}
+	for name, restart := range map[string]func(){"running": func() {}, "restarted": w.restart} {
+		restart()
+		if w.reads(-10*24*time.Hour) != 1 || w.reads(599*time.Second) != 0 || w.reads(time.Second) != 1 {
+			t.Errorf("%s: the feed waits for the wrong time", name)
+		}
+	}
+}
