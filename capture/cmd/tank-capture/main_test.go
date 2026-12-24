@@ -8,6 +8,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"testing"
 	"testing/synctest"
@@ -15,6 +16,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"gopkg.in/yaml.v3"
 )
 
 func TestTheHealthcheckAsksTheConfiguredPort(t *testing.T) {
@@ -99,4 +101,23 @@ func TestAShutdownThatHangsIsAborted(t *testing.T) {
 			t.Fatal(aborted, log.String())
 		}
 	})
+}
+
+func TestAHungShutdownIsReportedBeforeDockerKillsTheProcess(t *testing.T) {
+	text, err := os.ReadFile("../../../compose.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var compose struct {
+		Services map[string]struct {
+			Grace string `yaml:"stop_grace_period"`
+		}
+	}
+	if err := yaml.Unmarshal(text, &compose); err != nil {
+		t.Fatal(err)
+	}
+	grace, err := time.ParseDuration(compose.Services["tank-capture"].Grace)
+	if err != nil || shutdownLimit >= grace {
+		t.Fatalf("limit %s, grace period %s, %v", shutdownLimit, grace, err)
+	}
 }

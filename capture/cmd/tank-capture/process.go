@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	shutdownLimit = 45 * time.Second
+	shutdownLimit = 25 * time.Second
 	answerGrace   = 2 * time.Second
 	headerTime    = 5 * time.Second
 	stackLimit    = 1 << 20
