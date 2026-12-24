@@ -2,7 +2,6 @@ package session
 
 import (
 	"context"
-	"errors"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -99,7 +98,7 @@ func (s *Service) sweep(ctx context.Context, now time.Time) error {
 		return session != nil && session.Status != rows.SessionClosed, err
 	})
 	if err != nil {
-		return errors.Join(fault.Runtime("The sandboxes were not swept"), err)
+		return err
 	}
 	s.nextSweep = now.Add(sweepEvery)
 	return nil
