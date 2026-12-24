@@ -18,8 +18,8 @@ type pacingResult struct {
 	err     error
 }
 
-func controlledPacingGate() (*Gate, *clock, <-chan pacingWait) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+func controlledPacingGate() (*Gate, *manualClock, <-chan pacingWait) {
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	g := NewGate(NewMemoryLedger(c.now), "pacing-regression")
 	g.now = c.now
 	waits := make(chan pacingWait, HostInFlight)

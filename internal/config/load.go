@@ -110,9 +110,17 @@ func seconds(n int) time.Duration {
 	return time.Duration(min(max(n, -limit), limit)) * time.Second
 }
 
-func warnConfigOwned(source Source, log *slog.Logger) {
+var configOwned = []string{"TANK_TELEGRAM_ALERTS_CHAT", "TANK_TELEGRAM_OPS_CHAT", "TANK_USER_AGENT"}
+
+var removed = []string{
+	"OMA_API_KEY", "OMA_DB_PASSWORD", "TANK_BACKUP_DIR", "TANK_BACKUP_HOUR_UTC", "TANK_CAPTURE_ONLY",
+	"TANK_LOGS_DIR", "TANK_MARKET_RETENTION_DAYS", "TANK_OPENMA_API_KEY", "TANK_OPENMA_DATABASE_URL",
+	"TANK_OPENMA_MODEL", "TANK_OPENMA_URL", "TANK_REPLAY_PRIVATE_MASK_PATH", "TANK_WORKERS",
+}
+
+func warnIgnored(source Source, names []string, advice string, log *slog.Logger) {
 	var present []string
-	for _, name := range []string{"TANK_TELEGRAM_ALERTS_CHAT", "TANK_TELEGRAM_OPS_CHAT", "TANK_USER_AGENT"} {
+	for _, name := range names {
 		if value, ok := source.Lookup(name); ok && value != "" {
 			present = append(present, name)
 		}
@@ -120,8 +128,7 @@ func warnConfigOwned(source Source, log *slog.Logger) {
 	if len(present) == 0 || log == nil {
 		return
 	}
-	log.Warn("Ignoring "+strings.Join(present, ", ")+" from the environment: set sources.yaml contact_email and "+
-		"delivery.yaml chat IDs instead", redact.LoggerKey, "tank.settings")
+	log.Warn("Ignoring "+strings.Join(present, ", ")+" from the environment: "+advice, redact.LoggerKey, "tank.settings")
 }
 
 func Load(env, dotenv Source, log *slog.Logger) (Settings, error) {
@@ -129,7 +136,8 @@ func Load(env, dotenv Source, log *slog.Logger) (Settings, error) {
 	for _, source := range []Source{env, dotenv} {
 		if source != nil {
 			r.sources = append(r.sources, source)
-			warnConfigOwned(source, log)
+			warnIgnored(source, configOwned, "set sources.yaml contact_email and delivery.yaml chat IDs instead", log)
+			warnIgnored(source, removed, "tank does not use them any more", log)
 		}
 	}
 	s := Settings{
@@ -155,11 +163,9 @@ func Load(env, dotenv Source, log *slog.Logger) (Settings, error) {
 		FirecrawlAPIKey:       r.secret("TANK_FIRECRAWL_API_KEY", "FIRECRAWL_API_KEY", "firecrawl_api_key"),
 		UserAgent:             DefaultUserAgent,
 		BuildSHA:              r.text("", "TANK_BUILD_SHA"),
-		Workers:               r.integer(8, "TANK_WORKERS"),
 		Replay:                r.boolean(false, "TANK_REPLAY"),
 		RetentionHourUTC:      r.integer(2, "TANK_RETENTION_HOUR_UTC"),
 		ShutdownGrace:         seconds(r.integer(10, "TANK_SHUTDOWN_GRACE_S")),
-		ReplayPrivateMaskPath: r.path("", "TANK_REPLAY_PRIVATE_MASK_PATH"),
 		Sandbox: SandboxSettings{
 			DockerHost: r.text("unix:///var/run/docker.sock", "TANK_SANDBOX_DOCKER_HOST"),
 			Image:      r.text("", "TANK_SANDBOX_IMAGE"),

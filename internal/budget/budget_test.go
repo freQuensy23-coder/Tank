@@ -161,25 +161,25 @@ func TestBucketNameIsPythonRepr(t *testing.T) {
 	}
 }
 
-type clock struct {
+type manualClock struct {
 	mu sync.Mutex
 	t  time.Time
 }
 
-func (c *clock) now() time.Time {
+func (c *manualClock) now() time.Time {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	return c.t
 }
 
-func (c *clock) advance(d time.Duration) {
+func (c *manualClock) advance(d time.Duration) {
 	c.mu.Lock()
 	c.t = c.t.Add(d)
 	c.mu.Unlock()
 }
 
 func TestMemoryLedgerRollingWindow(t *testing.T) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	l := NewMemoryLedger(c.now)
 	ctx := context.Background()
 	for i := 0; i < 3; i++ {
@@ -211,7 +211,7 @@ func TestMemoryLedgerRollingWindow(t *testing.T) {
 }
 
 func TestMemoryLedgerHostBlocks(t *testing.T) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	l := NewMemoryLedger(c.now)
 	ctx := context.Background()
 	_ = l.Block(ctx, "api.binance.com", c.now().Add(30*time.Second), "HTTP 429", "core")
@@ -228,7 +228,7 @@ func TestMemoryLedgerHostBlocks(t *testing.T) {
 	}
 }
 
-func testGate(l Ledger, c *clock) (*Gate, *[]time.Duration) {
+func testGate(l Ledger, c *manualClock) (*Gate, *[]time.Duration) {
 	g := NewGate(l, "test")
 	var mu sync.Mutex
 	var slept []time.Duration
@@ -247,7 +247,7 @@ func testGate(l Ledger, c *clock) (*Gate, *[]time.Duration) {
 }
 
 func TestGateAdmitWaitsForTheLedger(t *testing.T) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	l := NewMemoryLedger(c.now)
 	g, slept := testGate(l, c)
 	ctx := context.Background()
@@ -278,7 +278,7 @@ func TestGateAdmitWaitsForTheLedger(t *testing.T) {
 }
 
 func TestGateUrgentYielding(t *testing.T) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	l := NewMemoryLedger(c.now)
 	g, slept := testGate(l, c)
 	b := Bucket{"kraken", 1, 1, 1}
@@ -386,7 +386,7 @@ func TestGateEnterCancelledFreesTheSlot(t *testing.T) {
 }
 
 func TestGateStartSpacing(t *testing.T) {
-	c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+	c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 	g, slept := testGate(NewMemoryLedger(c.now), c)
 	ctx := context.Background()
 
@@ -418,7 +418,7 @@ func TestObserve429RetriesAfterRetryAfter(t *testing.T) {
 		header string
 		want   time.Duration
 	}{{"5", 5 * time.Second}, {"0", time.Second}, {"120", 60 * time.Second}, {"", 60 * time.Second}, {"soon", 60 * time.Second}} {
-		c := &clock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
+		c := &manualClock{t: time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)}
 		l := NewMemoryLedger(nil)
 		g, slept := testGate(l, c)
 		header := http.Header{}

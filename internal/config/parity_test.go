@@ -1,7 +1,6 @@
 package config_test
 
 import (
-	"encoding/base64"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -52,34 +51,32 @@ func loadedSettings(c golden.Case) (any, error) {
 		warnings = append(warnings, message)
 	}
 	return record.Record{
-		"data_dir":                 s.DataDir,
-		"config_dir":               s.ConfigDir,
-		"replay_private_mask_path": optional(s.ReplayPrivateMaskPath),
-		"database_url":             s.DatabaseURL.Reveal(),
-		"clickhouse_url":           optional(s.ClickHouseURL),
-		"tank_db_password":         optional(s.TankDBPassword.Reveal()),
-		"codex_gateway_host":       s.GatewayHost,
-		"codex_gateway_port":       s.GatewayPort,
-		"codex_gateway_key":        optional(s.GatewayKey.Reveal()),
-		"codex_auth_path":          s.CodexAuthPath,
-		"foundry_endpoint":         s.FoundryEndpoint,
-		"foundry_deployment":       s.FoundryDeployment,
-		"foundry_api_key":          optional(s.FoundryAPIKey.Reveal()),
-		"telegram_token":           optional(s.TelegramToken.Reveal()),
-		"telegram_alerts_chat":     optional(s.TelegramAlertsChat),
-		"telegram_ops_chat":        optional(s.TelegramOpsChat),
-		"token_context_enabled":    s.TokenContextEnabled,
-		"ops_progress_enabled":     s.OpsProgressEnabled,
-		"ops_progress_delay_s":     s.OpsProgressDelay.Seconds(),
-		"etherscan_api_key":        optional(s.EtherscanAPIKey.Reveal()),
-		"user_agent":               s.UserAgent,
-		"apify_api_token":          optional(s.ApifyAPIToken.Reveal()),
-		"build_sha":                optional(s.BuildSHA),
-		"workers":                  s.Workers,
-		"replay":                   s.Replay,
-		"retention_hour_utc":       s.RetentionHourUTC,
-		"shutdown_grace_s":         int(s.ShutdownGrace.Seconds()),
-		"warnings":                 warnings,
+		"data_dir":              s.DataDir,
+		"config_dir":            s.ConfigDir,
+		"database_url":          s.DatabaseURL.Reveal(),
+		"clickhouse_url":        optional(s.ClickHouseURL),
+		"tank_db_password":      optional(s.TankDBPassword.Reveal()),
+		"codex_gateway_host":    s.GatewayHost,
+		"codex_gateway_port":    s.GatewayPort,
+		"codex_gateway_key":     optional(s.GatewayKey.Reveal()),
+		"codex_auth_path":       s.CodexAuthPath,
+		"foundry_endpoint":      s.FoundryEndpoint,
+		"foundry_deployment":    s.FoundryDeployment,
+		"foundry_api_key":       optional(s.FoundryAPIKey.Reveal()),
+		"telegram_token":        optional(s.TelegramToken.Reveal()),
+		"telegram_alerts_chat":  optional(s.TelegramAlertsChat),
+		"telegram_ops_chat":     optional(s.TelegramOpsChat),
+		"token_context_enabled": s.TokenContextEnabled,
+		"ops_progress_enabled":  s.OpsProgressEnabled,
+		"ops_progress_delay_s":  s.OpsProgressDelay.Seconds(),
+		"etherscan_api_key":     optional(s.EtherscanAPIKey.Reveal()),
+		"user_agent":            s.UserAgent,
+		"apify_api_token":       optional(s.ApifyAPIToken.Reveal()),
+		"build_sha":             optional(s.BuildSHA),
+		"replay":                s.Replay,
+		"retention_hour_utc":    s.RetentionHourUTC,
+		"shutdown_grace_s":      int(s.ShutdownGrace.Seconds()),
+		"warnings":              warnings,
 	}, nil
 }
 
@@ -127,10 +124,6 @@ func resolved(c golden.Case, directory string) (any, error) {
 	if err != nil {
 		return record.Record{"error": strings.ReplaceAll(err.Error(), directory, "")}, nil
 	}
-	saved, err := os.ReadFile(filepath.Join(s.DataDir, "config_versions", g.ConfigVersion()+".json"))
-	if err != nil {
-		return nil, err
-	}
 	configured := record.Record{}
 	for name, value := range map[string]string{"telegram_alerts_chat": g.Settings().TelegramAlertsChat, "telegram_ops_chat": g.Settings().TelegramOpsChat} {
 		if value != "" {
@@ -162,7 +155,6 @@ func resolved(c golden.Case, directory string) (any, error) {
 	}
 	return record.Record{
 		"config_version": g.ConfigVersion(),
-		"snapshot":       base64.StdEncoding.EncodeToString(saved),
 		"configured":     configured,
 		"parsed":         string(text),
 	}, nil
@@ -188,6 +180,44 @@ func TestParity_resolve_versions(t *testing.T) {
 			return record.SHA256Bytes(dumped), err
 		},
 	}, golden.CompareOptions{})
+}
+
+func validated(g *config.Generation, err error) (any, error) {
+	if err == nil {
+		err = config.ValidateRegistry(g)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return "valid", nil
+}
+
+func TestParity_validate_registry(t *testing.T) {
+	golden.Run(t, "testdata/golden/registry.jsonl.gz", map[string]func(golden.Case) (any, error){
+		"registry": func(c golden.Case) (any, error) {
+			var documents map[string]string
+			if err := json.Unmarshal(c.Args, &[]any{&documents}); err != nil {
+				return nil, err
+			}
+			return validated(registryGeneration(documents))
+		},
+		"live_registry": func(golden.Case) (any, error) {
+			return validated(config.Resolve(config.Settings{
+				ConfigDir: "../../config", DataDir: t.TempDir(), CodexAuthPath: t.TempDir() + "/auth.json",
+			}))
+		},
+	}, golden.CompareOptions{})
+}
+
+func registryGeneration(documents map[string]string) (*config.Generation, error) {
+	files := map[string][]byte{}
+	for _, name := range []string{"sources", "registry", "dependency_map", "semantics", "exchange_addresses"} {
+		files[name+".yaml"] = []byte("{}")
+		if text, ok := documents[name]; ok {
+			files[name+".yaml"] = []byte(text)
+		}
+	}
+	return config.NewTestGeneration(config.Settings{}, files, "", "")
 }
 
 func TestMaskIsTheRedactionMarker(t *testing.T) {

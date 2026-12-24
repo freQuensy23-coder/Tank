@@ -131,14 +131,38 @@ func TestPort_test_configuration_values_never_come_from_environment(t *testing.T
 	}
 }
 
+func TestRemovedSettingsAreIgnoredWithOneWarning(t *testing.T) {
+	log, lines := recordingLogger()
+	env := config.Variables{
+		"tank_workers": "FAKE-not-a-number", "oma_api_key": "FAKE-key", "tank_openma_url": "FAKE-url",
+		"tank_logs_dir": "", "tank_unknown": "FAKE-unknown",
+	}
+	s, err := config.Load(env, config.Variables{"tank_capture_only": "FAKE-true"}, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := lines.String()
+	for _, want := range []string{
+		"WARNING tank.settings Ignoring OMA_API_KEY, TANK_OPENMA_URL, TANK_WORKERS from the environment: tank does not use them any more\n",
+		"WARNING tank.settings Ignoring TANK_CAPTURE_ONLY from the environment: tank does not use them any more\n",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("%q is missing in %q", want, got)
+		}
+	}
+	if strings.Count(got, "\n") != 2 || strings.Contains(got+fmt.Sprintf("%+v", s), "FAKE") {
+		t.Errorf("got %q", got)
+	}
+}
+
 func TestInvalidValuesAreNamedWithoutTheirText(t *testing.T) {
 	_, err := config.Load(nil, config.Variables{
-		"tank_workers":              "FAKE-a",
+		"tank_codex_gateway_port":   "FAKE-a",
 		"tank_replay":               "FAKE-b",
 		"tank_ops_progress_delay_s": "61",
 		"tank_sandbox_cpus":         "0",
 	}, nil)
-	const want = "Invalid settings: TANK_WORKERS must be an integer; TANK_REPLAY must be a boolean; " +
+	const want = "Invalid settings: TANK_CODEX_GATEWAY_PORT must be an integer; TANK_REPLAY must be a boolean; " +
 		"TANK_SANDBOX_CPUS must be a positive number; TANK_OPS_PROGRESS_DELAY_S must be a number from 0 to 60"
 	if err == nil || err.Error() != want || fault.KindOf(err) != string(fault.ValueError) {
 		t.Fatalf("got %v", err)
@@ -150,7 +174,7 @@ func TestSandboxSettings(t *testing.T) {
 	if s.Sandbox.CPUs != 2 || s.Sandbox.MemoryMiB != 2048 || s.Sandbox.DatabaseURL != "" {
 		t.Fatalf("got %+v", s.Sandbox)
 	}
-	const options = "?options=-c%20search_path%3Dreg%2Cingest%2Cevt%2Cmkt%2Cana%2Cout%2Cops%2Cscout%2Cqa%2Cpublic"
+	const options = "?options=-c%20search_path%3Dtank%2Cpublic"
 	env := map[string]string{
 		"TANK_AGENT_DB_PASSWORD": "a b", "TANK_REPLAY_AGENT_DB_PASSWORD": "r/p", "TANK_DB_PASSWORD": "owner",
 		"TANK_SANDBOX_CPUS": "1.5", "TANK_SANDBOX_MEMORY_MIB": "512", "TANK_SANDBOX_POSTGRES_IP": "172.30.61.2",

@@ -18,7 +18,6 @@ type Generation struct {
 	settings      Settings
 	configVersion string
 	codeVersion   string
-	digest        string
 	captured      map[string][]byte
 	parsed        map[string]configtree.Mapping
 }
@@ -29,7 +28,6 @@ type AgentSettings struct {
 	PromptVersion     string
 	MaxRunning        int
 	CompactionTokens  int
-	ScoutPrompt       string
 	SandboxImageLabel string
 	Raw               record.Record
 }
@@ -51,12 +49,11 @@ func newGeneration(s Settings, captured map[string][]byte, configVersion, codeVe
 		settings:      s,
 		configVersion: configVersion,
 		codeVersion:   codeVersion,
-		digest:        configtree.Digest(captured),
 		captured:      captured,
 		parsed:        map[string]configtree.Mapping{},
 	}
 	if g.configVersion == "" {
-		g.configVersion = "dev." + g.digest
+		g.configVersion = configtree.Version(captured, "")
 	}
 	if g.codeVersion == "" {
 		g.codeVersion = buildinfo.CodeVersion()
@@ -271,7 +268,6 @@ func (g *Generation) Agent() (AgentSettings, error) {
 		PromptVersion:     record.Str(raw, "prompt_version"),
 		MaxRunning:        integerOr(raw, "max_running_sessions", 2),
 		CompactionTokens:  integerOr(raw, "context_window", contextWindow) - integerOr(raw, "max_output_tokens", maxOutput) - reserve,
-		ScoutPrompt:       record.Str(raw, "scout_prompt"),
 		SandboxImageLabel: record.Str(raw, "sandbox_image_label"),
 		Raw:               raw,
 	}

@@ -1,7 +1,6 @@
 package config_test
 
 import (
-	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"io/fs"
@@ -66,9 +65,8 @@ func expect(t *testing.T, err error, kind fault.Kind, text string) {
 	}
 }
 
-func TestPort_test_runtime_generation_freezes_config_and_preserves_exact_recovery_inputs(t *testing.T) {
+func TestPort_test_runtime_generation_freezes_config(t *testing.T) {
 	s := deployment(t, map[string]string{"thresholds.yaml": "filter_cutoff: 0.71\n", "schema.json": `{"enum":["OLD"]}`})
-	s.TelegramToken = "fake-env-secret"
 	old := resolve(t, s)
 	write(t, s.ConfigDir+"/thresholds.yaml", "filter_cutoff: 0.81\n")
 	write(t, s.ConfigDir+"/schema.json", `{"enum":["NEW"]}`)
@@ -91,33 +89,6 @@ func TestPort_test_runtime_generation_freezes_config_and_preserves_exact_recover
 	if old.ThresholdFloat("filter_cutoff", 0) != 0.71 {
 		t.Error("a caller changed the generation")
 	}
-	path := filepath.Join(s.DataDir, "config_versions", old.ConfigVersion()+".json")
-	artifact, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(string(artifact), "fake-env-secret") {
-		t.Error("the snapshot holds a secret")
-	}
-	var frozen struct {
-		Digest string            `json:"content_sha256"`
-		Files  map[string]string `json:"files_base64"`
-	}
-	if err := json.Unmarshal(artifact, &frozen); err != nil {
-		t.Fatal(err)
-	}
-	files := map[string][]byte{}
-	for name, encoded := range frozen.Files {
-		if files[name], err = base64.StdEncoding.DecodeString(encoded); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if configtree.Digest(files) != frozen.Digest || string(files["thresholds.yaml"]) != "filter_cutoff: 0.71\n" {
-		t.Error("the snapshot cannot restore the inputs")
-	}
-	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o600 {
-		t.Errorf("got %v, %v", info, err)
-	}
 	_, err = old.Bytes("../outside")
 	expect(t, err, fault.ValueError, "Configuration path must be relative to config_dir")
 }
@@ -136,10 +107,6 @@ func TestPort_test_invalid_candidate_cannot_replace_valid_snapshot(t *testing.T)
 	}
 	if old.ThresholdFloat("filter_cutoff", 0) != 0.71 {
 		t.Error("the old generation changed")
-	}
-	saved, err := filepath.Glob(s.DataDir + "/config_versions/*")
-	if err != nil || len(saved) != 1 {
-		t.Errorf("got %v, %v", saved, err)
 	}
 }
 
@@ -200,14 +167,15 @@ func TestResolveRefusesAnEditDuringCapture(t *testing.T) {
 	expect(t, err, fault.ValueError, "Configuration changed during capture; retry after completing the edit")
 }
 
-func TestResolveRefusesADifferentSnapshotOfTheSameVersion(t *testing.T) {
+func TestResolveWritesNothing(t *testing.T) {
 	s := deployment(t, map[string]string{"a.yaml": "x: 1\n"})
 	s.BuildSHA = strings.Repeat("a", 40)
 	resolve(t, s)
-	resolve(t, s)
 	write(t, s.ConfigDir+"/a.yaml", "x: 2\n")
-	_, err := config.Resolve(s)
-	expect(t, err, fault.ValueError, "Versioned configuration collision: "+s.BuildSHA)
+	resolve(t, s)
+	if _, err := os.Stat(s.DataDir); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("the data directory was created: %v", err)
+	}
 }
 
 func TestPort_test_deployment_values_come_from_frozen_config_with_explicit_override(t *testing.T) {

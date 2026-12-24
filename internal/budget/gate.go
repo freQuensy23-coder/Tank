@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
@@ -64,6 +65,7 @@ type Gate struct {
 	InFlight func(host string) int
 
 	now   func() time.Time
+	real  func() time.Time
 	sleep func(ctx context.Context, d time.Duration) error
 
 	mu     sync.Mutex
@@ -73,24 +75,11 @@ type Gate struct {
 }
 
 func NewGate(l Ledger, owner string) *Gate {
+	now := steadyNow()
 	return &Gate{
 		ledger: l, owner: owner, Interval: Interval, InFlight: InFlight,
-		now: time.Now, sleep: sleep,
+		now: now, real: now, sleep: clock.System{}.Sleep,
 		hosts: map[string]*hostGate{}, urgent: map[string]int{}, banned: map[string]time.Time{},
-	}
-}
-
-func sleep(ctx context.Context, d time.Duration) error {
-	if d <= 0 {
-		return ctx.Err()
-	}
-	t := time.NewTimer(d)
-	defer t.Stop()
-	select {
-	case <-ctx.Done():
-		return ctx.Err()
-	case <-t.C:
-		return nil
 	}
 }
 
@@ -117,7 +106,7 @@ func (g *Gate) AdmitBuckets(ctx context.Context, host string, buckets []Bucket, 
 	g.mu.Lock()
 	until, banned := g.banned[host]
 	g.mu.Unlock()
-	if banned && time.Now().Before(until) {
+	if banned && g.real().Before(until) {
 		return &BannedError{Host: host, Until: until}
 	}
 	for _, b := range buckets {
@@ -228,12 +217,12 @@ func (g *Gate) Observe(ctx context.Context, host string, status int, header http
 	case http.StatusTooManyRequests:
 		delay := seconds(min(max(retryAfter(header, 60), 1), 60))
 		g.push(host, now.Add(delay))
-		_ = g.ledger.Block(ctx, host, time.Now().Add(delay), "HTTP 429", g.owner)
+		_ = g.ledger.Block(ctx, host, g.real().Add(delay), "HTTP 429", g.owner)
 		return true, nil
 	case http.StatusTeapot:
 		delay := seconds(max(retryAfter(header, 120), 60))
 		g.push(host, now.Add(delay))
-		until := time.Now().Add(delay)
+		until := g.real().Add(delay)
 		g.mu.Lock()
 		if until.After(g.banned[host]) {
 			g.banned[host] = until
@@ -245,7 +234,7 @@ func (g *Gate) Observe(ctx context.Context, host string, status int, header http
 	if used := strings.TrimSpace(header.Get("X-MBX-USED-WEIGHT-1M")); used != "" {
 		if n, err := strconv.Atoi(used); err == nil && n >= UsedWeightLimit(host) {
 			g.push(host, now.Add(time.Minute))
-			_ = g.ledger.Block(ctx, host, time.Now().Add(time.Minute), "X-MBX-USED-WEIGHT-1M "+used, g.owner)
+			_ = g.ledger.Block(ctx, host, g.real().Add(time.Minute), "X-MBX-USED-WEIGHT-1M "+used, g.owner)
 		}
 	}
 	return false, nil

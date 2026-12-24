@@ -4,6 +4,8 @@ import (
 	"context"
 	"sync"
 	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 )
 
 type Ledger interface {
@@ -15,6 +17,12 @@ type Ledger interface {
 const minWait = time.Millisecond
 
 func seconds(s float64) time.Duration { return time.Duration(s * float64(time.Second)) }
+
+func steadyNow() func() time.Time {
+	system := clock.System{}
+	base := system.Now().Add(-system.Mono())
+	return func() time.Time { return base.Add(system.Mono()) }
+}
 
 type spend struct {
 	at     time.Time
@@ -30,7 +38,7 @@ type MemoryLedger struct {
 
 func NewMemoryLedger(now func() time.Time) *MemoryLedger {
 	if now == nil {
-		now = time.Now
+		now = steadyNow()
 	}
 	return &MemoryLedger{now: now, windows: map[string][]spend{}, blocks: map[string]time.Time{}}
 }
@@ -63,12 +71,16 @@ func (m *MemoryLedger) Acquire(_ context.Context, bucket string, capacity, windo
 }
 
 func (m *MemoryLedger) Block(_ context.Context, host string, until time.Time, _, _ string) error {
+	m.CloseHost(host, until)
+	return nil
+}
+
+func (m *MemoryLedger) CloseHost(host string, until time.Time) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if previous, ok := m.blocks[host]; !ok || until.After(previous) {
 		m.blocks[host] = until
 	}
-	return nil
 }
 
 func (m *MemoryLedger) Blocked(host string) (time.Time, bool) {

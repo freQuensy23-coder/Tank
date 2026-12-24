@@ -9,7 +9,7 @@ import (
 
 const DefaultUserAgent = "TankV0/1.0 (operator contact not configured)"
 
-const agentSearchPath = "reg,ingest,evt,mkt,ana,out,ops,scout,qa,public"
+const agentSearchPath = "tank,public"
 
 type Settings struct {
 	DataDir               string
@@ -38,11 +38,9 @@ type Settings struct {
 	FirecrawlAPIKey       Secret
 	UserAgent             string
 	BuildSHA              string
-	Workers               int
 	Replay                bool
 	RetentionHourUTC      int
 	ShutdownGrace         time.Duration
-	ReplayPrivateMaskPath string
 	Sandbox               SandboxSettings
 }
 
