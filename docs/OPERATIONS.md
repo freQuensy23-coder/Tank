@@ -69,7 +69,7 @@ The disk is not unlocked automatically. At boot systemd waits 90 seconds for it,
 The first Go release converts the data of the Python release. `deploy.sh` does this by itself when the running release is a Python one; the steps are in `scripts/deploy/cutover.sh`.
 
 1. Running turns of the agent get up to 10 minutes to finish. Then `tank` stops, the conversations of OpenMA are exported, and `tank-capture` and `openma` stop.
-2. `tank cutover check` lists what cannot be converted. The new schema `tank` is loaded, empty.
+2. `tank cutover check` lists what cannot be converted. The new schema `tank` is loaded, empty. If old rows name a chat instead of giving its number, the check asks for `--chat <name>=<number>`: put one line `<name>=<number>` for each such chat into `deploy/cutover-chats` in the repository, and deploy that commit.
 3. `tank cutover ch` renames the old ClickHouse tables, creates the new ones and copies the rows. `tank cutover pg` converts PostgreSQL. `tank sessions import` takes over the conversations that can still go on. `tank cutover verify` compares both sides.
 4. The new version starts with `--hold`: it reads sources and markets, but starts no turn, sends nothing and asks Telegram for nothing. The checks above run. Only then Tank starts without `--hold`. This is the release.
 
