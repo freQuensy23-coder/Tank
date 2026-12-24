@@ -49,7 +49,7 @@ if words[0] == "compose":
             if command.endswith("--revert"):
                 print(json.dumps({"database": "mkt", "restored": [], "set_aside": "mkt_new_1", "moved": []}, indent=1))
             if command.startswith("tank cutover back"):
-                (host / "cutover.json").unlink()
+                (host / "cutover.json").write_text('{"returned": {}}')
     elif " up " in f" {text} ":
         service = words[-1]
         held = "hold" if "--hold" in piped else ""
@@ -258,6 +258,15 @@ def test_an_interrupted_way_back_can_only_go_on(host):
     assert (host / "new-schema").read_text() == f"{NEW} back\n"
     result, calls = deploy(host, OLD)
     assert result.returncode == 0 and "new tank cutover back" + CHATS in calls, result.stdout
+
+
+def test_a_way_back_that_died_after_its_last_command_can_go_on(host):
+    assert deploy(host, NEW)[0].returncode == 0
+    (host / "new-schema").write_text(NEW + " back\n")
+    (host / "cutover.json").write_text('{"returned": {}}')
+    result, calls = deploy(host, OLD)
+    assert result.returncode == 0 and "new tank cutover back" + CHATS in calls, result.stdout + result.stderr
+    assert not (host / "new-schema").exists() and calls[-5:] == OLD_SERVICES
 
 
 def test_the_next_release_migrates_before_capture_starts(host):

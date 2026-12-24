@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/cutover/pg"
 )
 
 func TestParseChats(t *testing.T) {
@@ -81,10 +82,14 @@ func TestStateFile(t *testing.T) {
 	if err := Release(dir, first); err == nil {
 		t.Error("a damaged file was overwritten")
 	}
-	for range 2 {
-		if err := removeState(dir); err != nil {
-			t.Error(err)
-		}
+	if err := writeState(dir, State{Returned: &pg.Returned{JobsDone: 1}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := Release(dir, first); err != nil {
+		t.Fatal(err)
+	}
+	if state, err := ReadState(dir); err != nil || state.Returned != nil || state.ReleasedAt == nil {
+		t.Errorf("a new release still counts as given back: %+v %v", state, err)
 	}
 }
 

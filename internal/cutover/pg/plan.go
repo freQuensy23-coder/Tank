@@ -119,6 +119,7 @@ type plan struct {
 	readers    map[string]lastRead
 	said       map[string]bool
 	places     map[string]string
+	redraws    map[string]bool
 	askedChats map[string]bool
 	toAgent    []record.Record
 	alertsChat int64
@@ -150,7 +151,7 @@ func newPlan(d Deps, old *archive) (*plan, error) {
 		Deps: d, old: old, leftCount: map[Finding]int{}, eventAt: map[string]int{}, sessionAt: map[string]int{},
 		itemAt: map[string]int{}, readingAt: map[string]int{}, cardAt: map[string]int{}, openFor: map[string]string{},
 		replaced: map[string]string{}, claimOf: map[string]string{}, told: map[string]bool{}, said: map[string]bool{},
-		places: map[string]string{}, askedChats: map[string]bool{},
+		places: map[string]string{}, redraws: map[string]bool{}, askedChats: map[string]bool{},
 	}
 	p.planChats()
 	steps := []func() error{

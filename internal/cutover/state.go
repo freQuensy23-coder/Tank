@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/cutover/pg"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
@@ -25,6 +26,8 @@ type State struct {
 	Mark       *Mark      `json:"mark,omitempty"`
 	ReleasedAt *time.Time `json:"released_at,omitempty"`
 	BackAt     *time.Time `json:"back_at,omitempty"`
+
+	Returned *pg.Returned `json:"returned,omitempty"`
 }
 
 func ReadState(dataDir string) (State, error) {
@@ -48,7 +51,7 @@ func Release(dataDir string, now time.Time) error {
 		return err
 	}
 	at := now.UTC()
-	state.ReleasedAt = &at
+	state.ReleasedAt, state.Returned = &at, nil
 	return writeState(dataDir, state)
 }
 
@@ -71,13 +74,6 @@ func writeState(dataDir string, state State) error {
 	}
 	if err != nil {
 		return errors.Join(err, os.Remove(file.Name()))
-	}
-	return syncDirectory(dataDir)
-}
-
-func removeState(dataDir string) error {
-	if err := os.Remove(filepath.Join(dataDir, StateFile)); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
 	}
 	return syncDirectory(dataDir)
 }

@@ -124,6 +124,9 @@ func (p *plan) say(message plannedMessage) {
 	if row.Status == rows.TelegramSent {
 		row.SentRev = row.WantedRev
 	}
+	if row.Kind == rows.TelegramItem && row.MessageID != nil && p.redraws[*row.ItemID] {
+		row.Status, row.WantedRev = rows.TelegramPending, row.SentRev+1
+	}
 	if row.NextAttemptAt.IsZero() {
 		row.NextAttemptAt = p.Now
 	}
@@ -270,6 +273,9 @@ func (p *plan) planItemMessages() {
 		add(item, rows.TelegramMessage{
 			ChatID: chat, MessageID: ref, Status: rows.TelegramSent, SentAt: at, CreatedAt: *cmp.Or(at, &p.Now),
 		})
+	}
+	for _, old := range p.old.progressJobs {
+		p.redraws[record.Str(old, "item_id")] = true
 	}
 	for _, old := range p.old.cards {
 		shown(old, moment(old, "updated_at"))

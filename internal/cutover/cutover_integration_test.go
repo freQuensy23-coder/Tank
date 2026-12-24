@@ -4,6 +4,7 @@ package cutover
 
 import (
 	"errors"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -104,11 +105,18 @@ func TestCheckConvertVerifyAndBack(t *testing.T) {
 	_, err = f.PG(ctx)
 	refused(t, err, "The way back has begun")
 	olddb.Exec(t, f.admin, `DROP TRIGGER broken ON ops.jobs`)
-	if done, err := f.Back(ctx); err != nil || done.JobsDone == 0 {
+	done, err := f.Back(ctx)
+	if err != nil || done.JobsDone == 0 {
 		t.Errorf("%+v %v", done, err)
 	}
-	if state, err := ReadState(f.DataDir); err != nil || state != (State{}) {
+	if state, err := ReadState(f.DataDir); err != nil || state.Mark != nil || state.ReleasedAt != nil || state.BackAt != nil {
 		t.Errorf("%+v %v", state, err)
+	}
+	if again, err := f.Back(ctx); err != nil || !reflect.DeepEqual(again, done) {
+		t.Errorf("a finished way back is not finished when it is run again: %+v %v", again, err)
+	}
+	if _, err := f.Check(ctx); err != nil {
+		t.Errorf("the next attempt is refused: %v", err)
 	}
 	_, err = f.PG(ctx)
 	refused(t, err, "Empty the schema tank")

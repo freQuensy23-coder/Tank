@@ -36,6 +36,12 @@ SELECT @key, @document::jsonb, true, r.alert_id, r.version, r.channel, r.attempt
 FROM jsonb_populate_record(NULL::"out".deliveries, @document::jsonb) r
 WHERE NOT EXISTS (SELECT 1 FROM out.deliveries d WHERE d.storage_key = @key)`
 
+	opsCardSQL = `INSERT INTO out.ops_cards AS c (storage_key, document, item_id, chat_id, message_ref)
+SELECT @key, @document::jsonb, r.item_id, r.chat_id, r.message_ref FROM jsonb_populate_record(NULL::"out".ops_cards, @document::jsonb) r
+WHERE EXISTS (SELECT 1 FROM ingest.source_items i WHERE i.storage_key = r.item_id)
+ON CONFLICT (chat_id, item_id) DO UPDATE SET document = c.document || excluded.document, message_ref = excluded.message_ref
+WHERE c.message_ref IS NULL`
+
 	incomingSQL = `UPDATE ops.telegram_messages SET status = @patch::jsonb ->> 'status', document = document || @patch::jsonb
 WHERE storage_key = @key AND status = 'RECEIVED'`
 
@@ -49,6 +55,7 @@ WHERE storage_key = @key AND status = 'RECEIVED'`
 type Returned struct {
 	JobsDone      int       `json:"jobs_done"`
 	Deliveries    int       `json:"deliveries"`
+	OpsCards      int       `json:"ops_cards"`
 	Incoming      int       `json:"incoming"`
 	Questions     int       `json:"questions"`
 	OpenCalls     []Finding `json:"open_calls"`
@@ -89,7 +96,7 @@ func (c *Converter) Back(ctx context.Context, at time.Time) (Returned, error) {
 			},
 		}
 		for _, step := range []func(context.Context) error{
-			r.load, r.settleJobs, r.settleCards, r.settleIncoming, r.settleQuestions, r.listCalls, r.listCards, r.listEvents,
+			r.load, r.settleJobs, r.settleCards, r.settleOpsCards, r.settleIncoming, r.settleQuestions, r.listCalls, r.listCards, r.listEvents,
 			r.listSheets, func(ctx context.Context) error { return c.stop("back") },
 		} {
 			if err := step(ctx); err != nil {
@@ -292,6 +299,32 @@ func (r *returner) settleCards(ctx context.Context) error {
 			return err
 		}
 		r.result.Deliveries += int(added)
+	}
+	return nil
+}
+
+func (r *returner) settleOpsCards(ctx context.Context) error {
+	for _, key := range sortedKeys(r.byKey) {
+		message := r.byKey[key]
+		if message.Kind != rows.TelegramItem || message.MessageID == nil || r.planned[key].MessageID != nil {
+			continue
+		}
+		place := record.Record{"item_id": *message.ItemID, "chat_id": strconv.FormatInt(message.ChatID, 10)}
+		id, err := record.SHA256(place)
+		if err != nil {
+			return err
+		}
+		sent := message.CreatedAt
+		if message.SentAt != nil {
+			sent = *message.SentAt
+		}
+		place["message_ref"], place["delivery_status"] = strconv.FormatInt(*message.MessageID, 10), statusSent
+		timeprec.CollectionClock(sent).Into(place, "updated_at")
+		added, err := store.Affected(ctx, r.tx, opsCardSQL, pgx.NamedArgs{"key": id, "document": place})
+		if err != nil {
+			return err
+		}
+		r.result.OpsCards += int(added)
 	}
 	return nil
 }

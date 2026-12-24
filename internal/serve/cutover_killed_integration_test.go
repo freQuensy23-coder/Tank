@@ -73,14 +73,9 @@ func TestACutoverKilledAtAnyMomentIsRunAgain(t *testing.T) {
 	kills = 0
 	for wait := 100 * time.Millisecond; w.killed(wait, command("back")...); wait += 100 * time.Millisecond {
 		kills++
-		if _, err := os.Stat(state); os.IsNotExist(err) {
-			break
-		}
 	}
 	t.Logf("back was killed %d times", kills)
-	if _, err := os.Stat(state); !os.IsNotExist(err) {
-		t.Errorf("the way back left its state: %v", err)
-	}
+	w.told(0, command("back")...)
 	once := value(returnedRows)
 	must(t, os.WriteFile(state, []byte(strings.Replace(string(marked), "{", `{"back_at": "2026-12-24T01:45:00Z",`, 1)), 0o600))
 	w.told(0, command("back")...)

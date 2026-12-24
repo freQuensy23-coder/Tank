@@ -310,6 +310,10 @@ func (c *Cutover) Back(ctx context.Context) (result pg.Returned, err error) {
 		if err := c.quiet(ctx, s); err != nil {
 			return err
 		}
+		if state.Returned != nil {
+			result = *state.Returned
+			return nil
+		}
 		mark, err := c.marked(ctx, s, state)
 		if err != nil {
 			return err
@@ -328,7 +332,7 @@ func (c *Cutover) Back(ctx context.Context) (result pg.Returned, err error) {
 		if result, err = converter.Back(ctx, *state.BackAt); err != nil {
 			return err
 		}
-		return removeState(c.DataDir)
+		return writeState(c.DataDir, State{Returned: &result})
 	})
 	return result, err
 }
