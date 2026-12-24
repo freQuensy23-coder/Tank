@@ -17,6 +17,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/workloop"
 )
 
+const afterMinute = 14 * time.Second
+
 type Deps struct {
 	Store    *store.Store
 	Gen      *config.Generation
@@ -82,13 +84,19 @@ func (t *Timer) Run(ctx context.Context) error {
 	for {
 		now := t.clock.Now()
 		minute := now.Truncate(time.Minute)
+		if early := minute.Add(afterMinute).Sub(now); early > 0 {
+			if err := t.clock.Sleep(ctx, early); err != nil {
+				return err
+			}
+			continue
+		}
 		if !minute.Equal(last) {
 			last = minute
 			for _, s := range t.steps {
 				t.launch(ctx, s, now)
 			}
 		}
-		if err := t.clock.Sleep(ctx, minute.Add(time.Minute).Sub(now)); err != nil {
+		if err := t.clock.Sleep(ctx, minute.Add(time.Minute+afterMinute).Sub(now)); err != nil {
 			return err
 		}
 	}
