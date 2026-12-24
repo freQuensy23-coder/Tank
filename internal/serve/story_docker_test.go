@@ -243,3 +243,49 @@ func TestKilledAtEveryStep(t *testing.T) {
 	}
 	t.Logf("%d kills: %v", s.kills, w.sprung)
 }
+
+func TestAHeldServiceSendsNothing(t *testing.T) {
+	w := newDockerWorld(t)
+	p := w.start("--hold")
+	w.until("the first read of the feeds", func() bool {
+		return w.text(`SELECT count(*) FROM feeds WHERE last_ok_at IS NOT NULL`) == "2"
+	})
+	w.publish(company, "Uniswap launches a fee switch", "Uniswap launches a fee switch for the UNI token.")
+	w.until("the input", func() bool { return w.text(`SELECT count(*) FROM agent_messages WHERE kind = 'INPUT'`) == "1" })
+	w.until("the Ops card", func() bool { return w.text(`SELECT count(*) FROM telegram_messages`) == "1" })
+	reads := w.called(company)
+	w.until("more reads of the feed", func() bool { return w.called(company) > reads+5 })
+	p.stop()
+	w.is("0", `SELECT count(*) FROM agent_messages WHERE seq IS NOT NULL`)
+	w.is("PENDING", `SELECT status FROM telegram_messages`)
+	if w.called("getUpdates")+w.called(codexHost) != 0 || len(w.messages(alertsChat))+len(w.messages(opsChat)) != 0 {
+		t.Error("the held service asked the model or Telegram")
+	}
+	p = w.start()
+	w.until("the card", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('CARD', 'ITEM')`) == "2"
+	})
+	p.stop()
+	if w.called("getUpdates") == 0 {
+		t.Error("the service never asked for updates")
+	}
+}
+
+func TestDoctorLooksInsideTheSandbox(t *testing.T) {
+	w := newDockerWorld(t)
+	text, _ := w.output("doctor")
+	for _, name := range []string{
+		"registry_rows", "calibration", "codex_auth_file_present", "firecrawl_api_key", "user_agent_contact", "database", "schema",
+		"clickhouse", "clickhouse_schema", "capture", "sandbox", "sandbox_start", "sandbox_database", "sandbox_clickhouse",
+	} {
+		if !strings.Contains(text, `"check": "`+name+"\",\n      \"ok\": true") {
+			t.Errorf("%s is not ready", name)
+		}
+	}
+	if t.Failed() {
+		t.Log(text)
+	}
+	if left := docker(t, "ps", "-aq", "--filter", labels, "--filter", "network="+w.settings["TANK_SANDBOX_NETWORK"]); left != "" {
+		t.Errorf("doctor left the container %s", left)
+	}
+}

@@ -3,6 +3,7 @@
 package serve_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -40,7 +41,7 @@ const (
 	alertsChat = int64(-101)
 	opsChat    = int64(-102)
 	botID      = int64(7)
-	patience   = 6 * time.Minute
+	patience   = 3 * time.Minute
 
 	company    = "tether.io"
 	paper      = "www.coindesk.com"
@@ -243,6 +244,8 @@ func (w *world) later(name string, after time.Duration) {
 
 func (w *world) serve(out http.ResponseWriter, req *http.Request) {
 	host := req.Header.Get(hostHeader)
+	raw, _ := io.ReadAll(req.Body)
+	req.Body = io.NopCloser(bytes.NewReader(raw))
 	w.mu.Lock()
 	w.calls[host]++
 	w.mu.Unlock()
