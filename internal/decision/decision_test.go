@@ -85,6 +85,22 @@ func TestNullContainersReadAsAbsent(t *testing.T) {
 	}
 }
 
+func TestAnUnknownEntryPriceLeavesTheAnchorAsInvalidation(t *testing.T) {
+	in := sample()
+	relative := record.Map(in.MarketTruth, "relative")
+	relative["entry_ref_price"] = nil
+	relative["windows"] = record.Record{"EVENT": record.Record{"r_btc_adj": 0.01, "entry_ref_price": nil}}
+	for _, condition := range doc.Records(evaluate(t, in), "conditions") {
+		if condition["role"] == "INVALIDATION" && record.Path(condition, "expr", "metric") == "price.close_vs_level" {
+			if level := record.Path(condition, "expr", "value"); level != "10" {
+				t.Errorf("level %v", level)
+			}
+			return
+		}
+	}
+	t.Error("no invalidation price")
+}
+
 func TestUnreadableNumbersAreRefused(t *testing.T) {
 	for name, change := range map[string]func(in contracts.DecisionInput){
 		"share": func(in contracts.DecisionInput) {
