@@ -358,7 +358,7 @@ class Rehearsal:
     def feed(self):
         perps = str([name for name, _ in PERPS])
         while not self.finished.wait(10):
-            if not self.feeding.is_set():
+            if not self.feeding.is_set() or not self.container("tank-capture"):
                 continue
             for statement in (OLD_FEED, NEW_FEED):
                 self.market(statement.replace("{perps}", perps), check=False)
