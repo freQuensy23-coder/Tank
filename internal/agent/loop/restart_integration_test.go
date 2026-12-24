@@ -168,7 +168,7 @@ func kill(t *testing.T, s *store.Store, point string) {
 	t.Helper()
 	name, _, _ := strings.Cut(t.Name(), "/")
 	child := exec.CommandContext(testkit.Context(t), os.Args[0], "-test.run=^"+name+"$")
-	child.Env = append(os.Environ(), killURL+"="+s.Pool().Config().ConnString(), killPoint+"="+point)
+	child.Env = append(os.Environ(), killURL+"="+s.Pool().Config().ConnString(), killPoint+"="+point, "TMPDIR="+t.TempDir())
 	out, err := child.StdoutPipe()
 	must(t, err)
 	must(t, child.Start())

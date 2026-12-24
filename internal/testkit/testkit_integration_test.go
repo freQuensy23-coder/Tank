@@ -59,7 +59,17 @@ func TestDatabasesAreDroppedWithTheTest(t *testing.T) {
 	var postgres, market string
 	t.Run("owner", func(t *testing.T) {
 		postgres = Postgres(t).Pool().Config().ConnConfig.Database
-		market = ClickHouse(t).Database()
+		client := ClickHouse(t)
+		market = client.Database()
+		for _, statement := range []string{
+			"CREATE DATABASE " + market + "_new_1",
+			"CREATE TABLE mkt.preserved_days (day Date) ENGINE = MergeTree ORDER BY day",
+			"CREATE TABLE " + market + "_new_1.kept (day Date) ENGINE = MergeTree ORDER BY day TTL day + INTERVAL 1 DAY WHERE day NOT IN (SELECT day FROM mkt.preserved_days)",
+		} {
+			if err := client.Exec(Context(t), statement, nil); err != nil {
+				t.Fatal(err)
+			}
+		}
 	})
 	ctx := Context(t)
 	admin := connectAdmin(ctx, t, adminURL(t))
@@ -76,7 +86,7 @@ func TestDatabasesAreDroppedWithTheTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer client.Close()
-	rows, err := client.Rows(ctx, "SELECT name FROM system.databases WHERE name = {name:String}", clickhouse.Params{"name": market})
+	rows, err := client.Rows(ctx, "SELECT name FROM system.databases WHERE startsWith(name, {name:String})", clickhouse.Params{"name": market})
 	if err != nil {
 		t.Fatal(err)
 	}

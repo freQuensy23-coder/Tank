@@ -85,12 +85,16 @@ func serverURL(t testing.TB, database, user, password string) string {
 
 func openStore(t testing.TB, databaseURL string) *store.Store {
 	t.Helper()
-	opened, err := store.Open(Context(t), store.Config{
-		URL:     databaseURL,
-		MinConn: 1,
-		MaxConn: 16,
-		Clock:   clock.System{},
-		Log:     quiet(),
+	var opened *store.Store
+	err := whenThereIsRoom(Context(t), func(ctx context.Context) (err error) {
+		opened, err = store.Open(ctx, store.Config{
+			URL:     databaseURL,
+			MinConn: 1,
+			MaxConn: 16,
+			Clock:   clock.System{},
+			Log:     quiet(),
+		})
+		return err
 	})
 	if err != nil {
 		t.Fatalf("open the test store: %v", err)
@@ -106,6 +110,9 @@ func newDatabase(t testing.TB, loaded bool) string {
 	ctx := Context(t)
 	admin := connectAdmin(ctx, t, raw)
 	defer closeAdmin(admin)
+	if err := waitForRoom(ctx, admin); err != nil {
+		t.Fatalf("wait for free connections: %v", err)
+	}
 	t.Cleanup(func() { dropDatabase(t, raw, name) })
 	if err := createDatabase(ctx, admin, raw, name, loaded); err != nil {
 		t.Fatalf("create the test database %s: %v", name, err)
@@ -116,7 +123,7 @@ func newDatabase(t testing.TB, loaded bool) string {
 func dropDatabase(t testing.TB, raw, name string) {
 	ctx, cancel := cleanupContext()
 	defer cancel()
-	admin, err := pgx.Connect(ctx, raw)
+	admin, err := connect(ctx, raw)
 	if err != nil {
 		t.Errorf("connect to drop the test database %s: %v", name, err)
 		return
@@ -152,7 +159,7 @@ func checkPostgresURL(raw string) error {
 
 func connectAdmin(ctx context.Context, t testing.TB, raw string) *pgx.Conn {
 	t.Helper()
-	admin, err := pgx.Connect(ctx, raw)
+	admin, err := connect(ctx, raw)
 	if err != nil {
 		t.Fatalf("connect to the PostgreSQL test server: %v", err)
 	}

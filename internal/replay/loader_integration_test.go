@@ -185,7 +185,7 @@ func TestAPanicWaitsForTheRunningServices(t *testing.T) {
 	s.analyst(&refusals)
 	running := &lingering{}
 	report, err := Run(testkit.Context(t), s.given(nil), FreshSession, Deps{
-		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Deadline: time.Minute,
+		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Deadline: 10 * time.Minute,
 		Build: func(ctx context.Context, w *World) (*Services, error) {
 			services, err := s.build(ctx, w)
 			if err != nil {

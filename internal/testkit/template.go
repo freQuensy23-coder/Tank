@@ -135,7 +135,7 @@ func dropTemplate(admin *pgx.Conn, name string) error {
 }
 
 func loadAsOwner(ctx context.Context, target, script string) error {
-	conn, err := pgx.Connect(ctx, target)
+	conn, err := connect(ctx, target)
 	if err != nil {
 		return err
 	}

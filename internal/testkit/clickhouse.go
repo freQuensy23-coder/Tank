@@ -38,17 +38,28 @@ func ClickHouse(t testing.TB) *clickhouse.Client {
 	if len(rows) != 1 || !strings.HasPrefix(record.Str(rows[0], "version"), clickhouseRelease) {
 		t.Fatalf("tests need ClickHouse %sx, the server answered %v", clickhouseRelease, rows)
 	}
-	t.Cleanup(func() {
-		ctx, cancel := cleanupContext()
-		defer cancel()
-		if err := client.Exec(ctx, "DROP DATABASE IF EXISTS mkt", nil); err != nil {
-			t.Errorf("drop the ClickHouse test database %s: %v", client.Database(), err)
-		}
-	})
+	t.Cleanup(func() { dropMarket(t, client) })
 	if err := marketdb.Create(ctx, client, client.Database()); err != nil {
 		t.Fatalf("create the ClickHouse test database %s: %v", client.Database(), err)
 	}
 	return client
+}
+
+func dropMarket(t testing.TB, client *clickhouse.Client) {
+	ctx, cancel := cleanupContext()
+	defer cancel()
+	own := client.Database()
+	found, err := client.Rows(ctx, "SELECT name FROM system.databases WHERE name = {own:String} OR startsWith(name, {derived:String}) ORDER BY name DESC",
+		clickhouse.Params{"own": own, "derived": own + "_"})
+	if err != nil {
+		t.Errorf("list the ClickHouse databases of %s: %v", own, err)
+	}
+	for _, row := range found {
+		name := record.Str(row, "name")
+		if err := client.Exec(ctx, "DROP DATABASE IF EXISTS "+name+" SYNC", nil); err != nil {
+			t.Errorf("drop the ClickHouse test database %s: %v", name, err)
+		}
+	}
 }
 
 func ClickHouseAgentURL(t testing.TB, client *clickhouse.Client) string {

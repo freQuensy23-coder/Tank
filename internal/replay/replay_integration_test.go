@@ -453,7 +453,7 @@ func TestAPanicEndsTheRunAndDropsItsDatabase(t *testing.T) {
 	s := newStage(t)
 	var database string
 	report, err := Run(testkit.Context(t), s.given(nil), FreshSession, Deps{
-		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Deadline: time.Minute,
+		Gen: s.gen, DatabaseURL: s.url, ClickHouse: s.market, Deadline: 10 * time.Minute,
 		Build: func(_ context.Context, w *World) (*Services, error) {
 			database = w.ClickHouse.Database()
 			panic("broken service")
