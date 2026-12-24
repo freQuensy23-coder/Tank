@@ -3,7 +3,6 @@ package session
 import (
 	"context"
 	"errors"
-	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -33,10 +32,6 @@ ORDER BY turn_started_at, session_id COLLATE "C"`
   ORDER BY m.session_id, m.priority, m.id)
 SELECT session_id FROM first ORDER BY priority, session_id = @last::text DESC, id LIMIT @n::bigint`
 )
-
-var databaseOutages = []string{
-	"OperationalError", "AdminShutdown", "CrashShutdown", "CannotConnectNow", "TooManyConnections",
-}
 
 type job struct {
 	sessionID string
@@ -122,7 +117,7 @@ func (e *sandboxOutage) ErrorKind() string { return "SandboxUnavailable" }
 
 func outage(err error) bool {
 	var sandbox *sandboxOutage
-	return errors.As(err, &sandbox) || slices.Contains(databaseOutages, fault.KindOf(err))
+	return errors.As(err, &sandbox) || store.Outage(err)
 }
 
 type turnError struct {

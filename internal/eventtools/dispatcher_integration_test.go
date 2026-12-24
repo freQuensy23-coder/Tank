@@ -259,13 +259,6 @@ func TestAFailureLeavesOnlyItsResult(t *testing.T) {
 			func(ctx context.Context, tx store.Tx) error { _, err := tx.Exec(ctx, `SELECT nothing`); return err },
 			rows.ToolError, "Tool execution failed; inspect the audited call and implementation",
 		},
-		"lost connection": {
-			func(ctx context.Context, tx store.Tx) error {
-				_, err := tx.Exec(ctx, `SELECT pg_terminate_backend(pg_backend_pid())`)
-				return err
-			},
-			rows.ToolError, "Tool execution failed; inspect the audited call and implementation",
-		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			s := bound(t)
@@ -285,6 +278,29 @@ func TestAFailureLeavesOnlyItsResult(t *testing.T) {
 				t.Errorf("log: %s", log.String())
 			}
 		})
+	}
+}
+
+func TestALostConnectionIsNotAResult(t *testing.T) {
+	s := bound(t)
+	lost := false
+	d := with(t, s, setClass(func(ctx context.Context, tx store.Tx) error {
+		if lost {
+			return nil
+		}
+		lost = true
+		_, err := tx.Exec(ctx, `SELECT pg_terminate_backend(pg_backend_pid())`)
+		return err
+	}))
+	c := call("set_assessment", "c1", assessed())
+	if _, err := d.Dispatch(testkit.Context(t), c, writer(c)); !store.Outage(err) {
+		t.Errorf("got %v", err)
+	}
+	if class(t, s, created) != "" || results(t, s) != 0 {
+		t.Error("the lost call left something")
+	}
+	if got := dispatch(t, d, c); got.Status != rows.ToolOK || class(t, s, created) != "MATERIAL" || results(t, s) != 1 {
+		t.Errorf("the repeated call: %+v", got)
 	}
 }
 

@@ -185,6 +185,9 @@ func (d *Dispatcher) fail(
 	if done, found, err := d.recorded(ctx, call); found || err != nil {
 		return done, err
 	}
+	if store.Outage(cause) {
+		return contracts.ToolResult{}, cause
+	}
 	f := d.failureOf(cause)
 	if f.status == rows.ToolError {
 		d.log.Error("Tool call failed", "tool", call.Tool, "error", f.kind, "site", siteOf(cause))

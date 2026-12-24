@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
-	"slices"
 	"sync"
 	"time"
 
@@ -23,11 +22,6 @@ const (
 	firstOutageWait = 2 * time.Second
 	mostOutageWait  = 30 * time.Second
 )
-
-var databaseOutages = []string{
-	"OperationalError", "AdminShutdown", "CrashShutdown", "CannotConnectNow", "TooManyConnections",
-	string(fault.TimeoutError),
-}
 
 type Model interface {
 	Generate(ctx context.Context, r llm.Request) (*llm.Answer, error)
@@ -202,7 +196,7 @@ func (t *turn) steady(ctx context.Context, step func(ctx context.Context) error)
 			return ctx.Err()
 		}
 		kind := fault.KindOf(err)
-		if !slices.Contains(databaseOutages, kind) {
+		if !store.Outage(err) && kind != string(fault.TimeoutError) {
 			return err
 		}
 		t.Log.Warn("PostgreSQL is unreachable inside a turn", "session_id", t.id, "class", kind, "wait_seconds", wait.Seconds())

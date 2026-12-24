@@ -37,7 +37,7 @@ func TestTheClassOfAFailure(t *testing.T) {
 }
 
 func TestOnlyInfrastructureIsAnOutage(t *testing.T) {
-	for _, kind := range databaseOutages {
+	for _, kind := range []string{"OperationalError", "AdminShutdown", "CrashShutdown", "CannotConnectNow", "TooManyConnections"} {
 		if !outage(fault.Wrap(fault.Kind(kind), nil, "x")) {
 			t.Error(kind)
 		}
