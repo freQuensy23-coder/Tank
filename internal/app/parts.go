@@ -96,7 +96,7 @@ func (w *world) assemble() (_ *parts, err error) {
 		return nil, err
 	}
 	if p.truth, err = truth.New(truth.Deps{
-		Store: w.store, ClickHouse: w.clickhouse, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Market: p.market,
+		Store: w.store, ClickHouse: w.clickhouse, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, Market: p.market,
 	}); err != nil {
 		return nil, err
 	}

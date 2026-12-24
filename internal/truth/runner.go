@@ -49,6 +49,7 @@ type runner struct {
 	clock clock.Clock
 	log   *slog.Logger
 	most  time.Duration
+	lost  <-chan struct{}
 
 	mu      sync.Mutex
 	queue   []*calculation
@@ -118,12 +119,30 @@ func (r *runner) join(ctx context.Context, asked request, urgent bool) (*calcula
 	}
 	c := &calculation{request: asked, urgent: urgent, done: make(chan struct{})}
 	c.ctx, c.cancel = context.WithTimeout(store.Detached(context.WithoutCancel(ctx)), r.most)
+	r.running.Go(func() { r.watch(c) })
 	r.queue = append(r.queue, c)
 	if !r.busy {
 		r.busy = true
 		r.running.Go(r.drain)
 	}
 	return c, nil
+}
+
+func (r *runner) watch(c *calculation) {
+	select {
+	case <-r.lost:
+		c.cancel()
+	case <-c.ctx.Done():
+	}
+}
+
+func (r *runner) isLost() bool {
+	select {
+	case <-r.lost:
+		return true
+	default:
+		return false
+	}
 }
 
 func (r *runner) abandon(c *calculation) {
@@ -136,7 +155,7 @@ func (r *runner) abandon(c *calculation) {
 }
 
 func (r *runner) stopped(c *calculation) error {
-	if r.closed {
+	if r.closed || r.isLost() {
 		return errClosed
 	}
 	return fault.Wrap(fault.TimeoutError, c.ctx.Err(), "Market truth of %s was not calculated in %s", c.tokenID, r.most)

@@ -255,6 +255,27 @@ func TestCloseEndsEverythingAndRefusesMore(t *testing.T) {
 	}
 }
 
+func TestALostLockCancelsEveryCalculationAtOnce(t *testing.T) {
+	b, ctx := newBench(t), testkit.Context(t)
+	lost := make(chan struct{})
+	b.lost = lost
+	running := b.ask(ctx, of("A", 0), true)
+	b.begun("A")
+	waiting := b.ask(ctx, of("B", 0), false)
+	b.queued(1)
+	close(lost)
+	for _, asked := range []<-chan answer{running, waiting} {
+		select {
+		case got := <-asked:
+			if !errors.Is(got.err, errClosed) {
+				t.Errorf("after the lock was lost: %v", got.err)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatal("a calculation outlives the lock")
+		}
+	}
+}
+
 func TestManyCallersAtOnce(t *testing.T) {
 	var running, most, calls int
 	var mu sync.Mutex

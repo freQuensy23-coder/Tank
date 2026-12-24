@@ -45,6 +45,7 @@ type Deps struct {
 	Clock      clock.Clock
 	IDs        clock.IDGen
 	Log        *slog.Logger
+	Lost       <-chan struct{}
 	Market     contracts.Market
 }
 
@@ -81,6 +82,7 @@ func New(d Deps) (*Service, error) {
 		s.rule = rule
 	}
 	s.runner = newRunner(s.assess, d.Clock, d.Log.With(redact.LoggerKey, "tank.analysis.truth"))
+	s.runner.lost = d.Lost
 	return s, nil
 }
 
