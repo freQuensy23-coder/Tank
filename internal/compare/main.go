@@ -28,6 +28,8 @@ const (
 	usage = `Usage:
   tank-compare run CASE OUTPUT [--config FOLDER]
       plays a case with the Go code and writes its result document; needs ` + postgresVariable + ` and ` + clickhouseVariable + `
+  tank-compare intake CASE OUTPUT [--config FOLDER]
+      reads recorded source bodies with the Go code, filters and routes the news; needs ` + postgresVariable + `
   tank-compare diff [--json FILE] FOLDER...
       compares python.json with go.json in every folder; ends with 1 when a difference is not in the allow-list
 `
@@ -49,7 +51,9 @@ func Main(ctx context.Context, args []string, out, problems io.Writer) int {
 	code := 0
 	switch args[0] {
 	case "run":
-		err = runCommand(ctx, args[1:], problems)
+		err = runCommand(ctx, args[1:], problems, Play)
+	case "intake":
+		err = runCommand(ctx, args[1:], problems, Intake)
 	case "diff":
 		code, err = diffCommand(args[1:], out, problems)
 	default:
@@ -62,7 +66,9 @@ func Main(ctx context.Context, args []string, out, problems io.Writer) int {
 	return code
 }
 
-func runCommand(ctx context.Context, args []string, problems io.Writer) (err error) {
+type work func(ctx context.Context, raw []byte, d Deps) (*Document, error)
+
+func runCommand(ctx context.Context, args []string, problems io.Writer, play work) (err error) {
 	flags := flag.NewFlagSet("run", flag.ContinueOnError)
 	flags.SetOutput(problems)
 	folder := flags.String("config", "config", "folder with the configuration")
@@ -97,7 +103,7 @@ func runCommand(ctx context.Context, args []string, problems io.Writer) (err err
 		return err
 	}
 	defer func() { err = errors.Join(err, drop()) }()
-	document, err := Play(ctx, raw, Deps{
+	document, err := play(ctx, raw, Deps{
 		Gen: gen, DatabaseURL: database, ClickHouse: market, Log: log, Deadline: playLimit,
 	})
 	if err != nil {
