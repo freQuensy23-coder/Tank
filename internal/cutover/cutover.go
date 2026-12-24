@@ -48,7 +48,6 @@ type Deps struct {
 
 type Cutover struct {
 	Deps
-	observe func(*pg.Converter)
 }
 
 func New(d Deps) (*Cutover, error) {
@@ -174,11 +173,7 @@ func (c *Cutover) mark(ctx context.Context, q store.Querier) (Mark, error) {
 }
 
 func (c *Cutover) converter(s *store.Store, now time.Time) (*pg.Converter, error) {
-	converter, err := pg.New(pg.Deps{Store: s, Sources: c.Sources, Chats: c.Chats, Now: now, Build: c.Build, Log: c.Log})
-	if err == nil && c.observe != nil {
-		c.observe(converter)
-	}
-	return converter, err
+	return pg.New(pg.Deps{Store: s, Sources: c.Sources, Chats: c.Chats, Now: now, Build: c.Build, Log: c.Log})
 }
 
 func (c *Cutover) Check(ctx context.Context) (report pg.Report, err error) {

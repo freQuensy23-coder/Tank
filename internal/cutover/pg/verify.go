@@ -556,7 +556,9 @@ WHERE place <= @most ORDER BY item_id`, pgx.NamedArgs{"most": sampleRows})
 		return err
 	}
 	for _, item := range sample {
+		var external any = item.ExternalID
 		if source := old[item.ItemID]; source != nil {
+			external = source["external_id"]
 			if externalID(source) != item.ExternalID {
 				v.fault(CheckIdentity, item.ItemID, "its external id is not the one the new code calculates")
 			}
@@ -567,7 +569,7 @@ WHERE place <= @most ORDER BY item_id`, pgx.NamedArgs{"most": sampleRows})
 		if item.SourceID == webSource || item.ContentHash == nil {
 			continue
 		}
-		hash, err := items.ContentHash(hashed(item))
+		hash, err := items.ContentHash(hashed(item, external))
 		if err != nil {
 			return err
 		}
@@ -585,8 +587,8 @@ func textValue(value *string) string {
 	return *value
 }
 
-func hashed(item rows.Item) record.Record {
-	row := record.Record{"source_id": item.SourceID, "external_id": item.ExternalID, "quoted": item.Meta["quoted"]}
+func hashed(item rows.Item, external any) record.Record {
+	row := record.Record{"source_id": item.SourceID, "external_id": external, "quoted": item.Meta["quoted"]}
 	if item.Title != nil {
 		row["title"] = *item.Title
 	}

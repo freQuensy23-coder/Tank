@@ -110,10 +110,13 @@ func settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (r
 	if !scored {
 		score, scored = record.Float(old, "filter_score")
 	}
+	finished := !slices.Contains([]string{"", "PENDING", "RUNNING"}, record.Str(old, "extraction_status"))
 	switch decision {
 	case "", "PENDING":
-		unfinished(row, jobs["FILTER_ITEM:"+row.ItemID])
-		return ""
+		if !finished {
+			unfinished(row, jobs["FILTER_ITEM:"+row.ItemID])
+			return ""
+		}
 	case "SKIP":
 		row.Status, row.Outcome = rows.ItemFilteredOut, ptr(newsdb.OutcomeBelowCutoff)
 		if scored {
@@ -131,7 +134,7 @@ func settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (r
 		return "unknown relevance decision " + decision
 	}
 	row.Route = routeOf(old)
-	if row.Route == nil || row.Route.Decision == "" {
+	if !finished && (row.Route == nil || row.Route.Decision == "") {
 		unfinished(row, jobs["ROUTE_ITEM:"+row.ItemID])
 		return ""
 	}
