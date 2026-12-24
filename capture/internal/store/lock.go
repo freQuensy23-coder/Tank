@@ -2,8 +2,6 @@ package store
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/binary"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -13,12 +11,11 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
-)
 
-func LockID(key string) int64 {
-	sum := sha256.Sum256([]byte(key))
-	return int64(binary.BigEndian.Uint64(sum[:8]))
-}
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	core "github.com/freQuensy23-coder/Tank/internal/store"
+)
 
 type lockConn interface {
 	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
@@ -38,72 +35,88 @@ type Lock struct {
 	key     string
 	id      int64
 	connect connector
-
-	ping, retry, retryMax, connectMax time.Duration
+	clock   clock.Clock
+	log     *slog.Logger
+	timing  lockTiming
 
 	mu       sync.Mutex
 	conn     lockConn
 	held     atomic.Bool
 	lost     chan struct{}
 	lostOnce sync.Once
-	stop     chan struct{}
+	stop     context.CancelFunc
 	done     chan struct{}
 	released bool
 }
 
-var (
-	lockPoll       = 2 * time.Second
-	lockPing       = 5 * time.Second
-	lockRetry      = time.Second
-	lockRetryMax   = 30 * time.Second
-	lockConnectMax = 10 * time.Second
-)
+type lockTiming struct {
+	poll, ping, retry, retryMax, connectMax time.Duration
+}
+
+var defaultLockTiming = lockTiming{
+	poll: 2 * time.Second, ping: 5 * time.Second, retry: time.Second, retryMax: 30 * time.Second, connectMax: 10 * time.Second,
+}
+
+const lockCloseTime = 5 * time.Second
 
 func (s *Store) Lock(ctx context.Context, key string) (*Lock, error) {
-	return acquireLock(ctx, key, func(ctx context.Context) (lockConn, error) {
+	return s.lock(ctx, key, defaultLockTiming)
+}
+
+func (s *Store) lock(ctx context.Context, key string, timing lockTiming) (*Lock, error) {
+	l := &Lock{key: key, clock: s.clock, log: s.log, timing: timing}
+	l.connect = func(ctx context.Context) (lockConn, error) {
 		conn, err := pgx.Connect(ctx, s.url)
 		if err != nil {
 			return nil, err
 		}
 		return pgLockConn{conn}, nil
-	})
-}
-
-func acquireLock(ctx context.Context, key string, connect connector) (*Lock, error) {
-	conn, err := connect(ctx)
-	if err != nil {
+	}
+	if err := l.acquire(ctx); err != nil {
 		return nil, err
 	}
-	id := LockID(key)
-	logged := time.Time{}
-	for {
-		held, err := tryLock(ctx, conn, id)
-		if err != nil {
-			_ = conn.Close(context.Background())
-			if ctx.Err() != nil {
-				return nil, ctx.Err()
-			}
-			return nil, err
-		}
-		if held {
+	return l, nil
+}
+
+func (l *Lock) acquire(ctx context.Context) error {
+	conn, err := l.connect(ctx)
+	if err != nil {
+		return err
+	}
+	l.id = core.LockID(l.key)
+	var logged time.Duration
+	for first := true; ; first = false {
+		held, err := tryLock(ctx, conn, l.id)
+		if err == nil && held {
 			break
 		}
-		if time.Since(logged) >= time.Minute {
-			slog.Warn("waiting for the writer lock: another process holds it", "key", key)
-			logged = time.Now()
+		if err == nil {
+			if waited := l.clock.Mono(); first || waited-logged >= time.Minute {
+				l.log.Warn("waiting for the writer lock: another process holds it", "key", l.key)
+				logged = waited
+			}
+			err = l.clock.Sleep(ctx, l.timing.poll)
 		}
-		select {
-		case <-ctx.Done():
-			_ = conn.Close(context.Background())
-			return nil, ctx.Err()
-		case <-time.After(lockPoll):
+		if err != nil {
+			closeQuietly(ctx, conn)
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			return err
 		}
 	}
-	l := &Lock{key: key, id: id, connect: connect, conn: conn, lost: make(chan struct{}), stop: make(chan struct{}), done: make(chan struct{}),
-		ping: lockPing, retry: lockRetry, retryMax: lockRetryMax, connectMax: lockConnectMax}
+	l.conn, l.lost, l.done = conn, make(chan struct{}), make(chan struct{})
+	watch, stop := context.WithCancel(context.WithoutCancel(ctx))
+	l.stop = stop
 	l.held.Store(true)
-	go l.watch()
-	return l, nil
+	go l.watch(watch)
+	return nil
+}
+
+func closeQuietly(ctx context.Context, conn interface{ Close(context.Context) error }) {
+	safe, cancel := context.WithTimeout(context.WithoutCancel(ctx), lockCloseTime)
+	defer cancel()
+	_ = conn.Close(safe)
 }
 
 func tryLock(ctx context.Context, conn lockConn, id int64) (bool, error) {
@@ -123,63 +136,50 @@ func holder(ctx context.Context, conn lockConn, id int64) (uint32, error) {
 	return uint32(pid), err
 }
 
-func (l *Lock) watch() {
+func (l *Lock) watch(ctx context.Context) {
 	defer close(l.done)
-	ticker := time.NewTicker(l.ping)
-	defer ticker.Stop()
-	for {
-		select {
-		case <-l.stop:
-			return
-		case <-ticker.C:
-		}
+	for l.clock.Sleep(ctx, l.timing.ping) == nil {
 		l.mu.Lock()
 		conn := l.conn
 		l.mu.Unlock()
-		ctx, cancel := context.WithTimeout(context.Background(), l.ping)
-		err := conn.Ping(ctx)
+		probe, cancel := context.WithTimeout(context.WithoutCancel(ctx), l.timing.ping)
+		err := conn.Ping(probe)
 		cancel()
-		if err == nil {
+		if err == nil || ctx.Err() != nil {
 			continue
 		}
 		l.held.Store(false)
 		stale := conn.PID()
-		_ = conn.Close(context.Background())
-		slog.Error("writer lock connection lost: writes pause while it is re-acquired", "key", l.key, "error", err)
-		if !l.reacquire(stale) {
+		closeQuietly(ctx, conn)
+		l.log.Error("writer lock connection lost: writes pause while it is re-acquired", "key", l.key, "kind", fault.KindOf(err))
+		if !l.reacquire(ctx, stale) {
 			return
 		}
 	}
 }
 
-func (l *Lock) reacquire(stale uint32) bool {
-	backoff := l.retry
-	for {
-		select {
-		case <-l.stop:
-			return false
-		default:
-		}
-		ctx, cancel := context.WithTimeout(context.Background(), l.connectMax)
-		other, err := l.attempt(ctx, stale)
+func (l *Lock) reacquire(ctx context.Context, stale uint32) bool {
+	backoff := l.timing.retry
+	for ctx.Err() == nil {
+		attempt, cancel := context.WithTimeout(ctx, l.timing.connectMax)
+		other, err := l.attempt(attempt, stale)
 		cancel()
 		if err == nil && other == 0 {
-			slog.Info("writer lock re-acquired", "key", l.key)
+			l.log.Info("writer lock re-acquired", "key", l.key)
 			return true
 		}
 		if err == nil {
-			slog.Error("writer lock held by another writer: stopping", "key", l.key, "pid", other)
+			l.log.Error("writer lock held by another writer: stopping", "key", l.key, "pid", other)
 			l.markLost()
 			return false
 		}
-		slog.Warn("writer lock not re-acquired yet", "key", l.key, "error", err, "retry_in", backoff.String())
-		select {
-		case <-l.stop:
+		l.log.Warn("writer lock not re-acquired yet", "key", l.key, "kind", fault.KindOf(err), "retry_in", backoff.String())
+		if l.clock.Sleep(ctx, backoff) != nil {
 			return false
-		case <-time.After(backoff):
 		}
-		backoff = min(2*backoff, l.retryMax)
+		backoff = min(2*backoff, l.timing.retryMax)
 	}
+	return false
 }
 
 func (l *Lock) attempt(ctx context.Context, stale uint32) (uint32, error) {
@@ -190,7 +190,7 @@ func (l *Lock) attempt(ctx context.Context, stale uint32) (uint32, error) {
 	for tries := 0; tries < 2; tries++ {
 		held, err := tryLock(ctx, conn, l.id)
 		if err != nil {
-			_ = conn.Close(context.Background())
+			closeQuietly(ctx, conn)
 			return 0, err
 		}
 		if held {
@@ -202,23 +202,23 @@ func (l *Lock) attempt(ctx context.Context, stale uint32) (uint32, error) {
 		}
 		pid, err := holder(ctx, conn, l.id)
 		if err != nil {
-			_ = conn.Close(context.Background())
+			closeQuietly(ctx, conn)
 			return 0, err
 		}
 		if pid == 0 {
 			continue
 		}
 		if pid != stale {
-			_ = conn.Close(context.Background())
+			closeQuietly(ctx, conn)
 			return pid, nil
 		}
 
 		if _, err := conn.Exec(ctx, "SELECT pg_terminate_backend($1)", int64(pid)); err != nil {
-			_ = conn.Close(context.Background())
+			closeQuietly(ctx, conn)
 			return 0, fmt.Errorf("terminate the stale lock session %d: %w", pid, err)
 		}
 	}
-	_ = conn.Close(context.Background())
+	closeQuietly(ctx, conn)
 	return 0, errors.New("writer lock still held by the stale session")
 }
 
@@ -236,7 +236,7 @@ func (l *Lock) Release() {
 	}
 	l.released = true
 	l.mu.Unlock()
-	close(l.stop)
+	l.stop()
 	<-l.done
 	if !l.held.Swap(false) {
 		return
@@ -244,7 +244,7 @@ func (l *Lock) Release() {
 	l.mu.Lock()
 	conn := l.conn
 	l.mu.Unlock()
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), lockCloseTime)
 	defer cancel()
 	_, _ = conn.Exec(ctx, "SELECT pg_advisory_unlock($1)", l.id)
 	_ = conn.Close(ctx)
@@ -261,10 +261,8 @@ func (s *Store) Listen(ctx context.Context, channel string) (<-chan string, erro
 		backoff := time.Second
 		for {
 			if conn == nil {
-				select {
-				case <-ctx.Done():
+				if s.clock.Sleep(ctx, backoff) != nil {
 					return
-				case <-time.After(backoff):
 				}
 				next, err := s.listen(ctx, channel)
 				if err != nil {
@@ -276,12 +274,12 @@ func (s *Store) Listen(ctx context.Context, channel string) (<-chan string, erro
 			}
 			n, err := conn.WaitForNotification(ctx)
 			if err != nil {
-				_ = conn.Close(context.Background())
+				closeQuietly(ctx, conn)
 				conn = nil
 				if ctx.Err() != nil {
 					return
 				}
-				slog.Warn("notification connection lost; reconnecting", "channel", channel, "error", err)
+				s.log.Warn("notification connection lost; reconnecting", "channel", channel, "kind", fault.KindOf(err))
 				continue
 			}
 			deliver(out, n.Payload)
@@ -302,8 +300,8 @@ func (s *Store) listen(ctx context.Context, channel string) (*pgx.Conn, error) {
 	if err != nil {
 		return nil, err
 	}
-	if _, err := conn.Exec(ctx, "LISTEN "+quote(channel)); err != nil {
-		_ = conn.Close(context.Background())
+	if _, err := conn.Exec(ctx, "LISTEN "+pgx.Identifier{channel}.Sanitize()); err != nil {
+		closeQuietly(ctx, conn)
 		return nil, fmt.Errorf("LISTEN %s: %w", channel, err)
 	}
 	return conn, nil

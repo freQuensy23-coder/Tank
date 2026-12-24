@@ -2,74 +2,67 @@ package store
 
 import (
 	"context"
-	"errors"
-	"fmt"
+	"log/slog"
+	"net/url"
 	"strings"
-	"sync"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	core "github.com/freQuensy23-coder/Tank/internal/store"
 )
 
-const Migration = "001_schema.sql"
+const (
+	applicationName = "tank-capture"
+	maxConnections  = 8
+)
 
-type querier interface {
-	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
-	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)
-	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
+type Config struct {
+	URL        string
+	ClickHouse *clickhouse.Client
+	Clock      clock.Clock
+	Log        *slog.Logger
 }
 
 type Store struct {
-	Pool *pgxpool.Pool
-
-	CH *ClickHouse
-
-	url        string
-	statements sync.Map
+	*core.Store
+	ch    *clickhouse.Client
+	clock clock.Clock
+	log   *slog.Logger
+	url   string
 }
 
-func Open(ctx context.Context, databaseURL string) (*Store, error) {
-	config, err := pgxpool.ParseConfig(databaseURL)
+func Open(ctx context.Context, cfg Config) (*Store, error) {
+	if cfg.Clock == nil {
+		cfg.Clock = clock.System{}
+	}
+	if cfg.Log == nil {
+		cfg.Log = slog.New(slog.DiscardHandler)
+	}
+	target := named(cfg.URL)
+	database, err := core.Open(ctx, core.Config{URL: target, MaxConn: maxConnections, Clock: cfg.Clock, Log: cfg.Log})
 	if err != nil {
 		return nil, err
 	}
-	if !strings.Contains(databaseURL, "pool_max_conns") {
-		config.MaxConns = 8
-	}
-	if _, ok := config.ConnConfig.RuntimeParams["application_name"]; !ok {
-		config.ConnConfig.RuntimeParams["application_name"] = "tank-capture"
-	}
-	pool, err := pgxpool.NewWithConfig(ctx, config)
-	if err != nil {
+	if err := database.CheckVersion(ctx); err != nil {
+		database.Close()
 		return nil, err
 	}
-	s := &Store{Pool: pool, url: databaseURL}
-	if err := s.requireMigration(ctx); err != nil {
-		pool.Close()
-		return nil, err
-	}
-	return s, nil
+	return &Store{Store: database, ch: cfg.ClickHouse, clock: cfg.Clock, log: cfg.Log, url: target}, nil
 }
 
-func (s *Store) Close() { s.Pool.Close() }
-
-func (s *Store) requireMigration(ctx context.Context) error {
-	var found bool
-	err := s.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM ops.schema_migrations WHERE version=$1)", Migration).Scan(&found)
-	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.Code == "42P01" {
-		found, err = false, nil
+func named(databaseURL string) string {
+	config, err := pgx.ParseConfig(databaseURL)
+	if err != nil || config.RuntimeParams["application_name"] != "" {
+		return databaseURL
 	}
-	if err != nil {
-		return err
+	target, err := url.Parse(databaseURL)
+	if err != nil || !strings.HasPrefix(target.Scheme, "postgres") {
+		return databaseURL + " application_name=" + applicationName
 	}
-	if !found {
-		return fmt.Errorf("database lacks migration %s: run `tank db migrate` before starting tank-capture", Migration)
-	}
-	return nil
-}
-
-func liveTable(collection string) string {
-	return pgx.Identifier{"mkt", strings.SplitN(collection, ".", 2)[1]}.Sanitize()
+	query := target.Query()
+	query.Set("application_name", applicationName)
+	target.RawQuery = query.Encode()
+	return target.String()
 }

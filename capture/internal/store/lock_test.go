@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 	"sync"
 	"testing"
@@ -10,6 +11,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 type fakeServer struct {
@@ -158,23 +162,12 @@ func (c *fakeConn) Close(context.Context) error {
 
 func (c *fakeConn) PID() uint32 { return c.pid }
 
-func fastLock(t *testing.T) {
-	t.Helper()
-	poll, ping, retry, max := lockPoll, lockPing, lockRetry, lockRetryMax
-	lockPoll, lockPing, lockRetry, lockRetryMax = 5*time.Millisecond, 10*time.Millisecond, 5*time.Millisecond, 20*time.Millisecond
-	t.Cleanup(func() { lockPoll, lockPing, lockRetry, lockRetryMax = poll, ping, retry, max })
-}
-
-func eventually(t *testing.T, what string, ok func() bool) {
-	t.Helper()
-	deadline := time.Now().Add(3 * time.Second)
-	for time.Now().Before(deadline) {
-		if ok() {
-			return
-		}
-		time.Sleep(2 * time.Millisecond)
+func acquireFast(ctx context.Context, server *fakeServer) (*Lock, error) {
+	l := &Lock{
+		key: "tank:capture:writer", connect: server.connect, clock: clock.System{}, log: slog.New(slog.DiscardHandler),
+		timing: lockTiming{poll: 5 * time.Millisecond, ping: 10 * time.Millisecond, retry: 5 * time.Millisecond, retryMax: 20 * time.Millisecond, connectMax: time.Second},
 	}
-	t.Fatal(what)
+	return l, l.acquire(ctx)
 }
 
 func lost(l *Lock) bool {
@@ -187,9 +180,8 @@ func lost(l *Lock) bool {
 }
 
 func TestLockReacquiresAfterConnectionLoss(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -199,24 +191,23 @@ func TestLockReacquiresAfterConnectionLoss(t *testing.T) {
 	f.down = 3
 	f.mu.Unlock()
 	f.kill(first)
-	eventually(t, "lock not re-acquired", func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
+	testkit.Eventually(t, 10*time.Second, func() bool { return l.Held() && f.holderPID() != 0 && f.holderPID() != first })
 	if lost(l) {
 		t.Fatal("a re-acquired lock must not report Lost")
 	}
 }
 
 func TestLockTerminatesItsOwnStaleSession(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
 	f.halfOpen = true
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer l.Release()
 	stale := f.holderPID()
 	f.sever(stale)
-	eventually(t, "stale session not replaced", func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
+	testkit.Eventually(t, 10*time.Second, func() bool { return l.Held() && f.holderPID() != stale && f.holderPID() != 0 })
 	f.mu.Lock()
 	terminated := append([]uint32(nil), f.terminate...)
 	f.mu.Unlock()
@@ -226,9 +217,8 @@ func TestLockTerminatesItsOwnStaleSession(t *testing.T) {
 }
 
 func TestLockLostToAnotherWriter(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -245,16 +235,15 @@ func TestLockLostToAnotherWriter(t *testing.T) {
 	if held, err := tryLock(context.Background(), other, l.id); err != nil || !held {
 		t.Fatalf("other writer: %v %v", held, err)
 	}
-	eventually(t, "Lost not reported", func() bool { return lost(l) })
+	testkit.Eventually(t, 10*time.Second, func() bool { return lost(l) })
 	if l.Held() || f.holderPID() != other.PID() {
 		t.Fatal("the other writer's lock must stay with it")
 	}
 }
 
 func TestLockReleaseUnlocks(t *testing.T) {
-	fastLock(t)
 	f := newFakeServer()
-	l, err := acquireLock(context.Background(), "tank:capture:writer", f.connect)
+	l, err := acquireFast(testkit.Context(t), f)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -2,288 +2,115 @@ package store
 
 import (
 	"context"
-	"errors"
-	"fmt"
-	"sort"
-	"strconv"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/internal/pyjson"
-	"github.com/freQuensy23-coder/Tank/internal/pytime"
-	"github.com/freQuensy23-coder/Tank/internal/schema"
-	"github.com/jackc/pgx/v5"
+	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
+	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-func (s *Store) Get(ctx context.Context, collection, key string) (map[string]any, error) {
-	if !schema.Known(collection) {
-		return nil, fmt.Errorf("unknown market collection %s", collection)
-	}
-	if ClickHouseTables[collection] {
-		if err := s.series(collection); err != nil {
+const (
+	latestPrintsSQL = `SELECT * FROM mkt.flow_bars_1m FINAL
+WHERE instrument_id IN {ids:Array(String)} AND minute_start >= {start:DateTime64(6, 'UTC')} AND last_trade_id IS NOT NULL AND last_trade IS NOT NULL
+ORDER BY instrument_id, minute_start DESC LIMIT 1 BY instrument_id`
+
+	quoteRatesSQL = `SELECT * FROM mkt.klines_1m FINAL
+WHERE instrument_id IN {ids:Array(String)} AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')} AND quote_usd_rate IS NOT NULL
+ORDER BY open_time, instrument_id`
+
+	flowBarsSQL = `SELECT * FROM mkt.flow_bars_1m FINAL
+WHERE instrument_id = {id:String} AND minute_start >= {start:DateTime64(6, 'UTC')} AND minute_start < {end:DateTime64(6, 'UTC')}
+ORDER BY minute_start`
+
+	klinesSQL = `SELECT * FROM mkt.klines_1m FINAL
+WHERE instrument_id = {id:String} AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')}
+ORDER BY open_time`
+
+	earliestReadingSQL = `SELECT min(ts) AS first FROM mkt.readings
+WHERE instrument_id = {id:String} AND metric = {metric:String} AND source = {source:String}
+  AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}
+HAVING count() > 0`
+)
+
+func collect[T marketdata.Row](ctx context.Context, s *Store, table, sql string, params clickhouse.Params) ([]T, error) {
+	var found []T
+	for line, err := range s.ch.Stream(ctx, sql, params) {
+		if err != nil {
 			return nil, err
 		}
-		return s.chGet(ctx, collection, key)
+		row, err := marketdata.Decode(table, line)
+		if err != nil {
+			return nil, err
+		}
+		found = append(found, row.(T))
 	}
-	rows, err := s.Pool.Query(ctx, "SELECT "+selectList(collection, "")+" FROM "+liveTable(collection)+" WHERE storage_key=$1", key)
+	return found, nil
+}
+
+func literal(value any, kind string) string {
+	text, err := clickhouse.Literal(value, kind)
 	if err != nil {
-		return nil, err
+		panic(err)
 	}
-	out, _, err := collectRows(collection, rows)
-	if err != nil || len(out) == 0 {
-		return nil, err
-	}
-	return out[0], nil
+	return text
 }
 
-func typedArgument(collection, column, kind string, value any) (any, error) {
-	switch kind {
-	case "timestamptz":
-		t, err := pytime.Parse(value)
-		if err != nil {
-			return nil, err
-		}
-		return pgTime(t), nil
-	case "jsonb", "text[]":
-		out, err := pyjson.Dumps(value, false)
-		if err != nil {
-			return nil, err
-		}
-		return string(out), nil
-	case "text":
-		if s, ok := value.(string); ok {
-			return s, nil
-		}
-		return pyStr(value), nil
-	case "numeric":
-		switch v := value.(type) {
-		case pydec.Dec:
-			return v.String(), nil
-		case string:
-			return v, nil
-		}
-		return pyStr(value), nil
-	case "bigint", "boolean":
-		switch v := value.(type) {
-		case bool:
-			return strconv.FormatBool(v), nil
-		}
-		return pyStr(value), nil
-	}
-	return nil, fmt.Errorf("%s.%s: unknown column type %s", collection, column, kind)
+func window(instrumentID string, start, end time.Time) clickhouse.Params {
+	return clickhouse.Params{"id": literal(instrumentID, "String"), "start": clickhouse.Time(start), "end": clickhouse.Time(end)}
 }
 
-func (s *Store) Range(ctx context.Context, collection, field string, start, end time.Time, filters map[string]any) ([]map[string]any, error) {
-	if schema.Kind(collection, field) != "timestamptz" {
-		return nil, fmt.Errorf("%s.%s is not a typed timestamp column", collection, field)
+func (s *Store) LatestPrints(ctx context.Context, instrumentIDs []string, start time.Time) (map[string]marketdata.FlowBar, error) {
+	found := map[string]marketdata.FlowBar{}
+	if len(instrumentIDs) == 0 {
+		return found, nil
 	}
-	if err := s.series(collection); err != nil {
-		return nil, err
+	bars, err := collect[marketdata.FlowBar](ctx, s, marketdata.FlowBarsTable, latestPrintsSQL,
+		clickhouse.Params{"ids": literal(instrumentIDs, "Array(String)"), "start": clickhouse.Time(start)})
+	for _, bar := range bars {
+		found[bar.InstrumentID] = bar
 	}
-	return s.chRange(ctx, collection, field, start, end, filters)
+	return found, err
 }
 
-func (s *Store) Earliest(ctx context.Context, collection, field string, start, end time.Time, filters map[string]any) (time.Time, bool, error) {
-	if schema.Kind(collection, field) != "timestamptz" {
-		return time.Time{}, false, fmt.Errorf("%s.%s is not a typed timestamp column", collection, field)
+func (s *Store) QuoteRates(ctx context.Context, instrumentIDs []string, now time.Time) (map[time.Time]string, error) {
+	samples := map[time.Time]string{}
+	if len(instrumentIDs) == 0 {
+		return samples, nil
 	}
-	if err := s.series(collection); err != nil {
+	candles, err := collect[marketdata.Kline](ctx, s, marketdata.KlinesTable, quoteRatesSQL, clickhouse.Params{
+		"ids": literal(instrumentIDs, "Array(String)"), "start": clickhouse.Time(now.Add(-normalize.QuoteUSDReach)), "end": clickhouse.Time(now),
+	})
+	for _, candle := range candles {
+		samples[candle.OpenTime.Add(time.Minute)] = candle.QuoteUSDRate.String()
+	}
+	return samples, err
+}
+
+func (s *Store) FlowBars(ctx context.Context, instrumentID string, start, end time.Time) ([]marketdata.FlowBar, error) {
+	return collect[marketdata.FlowBar](ctx, s, marketdata.FlowBarsTable, flowBarsSQL, window(instrumentID, start, end))
+}
+
+func (s *Store) FlowBar(ctx context.Context, instrumentID string, minute time.Time) (bar marketdata.FlowBar, stored bool, err error) {
+	bars, err := s.FlowBars(ctx, instrumentID, minute, minute.Add(time.Minute))
+	if err != nil || len(bars) == 0 {
+		return marketdata.FlowBar{}, false, err
+	}
+	return bars[0], true, nil
+}
+
+func (s *Store) Klines(ctx context.Context, instrumentID string, start, end time.Time) ([]marketdata.Kline, error) {
+	return collect[marketdata.Kline](ctx, s, marketdata.KlinesTable, klinesSQL, window(instrumentID, start, end))
+}
+
+func (s *Store) EarliestReading(ctx context.Context, instrumentID string, metric marketdata.Metric, source marketdata.SourcePath, start, end time.Time) (at time.Time, stored bool, err error) {
+	params := window(instrumentID, start, end)
+	params["metric"], params["source"] = literal(string(metric), "String"), literal(string(source), "String")
+	rows, err := s.ch.Rows(ctx, earliestReadingSQL, params)
+	if err != nil || len(rows) == 0 {
 		return time.Time{}, false, err
 	}
-	return s.chEarliest(ctx, collection, field, start, end, filters)
-}
-
-func (s *Store) Projection(ctx context.Context, collection string, fields []string, field string, start, end time.Time, instrumentIDs []string) ([]map[string]any, error) {
-	aliases := schema.Aliases[collection]
-	if target, ok := aliases[field]; ok {
-		field = target
-	}
-	if schema.Kind(collection, field) != "timestamptz" {
-		return nil, fmt.Errorf("Market projection requires a typed market time field")
-	}
-	seen := map[string]bool{}
-	if len(fields) == 0 || len(fields) > 100 {
-		return nil, fmt.Errorf("Projection requires unique fields")
-	}
-	for _, requested := range fields {
-		if seen[requested] {
-			return nil, fmt.Errorf("Projection requires unique fields")
-		}
-		seen[requested] = true
-		column := requested
-		if target, ok := aliases[requested]; ok {
-			column = target
-		}
-		if column != "storage_key" && schema.Kind(collection, column) == "" {
-			return nil, fmt.Errorf("Unknown typed market projection field")
-		}
-	}
-	if instrumentIDs != nil {
-		if schema.Kind(collection, "instrument_id") == "" {
-			return nil, fmt.Errorf("Collection lacks instrument_id")
-		}
-		if len(instrumentIDs) == 0 {
-			return nil, nil
-		}
-	}
-	if err := s.series(collection); err != nil {
-		return nil, err
-	}
-	return s.chProjection(ctx, collection, fields, field, start, end, instrumentIDs)
-}
-
-func (s *Store) LatestTrades(ctx context.Context, ids []string, start time.Time) (map[string]map[string]any, error) {
-	out := map[string]map[string]any{}
-	if len(ids) == 0 {
-		return out, nil
-	}
-	unique := map[string]bool{}
-	var scope []string
-	for _, id := range ids {
-		if !unique[id] {
-			unique[id] = true
-			scope = append(scope, id)
-		}
-	}
-	sort.Strings(scope)
-	if err := s.series("mkt.flow_bars_1m"); err != nil {
-		return nil, err
-	}
-	return s.chLatestTrades(ctx, scope, start)
-}
-
-func (s *Store) LatestRecords(ctx context.Context, collection string, groupBy []string, timeField string, instrumentIDs []string) ([]map[string]any, error) {
-	if !schema.Known(collection) || len(groupBy) == 0 {
-		return nil, fmt.Errorf("Latest market records require a market collection and typed grouping")
-	}
-	for _, f := range append(append([]string(nil), groupBy...), timeField) {
-		if schema.Kind(collection, f) == "" {
-			return nil, fmt.Errorf("Unknown market column %s", f)
-		}
-	}
-	if schema.Kind(collection, timeField) != "timestamptz" {
-		return nil, fmt.Errorf("Latest market time_field must be a typed timestamp")
-	}
-	if instrumentIDs != nil {
-		if schema.Kind(collection, "instrument_id") == "" {
-			return nil, fmt.Errorf("instrument_ids requires a typed instrument scope")
-		}
-		unique := map[string]bool{}
-		var scope []string
-		for _, id := range instrumentIDs {
-			if !unique[id] {
-				unique[id] = true
-				scope = append(scope, id)
-			}
-		}
-		sort.Strings(scope)
-		if len(scope) == 0 {
-			return nil, nil
-		}
-		instrumentIDs = scope
-	}
-	if err := s.series(collection); err != nil {
-		return nil, err
-	}
-	return s.chLatestRecords(ctx, collection, groupBy, timeField, instrumentIDs)
-}
-
-func (s *Store) HotTokens(ctx context.Context) ([]map[string]any, error) {
-	rows, err := s.Pool.Query(ctx, "SELECT "+selectList("mkt.hot_tokens", "")+" FROM "+liveTable("mkt.hot_tokens")+" ORDER BY storage_key")
-	if err != nil {
-		return nil, err
-	}
-	out, _, err := collectRows("mkt.hot_tokens", rows)
-	return out, err
-}
-
-func (s *Store) BackfillRuns(ctx context.Context, statuses []string) ([]map[string]any, error) {
-	rows, err := s.Pool.Query(ctx, "SELECT "+selectList("mkt.backfill_runs", "")+" FROM "+liveTable("mkt.backfill_runs")+
-		" WHERE status = ANY($1::text[]) ORDER BY started_at NULLS FIRST,storage_key", statuses)
-	if err != nil {
-		return nil, err
-	}
-	out, _, err := collectRows("mkt.backfill_runs", rows)
-	return out, err
-}
-
-const requests = "mkt.capture_requests"
-
-func (s *Store) ClaimRequest(ctx context.Context, writer string, now time.Time) (map[string]any, error) {
-	tx, err := s.Pool.Begin(ctx)
-	if err != nil {
-		return nil, err
-	}
-	defer func() {
-		_ = tx.Rollback(ctx)
-	}()
-	rows, err := tx.Query(ctx, "SELECT "+selectList(requests, "")+" FROM "+liveTable(requests)+
-		" WHERE status='PENDING' AND deadline <= $1 FOR UPDATE SKIP LOCKED", now)
-	if err != nil {
-		return nil, err
-	}
-	expired, keys, err := collectRows(requests, rows)
-	if err != nil {
-		return nil, err
-	}
-	for _, row := range expired {
-		row["status"], row["reason"] = "EXPIRED", "REQUEST_DEADLINE_PASSED"
-		pytime.CollectionClock(now).Into(row, "finished_at")
-	}
-	if len(expired) > 0 {
-		if _, err := s.putMarketBatch(ctx, tx, requests, expired, keys); err != nil {
-			return nil, err
-		}
-	}
-	rows, err = tx.Query(ctx, "SELECT "+selectList(requests, "")+" FROM "+liveTable(requests)+
-		" WHERE status='PENDING' ORDER BY requested_at NULLS LAST,storage_key LIMIT 1 FOR UPDATE SKIP LOCKED")
-	if err != nil {
-		return nil, err
-	}
-	claimed, keys, err := collectRows(requests, rows)
-	if err != nil {
-		return nil, err
-	}
-	var row map[string]any
-	if len(claimed) == 1 {
-		row = claimed[0]
-		row["status"], row["writer"] = "RUNNING", writer
-		pytime.CollectionClock(now).Into(row, "started_at")
-		if _, err := s.putMarketBatch(ctx, tx, requests, []map[string]any{row}, keys); err != nil {
-			return nil, err
-		}
-	}
-	if err := tx.Commit(ctx); err != nil {
-		return nil, err
-	}
-	return row, nil
-}
-
-func (s *Store) FinishRequest(ctx context.Context, row map[string]any) error {
-	id, _ := row["request_id"].(string)
-	if id == "" {
-		return fmt.Errorf("capture request without request_id")
-	}
-	key := id
-	err := s.Pool.QueryRow(ctx, "SELECT storage_key FROM "+liveTable(requests)+" WHERE request_id=$1", id).Scan(&key)
-	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-		return err
-	}
-	_, err = s.putMarketBatch(ctx, s.Pool, requests, []map[string]any{row}, []string{key})
-	return err
-}
-
-func (s *Store) PruneFetches(ctx context.Context, before time.Time) (int64, error) {
-	tag, err := s.Pool.Exec(ctx, "DELETE FROM "+liveTable(requests)+
-		" WHERE kind='HTTP_FETCH' AND status IN ('COMPLETE','FAILED','EXPIRED') AND finished_at < $1", before)
-	if err != nil {
-		return 0, err
-	}
-	return tag.RowsAffected(), nil
-}
-
-func (s *Store) Now(ctx context.Context) (time.Time, error) {
-	var t time.Time
-	err := s.Pool.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&t)
-	return t.UTC(), err
+	text, _ := rows[0]["first"].(string)
+	at, err = timeprec.ParseTime(text)
+	return at, err == nil, err
 }

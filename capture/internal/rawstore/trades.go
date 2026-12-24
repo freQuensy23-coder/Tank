@@ -5,10 +5,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/normalize"
+	"github.com/freQuensy23-coder/Tank/capture/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 )
 
@@ -20,6 +23,7 @@ type Inserter interface {
 
 type Trades struct {
 	ch           Inserter
+	clock        clock.Clock
 	code, config string
 	log          *slog.Logger
 	mu           sync.Mutex
@@ -31,8 +35,8 @@ const stampKeep = 26 * time.Hour
 
 var restStamped = map[string]bool{"coinbase": true, "kraken": true}
 
-func New(ch Inserter, code, config string, log *slog.Logger) *Trades {
-	return &Trades{ch: ch, code: code, config: config, log: log}
+func New(ch Inserter, clk clock.Clock, code, config string, log *slog.Logger) *Trades {
+	return &Trades{ch: ch, clock: clk, code: code, config: config, log: log}
 }
 
 func text(v any) any {
@@ -101,7 +105,7 @@ func (t *Trades) stamp(tr *normalize.Trade) *normalize.Trade {
 
 func (t *Trades) Add(tr *normalize.Trade) {
 	tr = t.stamp(tr)
-	line, err := json.Marshal(t.Row(tr, uint64(time.Now().UnixNano())))
+	line, err := json.Marshal(t.Row(tr, uint64(t.clock.Now().UnixNano())))
 	if err != nil {
 		t.log.Warn("raw trade not stored", "instrument", tr.InstrumentID, "error", err.Error())
 		return
@@ -126,11 +130,30 @@ func (t *Trades) Flush(now time.Time) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	if err := t.ch.Insert(ctx, Table, lines); err != nil {
+	left, err := t.insert(ctx, lines)
+	if err != nil {
 		t.mu.Lock()
-		t.buf = append(lines, t.buf...)
+		t.buf = append(left, t.buf...)
 		t.mu.Unlock()
-		return err
 	}
-	return nil
+	return err
+}
+
+func (t *Trades) insert(ctx context.Context, lines [][]byte) (left [][]byte, err error) {
+	err = t.ch.Insert(ctx, Table, lines)
+	class, refused := store.Refused(err)
+	switch {
+	case err == nil:
+		return nil, nil
+	case !refused:
+		return lines, err
+	case len(lines) == 1:
+		t.log.Error("raw trade refused and dropped", "table", Table, "class", class)
+		return nil, nil
+	}
+	half := len(lines) / 2
+	if left, err := t.insert(ctx, lines[:half]); err != nil {
+		return slices.Concat(left, lines[half:]), err
+	}
+	return t.insert(ctx, lines[half:])
 }

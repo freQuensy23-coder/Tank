@@ -1,6 +1,7 @@
 package pipeline
 
 import (
+	"log/slog"
 	"math"
 	"sync"
 	"time"
@@ -10,7 +11,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/capture/internal/points"
 	"github.com/freQuensy23-coder/Tank/capture/internal/stream"
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
-	"github.com/freQuensy23-coder/Tank/internal/pyjson"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 )
 
 const ContextS = 10.0
@@ -42,7 +44,7 @@ func FloorDiv(x, y float64) float64 {
 	return math.Copysign(0, x/y)
 }
 
-type Confirmer func(inst *venue.Instrument, row map[string]any) (map[string]any, error)
+type Confirmer func(inst *venue.Instrument, row marketdata.Book) (books.SecondPath, error)
 
 type Pipeline struct {
 	Points    *points.Points
@@ -51,6 +53,7 @@ type Pipeline struct {
 	OnTrade   func(inst *venue.Instrument, t *normalize.Trade)
 	Confirm   Confirmer
 	BookSaveS float64
+	Log       *slog.Logger
 
 	Async func(func())
 
@@ -62,12 +65,21 @@ type Pipeline struct {
 
 func New(p *points.Points, fx *normalize.FX, clock Clock, onTrade func(*venue.Instrument, *normalize.Trade), confirm Confirmer) *Pipeline {
 	return &Pipeline{
-		Points: p, FX: fx, Clock: clock, OnTrade: onTrade, Confirm: confirm, BookSaveS: BookSaveS,
+		Points: p, FX: fx, Clock: clock, OnTrade: onTrade, Confirm: confirm, BookSaveS: BookSaveS, Log: slog.New(slog.DiscardHandler),
 		bookDue: map[string]float64{}, contextDue: map[[2]string]float64{}, confirmation: map[string]bool{},
 	}
 }
 
-var _ stream.Sink = (*Pipeline)(nil)
+type message struct {
+	*Pipeline
+	equal map[string]int
+}
+
+var _ stream.Sink = (*message)(nil)
+
+func (p *Pipeline) Process(member *stream.Member, payload any) error {
+	return stream.Process(&message{Pipeline: p, equal: map[string]int{}}, member, payload)
+}
 
 func (p *Pipeline) Now() time.Time { return p.Clock.Now() }
 
@@ -119,48 +131,22 @@ func (p *Pipeline) BookUpdated(inst *venue.Instrument, book *books.Book) error {
 	p.bookDue[inst.ID] = (FloorDiv(now, interval) + 1) * interval
 	p.mu.Unlock()
 	frozen := book.Frozen()
-	row, err := frozen.Summary(p.Now())
+	row, err := frozen.Summary()
 	if err != nil {
 		return err
 	}
 	if !frozen.IntegrityOK && book.IntegrityOK {
 		book.IntegrityOK, book.GapReason = false, frozen.GapReason
 	}
-	key := inst.ID + ":" + row["exchange_ts"].(string)
-	row["second_path_confirmed"] = false
-	row["second_path_reason"] = "NO_LISTED_SECOND_PATH"
-	if listed(inst) {
-		row["second_path_reason"] = "REST_CONFIRMATION_PENDING"
-	}
-	p.Points.Put("mkt.book_summaries", key, row)
-	if row["integrity_ok"] != true || !listed(inst) || p.Confirm == nil {
+	p.Points.Put(row)
+	if !row.IntegrityOK || !listed(inst) || p.Confirm == nil || !p.startConfirmation(inst.ID) {
 		return nil
 	}
-	p.mu.Lock()
-	if p.confirmation[inst.ID] {
-		p.mu.Unlock()
-		return nil
-	}
-	p.confirmation[inst.ID] = true
-	p.mu.Unlock()
 	confirm := func() {
-		fields, err := p.Confirm(inst, row)
-		updated := map[string]any{}
-		for k, v := range row {
-			updated[k] = v
+		defer p.endConfirmation(inst.ID)
+		if err := p.confirm(inst, row); err != nil {
+			p.Log.Warn("second path not read", "instrument", inst.ID, "kind", fault.KindOf(err))
 		}
-		if err != nil {
-			updated["second_path_confirmed"] = false
-			updated["second_path_reason"] = err.Error()
-		} else {
-			for k, v := range fields {
-				updated[k] = v
-			}
-		}
-		p.Points.Put("mkt.book_summaries", key, updated)
-		p.mu.Lock()
-		delete(p.confirmation, inst.ID)
-		p.mu.Unlock()
 	}
 	if p.Async != nil {
 		p.Async(confirm)
@@ -170,34 +156,61 @@ func (p *Pipeline) BookUpdated(inst *venue.Instrument, book *books.Book) error {
 	return nil
 }
 
-func (p *Pipeline) Liquidation(inst *venue.Instrument, raw map[string]any) error {
-	row, err := normalize.LiquidationRecord(inst, raw, p.Now())
+func (p *Pipeline) startConfirmation(instrumentID string) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.confirmation[instrumentID] {
+		return false
+	}
+	p.confirmation[instrumentID] = true
+	return true
+}
+
+func (p *Pipeline) endConfirmation(instrumentID string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	delete(p.confirmation, instrumentID)
+}
+
+func (p *Pipeline) confirm(inst *venue.Instrument, row marketdata.Book) error {
+	path, err := p.Confirm(inst, row)
 	if err != nil {
 		return err
 	}
-	p.Points.Put("mkt.liq_obs", inst.ID+":"+pyjson.SHA256(row), row)
+	confirmed, err := path.Apply(row)
+	if err != nil {
+		return err
+	}
+	p.Points.Put(confirmed)
+	return nil
+}
+
+func (m *message) Liquidation(inst *venue.Instrument, raw map[string]any) error {
+	row, err := normalize.LiquidationRecord(inst, raw)
+	if err != nil {
+		return err
+	}
+	first := row.EventHash
+	m.equal[first]++
+	if nth := m.equal[first]; nth > 1 {
+		row = normalize.Repeated(row, nth)
+	}
+	m.Points.Put(row)
 	return nil
 }
 
 func (p *Pipeline) Mark(inst *venue.Instrument, m stream.Mark) error {
-	p.Points.SaveMark(inst, points.MarkInput{Price: m.Price, TS: m.TS, Index: m.Index, IndexTS: m.IndexTS, Persist: m.Persist})
-	return nil
+	return p.Points.SaveMark(inst, points.MarkInput{Price: m.Price, TS: m.TS, Index: m.Index, IndexTS: m.IndexTS, Stream: true, Persist: m.Persist})
 }
 
 func (p *Pipeline) OKXIndex(inst *venue.Instrument, idxPx, ts any, persist func() bool) error {
-	p.Points.OKXIndex(inst, idxPx, ts, persist)
-	return nil
+	return p.Points.OKXIndex(inst, idxPx, ts, persist)
 }
 
 func (p *Pipeline) Funding(inst *venue.Instrument, raw map[string]any, kind string, interval any) error {
-	return p.Points.Funding(inst, raw, kind, interval, "WEBSOCKET")
+	return p.Points.Funding(inst, raw, kind, interval, true)
 }
 
 func (p *Pipeline) OI(inst *venue.Instrument, raw map[string]any) error {
-	row, err := normalize.OIRecord(inst, raw, normalize.OIOptions{}, p.Now())
-	if err != nil {
-		return err
-	}
-	p.Points.Put("mkt.oi_obs", inst.ID+":"+row["metric_key"].(string)+":"+row["ts"].(string), row)
-	return nil
+	return p.Points.OI(inst, raw, normalize.OIOptions{Stream: true})
 }

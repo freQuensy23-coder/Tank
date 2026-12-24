@@ -2,92 +2,121 @@ package store
 
 import (
 	"context"
+	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/capture/internal/points"
+	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
+	"github.com/freQuensy23-coder/Tank/internal/marketdb"
 )
 
 const FlushRows = 500
 
-var LiveFirst = []string{"mkt.flow_bars_1m", "mkt.tickers_24h"}
+var liveFirst = []string{marketdata.FlowBarsTable, marketdata.ReadingsTable}
 
-func liveFirst(collection string) bool {
-	for _, c := range LiveFirst {
-		if c == collection {
-			return true
-		}
+func rank(table string) int {
+	if at := slices.Index(liveFirst, table); at >= 0 {
+		return at
 	}
-	return false
+	return len(liveFirst)
 }
 
 type pending struct {
 	keys []string
-	rows map[string]map[string]any
+	rows map[string]marketdata.Row
 }
 
-func newPending() *pending { return &pending{rows: map[string]map[string]any{}} }
+func newPending() *pending { return &pending{rows: map[string]marketdata.Row{}} }
 
-func (p *pending) set(key string, row map[string]any) {
-	if _, ok := p.rows[key]; !ok {
+func (p *pending) add(row marketdata.Row) {
+	key := row.Key()
+	earlier, queued := p.rows[key]
+	if !queued {
 		p.keys = append(p.keys, key)
+		p.rows[key] = row
+		return
+	}
+	if next, changed := supersede(earlier, row); changed {
+		p.rows[key] = next
+	}
+}
+
+func (p *pending) addEarlier(row marketdata.Row) {
+	key := row.Key()
+	later, queued := p.rows[key]
+	if !queued {
+		p.add(row)
+		return
 	}
 	p.rows[key] = row
-}
-
-func (p *pending) setDefault(key string, row map[string]any) {
-	if _, ok := p.rows[key]; !ok {
-		p.set(key, row)
+	if next, changed := supersede(row, later); changed {
+		p.rows[key] = next
 	}
 }
 
-type queued struct {
-	collection string
-	rows       *pending
+func (p *pending) first(limit int) []marketdata.Row {
+	found := make([]marketdata.Row, min(limit, len(p.keys)))
+	for i := range found {
+		found[i] = p.rows[p.keys[i]]
+	}
+	return found
+}
+
+func (p *pending) done(count int) {
+	for _, key := range p.keys[:count] {
+		delete(p.rows, key)
+	}
+	p.keys = p.keys[count:]
+}
+
+type batch struct {
+	table string
+	rows  *pending
 }
 
 type Writer struct {
-	store *Store
+	ch       *clickhouse.Client
+	clock    clock.Clock
+	log      *slog.Logger
+	flushing chan struct{}
 
-	mu         sync.Mutex
-	queue      map[string]*pending
-	order      []string
-	lastFlush  time.Time
-	flushMutex sync.Mutex
+	mu        sync.Mutex
+	queue     []batch
+	lastFlush time.Time
 }
 
-func NewWriter(s *Store) *Writer { return &Writer{store: s, queue: map[string]*pending{}} }
+func NewWriter(ch *clickhouse.Client, clk clock.Clock, log *slog.Logger) *Writer {
+	return &Writer{ch: ch, clock: clk, log: log, flushing: make(chan struct{}, 1)}
+}
 
-func (w *Writer) Sink(r points.Row) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	p := w.queue[r.Collection]
-	if p == nil {
-		p = newPending()
-		w.queue[r.Collection] = p
-		w.order = append(w.order, r.Collection)
-	}
-	record := r.Record
-	if r.Collection == "mkt.book_summaries" {
-
-		record = make(map[string]any, len(r.Record))
-		for k, v := range r.Record {
-			if k != "bids" && k != "asks" {
-				record[k] = v
-			}
+func (w *Writer) queued(table string) *pending {
+	for _, item := range w.queue {
+		if item.table == table {
+			return item.rows
 		}
 	}
-	p.set(r.Key, record)
+	rows := newPending()
+	w.queue = append(w.queue, batch{table, rows})
+	return rows
+}
+
+func (w *Writer) Sink(row marketdata.Row) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.queued(row.Table()).add(row)
 }
 
 func (w *Writer) Pending() int {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	n := 0
-	for _, p := range w.queue {
-		n += len(p.rows)
+	count := 0
+	for _, item := range w.queue {
+		count += len(item.rows.keys)
 	}
-	return n
+	return count
 }
 
 func (w *Writer) LastFlush() time.Time {
@@ -96,87 +125,97 @@ func (w *Writer) LastFlush() time.Time {
 	return w.lastFlush
 }
 
-func (w *Writer) take() []queued {
-	var live, rest []queued
-	for _, c := range w.order {
-		item := queued{c, w.queue[c]}
-		if liveFirst(c) {
-			live = append(live, item)
+func (w *Writer) takeBefore(limit int) []batch {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	var taken, left []batch
+	for _, item := range w.queue {
+		if rank(item.table) < limit {
+			taken = append(taken, item)
 		} else {
-			rest = append(rest, item)
+			left = append(left, item)
 		}
 	}
-	w.queue, w.order = map[string]*pending{}, nil
-	return append(live, rest...)
-}
-
-func (w *Writer) takeLive() []queued {
-	var out []queued
-	for _, c := range LiveFirst {
-		if p := w.queue[c]; p != nil {
-			out = append(out, queued{c, p})
-			delete(w.queue, c)
-			for i, o := range w.order {
-				if o == c {
-					w.order = append(w.order[:i], w.order[i+1:]...)
-					break
-				}
-			}
-		}
-	}
-	return out
+	w.queue = left
+	slices.SortStableFunc(taken, func(a, b batch) int { return rank(a.table) - rank(b.table) })
+	return taken
 }
 
 func (w *Writer) Flush(ctx context.Context) error {
-	w.flushMutex.Lock()
-	defer w.flushMutex.Unlock()
-	w.mu.Lock()
-	queue := w.take()
-	w.mu.Unlock()
-	for len(queue) > 0 {
-		head := queue[0]
-		n := min(FlushRows, len(head.rows.keys))
-		keys := head.rows.keys[:n]
-		rows := make([]map[string]any, n)
-		for i, k := range keys {
-			rows[i] = head.rows.rows[k]
-		}
-		if _, err := w.store.PutMarketBatch(ctx, head.collection, rows, keys); err != nil {
-			w.requeue(queue)
+	select {
+	case w.flushing <- struct{}{}:
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+	defer func() { <-w.flushing }()
+	taken := w.takeBefore(len(liveFirst) + 1)
+	for len(taken) > 0 {
+		head := taken[0]
+		rows := head.rows.first(FlushRows)
+		if err := w.write(ctx, head.table, rows); err != nil {
+			w.requeue(taken)
 			return err
 		}
-		for _, k := range keys {
-			delete(head.rows.rows, k)
-		}
-		head.rows.keys = head.rows.keys[n:]
+		head.rows.done(len(rows))
 		if len(head.rows.keys) == 0 {
-			queue = queue[1:]
+			taken = taken[1:]
 		}
-		if len(queue) > 0 && !liveFirst(queue[0].collection) {
-			w.mu.Lock()
-			live := w.takeLive()
-			w.mu.Unlock()
-			queue = append(live, queue...)
+		if len(taken) > 0 {
+			taken = append(w.takeBefore(rank(taken[0].table)), taken...)
 		}
 	}
 	w.mu.Lock()
-	w.lastFlush = time.Now()
-	w.mu.Unlock()
+	defer w.mu.Unlock()
+	w.lastFlush = w.clock.Now()
 	return nil
 }
 
-func (w *Writer) requeue(queue []queued) {
+func (w *Writer) requeue(left []batch) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	for _, item := range queue {
-		target := w.queue[item.collection]
-		if target == nil {
-			target = newPending()
-			w.queue[item.collection] = target
-			w.order = append(w.order, item.collection)
-		}
-		for _, k := range item.rows.keys {
-			target.setDefault(k, item.rows.rows[k])
+	for _, item := range left {
+		target := w.queued(item.table)
+		for _, key := range item.rows.keys {
+			target.addEarlier(item.rows.rows[key])
 		}
 	}
+}
+
+func (w *Writer) write(ctx context.Context, table string, rows []marketdata.Row) error {
+	err := w.writeChanged(ctx, table, rows)
+	class, refused := Refused(err)
+	switch {
+	case !refused:
+		return err
+	case len(rows) == 1:
+		w.log.Error("market row refused and dropped", "table", table, "class", class, "row", rows[0].Key())
+		return nil
+	}
+	half := len(rows) / 2
+	if err := w.write(ctx, table, rows[:half]); err != nil {
+		return err
+	}
+	return w.write(ctx, table, rows[half:])
+}
+
+func (w *Writer) writeChanged(ctx context.Context, table string, rows []marketdata.Row) error {
+	stored, err := marketdb.Stored(ctx, w.ch, w.ch.Database(), rows)
+	if err != nil {
+		return err
+	}
+	changed := make([]marketdata.Row, 0, len(rows))
+	for _, row := range rows {
+		if known, ok := stored[row.Key()]; ok {
+			next, differs := supersede(known, row)
+			if !differs {
+				continue
+			}
+			row = next
+		}
+		changed = append(changed, row)
+	}
+	if len(changed) == 0 {
+		return nil
+	}
+	return marketdb.Insert(ctx, w.ch, w.ch.Database(), table, changed, w.clock.Now(), w.ch.NextVersion())
 }
