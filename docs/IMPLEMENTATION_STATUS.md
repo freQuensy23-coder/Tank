@@ -1,6 +1,6 @@
 # Состояние Tank — 24 декабря 2026
 
-**Полная приёмка не завершена.** Tank переписан с Python на Go: один процесс `tank serve` вместо Python и OpenMA, новая схема PostgreSQL и ClickHouse, свой контейнер у каждой сессии. Новая версия выходит одним слиянием в `main`: workflow Deploy останавливает старую, переносит данные и запускает новую ([OPERATIONS.md](OPERATIONS.md#the-cutover-to-go)). До этого слияния на проде (`oracle-vps`) работает версия на Python.
+**Полная приёмка не завершена.** Tank переписан с Python на Go: один процесс `tank serve` вместо Python и OpenMA, новая схема PostgreSQL и ClickHouse, свой контейнер у каждой сессии. Новая версия выходит одним слиянием в `main`: workflow Deploy останавливает старую, переносит данные и запускает новую ([OPERATIONS.md](OPERATIONS.md#the-cutover-to-go)). До этого слияния на проде (`s274159.love-is.nexus`) работает версия на Python.
 
 ## Что проверено
 

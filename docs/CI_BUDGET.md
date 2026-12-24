@@ -12,7 +12,7 @@ In MR #22, run [39973960566](https://github.com/freQuensy23-coder/Tank/actions/r
 
 S19 is now read through the Franklin Templeton JSON endpoint, so Playwright and Chromium are not installed in the test jobs. The browser exists only in the image of the session containers.
 
-MR image builds read the existing GitHub Actions layer caches but do not export them. The main push workflow populates the shared caches. Uploading large cached layers is not part of MR feedback: in run 39996451323, one image finished building before the deadline but its cache export was still uploading when the budget expired. All five Dockerfiles are still built and must pass.
+MR image builds read the existing GitHub Actions layer caches but do not export them. The main push workflow populates the shared caches. Uploading large cached layers is not part of MR feedback: in run 39996451323, one image finished building before the deadline but its cache export was still uploading when the budget expired. All five images must pass; the image of the session containers is taken from GHCR while its source is unchanged ([DOCKER_BUILDS.md](DOCKER_BUILDS.md#session-container)).
 
 The Python integration tests, as long as they exist, run as six independent shards, each with its own PostgreSQL and ClickHouse services. A stable hash of the repository-relative test file selects its shard. Existing `-n auto --dist loadfile` behavior is preserved inside each shard, so tests that reset shared tables in one file remain together. Production 20-second timeout tests retain their real duration and all four parameter combinations.
 

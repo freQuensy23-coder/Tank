@@ -1,6 +1,6 @@
 # Tank operations
 
-Production is `oracle-vps`, an Oracle Cloud VM.Standard.E5.Flex in eu-amsterdam-1 at `84.235.183.96` (SSH user `ubuntu`, deployment directory `/srv/tank-deploy`; the Deploy workflow reaches it through the `production` environment secrets `PROD_SSH_HOST` and `PROD_SSH_KNOWN_HOSTS`). Docker Compose runs there:
+Production is the Nexus host `s274159.love-is.nexus` (Ubuntu 24.04, x86-64, deployment directory `/srv/tank-deploy`; the Deploy workflow reaches it through the `production` environment secrets `PROD_SSH_HOST` and `PROD_SSH_KNOWN_HOSTS`). Docker Compose runs there:
 
 | Service | What it is |
 |---|---|
@@ -8,11 +8,11 @@ Production is `oracle-vps`, an Oracle Cloud VM.Standard.E5.Flex in eu-amsterdam-
 | `tank-capture` | The only client of the exchanges ([capture/README.md](../capture/README.md)) |
 | `postgres` | PostgreSQL 16: the database `tank`, and `tank_replay` for replays |
 | `clickhouse` | Market history, database `mkt` |
-| `grafana`, `grafana-edge` | Dashboards and their TLS proxy ([Grafana operations](../deploy/grafana/README.md)) |
+| `grafana` | Dashboards ([Grafana operations](../deploy/grafana/README.md)) |
 
 Beside them Tank starts one container for each agent session ([SANDBOX.md](SANDBOX.md)). The profiles `replay` and `sandbox` of the Compose file start nothing by themselves.
 
-Only `grafana-edge` publishes a public port, TCP 443. On Nexus, the [host-provisioned nginx site](../deploy/grafana/README.md#nexus-shared-nginx) is used instead; Deploy never manages its certificate or starts a second public listener.
+No service publishes a public port: Grafana listens on loopback, and the [host-provisioned nginx site](../deploy/grafana/README.md#nexus-shared-nginx) serves it on TCP 443. Deploy never manages the certificate of that site.
 
 ## Deployment
 
@@ -24,14 +24,45 @@ There is one way to deploy: the **Deploy** workflow (`.github/workflows/deploy.y
 Deploys run one at a time. GitHub keeps only one waiting deploy: a newer one replaces it, also when the waiting one is a manual rollback. A run for a commit that is no longer the head of `main` ends before it enters this queue, so it cannot replace the newest deploy.
 
 1. CI has already built and pushed every image of the commit to GHCR as `ghcr.io/frequensy23-coder/tank/<image>:<sha>`: `tank`, `tank-capture`, `tank-sandbox`, `tank-postgres` and `tank-clickhouse`. They contain all code, configuration, schema files, skills and access rules.
-2. The workflow takes the deploy scripts from `main`, waits for the CI of the commit, puts the Compose files, the X worker and the Grafana files of the commit under `/srv/tank-deploy/releases/<sha>/stack/`, and runs `deploy.sh <sha>` as root on the host.
-3. `deploy.sh` pulls the images and starts `postgres` and `clickhouse`. Unchanged images are not restarted: a matching build hash (`org.tank.content`) keeps the running container.
+2. The workflow takes the deploy scripts from `main`, waits for the CI of the commit, puts the Compose files, the host files, the X worker and the Grafana files of the commit under `/srv/tank-deploy/releases/<sha>/stack/`, and runs `deploy.sh <sha>` as root on the host.
+3. `deploy.sh` installs the [host files](#host-docker-and-storage) that differ, pulls the images and starts `postgres` and `clickhouse`. Unchanged images are not restarted: a matching build hash (`org.tank.content`) keeps the running container.
 4. **Schema.** `tank db script --applied …` prints the migrations that are missing; they run as the role `tank_owner`, in one transaction. `tank db clickhouse` creates the ClickHouse tables if there are none and sets the rules that delete old rows. The services themselves change no schema: they compare it at start and refuse one that does not fit. After a rollback, migrations that the older release does not know are set aside in `schema_migrations_ahead`, and the next newer release takes them back without running them again.
 5. A new `tank-capture` starts next to the old one, waits until all its streams are connected, and the old one stops 20 seconds into a minute, so no minute of prints is lost. Then `tank` is recreated. It gets 40 seconds to stop; a running turn of the agent is cancelled and continues in the new process.
 6. The Grafana roles and views are installed, Grafana starts and its dashboards are checked.
 7. `deploy.sh` checks the live system for up to 8 minutes: one healthy capture, Tank running, a 1m kline of the last 90 s, open interest and funding of the BTC perpetuals, exchange sources polled, and in `tank doctor` the databases, their schemas, capture, and a session container that starts and reads both databases. If the checks do not pass, it deploys the previous commit (recorded in `/srv/tank-deploy/deployed`) the same way.
 
-A change of the configuration is a commit and a deploy: Tank reads its configuration once, at start. Nothing is installed on the host by hand. On the Nexus host Docker itself does not start unless the encrypted data disk and its mounts are in place.
+A change of the configuration is a commit and a deploy: Tank reads its configuration once, at start. Nothing is installed on the host by hand, the files that start Docker included. Docker itself does not start unless the encrypted data disk and its mounts are in place. If the connection of the workflow breaks, the deploy goes on and `/srv/tank-deploy/deploy.log` has its output.
+
+## Host: Docker and storage
+
+Production data, `/srv/tank-deploy` included, is on a LUKS2 disk in the file `/srv/tank-nexus/tank-nexus-data.luks`. Tank has its own Docker engine, `tank-nexus-docker.service`; the distribution's `docker.service` stays disabled. The files that start them are in `deploy/host/`, laid out as on the host:
+
+- `etc/systemd/system/`: the Docker unit and its two drop-ins (network, storage), the mount of the disk at `/srv/tank-nexus/live`, and the bind mounts of its directories to `/srv/tank-deploy`, `/var/backups/tank` and eight Docker volumes;
+- `srv/tank-nexus/`: `daemon.json`, `tools/check-production-storage`, which Docker's start requires to pass, and `tools/prepare-live-store`, which unlocks the disk.
+
+On this host only, `deploy.sh` compares these files with the installed ones before Tank changes. It replaces a file whose content or execute bit differs, atomically, keeps the old one next to it as `<file>.previous`, and runs `systemctl daemon-reload` if a unit changed. It never restarts Docker or a mount: a change acts at the next start of Docker, normally the next boot. A failure stops the deploy and Tank stays as it was. A failed deploy undoes exactly what it changed: replaced files come back and added ones are removed. A manual rollback installs those of the chosen commit; a commit without `deploy/host/` leaves the host files alone. Deleting a file from `deploy/host/` does not delete it on the host.
+
+systemd stops a running service on `daemon-reload` when its new `BindsTo=` names a unit that is not active, so the deploy refuses such a unit. To add a mount to Docker's requirements, use `Requires=` and `After=`.
+
+Three things needed for the start are not in the repository: the unit is enabled on the host (`systemctl enable tank-nexus-docker.service`), the disk's UUID, which the check reads from `/srv/tank-nexus/txn/live-store.uuid`, and the disk key, which is not stored on the host.
+
+### Start after a reboot
+
+The disk is not unlocked automatically. At boot systemd waits 90 seconds for it, then the mounts and Docker fail with `dependency`, and Tank stays down until the operator, over SSH:
+
+1. Unlocks and mounts the disk. The command reads the key, one line of 96 hexadecimal digits, from standard input; typed in a terminal it is visible, and it must not get into the shell history:
+
+       sudo /srv/tank-nexus/tools/prepare-live-store open
+
+2. Starts Docker. This starts the bind mounts and runs the storage check first; the containers come back by their restart policy:
+
+       sudo systemctl start tank-nexus-docker.service
+
+3. Checks the result with `sudo docker ps`. If Docker did not start, `sudo journalctl -b -u tank-nexus-docker.service` shows the reason; a refusal by the check begins with `HOLD: production storage rejected`.
+
+### Backup path
+
+`TANK_BACKUP_PATH=/var/backups/tank` in `.env`, the directory `/var/backups/tank` and its mount must stay, whether or not backups are written there: `check-production-storage` compares both, and without them Docker does not start after the next reboot. Remove them only together with the parts of the check and the drop-in that require them. The check also requires `KVM_GID` in `.env` to be the group of `/dev/kvm`.
 
 ## The cutover to Go
 
@@ -42,7 +73,7 @@ The first Go release converts the data of the Python release. `deploy.sh` does t
 3. `tank cutover ch` renames the old ClickHouse tables, creates the new ones and copies the rows. `tank cutover pg` converts PostgreSQL. `tank sessions import` takes over the conversations that can still go on. `tank cutover verify` compares both sides.
 4. The new version starts with `--hold`: it reads sources and markets, but starts no turn, sends nothing and asks Telegram for nothing. The checks above run. Only then Tank starts without `--hold`. This is the release.
 
-Until then a failure changes nothing for readers: the ClickHouse tables are renamed back and the Python release goes on. Each attempt begins with an empty new schema. During the change there is one capture at a time; candles and prints of the pause are loaded again where the exchange allows it, order books and liquidations are not.
+Until then a failure changes nothing for readers: the ClickHouse tables are renamed back, the copy is deleted and the Python release goes on. Each attempt begins with an empty new schema. During the change there is one capture at a time; candles and prints of the pause are loaded again where the exchange allows it, order books and liquidations are not.
 
 **The way back after the release** is the same workflow with the SHA of the Python release. It runs `tank cutover ch --revert` and `tank cutover back`, which marks in the old tables what the Go version has already sent or answered, so that nothing is sent twice. It prints a list of what the old version cannot take over. **The operator must close the open calls in that list by hand, because their EXIT will not come.** News, events and cards of the time in between are missing in the old version.
 
@@ -53,7 +84,7 @@ The old PostgreSQL schemas and the ClickHouse database `mkt_old` stay as they ar
 All settings that are not secret are in the repository: `config/*.yaml`, the `ENV` lines of the images and `compose.yaml`. The host keeps one file, `/srv/tank-deploy/.env` (mode 0600, owner root, directory root:root 0700), with the secrets and a few values of the host. `.env.example` lists what is required; Compose refuses to start without it. The four Grafana credentials are generated on the first deploy unless they are set. Never put a secret into source control, build arguments, image layers, command arguments or logs.
 
 - Secrets: `POSTGRES_PASSWORD`, `TANK_DB_PASSWORD`, `TANK_AGENT_DB_PASSWORD`, `TANK_REPLAY_AGENT_DB_PASSWORD`, `TANK_FOUNDRY_API_KEY`, `FIRECRAWL_API_KEY`, `OPENROUTER_API_KEY`, `ETHERSCAN_API_KEY`, `TELEGRAM_BOT_TOKEN`, `APIFY_API_TOKEN`, `CODEX_GATEWAY_KEY`. `OMA_DB_PASSWORD` is still required, because the database of OpenMA stays until it is deleted.
-- Values of the host: `TANK_SANDBOX_CPUS` and `TANK_SANDBOX_MEMORY_MIB`, the size of one session container. Deploy finds the group of the Docker socket (`DOCKER_GID`) by itself. A rollback to a Python release also needs the settings of that release: keep their lines in the file until it is no longer an option.
+- Values of the host: `TANK_SANDBOX_CPUS` and `TANK_SANDBOX_MEMORY_MIB`, the size of one session container. Deploy finds the group of the Docker socket (`DOCKER_GID`) by itself. A rollback to a Python release also needs the settings of that release: keep their lines in the file until it is no longer an option. `KVM_GID` and `TANK_BACKUP_PATH` stay in any case: without them Docker does not start after a reboot ([Backup path](#backup-path)).
 - `FIRECRAWL_API_KEY` must be in the file **before** the release is merged, because merging deploys it.
 
 Data is in the named volumes `tank-data` (`/data`: files of sessions, files for Telegram, `cutover.json`), `codex-auth`, `pg-data` and `clickhouse-data`.
@@ -68,7 +99,7 @@ The version recorded with sessions and cards is the git commit of the image. A l
 
 ### X worker
 
-The Deploy workflow also ships the X worker: it copies `apify/x-reader` of the deployed commit to `/srv/tank-deploy/releases/<sha>/stack/apify/x-reader` and the trusted `main` revision of `scripts/deploy/apify_worker.py` next to `deploy.sh`. Before Tank is rolled, `deploy.sh` runs `apify_worker.py publish`, which compares the worker files with the source of the actor build tagged `direct` (README ignored). Unchanged source does nothing. Changed source replaces the files of actor version 0.3, builds it under the tag `tank-<sha12>` and, only after the build succeeded with exactly that source, moves `direct` to it; a failed build fails the deploy before Tank changes. If Tank then rolls back, `apify_worker.py restore` first points `direct` back at the previous build. The worker and Tank must therefore stay compatible in both directions across one release: the new worker runs with the previous Tank while the new Tank starts, and the previous worker runs with the new Tank while a failed deploy rolls back. The token is `APIFY_API_TOKEN` from `.env` and is never printed.
+The Deploy workflow also ships the X worker: it copies `apify/x-reader` of the deployed commit to `/srv/tank-deploy/releases/<sha>/stack/apify/x-reader` and the trusted `main` revision of `scripts/deploy/apify_worker.py` next to `deploy.sh`. Before Tank is rolled, `deploy.sh` runs `apify_worker.py publish`, which compares the worker files with the source of the actor build tagged `direct` (README ignored). Unchanged source does nothing. Changed source replaces the files of actor version 0.3, builds it under the tag `tank-<sha12>` and, only after the build succeeded with exactly that source, moves `direct` to it; a failed build fails the deploy before Tank changes. If the deploy then fails or is interrupted, also when its SSH connection is lost while `publish` runs, `apify_worker.py restore` points `direct` back at the previous build before Tank rolls back. The worker and Tank must therefore stay compatible in both directions across one release: the new worker runs with the previous Tank while the new Tank starts, and the previous worker runs with the new Tank while a failed deploy rolls back. The token is `APIFY_API_TOKEN` from `.env` and is never printed.
 
 S29 runs the Apify actor `fdfsfsdfasfa/tank-x-notifier` (build `direct`) once per pass through its run-sync URL in `config/sources.yaml`, every 120 s, with `APIFY_API_TOKEN` from `.env`. The actor reads the public profile pages of the `x_accounts` in `registry.yaml` and returns every visible own post, usually the latest five per account (no reposts, no replies to other accounts, no protected accounts: signed-out profiles list original posts only), with the next per-account cursors. Each post has its complete text and the posts it quotes, replies to or links; for new posts the actor reads a missing referenced text from that post's public status page. Tank stores them in the item's `quoted` text, naming the relation, author, URL and time of each. The first run for an account only records its cursor (`tank.feeds.cursor`): there is no backfill. After that every post above the cursor is ingested, and the cursors move in the transaction that stores the posts. A failed account or a gap in its history is reported and noted in `feeds.last_error`. A failed run (`health=failed`) or an HTTP error keeps the cursors and counts as a failed read (`feeds.recent_reads`). The actor makes every request to X that fails with an HTTP error status or in transport three times (at once, 1 s later, 5 s after that, within the run deadline). When an account's profile, or a post that a new post quotes, replies to or links, still fails with an HTTP error, the `ENTRY_ERRORS` notice in Tank Ops shows the request and, for each attempt, the status, every response header and the whole response body, credentials redacted. When run-sync itself answers with an HTTP error (for example 400 after the actor run timed out), Tank Ops gets one `ENTRY_ERRORS` notice with reason `APIFY_RUN_HTTP_ERROR`: the status, every header and the whole response body with the token redacted. A notice that does not fit one Telegram message is a short caption with the full text attached as a `.txt` file. The once-only rule is unchanged: an account is reported once, whatever status it fails with later (its key in `feeds.reported_errors` names the account, not the status), a referenced post once per post, and a failed run once per failure episode and status, not on every failing pass: a continuing outage with the same status stays silent, while a new status or a failure after a successful pass is reported again; Tank does not retry the paid run. Apify bills each run (about $2.16 per 30 days for the run's storage writes at this cadence, plus compute).
 
@@ -116,6 +147,8 @@ WHERE status IN ('PENDING', 'FAILED', 'NEW') GROUP BY 1, 2;
 **Restart.** Tank may be stopped at any time. Every row that is not finished is taken up again; a turn of the agent goes on from its last stored message. A Telegram message that was being sent at the moment of a crash can arrive twice, but is never lost. A second `tank serve` on the same database exits with an error.
 
 ## Retention and backups
+
+When the heartbeat says `LOW DISK SPACE`, free space on the data disk before the next deploy: `tank-data`, `pg-data` and `clickhouse-data` share it. With less than 2 GiB free ClickHouse refuses inserts, merges and deletion (`NOT_ENOUGH_SPACE`), even `TRUNCATE`, so the space must come from elsewhere. Do not restart `tank-capture` meanwhile: the rows ClickHouse refused exist only in its memory and are written once space is back.
 
 Nothing has to be started by hand. ClickHouse deletes by its table rules: prints after 30 days, except the days around MAJOR+ events; book summaries after 72 hours; everything else is kept. If the list of days to keep has not been refreshed for 1 hour, no print is deleted. PostgreSQL is cleaned by Tank once a day after 02:00 UTC; 02 §7.1 has the periods. If a day fails, it is tried again the next minute, and the heartbeat says that the deletion is overdue.
 

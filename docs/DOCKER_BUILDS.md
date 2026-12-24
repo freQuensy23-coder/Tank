@@ -34,6 +34,14 @@ native architecture.
 
 `deploy/sandbox.Dockerfile` is the image of the session containers ([SANDBOX.md](SANDBOX.md)): Python 3.13 with the analysis libraries, Node.js, `psql`, Playwright 1.64.0 and its Chromium. Compose does not start it as a service; the profile `sandbox` exists so that Deploy pulls it before Tank starts. The browser is installed before the analysis libraries, so a change of these keeps the browser layer. A change of the worker repeats only the copy and the font cache. The ignore file of the image limits its context to the files of the browser worker.
 
+CI keeps this image in GHCR as `tank-sandbox:source-<hash>`, where the hash is the one of `org.tank.content`. Its digest stays the same until its source changes: another digest would add about 4 GB on the production host and replace the container of every open session.
+
+- The tag exists: CI tests that image and gives it the tag of the commit. Nothing is built.
+- The tag is missing on `main`: CI builds and tests the image, and tags it unless a parallel build was first; then the commit gets the image of that build. A registry error other than "not found" fails the job.
+- The tag is missing in a pull request: CI builds and tests the image and pushes nothing.
+
+New Debian or Python packages reach the session containers only through a change of the source. Do not delete the `source-*` tags.
+
 ## Cache and verification
 
 Repeat the same command to check warm builds; `--progress=plain` shows `CACHED`
