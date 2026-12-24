@@ -67,6 +67,7 @@ func New(d Deps) (*Checker, error) {
 		reads: &marketReads{
 			truth: d.Truth, clock: d.Clock, log: log, keep: keepUnusedReads,
 			started: map[readKey]*marketRead{}, cancels: map[*marketRead]context.CancelFunc{},
+			ended: make(chan struct{}, 1),
 		},
 	}, nil
 }
@@ -85,9 +86,17 @@ type armed struct {
 
 type batch struct {
 	needed map[pair][]condexpr.Requirement
-	begun  map[truthKey]*marketRead
+	begun  map[truthKey]begunRead
 	truths map[truthKey]answer
 	events map[string]loaded
+
+	now, ends time.Duration
+}
+
+type begunRead struct {
+	*marketRead
+	until time.Duration
+	late  bool
 }
 
 type truthKey struct {
@@ -114,17 +123,28 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 	}
 	c.reads.sweep()
 	conditions := c.order(watches)
-	b := batch{needed: needs(conditions), begun: map[truthKey]*marketRead{}, truths: map[truthKey]answer{}, events: map[string]loaded{}}
-	started, postponed := c.clock.Mono(), 0
+	b := batch{needed: needs(conditions), begun: map[truthKey]begunRead{}, truths: map[truthKey]answer{}, events: map[string]loaded{}}
+	b.ends = c.clock.Mono() + c.batch
+	rest, postponed := conditions, 0
 	var failures []error
-	for i, condition := range conditions {
-		if c.clock.Mono()-started <= c.batch {
-			c.startReads(ctx, &b, conditions[i:], cutoff)
-		} else if key, reads := condition.newestRead(cutoff); reads && !b.has(key) {
-			postponed++
+	for len(rest) > 0 {
+		b.now = max(b.now, c.clock.Mono())
+		if b.now <= b.ends {
+			c.startReads(ctx, &b, rest, cutoff)
+		}
+		next, until := c.choose(&b, rest, cutoff)
+		if next < 0 {
+			if b.now > b.ends {
+				postponed = len(rest)
+				break
+			}
+			if err := c.waitForAny(ctx, &b); err != nil {
+				return errors.Join(append(failures, err)...)
+			}
 			continue
 		}
-		until := min(started+c.batch, c.clock.Mono()+c.single)
+		condition := rest[next]
+		rest = slices.Delete(rest, next, next+1)
 		err := fault.Guard(func() error { return c.check(ctx, &b, condition, cutoff, until) })
 		if ctx.Err() != nil {
 			return errors.Join(append(failures, ctx.Err())...)
@@ -146,6 +166,48 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 			count(postponed) + " of " + count(len(conditions)) + " conditions continue next minute")
 	}
 	return errors.Join(failures...)
+}
+
+func (c *Checker) choose(b *batch, rest []armed, cutoff time.Time) (next int, until time.Duration) {
+	late := -1
+	for i, a := range rest {
+		key, reads := a.newestRead(cutoff)
+		if !reads || b.has(key) {
+			return i, min(b.ends, b.now+c.single)
+		}
+		begun, known := b.begun[key]
+		switch {
+		case !known:
+		case begun.finished():
+			return i, min(b.ends, b.now+c.single)
+		case late < 0 && b.now >= begun.until:
+			late = i
+		}
+	}
+	if late >= 0 {
+		key, _ := rest[late].newestRead(cutoff)
+		b.begun[key] = begunRead{marketRead: b.begun[key].marketRead, until: b.now + c.single, late: true}
+	}
+	return late, 0
+}
+
+func (c *Checker) waitForAny(ctx context.Context, b *batch) error {
+	until := b.ends
+	var running []*marketRead
+	for _, begun := range b.begun {
+		if begun.finished() {
+			continue
+		}
+		running = append(running, begun.marketRead)
+		if begun.until > b.now {
+			until = min(until, begun.until)
+		}
+	}
+	finished, err := c.reads.any(ctx, running, until-b.now)
+	if err == nil && !finished {
+		b.now = max(b.now, until+1)
+	}
+	return err
 }
 
 func (b *batch) has(key truthKey) bool {
@@ -172,9 +234,8 @@ func (c *Checker) startReads(ctx context.Context, b *batch, next []armed, cutoff
 		if !reads || b.has(key) {
 			continue
 		}
-		read := c.begin(ctx, b, key)
-		if !read.finished() {
-			running[read] = true
+		if begun := c.begin(ctx, b, key); !begun.finished() && !begun.late {
+			running[begun.marketRead] = true
 		}
 	}
 }
@@ -271,10 +332,11 @@ func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time
 	return nil
 }
 
-func (c *Checker) begin(ctx context.Context, b *batch, key truthKey) *marketRead {
+func (c *Checker) begin(ctx context.Context, b *batch, key truthKey) begunRead {
 	read, known := b.begun[key]
 	if !known {
-		read = c.reads.find(ctx, key.pair, b.needed[key.pair], time.UnixMicro(key.at).UTC(), key.exact)
+		read.until = b.now + c.single
+		read.marketRead = c.reads.find(ctx, key.pair, b.needed[key.pair], time.UnixMicro(key.at).UTC(), key.exact)
 		b.begun[key] = read
 	}
 	return read
@@ -293,7 +355,7 @@ func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exac
 	key := truthKey{pair: p, at: at.UnixMicro(), exact: exact}
 	found, known := b.truths[key]
 	if !known {
-		found.reading, found.err = c.reads.wait(ctx, c.begin(ctx, b, key), until-c.clock.Mono())
+		found.reading, found.err = c.reads.wait(ctx, c.begin(ctx, b, key).marketRead, until-c.clock.Mono())
 		if errors.Is(found.err, errStillReading) {
 			return found.reading, found.err
 		}

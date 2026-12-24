@@ -45,3 +45,24 @@ func TestSlowReadsOfManyTokensStillCheckEveryConditionEveryMinute(t *testing.T) 
 		})
 	}
 }
+
+func TestReadsThatHangDoNotKeepOtherConditionsFromTheirMinute(t *testing.T) {
+	const hanging = 6
+	f := newFixture(t, func(ctx context.Context, r watchtest.Read) (record.Record, error) {
+		if r.TokenID < "T"+count(hanging) {
+			<-ctx.Done()
+			return nil, ctx.Err()
+		}
+		return price("9"), nil
+	})
+	f.checker.clock, f.checker.reads.clock = clock.System{}, clock.System{}
+	f.checker.batch, f.checker.single = 4*time.Second, 200*time.Millisecond
+	for i := range 9 {
+		watchtest.AddWatches(t, f.env.Store, metric("c"+count(i), "T"+count(i), below10))
+	}
+	f.ok(hour)
+	f.state("c0 ARMED, c1 ARMED, c2 ARMED, c3 ARMED, c4 ARMED, c5 ARMED, c6 FIRED, c7 FIRED, c8 FIRED")
+	if len(f.checker.attempted) != 9 {
+		t.Fatalf("%d conditions were attempted", len(f.checker.attempted))
+	}
+}

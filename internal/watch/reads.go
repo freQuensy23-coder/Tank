@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -61,6 +62,7 @@ type marketReads struct {
 	started map[readKey]*marketRead
 	cancels map[*marketRead]context.CancelFunc
 	running sync.WaitGroup
+	ended   chan struct{}
 }
 
 func (m *marketReads) sweep() {
@@ -106,6 +108,19 @@ func (m *marketReads) wait(ctx context.Context, read *marketRead, most time.Dura
 	}
 	read.used = true
 	return reading{at: read.cutoff, truth: read.truth}, nil
+}
+
+func (m *marketReads) any(ctx context.Context, running []*marketRead, most time.Duration) (finished bool, err error) {
+	limited, cancel := context.WithTimeout(ctx, max(most, 0))
+	defer cancel()
+	for !slices.ContainsFunc(running, (*marketRead).finished) {
+		select {
+		case <-m.ended:
+		case <-limited.Done():
+			return false, ctx.Err()
+		}
+	}
+	return true, nil
 }
 
 func (m *marketReads) find(ctx context.Context, p pair, needed []condexpr.Requirement, cutoff time.Time, exact bool) *marketRead {
@@ -161,6 +176,10 @@ func (m *marketReads) start(ctx context.Context, key readKey, needed []condexpr.
 		cancel()
 		read.truth, read.err = truth, err
 		close(read.done)
+		select {
+		case m.ended <- struct{}{}:
+		default:
+		}
 		m.mu.Lock()
 		defer m.mu.Unlock()
 		delete(m.cancels, read)
