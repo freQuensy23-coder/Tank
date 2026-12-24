@@ -28,6 +28,9 @@ func (s *Service) Repair(ctx context.Context, token string, start, end time.Time
 		return nil, ErrStopped
 	}
 	defer leave()
+	if s.context() == nil {
+		return nil, ErrStopped
+	}
 	if budget > 0 {
 		limited, cancel := context.WithTimeout(ctx, budget)
 		defer cancel()
