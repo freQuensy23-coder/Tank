@@ -40,5 +40,3 @@ truth.spot_window_graph = watched("window_graph", new_graph, truth.spot_window_g
 @pytest.hookimpl(tryfirst=True)
 def pytest_runtest_setup(item):
     CURRENT["test"] = item.nodeid.split("/")[-1].removesuffix("[asyncio]")
-
-

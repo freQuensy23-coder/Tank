@@ -62,9 +62,7 @@ def spot_truth(config, rows, volumes, start, end):
 
 def oi_stats(config, endpoint, history, seconds):
     history = None if history is None else truth_sql.OiHistory(**history)
-    return under(
-        config, truth.oi_stats, old_endpoint(endpoint), history, timedelta(seconds=float(seconds))
-    )
+    return under(config, truth.oi_stats, old_endpoint(endpoint), history, timedelta(seconds=float(seconds)))
 
 
 def derivatives_truth(config, snapshot, window, start, end):
@@ -123,9 +121,7 @@ def captured(directory, name, files, *options):
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     plugins = ("-p", "truth_flow_capture", "-p", "no:cacheprovider", "-q", "--timeout=300")
-    left_out = [
-        option for test in (*REAL_CLOCK, *MISSING_FILE) for option in ("--deselect", f"tests/{test}")
-    ]
+    left_out = [option for test in (*REAL_CLOCK, *MISSING_FILE) for option in ("--deselect", f"tests/{test}")]
     tests = [f"tests/{file}" for file in files]
     found = subprocess.run(
         (sys.executable, "-m", "pytest", *plugins, *options, *left_out, *tests),
