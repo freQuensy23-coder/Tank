@@ -479,6 +479,7 @@ type process struct {
 	w      *world
 	run    *exec.Cmd
 	log    string
+	from   int64
 	done   chan struct{}
 	failed error
 }
@@ -489,6 +490,9 @@ func (w *world) start(args ...string) *process {
 	p.log = filepath.Join(w.folder, "serve.log")
 	log, err := os.OpenFile(p.log, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	must(w.t, err)
+	before, err := log.Stat()
+	must(w.t, err)
+	p.from = before.Size()
 	p.run.Stdout, p.run.Stderr = log, log
 	must(w.t, p.run.Start())
 	go func() {
@@ -525,8 +529,15 @@ func (p *process) kill() {
 	<-p.done
 }
 
+func (p *process) starting() bool {
+	text, err := os.ReadFile(p.log)
+	must(p.w.t, err)
+	return strings.Contains(string(text[p.from:]), "Tank is starting")
+}
+
 func (p *process) stop() {
 	p.w.t.Helper()
+	p.w.until("the service has begun", func() bool { return p.starting() || p.ended() })
 	must(p.w.t, p.run.Process.Signal(syscall.SIGTERM))
 	select {
 	case <-p.done:
