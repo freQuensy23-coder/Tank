@@ -64,7 +64,7 @@ func New(d Deps) (*Sensor, error) {
 	client := func(timeout time.Duration) *http.Client {
 		return httpx.NewClient(httpx.Options{
 			Connect: timeout, ResponseHeader: timeout, Read: timeout,
-			MaxRedirects: redirects, UserAgent: d.UserAgent, Transport: d.Transport,
+			MaxRedirects: redirects, HTTP1Only: true, UseProxyEnv: true, UserAgent: d.UserAgent, Transport: d.Transport,
 		})
 	}
 	escaped := pyrepr.String(d.Token)
