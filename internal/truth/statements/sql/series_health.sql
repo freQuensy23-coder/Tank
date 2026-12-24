@@ -60,6 +60,10 @@ FROM mkt.readings FINAL
 WHERE instrument_id IN iids AND metric != 'INDEX'
   AND ts >= if(metric = 'OI' OR metric LIKE 'FUNDING%', look_low, near) AND ts <= cutoff
   AND recorded_at <= assembled
+  AND NOT (metric = 'MARK' AND (instrument_id, ts, source) IN (
+      SELECT instrument_id, ts, source FROM mkt.readings FINAL
+      WHERE instrument_id IN iids AND metric IN ('OI', 'VOLUME_24H') AND ts >= near AND ts <= cutoff
+        AND recorded_at <= assembled))
 GROUP BY reading_series, instrument_id, path, reading_kind
 UNION ALL
 SELECT 'liquidations', instrument_id, '', '', count(), max(ts), toUInt8(1), nilf, nilf, nilt, nilf

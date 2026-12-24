@@ -4,6 +4,7 @@ package statements
 
 import (
 	"fmt"
+	"maps"
 	"reflect"
 	"slices"
 	"testing"
@@ -183,5 +184,30 @@ func TestATokenWithOnlyTheOtherMarketAsksNothing(t *testing.T) {
 	_, liquidity := r.Liquidity(ctx, onlyPerp, LiquidityOptions{Windows: hour(), State: true})
 	if funding != nil || oi != nil || liquidity != nil || len(fake.calls) != 0 {
 		t.Errorf("%v %v %v, sent %v", funding, oi, liquidity, namesOf(fake.calls))
+	}
+}
+
+func TestAPriceInAnotherReadingIsNoSeriesOfItsOwn(t *testing.T) {
+	t.Parallel()
+	ch := testkit.ClickHouse(t)
+	put(t, ch, "mkt.readings",
+		reading(perp, "OI", 3*time.Minute, "rest:binance.usdm.openInterest", "7"),
+		reading(perp, "MARK", 3*time.Minute, "rest:binance.usdm.openInterest", "2"),
+		reading(other, "VOLUME_24H", 4*time.Minute, "rest:bybit.linear.tickers@received", "7"),
+		reading(other, "MARK", 4*time.Minute, "rest:bybit.linear.tickers@received", "2"),
+		reading(other, "MARK", 5*time.Minute, "ws:bybit.linear.mark_context", "2"))
+	series, err := New(Deps{ClickHouse: ch}).Series(testkit.Context(t), request(t, cutoff(), perp, other), SeriesOptions{Health: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := series.HealthOf(model.SeriesTickers, perp); len(got) != 0 {
+		t.Errorf("the price of an open interest reading is a ticker: %+v", got)
+	}
+	ages := map[string]time.Duration{}
+	for _, row := range series.HealthOf(model.SeriesTickers, other) {
+		ages[row.Kind] = cutoff().Sub(*row.LastAt)
+	}
+	if want := map[string]time.Duration{"": 4 * time.Minute, "MARK_PRICE": 5 * time.Minute}; !maps.Equal(ages, want) {
+		t.Errorf("tickers %v, want %v", ages, want)
 	}
 }
