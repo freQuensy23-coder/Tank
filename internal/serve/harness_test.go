@@ -4,6 +4,7 @@ package serve_test
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -36,7 +37,7 @@ const (
 	childVariable    = "TANK_E2E_WORLD"
 	databaseVariable = "TANK_E2E_MARKET"
 	hostHeader       = "X-Stub-Host"
-	sandboxName      = "tankgo-wiring-test"
+	nameVariable     = "TANK_TEST_DOCKER_NAME"
 
 	alertsChat = int64(-101)
 	opsChat    = int64(-102)
@@ -49,6 +50,8 @@ const (
 	codexHost  = "chatgpt.com"
 	accessTime = "4102444800"
 )
+
+var sandboxName = cmp.Or(os.Getenv(nameVariable), "tankgo-wiring-test")
 
 type object = map[string]any
 
@@ -83,11 +86,17 @@ func (anyHost) LookupHost(context.Context, string) ([]string, error) {
 
 func child(world string) int {
 	transport := toWorld{host: world, direct: &http.Transport{}}
-	return cli.Main(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, app.Options{
+	options := app.Options{
 		Environment: config.Environ(), Transport: transport, MarketDatabase: os.Getenv(databaseVariable), SandboxName: sandboxName,
 		Capture: captureclient.Deps{Resolver: anyHost{}, Transport: transport},
-	})
+	}
+	for _, change := range childOptions {
+		change(&options)
+	}
+	return cli.Main(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, options)
 }
+
+var childOptions []func(o *app.Options)
 
 func must(t testing.TB, err error) {
 	t.Helper()
@@ -103,7 +112,7 @@ type sentMessage struct {
 	body   string
 }
 
-type entry struct{ host, title, link, text string }
+type entry struct{ host, title, link, text, at string }
 
 type world struct {
 	t        *testing.T
@@ -112,6 +121,7 @@ type world struct {
 	settings map[string]string
 	folder   string
 
+	front    http.Handler
 	mu       sync.Mutex
 	entries  []entry
 	updates  []object
@@ -125,11 +135,14 @@ type world struct {
 
 	outputs   string
 	replaying bool
+	sites     []string
+	live      http.HandlerFunc
+	patience  time.Duration
 }
 
 func newWorld(t *testing.T, databaseURL, marketURL, marketDatabase string) *world {
 	t.Helper()
-	w := &world{t: t, folder: t.TempDir(), calls: map[string]int{}, hit: make(chan string)}
+	w := &world{t: t, folder: t.TempDir(), calls: map[string]int{}, hit: make(chan string), sites: []string{company, paper}, patience: patience}
 	server := testkit.Server(t, http.HandlerFunc(w.serve))
 	target, err := url.Parse(server.URL)
 	must(t, err)
@@ -176,7 +189,7 @@ sources:
 	must(t, os.WriteFile(auth, []byte(`{"auth_mode":"chatgpt","tokens":{"access_token":"`+token+
 		`","refresh_token":"FAKE-refresh","account_id":"FAKE-account"},"last_refresh":"`+clock.System{}.Now().UTC().Format(time.RFC3339)+`"}`), 0o600))
 	w.settings = map[string]string{
-		childVariable: w.address, databaseVariable: marketDatabase,
+		childVariable: w.address, databaseVariable: marketDatabase, nameVariable: sandboxName,
 		"PATH": os.Getenv("PATH"), "HOME": w.folder, "TMPDIR": w.folder,
 		"TANK_DATA_DIR": data, "TANK_CONFIG_DIR": settings, "TANK_CODEX_AUTH_PATH": auth,
 		"TANK_BUILD_SHA": strings.Repeat("0", 40), "TANK_DATABASE_URL": databaseURL, "TANK_CLICKHOUSE_URL": marketURL,
@@ -252,16 +265,22 @@ func (w *world) serve(out http.ResponseWriter, req *http.Request) {
 	w.mu.Lock()
 	w.calls[host]++
 	w.mu.Unlock()
+	if w.front != nil {
+		w.front.ServeHTTP(out, req)
+		return
+	}
 	switch {
 	case host == "api.telegram.org":
 		w.telegram(out, req)
+	case host == codexHost && w.live != nil:
+		w.live(out, req)
 	case host == codexHost:
 		w.model(out, req)
 	case strings.HasSuffix(host, ".services.ai.azure.com"):
 		w.classify(out, req)
 	case strings.Contains(host, "firecrawl"):
 		w.search(out, req)
-	case host == company || host == paper:
+	case slices.Contains(w.sites, host):
 		w.site(out, req, host)
 	case strings.HasPrefix(req.URL.Path, "/streams"):
 		_, _ = fmt.Fprintf(out, `{"now":%q,"streams":[]}`, clock.System{}.Now().UTC().Format(time.RFC3339))
@@ -283,7 +302,7 @@ func (w *world) site(out http.ResponseWriter, req *http.Request, host string) {
 	w.mu.Lock()
 	entries := slices.DeleteFunc(slices.Clone(w.entries), func(e entry) bool { return e.host != host })
 	w.mu.Unlock()
-	if req.URL.Path != "/feed/" {
+	if !slices.Contains([]string{"/feed/", "/latest.rss"}, req.URL.Path) {
 		for _, e := range entries {
 			if strings.HasSuffix(e.link, req.URL.Path) {
 				out.Header().Set("Content-Type", "text/html")
@@ -300,8 +319,8 @@ func (w *world) site(out http.ResponseWriter, req *http.Request, host string) {
 	out.Header().Set("Content-Type", "application/rss+xml")
 	_, _ = io.WriteString(out, `<?xml version="1.0"?><rss version="2.0"><channel><title>News</title>`)
 	for _, e := range slices.Backward(entries) {
-		_, _ = fmt.Fprintf(out, "<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description></item>",
-			e.title, e.link, e.link, e.text)
+		_, _ = fmt.Fprintf(out, "<item><title>%s</title><link>%s</link><guid>%s</guid>%s<description>%s</description></item>",
+			e.title, e.link, e.link, e.at, e.text)
 	}
 	_, _ = io.WriteString(out, "</channel></rss>")
 }
@@ -391,12 +410,14 @@ func (w *world) nextUpdates(ctx context.Context, offset int64) string {
 	return "[]"
 }
 
-func (w *world) reply(to int64, text string) {
+func (w *world) reply(to int64, text string) { w.replyIn(alertsChat, to, text) }
+
+func (w *world) replyIn(chat, to int64, text string) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	id := int64(100 + len(w.updates))
 	w.updates = append(w.updates, object{"update_id": id, "message": object{
-		"message_id": 9000 + id, "date": 1, "chat": object{"id": alertsChat}, "from": object{"id": 9}, "text": text,
+		"message_id": 9000 + id, "date": 1, "chat": object{"id": chat}, "from": object{"id": 9}, "text": text,
 		"reply_to_message": object{"message_id": to, "from": object{"id": botID}, "text": "card"},
 	}})
 }
@@ -435,7 +456,7 @@ func (w *world) is(want, sql string, args ...any) {
 func (w *world) until(what string, ok func() bool) {
 	w.t.Helper()
 	var system clock.System
-	deadline := system.Mono() + patience
+	deadline := system.Mono() + w.patience
 	for !ok() {
 		w.sound()
 		if system.Mono() > deadline {
