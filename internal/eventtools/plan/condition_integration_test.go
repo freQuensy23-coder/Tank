@@ -4,6 +4,8 @@ package plan_test
 
 import (
 	"context"
+	"encoding/json"
+	"math"
 	"strings"
 	"testing"
 	"time"
@@ -185,6 +187,43 @@ func TestTextWithANulIsStoredAndRecognisedAgain(t *testing.T) {
 	w.accepted(conditionTool, asked)
 	if again := w.accepted(conditionTool, asked); again["existing"] != true || strings.Contains(w.rules()[0].Text, "\x00") {
 		t.Fatal(again)
+	}
+}
+
+func TestARuleIsRecognisedInTheFormTheDatabaseKeeps(t *testing.T) {
+	for name, value := range map[string]any{
+		"large": 1e22, "whole": 1e16, "small": 1e-7, "zero": math.Copysign(0, -1), "nul": "a\x00b",
+		"list": []any{1e22, "a\x00"}, "object": record.Record{"b\x00": 1},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := newWorld(t)
+			asked := arm(record.Record{"metric": "dc.class", "op": "==", "value": value})
+			w.accepted(conditionTool, asked)
+			if again := w.accepted(conditionTool, asked); again["existing"] != true || len(w.rules()) != 1 {
+				t.Fatal(again)
+			}
+		})
+	}
+}
+
+func TestANumberThatJSONCannotHoldIsRefusedBeforeTheLimit(t *testing.T) {
+	w := newWorld(t)
+	for value := range 10 {
+		w.accepted(conditionTool, arm(leaf(value)))
+	}
+	for raw, name := range map[string]string{"1e999": "inf", "-1e999": "-inf", "NaN": "nan"} {
+		call := contracts.ToolCall{
+			Tool: conditionTool, SessionID: session, CallID: "raw" + raw, CalledAt: w.clock.Now(),
+			Raw: json.RawMessage(`{"action":"ARM","token_id":"uniswap:UNI","conditions":[{"metric":"dc.class","op":"==","value":` + raw + `}]}`),
+		}
+		result, err := w.tools.Dispatch(testkit.Context(t), call, write(call))
+		must(t, err)
+		if want := "Out of range float values are not JSON compliant: " + name; result.Reason != want {
+			t.Fatalf("%s, want %q", result.Text, want)
+		}
+	}
+	if len(w.rules()) != 10 {
+		t.Fatal(len(w.rules()))
 	}
 }
 

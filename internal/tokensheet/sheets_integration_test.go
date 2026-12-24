@@ -175,6 +175,22 @@ func TestPort_test_stale_proposal_is_rejected_without_partial_write(t *testing.T
 	}
 }
 
+func TestAProposalForATokenThatLeftTheRegistryIsNotApplied(t *testing.T) {
+	w := newWorld(t)
+	w.imported(token, oldText)
+	id := w.proposed(newText, 1)
+	w.execute(`UPDATE tank.token_sheets SET revision = 2, status = 'APPROVED' WHERE sheet_id = $1`, id)
+	w.execute(`WITH gone AS (INSERT INTO tank.token_sheets (token_id, base_revision, status, markdown, created_at)
+VALUES ('gone:GONE', 0, 'PROPOSED', 'x', $1) RETURNING sheet_id)
+UPDATE tank.telegram_messages SET sheet_id = gone.sheet_id FROM gone`, testkit.Now())
+	if text, applied := w.decided(id+1, opsChat, 1); applied || text != "Unknown registry token" {
+		t.Fatal(text)
+	}
+	if got := w.sheet(id + 1); got.Status != rows.SheetProposed {
+		t.Fatalf("%+v", got)
+	}
+}
+
 func TestAnImportMakesAProposalStale(t *testing.T) {
 	w := newWorld(t)
 	w.imported(token, oldText)

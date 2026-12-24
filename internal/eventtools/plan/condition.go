@@ -6,6 +6,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
@@ -23,6 +25,8 @@ const (
 	maxRules      = 10
 	defaultHours  = 72
 	defaultWindow = "W1H"
+
+	asStored = `SELECT @expr::jsonb::text`
 )
 
 func (s *Set) setWatchCondition(
@@ -40,12 +44,16 @@ func (s *Set) setWatchCondition(
 	if err != nil {
 		return nil, err
 	}
+	expression, err := storedExpression(ctx, tx, asked.Expr)
+	if err != nil {
+		return nil, err
+	}
 	active := 0
 	for _, watch := range snapshot.Watches {
 		if watch.Kind == rows.WatchMilestone || watch.Origin != eventdom.OriginAnalyst || watch.Status != rows.WatchArmed {
 			continue
 		}
-		same, err := sameRule(watch, asked)
+		same, err := sameRule(watch, asked, expression)
 		if err != nil {
 			return nil, err
 		}
@@ -208,7 +216,26 @@ func readsEvent(metric string) bool {
 	return strings.HasPrefix(metric, "event.") || strings.HasPrefix(metric, "milestone.")
 }
 
-func sameRule(known, asked rows.Watch) (bool, error) {
+func storedExpression(ctx context.Context, tx store.Tx, expression record.Record) (string, error) {
+	if expression == nil {
+		return "", nil
+	}
+	raw, err := record.Canonical(expression)
+	if err != nil {
+		return "", err
+	}
+	text, _, err := store.One[string](ctx, tx, asStored, pgx.NamedArgs{"expr": string(store.CleanJSON([]byte(raw)))})
+	if err != nil {
+		return "", err
+	}
+	kept, err := record.DecodeRecord([]byte(text))
+	if err != nil {
+		return "", err
+	}
+	return record.Canonical(kept)
+}
+
+func sameRule(known, asked rows.Watch, expression string) (bool, error) {
 	if known.Kind != asked.Kind {
 		return false, nil
 	}
@@ -218,10 +245,6 @@ func sameRule(known, asked rows.Watch) (bool, error) {
 	if known.TokenID == nil || *known.TokenID != *asked.TokenID {
 		return false, nil
 	}
-	before, err := record.Canonical(known.Expr)
-	if err != nil {
-		return false, err
-	}
-	after, err := record.Canonical(asked.Expr)
-	return before == after, err
+	stored, err := record.Canonical(known.Expr)
+	return stored == expression, err
 }

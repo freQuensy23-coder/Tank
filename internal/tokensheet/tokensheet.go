@@ -309,6 +309,9 @@ func (s *Service) decide(
 		*message.SheetID != sheetID {
 		return "Approval must come from the proposal message in Tank Ops", false, nil
 	}
+	if err := s.known(pending.TokenID); err != nil {
+		return err.Error(), false, nil
+	}
 	now := s.Clock.Now()
 	_, err = telegramdb.DecideSheet(ctx, tx, sheetID, rows.SheetApproved, userID, now)
 	if errors.Is(err, telegramdb.ErrStaleSheet) {
