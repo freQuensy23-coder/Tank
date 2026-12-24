@@ -3,13 +3,18 @@
 package serve_test
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/cutover/ch"
 	"github.com/freQuensy23-coder/Tank/internal/cutover/pg/olddb"
+	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
@@ -124,9 +129,46 @@ known_at, last_news_at) VALUES ('EVT-1', 'Fee switch', '{uniswap:UNI}', '[]', 'O
 	w.sound()
 }
 
+func convertedMarket(t *testing.T) *clickhouse.Client {
+	t.Helper()
+	ctx := testkit.Context(t)
+	market := testkit.ClickHouse(t)
+	exec := func(query string) {
+		t.Helper()
+		must(t, market.Exec(ctx, query, nil))
+	}
+	for _, name := range []string{"klines_1m", "flow_bars_1m", "book_summaries", "readings", "liq_obs", "trades"} {
+		exec("DROP TABLE mkt." + name + " SYNC")
+	}
+	for _, c := range golden.Load(t, filepath.Join(testkit.RepoRoot(t), "internal/cutover/ch/testdata/golden/schema.jsonl.gz")) {
+		if c.Name != "ddl" {
+			continue
+		}
+		var statements []string
+		must(t, json.Unmarshal(c.Out, &statements))
+		for _, statement := range statements {
+			exec(statement)
+		}
+	}
+	exec(`INSERT INTO mkt.klines_1m (storage_key, instrument_id, token_id, interval_s, open_time, o, h, l, c, volume_native, complete, recorded_at, _version)
+VALUES ('one', 'okx:spot:ONDO', 'ondo:ONDO', 60, '2026-12-01 10:00:00', '1.5', '2', '1', '1.75', '7', true, '2026-12-01 10:01:01', 1)`)
+	t.Cleanup(func() {
+		admin, err := clickhouse.New(os.Getenv("CLICKHOUSE_TEST_URL"), nil, nil, market.Database()+"_old")
+		must(t, err)
+		defer admin.Close()
+		must(t, admin.Exec(context.Background(), "DROP DATABASE IF EXISTS mkt SYNC", nil))
+	})
+	c, err := ch.New(ch.Deps{ClickHouse: market, Clock: clock.System{}, Retention: func(context.Context, *clickhouse.Client) error { return nil }})
+	must(t, err)
+	_, err = c.Convert(ctx)
+	must(t, err)
+	return market
+}
+
 func TestTheOldDatabaseIsConvertedByCommands(t *testing.T) {
 	s, admin := olddb.Open(t)
-	w := newWorld(t, s.Pool().Config().ConnString(), os.Getenv("CLICKHOUSE_TEST_URL"), testkit.ClickHouse(t).Database())
+	market := convertedMarket(t)
+	w := newWorld(t, s.Pool().Config().ConnString(), os.Getenv("CLICKHOUSE_TEST_URL"), market.Database())
 	s.Close()
 	w.database.Close()
 	events := func() (n int) {
@@ -141,6 +183,16 @@ func TestTheOldDatabaseIsConvertedByCommands(t *testing.T) {
 	w.told(0, append([]string{"cutover", "pg"}, chats...)...)
 	if events() == 0 {
 		t.Error("no event was converted")
+	}
+	verified := w.told(0, append([]string{"cutover", "verify"}, chats...)...)
+	for _, part := range []string{"postgres", "clickhouse"} {
+		if report, _ := verified[part].(object); len(report) == 0 {
+			t.Errorf("verify printed no report of %s: %v", part, verified)
+		}
+	}
+	must(t, market.Exec(testkit.Context(t), "TRUNCATE TABLE mkt.klines_1m", nil))
+	if text, code := w.output(append([]string{"cutover", "verify"}, chats...)...); code != 1 || !strings.Contains(text, `"clickhouse"`) {
+		t.Errorf("verify without the candles: %d %s", code, text)
 	}
 	w.told(0, append([]string{"cutover", "back"}, chats...)...)
 	if text, code := w.output("cutover", "ch", "--revert"); code > 1 || strings.Contains(text, "panic") {

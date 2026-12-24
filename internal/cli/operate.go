@@ -180,7 +180,10 @@ func (p *program) cutoverVerify() *cobra.Command {
 		texts, failed := c.Verify(ctx)
 		if failed == nil || len(texts.Faults) > 0 {
 			series, problem := prices.Verify(ctx)
-			return p.show(map[string]any{"postgres": texts, "clickhouse": series}, first(failed, problem))
+			return p.show(struct {
+				Postgres   any `json:"postgres"`
+				ClickHouse any `json:"clickhouse"`
+			}{texts, series}, first(failed, problem))
 		}
 		return failed
 	})
