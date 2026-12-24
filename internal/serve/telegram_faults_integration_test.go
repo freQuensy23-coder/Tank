@@ -187,6 +187,7 @@ func TestAnotherReaderOfTheBotAndBrokenPolls(t *testing.T) {
 	w.queueCard("E1", 1, "FULL", `{"text":"card"}`, true)
 	p := w.start()
 	card := w.sentTo(alertsChat, 1)[0].ID
+	w.becomes("card:E1:1", "SENT 1")
 	w.bot.Fail("getUpdates",
 		botapi.Fault{Status: 409, Description: "Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"},
 		botapi.Fault{Status: 502, Raw: "<html>"},
@@ -280,5 +281,98 @@ func TestOrderAndDuplicatesUnderFaultsAndKills(t *testing.T) {
 	if len(want) != 0 || count > 30+accepted+2*kills {
 		t.Errorf("%d messages, lost %v", count, want)
 	}
+	w.sound()
+}
+
+func TestRepliesToEveryMessageOfTheBot(t *testing.T) {
+	w := newTelegramWorld(t)
+	w.queueCard("E1", 1, "FULL", `{"text":"card of one"}`, true)
+	w.queueCard("E2", 1, "FULL", `{"text":"card of two"}`, true)
+	for part, text := range []string{"part a", "part b", "part c"} {
+		w.queueAnswer(900, part, 3, "S1", text, "[]")
+	}
+	w.queueAnswer(901, 0, 1, "S3", "answer of three", "[]")
+	w.exec(`INSERT INTO items (item_id, source_id, external_id, observed_at, status, session_id) VALUES
+('I1', 'S14', '1', now(), 'WITH_AGENT', 'S1'), ('I2', 'S14', '2', now(), 'FILTERED_OUT', NULL), ('I3', 'S14', '3', now(), 'NEW', NULL),
+('I4', 'S14', '4', now(), 'FAILED', NULL), ('I5', 'S14', '5', now(), 'EXPIRED', NULL), ('I6', 'S14', '6', now(), 'WITH_AGENT', NULL)`)
+	w.exec(fmt.Sprintf(`INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, item_id, status, created_at, message_id, sent_at, sent_rev)
+SELECT 'OUT', 'ITEM', 'item:I' || n, %d, 'I' || n, 'SENT', now(), 5000 + n, now(), 1 FROM generate_series(1, 6) n`, opsChat))
+	p := w.start()
+	asked := map[int64]string{}
+	ask := func(chat, to int64, want string) {
+		asked[w.bot.Say(chat, reader, to, botapi.Object{"text": "and?", "reply_to_message": botapi.Object{
+			"message_id": to, "from": botapi.Object{"id": botID, "is_bot": true}, "chat": botapi.Object{"id": chat},
+		}})] = want
+	}
+	targets := map[string]string{
+		"card of one": "HANDLED S1", "part a": "HANDLED S1", "part b": "HANDLED S1", "part c": "HANDLED S1",
+		"answer of three": "HANDLED S3", "card of two": "REFUSED S2 ARCHIVED",
+	}
+	sent := w.sentTo(alertsChat, len(targets))
+	w.until("the rows", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE chat_id = $1 AND status = 'PENDING'`, alertsChat) == "0"
+	})
+	for _, m := range sent {
+		ask(alertsChat, m.ID, targets[m.Text])
+	}
+	ask(alertsChat, 4999, "REFUSED UNMATCHED")
+	for n, want := range []string{
+		"HANDLED S1", "REFUSED JEV_REJECTED", "REFUSED NOT_YET_RECEIVED", "REFUSED PROCESSING_FAILED", "REFUSED PROCESSING_EXPIRED", "REFUSED SESSION_NOT_FOUND",
+	} {
+		ask(opsChat, int64(5001+n), want)
+	}
+	w.until("all messages", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE direction = 'IN' AND status <> 'NEW'`) == strconv.Itoa(len(asked))
+	})
+	w.until("all refusals", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ANSWER' AND status <> 'SENT'`) == "0"
+	})
+	for id, want := range asked {
+		if got := w.text(`SELECT concat_ws(' ', status, session_id, error) FROM telegram_messages WHERE direction = 'IN' AND message_id = $1`, id); got != want {
+			t.Errorf("message %d: %q, want %q", id, got, want)
+		}
+	}
+	var refusal botapi.Message
+	for _, m := range w.bot.Messages(alertsChat) {
+		if strings.Contains(m.Text, "закрыта после 7 дней") {
+			refusal = m
+		}
+	}
+	clear(asked)
+	ask(alertsChat, refusal.ID, "")
+	w.until("the reply to a refusal", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE direction = 'IN' AND status = 'REFUSED' AND reply_to = $1`, refusal.ID) == "1"
+	})
+	p.stop()
+	w.sound()
+}
+
+func TestLanesDoNotWaitForEachOtherAndAFullOpsChatLosesNothing(t *testing.T) {
+	w := newTelegramWorld(t)
+	w.bot.AddChat(botapi.Chat{ID: opsChat, Name: "ops", PerMin: 3})
+	w.bot.Fail("sendMessage", botapi.Fault{Chat: alertsChat, Hang: true})
+	w.queueCard("E1", 1, "FULL", `{"text":"slow"}`, true)
+	w.queueAnswer(1, 0, 1, "S1", "quick", "[]")
+	w.exec(`INSERT INTO items (item_id, source_id, external_id, observed_at, status) SELECT 'I' || n, 'S14', n::text, now(), 'FILTERED_OUT' FROM generate_series(1, 4) n`)
+	w.exec(fmt.Sprintf(`INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, item_id, status, created_at)
+SELECT 'OUT', 'ITEM', 'item:I' || n, %d, 'I' || n, 'PENDING', now() FROM generate_series(1, 4) n`, opsChat))
+	p := w.start()
+	w.until("every Ops card", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ITEM' AND status <> 'SENT'`) == "0"
+	})
+	p.stop()
+	limited := 0
+	for _, r := range w.bot.Requests("sendMessage") {
+		if r.Status == 429 {
+			limited++
+		}
+	}
+	if limited == 0 || limited > 6 {
+		t.Errorf("%d requests over the limit", limited)
+	}
+	if got := w.texts(alertsChat); len(got) != 1 {
+		t.Errorf("alerts: %q", got)
+	}
+	w.is("4", `SELECT count(DISTINCT message_id) FROM telegram_messages WHERE kind = 'ITEM' AND attempts = 0`)
 	w.sound()
 }

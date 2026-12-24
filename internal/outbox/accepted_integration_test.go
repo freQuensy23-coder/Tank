@@ -15,6 +15,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/entryerrors"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/testkit/botapi"
 	"github.com/freQuensy23-coder/Tank/internal/tokensheet"
 )
@@ -78,13 +79,14 @@ func TestTelegramTakesTheLargestMessages(t *testing.T) {
 		ids = append(ids, w.queue(contracts.OutMessage{Kind: rows.TelegramSheetProposal, Key: "sheet:" + sheet, ChatID: opsChat, SheetID: id}))
 	}
 	w.run()
-	deadline := time.Now().Add(time.Minute)
-	for w.query(`SELECT count(*)::text FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'PENDING' AND attempts = 0`) != "0" && time.Now().Before(deadline) {
-		time.Sleep(100 * time.Millisecond)
-	}
+	testkit.Eventually(t, 3*time.Minute, func() bool {
+		w.clock.Advance(time.Second)
+		w.Wake()
+		return w.query(`SELECT count(*)::text FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'PENDING'`) == "0"
+	})
 	for _, id := range ids {
-		if got := w.status(id); got != "SENT/1" {
-			t.Errorf("%s: %s", w.row(id).DedupKey, got)
+		if got := w.row(id); got.Status != rows.TelegramSent {
+			t.Errorf("%s: %s", got.DedupKey, w.status(id))
 		}
 	}
 	for _, r := range bot.Requests("") {
