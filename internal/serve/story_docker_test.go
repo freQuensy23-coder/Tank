@@ -3,6 +3,7 @@
 package serve_test
 
 import (
+	"cmp"
 	"os"
 	"os/exec"
 	"slices"
@@ -99,6 +100,10 @@ func clickhouse(t *testing.T, network string) string {
 	return "http://tank:" + adminSecret + "@" + published(t, name, "8123/tcp")
 }
 
+func sandboxImage() string {
+	return cmp.Or(os.Getenv("TANK_TEST_SANDBOX_IMAGE"), "tankgo-agent-sandbox-test")
+}
+
 func newDockerWorld(t *testing.T) *world {
 	t.Helper()
 	network := unique("net")
@@ -106,11 +111,7 @@ func newDockerWorld(t *testing.T) *world {
 	dockerLater(t, "network", "rm", network)
 	database, market := postgres(t, network), clickhouse(t, network)
 	w := newWorld(t, database, market, "")
-	image := os.Getenv("TANK_TEST_SANDBOX_IMAGE")
-	if image == "" {
-		image = "tankgo-agent-sandbox-test"
-	}
-	w.settings["TANK_SANDBOX_IMAGE"], w.settings["TANK_SANDBOX_NETWORK"] = image, network
+	w.settings["TANK_SANDBOX_IMAGE"], w.settings["TANK_SANDBOX_NETWORK"] = sandboxImage(), network
 	w.settings["TANK_AGENT_DB_PASSWORD"] = agentSecret
 	t.Cleanup(func() {
 		for id := range strings.FieldsSeq(docker(t, "ps", "-aq", "--filter", labels, "--filter", "network="+network)) {

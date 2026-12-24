@@ -320,7 +320,7 @@ func newStorm(t *testing.T, seed uint64, speed int64) *storm {
 	s.settings[clockVarName] = filepath.Join(shared, "clock")
 	s.settings[profileVariable] = filepath.Join(s.folder, "profile")
 	s.settings["TANK_SANDBOX_NETWORK"], s.settings["TANK_AGENT_DB_PASSWORD"] = s.network, agentSecret
-	s.settings["TANK_SANDBOX_MEMORY_MIB"] = "512"
+	s.settings["TANK_SANDBOX_IMAGE"], s.settings["TANK_SANDBOX_MEMORY_MIB"] = sandboxImage(), "512"
 	feeds, err := os.ReadFile(filepath.Join(s.settings["TANK_CONFIG_DIR"], "sources.yaml"))
 	must(t, err)
 	must(t, os.WriteFile(filepath.Join(s.settings["TANK_CONFIG_DIR"], "sources.yaml"),
