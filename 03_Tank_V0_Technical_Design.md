@@ -484,7 +484,7 @@ ReviewLabel                          # an entry of cards.reviews or events.revie
 Fixture                              # a file, not a table
   fixture_id, name, cutoff
   anonymized: bool; name_map_ref: str?
-  source_items: [ref]; market_data: [ref]; registry_snapshot: ref; config_version
+  items: [ref]; market_data: [ref]; registry_snapshot: ref; config_version
   assertions: [{id, target, op, expected}]
   sealed_outcome_ref: str            # not readable by the pipeline
 ```

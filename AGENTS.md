@@ -11,17 +11,21 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 
 ## Code
 
-- Add no ordinary comments to active Python or Go source, tests, scripts, deployment helpers or capture code. Docstrings are allowed. Keep executable shebangs, Go compiler/build/line directives, cgo preambles and required literal integration patch data.
+- Tank is written in Go: `cmd/`, `internal/` and `capture/`. The Python in `src/` is the first implementation; it is removed after the cutover and gets no new features.
+- Set `GOFLAGS=-mod=readonly` for every Go command while `vendor/` holds OpenMA.
+- Add no comments to active Go or Python source, tests, scripts, deployment helpers or capture code, doc comments of Go included. Python docstrings are allowed. Keep executable shebangs, Go compiler/build/line directives, cgo preambles and required literal integration patch data.
+- Take the time, sleeps and random values only from `internal/clock`; a replay depends on it.
 - Preserve upstream and vendored third-party source, LICENSE/copyright notices, immutable history, retained fixture payloads and verification evidence.
-- Use modern Python syntax and absolute imports. Do not restore the retired Python exchange producer or legacy compatibility code.
-- Preserve public Go error strings covered by parity contracts.
-- Run Ruff check, Ruff format and mypy against the current source.
+- In Python scripts use modern syntax and absolute imports. Do not restore retired code or compatibility paths.
+- Preserve Go error strings and texts of the agent's tools that are covered by recorded vectors (`testdata/golden`).
+- Run gofmt, go vet and golangci-lint for Go; Ruff check, Ruff format and mypy for Python.
+- An applied migration is never edited. A schema change is a new file in `internal/store/migrations/`, with the rights of the role `tank` on every new table.
 
 ## Tests
 
-- Use the toolchain pinned in CI and the frozen `uv.lock`.
+- Use the toolchains pinned in CI, and the frozen `uv.lock` for Python.
 - Follow [docs/TESTING.md](docs/TESTING.md). Unit tests select `not integration`, have zero skips, take under 10 s per case and keep p90 under 1 s. Integration runs separately against real services and must pass its full collected set with zero skips.
-- Run pytest with `-n auto`. Do not add resource quotas, worker caps or CPU affinity.
+- Do not add resource quotas, worker caps or CPU affinity. Run pytest with `-n auto`.
 
 ## Deployment
 
@@ -34,13 +38,14 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 
 - Write every PR description in English from `.github/pull_request_template.md`. The `pr-description` CI check fails when its blocks are missing or out of order.
 - Make the before, after and red diff images of a changed diagram with `scripts/diagram_diff.sh <base-ref> <diagram.svg> <out-dir>`.
-- After a database schema change, regenerate the schema diagrams with `uv run python scripts/render_db_schema.py --png`.
+- After a database schema change, regenerate the schema diagrams with `python3 scripts/render_db_schema.py --png`.
+- After a change of the tables the agent reads, update `config/skills/tank-data`; `go test -tags integration ./docs` runs every SQL example of the skills.
 
 ## Code Review Rules
 
 ### Code style
 
-- Check changed code against the Code rules above, including the ordinary-comment prohibition and its exceptions, modern Python syntax, absolute imports, preserved public Go error strings, and protection of upstream/vendor source and retained evidence. Use the configured Ruff, formatting, mypy and Go CI results for mechanical checks; flag policy violations that those checks miss. Do not demand style-only rewrites of untouched code or protected third-party and evidence trees.
+- Check changed code against the Code rules above, including the ordinary-comment prohibition and its exceptions, `internal/clock` as the only source of time and random values, modern Python syntax, preserved Go error strings, and protection of upstream/vendor source and retained evidence. Use the configured Go, Ruff, formatting and mypy CI results for mechanical checks; flag policy violations that those checks miss. Do not demand style-only rewrites of untouched code or protected third-party and evidence trees.
 
 ### One MR, one feature
 

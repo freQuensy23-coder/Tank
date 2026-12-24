@@ -1,13 +1,14 @@
-# Tank token research context
+# Token sheets
 
-PostgreSQL is the sole permanent source of token Markdown content and revisions. Migration 012 seeds the 22 original Google Docs plain-text exports byte for byte, so deployment needs no Google Drive access and no secrets.
+A token sheet is a research note in Markdown about one token, at most 180 KB. The rows of `tank.token_sheets` are the only copy. Each approved row has a revision, 1, 2, 3 and so on; the highest is the current one. A token without a row has an empty sheet.
 
-1. Migrate the database via the normal deployment process.
-2. Run: tank token-context status. Empty files are created virtually for any absent registered token.
-3. Test a new agent session and a verified token-context proposal in Tank Ops, then approve it and verify its PostgreSQL revision.
+- `tank token-context status` lists the tokens and their revisions.
+- `tank token-context import TOKEN_ID FILE` stores a file as the next revision.
 
-Every new OpenMA analyst session receives read-only Markdown snapshots at /workspace/token-context/<token_id>.md. Already-running sessions keep their snapshots. Event analysts must read affected files after identifying token relevance, before assessing economic effects.
+A session gets the current sheets when it starts, as read-only files `/workspace/token-context/<token_id>.md`, and keeps these revisions to its end. The agent must read the sheets of the affected tokens before it judges economic effects.
 
-An analyst edit proposal requires accepted verified event evidence. An automatic edit substitutes lines in place: it keeps every Markdown heading and plain-text section title, adds no line to a replaced block and lengthens the text by at most 1,000 characters; appending or adding sections needs an express user request in a follow-up. A proposal whose diff does not fit one Ops image (360 rows of 110 characters, long lines wrapped) is refused. The Ops channel presents a one-sentence reason, a diff PNG and Approve/Agree buttons. Only Ops administrators can approve. A stale version fails without merging or writing anything.
+The agent changes a sheet only with `propose_token_context_edit`:
 
-No production changes should be made manually over SSH. Release only with the Deploy workflow. Live OpenMA and Telegram integration tests remain required before production acceptance.
+1. The proposal must cite verified facts of the event. It replaces lines in place: headings and section titles stay, no block gets more lines, and the text grows by at most 1,000 characters. Only an explicit request of a reader allows more.
+2. Tank Ops shows the reason in one sentence, a picture of the difference, and two buttons. A proposal whose picture does not fit one Telegram image (360 rows of 110 characters) is refused.
+3. Only an administrator of the chat can decide. An approval becomes the next revision. If the sheet has changed since the proposal was made, the proposal becomes STALE and nothing is written.

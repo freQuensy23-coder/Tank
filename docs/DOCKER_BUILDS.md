@@ -6,11 +6,11 @@ CI (`.github/workflows/ci.yml`, job `image`) builds every production image on ea
 |---|---|---|
 | `tank` | `.` | `Dockerfile` |
 | `tank-capture` | `.` | `capture/Dockerfile` |
-| `tank-openma` | `vendor/openma`, plus build context `sandbox` | `vendor/openma/Dockerfile` (`SKIP_CONSOLE=1`) |
+| `tank-sandbox` | `.` | `deploy/sandbox.Dockerfile` |
 | `tank-postgres` | `deploy/postgres` | `deploy/postgres/Dockerfile` |
 | `tank-clickhouse` | `deploy/clickhouse` | `deploy/clickhouse/Dockerfile` |
 
-Each image gets the label `org.tank.content`: a hash of the git blob IDs of the paths listed for it in the matrix. For PostgreSQL, ClickHouse and OpenMA a matching label allows Deploy to reuse the running image while Compose reconciles the selected configuration. Add a path to the list when an image starts using it. `GIT_SHA` is the full commit SHA; Tank and capture record it as `config_version`.
+Each image gets the label `org.tank.content`: a hash of the git blob IDs of the paths listed for it in the matrix. For PostgreSQL and ClickHouse a matching label allows Deploy to reuse the running image while Compose reconciles the selected configuration. Add a path to the list when an image starts using it. `GIT_SHA` is the full commit SHA; Tank and capture record it as the version of what they write.
 
 A local build needs only Docker with buildx, for example:
 
@@ -21,41 +21,18 @@ docker buildx build --load -f capture/Dockerfile -t tank-capture:local .
 
 ## Tank and capture
 
-The main image installs frozen Python dependencies in a separate stage; the
-full venv and project metadata are copied into the runtime afterwards. The Tank
-image contains no browser.
+The main image is a static Go binary on Debian slim, with the configuration and `rsvg-convert`,
+which draws the preview of a token sheet. It contains no Python and no browser. A change of the
+configuration does not compile the program again.
 
-Source edits rerun the project installation; deployment-only edits rerun the
-deployment copy. Neither should reinstall dependencies. The uv cache
-mount retains downloaded wheels and build backends without baking that cache
-into the runtime image. Installed files use copy mode and do not depend on that
-mount at runtime.
-
-Capture keeps module downloads and compilation in separate Go cache mounts.
+Both Go builds keep module downloads and compilation in separate cache mounts.
 A source or revision change reuses downloaded modules and unchanged compiled
 packages. Go compiles for the requested target architecture on the builder's
 native architecture.
 
-## Sandbox OCI
+## Session container
 
-The `tank-openma` build first builds `deploy/sandbox.Dockerfile` as an OCI layout and passes it as build context `sandbox`. The OpenMA Dockerfile copies it to `/opt/tank-sandbox-oci`, and BoxLite boots each session from it (`SANDBOX_ROOTFS_PATH`). A Docker image tag alone is insufficient for BoxLite. The sandbox, native BoxLite bundle and host must have the same architecture; ARM qualification does not qualify an amd64 deployment. Follow the guarded [native build procedure](../deploy/boxlite/v0.10.6/INSTALL_LINUX.md) when rebuilding BoxLite. Keep its source pins and verification receipts.
-
-The sandbox browser installation precedes the scientific Python installation,
-so changing analysis packages keeps the pinned browser layer. Worker changes
-rerun only the worker copy and font-cache preparation. The sandbox-specific
-ignore file restricts its context to those browser implementation assets.
-
-## Vendored OpenMA
-
-OpenMA and Tank's compatibility changes are checked in under `vendor/openma` and built by its static `Dockerfile`.
-
-The static recipe uses Node24, pnpm11.0.8 and the checked-in frozen workspace
-lockfile. Its dependency layer precedes application source copies. The pnpm
-store stays on the build-stage filesystem during installation so shared package
-files retain hardlinks, then the same command removes the unused store.
-Dependency changes repeat the frozen install. The native bundle, license notices
-and provenance live inside the same build context. No external source checkout,
-source generator or patch command is part of a normal build.
+`deploy/sandbox.Dockerfile` is the image of the session containers ([SANDBOX.md](SANDBOX.md)): Python 3.13 with the analysis libraries, Node.js, `psql`, Playwright 1.64.0 and its Chromium. Compose does not start it as a service; the profile `sandbox` exists so that Deploy pulls it before Tank starts. The browser is installed before the analysis libraries, so a change of these keeps the browser layer. A change of the worker repeats only the copy and the font cache. The ignore file of the image limits its context to the files of the browser worker.
 
 ## Cache and verification
 
