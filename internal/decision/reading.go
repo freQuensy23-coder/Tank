@@ -164,9 +164,12 @@ func (r *reading) readPositioning() error {
 		below = below || venue["funding_vs_normal"] == "BELOW"
 	}
 	sync := record.Map(positioning, "synchronized")
-	growing, err := doc.Positive(sync["oi_native_chg_pct"])
-	if err != nil {
-		return err
+	growing := false
+	if doc.Is(sync["native_beyond"], true) {
+		var err error
+		if growing, err = doc.Positive(sync["oi_native_chg_pct"]); err != nil {
+			return err
+		}
 	}
 	versus, ok := sync["native_oi_vs_normal"]
 	if !ok {
@@ -174,7 +177,7 @@ func (r *reading) readPositioning() error {
 			versus = positioning["native_oi_vs_normal"]
 		}
 	}
-	interestAbove := doc.Is(sync["native_beyond"], true) && growing || versus == "ABOVE" ||
+	interestAbove := growing || versus == "ABOVE" ||
 		doc.Is(sync["oi_native_up_beyond_normal"], true)
 	r.crowded = above && interestAbove
 	r.squeezed = below && interestAbove

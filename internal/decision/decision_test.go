@@ -95,7 +95,7 @@ func TestUnreadableNumbersAreRefused(t *testing.T) {
 		},
 		"entry": func(in contracts.DecisionInput) { record.Map(in.MarketTruth, "relative")["entry_ref_price"] = "x" },
 		"interest": func(in contracts.DecisionInput) {
-			in.MarketTruth["derivatives"] = record.Record{"synchronized": record.Record{"oi_native_chg_pct": "x"}}
+			in.MarketTruth["derivatives"] = record.Record{"synchronized": record.Record{"native_beyond": true, "oi_native_chg_pct": "x"}}
 		},
 		"return": func(in contracts.DecisionInput) {
 			in.Assessment["class"] = "STRUCTURAL_SHOCK"

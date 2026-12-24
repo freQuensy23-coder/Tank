@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 
 import pytest
-from cases_decision_cards_inputs import card_input, decision_input, gate_input, strong_input
+from cases_decision_cards_inputs import card_input, card_inputs, decision_input, gate_input, strong_input
 
 from tank import telegram_inbox, telegram_rich
 from tank.analysis import cards
@@ -307,7 +307,52 @@ def card_cases():
         yield GATES, f"immediate-{n}", cards.publication_immediate, immediate
     for n in range(900):
         yield CARDS, f"random-{n}", compose, card_input(rng)
+    yield from directed_cases()
     yield from rich_cases()
+
+
+def directed_cases():
+    links = (
+        "://x.y",
+        "1a://x.y",
+        "é://x.y",
+        "a+b-c.D://X.Y",
+        "https://A%41B.C/",
+        "//Fe80%25Eth0/",
+        "https://[Fe80::1%25Eth0]:8/",
+        "https://Example.org\\A?b",
+    )
+    for n, link in enumerate(links):
+        event, assessment, beneficiary, decision, truth = card_inputs()
+        event["claims"][0]["evidence"] = [{"url": link}]
+        yield (
+            CARDS,
+            f"link-{n}",
+            compose,
+            {
+                "event": event,
+                "assessment": assessment,
+                "beneficiaries": [beneficiary],
+                "decisions": [decision],
+                "market_truths": [truth],
+            },
+        )
+    for n, sync in enumerate(
+        ({}, {"native_beyond": False}, {"native_beyond": True, "oi_native_chg_pct": 0.1})
+    ):
+        yield (
+            DECISIONS,
+            f"interest-{n}",
+            evaluate,
+            {
+                "event": {"event_id": "e1"},
+                "assessment": {},
+                "beneficiary": {},
+                "market_truth": {
+                    "derivatives": {"synchronized": {"oi_native_chg_pct": "not measured", **sync}},
+                },
+            },
+        )
 
 
 def rich_cases():

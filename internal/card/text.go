@@ -268,10 +268,23 @@ func mainUnknown(s section) string {
 	return "n/a (limiting input not recorded)"
 }
 
+func isScheme(name string) bool {
+	for i, c := range []byte(name) {
+		letter := c|0x20 >= 'a' && c|0x20 <= 'z'
+		if !letter && (i == 0 || (c < '0' || c > '9') && !strings.ContainsRune("+-.", rune(c))) {
+			return false
+		}
+	}
+	return name != ""
+}
+
 func hostname(url string) string {
 	url = strings.NewReplacer("\t", "", "\r", "", "\n", "").Replace(strings.TrimLeftFunc(url, func(r rune) bool { return r <= ' ' }))
-	scheme, rest, found := strings.Cut(url, "//")
-	if name := strings.TrimSuffix(scheme, ":"); !found || scheme != "" && (name == scheme || strings.ContainsAny(name, "/?#:")) {
+	if name, rest, found := strings.Cut(url, ":"); found && isScheme(name) {
+		url = rest
+	}
+	rest, found := strings.CutPrefix(url, "//")
+	if !found {
 		return ""
 	}
 	if end := strings.IndexAny(rest, "/?#"); end >= 0 {
@@ -283,5 +296,9 @@ func hostname(url string) string {
 	} else {
 		rest, _, _ = strings.Cut(rest, ":")
 	}
-	return pytext.Lower(rest)
+	name, zone, zoned := strings.Cut(rest, "%")
+	if zoned {
+		zone = "%" + zone
+	}
+	return pytext.Lower(name) + zone
 }
