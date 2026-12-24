@@ -2,14 +2,11 @@ package rest
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"strconv"
-	"strings"
-	"time"
 
+	"github.com/freQuensy23-coder/Tank/capture/internal/books"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
-	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
@@ -31,10 +28,13 @@ func (a *Adapter) DepthSnapshot(ctx context.Context) (map[string]any, error) {
 	return object(body, "depth snapshot")
 }
 
-func (a *Adapter) IndependentBook(ctx context.Context, stream map[string]any, now func() time.Time) (map[string]any, error) {
-	if now == nil {
-		now = a.now
-	}
+var ErrNoSecondPath error = &pyval.SemanticError{Msg: "NO_LISTED_SECOND_PATH"}
+
+const precise = pydec.Precise
+
+var tenThousand = pydec.FromInt(10000)
+
+func (a *Adapter) restBook(ctx context.Context) (map[string]any, error) {
 	var body any
 	var err error
 	switch a.key {
@@ -43,94 +43,79 @@ func (a *Adapter) IndependentBook(ctx context.Context, stream map[string]any, no
 	case "coinbase.spot":
 		body, err = a.Client.Do(ctx, "GET", Coinbase+"/products/"+a.Inst.Symbol+"/book", map[string]string{"level": "2"}, nil, 2)
 	default:
-		return map[string]any{"second_path_confirmed": false, "second_path_reason": "NO_LISTED_SECOND_PATH"}, nil
+		return nil, ErrNoSecondPath
 	}
 	if err != nil {
 		return nil, err
 	}
-	raw, err := object(body, "REST book")
-	if err != nil {
-		return nil, err
+	return object(body, "REST book")
+}
+
+func bestPrice(book map[string]any, side string) (any, error) {
+	levels, err := list(book[side], "book "+side)
+	if err != nil || len(levels) == 0 {
+		return nil, fmt.Errorf("IndexError: list index out of range")
 	}
-	top := func(side string) (any, error) {
-		levels, err := list(raw[side], "book "+side)
-		if err != nil || len(levels) == 0 {
-			return nil, fmt.Errorf("IndexError: list index out of range")
-		}
-		level, err := list(levels[0], "book level")
-		if err != nil || len(level) == 0 {
-			return nil, fmt.Errorf("IndexError: list index out of range")
-		}
-		return level[0], nil
+	level, err := list(levels[0], "book level")
+	if err != nil || len(level) == 0 {
+		return nil, fmt.Errorf("IndexError: list index out of range")
 	}
-	bidRaw, err := top("bids")
+	return level[0], nil
+}
+
+func bestPrices(book map[string]any) (bid, ask pydec.Dec, err error) {
+	bidRaw, err := bestPrice(book, "bids")
 	if err != nil {
-		return nil, err
+		return bid, ask, err
 	}
-	askRaw, err := top("asks")
+	askRaw, err := bestPrice(book, "asks")
 	if err != nil {
-		return nil, err
+		return bid, ask, err
 	}
-	ts := pytime.ISO(now())
-	bid, err := pyval.Decimal(bidRaw)
-	if err != nil {
-		return nil, err
+	if bid, err = pyval.Decimal(bidRaw); err != nil {
+		return bid, ask, err
 	}
-	ask, err := pyval.Decimal(askRaw)
-	if err != nil {
-		return nil, err
+	if ask, err = pyval.Decimal(askRaw); err != nil {
+		return bid, ask, err
 	}
 	if bid.Sign() <= 0 || ask.Cmp(bid) <= 0 {
-		return nil, pyval.Semantic("independent REST book is empty or crossed")
+		return bid, ask, pyval.Semantic("independent REST book is empty or crossed")
 	}
-	const prec = pydec.Precise
-	mid := pydec.MustDiv(pydec.Add(bid, ask, prec), pydec.FromInt(2), prec)
-	spread := pydec.Mul(pydec.MustDiv(pydec.Sub(ask, bid, prec), mid, prec), pydec.FromInt(10000), prec)
-	streamMid, err := pyval.Decimal(stream["mid"])
+	return bid, ask, nil
+}
+
+func (a *Adapter) IndependentBook(ctx context.Context, stream marketdata.Book) (books.SecondPath, error) {
+	raw, err := a.restBook(ctx)
 	if err != nil {
-		return nil, err
+		return books.SecondPath{}, err
 	}
-	ratio, err := pydec.Div(mid, streamMid, prec)
+	at := pytime.ISO(a.now())
+	bid, ask, err := bestPrices(raw)
 	if err != nil {
-		return nil, fmt.Errorf("decimal.DivisionByZero: stream mid is zero")
+		return books.SecondPath{}, err
 	}
-	divergence := pydec.Mul(pydec.Sub(ratio, pydec.FromInt(1), prec).Abs(prec), pydec.FromInt(10000), prec)
-	tickBPS := pydec.Zero
-	if tick := a.Inst.TickSize; pyval.Truthy(tick) {
-		d, err := pyval.Decimal(tick)
+	mid := pydec.MustDiv(pydec.Add(bid, ask, precise), pydec.FromInt(2), precise)
+	spread := pydec.Mul(pydec.MustDiv(pydec.Sub(ask, bid, precise), mid, precise), tenThousand, precise)
+	ratio, err := pydec.Div(mid, stream.Mid, precise)
+	if err != nil {
+		return books.SecondPath{}, fmt.Errorf("decimal.DivisionByZero: stream mid is zero")
+	}
+	divergence := pydec.Mul(pydec.Sub(ratio, pydec.FromInt(1), precise).Abs(precise), tenThousand, precise)
+	ticks := pydec.Zero
+	if pyval.Truthy(a.Inst.TickSize) {
+		tick, err := pyval.Decimal(a.Inst.TickSize)
 		if err != nil {
-			return nil, err
+			return books.SecondPath{}, err
 		}
-		tickBPS = pydec.Mul(pydec.MustDiv(d, mid, prec), pydec.FromInt(10000), prec)
+		ticks = pydec.Mul(pydec.MustDiv(tick, mid, precise), tenThousand, precise)
 	}
-	streamSpread, err := pyval.Decimal(stream["spread_bps"])
-	if err != nil {
-		return nil, err
-	}
-	tolerance := pydec.Max(pydec.Max(spread, streamSpread), pydec.Mul(pydec.FromInt(2), tickBPS, prec))
-	confirmed := divergence.Cmp(tolerance) <= 0
-	var reason any
-	if !confirmed {
-		reason = "REST_STREAM_DISAGREEMENT"
-	}
-	return map[string]any{
-		"second_path_confirmed": confirmed,
-		"independent_rest": map[string]any{
-			"best_bid":             bid.String(),
-			"best_ask":             ask.String(),
-			"mid":                  mid.String(),
-			"spread_bps":           spread.String(),
-			"ts":                   ts,
-			"ts_prec":              pytime.CollectionOnly,
-			"received_ts":          pytime.ISO(now()),
-			"received_ts_prec":     pytime.CollectionOnly,
-			"source":               "PUBLIC_REST",
-			"price_divergence_bps": divergence.String(),
-			"tolerance_bps":        tolerance.String(),
-			"tolerance_method":     "MAX_OBSERVED_SPREAD_OR_TWO_TICKS",
-		},
-		"second_path_reason": reason,
-	}, nil
+	tolerance := pydec.Max(pydec.Max(spread, stream.SpreadBps), pydec.Mul(pydec.FromInt(2), ticks, precise))
+	return books.SecondPath{Confirmed: divergence.Cmp(tolerance) <= 0, REST: books.Independent{
+		Source: "PUBLIC_REST", TS: at, ReceivedTS: pytime.ISO(a.now()),
+		BestBid: bid.String(), BestAsk: ask.String(), Mid: mid.String(), SpreadBps: spread.String(),
+		PriceDivergenceBps: divergence.String(), ToleranceBps: tolerance.String(),
+		ToleranceMethod: "MAX_OBSERVED_SPREAD_OR_TWO_TICKS",
+	}}, nil
 }
 
 func FXRate(ctx context.Context, c *Client, quote string) (string, error) {
@@ -151,84 +136,4 @@ func FXRate(ctx context.Context, c *Client, quote string) (string, error) {
 		return "", err
 	}
 	return rate.String(), nil
-}
-
-func floatRepr(f float64) string {
-	s, err := pyjson.FloatRepr(f)
-	if err != nil {
-		return strconv.FormatFloat(f, 'g', -1, 64)
-	}
-	return s
-}
-
-func str(v any) string {
-	if f, ok := v.(float64); ok {
-		return floatRepr(f)
-	}
-	return pyval.Str(v)
-}
-
-func repr(v any) string {
-	switch x := v.(type) {
-	case nil:
-		return "None"
-	case bool:
-		if x {
-			return "True"
-		}
-		return "False"
-	case string:
-		return reprString(x)
-	case json.Number:
-		if pyval.IsInt(x) {
-			return pyval.Str(x)
-		}
-		return "Decimal(" + reprString(pyval.Str(x)) + ")"
-	case float64:
-		return floatRepr(x)
-	case []any:
-		parts := make([]string, len(x))
-		for i, item := range x {
-			parts[i] = repr(item)
-		}
-		return "[" + strings.Join(parts, ", ") + "]"
-	case map[string]any:
-		keys := sortedKeys(x)
-		parts := make([]string, len(keys))
-		for i, k := range keys {
-			parts[i] = reprString(k) + ": " + repr(x[k])
-		}
-		return "{" + strings.Join(parts, ", ") + "}"
-	}
-	return pyval.Str(v)
-}
-
-func reprString(s string) string {
-	quote := byte('\'')
-	if strings.ContainsRune(s, '\'') && !strings.ContainsRune(s, '"') {
-		quote = '"'
-	}
-	var b strings.Builder
-	b.WriteByte(quote)
-	for _, r := range s {
-		switch {
-		case r == '\\':
-			b.WriteString(`\\`)
-		case r == rune(quote):
-			b.WriteByte('\\')
-			b.WriteRune(r)
-		case r == '\n':
-			b.WriteString(`\n`)
-		case r == '\r':
-			b.WriteString(`\r`)
-		case r == '\t':
-			b.WriteString(`\t`)
-		case r < 0x20 || r == 0x7f:
-			fmt.Fprintf(&b, `\x%02x`, r)
-		default:
-			b.WriteRune(r)
-		}
-	}
-	b.WriteByte(quote)
-	return b.String()
 }

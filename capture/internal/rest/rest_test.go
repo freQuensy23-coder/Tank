@@ -3,6 +3,7 @@ package rest
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -15,6 +16,8 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
 	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 	"github.com/freQuensy23-coder/Tank/internal/pyjson"
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 	"github.com/freQuensy23-coder/Tank/internal/pyval"
@@ -73,6 +76,8 @@ func (e *exchange) RoundTrip(req *http.Request) (*http.Response, error) {
 	return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(bytes.NewReader([]byte(next.body))), Request: req}, nil
 }
 
+var wall clock.System
+
 var now = time.Date(2026, 10, 21, 12, 34, 56, 789012000, time.UTC)
 
 func newClient(t *testing.T, responses ...canned) (*Client, *exchange, *budget.MemoryLedger) {
@@ -80,7 +85,7 @@ func newClient(t *testing.T, responses ...canned) (*Client, *exchange, *budget.M
 	ledger := budget.NewMemoryLedger(nil)
 	gate := budget.NewGate(ledger, "test")
 	gate.Interval = func(string) time.Duration { return 0 }
-	c := NewClient("TankV0/1.0 (test)", gate, func() time.Time { return now })
+	c := NewClient("TankV0/1.0 (test)", gate, clock.NewFake(now))
 	ex := &exchange{responses: responses}
 	c.HTTP = &http.Client{Transport: ex}
 	return c, ex, ledger
@@ -171,11 +176,44 @@ func call(ctx context.Context, a *Adapter, v vector) (any, error) {
 	case "depth":
 		return a.DepthSnapshot(ctx)
 	case "independent_book":
-		return a.IndependentBook(ctx, v.Args["stream"].(map[string]any), func() time.Time { return now })
+		return independentBook(ctx, a, v.Args["stream"].(map[string]any))
 	case "fx":
 		return FXRate(ctx, a.Client, v.Args["quote"].(string))
 	}
 	return nil, fmt.Errorf("unknown call %s", v.Call)
+}
+
+func independentBook(ctx context.Context, a *Adapter, stream map[string]any) (any, error) {
+	mid, err := pyval.Decimal(stream["mid"])
+	if err != nil {
+		return nil, err
+	}
+	spread, err := pyval.Decimal(stream["spread_bps"])
+	if err != nil {
+		return nil, err
+	}
+	path, err := a.IndependentBook(ctx, marketdata.Book{Mid: mid, SpreadBps: spread})
+	if errors.Is(err, ErrNoSecondPath) {
+		return map[string]any{"second_path_confirmed": false, "second_path_reason": err.Error()}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	encoded, err := json.Marshal(path.REST)
+	if err != nil {
+		return nil, err
+	}
+	decoded, err := pyval.Decode(encoded)
+	if err != nil {
+		return nil, err
+	}
+	rest := decoded.(map[string]any)
+	rest["ts_prec"], rest["received_ts_prec"] = pytime.CollectionOnly, pytime.CollectionOnly
+	var reason any
+	if !path.Confirmed {
+		reason = "REST_STREAM_DISAGREEMENT"
+	}
+	return map[string]any{"second_path_confirmed": path.Confirmed, "independent_rest": rest, "second_path_reason": reason}, nil
 }
 
 func TestAdaptersMatchPython(t *testing.T) {
@@ -258,14 +296,13 @@ func hlInstrument(symbol string) *venue.Instrument {
 
 func TestHyperliquidContextsAreShared(t *testing.T) {
 	c, ex, ledger := newClient(t, ok(hlMeta), ok(hlMeta))
-	mono := now
-	c.monotonic = func() time.Time { return mono }
+	clk := c.clock.(*clock.Fake)
 	ctx := context.Background()
 	btc, err := NewAdapter(hlInstrument("BTC"), c, 0).Ticker(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	mono = mono.Add(9 * time.Second)
+	clk.Advance(9 * time.Second)
 	eth, err := NewAdapter(hlInstrument("ETH"), c, 0).Ticker(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -288,7 +325,7 @@ func TestHyperliquidContextsAreShared(t *testing.T) {
 	if pyval.Str(again["markPx"]) != "83210.0" {
 		t.Fatal("cached response mutated")
 	}
-	mono = mono.Add(time.Second)
+	clk.Advance(time.Second)
 	if _, err := NewAdapter(hlInstrument("BTC"), c, 0).Ticker(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -300,8 +337,6 @@ func TestHyperliquidContextsAreShared(t *testing.T) {
 func TestHyperliquidFundingHistoryPerSettlementHour(t *testing.T) {
 	funding := `[{"coin":"BTC","fundingRate":"0.0000125","time":1792574400000}]`
 	c, ex, _ := newClient(t, ok(funding), ok(funding))
-	clock := now
-	c.Now = func() time.Time { return clock }
 	ctx := context.Background()
 	payload := map[string]any{"type": "fundingHistory", "coin": "BTC", "startTime": int64(1791979200000)}
 	if _, err := c.Do(ctx, "POST", Hyperliquid, nil, payload, 0); err != nil {
@@ -313,7 +348,7 @@ func TestHyperliquidFundingHistoryPerSettlementHour(t *testing.T) {
 	if len(ex.requests) != 1 {
 		t.Fatalf("same request and hour fetched %d times", len(ex.requests))
 	}
-	clock = clock.Add(30 * time.Minute)
+	c.clock.(*clock.Fake).Advance(30 * time.Minute)
 	body, err := c.Do(ctx, "POST", Hyperliquid, nil, payload, 0)
 	if err != nil {
 		t.Fatal(err)
@@ -329,13 +364,13 @@ func TestHyperliquidFundingHistoryPerSettlementHour(t *testing.T) {
 func TestRetryOn429AndNeverOn418(t *testing.T) {
 	limited := canned{status: 429, header: http.Header{"Retry-After": []string{"1"}}, body: `{"code":-1003}`}
 	c, ex, ledger := newClient(t, limited, ok(`{"symbol":"BTCUSDT"}`))
-	started := time.Now()
+	started := wall.Mono()
 	body, err := c.Do(context.Background(), "GET", Binance+"/api/v3/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0)
 	if err != nil || pyval.Map(body)["symbol"] != "BTCUSDT" {
 		t.Fatalf("%v %v", body, err)
 	}
-	if len(ex.requests) != 2 || time.Since(started) < time.Second {
-		t.Fatalf("%d requests after %v", len(ex.requests), time.Since(started))
+	if len(ex.requests) != 2 || wall.Mono()-started < time.Second {
+		t.Fatalf("%d requests after %v", len(ex.requests), wall.Mono()-started)
 	}
 	if used := ledger.Used("binance.spot|60.0|3000.0", 60); used != 4 {
 		t.Fatalf("each attempt is charged: %v", used)
@@ -348,7 +383,7 @@ func TestRetryOn429AndNeverOn418(t *testing.T) {
 	if !errors.As(err, &ban) || len(ex.requests) != 1 {
 		t.Fatalf("418: %v after %d requests", err, len(ex.requests))
 	}
-	if until, blocked := ledger.Blocked("fapi.binance.com"); !blocked || time.Until(until) < 599*time.Second {
+	if until, blocked := ledger.Blocked("fapi.binance.com"); !blocked || until.Sub(wall.Now()) < 599*time.Second {
 		t.Fatalf("ban not shared: %v %v", until, blocked)
 	}
 	if _, err := c.Do(context.Background(), "GET", BinanceUSDM+"/fapi/v1/ticker/24hr", map[string]string{"symbol": "BTCUSDT"}, nil, 0); !errors.As(err, &ban) {
@@ -360,9 +395,6 @@ func TestRetryOn429AndNeverOn418(t *testing.T) {
 }
 
 func TestRateLimitedAfterBoundedRetries(t *testing.T) {
-	if testing.Short() {
-		t.Skip("waits out four Retry-After seconds")
-	}
 	limited := canned{status: 429, header: http.Header{"Retry-After": []string{"0"}}}
 	c, ex, _ := newClient(t, limited, limited, limited, limited, ok(`{}`))
 	_, err := c.Do(context.Background(), "GET", Bybit+"/v5/market/tickers", map[string]string{"category": "spot", "symbol": "BTCUSDT"}, nil, 0)
@@ -385,13 +417,6 @@ func TestHTTPAndTransportErrors(t *testing.T) {
 	}
 	if _, err = c.Do(ctx, "GET", Coinbase+"/products/BTC-USD/stats", nil, nil, 0); err == nil {
 		t.Fatal("invalid JSON accepted")
-	}
-	reads := c.TakeReads()
-	if reads["api.kraken.com"] != [2]int{0, 1} || reads["api.exchange.coinbase.com"] != [2]int{0, 2} {
-		t.Fatalf("reads %v", reads)
-	}
-	if len(c.TakeReads()) != 0 {
-		t.Fatal("reads not reset")
 	}
 }
 

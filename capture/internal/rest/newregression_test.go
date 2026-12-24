@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/budget"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/pyval"
 )
 
@@ -39,7 +40,7 @@ func TestBlockedWeightedRequestsLeaveHostSlotsForBaseline(t *testing.T) {
 	waiting := make(chan float64, budget.HostInFlight)
 	gate := budget.NewGate(observedWaitingLedger{ledger, waiting}, "test")
 	gate.Interval = func(string) time.Duration { return 0 }
-	client := NewClient("TankV0/test", gate, func() time.Time { return now })
+	client := NewClient("TankV0/test", gate, clock.NewFake(now))
 	exchange := &exchange{responses: []canned{ok("[]")}}
 	client.HTTP = &http.Client{Transport: exchange}
 
@@ -92,9 +93,6 @@ func TestFundingHistoryCacheSeparatesRangesWithinSettlementHour(t *testing.T) {
 	fundingA := `[{"coin":"BTC","fundingRate":"0.0000125","time":1792574400000}]`
 	fundingB := `[{"coin":"BTC","fundingRate":"0.000025","time":1792574400000}]`
 	client, exchange, _ := newClient(t, ok(fundingA), ok(fundingB))
-	clock := now
-	client.Now = func() time.Time { return clock }
-	client.monotonic = func() time.Time { return clock }
 	ctx := context.Background()
 	first := map[string]any{"type": "fundingHistory", "coin": "BTC", "startTime": int64(0)}
 	valueA, err := client.Do(ctx, "POST", Hyperliquid, nil, first, 0)
@@ -102,7 +100,7 @@ func TestFundingHistoryCacheSeparatesRangesWithinSettlementHour(t *testing.T) {
 		t.Fatal(err)
 	}
 	observedA := pyval.Map(pyval.List(valueA)[0])["_capture_observed_at"]
-	clock = clock.Add(15 * time.Minute)
+	client.clock.(*clock.Fake).Advance(15 * time.Minute)
 	cachedA, err := client.Do(ctx, "POST", Hyperliquid, nil, first, 0)
 	if err != nil || len(exchange.requests) != 1 || pyval.Map(pyval.List(cachedA)[0])["_capture_observed_at"] != observedA {
 		t.Fatalf("same-range cache changed its observation: %v %v", cachedA, err)
