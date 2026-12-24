@@ -10,8 +10,8 @@
       "sha256": "24cd8d815971bf42ac1c9a6f65a5431c1e7743dbe81250318f0d89d5762ff881"
     },
     "suite.jsonl.gz": {
-      "cases": 149,
-      "sha256": "91d5fb7a50bbe8cb32734d164fdbe7b941b283ee42de21a3c1c2ca07cf25cf2d"
+      "cases": 132,
+      "sha256": "23d5cfe1361cab9562a85e437af601520d769650cc18988a95b85cb7c1792572"
     },
     "worlds.jsonl.gz": {
       "cases": 39,

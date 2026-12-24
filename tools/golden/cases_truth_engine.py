@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DOCUMENTS = "internal/truth/testdata/golden/{}.jsonl.gz"
 CONDITIONS = "internal/truth/condition/testdata/golden/{}.jsonl.gz"
 MOVES = (*truth.RISK_ORDER, "PASSIVE_SPOT_ABSORPTION", "UNKNOWN")
+IDENTIFIER = re.compile(r"\b01[0-9A-HJKMNP-TV-Z]{24}\b")
+MEASURED_WAIT = re.compile(r'("bounded_wait_s": )(0\.0\d+)')
 SHAPE = "Literal TDD §2 bare fields retained"
 
 
@@ -64,6 +67,12 @@ FUNCTIONS = {"market_truth": market_truth, "condition_values": condition_values}
 MISSING = (*UNRECORDED, "test_telegram_followups.py")
 
 
+def settled(line):
+    names = {}
+    line = IDENTIFIER.sub(lambda found: names.setdefault(found[0], f"{len(names) + 1:026d}"), line)
+    return MEASURED_WAIT.sub(lambda found: found[1] + str(round(float(found[2]), 1)), line)
+
+
 def captured():
     with tempfile.TemporaryDirectory() as directory:
         target = Path(directory) / "capture.jsonl"
@@ -92,7 +101,7 @@ def captured():
             raise RuntimeError(found.stdout[-3000:] + found.stderr[-2000:])
         seen = {}
         for line in target.read_text().splitlines():
-            entry = json.loads(line)
+            entry = json.loads(settled(line))
             seen.setdefault(json.dumps(entry["call"], sort_keys=True), entry)
         return list(seen.values())
 
