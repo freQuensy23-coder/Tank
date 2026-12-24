@@ -2003,12 +2003,17 @@ def test_complete_liquidation_total_requires_whole_window_capture_not_recent_con
 
 
 def test_native_sums_preserve_large_and_tiny_quantities_without_float_roundtrip():
-    from tank.analysis.truth import _sum
+    from tank.analysis.truth import _composite
 
-    value = _sum([{"qty": "1E150"}, {"qty": "1E-40"}], "qty")
+    def volume(*quantities):
+        return _composite(
+            [{"venue": "v", "volume_native": qty, "cvd": "0", "sum_sq_qty": "0"} for qty in quantities]
+        )["volume"]
+
+    value = volume("1E150", "1E-40")
     assert isinstance(value, Decimal)
     assert format(value, "f") == "1" + "0" * 150 + "." + "0" * 39 + "1"
-    assert _sum([{"qty": "0.0000000000000000000000000000000000000001"}] * 3, "qty") == Decimal("3E-40")
+    assert volume(*["0.0000000000000000000000000000000000000001"] * 3) == Decimal("3E-40")
 
 
 def test_decimal_significance_does_not_round_a_subthreshold_flow_into_buy():

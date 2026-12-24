@@ -3,9 +3,9 @@
 Every recorded fixture runs through `capture-parity` (capture/cmd/capture-parity):
 capture/testdata/frames/*.jsonl.gz (real public WebSocket frames) and
 capture/testdata/rest/*.json.gz (REST poll cycles, as `capture-parity rest FIXTURE`). The
-full output must equal the golden the Python reference produced before it was removed
-(scripts/capture/goldens, scripts/capture/gen_goldens.py): normalized trades, typed rows,
-flow bars, semantic fingerprints, stream watermarks and errors.
+full output must equal the frozen golden the Python reference produced before it was removed
+(scripts/capture/goldens, see capture/README.md): normalized trades, typed rows, flow bars,
+semantic fingerprints, stream watermarks and errors.
 
   --go BINARY   run the Go ports and diff their full outputs against the goldens
   --check       the goldens still hash to the committed capture/testdata/parity digests

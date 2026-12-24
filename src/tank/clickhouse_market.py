@@ -290,7 +290,7 @@ def _table(collection):
     return f"{collection} FINAL"
 
 
-async def _select(ch, collection, q, order, tail="", selected="*"):
+async def _select(ch, collection, q, order, tail=""):
     day = MARKET_TABLES[collection]
     keys = await ch.rows(
         f"SELECT storage_key, instrument_id, `{day}` AS _day FROM {_table(collection)} "
@@ -306,7 +306,7 @@ async def _select(ch, collection, q, order, tail="", selected="*"):
     k.where(f"`{day}` <= {k.param(max(days), DT)}")
     k.where(f"storage_key IN {k.param([r['storage_key'] for r in keys], 'Array(String)')}")
     return await ch.rows(
-        f"SELECT {selected} FROM {_table(collection)} WHERE {k.predicate()} ORDER BY {order}", k.params
+        f"SELECT * FROM {_table(collection)} WHERE {k.predicate()} ORDER BY {order}", k.params
     )
 
 
@@ -464,93 +464,6 @@ async def latest_market_records(
     return await _decode(collection, rows)
 
 
-async def market_dependency_head(
-    ch, collection, semantic_field, cutoff, *, start, filters, instrument_ids, assembled_at, wanted
-):
-    q = Query()
-    _filters(q, collection, filters)
-    q.where("recorded_at IS NOT NULL")
-    q.where(f"`{semantic_field}` <= {q.param(cutoff, DT)}")
-    if start is not None:
-        q.where(f"`{semantic_field}` >= {q.param(start, DT)}")
-    if assembled_at is not None:
-        q.where(f"recorded_at <= {q.param(assembled_at, DT)}")
-    if instrument_ids is not None:
-        _ids(q, instrument_ids)
-    picks = {
-        "availability": "argMax",
-        "semantic_latest": "argMax",
-        "semantic_earliest": "argMin",
-    }
-    row = f"tuple(storage_key, recorded_at, semantic_fingerprint, `{semantic_field}`)"
-    heads = ", ".join(
-        f"{picks[order]}({row}, tuple({'recorded_at' if order == 'availability' else f'`{semantic_field}`'}, "
-        f"storage_key)) AS `{order}`"
-        for order in wanted
-    )
-    rows = await ch.rows(
-        f"SELECT count() AS n, {heads} FROM {_table(collection)} WHERE {q.predicate()}", q.params
-    )
-    if not wanted or not rows or not int(rows[0]["n"]):
-        return {}
-    found = {}
-    for order in wanted:
-        key, recorded, fingerprint, semantic = rows[0][order]
-        found[order] = {
-            "storage_key": key,
-            "recorded_at": iso(parse_time(recorded)),
-            "semantic_fingerprint": fingerprint,
-            semantic_field: iso(parse_time(semantic)),
-        }
-    return found
-
-
-async def projection_page(
-    ch, collection, selected, time_field, *, start, end, filters, instrument_ids, assembled_at, after, limit
-):
-    q = Query()
-    _filters(q, collection, filters)
-    q.where(f"`{time_field}` IS NOT NULL")
-    if start is not None:
-        q.where(f"`{time_field}` >= {q.param(start, DT)}")
-    if end is not None:
-        q.where(f"`{time_field}` < {q.param(end, DT)}")
-    if assembled_at is not None:
-        q.where(f"(recorded_at IS NULL OR recorded_at <= {q.param(assembled_at, DT)})")
-    if instrument_ids is not None:
-        _ids(q, instrument_ids)
-    if after is not None:
-        _after(q, (f"`{time_field}`", after[0], DT), ("storage_key", str(after[1]), "String"))
-    expressions = ", ".join(f"`{field}` AS `{requested}`" for requested, field in selected.items())
-    rows = await ch.rows(
-        f"SELECT {expressions}, `{time_field}` AS _cursor_time, storage_key AS _cursor_key "
-        f"FROM {_table(collection)} WHERE {q.predicate()} ORDER BY `{time_field}`, storage_key LIMIT {int(limit)}",
-        q.params,
-    )
-    columns = MARKET_COLUMNS[collection]
-
-    def convert():
-        page = []
-        for row in rows:
-            result = {}
-            for requested, field in selected.items():
-                value = row[requested]
-                kind = columns.get(field)
-                if value is not None and kind == "timestamptz":
-                    value = iso(parse_time(value))
-                elif value is not None and kind == "jsonb":
-                    value = json.loads(value)
-                elif value is not None and kind == "numeric":
-                    value = str(Decimal(value))
-                elif kind == "text[]":
-                    value = list(value) or None
-                result[requested] = value
-            page.append((parse_time(row["_cursor_time"]), row["_cursor_key"], result))
-        return page
-
-    return await asyncio.to_thread(convert) if len(rows) > 1000 else convert()
-
-
 CLOSE_OK = "isFinite(toFloat64OrNull(c)) AND toFloat64OrNull(c) > 0"
 
 
@@ -568,19 +481,6 @@ async def market_series_counts(ch, instrument_ids, start, cutoff, assembled_at):
         q.params,
     )
     return {row["instrument_id"]: int(row["n"]) for row in rows}
-
-
-async def latest_market_trades(ch, instrument_ids, start):
-    q = Query()
-    _ids(q, instrument_ids)
-    q.where(f"minute_start >= {q.param(start, DT)}")
-    q.where("last_trade IS NOT NULL")
-    rows = await ch.rows(
-        f"SELECT instrument_id, last_trade FROM {_table('mkt.flow_bars_1m')} WHERE {q.predicate()} "
-        "ORDER BY instrument_id, minute_start DESC LIMIT 1 BY instrument_id",
-        q.params,
-    )
-    return [{"instrument_id": r["instrument_id"], "last_trade": json.loads(r["last_trade"])} for r in rows]
 
 
 async def market_series_day_counts(ch, instrument_ids, start, end, assembled_at):
@@ -618,67 +518,6 @@ async def market_kline_days_recorded_since(ch, since, end):
         q.params,
     )
     return {(r["instrument_id"], _day(r["day"])) for r in rows}
-
-
-async def market_rows_recorded_since(ch, collection, time_field, instrument_ids, since, start, end, filters):
-    q = Query()
-    _ids(q, instrument_ids)
-    q.where(f"recorded_at >= {q.param(since, DT)}")
-    q.where(f"`{time_field}` >= {q.param(start, DT)}")
-    q.where(f"`{time_field}` < {q.param(end, DT)}")
-    _filters(q, collection, filters)
-    rows = await _select(ch, collection, q, f"instrument_id, `{time_field}`, storage_key")
-    records = await _decode(collection, rows)
-    return [(row["instrument_id"], rec, row["storage_key"]) for row, rec in zip(rows, records, strict=True)]
-
-
-async def sampled_market_history(
-    ch, collection, time_field, group_fields, instrument_ids, start, end, bucket_s
-):
-    q = Query()
-    _ids(q, instrument_ids)
-    q.where(f"`{time_field}` >= {q.param(start, DT)}")
-    q.where(f"`{time_field}` < {q.param(end, DT)}")
-    groups = ", ".join(["instrument_id", *(f"`{g}`" for g in group_fields)])
-    bucket = f"intDiv(toUnixTimestamp(`{time_field}`), {int(bucket_s)})"
-    rows = await _select(
-        ch,
-        collection,
-        q,
-        f"{groups}, {bucket}, `{time_field}` DESC, storage_key DESC",
-        f"LIMIT 1 BY {groups}, {bucket}",
-    )
-    records = await _decode(collection, rows)
-    return sorted(records, key=lambda r: r[time_field])
-
-
-async def range_by_instrument_page(
-    ch, collection, time_field, instrument_ids, start, end, filters, after, limit, levels
-):
-    q = Query()
-    q.where(f"`{time_field}` IS NOT NULL")
-    _ids(q, instrument_ids)
-    if start is not None:
-        q.where(f"`{time_field}` >= {q.param(parse_time(start), DT)}")
-    if end is not None:
-        q.where(f"`{time_field}` < {q.param(parse_time(end), DT)}")
-    _filters(q, collection, filters)
-    if after is not None:
-        _after(
-            q,
-            ("instrument_id", after[0], "String"),
-            (f"`{time_field}`", after[1], DT),
-            ("storage_key", after[2], "String"),
-        )
-    selected = "*" if levels else "* EXCEPT (bids, asks)" if collection == "mkt.book_summaries" else "*"
-    rows = await _select(
-        ch, collection, q, f"instrument_id, `{time_field}`, storage_key", f"LIMIT {int(limit)}", selected
-    )
-    records = await _decode(collection, rows)
-    return [
-        (row["instrument_id"], rec, row["storage_key"], parse_time(row[time_field]))
-        for row, rec in zip(rows, records, strict=True)
-    ]
 
 
 def retention_ttls(*, base_days, trades_days, book_hours):
@@ -927,7 +766,7 @@ async def put_batch(ch, collection, records, keys=None):
     merge into the stored row, and an unchanged fingerprint is not written again."""
     from tank.market_storage import _prepare_records, _unproves, decode, merge_point
 
-    unique = _prepare_records(collection, records, keys, MARKET_COLUMNS[collection], False)
+    unique = _prepare_records(collection, records, keys)
     if not unique:
         return []
     identity = MARKET_IDENTITIES[collection]

@@ -8,7 +8,6 @@ import httpx
 import pytest
 import yaml
 
-from tank.market.normalize import kline
 from tank.market.service import MarketService
 from tank.util import iso, parse_time
 
@@ -29,11 +28,19 @@ async def test_full_registry_baskets_and_optional_sector_peer_prices_reach_norma
         if i["token_id"] == "uniswap:UNI" and i["venue"] == "binance" and i["market_type"] == "SPOT"
     )
     stamp = cutoff - timedelta(minutes=1)
-    row = kline(
-        peer,
-        [iso(stamp), "1", "1", "1", "1", "2", iso(cutoff - timedelta(milliseconds=1)), "2", 1, "1", "1"],
-        now=iso(cutoff),
-    )
+    row = {
+        "instrument_id": peer["instrument_id"],
+        "token_id": peer["token_id"],
+        "open_time": iso(stamp),
+        "open_time_prec": "BUCKET(60s)",
+        "interval_s": 60,
+        **dict.fromkeys(("o", "h", "l", "c"), "1"),
+        "volume_native": "2",
+        "quote_volume": "2",
+        "complete": True,
+        "received_ts": iso(cutoff),
+        "received_ts_prec": "COLLECTION_ONLY",
+    }
     await repo.put_market_batch("mkt.klines_1m", [row], keys=["sector-peer"])
     async with httpx.AsyncClient() as http:
         service = MarketService(repo, settings, http=http)

@@ -11,7 +11,6 @@ from oi_helpers import evidence as stand_in
 from tank import clickhouse_market as chm
 from tank.analysis import truth, truth_sql
 from tank.analysis.truth import oi_evidence
-from tank.market import normalize
 from tank.util import iso, parse_time
 
 END = parse_time("2026-10-16T12:00:00Z")
@@ -696,19 +695,31 @@ async def test_retained_f11_binance_and_bybit_endpoints_make_the_composite(marke
     bybit_raw = json.loads(bybit_file.read_text())
     end = parse_time("2026-10-16T12:30:00Z")
     rows = []
-    for venue, raw in [("binance", binance_raw), ("bybit", bybit_raw)]:
-        inst = {
-            "instrument_id": venue + ":perp_linear:WLDUSDT",
-            "token_id": "world:WLD",
-            "venue": venue,
-            "market_type": "PERP_LINEAR",
-            "venue_symbol": "WLDUSDT",
-            "quote_asset": "USD",
-        }
+    bucket = {"ts_prec": "BUCKET(300s)", "ts_bucket_size_s": 300, "ts_bucket_anchor": "END"}
+    for venue, raw, metric, field, clock in [
+        ("binance", binance_raw, "binance.usdm.openInterestHist", "sumOpenInterest", bucket),
+        ("bybit", bybit_raw, "bybit.linear.open-interest", "singleOpenInterest", {"ts_prec": "EXACT"}),
+    ]:
         for r in raw:
             if parse_time(r["timestamp"]) <= end:
-                row = normalize.oi(inst, r, bucket_size_s=300)
-                rows.append(row | {"instrument_id": inst["instrument_id"], "received_ts": row["ts"]})
+                at = iso(r["timestamp"])
+                rows.append(
+                    {
+                        "instrument_id": venue + ":perp_linear:WLDUSDT",
+                        "token_id": "world:WLD",
+                        "metric_key": metric,
+                        "ts": at,
+                        **clock,
+                        "received_ts": at,
+                        "received_ts_prec": "COLLECTION_ONLY",
+                        "raw_value": r[field],
+                        "raw_unit": "BASE_QTY",
+                        "sidedness": "SINGLE_SIDED",
+                        "oi_native": r[field],
+                        "oi_usd": r.get("sumOpenInterestValue"),
+                        "synchronized_eligible": True,
+                    }
+                )
     await seed(market_clickhouse, oi=rows)
     ids = ["binance:perp_linear:WLDUSDT", "bybit:perp_linear:WLDUSDT"]
     shown = snapshot(*ids)

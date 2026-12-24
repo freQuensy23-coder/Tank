@@ -459,17 +459,24 @@ def test_scheduled_event_anchors_on_t0_only_once_t0_precedes_the_given_time():
     assert (after["type"], after["ts"]) == ("T0", "2026-10-30T06:00:00Z")
 
 
-def test_missing_oi_field_is_data_error_without_runtime_semantic_promotion():
-    from tank.market import normalize
+@pytest.mark.parametrize(
+    "venue,market_type,key",
+    [
+        ("binance", "SPOT", "binance.spot"),
+        ("binance", "PERP_LINEAR", "binance.usdm"),
+        ("bybit", "SPOT", "bybit.spot"),
+        ("bybit", "PERP_LINEAR", "bybit.linear"),
+        ("okx", "SPOT", "okx.spot"),
+        ("okx", "PERP_LINEAR", "okx.swap"),
+        ("hyperliquid", "PERP_LINEAR", "hyperliquid.perp"),
+        ("coinbase", "SPOT", "coinbase.spot"),
+        ("kraken", "SPOT", "kraken.spot"),
+    ],
+)
+def test_venue_key_names_the_metric_semantics_of_every_captured_market(venue, market_type, key):
+    from tank.market.normalize import venue_key
 
-    inst = {
-        "venue": "binance",
-        "market_type": "PERP_LINEAR",
-        "instrument_id": "binance:perp:T",
-        "token_id": "T",
-    }
-    with pytest.raises((KeyError, ValueError)):
-        normalize.oi(inst, {"unexpected_open_interest_v2": "123"})
+    assert venue_key({"venue": venue, "market_type": market_type}) == key
 
 
 @pytest.mark.asyncio
@@ -620,7 +627,6 @@ async def test_capture_changes_are_durable_bounded_and_stable(setup):
 @pytest.mark.asyncio
 async def test_cold_bybit_oi_uses_registry_without_runtime_probe(setup):
     from tank.analysis.truth import oi_candidates
-    from tank.market import normalize as norm
 
     repo, settings, inst = setup
     service = MarketService(repo, settings)
@@ -641,15 +647,8 @@ async def test_cold_bybit_oi_uses_registry_without_runtime_probe(setup):
             "aggregation_class": "oi_native_single_sided",
         }
     ]
-    end = utcnow().replace(second=0, microsecond=0)
-    start = end - timedelta(hours=4)
-    endpoints = [
-        norm.oi(inst, {"singleOpenInterest": "123.45", "timestamp": str(int(t.timestamp() * 1000))})
-        for t in (start, end)
-    ]
     definitions = service._instrument_semantics([inst])
     assert oi_candidates([inst], definitions) == [1]
-    assert all(row["ts_prec"] == "EXACT" and row["synchronized_eligible"] for row in endpoints)
     assert not hasattr(service, "self_test")
     assert not await repo.list("qa.reviews", filters={"subject": "METRIC_SEMANTICS"})
     await service.close()

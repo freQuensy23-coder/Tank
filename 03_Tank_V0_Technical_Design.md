@@ -1204,7 +1204,7 @@ Modifiers: HEADWIND → one notch down; STRESS → one notch down. Exception: ST
 
 ### 5.1 Capture tiers
 
-Both tiers run in tank-capture (02 §5.1), which writes everything below into ClickHouse `mkt`; Tank's Market Truth reads it from there. The normalization of §5.2 is implemented in tank-capture's Go port and kept identical to the Python reference `tank.market` by the parity harness.
+Both tiers run in tank-capture (02 §5.1), which writes everything below into ClickHouse `mkt`; Tank's Market Truth reads it from there. The normalization of §5.2 is implemented in tank-capture's Go port and kept identical to the frozen goldens of the retired Python reference by the parity harness.
 
 | Tier | Universe | Data (endpoints in 02 §4) | Cadence ⚙ |
 |---|---|---|---|

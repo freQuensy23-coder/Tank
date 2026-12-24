@@ -80,12 +80,6 @@ class MarketService:
         registry = settings.load_config("registry")
         self.tokens = {r["token_id"]: r for r in registry["tokens"]}
         self.sector_baskets = deepcopy(registry.get("sector_baskets", []))
-        self._sector_tokens = {
-            identity
-            for basket in self.sector_baskets
-            if basket.get("sector") != "BENCHMARK"
-            for identity in basket.get("constituents", [])
-        }
         self.instruments = {
             r["instrument_id"]: dict(r) for r in registry["instruments"] if r.get("active", True)
         }
@@ -799,14 +793,6 @@ class MarketService:
             for definition in self.semantics
             if definition["metric_key"].startswith(norm.venue_key(instrument) + ".")
         ]
-
-    def _oi_key(self, instrument, raw):
-        key = norm.venue_key(instrument)
-        return (
-            key + (".openInterestHist" if "sumOpenInterest" in raw else ".openInterest")
-            if key == "binance.usdm"
-            else key + (".ctx" if key.startswith("hyperliquid") else ".open-interest")
-        )
 
     async def _capture_metadata(self, token_id, cutoff):
         from tank.market.supply import supply_cadences

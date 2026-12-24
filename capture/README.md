@@ -106,9 +106,9 @@ host for every process for `Retry-After`; a 418 closes it and is never retried; 
 | `internal/store` | typed market writes and reads in ClickHouse with `tank.market_storage` semantics; PostgreSQL requests, gaps, streams, lock, notifications |
 | `internal/rawstore` | every print into `mkt.trades` |
 | `internal/budget` | the shared request ledger, per-host admission and venue request weights |
-| `internal/rest` | the venue REST adapters (`tank.market.adapters`) |
+| `internal/rest` | the venue REST adapters |
 | `internal/capture` | hot set, stream groups, the flow sealer, repairs, obligations, pollers, stream state |
-| `internal/stream`, `internal/pipeline`, `internal/points`, `internal/flow`, `internal/books`, `internal/normalize` | ports of `tank.market.{streams,service,flow,books,normalize}` |
+| `internal/stream`, `internal/pipeline`, `internal/points`, `internal/flow`, `internal/books`, `internal/normalize` | ports of the retired Python capture (`tank.market.{streams,service,flow,books,normalize}`) |
 | `internal/pydec`, `internal/pytime`, `internal/pyjson`, `internal/pyval`, `internal/schema` | exact Python decimal, time, JSON and typed-schema semantics |
 
 ## Tests
@@ -118,11 +118,13 @@ cd capture && go vet ./... && go test ./...
 uv run python scripts/capture/parity.py --check --go capture/bin/capture-parity
 ```
 
-The parity harness feeds the same recorded frames (`testdata/frames`) through the
-Python reference (`tank.market`) and the Go port and requires identical trades, rows,
-bars, fingerprints and watermarks. ClickHouse tests run when `CLICKHOUSE_TEST_URL` is set
-(a disposable server with the `mkt` tables), PostgreSQL tests when `TANK_TEST_DATABASE_URL`
-is set.
+The parity harness feeds the recorded frames (`testdata/frames`) and REST polls
+(`testdata/rest`) through the Go port and requires the trades, rows, bars, fingerprints and
+watermarks stored in `scripts/capture/goldens`. Those goldens and the `vectors.json` files of
+`internal/rest` and `internal/budget` are frozen outputs of the retired Python capture. Commit
+`d2b9562eec` is the last one with that code complete and the generators of these files
+runnable. ClickHouse tests run when `CLICKHOUSE_TEST_URL` is set (a disposable server with the
+`mkt` tables), PostgreSQL tests when `TANK_TEST_DATABASE_URL` is set.
 
 ## Not in tank-capture
 

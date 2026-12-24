@@ -272,14 +272,6 @@ def offline_credentials(monkeypatch, tmp_path):
         monkeypatch.setenv("DOCKER_CONFIG", str(tmp_path / "FAKE-empty-docker-config"))
 
 
-@pytest.fixture(autouse=True)
-def _fresh_quote_usd_history(monkeypatch):
-    """The stablecoin USD samples are process state; no test inherits another's."""
-    from tank.market import normalize
-
-    monkeypatch.setattr(normalize, "QUOTE_USD_HISTORY", {})
-
-
 def pytest_addoption(parser):
     parser.addoption(
         "--postgres-schema-template",

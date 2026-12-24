@@ -44,6 +44,11 @@ def captured(svc, sid, item, payload=b"<html>source evidence</html>", observed_a
 RSS = b"""<rss version="2.0"><channel><title>Official</title><item><guid>release-42</guid><title>New protocol</title><link>https://example.org/a</link><pubDate>Fri, 16 Oct 2026 12:00:00 GMT</pubDate><description>&lt;p&gt;Protocol deployment &amp;amp; vote&lt;/p&gt;</description></item></channel></rss>"""
 
 
+async def poll_due(service, source_id):
+    """One poll of the feeds that are due at the cadence the stored escalations give."""
+    return await service.poll_once(source_id, due_only=True, escalated=await service.is_escalated(source_id))
+
+
 class Repo:
     def __init__(self):
         self.rows = {}
@@ -729,19 +734,19 @@ async def test_milestone_producer_drives_source_cadence_and_cancellation(tmp_pat
         {"event_id": "cadence-event", "due_at": iso(due), "source_id": "S15", "milestone": "LAUNCH"}, {}
     )
     assert not await service.is_escalated("S15")
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 1
     clock[0] += timedelta(seconds=15)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 1
     clock[0] = due - timedelta(minutes=5)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 2 and await service.is_escalated("S15")
     clock[0] += timedelta(seconds=14)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 2
     clock[0] += timedelta(seconds=1)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 3
     rows = await repo.list("ops.source_escalations", filters={"source_id": "S15"})
     assert rows
@@ -757,7 +762,7 @@ async def test_milestone_producer_drives_source_cadence_and_cancellation(tmp_pat
         )
     assert not await service.is_escalated("S15")
     clock[0] += timedelta(seconds=15)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 3
     clock[0] = due + timedelta(hours=2)
     assert not await service.is_escalated("S15")
@@ -834,7 +839,7 @@ async def test_major_assessment_producer_activates_15s_source_reads(tmp_path, mo
         "interval_s": 600,
         "feeds": [{"kind": "rss", "url": "https://example.org/feed", "interval_s": 600}],
     }
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 1
     event = {
         "event_id": "major-cadence",
@@ -891,10 +896,10 @@ async def test_major_assessment_producer_activates_15s_source_reads(tmp_path, mo
     )
     assert result["class"] == "MAJOR" and await service.is_escalated("S15")
     clock[0] += timedelta(seconds=14)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 1
     clock[0] += timedelta(seconds=1)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 2
     clock[0] += timedelta(hours=2)
     assert not await service.is_escalated("S15")
@@ -925,13 +930,13 @@ async def test_control_ticks_do_not_overpoll_failed_normal_cadence(tmp_path, mon
         )
     )
     service = SourceService(repo, settings(tmp_path, [source]), http=http)
-    assert (await service.control_once("S15"))["status"] == "DEGRADED"
+    assert (await poll_due(service, "S15"))["status"] == "DEGRADED"
     assert len(calls) == 1
     clock[0] += timedelta(seconds=15)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 1
     clock[0] += timedelta(seconds=585)
-    await service.control_once("S15")
+    await poll_due(service, "S15")
     assert len(calls) == 2
     await http.aclose()
 
@@ -1863,7 +1868,7 @@ async def test_due_time_uses_actual_request_start_after_budget_admission(tmp_pat
                 first[0] = False
 
         svc.acquire_budget = budget
-        await svc.control_once("S30")
+        await poll_due(svc, "S30")
         state = await repo.get("ops.source_checkpoints", "S30:0")
         assert state["last_attempt_at"] == iso(calls[0])
         assert state["last_attempt_at_prec"] == "COLLECTION_ONLY"
@@ -1871,10 +1876,10 @@ async def test_due_time_uses_actual_request_start_after_budget_admission(tmp_pat
         assert row["observed_at"] == iso(calls[0])
         assert row["observed_at_prec"] == "COLLECTION_ONLY"
         clock[0] += timedelta(seconds=59)
-        await svc.control_once("S30")
+        await poll_due(svc, "S30")
         assert len(calls) == 1
         clock[0] += timedelta(seconds=1)
-        await svc.control_once("S30")
+        await poll_due(svc, "S30")
         assert len(calls) == 2
 
 

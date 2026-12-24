@@ -206,15 +206,6 @@ def _market(row):
 
 
 @precise
-def _sum(rows, key):
-    vals = [decimal(r.get(key)) for r in rows]
-    if not vals or None in vals:
-        return None
-    exact_context(*vals)
-    return sum(vals, Decimal(0))
-
-
-@precise
 def _composite(venues):
     if not venues:
         return dict(

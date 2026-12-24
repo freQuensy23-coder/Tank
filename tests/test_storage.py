@@ -294,7 +294,7 @@ async def test_indexed_range_pages_equal_timestamps_exclusive_end(repo):
     assert len(rows) == 9
     assert len({r["qty_native"] for r in rows}) == 9
     with pytest.raises(ValueError):
-        await repo.list_range("mkt.liq_obs", "no_such_field")
+        await repo.page_range("mkt.liq_obs", "no_such_field")
 
 
 @pytest.mark.integration

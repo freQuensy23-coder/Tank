@@ -89,12 +89,11 @@ func prepareCases() []prepareCase {
 }
 
 const pythonPrepare = `import json, sys
-from tank.market_schema import MARKET_COLUMNS
 from tank.market_storage import _prepare_records
 from tank.util import jsonable
 cases = json.load(sys.stdin)
 for case in cases:
-    unique = _prepare_records(case["collection"], case["records"], case["keys"], MARKET_COLUMNS[case["collection"]], False)
+    unique = _prepare_records(case["collection"], case["records"], case["keys"])
     case["expected"] = [[key, jsonable(record)] for key, record in unique.items()]
 print(json.dumps(cases, indent=1, sort_keys=True))
 `

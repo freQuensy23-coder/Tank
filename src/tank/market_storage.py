@@ -7,7 +7,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from tank.market_schema import MARKET_ALIASES, MARKET_COLUMNS, MARKET_IDENTITIES
-from tank.util import iso, jsonable, parse_time, utcnow
+from tank.util import iso, jsonable, parse_time
 
 
 def encode(collection, record):
@@ -197,7 +197,6 @@ async def put_market_batch(self, collection, records, *, keys=None):
         for at in range(0, len(records), WRITE_CHUNK):
             part = None if keys is None else keys[at : at + WRITE_CHUNK]
             changed += await chm.put_batch(ch, collection, records[at : at + WRITE_CHUNK], part)
-        _note_writes(self, collection, changed)
         return changed
     if not hasattr(self, "_conn") or len(records) <= WRITE_CHUNK:
         return await _put_market_batch(self, collection, records, keys=keys)
@@ -221,35 +220,12 @@ def _unproves(collection, old, new):
     )
 
 
-YIELD_ROWS = 1000
-
 WRITE_CHUNK = 500
 
-LEVELS = ("bids", "asks")
 
-
-def _note_writes(self, collection, rows):
-    """When rows of a scope last changed: a dependency head that saw every row recorded by
-    its assembly clock stays valid for a later clock until its scope is written again."""
-    if not rows:
-        return
-    clock = self.__dict__.setdefault("_market_write_clock", {})
-    now = utcnow()
-    clock[collection, None, None] = now
-    for row in rows:
-        for scope in ("instrument_id", "token_id"):
-            if row.get(scope) is not None:
-                clock[collection, scope, row[scope]] = now
-
-
-def _prepare_records(collection, records, keys, columns, migration_target):
+def _prepare_records(collection, records, keys):
     """Encoded, de-duplicated and fingerprinted batch records by storage key (no I/O)."""
     encoded = [encode(collection, r) for r in records]
-    if migration_target:
-        for row in encoded:
-            unsupported = [name for name, value in row.items() if name not in columns and value is not None]
-            if unsupported:
-                raise ValueError(f"Non-null fields unavailable in migration target: {unsupported}")
     if keys is None:
         keys = [":".join(str(r.get(k, "")) for k in MARKET_IDENTITIES[collection]) for r in encoded]
     keys = list(keys)
@@ -291,16 +267,15 @@ def _load_json(collection, row):
     return row
 
 
-async def _put_market_batch(self, collection, records, *, keys=None, _columns=None):
-
-    columns = MARKET_COLUMNS[collection] if _columns is None else _columns
+async def _put_market_batch(self, collection, records, *, keys=None):
     from psycopg import sql
 
+    columns = MARKET_COLUMNS[collection]
     records = list(records)
     if not records:
         return []
     if not hasattr(self, "_conn"):
-        unique = _prepare_records(collection, records, keys, columns, _columns is not None)
+        unique = _prepare_records(collection, records, keys)
         changed = []
         async with self.transaction():
             rows = self._data.setdefault(collection, {})
@@ -331,13 +306,12 @@ async def _put_market_batch(self, collection, records, *, keys=None, _columns=No
                         rows.pop(previous)
                     rows[key] = value
                     changed.append(value.copy())
-        _note_writes(self, collection, changed)
         return changed
     names = ["storage_key", *columns]
 
     def prepare():
 
-        unique = _prepare_records(collection, records, keys, columns, _columns is not None)
+        unique = _prepare_records(collection, records, keys)
         arrays = []
         for name in names:
             kind = "text" if name == "storage_key" else columns[name]
@@ -389,7 +363,6 @@ async def _put_market_batch(self, collection, records, *, keys=None, _columns=No
         await cursor.execute(query, arrays)
         rows = await cursor.fetchall()
     changed = await asyncio.to_thread(lambda: [decode(collection, _load_json(collection, r)) for r in rows])
-    _note_writes(self, collection, changed)
     return changed
 
 
@@ -523,324 +496,22 @@ async def latest_market_records(
     return [decode(collection, row) for row in rows]
 
 
-async def market_dependency_head(
-    self,
-    collection,
-    semantic_field,
-    cutoff,
-    *,
-    start=None,
-    filters=None,
-    instrument_ids=None,
-    assembled_at=None,
-    order="availability",
-    orders=None,
-):
-    """Availability or semantic-boundary head within a scope, returning metadata only.
-    With `orders`, every listed head comes from one round trip as {order: head}.
-
-    A correction to an old point participates by its actual recorded_at, not by its
-    position in semantic history. Unknown legacy availability is explicitly excluded.
-    Bounds are inclusive; an empty instrument scope never broadens into all instruments.
-    """
-    from psycopg import sql
-
-    from tank.storage import _exact_predicate
-
-    if any(o not in ("availability", "semantic_latest", "semantic_earliest") for o in orders or (order,)):
-        raise ValueError("Unsupported market dependency head order")
-    if orders is not None and not hasattr(self, "_conn"):
-        return {
-            o: await market_dependency_head(
-                self,
-                collection,
-                semantic_field,
-                cutoff,
-                start=start,
-                filters=filters,
-                instrument_ids=instrument_ids,
-                assembled_at=assembled_at,
-                order=o,
-            )
-            for o in orders
-        }
-    ascending = order == "semantic_earliest"
-    columns = MARKET_COLUMNS.get(collection)
-    semantic_field = MARKET_ALIASES.get(collection, {}).get(semantic_field, semantic_field)
-    if (
-        columns is None
-        or columns.get(semantic_field) != "timestamptz"
-        or columns.get("recorded_at") != "timestamptz"
-    ):
-        raise ValueError("Dependency heads require typed market semantic and availability timestamps")
-    if instrument_ids is not None:
-        if isinstance(instrument_ids, (str, bytes)):
-            raise ValueError("instrument_ids must contain instrument identifier strings")
-        instrument_ids = list(instrument_ids)
-        if any(not isinstance(value, str) for value in instrument_ids):
-            raise ValueError("instrument_ids must contain instrument identifier strings")
-        instrument_ids = sorted(set(instrument_ids))
-        if not instrument_ids:
-            return None if orders is None else dict.fromkeys(orders)
-        if "instrument_id" not in columns:
-            raise ValueError(f"{collection} has no typed instrument_id")
-    cutoff = parse_time(cutoff)
-    start = parse_time(start) if start is not None else None
-    assembled_at = parse_time(assembled_at) if assembled_at is not None else None
-
-    def metadata(row):
-        return {
-            "storage_key": row["storage_key"],
-            "recorded_at": iso(row["recorded_at"]),
-            "semantic_fingerprint": row.get("semantic_fingerprint"),
-            semantic_field: iso(row[semantic_field]),
-        }
-
-    if not hasattr(self, "_conn"):
-        _exact_predicate(collection, filters)
-        selected = None
-        async with self.transaction():
-            for key, row in self._data.get(collection, {}).items():
-                arrival, semantic = row.get("recorded_at"), row.get(semantic_field)
-                if arrival is None or semantic is None:
-                    continue
-                arrival, semantic = parse_time(arrival), parse_time(semantic)
-                if (
-                    semantic > cutoff
-                    or start is not None
-                    and semantic < start
-                    or assembled_at is not None
-                    and arrival > assembled_at
-                ):
-                    continue
-                if instrument_ids is not None and row.get("instrument_id") not in instrument_ids:
-                    continue
-                if any(
-                    row.get(MARKET_ALIASES.get(collection, {}).get(k, k)) != v
-                    for k, v in (filters or {}).items()
-                ):
-                    continue
-                candidate = (arrival if order == "availability" else semantic, key)
-                if selected is None or (candidate < selected[0] if ascending else candidate > selected[0]):
-                    selected = (candidate, metadata(dict(row, storage_key=key)))
-        return selected[1] if selected else None
-    from tank import clickhouse_market as chm
-
-    if (ch := chm.client(self, collection)) is not None:
-        wanted = [order] if orders is None else list(orders)
-        found = await chm.market_dependency_head(
-            ch,
-            collection,
-            semantic_field,
-            cutoff,
-            start=start,
-            filters=filters,
-            instrument_ids=instrument_ids,
-            assembled_at=assembled_at,
-            wanted=wanted,
-        )
-        return found.get(order) if orders is None else {o: found.get(o) for o in wanted}
-    clauses, args = _exact_predicate(collection, filters)
-    clauses.extend(
-        [sql.SQL("recorded_at IS NOT NULL"), sql.SQL("{} <= %s").format(sql.Identifier(semantic_field))]
-    )
-    args.append(cutoff)
-    if start is not None:
-        clauses.append(sql.SQL("{} >= %s").format(sql.Identifier(semantic_field)))
-        args.append(start)
-    if assembled_at is not None:
-        clauses.append(sql.SQL("recorded_at <= %s"))
-        args.append(assembled_at)
-    if instrument_ids is not None:
-        if len(instrument_ids) == 1:
-            clauses.append(sql.SQL("instrument_id = %s"))
-            args.append(instrument_ids[0])
-        else:
-            clauses.append(sql.SQL("instrument_id = ANY(%s::text[])"))
-            args.append(instrument_ids)
-    wanted = [order] if orders is None else list(orders)
-
-    def head(o):
-        direction = sql.SQL("ASC" if o == "semantic_earliest" else "DESC")
-        return sql.SQL(
-            "(SELECT {} AS head,storage_key,recorded_at,semantic_fingerprint,{} FROM {} WHERE {}"
-            " ORDER BY {} {},storage_key {} LIMIT 1)"
-        ).format(
-            sql.Literal(o),
-            sql.Identifier(semantic_field),
-            sql.Identifier(*collection.split(".")),
-            sql.SQL(" AND ").join(clauses),
-            sql.Identifier("recorded_at" if o == "availability" else semantic_field),
-            direction,
-            direction,
-        )
-
-    query = sql.SQL(" UNION ALL ").join(head(o) for o in wanted)
-    async with self.transaction():
-        rows = await (await self._conn().execute(query, args * len(wanted))).fetchall()
-    found = {row["head"]: metadata(row) for row in rows}
-    return found.get(order) if orders is None else {o: found.get(o) for o in wanted}
-
-
-async def iter_market_projection(
-    self,
-    collection,
-    fields,
-    time_field,
-    *,
-    start=None,
-    end=None,
-    filters=None,
-    instrument_ids=None,
-    assembled_at=None,
-    batch_size=1000,
-):
-    """Stream explicitly selected typed columns, never full market records.
-
-    Semantic bounds are [start,end). Unknown legacy availability is retained explicitly.
-    Each keyset page releases its connection before yielding any projected row.
-    """
-    from psycopg import sql
-
-    from tank.storage import _exact_predicate
-
-    columns = MARKET_COLUMNS.get(collection)
-    aliases = MARKET_ALIASES.get(collection, {})
-    time_field = aliases.get(time_field, time_field)
-    fields = list(fields)
-    if columns is None or columns.get(time_field) != "timestamptz":
-        raise ValueError("Market projection requires a typed market time field")
-    if not fields or len(fields) > 100 or len(set(fields)) != len(fields) or batch_size < 1:
-        raise ValueError("Projection requires unique fields and a positive batch size")
-    selected = {field: aliases.get(field, field) for field in fields}
-    if any(field != "storage_key" and field not in columns for field in selected.values()):
-        raise ValueError("Unknown typed market projection field")
-    if instrument_ids is not None:
-        if isinstance(instrument_ids, (str, bytes)):
-            raise ValueError("instrument_ids must contain identifier strings")
-        instrument_ids = list(instrument_ids)
-        if any(not isinstance(value, str) for value in instrument_ids):
-            raise ValueError("instrument_ids must contain identifier strings")
-        if not instrument_ids:
-            return
-        if "instrument_id" not in columns:
-            raise ValueError("Collection lacks instrument_id")
-    start = parse_time(start) if start is not None else None
-    end = parse_time(end) if end is not None else None
-    assembled_at = parse_time(assembled_at) if assembled_at is not None else None
-
-    _exact_predicate(collection, filters)
-
-    def project(row, key):
-        result = {}
-        for requested, field in selected.items():
-            value = key if field == "storage_key" else row.get(field)
-            kind = columns.get(field)
-            if value is not None and kind == "timestamptz":
-                value = iso(value)
-            elif value is not None and kind == "numeric":
-                value = str(value)
-            result[requested] = value
-        return result
-
-    after = None
-    from tank import clickhouse_market as chm
-
-    ch = chm.client(self, collection)
-    while True:
-        if ch is not None:
-            page = await chm.projection_page(
-                ch,
-                collection,
-                selected,
-                time_field,
-                start=start,
-                end=end,
-                filters=filters,
-                instrument_ids=instrument_ids,
-                assembled_at=assembled_at,
-                after=after,
-                limit=batch_size,
-            )
-        elif hasattr(self, "_conn"):
-            clauses, args = _exact_predicate(collection, filters)
-            clauses.append(sql.SQL("{} IS NOT NULL").format(sql.Identifier(time_field)))
-            for bound, operator in ((start, ">="), (end, "<")):
-                if bound is not None:
-                    clauses.append(sql.SQL("{} " + operator + " %s").format(sql.Identifier(time_field)))
-                    args.append(bound)
-            if assembled_at is not None:
-                clauses.append(sql.SQL("(recorded_at IS NULL OR recorded_at<=%s)"))
-                args.append(assembled_at)
-            if instrument_ids is not None:
-                clauses.append(sql.SQL("instrument_id=ANY(%s::text[])"))
-                args.append(instrument_ids)
-            if after is not None:
-                clauses.append(sql.SQL("({},storage_key)>(%s,%s)").format(sql.Identifier(time_field)))
-                args.extend(after)
-            expressions = sql.SQL(",").join(
-                sql.SQL("{} AS {}").format(sql.Identifier(field), sql.Identifier(requested))
-                for requested, field in selected.items()
-            )
-            query = sql.SQL(
-                "SELECT {},{} AS _cursor_time,storage_key AS _cursor_key FROM {} WHERE {} ORDER BY {},storage_key LIMIT %s"
-            ).format(
-                expressions,
-                sql.Identifier(time_field),
-                sql.Identifier(*collection.split(".")),
-                sql.SQL(" AND ").join(clauses),
-                sql.Identifier(time_field),
-            )
-            async with self.transaction():
-                raw = await (await self._conn().execute(query, [*args, batch_size])).fetchall()
-
-            def convert(raw=raw):
-                page = []
-                for row in raw:
-                    result = {}
-                    for requested, field in selected.items():
-                        value = row[requested]
-                        kind = columns.get(field)
-                        if value is not None and kind == "timestamptz":
-                            value = iso(value)
-                        elif value is not None and kind == "numeric":
-                            value = str(value)
-                        result[requested] = value
-                    page.append((row["_cursor_time"], row["_cursor_key"], result))
-                return page
-
-            page = await asyncio.to_thread(convert) if len(raw) > YIELD_ROWS else convert()
-        else:
-            page = []
-            async with self.transaction():
-                for key, row in self._data.get(collection, {}).items():
-                    at = parse_time(row[time_field]) if row.get(time_field) is not None else None
-                    arrival = parse_time(row["recorded_at"]) if row.get("recorded_at") is not None else None
-                    if (
-                        at is None
-                        or start is not None
-                        and at < start
-                        or end is not None
-                        and at >= end
-                        or assembled_at is not None
-                        and arrival is not None
-                        and arrival > assembled_at
-                    ):
-                        continue
-                    if after and (at, key) <= after:
-                        continue
-                    if instrument_ids is not None and row.get("instrument_id") not in instrument_ids:
-                        continue
-                    if any(row.get(aliases.get(k, k)) != v for k, v in (filters or {}).items()):
-                        continue
-                    page.append((at, key, project(row, key)))
-            page.sort(key=lambda value: value[:2])
-            page = page[:batch_size]
-        for _, _, row in page:
-            yield row
-        if len(page) < batch_size:
-            return
-        after = page[-1][:2]
+async def _memory_closes(repo, instrument_ids, start, end, assembled_at):
+    """(instrument, open time) of the complete finite positive 1m closes in [start, end) that a
+    repository without ClickHouse holds in memory."""
+    found = []
+    async with repo.transaction():
+        for row in repo._data.get("mkt.klines_1m", {}).values():
+            if row["instrument_id"] not in instrument_ids or row["complete"] is not True:
+                continue
+            if row["interval_s"] != 60 or row["open_time"] is None or row["c"] is None:
+                continue
+            opened, close, recorded_at = parse_time(row["open_time"]), Decimal(row["c"]), row["recorded_at"]
+            if not start <= opened < end or not close.is_finite() or close <= 0:
+                continue
+            if assembled_at is None or recorded_at is None or parse_time(recorded_at) <= assembled_at:
+                found.append((row["instrument_id"], opened))
+    return found
 
 
 async def market_series_counts(self, instrument_ids, start, cutoff, assembled_at=None):
@@ -861,45 +532,10 @@ async def market_series_counts(self, instrument_ids, start, cutoff, assembled_at
     if (ch := chm.client(self, "mkt.klines_1m")) is not None:
         counts.update(await chm.market_series_counts(ch, instrument_ids, start, cutoff, assembled_at))
         return counts
-    async for row in self.iter_market_projection(
-        "mkt.klines_1m",
-        ["instrument_id", "open_time", "c", "interval_s"],
-        "open_time",
-        start=start,
-        end=cutoff,
-        filters={"complete": True, "interval_s": 60},
-        instrument_ids=instrument_ids,
-        assembled_at=assembled_at,
-    ):
-        close = Decimal(row["c"]) if row["c"] is not None else None
-        if (
-            close is not None
-            and close.is_finite()
-            and close > 0
-            and parse_time(row["open_time"]) + timedelta(seconds=60) <= cutoff
-        ):
-            counts[row["instrument_id"]] += 1
+    for iid, opened in await _memory_closes(self, instrument_ids, start, cutoff, assembled_at):
+        if opened + timedelta(seconds=60) <= cutoff:
+            counts[iid] += 1
     return counts
-
-
-async def latest_market_trades(repo, instrument_ids, *, start):
-    """Newest flow bar holding a print, per instrument: its `last_trade` resumes capture."""
-    instrument_ids = sorted(set(instrument_ids))
-    start = parse_time(start)
-    if not instrument_ids:
-        return []
-    from tank import clickhouse_market as chm
-
-    if (ch := chm.client(repo, "mkt.flow_bars_1m")) is not None:
-        return await chm.latest_market_trades(ch, instrument_ids, start)
-    latest = {}
-    async for row in repo.iter_all("mkt.flow_bars_1m"):
-        iid = row.get("instrument_id")
-        if iid not in instrument_ids or not row.get("last_trade") or parse_time(row["minute_start"]) < start:
-            continue
-        if iid not in latest or parse_time(row["minute_start"]) > parse_time(latest[iid]["minute_start"]):
-            latest[iid] = row
-    return [{"instrument_id": iid, "last_trade": row["last_trade"]} for iid, row in sorted(latest.items())]
 
 
 async def market_series_day_counts(repo, instrument_ids, start, end, assembled_at=None):
@@ -911,25 +547,12 @@ async def market_series_day_counts(repo, instrument_ids, start, end, assembled_a
         return counts
     from tank import clickhouse_market as chm
 
+    assembled_at = parse_time(assembled_at) if assembled_at is not None else None
     if (ch := chm.client(repo, "mkt.klines_1m")) is not None:
-        return await chm.market_series_day_counts(
-            ch, instrument_ids, start, end, parse_time(assembled_at) if assembled_at is not None else None
-        )
-    async for row in repo.iter_market_projection(
-        "mkt.klines_1m",
-        ["instrument_id", "open_time", "c", "interval_s"],
-        "open_time",
-        start=start,
-        end=end,
-        filters={"complete": True, "interval_s": 60},
-        instrument_ids=instrument_ids,
-        assembled_at=assembled_at,
-    ):
-        close = Decimal(row["c"]) if row["c"] is not None else None
-        opened = parse_time(row["open_time"])
-        if close is not None and close.is_finite() and close > 0 and opened < end:
-            day = opened.replace(hour=0, minute=0, second=0, microsecond=0)
-            counts[row["instrument_id"], day] = counts.get((row["instrument_id"], day), 0) + 1
+        return await chm.market_series_day_counts(ch, instrument_ids, start, end, assembled_at)
+    for iid, opened in await _memory_closes(repo, instrument_ids, start, end, assembled_at):
+        day = opened.replace(hour=0, minute=0, second=0, microsecond=0)
+        counts[iid, day] = counts.get((iid, day), 0) + 1
     return counts
 
 
@@ -948,307 +571,3 @@ async def market_kline_days_recorded_since(repo, since, end):
         if opened < end:
             days.add((row["instrument_id"], opened.replace(hour=0, minute=0, second=0, microsecond=0)))
     return days
-
-
-def _identity_key(collection, row):
-    """A row key for stores that do not return storage keys (the in-memory test double)."""
-    from tank.market_schema import MARKET_IDENTITIES
-
-    return "|".join(str(row.get(field)) for field in MARKET_IDENTITIES[collection])
-
-
-async def market_rows_recorded_since(
-    repo, collection, time_field, instrument_ids, since, start, end, filters=None
-):
-    """Rows of the instruments in [start, end) recorded at or after `since` (rewritten or
-    late), as (instrument_id, record, key), JSON decoded in a worker thread."""
-    from psycopg import sql
-
-    instrument_ids = sorted(set(instrument_ids))
-    since, start, end = parse_time(since), parse_time(start), parse_time(end)
-    if not instrument_ids or start >= end:
-        return []
-    from tank import clickhouse_market as chm
-
-    if (ch := chm.client(repo, collection)) is not None:
-        return await chm.market_rows_recorded_since(
-            ch, collection, time_field, instrument_ids, since, start, end, filters
-        )
-    if not hasattr(repo, "_conn"):
-        found = []
-        for iid in instrument_ids:
-            async for row in repo.iter_late_arrivals(
-                collection,
-                "recorded_at",
-                time_field,
-                since=since,
-                market_end=end,
-                filters=dict(filters or {}, instrument_id=iid),
-            ):
-                if start <= parse_time(row[time_field]) < end:
-                    found.append((iid, row, _identity_key(collection, row)))
-        return found
-    from tank.storage import _exact_predicate, _read_record
-
-    clauses = [
-        sql.SQL("instrument_id = ANY(%s::text[])"),
-        sql.SQL("recorded_at >= %s"),
-        sql.SQL("{} >= %s").format(sql.Identifier(time_field)),
-        sql.SQL("{} < %s").format(sql.Identifier(time_field)),
-    ]
-    args = [instrument_ids, since, start, end]
-    if filters:
-        extra, values = _exact_predicate(collection, filters)
-        clauses.extend(extra)
-        args.extend(values)
-    query = sql.SQL("SELECT * FROM {} WHERE {} ORDER BY instrument_id, {}, storage_key").format(
-        sql.Identifier(*collection.split(".")), sql.SQL(" AND ").join(clauses), sql.Identifier(time_field)
-    )
-    async with repo.transaction():
-        cursor = _json_as_text(repo._conn().cursor())
-        await cursor.execute(query, args)
-        rows = await cursor.fetchall()
-    return await asyncio.to_thread(
-        lambda: [
-            (row["instrument_id"], _read_record(collection, _load_json(collection, row)), row["storage_key"])
-            for row in rows
-        ]
-    )
-
-
-async def sampled_market_history(
-    repo, collection, time_field, group_fields, instrument_ids, start, end, bucket_s
-):
-    """The last point per (instrument, group, bucket_s bucket) in [start, end).
-
-    Older history behind normal ranges is read at the base-tier cadence: denser hot
-    points matter only near the event, which the caller reads in full.
-    """
-    from psycopg import sql
-
-    instrument_ids = sorted(set(instrument_ids))
-    start, end = parse_time(start), parse_time(end)
-    if not instrument_ids or start >= end:
-        return []
-    from tank import clickhouse_market as chm
-
-    if (ch := chm.client(repo, collection)) is not None:
-        return await chm.sampled_market_history(
-            ch, collection, time_field, group_fields, instrument_ids, start, end, bucket_s
-        )
-    if not hasattr(repo, "_conn"):
-        latest = {}
-        for iid in instrument_ids:
-            async for row in repo.iter_range(
-                collection, time_field, start=start, end=end, filters={"instrument_id": iid}
-            ):
-                at = parse_time(row[time_field])
-                if not start <= at < end:
-                    continue
-                key = (iid, *(row.get(g) for g in group_fields), int(at.timestamp()) // bucket_s)
-                if key not in latest or at >= parse_time(latest[key][time_field]):
-                    latest[key] = row
-        return sorted(latest.values(), key=lambda r: r[time_field])
-    groups = [sql.Identifier("instrument_id"), *map(sql.Identifier, group_fields)]
-    bucket = sql.SQL("floor(extract(epoch from {}) / {})").format(
-        sql.Identifier(time_field), sql.Literal(int(bucket_s))
-    )
-    query = sql.SQL(
-        "SELECT DISTINCT ON ({groups}, {bucket}) * FROM {table} WHERE instrument_id = ANY(%s::text[]) "
-        "AND {ts} >= %s AND {ts} < %s ORDER BY {groups}, {bucket}, {ts} DESC"
-    ).format(
-        groups=sql.SQL(",").join(groups),
-        bucket=bucket,
-        table=sql.Identifier(*collection.split(".")),
-        ts=sql.Identifier(time_field),
-    )
-    args = [instrument_ids, start, end]
-    async with repo.transaction():
-        cursor = _json_as_text(repo._conn().cursor())
-        await cursor.execute(query, args)
-        rows = await cursor.fetchall()
-
-    return await asyncio.to_thread(
-        lambda: sorted(
-            (decode(collection, _load_json(collection, row)) for row in rows), key=lambda r: r[time_field]
-        )
-    )
-
-
-async def market_range_by_instrument(
-    repo,
-    collection,
-    time_field,
-    instrument_ids,
-    start,
-    end,
-    filters=None,
-    *,
-    batch_size=1000,
-    keep=None,
-    level_rows=None,
-    keys_out=None,
-):
-    """Rows of several instruments in [start, end), paged on one key for all of them.
-
-    Per instrument the rows come in the order iter_range returns them for that instrument
-    alone ((time_field, storage_key)), so callers can replace a per-instrument loop of range
-    reads (e.g. 9 collections x the instruments of a token) without changing any output.
-    Pages are keyset-paged like iter_range; `keep(instrument_id, rows)` runs after each
-    appended row so a caller can shrink older rows while they stream (book levels).
-    1k-row pages (wide rows: 500) bound the transient of one page and the loop time of its fetch.
-    `keys_out`, a dict, receives each instrument's row keys in the order of its rows.
-    """
-    from psycopg import sql
-
-    instrument_ids = sorted(set(instrument_ids))
-    out = {iid: [] for iid in instrument_ids}
-    if not instrument_ids:
-        return out
-    from tank import clickhouse_market as chm
-
-    if (ch := chm.client(repo, collection)) is not None:
-        after = None
-        while True:
-            page = await chm.range_by_instrument_page(
-                ch,
-                collection,
-                time_field,
-                instrument_ids,
-                start,
-                end,
-                filters,
-                after,
-                batch_size,
-                levels=False,
-            )
-            for n, (iid, record, key, _) in enumerate(page, 1):
-                if level_rows is not None:
-                    for name in LEVELS:
-                        record.pop(name, None)
-                out[iid].append(record)
-                if keys_out is not None:
-                    keys_out.setdefault(iid, []).append(key)
-                if keep is not None:
-                    keep(iid, out[iid])
-                if n % YIELD_ROWS == 0:
-                    await asyncio.sleep(0)
-            if len(page) < batch_size:
-                return out
-            iid, _, key, at = page[-1]
-            after = (iid, at, key)
-    if not hasattr(repo, "_conn"):
-        for iid in instrument_ids:
-            async for row in repo.iter_range(
-                collection,
-                time_field,
-                start=start,
-                end=end,
-                filters=dict(filters or {}, instrument_id=iid),
-                batch_size=batch_size,
-            ):
-                out[iid].append(row)
-                if keys_out is not None:
-                    keys_out.setdefault(iid, []).append(_identity_key(collection, row))
-                if keep is not None:
-                    keep(iid, out[iid])
-        return out
-    from tank.storage import _exact_predicate, _read_record
-
-    clauses = [
-        sql.SQL("{} IS NOT NULL").format(sql.Identifier(time_field)),
-        sql.SQL("instrument_id = ANY(%s::text[])"),
-    ]
-    args = [instrument_ids]
-    for op, bound in ((">=", start), ("<", end)):
-        if bound is not None:
-            clauses.append(sql.SQL("{} " + op + " %s").format(sql.Identifier(time_field)))
-            args.append(parse_time(bound))
-    if filters:
-        extra, values = _exact_predicate(collection, filters)
-        clauses.extend(extra)
-        args.extend(values)
-
-    selected = (
-        sql.SQL("*")
-        if level_rows is None
-        else sql.SQL(",").join(
-            map(sql.Identifier, ["storage_key", *(c for c in MARKET_COLUMNS[collection] if c not in LEVELS)])
-        )
-    )
-    keys = {iid: [] for iid in instrument_ids}
-    after = None
-    while True:
-        page_clauses, page_args = list(clauses), list(args)
-        if after is not None:
-            page_clauses.append(
-                sql.SQL("(instrument_id, {}, storage_key) > (%s, %s, %s)").format(sql.Identifier(time_field))
-            )
-            page_args.extend(after)
-        query = sql.SQL("SELECT {} FROM {} WHERE {} ORDER BY instrument_id, {}, storage_key LIMIT %s").format(
-            selected,
-            sql.Identifier(*collection.split(".")),
-            sql.SQL(" AND ").join(page_clauses),
-            sql.Identifier(time_field),
-        )
-        async with repo.transaction():
-            cursor = _json_as_text(repo._conn().cursor())
-            await cursor.execute(query, [*page_args, batch_size])
-            rows = await cursor.fetchall()
-
-        decoded = await asyncio.to_thread(
-            lambda rows=rows: [
-                (
-                    row["instrument_id"],
-                    _read_record(collection, _load_json(collection, row)),
-                    row["storage_key"],
-                )
-                for row in rows
-            ]
-        )
-        for n, (iid, record, key) in enumerate(decoded, 1):
-            out[iid].append(record)
-            if level_rows is not None:
-                keys[iid].append(key)
-            if keys_out is not None:
-                keys_out.setdefault(iid, []).append(key)
-            if keep is not None:
-                keep(iid, out[iid])
-            if n % YIELD_ROWS == 0:
-                await asyncio.sleep(0)
-        if len(rows) < batch_size:
-            break
-        last = rows[-1]
-        after = (last["instrument_id"], last[time_field], last["storage_key"])
-    if level_rows is not None:
-        query = sql.SQL(
-            "SELECT storage_key, bids, asks FROM (SELECT storage_key, bids, asks, integrity_ok,"
-            " row_number() OVER (PARTITION BY instrument_id ORDER BY {f} DESC, storage_key DESC) AS rn,"
-            " row_number() OVER (PARTITION BY instrument_id, integrity_ok IS TRUE ORDER BY {f} DESC,"
-            " storage_key DESC) AS ok_rn FROM {t} WHERE {w}) AS ranked"
-            " WHERE rn <= %s OR (integrity_ok IS TRUE AND ok_rn = 1)"
-        ).format(
-            f=sql.Identifier(time_field),
-            t=sql.Identifier(*collection.split(".")),
-            w=sql.SQL(" AND ").join(clauses),
-        )
-        async with repo.transaction():
-            cursor = _json_as_text(repo._conn().cursor())
-            await cursor.execute(query, [*args, level_rows])
-            found = await cursor.fetchall()
-        levels = await asyncio.to_thread(
-            lambda: {
-                row["storage_key"]: {
-                    name: json.loads(row[name]) if row[name] is not None else None for name in LEVELS
-                }
-                for row in found
-            }
-        )
-        for iid, records in out.items():
-            for record, key in zip(records, keys[iid], strict=True):
-                if key in levels:
-                    record.update(bids=levels[key]["bids"], asks=levels[key]["asks"])
-                else:
-                    for name in LEVELS:
-                        record.pop(name, None)
-    return out
