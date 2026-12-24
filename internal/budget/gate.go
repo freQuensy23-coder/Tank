@@ -4,6 +4,7 @@ import (
 	"container/heap"
 	"context"
 	"fmt"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -14,7 +15,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/pytime"
 )
 
-const HostInFlight = 4
+const (
+	HostInFlight = 4
+	longestBan   = 365 * 24 * time.Hour
+)
 
 func Interval(host string) time.Duration {
 	switch host {
@@ -204,8 +208,8 @@ func (g *Gate) push(host string, until time.Time) {
 
 func retryAfter(header http.Header, def float64) float64 {
 	if v := strings.TrimSpace(header.Get("Retry-After")); v != "" {
-		if f, err := strconv.ParseFloat(v, 64); err == nil {
-			return f
+		if f, err := strconv.ParseFloat(v, 64); err == nil && !math.IsNaN(f) && !math.IsInf(f, 0) {
+			return min(f, longestBan.Seconds())
 		}
 	}
 	return def
