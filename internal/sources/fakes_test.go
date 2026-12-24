@@ -8,7 +8,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/captureapi"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/httpx"
-	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
 type capture struct{ *Service }
@@ -33,20 +32,3 @@ func (capture) Repair(context.Context, string, time.Time, time.Time, time.Durati
 }
 
 func (capture) Streams(context.Context) ([]captureapi.StreamState, bool) { return nil, false }
-
-type posts struct {
-	scan  contracts.XScan
-	err   error
-	calls int
-	given map[string]string
-	asked []string
-}
-
-func (p *posts) Posts(_ context.Context, _ string, accounts []string, cursors map[string]string) (contracts.XScan, error) {
-	p.calls, p.asked, p.given = p.calls+1, accounts, cursors
-	return p.scan, p.err
-}
-
-func (*posts) Check(context.Context, bool) ([]record.Record, error) {
-	return []record.Record{{"handle": "a", "exists": true}}, nil
-}

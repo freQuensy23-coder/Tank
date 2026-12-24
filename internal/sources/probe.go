@@ -27,12 +27,16 @@ func (s *Service) probe(ctx context.Context) []record.Record {
 	for _, f := range feeds {
 		hosts[hostOf(f.url)] = &sync.Mutex{}
 	}
-	var group sync.WaitGroup
 	for i, f := range feeds {
 		results[i] = s.probed(f)
 		if f.source.id == socialSource {
 			results[i]["reason"] = "X runs through a paid Apify actor run; excluded from the HTTP smoke"
 			timeprec.CollectionClock(s.Clock.Now()).Into(results[i], "finished_at")
+		}
+	}
+	var group sync.WaitGroup
+	for i, f := range feeds {
+		if f.source.id == socialSource {
 			continue
 		}
 		group.Go(func() {
