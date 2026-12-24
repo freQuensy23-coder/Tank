@@ -1,7 +1,8 @@
 import json
 
 from cases_ops_cards_notices import notice_cases
-from cases_ops_cards_world import SCENARIOS, World
+from cases_ops_cards_scenarios import SCENARIOS
+from cases_ops_cards_world import World
 from tank import ops_cards
 
 CARDS = "internal/opscard/testdata/golden/cards.jsonl.gz"
@@ -24,7 +25,7 @@ MARKUP = (
 LINKS = (
     "https://robinhood.com/a",
     "http://example.com",
-    "HTTPS://Example.com/a?b=1&c=\"2\"#d'",
+    'HTTPS://Example.com/a?b=1&c="2"#d\'',
     "ftp://example.com/a",
     "javascript:alert(1)",
     "//example.com/a",
@@ -74,7 +75,14 @@ SUMMARIES = {
     "many": (
         "XGS",
         change(
-            {"venue": "okx", "symbol": "A", "status": "suspend", "base": "A", "quote": "USD", "market_type": "x"},
+            {
+                "venue": "okx",
+                "symbol": "A",
+                "status": "suspend",
+                "base": "A",
+                "quote": "USD",
+                "market_type": "x",
+            },
             {"symbol": "B", "status": "trading", "base": "B", "quote": None, "market_type": "spot"},
         ),
         None,
@@ -82,7 +90,11 @@ SUMMARIES = {
     "same": ("XGS", change(SPOT, {**SPOT, "tick": 1}), None),
     "empty-after": ("XGS", change(SPOT, {}), None),
     "no-venue": ("XGS", change(None, {"contract_type": "PERPETUAL"}), None),
-    "numbers": ("XGS", change({"symbol": 1, "status": 0, "base": 1.5}, {"symbol": 1.0, "status": 7, "base": True}), None),
+    "numbers": (
+        "XGS",
+        change({"symbol": 1, "status": 0, "base": 1.5}, {"symbol": 1.0, "status": 7, "base": True}),
+        None,
+    ),
     "missing-before": ("XGS", json.dumps({"after": SPOT}), None),
     "instrument-in-quoted": ("XGS", None, change(None, SPOT)),
 }
@@ -116,7 +128,9 @@ def cases():
     for number, text in enumerate(MARKUP):
         for limit in (5, 60, 400):
             yield TEXTS, f"plain-{number}-{limit}", plain, [text, limit]
-    for number, share in enumerate((0, 1, 0.5, 0.005, 0.015, 0.025, 0.125, 0.62, 0.995, 0.9949999, 1e-9, 0.285)):
+    for number, share in enumerate(
+        (0, 1, 0.5, 0.005, 0.015, 0.025, 0.125, 0.62, 0.995, 0.9949999, 1e-9, 0.285)
+    ):
         yield TEXTS, f"percent-{number}", percent, [share]
     for name, args in SUMMARIES.items():
         yield TEXTS, f"summary-{name}", summary, list(args)
@@ -125,4 +139,3 @@ def cases():
     for number, chat in enumerate(("-100123", "-1002345678901", "-100", "123", "-5", "0")):
         yield TEXTS, f"telegram-{number}", telegram_link, [chat, 42]
     yield from notice_cases()
-
