@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { RuntimeIdentity } from './runtime-identity.js';
-import { RetainedSessionLifecycle, type Fences, type Options, type Scope } from './retained-session.js';
+import { RetainedSessionLifecycle, retiredFingerprint, type Fences, type Manifest, type Options, type Scope } from './retained-session.js';
 import { RetainedBoxOperations, pinnedBoxLiteProvider, type Allocation, type BoxLiteRuntime, type PinnedBoxLiteModule } from './boxlite-provider.js';
 
 type Box = RetainedBoxOperations & { stop(): Promise<void> };
@@ -89,6 +89,9 @@ export class NodeRetainedLifecycle {
           await this.options.orphans?.enqueue({ scope, generation: fence.generation, ownerId: fence.ownerId,
             sandbox, reason: 'failed', error: new Error('retained_initial_cleanup_failed') });
         } }) });
+  }
+  async retire(scope: Omit<Scope, 'workId'>, replaceable: (manifest: Manifest) => boolean): Promise<boolean> {
+    return this.controller(scope, retiredFingerprint, { image: 'cleanup-only-no-allocation' }).retire(replaceable, new AbortController().signal);
   }
   private assertOpen(lifetime: Lifetime): void {
     if (lifetime.final) throw Error('retained_session_archiving');
