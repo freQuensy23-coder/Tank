@@ -218,9 +218,6 @@ func TestARowWithNULIsWrittenReadTakenAndMovedUnchanged(t *testing.T) {
 	view, err := agentdb.View(ctx, s, "S2")
 	must(t, err)
 	equal(t, string(view[1].Content), awkward)
-	refusals, err := agentdb.Refusals(ctx, s, "S2", 0)
-	must(t, err)
-	equal(t, string(refusals[0].Content), awkward)
 }
 
 func TestAnalysisNumberIsTheNextFreeKey(t *testing.T) {

@@ -4,7 +4,6 @@ package agentdb_test
 
 import (
 	"context"
-	"encoding/json"
 	"reflect"
 	"slices"
 	"sync"
@@ -154,48 +153,6 @@ func TestTheViewStartsWithTheNewestSummary(t *testing.T) {
 	summarize(3)
 	appendMessage(t, s, assistant("S1", now))
 	equal(t, view(), "SUMMARY7 ASSISTANT4 ASSISTANT6 ASSISTANT8")
-}
-
-func TestLastResultAndRefusals(t *testing.T) {
-	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""), openSession("S3", ""))
-	at := func(minutes int) time.Time { return now.Add(time.Duration(minutes) * time.Minute) }
-	appendMessage(t, s, result("S1", "c1", "publish_card", rows.ToolRefused, `{"reason":"one"}`, at(1)))
-	appendMessage(t, s, result("S1", "c2", "publish_card", rows.ToolOK, `{}`, at(2)))
-	appendMessage(t, s, result("S2", "c3", "publish_card", rows.ToolRefused, `{"reason":"two"}`, at(3)))
-	appendMessage(t, s, result("S1", "c4", "publish_card", rows.ToolError, `{"text":"three"}`, at(4)))
-	appendMessage(t, s, result("S1", "c5", "bash", rows.ToolError, `{}`, at(5)))
-	appendMessage(t, s, result("S3", "c6", "publish_card", rows.ToolOK, `{}`, at(6)))
-	last := func(sessions []string, tool string, statuses ...rows.ToolStatus) string {
-		t.Helper()
-		found, err := agentdb.LastResult(ctx, s, sessions, tool, statuses...)
-		must(t, err)
-		if found == nil {
-			return ""
-		}
-		return *found.CallID
-	}
-	both := []string{"S1", "S2"}
-	equal(t, last(both, "publish_card"), "c4")
-	equal(t, last(both, "publish_card", rows.ToolOK, rows.ToolRefused), "c3")
-	equal(t, last(both, "publish_card", rows.ToolOK), "c2")
-	equal(t, last([]string{"S2"}, "publish_card", rows.ToolOK), "")
-	equal(t, last(both, "nope"), "")
-	equal(t, last(nil, "publish_card"), "")
-
-	refusals, err := agentdb.Refusals(ctx, s, "S1", 1)
-	must(t, err)
-	want := []agentdb.Refusal{
-		{Tool: "publish_card", Status: rows.ToolError, Content: json.RawMessage(`{"text":"three"}`), At: at(4)},
-		{Tool: "bash", Status: rows.ToolError, Content: json.RawMessage(`{}`), At: at(5)},
-	}
-	if !reflect.DeepEqual(refusals, want) {
-		t.Fatalf("got  %+v\nwant %+v", refusals, want)
-	}
-	refusals, err = agentdb.Refusals(ctx, s, "S1", 0)
-	must(t, err)
-	equal(t, len(refusals), 3)
-	equal(t, refusals[0].Status, rows.ToolRefused)
 }
 
 func TestOnlyMessagesOfSessionsClosedLongAgoAreDeleted(t *testing.T) {

@@ -28,14 +28,6 @@ ORDER BY kind = 'SUMMARY' DESC, seq`
 	resultSQL = `SELECT ` + messageColumns + ` FROM tank.agent_messages
 WHERE session_id = @session AND call_id = @call AND kind = 'TOOL_RESULT'`
 
-	lastResultSQL = `SELECT ` + messageColumns + ` FROM tank.agent_messages
-WHERE session_id = ANY(@sessions) AND kind = 'TOOL_RESULT' AND tool = @tool
-  AND (cardinality(@statuses::text[]) = 0 OR tool_status = ANY(@statuses::text[]))
-ORDER BY created_at DESC, id DESC LIMIT 1`
-
-	refusalsSQL = `SELECT tool, tool_status AS status, content, created_at AS at FROM tank.agent_messages
-WHERE session_id = @session AND kind = 'TOOL_RESULT' AND seq > @after AND tool_status <> 'OK' ORDER BY seq`
-
 	deleteOldSQL = `DELETE FROM tank.agent_messages WHERE id IN (
   SELECT m.id FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
   WHERE s.status = 'CLOSED' AND s.closed_at < @before::timestamptz LIMIT @n)`
@@ -61,18 +53,6 @@ func View(ctx context.Context, q store.Querier, sessionID string) ([]rows.Messag
 
 func Result(ctx context.Context, q store.Querier, sessionID, callID string) (*rows.Message, error) {
 	return single[rows.Message](ctx, q, resultSQL, pgx.NamedArgs{"session": sessionID, "call": store.CleanText(callID)})
-}
-
-func LastResult(ctx context.Context, q store.Querier, sessionIDs []string, tool string, statuses ...rows.ToolStatus) (*rows.Message, error) {
-	wanted := make([]string, len(statuses))
-	for i, status := range statuses {
-		wanted[i] = string(status)
-	}
-	return single[rows.Message](ctx, q, lastResultSQL, pgx.NamedArgs{"sessions": sessionIDs, "tool": tool, "statuses": wanted})
-}
-
-func Refusals(ctx context.Context, q store.Querier, sessionID string, afterSeq int32) ([]Refusal, error) {
-	return store.Collect[Refusal](ctx, q, refusalsSQL, pgx.NamedArgs{"session": sessionID, "after": afterSeq})
 }
 
 func DeleteOld(ctx context.Context, q store.Querier, closedBefore time.Time, n int) (int64, error) {

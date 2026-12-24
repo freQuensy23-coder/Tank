@@ -2,21 +2,12 @@ package agentdb
 
 import (
 	"context"
-	"encoding/json"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
-
-type Refusal struct {
-	Tool    string
-	Status  rows.ToolStatus
-	Content json.RawMessage
-	At      time.Time
-}
 
 type MoveReason int
 

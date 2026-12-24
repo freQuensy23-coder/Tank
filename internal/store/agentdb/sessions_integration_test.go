@@ -5,7 +5,6 @@ package agentdb_test
 import (
 	"context"
 	"reflect"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -167,35 +166,6 @@ func TestCrossingSessionLocksDoNotDeadlock(t *testing.T) {
 	}
 	group.Wait()
 	equal(t, text(t, s, "SELECT string_agg(reminders_sent::text, ' ') FROM tank.agent_sessions"), "20 20")
-}
-
-func TestRunnableSessionsInOrder(t *testing.T) {
-	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	runnable := func(at time.Time, busy []string, n int) string {
-		t.Helper()
-		found, err := agentdb.Runnable(ctx, s, at, busy, n)
-		must(t, err)
-		return strings.Join(found, " ")
-	}
-	equal(t, runnable(now, nil, 5), "")
-	cut, cutEarlier, paused := openSession("cut", ""), openSession("cut-earlier", ""), openSession("paused", "")
-	cut.TurnStartedAt, cutEarlier.TurnStartedAt, paused.TurnStartedAt = &now, ptr(now.Add(-time.Minute)), ptr(now.Add(-time.Hour))
-	paused.TurnAttempts, paused.NextTurnAt = 1, ptr(now.Add(time.Minute))
-	failed, closed := openSession("failed", ""), openSession("closed", "")
-	failed.Status, failed.ClosedAt, failed.TurnStartedAt = rows.SessionFailed, &now, &now
-	closed.Status, closed.ClosedAt = rows.SessionClosed, &now
-	addSession(t, s, cut, cutEarlier, paused, failed, closed, openSession("idle", ""),
-		openSession("older", ""), openSession("newer", ""), openSession("question", ""), openSession("deferred", ""))
-	addInput(t, s, input("deferred", "item:D", 2, time.Hour), input("older", "item:A", 1, 0), input("newer", "item:B", 1, time.Hour),
-		input("newer", "item:C", 2, 0), input("question", "item:Q", 2, 0), input("question", "telegram:1", 0, 0),
-		input("failed", "telegram:2", 0, 0), input("closed", "telegram:3", 0, 0), input("cut", "telegram:4", 0, 0))
-
-	equal(t, runnable(now, nil, 20), "cut-earlier cut question older newer deferred")
-	equal(t, runnable(now, []string{}, 3), "cut-earlier cut question")
-	equal(t, runnable(now, []string{"cut", "question"}, 2), "cut-earlier older")
-	equal(t, runnable(now.Add(time.Minute), nil, 1), "paused")
-	equal(t, runnable(now, nil, 0), "")
-	equal(t, runnable(now, nil, -1), "")
 }
 
 func TestStallFacts(t *testing.T) {

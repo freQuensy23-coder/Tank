@@ -31,16 +31,6 @@ VALUES (@session, @event, @status, @reason, @opened, @last_input, @closed, @turn
   next_turn_at = @next_turn, reminders_sent = @reminders, sandbox_spec = @sandbox, model = @model, prompt_version = @prompt
 WHERE session_id = @session`
 
-	runnableSQL = `WITH waiting AS (
-  SELECT DISTINCT ON (session_id) session_id, priority, id FROM tank.agent_messages
-  WHERE seq IS NULL ORDER BY session_id, priority, id)
-SELECT s.session_id FROM tank.agent_sessions s LEFT JOIN waiting w USING (session_id)
-WHERE s.status = 'OPEN' AND (s.turn_started_at IS NOT NULL OR w.id IS NOT NULL)
-  AND (s.next_turn_at IS NULL OR s.next_turn_at <= @now::timestamptz) AND s.session_id <> ALL(@busy)
-ORDER BY s.turn_started_at IS NULL, s.turn_started_at,
-  CASE WHEN s.turn_started_at IS NULL THEN w.priority END, CASE WHEN s.turn_started_at IS NULL THEN w.id END, s.session_id
-LIMIT @n`
-
 	stallSQL = `SELECT
   (SELECT count(*) FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
     WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL) AS waiting,
@@ -96,16 +86,6 @@ func sessionArgs(s rows.Session) pgx.NamedArgs {
 		"turn_attempts": s.TurnAttempts, "next_turn": s.NextTurnAt, "reminders": s.RemindersSent, "sheets": sheets,
 		"sandbox": s.SandboxSpec, "model": s.Model, "prompt": s.PromptVersion,
 	}
-}
-
-func Runnable(ctx context.Context, q store.Querier, now time.Time, busy []string, n int) ([]string, error) {
-	if n <= 0 {
-		return nil, nil
-	}
-	if busy == nil {
-		busy = []string{}
-	}
-	return store.Collect[string](ctx, q, runnableSQL, pgx.NamedArgs{"now": now, "busy": busy, "n": n})
 }
 
 func Stall(ctx context.Context, q store.Querier, since time.Time) (StallFacts, error) {
