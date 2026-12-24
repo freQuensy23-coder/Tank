@@ -111,6 +111,38 @@ func TestLockSurvivorSeesAMergeItWaitedFor(t *testing.T) {
 	expect(t, "survivor", survivor.EventID, "EVT-1")
 }
 
+func TestLockSurvivorKeepsTheLockOrderAfterAMerge(t *testing.T) {
+	t.Parallel()
+	s := testkit.Postgres(t)
+	addEvents(t, s, "EVT-1", "EVT-2")
+	var both, survivor <-chan error
+	attempts := make(chan string, 10)
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Merge(ctx, tx, "EVT-1", "EVT-2"); err != nil {
+			return err
+		}
+		both = background(t, s, func(ctx context.Context, tx store.Tx) error {
+			attempts <- "both"
+			if _, err := eventsdb.Lock(ctx, tx, "EVT-1"); err != nil {
+				return err
+			}
+			_, err := eventsdb.Lock(ctx, tx, "EVT-2")
+			return err
+		})
+		waiting(t, s, 1)
+		survivor = background(t, s, func(ctx context.Context, tx store.Tx) error {
+			attempts <- "survivor"
+			_, err := eventsdb.LockSurvivor(ctx, tx, "EVT-2")
+			return err
+		})
+		waiting(t, s, 2)
+		return nil
+	})
+	must(t, <-both)
+	must(t, <-survivor)
+	expect(t, "transactions begun, with repeats after a deadlock", len(attempts), 2)
+}
+
 func TestCrossingMergesGiveOneMergeAndOneRefusal(t *testing.T) {
 	t.Parallel()
 	s := testkit.Postgres(t)

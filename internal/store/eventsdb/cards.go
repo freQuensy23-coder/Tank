@@ -28,9 +28,6 @@ WHERE event_id = @event_id AND version = @version`
 )
 
 func AddCard(ctx context.Context, tx store.Tx, c rows.Card) error {
-	if c.Evidence == nil {
-		c.Evidence = map[string]any{}
-	}
 	var docs documents
 	args := cleaned(pgx.NamedArgs{
 		"event_id": c.EventID, "version": c.Version, "kind": string(c.Kind), "class": string(c.Class),
@@ -46,11 +43,25 @@ func AddCard(ctx context.Context, tx store.Tx, c rows.Card) error {
 }
 
 func Card(ctx context.Context, q store.Querier, eventID string, version int32) (*rows.Card, error) {
-	return optional[rows.Card](ctx, q, getCard, pgx.NamedArgs{"event_id": eventID, "version": version})
+	card, err := optional[rows.Card](ctx, q, getCard, pgx.NamedArgs{"event_id": eventID, "version": version})
+	if card != nil {
+		dropNullLayout(card)
+	}
+	return card, err
 }
 
 func Cards(ctx context.Context, q store.Querier, eventID string) ([]rows.Card, error) {
-	return store.Collect[rows.Card](ctx, q, cardsOfEvent, pgx.NamedArgs{"event_id": eventID})
+	cards, err := store.Collect[rows.Card](ctx, q, cardsOfEvent, pgx.NamedArgs{"event_id": eventID})
+	for i := range cards {
+		dropNullLayout(&cards[i])
+	}
+	return cards, err
+}
+
+func dropNullLayout(c *rows.Card) {
+	if string(c.Body.RichMessage) == "null" {
+		c.Body.RichMessage = nil
+	}
 }
 
 func AddCardReview(ctx context.Context, tx store.Tx, eventID string, version int32, r rows.Review) error {

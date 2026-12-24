@@ -36,6 +36,11 @@ VALUES ('SES-1', 'EVT-1', 'OPEN', $1, $1, '{}', 'm', 'p')`, at)
 	if len(cards) != 2 || cards[0].Version != 1 || cards[1].Version != 2 || cards[0].Evidence == nil || len(cards[0].AnalysisIDs) != 0 {
 		t.Fatalf("%+v", cards)
 	}
+	plain, err := eventsdb.Card(ctx, s, "EVT-1", 1)
+	must(t, err)
+	if plain.Body.RichMessage != nil || cards[0].Body.RichMessage != nil {
+		t.Fatalf("a card without a layout has the layout %s", plain.Body.RichMessage)
+	}
 	absent, err := eventsdb.Card(ctx, s, "EVT-1", 3)
 	if absent != nil || err != nil {
 		t.Fatalf("%v %v", absent, err)

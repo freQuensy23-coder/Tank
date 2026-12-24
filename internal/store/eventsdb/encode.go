@@ -27,6 +27,9 @@ func (d *documents) add(v any) any {
 		}
 		return nil
 	}
+	if out.String() == "null" {
+		return nil
+	}
 	return string(store.CleanJSON(out.Bytes()))
 }
 
@@ -37,11 +40,6 @@ func encode(out *bytes.Buffer, v reflect.Value) error {
 	}
 	switch x := v.Interface().(type) {
 	case time.Time, pydec.Dec, json.Number, record.Object:
-		return dump(out, x)
-	case record.Record:
-		if x == nil {
-			x = record.Record{}
-		}
 		return dump(out, x)
 	case json.RawMessage:
 		if x == nil {

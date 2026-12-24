@@ -37,7 +37,8 @@ RETURNING ` + watchColumns
 	clearWatch = `UPDATE tank.watches SET needs_clear = false WHERE watch_id = @id AND status = 'ARMED' AND needs_clear`
 
 	consumeWatches = `UPDATE tank.watches SET consumed_at = @now::timestamptz
-WHERE watch_id = ANY(@ids::text[]) AND consumed_at IS NULL AND (status = 'FIRED' OR kind = 'MILESTONE')`
+WHERE watch_id = ANY(@ids::text[]) AND consumed_at IS NULL
+	AND status = CASE kind WHEN 'MILESTONE' THEN 'CONFIRMED' ELSE 'FIRED' END`
 
 	untoldMilestones = `SELECT ` + watchColumns + ` FROM tank.watches
 WHERE event_id = @event_id AND kind = 'MILESTONE' AND status = 'CONFIRMED' AND consumed_at IS NULL

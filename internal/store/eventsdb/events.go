@@ -2,6 +2,7 @@ package eventsdb
 
 import (
 	"context"
+	"errors"
 
 	"github.com/jackc/pgx/v5"
 
@@ -69,12 +70,16 @@ func LockSurvivor(ctx context.Context, tx store.Tx, eventID string) (rows.Event,
 		if !found {
 			return rows.Event{}, missing("evt.events", eventID)
 		}
-		locked, err := Lock(ctx, tx, id)
-		if err != nil {
-			return rows.Event{}, err
-		}
-		if event := locked[id]; event.MergedInto == nil {
-			return event, nil
+		var event rows.Event
+		err = tx.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+			locked, err := Lock(ctx, tx, id)
+			if event = locked[id]; err == nil && event.MergedInto != nil {
+				return errMergedMeanwhile
+			}
+			return err
+		})
+		if !errors.Is(err, errMergedMeanwhile) {
+			return event, err
 		}
 	}
 }

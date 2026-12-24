@@ -168,7 +168,7 @@ func addAnalyses(t *testing.T, s *store.Store, all ...rows.Analysis) {
 func card(eventID string, version int32, kind rows.CardKind, created time.Time) rows.Card {
 	return rows.Card{
 		EventID: eventID, Version: version, Kind: kind, Class: rows.ClassMajor, TokenIDs: []string{"AAVE"},
-		Body: rows.CardBody{Text: "START AAVE"}, Build: "b1", CreatedAt: created,
+		Body: rows.CardBody{Text: "START AAVE"}, Evidence: record.Record{}, Build: "b1", CreatedAt: created,
 	}
 }
 

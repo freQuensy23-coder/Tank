@@ -4,6 +4,7 @@ package eventsdb_test
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -97,6 +98,10 @@ func TestTheDatabaseRefusesWhatTheRulesForbid(t *testing.T) {
 		{"an unknown card class", "cards_class_check", cardWith(func(c *rows.Card) { c.Class = "HUGE" })},
 		{"a card of an unknown event", "cards_event_id_fkey", cardWith(func(c *rows.Card) { c.EventID = "nope" })},
 		{"a card from an unknown session", "cards_session_id_fkey", cardWith(func(c *rows.Card) { c.SessionID = ptr("nope") })},
+		{"a card without its evidence", "evidence", cardWith(func(c *rows.Card) { c.Evidence = nil })},
+		{"a decision of JSON null", "token_analyses_decision_check", func(ctx context.Context, tx store.Tx) error {
+			return eventsdb.SaveDecision(ctx, tx, "MTA-1", "START", json.RawMessage(nil), at)
+		}},
 		{"a call without a card", "calls_event_id_card_version_fkey", func(ctx context.Context, tx store.Tx) error {
 			_, err := eventsdb.OpenCall(ctx, tx, call("CAL-2", "EVT-1", "CRV", 9, at))
 			return err

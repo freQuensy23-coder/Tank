@@ -25,7 +25,12 @@ func TestDocumentsAreWrittenExactly(t *testing.T) {
 		"absent assessment": {(*rows.Assessment)(nil), nil},
 		"absent record":     {record.Record(nil), nil},
 		"nothing":           {nil, nil},
-		"no facts":          {[]rows.Fact(nil), `[]`},
+		"JSON null":         {json.RawMessage(" null "), nil},
+		"typed values in a record": {
+			record.Record{"facts": []rows.Contradiction{{Severity: "FATAL"}}, "none": record.Record(nil)},
+			`{"facts":[{"severity":"FATAL","token_id":null,"text":"","fact_ids":[]}],"none":{}}`,
+		},
+		"no facts": {[]rows.Fact(nil), `[]`},
 		"numbers keep their kind": {
 			rows.Assessment{Dims: dims, AssessedAt: "x"},
 			`{"dims":{"none":null,"real":14400.0,"stored":2.0,"tiny":1e-05,"whole":14400},"class_reasons":[],"horizon":{},"capture_chains":[],"assessed_at":"x","added_token_ids":[]}`,
