@@ -25,7 +25,6 @@ type fakeVenue struct {
 	retention  time.Time
 	calls      int
 	multiplier string
-	klines     bool
 	tradesErr  error
 	onTrades   func()
 

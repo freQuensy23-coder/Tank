@@ -43,7 +43,6 @@ type exchange struct {
 	web    *http.ServeMux
 	feed   string
 	mu     sync.Mutex
-	paths  []string
 	onPage func(ctx context.Context)
 }
 

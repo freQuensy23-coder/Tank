@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/freQuensy23-coder/Tank/internal/captureapi"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -163,5 +165,33 @@ func TestADatabaseWithoutTheSchemaStopsTheStart(t *testing.T) {
 	<-i.done
 	if i.err == nil {
 		t.Fatal("started on a database without the schema")
+	}
+}
+
+func TestAnOrderThatMovesWhileItRunsIsLoadedForItsNewAnchor(t *testing.T) {
+	w := newWorld(t)
+	w.leads(w.start())
+	entered, release := make(chan struct{}, 64), make(chan struct{})
+	w.exchange.slowPages(func(ctx context.Context) {
+		select {
+		case entered <- struct{}{}:
+		default:
+		}
+		select {
+		case <-release:
+		case <-ctx.Done():
+		}
+	})
+	w.order("EVT-1", minuteAgo(5), "PENDING")
+	w.eventually(20*time.Second, func() bool { return w.result("EVT-1").Status == "RUNNING" })
+	<-entered
+	anchor := minuteAgo(3)
+	w.execute("UPDATE tank.capture_targets SET anchor = @at::timestamptz, backfill_status = 'PENDING'", pgx.NamedArgs{"at": anchor})
+	close(release)
+	if got := w.finished("EVT-1"); got.Status != "COMPLETE" {
+		t.Fatalf("%+v", got)
+	}
+	if n := w.completeBars(anchor.Add(-24*time.Hour), anchor); n != 24*60 {
+		t.Fatalf("%d complete minutes", n)
 	}
 }
