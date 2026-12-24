@@ -15,6 +15,8 @@ type Clock struct {
 
 	mu      sync.Mutex
 	current time.Time
+	counted bool
+	slept   time.Duration
 }
 
 var _ clock.Clock = (*Clock)(nil)
@@ -42,9 +44,30 @@ func (c *Clock) Now() time.Time {
 	return c.current.UTC().Truncate(time.Microsecond)
 }
 
-func (c *Clock) Mono() time.Duration { return c.real.Mono() }
+func (c *Clock) CountSleepOnly() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.counted = true
+}
 
-func (c *Clock) Sleep(ctx context.Context, d time.Duration) error { return c.real.Sleep(ctx, d) }
+func (c *Clock) Mono() time.Duration {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.counted {
+		return c.slept
+	}
+	return c.real.Mono()
+}
+
+func (c *Clock) Sleep(ctx context.Context, d time.Duration) error {
+	if err := c.real.Sleep(ctx, d); err != nil {
+		return err
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.slept += max(d, 0)
+	return nil
+}
 
 func (c *Clock) Jitter(low, high time.Duration) time.Duration { return c.real.Jitter(low, high) }
 

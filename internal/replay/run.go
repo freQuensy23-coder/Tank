@@ -41,7 +41,7 @@ type run struct {
 	world    *World
 	services *Services
 	loader   *loader
-	web      *web
+	tools    *recorded
 	abort    *abort
 	telegram *telegram
 	working  sync.WaitGroup
@@ -99,6 +99,9 @@ func (c *Case) play(ctx context.Context, report *Report, w *World, d Deps) (err 
 	if w.Clock, err = NewClock(start, c.cutoff, clock.System{}); err != nil {
 		return err
 	}
+	if w.Mode == CapturedTools {
+		w.Clock.CountSleepOnly()
+	}
 	w.IDs = &ids{clock: w.Clock}
 	name := newMarketName()
 	w.ClickHouse = d.ClickHouse.WithDatabase(name)
@@ -133,11 +136,11 @@ func (r *run) connect(ctx context.Context, stop context.CancelFunc, build Build)
 	}
 	r.abort = &abort{stop: stop}
 	r.telegram = &telegram{chat: alertsChatID, abort: r.abort}
-	r.web = &web{c: r.c, mode: w.Mode, clock: w.Clock, abort: r.abort, advance: func(ctx context.Context, to time.Time) error {
+	r.tools = &recorded{c: r.c, mode: w.Mode, clock: w.Clock, abort: r.abort, advance: func(ctx context.Context, to time.Time) error {
 		return r.loader.advance(ctx, to)
 	}}
 	w.Classifier = &classifier{c: r.c, store: w.Store, views: views, abort: r.abort}
-	w.Searcher, w.PageFetcher, w.WebTools = searcher{}, pages{clock: w.Clock}, r.web.wrap
+	w.Searcher, w.PageFetcher, w.Tools = searcher{}, pages{clock: w.Clock}, r.tools.wrap
 	w.Telegram, w.Capture, w.OpsCards, w.Notices = r.telegram, noCapture{}, noOps{}, noOps{}
 	if r.services, err = build(ctx, w); err != nil {
 		return err
@@ -162,7 +165,7 @@ func (r *run) perform(ctx context.Context) error {
 func (r *run) collect(ctx context.Context, report *Report, failure error) error {
 	limited, cancel := context.WithTimeout(ctx, cleanupLimit)
 	defer cancel()
-	report.UnavailableEvidence = r.c.gaps(r.web.unavailable())
+	report.UnavailableEvidence = r.c.gaps(r.tools.unavailable())
 	turns, err := r.turns(limited)
 	if err != nil {
 		return err

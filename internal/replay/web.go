@@ -12,6 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 	"github.com/freQuensy23-coder/Tank/internal/websearch"
 )
@@ -27,7 +28,7 @@ const (
 
 type chosenKey struct{}
 
-type web struct {
+type recorded struct {
 	c       *Case
 	mode    Mode
 	clock   *Clock
@@ -36,46 +37,81 @@ type web struct {
 
 	mu      sync.Mutex
 	current *call
+	raw     any
 	missing []any
 }
 
-type webTools struct {
-	*web
+type watchedTools struct {
+	*recorded
 	set contracts.ToolSet
 }
 
-func (w *web) wrap(set contracts.ToolSet) contracts.ToolSet { return webTools{web: w, set: set} }
+func (w *recorded) wrap(set contracts.ToolSet) contracts.ToolSet {
+	return watchedTools{recorded: w, set: set}
+}
 
-func (t webTools) Tools() []contracts.Tool {
+func (t watchedTools) Tools() []contracts.Tool {
 	tools := slices.Clone(t.set.Tools())
 	for i, tool := range tools {
-		if !isWebTool(tool.Name) || tool.Prepare == nil {
-			continue
-		}
-		tools[i].Prepare = func(ctx context.Context, call contracts.ToolCall, args record.Record) (any, error) {
-			chosen, err := t.choose(ctx, call, args)
-			if err != nil {
-				return nil, err
+		if tool.Prepare != nil {
+			tools[i].Prepare = func(ctx context.Context, call contracts.ToolCall, args record.Record) (any, error) {
+				if isWebTool(tool.Name) {
+					chosen, err := t.choose(ctx, call, args)
+					if err != nil {
+						return nil, err
+					}
+					ctx = context.WithValue(ctx, chosenKey{}, chosen)
+				}
+				value, err := tool.Prepare(ctx, call, args)
+				t.keep(value)
+				return value, err
 			}
-			return tool.Prepare(context.WithValue(ctx, chosenKey{}, chosen), call, args)
+		}
+		if tool.Handle != nil {
+			tools[i].Handle = func(
+				ctx context.Context, tx store.Tx, call contracts.ToolCall, args record.Record, prepared any,
+			) (any, error) {
+				value, err := tool.Handle(ctx, tx, call, args, prepared)
+				t.keep(value)
+				return value, err
+			}
 		}
 	}
 	return tools
 }
 
-func (w *web) running(c *call) {
+func (w *recorded) running(c *call) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	w.current = c
+	w.current, w.raw = c, nil
 }
 
-func (w *web) unavailable() []any {
+func (w *recorded) keep(value any) {
+	if w.mode != CapturedTools {
+		return
+	}
+	plain, err := record.Jsonable(value)
+	if err != nil {
+		plain = nil
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.raw = plain
+}
+
+func (w *recorded) answer() any {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.raw
+}
+
+func (w *recorded) unavailable() []any {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	return slices.Clone(w.missing)
 }
 
-func (w *web) choose(ctx context.Context, asked contracts.ToolCall, args record.Record) (*capture, error) {
+func (w *recorded) choose(ctx context.Context, asked contracts.ToolCall, args record.Record) (*capture, error) {
 	matching := w.matching(asked, args)
 	switch {
 	case w.mode == CapturedTools:
@@ -97,7 +133,7 @@ func (w *web) choose(ctx context.Context, asked contracts.ToolCall, args record.
 	return chosen, nil
 }
 
-func (w *web) matching(asked contracts.ToolCall, args record.Record) []capture {
+func (w *recorded) matching(asked contracts.ToolCall, args record.Record) []capture {
 	given := args
 	if raw, err := record.DecodeRecord(asked.Raw); err == nil {
 		given = raw
@@ -111,7 +147,7 @@ func (w *web) matching(asked contracts.ToolCall, args record.Record) []capture {
 	return found
 }
 
-func (w *web) replayed(matching []capture) (*capture, error) {
+func (w *recorded) replayed(matching []capture) (*capture, error) {
 	w.mu.Lock()
 	current := w.current
 	w.mu.Unlock()
@@ -131,7 +167,7 @@ func (w *web) replayed(matching []capture) (*capture, error) {
 	return chosen, nil
 }
 
-func (w *web) eligible(asked contracts.ToolCall, args record.Record, matching []capture) (*capture, error) {
+func (w *recorded) eligible(asked contracts.ToolCall, args record.Record, matching []capture) (*capture, error) {
 	now := w.clock.Now()
 	matching = slices.DeleteFunc(matching, func(known capture) bool {
 		return known.knownAt.After(now) || w.c.exclusive(now) && !known.knownAt.Before(now) ||
@@ -148,7 +184,7 @@ func (w *web) eligible(asked contracts.ToolCall, args record.Record, matching []
 	return chosen, nil
 }
 
-func (w *web) miss(asked contracts.ToolCall, args record.Record) {
+func (w *recorded) miss(asked contracts.ToolCall, args record.Record) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	w.missing = append(w.missing, record.Record{

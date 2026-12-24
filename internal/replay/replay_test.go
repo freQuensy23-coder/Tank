@@ -365,6 +365,22 @@ func TestPort_clock_and_query_bounds(t *testing.T) {
 	same(t, first, (&ids{clock: c}).NewID("event"))
 }
 
+func TestCapturedToolsMeasureOnlyTheirOwnWaiting(t *testing.T) {
+	start := at(t, "2020-03-01T12:00:00Z")
+	c, err := NewClock(start, start, clock.System{})
+	must(t, err)
+	c.CountSleepOnly()
+	same(t, c.Mono().String(), "0s")
+	must(t, c.Sleep(t.Context(), time.Millisecond))
+	same(t, c.Mono().String(), "1ms")
+	cancelled, cancel := context.WithCancel(t.Context())
+	cancel()
+	if c.Sleep(cancelled, time.Hour) == nil {
+		t.Fatal("a cancelled wait succeeded")
+	}
+	same(t, c.Mono().String(), "1ms")
+}
+
 func TestTheProductionDatabaseIsNeverAReplayTarget(t *testing.T) {
 	production := "postgresql://tank:x@db.internal:5432/tank"
 	for _, url := range []string{
@@ -391,6 +407,7 @@ func TestTheConfigurationOfTheCaseRunsWithoutSecrets(t *testing.T) {
 	running := testkit.Generation(t)
 	settings := running.Settings()
 	settings.TelegramToken, settings.FirecrawlAPIKey, settings.FoundryAPIKey = "secret-a", "secret-b", "secret-c"
+	settings.ReplayAgentDBPassword = "replay-agent"
 	files := map[string][]byte{}
 	for _, name := range running.Files("") {
 		content, err := running.Bytes(name)
@@ -522,11 +539,11 @@ func page(known, title string, valid any) record.Record {
 	}
 }
 
-func asker(t *testing.T, c *Case, mode Mode, now string) *web {
+func asker(t *testing.T, c *Case, mode Mode, now string) *recorded {
 	t.Helper()
 	current, err := NewClock(at(t, now), c.cutoff, clock.System{})
 	must(t, err)
-	return &web{
+	return &recorded{
 		c: c, mode: mode, clock: current, abort: &abort{stop: func() {}},
 		advance: func(_ context.Context, to time.Time) error { return current.Advance(to) },
 	}

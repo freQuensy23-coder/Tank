@@ -43,7 +43,7 @@ type World struct {
 	Classifier  contracts.Classifier
 	Searcher    contracts.Searcher
 	PageFetcher contracts.PageFetcher
-	WebTools    func(contracts.ToolSet) contracts.ToolSet
+	Tools       func(contracts.ToolSet) contracts.ToolSet
 	Telegram    contracts.TelegramClient
 	Capture     contracts.Capture
 	OpsCards    contracts.OpsCards
@@ -65,12 +65,17 @@ type RunnerPort interface {
 	Wake()
 }
 
+type SessionsPort interface {
+	RunnerPort
+	Folder(sessionID string) string
+}
+
 type Services struct {
 	Dispatcher   contracts.ToolDispatcher
 	TokenSheets  contracts.TokenSheets
 	SourcePolicy contracts.SourcePolicy
 	SourceParser contracts.SourceParser
-	Sessions     RunnerPort
+	Sessions     SessionsPort
 	Pipeline     RunnerPort
 	Timer        TimerPort
 	Sender       SenderPort
@@ -80,11 +85,12 @@ type Services struct {
 type Build func(ctx context.Context, w *World) (*Services, error)
 
 func (s *Services) check(mode Mode) error {
-	if s == nil || s.Dispatcher == nil || s.TokenSheets == nil || s.SourcePolicy == nil || s.SourceParser == nil {
-		return refuse("A replay needs a dispatcher, token sheets, a source policy and a source parser")
+	if s == nil || s.Dispatcher == nil || s.TokenSheets == nil || s.SourcePolicy == nil || s.SourceParser == nil ||
+		s.Sessions == nil {
+		return refuse("A replay needs a dispatcher, token sheets, a source policy, a source parser and sessions")
 	}
-	if mode == FreshSession && (s.Sessions == nil || s.Pipeline == nil || s.Timer == nil || s.Sender == nil) {
-		return refuse("A fresh session needs the session runner, the pipeline, the timer and the sender")
+	if mode == FreshSession && (s.Pipeline == nil || s.Timer == nil || s.Sender == nil) {
+		return refuse("A fresh session needs the pipeline, the timer and the sender")
 	}
 	return nil
 }

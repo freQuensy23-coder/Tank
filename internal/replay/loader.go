@@ -75,7 +75,7 @@ func (l *loader) loadMarket(ctx context.Context, now time.Time) error {
 		lines[table] = append(lines[table], row.Row.JSON(row.RecordedAt(l.c), uint64(row.at)+1))
 	}
 	for _, table := range slices.Sorted(maps.Keys(lines)) {
-		if err := l.market.Insert(ctx, table, lines[table]); err != nil {
+		if err := l.market.Insert(ctx, "mkt."+table, lines[table]); err != nil {
 			return err
 		}
 	}

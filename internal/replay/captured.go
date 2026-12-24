@@ -3,8 +3,11 @@ package replay
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
+	"os"
+	"path/filepath"
 	"slices"
 	"time"
 
@@ -19,7 +22,7 @@ import (
 
 const noCalls = "insufficient_fixture: missing captured analyst tool calls"
 
-func (r *run) capturedTools(ctx context.Context) error {
+func (r *run) capturedTools(ctx context.Context) (err error) {
 	if err := r.loader.load(ctx); err != nil {
 		return err
 	}
@@ -27,6 +30,11 @@ func (r *run) capturedTools(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	remove, err := r.workspace(session)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, remove()) }()
 	known := identities(r.c.seeds())
 	for i := range r.c.calls {
 		if err := r.repeat(ctx, session, known, &r.c.calls[i]); err != nil {
@@ -67,6 +75,15 @@ func (r *run) openSession(ctx context.Context) (string, error) {
 	})
 }
 
+func (r *run) workspace(session string) (remove func() error, err error) {
+	folder := r.services.Sessions.Folder(session)
+	remove = func() error { return os.RemoveAll(folder) }
+	if err := remove(); err != nil {
+		return nil, err
+	}
+	return remove, os.MkdirAll(filepath.Join(folder, "workspace"), 0o700)
+}
+
 func (r *run) repeat(ctx context.Context, session string, known identities, c *call) error {
 	if err := r.loader.advance(ctx, c.at); err != nil {
 		return err
@@ -81,17 +98,21 @@ func (r *run) repeat(ctx context.Context, session string, known identities, c *c
 		Raw: json.RawMessage(raw),
 	}
 	asked.ItemID, asked.Trigger = r.incoming(c, arguments)
-	r.web.running(c)
+	r.tools.running(c)
 	answer, err := r.services.Dispatcher.Dispatch(ctx, asked, func(
 		ctx context.Context, tx store.Tx, answer contracts.ToolResult,
 	) error {
 		return appendResult(ctx, tx, asked, answer, r.world.Clock.Now())
 	})
-	r.web.running(nil)
+	whole := r.tools.answer()
+	r.tools.running(nil)
 	if cause := r.abort.cause(); cause != nil {
 		return cause
 	}
 	if err != nil {
+		return err
+	}
+	if err := known.learn(c.result, whole); err != nil {
 		return err
 	}
 	return known.learn(c.result, result.Shown(answer.Text))
