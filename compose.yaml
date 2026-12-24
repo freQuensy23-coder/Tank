@@ -4,6 +4,36 @@ x-logging: &logging
   options:
     max-size: 20m
     max-file: '5'
+x-tank: &tank
+  image: ghcr.io/frequensy23-coder/tank/tank:${TANK_VERSION:?}
+  init: true
+  environment: &tank-environment
+    TANK_DB_PASSWORD: ${TANK_DB_PASSWORD:?}
+    TANK_AGENT_DB_PASSWORD: ${TANK_AGENT_DB_PASSWORD:?}
+    TANK_REPLAY_AGENT_DB_PASSWORD: ${TANK_REPLAY_AGENT_DB_PASSWORD:?}
+    TANK_FOUNDRY_API_KEY: ${TANK_FOUNDRY_API_KEY:?}
+    TANK_FOUNDRY_ENDPOINT: ${TANK_FOUNDRY_ENDPOINT:-https://alexeym-4644-resource.services.ai.azure.com}
+    TANK_FOUNDRY_DEPLOYMENT: ${TANK_FOUNDRY_DEPLOYMENT:-decision-1}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?}
+    TANK_OPS_PROGRESS_ENABLED: ${TANK_OPS_PROGRESS_ENABLED:-true}
+    TANK_OPS_PROGRESS_DELAY_S: ${TANK_OPS_PROGRESS_DELAY_S:-15}
+    ETHERSCAN_API_KEY: ${ETHERSCAN_API_KEY:?}
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?}
+    FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:?}
+    CODEX_GATEWAY_KEY: ${CODEX_GATEWAY_KEY:?}
+    APIFY_API_TOKEN: ${APIFY_API_TOKEN:?}
+    TANK_SANDBOX_IMAGE: ghcr.io/frequensy23-coder/tank/tank-sandbox:${TANK_VERSION:?}
+    TANK_SANDBOX_NETWORK: ${COMPOSE_PROJECT_NAME}_sandbox-net
+    TANK_SANDBOX_VOLUME: ${COMPOSE_PROJECT_NAME}_tank-data
+    TANK_SANDBOX_CPUS: ${TANK_SANDBOX_CPUS:?}
+    TANK_SANDBOX_MEMORY_MIB: ${TANK_SANDBOX_MEMORY_MIB:?}
+  group_add:
+  - ${DOCKER_GID:?}
+  volumes:
+  - tank-data:/data
+  - codex-auth:/codex-auth
+  - /var/run/docker.sock:/var/run/docker.sock
+  networks: [tank-net]
 services:
   postgres:
     image: ghcr.io/frequensy23-coder/tank/tank-postgres:${TANK_VERSION:?}
@@ -18,7 +48,11 @@ services:
     volumes:
     - pg-data:/var/lib/postgresql/data
     logging: *logging
-    networks: [tank-net]
+    networks:
+      tank-net:
+        aliases: [database]
+      sandbox-net: {}
+      replay-net: {}
   clickhouse:
     image: ghcr.io/frequensy23-coder/tank/tank-clickhouse:${TANK_VERSION:?}
     restart: unless-stopped
@@ -30,35 +64,7 @@ services:
     ulimits:
       nofile: {soft: 262144, hard: 262144}
     logging: *logging
-    networks: [tank-net]
-  openma:
-    image: ghcr.io/frequensy23-coder/tank/tank-openma:${TANK_VERSION:?}
-    restart: unless-stopped
-    environment:
-      OMA_DB_PASSWORD: ${OMA_DB_PASSWORD:?}
-      OMA_API_KEY: ${OMA_API_KEY:?}
-      OMA_ROOT_SECRET: ${OMA_ROOT_SECRET:?}
-      OMA_AUTH_SECRET: ${OMA_AUTH_SECRET:?}
-      TANK_AGENT_DB_PASSWORD: ${TANK_AGENT_DB_PASSWORD:?}
-      TANK_REPLAY_AGENT_DB_PASSWORD: ${TANK_REPLAY_AGENT_DB_PASSWORD:?}
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?}
-      ETHERSCAN_API_KEY: ${ETHERSCAN_API_KEY:?}
-      OMA_SESSION_EXECUTION_CONCURRENCY: "1"
-      LITEBOX_CPUS: ${TANK_SANDBOX_CPUS:?}
-      LITEBOX_MEMORY_MIB: ${TANK_SANDBOX_MEMORY_MIB:?}
-    devices:
-    - /dev/kvm:/dev/kvm
-    group_add:
-    - ${KVM_GID:?}
-    volumes:
-    - openma-data:/app/data
-    - sealed-replay-evidence:/app/replay-evidence:ro
-    depends_on:
-      postgres: {condition: service_healthy}
-    logging: *logging
-    networks:
-      tank-net:
-        ipv4_address: 172.30.60.10
+    networks: [tank-net, sandbox-net]
   tank-capture:
     image: ghcr.io/frequensy23-coder/tank/tank-capture:${TANK_VERSION:?}
     restart: unless-stopped
@@ -71,46 +77,49 @@ services:
     logging: *logging
     networks: [tank-net]
   tank:
-    image: ghcr.io/frequensy23-coder/tank/tank:${TANK_VERSION:?}
+    <<: *tank
     restart: unless-stopped
-    init: true
-    environment:
-      TANK_DB_PASSWORD: ${TANK_DB_PASSWORD:?}
-      OMA_DB_PASSWORD: ${OMA_DB_PASSWORD:?}
-      OMA_API_KEY: ${OMA_API_KEY:?}
-      TANK_FOUNDRY_API_KEY: ${TANK_FOUNDRY_API_KEY:?}
-      TANK_FOUNDRY_ENDPOINT: ${TANK_FOUNDRY_ENDPOINT:-https://alexeym-4644-resource.services.ai.azure.com}
-      TANK_FOUNDRY_DEPLOYMENT: ${TANK_FOUNDRY_DEPLOYMENT:-decision-1}
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?}
-      TANK_OPS_PROGRESS_ENABLED: ${TANK_OPS_PROGRESS_ENABLED:-true}
-      TANK_OPS_PROGRESS_DELAY_S: ${TANK_OPS_PROGRESS_DELAY_S:-15}
-      ETHERSCAN_API_KEY: ${ETHERSCAN_API_KEY:?}
-      CODEX_GATEWAY_KEY: ${CODEX_GATEWAY_KEY:?}
-      APIFY_API_TOKEN: ${APIFY_API_TOKEN:?}
-    volumes:
-    - tank-data:/data
-    - sealed-replay-evidence:/data/replay/evidence
-    - codex-auth:/codex-auth
+    stop_grace_period: 40s
     depends_on:
       postgres: {condition: service_healthy}
       clickhouse: {condition: service_healthy}
-      openma: {condition: service_healthy}
     logging:
       driver: json-file
       options:
         max-size: 20m
         max-file: '8'
-    networks: [tank-net]
+  replay:
+    <<: *tank
+    profiles: [replay]
+    entrypoint: [tank, replay]
+    environment:
+      <<: *tank-environment
+      TANK_SANDBOX_NETWORK: ${COMPOSE_PROJECT_NAME}_replay-net
+    healthcheck: {disable: true}
+  sandbox:
+    image: ghcr.io/frequensy23-coder/tank/tank-sandbox:${TANK_VERSION:?}
+    profiles: [sandbox]
+    command: 'true'
+    networks: [sandbox-net]
 volumes:
   tank-data: {}
   codex-auth: {}
   pg-data: {}
   clickhouse-data: {}
-  openma-data: {}
-  sealed-replay-evidence: {}
 networks:
   tank-net:
     driver: bridge
     ipam:
       config:
       - subnet: 172.30.60.0/24
+  sandbox-net:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 172.30.61.0/24
+  replay-net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.30.62.0/24

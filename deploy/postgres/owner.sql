@@ -1,0 +1,3 @@
+SELECT 'CREATE ROLE tank_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE'
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tank_owner') \gexec
+GRANT CREATE ON DATABASE tank, tank_replay TO tank_owner;
