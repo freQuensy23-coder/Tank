@@ -40,14 +40,6 @@ func instant(t *testing.T, value any) time.Time {
 	return at
 }
 
-func instantOr(t *testing.T, value any, other time.Time) time.Time {
-	t.Helper()
-	if value == nil {
-		return other
-	}
-	return instant(t, value)
-}
-
 func inTx(t *testing.T, s *store.Store, fn func(ctx context.Context, tx store.Tx) error) {
 	t.Helper()
 	must(t, s.InTx(testkit.Context(t), fn))
