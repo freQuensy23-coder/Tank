@@ -205,7 +205,7 @@ class Rehearsal:
         self.certificates()
         env = {
             name: secrets.token_hex(16)
-            for name in re.findall(r"\$\{([A-Z_]+):\?\}", "".join((tree / "compose.yaml").read_text() for tree in (python, go)))
+            for name in re.findall(r"\$\{([A-Z_]+):\?\}", "".join((tree / file).read_text() for tree in (python, go) for file in ("compose.yaml", "compose.grafana.yaml")))
         }  # fmt: skip
         env |= {"TELEGRAM_BOT_TOKEN": "7:FAKE", "KVM_GID": "1", "GRAFANA_PORT": "0"}
         env |= {"TANK_SANDBOX_CPUS": "1", "TANK_SANDBOX_MEMORY_MIB": "1024"}
