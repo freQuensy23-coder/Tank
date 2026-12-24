@@ -7,6 +7,7 @@ from pathlib import Path
 
 import httpx
 import zstandard
+from cases_tools_read_views import view_cases
 
 from tank.agents.context import ModelContext, clean_value
 from tank.event_tools import EventToolService
@@ -54,12 +55,36 @@ def search_answer(status, body):
 
 
 def search_cases():
-    for status in (200, 201, 204, 302, 400, 401, 402, 403, 404, 408, 409, 418, 429, 499, 500, 502, 503, 504, 599):
+    for status in (
+        200,
+        201,
+        204,
+        302,
+        400,
+        401,
+        402,
+        403,
+        404,
+        408,
+        409,
+        418,
+        429,
+        499,
+        500,
+        502,
+        503,
+        504,
+        599,
+    ):
         yield ANSWERS, f"status-{status}", search_answer, (status, b"{}")
     row = {"title": "T", "url": " https://example.test/a ", "description": "D"}
     documents = {
         "one": {"success": True, "data": {"web": [row]}, "creditsUsed": 2},
-        "unicode": {"success": True, "data": {"web": [{**row, "title": "\u20ac \U0001f600"}]}, "creditsUsed": 0},
+        "unicode": {
+            "success": True,
+            "data": {"web": [{**row, "title": "\u20ac \U0001f600"}]},
+            "creditsUsed": 0,
+        },
         "many": {
             "success": True,
             "data": {"web": [{**row, "url": "" if n % 3 == 0 else f"https://e.test/{n}"} for n in range(20)]},
@@ -283,7 +308,9 @@ async def shown(tool, service, value):
 
 
 def web_tools(**kwargs):
-    options = Settings(config_dir=ROOT / "config", data_dir=Path(tempfile.mkdtemp()), user_agent="Tank contact")
+    options = Settings(
+        config_dir=ROOT / "config", data_dir=Path(tempfile.mkdtemp()), user_agent="Tank contact"
+    )
     return WEB.EventToolService(MemoryRepository(), options, None, None, **kwargs)
 
 
@@ -347,3 +374,4 @@ def cases():
     yield from web_cases()
     yield from page_cases()
     yield from search_cases()
+    yield from view_cases()
