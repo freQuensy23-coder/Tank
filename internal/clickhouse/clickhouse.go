@@ -7,7 +7,6 @@ import (
 	"errors"
 	"io"
 	"iter"
-	"net"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -24,7 +23,7 @@ import (
 const (
 	marketDatabase = "mkt"
 	connectTimeout = 10 * time.Second
-	headerTimeout  = 120 * time.Second
+	answerTimeout  = 120 * time.Second
 	errorTextLimit = 500
 	exceptionLine  = `{"exception": `
 )
@@ -41,6 +40,10 @@ type Client struct {
 }
 
 func New(rawURL string, user, password *string, database string) (*Client, error) {
+	return newClient(rawURL, user, password, database, answerTimeout)
+}
+
+func newClient(rawURL string, user, password *string, database string, answer time.Duration) (*Client, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Hostname() == "" {
 		return nil, fault.Value("Invalid ClickHouse URL")
@@ -66,16 +69,7 @@ func New(rawURL string, user, password *string, database string) (*Client, error
 		scheme = "http"
 	}
 	c.base = scheme + "://" + u.Host + "/"
-	c.http = &http.Client{
-		Transport: &http.Transport{
-			DialContext:           (&net.Dialer{Timeout: connectTimeout}).DialContext,
-			TLSHandshakeTimeout:   connectTimeout,
-			ResponseHeaderTimeout: headerTimeout,
-			MaxIdleConnsPerHost:   20,
-			IdleConnTimeout:       5 * time.Second,
-		},
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-	}
+	c.http = httpx.NewClient(httpx.Options{Connect: connectTimeout, Read: answer, HTTP1Only: true})
 	return c, nil
 }
 

@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
@@ -139,6 +140,26 @@ func TestTransportErrorsHideTheRequestAddress(t *testing.T) {
 	cancelled, cancel := context.WithCancel(context.Background())
 	cancel()
 	if err := client.Exec(cancelled, "SELECT 1", nil); fault.KindOf(err) != "CancelledError" {
+		t.Fatalf("%s %v", fault.KindOf(err), err)
+	}
+}
+
+func TestAnAnswerThatStopsInTheMiddleEnds(t *testing.T) {
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, "{\"n\":1}\n")
+		w.(http.Flusher).Flush()
+		<-release
+	}))
+	t.Cleanup(server.Close)
+	t.Cleanup(func() { close(release) })
+	client, err := newClient(server.URL, nil, nil, "", 100*time.Millisecond)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if _, err := client.Rows(ctx, "SELECT 1", nil); fault.KindOf(err) != "ReadTimeout" {
 		t.Fatalf("%s %v", fault.KindOf(err), err)
 	}
 }
