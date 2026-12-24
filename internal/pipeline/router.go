@@ -22,6 +22,8 @@ const (
 	decisionAdded      = "ADDED"
 	decisionNewSession = "NEW_SESSION"
 	basisInstrument    = "INSTRUMENT_ASSET"
+
+	majorEventPriority int16 = 1
 )
 
 var (
@@ -169,7 +171,7 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 
 func (r *router) give(ctx context.Context, item rows.Item, route rows.Route) error {
 	return r.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		to, kind, route := contracts.Address{NewSubject: true}, contracts.NewItem, route
+		to, kind, route, priority := contracts.Address{NewSubject: true}, contracts.NewItem, route, item.Priority
 		if route.EventID != "" {
 			event, err := eventsdb.LockSurvivor(ctx, tx, route.EventID)
 			if err != nil {
@@ -183,10 +185,13 @@ func (r *router) give(ctx context.Context, item rows.Item, route rows.Route) err
 			}
 			route.EventID = event.EventID
 			to, kind = contracts.Address{EventID: event.EventID}, contracts.ItemAdded
+			if event.Class != nil && (*event.Class == rows.ClassMajor || *event.Class == rows.ClassShock) {
+				priority = min(priority, majorEventPriority)
+			}
 		}
 		routed := item
 		routed.Route = &route
-		posted, err := r.Sessions.PostItem(ctx, tx, to, routed, kind, item.Priority)
+		posted, err := r.Sessions.PostItem(ctx, tx, to, routed, kind, priority)
 		if err == nil && posted.Duplicate {
 			err = errSettled
 		}

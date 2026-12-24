@@ -313,6 +313,20 @@ func TestNewsOfAnEventWhoseSessionFailedOpensANewSessionOfTheSameEvent(t *testin
 	same(t, string(w.message("i")), `{"kind":"ITEM_ADDED","item_id":"i","event_id":"e"}`)
 }
 
+func TestNewsOfAMajorEventDoesNotWaitBehindOfficialItems(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"e": 0.9})
+	for class, want := range map[string]string{"": "2", "MATERIAL": "2", "MAJOR": "1", "STRUCTURAL_SHOCK": "1"} {
+		w.event("e", "aave", time.Hour)
+		w.exec(`UPDATE tank.events SET class = nullif($1::text, ''), major_at = $2 WHERE event_id = 'e'`, class, w.env.Clock.Now())
+		w.item("i", "S30", "Aave", func(item *rows.Item) { item.Priority = 2 })
+		w.settle()
+		same(t, class+" "+w.list(`SELECT priority::text FROM tank.agent_messages WHERE dedup_key = 'item:i'`, nil), class+" "+want)
+		_, err := testkit.Admin(t, w.env.Store).Exec(w.ctx(), `TRUNCATE tank.items, tank.events, tank.agent_sessions, tank.agent_messages CASCADE`)
+		must(t, err)
+	}
+}
+
 func TestInstrumentNewsFollowsTheEventWhoseSessionFailed(t *testing.T) {
 	w := newWorld(t)
 	w.event("e", "elixir", time.Hour)
