@@ -81,7 +81,13 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         env.symlink_to(tmp_path / "protected")
     (tmp_path / "apify_worker.py").write_text("open('published', 'w').close()")
     docker = tmp_path / "docker"
-    docker.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> docker-calls\nexit 1\n')
+    refusal = (
+        "error while interpolating services.tank: required variable FIRECRAWL_API_KEY is missing a value"
+    )
+    docker.write_text(
+        '#!/bin/sh\nprintf "%s\\n" "$*" >> docker-calls\n'
+        f'echo "{refusal}" >&2\necho "near secret-value" >&2\nexit 1\n'
+    )
     docker.chmod(0o755)
     script = tmp_path / "deploy.sh"
     shutil.copyfile(Path(__file__).parents[1] / "scripts/deploy/deploy.sh", script)
@@ -89,6 +95,7 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         ["bash", script, CANDIDATE],
         env={**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"},
         capture_output=True,
+        text=True,
         timeout=4,
     )
     assert result.returncode != 0
@@ -99,6 +106,11 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
         assert calls.read_text().splitlines() == [
             f"compose --env-file {env} -f releases/{CANDIDATE}/stack/compose.yaml config -q"
         ]
+        assert result.stdout.endswith(
+            "Invalid candidate Compose configuration: "
+            "required variable FIRECRAWL_API_KEY is missing a value in .env\n"
+        )
+        assert "secret-value" not in result.stdout + result.stderr
     else:
         assert not calls.exists()
 

@@ -400,7 +400,9 @@ elif grafana_enabled "$SHA"; then
 else
   python3 grafana.py check-env
 fi
-compose "$SHA" config -q >/dev/null 2>&1 || { echo 'Invalid candidate Compose configuration'; exit 1; }
+problem=$(compose "$SHA" config -q 2>&1 >/dev/null) || {
+  reason=$(grep -oE 'required variable [A-Z0-9_]+ is missing a value' <<< "$problem" | head -n 1) || true
+  echo "Invalid candidate Compose configuration${reason:+: $reason in .env}"; exit 1; }
 if [ -n "$previous" ]; then
   compose "$previous" config -q >/dev/null 2>&1 || { echo 'Invalid recovery Compose configuration'; exit 1; }
 fi
