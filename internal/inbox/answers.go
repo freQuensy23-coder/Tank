@@ -3,6 +3,7 @@ package inbox
 import (
 	"context"
 	"encoding/json"
+	"slices"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -46,13 +47,20 @@ func (s *Service) question(ctx context.Context, id int64) (question, error) {
 
 func answerParts(text string, ok bool) []tgformat.Chunk {
 	text = store.CleanText(text)
-	if ok {
-		return tgformat.MarkdownChunks(text, tgformat.MessageLimit)
-	}
-	if text == "" {
+	if text == "" && !ok {
 		text = failedText
 	}
-	return tgformat.PlainChunks(text, tgformat.MessageLimit)
+	split := tgformat.PlainChunks
+	if ok {
+		split = tgformat.MarkdownChunks
+	}
+	parts := slices.DeleteFunc(split(text, tgformat.MessageLimit), func(part tgformat.Chunk) bool {
+		return !tgformat.Visible(part.Text)
+	})
+	if len(parts) == 0 {
+		return split("", tgformat.MessageLimit)
+	}
+	return parts
 }
 
 func (s *Service) Record(ctx context.Context, tx store.Tx, question int64, text string, ok bool) error {

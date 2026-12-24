@@ -24,6 +24,16 @@ func UTF16Len(text string) int                  { return pytext.UTF16Len(text) }
 func UTF16Prefix(text string, limit int) string { return pytext.UTF16Prefix(text, limit) }
 func EscapeHTML(text string) string             { return pytext.EscapeHTML(text) }
 
+func Visible(text string) bool {
+	return strings.ContainsFunc(text, func(r rune) bool {
+		switch {
+		case pytext.IsSpace(r), r >= '\u200b' && r <= '\u200f', r >= '\u202a' && r <= '\u202e', r >= '\u2060' && r <= '\u2064':
+			return false
+		}
+		return r != '\u180e' && r != '\u2800' && r != '\ufeff' && r != '\ufffc'
+	})
+}
+
 func PlainChunks(text string, limit int) []Chunk {
 	var parts []Chunk
 	add := func(part string) { parts = append(parts, Chunk{Text: part, Entities: []Entity{}}) }
