@@ -58,7 +58,11 @@ func krakenRows(a *access, result any) []any {
 	rows := make([]any, 0, len(pairs))
 	for symbol, value := range pairs.Items() {
 		row, ok := asObject(value)
-		if !ok {
+		switch {
+		case ok || record.Equal(value, "") || record.Equal(value, []any{}):
+		case typeName(value) == "str":
+			a.fail(fault.Value("dictionary update sequence element #0 has length 1; 2 is required"))
+		default:
 			a.fail(fault.Type("'%s' object is not iterable", typeName(value)))
 		}
 		rows = append(rows, slices.Clone(row).Set("symbol", symbol))
