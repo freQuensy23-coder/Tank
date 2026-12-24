@@ -1,6 +1,7 @@
 package store
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"log/slog"
@@ -90,6 +91,7 @@ type fakeConn struct {
 	server *fakeServer
 	pid    uint32
 	dead   bool
+	broken bool
 }
 
 func (c *fakeConn) QueryRow(_ context.Context, sql string, _ ...any) pgx.Row {
@@ -143,6 +145,9 @@ func (c *fakeConn) Exec(_ context.Context, sql string, args ...any) (pgconn.Comm
 func (c *fakeConn) Ping(context.Context) error {
 	c.server.mu.Lock()
 	defer c.server.mu.Unlock()
+	if c.broken {
+		panic("secret of the driver")
+	}
 	if c.dead {
 		return errors.New("conn closed")
 	}
@@ -238,6 +243,47 @@ func TestLockLostToAnotherWriter(t *testing.T) {
 	testkit.Eventually(t, 10*time.Second, func() bool { return lost(l) })
 	if l.Held() || f.holderPID() != other.PID() {
 		t.Fatal("the other writer's lock must stay with it")
+	}
+}
+
+func TestAPanicOfTheLockWatchStopsTheWriter(t *testing.T) {
+	f, log := newFakeServer(), &bytes.Buffer{}
+	l, err := acquireFast(testkit.Context(t), f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l.Release()
+	l.log = slog.New(slog.NewTextHandler(log, nil))
+	if err := l.acquire(testkit.Context(t)); err != nil {
+		t.Fatal(err)
+	}
+	f.mu.Lock()
+	f.conns[f.holder].broken = true
+	f.mu.Unlock()
+	testkit.Eventually(t, 10*time.Second, func() bool { return lost(l) })
+	if l.Held() || f.holderPID() != 0 {
+		t.Fatal("a writer nobody watches still holds the lock")
+	}
+	l.Release()
+	if text := log.String(); !strings.Contains(text, "class=Panic at=lock_test.go:") || strings.Contains(text, "secret") {
+		t.Fatalf("log %q", text)
+	}
+}
+
+func TestReleaseFreesTheLockAfterTheCallerIsCancelled(t *testing.T) {
+	f := newFakeServer()
+	ctx, cancel := context.WithCancel(testkit.Context(t))
+	l, err := acquireFast(ctx, f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cancel()
+	if !l.Held() {
+		t.Fatal("the lock ended with the context of the caller")
+	}
+	l.Release()
+	if f.holderPID() != 0 || l.Held() || lost(l) {
+		t.Fatal("the lock is not free")
 	}
 }
 

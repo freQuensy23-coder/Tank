@@ -86,9 +86,11 @@ func TestBarKeepsTheHighestAndLowestPrice(t *testing.T) {
 	}
 }
 
-func proven(t *testing.T, now time.Time) marketdata.FlowBar {
+func proven(t *testing.T, now time.Time) marketdata.FlowBar { return provenAt(t, now, "0.5") }
+
+func provenAt(t *testing.T, now time.Time, rate any) marketdata.FlowBar {
 	t.Helper()
-	acc, inst := flow.New(), market("0.5")
+	acc, inst := flow.New(), market(rate)
 	acc.ProveRange(inst.ID, minute, minute.Add(time.Minute), true, "TEST", "", now)
 	acc.RegisterBoundaries(inst.ID, []time.Time{minute.Add(20 * time.Second)})
 	acc.Add(print(t, inst, 1, "5.10", "2.50", 10*time.Second, false), true)
@@ -150,6 +152,53 @@ func TestKnownDollarsSurviveARebuildWithoutARate(t *testing.T) {
 	}
 	if _, changed := flow.Supersede(unvalued, bar); !changed {
 		t.Fatal("known dollars did not replace unknown ones")
+	}
+}
+
+func TestTheFirstValuationOfTheSameTradesIsKept(t *testing.T) {
+	first := provenAt(t, testkit.Now(), "0.9995")
+	for _, rate := range []any{nil, "0.9996"} {
+		again := provenAt(t, testkit.Now().Add(time.Hour), rate)
+		kept, changed := flow.Supersede(first, again)
+		if changed || !kept.SameFacts(first) || *kept.BoundarySegments != *first.BoundarySegments {
+			t.Errorf("rate %v rewrote the bar: %+v", rate, kept)
+		}
+	}
+	unknown := provenAt(t, testkit.Now(), nil)
+	if kept, changed := flow.Supersede(unknown, first); !changed || !kept.SameFacts(first) {
+		t.Error("a known rate did not value the bar and its segments")
+	}
+}
+
+func TestSegmentsOfOtherTradesAreValuedAnew(t *testing.T) {
+	build := func(rate any, trades int) marketdata.FlowBar {
+		acc, inst := flow.New(), market(rate)
+		acc.ProveRange(inst.ID, minute, minute.Add(time.Minute), true, "TEST", "", testkit.Now())
+		acc.RegisterBoundaries(inst.ID, []time.Time{minute.Add(20 * time.Second)})
+		for id := range trades {
+			acc.Add(print(t, inst, id, "5", "2", time.Duration(10+15*id)*time.Second, false), true)
+		}
+		return recorded(acc, true, testkit.Now())
+	}
+	valued := func(bar marketdata.FlowBar) map[string]bool {
+		segments, err := flow.Segments(bar)
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := map[string]bool{}
+		for _, segment := range segments {
+			found[segment.Start[17:19]+"-"+segment.End[17:19]] = segment.BuyNotional != nil
+		}
+		return found
+	}
+	stored := build("0.5", 1)
+	more := build("0.6", 2)
+	if kept, changed := flow.Supersede(stored, more); !changed || !kept.SameFacts(more) {
+		t.Fatal("a bar with more trades mixes two valuations")
+	}
+	kept, changed := flow.Supersede(stored, build(nil, 2))
+	if got := valued(kept); !changed || kept.BuyUSD != nil || !got["00-20"] || got["20-00"] {
+		t.Fatalf("%v %v", changed, got)
 	}
 }
 

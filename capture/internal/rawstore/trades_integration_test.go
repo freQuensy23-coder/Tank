@@ -18,7 +18,7 @@ func TestTradesInsertAndDeduplicate(t *testing.T) {
 	at := time.Date(2026, 10, 21, 12, 0, 1, 500000000, time.UTC)
 	for _, id := range []string{"1", "2", "1"} {
 		w.Add(print(id, at))
-		if err := w.Flush(at); err != nil {
+		if err := w.Flush(ctx, at); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -40,7 +40,7 @@ func TestATradeClickHouseRefusesDoesNotTakeTheOthers(t *testing.T) {
 		}
 		w.Add(trade)
 	}
-	if err := w.Flush(at); err != nil {
+	if err := w.Flush(ctx, at); err != nil {
 		t.Fatal(err)
 	}
 	rows, err := ch.Rows(ctx, "SELECT arrayStringConcat(arraySort(groupArray(trade_id)), ',') AS ids FROM "+Table+" FINAL", nil)

@@ -345,3 +345,50 @@ func TestReadsReportAFailure(t *testing.T) {
 		t.Fatal("a cancelled read succeeded")
 	}
 }
+
+func TestOnlyRowsWithAnImpossibleTimeAreLost(t *testing.T) {
+	m := newMarket(t)
+	w := m.restarted()
+	good := []marketdata.Row{kline(0, "2"), mark("3")}
+	impossible := []int{1, 1890, 2500, 9999, 12000}
+	w.Sink(good[0])
+	for _, year := range impossible {
+		row := mark("2")
+		row.TS = time.Date(year, 1, 1, 0, 0, 0, 0, time.UTC)
+		w.Sink(row)
+	}
+	w.Sink(good[1])
+	if err := w.Flush(m.ctx); err != nil {
+		t.Fatal(err)
+	}
+	for _, row := range good {
+		if stored := m.stored(t, row); stored == nil || !stored.SameFacts(row) {
+			t.Errorf("%s was lost", row.Key())
+		}
+	}
+	if m.versions(t, "readings") != "1" || strings.Count(m.log.String(), "refused and dropped") != len(impossible) {
+		t.Errorf("log %q", m.log)
+	}
+}
+
+func TestAnotherRateAfterARestartWritesNothing(t *testing.T) {
+	m := newMarket(t)
+	m.stopMerges(t)
+	build := func(rate any) marketdata.FlowBar {
+		inst := &venue.Instrument{ID: instrument.InstrumentID, TokenID: instrument.TokenID, Venue: "binance", MarketType: "SPOT", QuoteAsset: "USDT", QuoteUSDRate: rate}
+		acc, complete := flow.New(), true
+		acc.ProveRange(inst.ID, minuteAt(0), minuteAt(1), true, "REST_BACKFILL", "", m.clock.Now())
+		acc.RegisterBoundaries(inst.ID, []time.Time{minuteAt(0).Add(30 * time.Second)})
+		trades(t, acc, inst, 0, 60)
+		return acc.Record(flow.KeyOf(inst.ID, minuteAt(0)), &complete, m.clock.Now())
+	}
+	first := build("0.9995")
+	m.write(t, m.restarted(), first)
+	m.clock.Advance(time.Hour)
+	for _, rate := range []any{"0.9996", nil} {
+		m.write(t, m.restarted(), build(rate))
+	}
+	if stored := m.stored(t, first); m.versions(t, "flow_bars_1m") != "1" || !stored.SameFacts(first) {
+		t.Fatalf("%s versions, %+v", m.versions(t, "flow_bars_1m"), stored)
+	}
+}

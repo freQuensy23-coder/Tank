@@ -32,7 +32,7 @@ func supersede(stored, row marketdata.Row) (marketdata.Row, bool) {
 			row = keepValue(known, next)
 		}
 	case marketdata.Liquidation:
-		if known, ok := stored.(marketdata.Liquidation); ok && next.NotionalUSD == nil {
+		if known, ok := stored.(marketdata.Liquidation); ok && known.NotionalUSD != nil {
 			next.NotionalUSD = known.NotionalUSD
 			row = next
 		}

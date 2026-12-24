@@ -134,10 +134,11 @@ func canonical[T any](text *string) *string {
 	return encoded(found)
 }
 
-type evidence interface {
+type evidence[T any] interface {
 	identity() (string, bool)
 	complete() bool
 	unobserved() string
+	valuedAs(old T, sameBar bool) T
 }
 
 func moments(texts ...string) (string, bool) {
@@ -159,12 +160,29 @@ func (s Segment) unobserved() string {
 	return *encoded(s)
 }
 
+func (s Segment) native() string {
+	s.Complete, s.CoverageReason = false, nil
+	s.BuyNotional, s.SellNotional, s.SizeBuckets = nil, nil, nil
+	return s.unobserved()
+}
+
+func (s Segment) valuedAs(old Segment, sameBar bool) Segment {
+	known := s.BuyNotional != nil && s.SellNotional != nil
+	if old.BuyNotional == nil || old.SellNotional == nil || known && !sameBar || s.native() != old.native() {
+		return s
+	}
+	s.BuyNotional, s.SellNotional, s.SizeBuckets = old.BuyNotional, old.SellNotional, old.SizeBuckets
+	return s
+}
+
 func (r Reference) identity() (string, bool) { return moments(r.Boundary) }
 func (r Reference) complete() bool           { return r.Complete }
 func (r Reference) unobserved() string {
 	r.ObservedAt = ""
 	return *encoded(r)
 }
+
+func (r Reference) valuedAs(Reference, bool) Reference { return r }
 
 func SameTrades(a, b marketdata.FlowBar) bool {
 	for _, bar := range []*marketdata.FlowBar{&a, &b} {
@@ -175,11 +193,14 @@ func SameTrades(a, b marketdata.FlowBar) bool {
 }
 
 func keepUSD(stored, row marketdata.FlowBar) marketdata.FlowBar {
-	if row.BuyUSD != nil || row.SellUSD != nil || stored.BuyUSD == nil || stored.SellUSD == nil {
+	if stored.BuyUSD == nil || stored.SellUSD == nil {
 		return row
 	}
 	valued := row
-	valued.BuyUSD, valued.SellUSD, valued.SizeBuckets = stored.BuyUSD, stored.SellUSD, stored.SizeBuckets
+	valued.BuyUSD, valued.SellUSD = stored.BuyUSD, stored.SellUSD
+	if stored.SizeBuckets != nil {
+		valued.SizeBuckets = stored.SizeBuckets
+	}
 	if SameTrades(stored, valued) {
 		return valued
 	}
@@ -205,7 +226,7 @@ func merge(stored, row marketdata.FlowBar) (merged marketdata.FlowBar, changed b
 	return merged, !merged.SameFacts(stored)
 }
 
-func mergeEvidence[T evidence](stored, row *string, keep bool) *string {
+func mergeEvidence[T evidence[T]](stored, row *string, keep bool) *string {
 	before, storedErr := parse[[]T](stored)
 	after, rowErr := parse[[]T](row)
 	if storedErr != nil || rowErr != nil || stored == nil {
@@ -222,6 +243,9 @@ func mergeEvidence[T evidence](stored, row *string, keep bool) *string {
 	for _, item := range after {
 		id, ok := item.identity()
 		old, had := known[id]
+		if ok && had {
+			item = item.valuedAs(old, keep)
+		}
 		if ok && had && (old.unobserved() == item.unobserved() || keep && old.complete() && !item.complete()) {
 			item = old
 		}
@@ -243,7 +267,7 @@ func mergeEvidence[T evidence](stored, row *string, keep bool) *string {
 	return encoded(merged)
 }
 
-func compareMoments(a, b evidence) int {
+func compareMoments(a, b any) int {
 	left, right := timesOf(a), timesOf(b)
 	for i := range left {
 		if c := left[i].Compare(right[i]); c != 0 {
@@ -253,7 +277,7 @@ func compareMoments(a, b evidence) int {
 	return 0
 }
 
-func timesOf(item evidence) [2]time.Time {
+func timesOf(item any) [2]time.Time {
 	var texts [2]string
 	switch v := item.(type) {
 	case Segment:

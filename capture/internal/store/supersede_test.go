@@ -25,6 +25,8 @@ func TestSupersede(t *testing.T) {
 	liquidation := marketdata.Liquidation{Instrument: instrument, TS: minuteAt(0), EventHash: "x", Side: "LONG_LIQ", QtyNative: dec("1")}
 	paid := liquidation
 	paid.NotionalUSD = ptr(dec("4"))
+	repriced := paid
+	repriced.NotionalUSD = ptr(dec("4.001"))
 	tail := mark("1.0000000000000000004")
 	for _, c := range []struct {
 		name         string
@@ -49,6 +51,7 @@ func TestSupersede(t *testing.T) {
 		{"confirmation arrives", book, confirmed, confirmed, true},
 		{"other book at the same time", confirmed, moved, moved, true},
 		{"dollars of a liquidation stay", paid, liquidation, paid, false},
+		{"the first dollars of a liquidation stay", paid, repriced, paid, false},
 		{"dollars of a liquidation arrive", liquidation, paid, paid, true},
 	} {
 		got, changed := supersede(c.stored, c.next)

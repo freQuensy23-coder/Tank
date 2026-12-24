@@ -49,7 +49,7 @@ func TestCoinbaseReprintKeepsTheFirstStamp(t *testing.T) {
 	w.Add(live)
 	w.Add(&rest)
 	w.Add(&other)
-	if err := w.Flush(ws); err != nil {
+	if err := w.Flush(testkit.Context(t), ws); err != nil {
 		t.Fatal(err)
 	}
 	var stamps []string
@@ -82,7 +82,7 @@ func TestKrakenReprintKeepsTheFirstStampAndOthersPassThrough(t *testing.T) {
 	for _, tr := range []*normalize.Trade{kraken, &rest, binance, &again} {
 		w.Add(tr)
 	}
-	if err := w.Flush(ws); err != nil {
+	if err := w.Flush(testkit.Context(t), ws); err != nil {
 		t.Fatal(err)
 	}
 	var stamps []string
@@ -127,7 +127,7 @@ func add(w *Trades, count int) time.Time {
 func TestOnlyTheRefusedTradeIsLostAndLogged(t *testing.T) {
 	sink, log := &picky{refused: `"trade_id":"tc"`}, &bytes.Buffer{}
 	w := writer(sink, log)
-	if err := w.Flush(add(w, 7)); err != nil {
+	if err := w.Flush(testkit.Context(t), add(w, 7)); err != nil {
 		t.Fatal(err)
 	}
 	if len(sink.got) != 6 || strings.Contains(string(bytes.Join(sink.got, nil)), sink.refused) {
@@ -142,14 +142,14 @@ func TestTradesWaitWhileClickHouseIsDown(t *testing.T) {
 	sink := &picky{down: 1}
 	w := writer(sink, &bytes.Buffer{})
 	at := add(w, 3)
-	if err := w.Flush(at); err == nil {
+	if err := w.Flush(testkit.Context(t), at); err == nil {
 		t.Fatal("the failure is hidden")
 	}
 	w.Add(print("later", at))
-	if err := w.Flush(at); err != nil || len(sink.got) != 4 || !strings.Contains(string(sink.got[3]), "later") {
+	if err := w.Flush(testkit.Context(t), at); err != nil || len(sink.got) != 4 || !strings.Contains(string(sink.got[3]), "later") {
 		t.Fatalf("%d trades, %v", len(sink.got), err)
 	}
-	if err := w.Flush(at); err != nil || len(sink.got) != 4 {
+	if err := w.Flush(testkit.Context(t), at); err != nil || len(sink.got) != 4 {
 		t.Fatal("stored trades are sent again")
 	}
 }
@@ -158,10 +158,10 @@ func TestAFailureWhileSplittingKeepsWhatIsNotStored(t *testing.T) {
 	sink := &picky{refused: `"trade_id":"tb"`, down: 5}
 	w := writer(sink, &bytes.Buffer{})
 	at := add(w, 4)
-	if err := w.Flush(at); err == nil || len(sink.got) != 1 {
+	if err := w.Flush(testkit.Context(t), at); err == nil || len(sink.got) != 1 {
 		t.Fatalf("%d trades, %v", len(sink.got), err)
 	}
-	if err := w.Flush(at); err != nil || len(sink.got) != 3 {
+	if err := w.Flush(testkit.Context(t), at); err != nil || len(sink.got) != 3 {
 		t.Fatalf("%d trades, %v", len(sink.got), err)
 	}
 }

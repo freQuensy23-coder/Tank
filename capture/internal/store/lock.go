@@ -46,7 +46,6 @@ type Lock struct {
 	lostOnce sync.Once
 	stop     context.CancelFunc
 	done     chan struct{}
-	released bool
 }
 
 type lockTiming struct {
@@ -57,7 +56,11 @@ var defaultLockTiming = lockTiming{
 	poll: 2 * time.Second, ping: 5 * time.Second, retry: time.Second, retryMax: 30 * time.Second, connectMax: 10 * time.Second,
 }
 
-const lockCloseTime = 5 * time.Second
+const (
+	lockCloseTime  = 5 * time.Second
+	listenRetry    = time.Second
+	listenRetryMax = 30 * time.Second
+)
 
 func (s *Store) Lock(ctx context.Context, key string) (*Lock, error) {
 	return s.lock(ctx, key, defaultLockTiming)
@@ -138,6 +141,37 @@ func holder(ctx context.Context, conn lockConn, id int64) (uint32, error) {
 
 func (l *Lock) watch(ctx context.Context) {
 	defer close(l.done)
+	raised := guard(func() error {
+		l.keep(ctx)
+		return nil
+	})
+	if raised != nil {
+		l.log.Error("writer lock watch failed: stopping", "key", l.key, "class", fault.KindOf(raised), "at", site(raised))
+	}
+	err := guard(func() error { return l.free(ctx) })
+	if err != nil {
+		l.log.Warn("writer lock not released", "key", l.key, "class", fault.KindOf(err), "at", site(err))
+	}
+	if raised != nil {
+		l.markLost()
+	}
+}
+
+func (l *Lock) free(ctx context.Context) error {
+	if !l.held.Swap(false) {
+		return nil
+	}
+	l.mu.Lock()
+	conn := l.conn
+	l.mu.Unlock()
+	defer closeQuietly(ctx, conn)
+	safe, cancel := context.WithTimeout(context.WithoutCancel(ctx), lockCloseTime)
+	defer cancel()
+	_, err := conn.Exec(safe, "SELECT pg_advisory_unlock($1)", l.id)
+	return err
+}
+
+func (l *Lock) keep(ctx context.Context) {
 	for l.clock.Sleep(ctx, l.timing.ping) == nil {
 		l.mu.Lock()
 		conn := l.conn
@@ -229,25 +263,8 @@ func (l *Lock) Held() bool { return l.held.Load() }
 func (l *Lock) Lost() <-chan struct{} { return l.lost }
 
 func (l *Lock) Release() {
-	l.mu.Lock()
-	if l.released {
-		l.mu.Unlock()
-		return
-	}
-	l.released = true
-	l.mu.Unlock()
 	l.stop()
 	<-l.done
-	if !l.held.Swap(false) {
-		return
-	}
-	l.mu.Lock()
-	conn := l.conn
-	l.mu.Unlock()
-	ctx, cancel := context.WithTimeout(context.Background(), lockCloseTime)
-	defer cancel()
-	_, _ = conn.Exec(ctx, "SELECT pg_advisory_unlock($1)", l.id)
-	_ = conn.Close(ctx)
 }
 
 func (s *Store) Listen(ctx context.Context, channel string) (<-chan string, error) {
@@ -256,36 +273,49 @@ func (s *Store) Listen(ctx context.Context, channel string) (<-chan string, erro
 		return nil, err
 	}
 	out := make(chan string, 64)
-	go func(conn *pgx.Conn) {
+	go func() {
 		defer close(out)
-		backoff := time.Second
-		for {
-			if conn == nil {
-				if s.clock.Sleep(ctx, backoff) != nil {
-					return
-				}
-				next, err := s.listen(ctx, channel)
-				if err != nil {
-					backoff = min(2*backoff, 30*time.Second)
-					continue
-				}
-				conn, backoff = next, time.Second
-				deliver(out, "")
-			}
-			n, err := conn.WaitForNotification(ctx)
-			if err != nil {
-				closeQuietly(ctx, conn)
-				conn = nil
-				if ctx.Err() != nil {
-					return
-				}
-				s.log.Warn("notification connection lost; reconnecting", "channel", channel, "kind", fault.KindOf(err))
-				continue
-			}
-			deliver(out, n.Payload)
-		}
-	}(conn)
+		s.follow(ctx, conn, channel, out)
+	}()
 	return out, nil
+}
+
+func (s *Store) follow(ctx context.Context, conn *pgx.Conn, channel string, out chan<- string) {
+	for conn != nil {
+		err := guard(func() error { return relay(ctx, conn, out) })
+		if ctx.Err() != nil {
+			return
+		}
+		s.log.Warn("notification connection lost; reconnecting", "channel", channel, "class", fault.KindOf(err), "at", site(err))
+		if conn = s.listenAgain(ctx, channel); conn != nil {
+			deliver(out, "")
+		}
+	}
+}
+
+func relay(ctx context.Context, conn *pgx.Conn, out chan<- string) error {
+	defer closeQuietly(ctx, conn)
+	for {
+		n, err := conn.WaitForNotification(ctx)
+		if err != nil {
+			return err
+		}
+		deliver(out, n.Payload)
+	}
+}
+
+func (s *Store) listenAgain(ctx context.Context, channel string) *pgx.Conn {
+	for backoff := listenRetry; s.clock.Sleep(ctx, backoff) == nil; backoff = min(2*backoff, listenRetryMax) {
+		var conn *pgx.Conn
+		err := guard(func() (err error) {
+			conn, err = s.listen(ctx, channel)
+			return err
+		})
+		if err == nil {
+			return conn
+		}
+	}
+	return nil
 }
 
 func deliver(out chan<- string, payload string) {

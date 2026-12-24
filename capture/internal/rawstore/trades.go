@@ -31,7 +31,10 @@ type Trades struct {
 	stamps       map[string]time.Time
 }
 
-const stampKeep = 26 * time.Hour
+const (
+	stampKeep = 26 * time.Hour
+	flushTime = 60 * time.Second
+)
 
 var restStamped = map[string]bool{"coinbase": true, "kraken": true}
 
@@ -115,7 +118,7 @@ func (t *Trades) Add(tr *normalize.Trade) {
 	t.mu.Unlock()
 }
 
-func (t *Trades) Flush(now time.Time) error {
+func (t *Trades) Flush(ctx context.Context, now time.Time) error {
 	t.mu.Lock()
 	lines := t.buf
 	t.buf = nil
@@ -128,7 +131,7 @@ func (t *Trades) Flush(now time.Time) error {
 	if len(lines) == 0 {
 		return nil
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, flushTime)
 	defer cancel()
 	left, err := t.insert(ctx, lines)
 	if err != nil {
