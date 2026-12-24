@@ -266,6 +266,9 @@ func (h *Handler) ask(ctx context.Context, asked question, to target) error {
 	if err != nil {
 		return err
 	}
+	if known != nil && to.event == nil {
+		to.event = known.EventID
+	}
 	content := asked.content
 	content.Files = nil
 	if file := media(asked.message); file != nil && known != nil && known.Status != rows.SessionClosed {

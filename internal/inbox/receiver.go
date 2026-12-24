@@ -172,7 +172,10 @@ func (r *Receiver) callback(ctx context.Context, raw json.RawMessage) error {
 	if !applied {
 		return r.answer(ctx, id, pytext.Slice(text, 0, alertLimit), true)
 	}
-	return errors.Join(r.answer(ctx, id, text, false), r.Client.ClearButtons(ctx, chat, messageID))
+	if err := r.answer(ctx, id, text, false); err != nil {
+		return err
+	}
+	return r.Client.ClearButtons(ctx, chat, messageID)
 }
 
 func (r *Receiver) answer(ctx context.Context, id, text string, alert bool) error {
