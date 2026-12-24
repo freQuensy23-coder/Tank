@@ -3,9 +3,11 @@
 package pipeline
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strings"
 	"sync"
 	"testing"
@@ -105,11 +107,11 @@ func TestAnswersOfAnExpiredItemAreForgotten(t *testing.T) {
 	})
 	w.settle()
 	same(t, w.state("i"), "NEW HTTPStatusError - - 29")
-	same(t, fmt.Sprint(len(w.p.router.answers)), "1")
+	same(t, fmt.Sprint(len(w.p.answers)), "1")
 	w.env.Clock.Advance(15 * time.Minute)
 	w.settle()
 	same(t, w.state("i"), "EXPIRED HTTPStatusError - - 30")
-	same(t, fmt.Sprint(len(w.p.router.answers)), "0")
+	same(t, fmt.Sprint(len(w.p.answers)), "0")
 }
 
 func TestFilterDecisionIsOneTransactionAndLosesToASettledItem(t *testing.T) {
@@ -121,12 +123,13 @@ func TestFilterDecisionIsOneTransactionAndLosesToASettledItem(t *testing.T) {
 	same(t, w.state("i"), "NEW - - - 0")
 	same(t, w.paid("i"), "0 0 0")
 	w.cards.refuse(nil)
+	w.item("j", "S30", "j", unscored)
 	w.onScore(func(context.Context, string, string) (float64, contracts.Usage, error) {
-		w.exec(`UPDATE tank.items SET status = 'EXPIRED', outcome = 'x' WHERE item_id = 'i'`)
+		w.exec(`UPDATE tank.items SET status = 'EXPIRED', outcome = 'x' WHERE item_id = 'j'`)
 		return 0.1, contracts.Usage{}, nil
 	})
-	filter{w.p}.Do(w.ctx(), w.get("i"))
-	same(t, w.state("i"), "EXPIRED x - - 0")
+	filter{w.p}.Do(w.ctx(), w.get("j"))
+	same(t, w.state("j"), "EXPIRED x - - 0")
 }
 
 func TestPort_routing_requires_calibration_only_with_candidates(t *testing.T) {
@@ -176,7 +179,7 @@ func TestScoresArePaidOnceAndNoWinnerIsChosenFromSomeOfThem(t *testing.T) {
 	same(t, w.state("i"), "WITH_AGENT - ADDED b 0")
 	same(t, w.paid("i"), "4 40 4")
 	same(t, fmt.Sprint(w.get("i").Route.Scores, w.get("i").Route.Candidates), "map[a:0.9 b:0.95 c:0.1] [a b c]")
-	if len(w.p.router.answers) != 0 {
+	if len(w.p.answers) != 0 {
 		t.Fatal("answers of a routed item are kept")
 	}
 }
@@ -206,8 +209,13 @@ func TestPanickingCallFailsTheAttempt(t *testing.T) {
 	w.event("a", "aave", time.Hour)
 	w.item("i", "S30", "Aave")
 	w.onScore(func(context.Context, string, string) (float64, contracts.Usage, error) { panic("private text") })
+	var log bytes.Buffer
+	w.p.Log = slog.New(slog.NewTextHandler(&log, nil))
 	w.settle()
 	same(t, w.state("i"), "NEW Panic - - 1")
+	if text := log.String(); !strings.Contains(text, "class=Panic at=pipeline_integration_test.go:") || strings.Contains(text, "private") {
+		t.Fatal(text)
+	}
 }
 
 func TestEventThatMergesOrClosesWhileItIsScored(t *testing.T) {
@@ -466,4 +474,68 @@ func TestItemWithoutHiddenFieldsStillFindsItsRelatives(t *testing.T) {
 	w.exec(`UPDATE tank.items SET meta = '{}' WHERE item_id = 'b'`)
 	w.settle()
 	same(t, w.state("b"), "NEW - - - 0")
+}
+
+func TestEventFoundDuringScoringIsAskedWhenTheChosenOneCloses(t *testing.T) {
+	w := newWorld(t)
+	w.event("a", "aave", time.Hour)
+	w.event("b", "aave", time.Hour)
+	w.item("i", "S30", "Aave")
+	var once sync.Once
+	w.onScore(func(_ context.Context, _, text string) (float64, contracts.Usage, error) {
+		once.Do(func() {
+			w.env.Clock.Advance(10 * time.Second)
+			w.lifecycle("a", "CLOSED", nil)
+			w.exec(`UPDATE tank.events SET last_news_at = $1 WHERE event_id = 'b'`, w.env.Clock.Now())
+			w.event("c", "aave", 0)
+		})
+		return map[string]float64{"a": 0.9, "b": 0.7, "c": 0.8}[text], contracts.Usage{}, nil
+	})
+	w.settle()
+	same(t, w.state("i"), "WITH_AGENT - ADDED c 0")
+	same(t, fmt.Sprint(w.get("i").Route.Candidates), "[b c]")
+}
+
+func TestFilterAnswerSurvivesAFailedTransaction(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"i": 0.9})
+	w.item("i", "S30", "i", unscored)
+	w.cards.refuse(errors.New("private text"))
+	filter{w.p}.Do(w.ctx(), w.get("i"))
+	same(t, w.model.take(), "i")
+	w.cards.refuse(nil)
+	w.settle()
+	same(t, w.model.take(), "")
+	same(t, w.state("i"), "WITH_AGENT - NEW_SESSION - 0")
+	same(t, w.paid("i"), "1 10 1")
+	same(t, fmt.Sprint(len(w.p.answers)), "0")
+}
+
+func TestPort_answers_received_before_a_cancellation_are_counted_and_kept(t *testing.T) {
+	w := newWorld(t)
+	for _, id := range []string{"a", "b", "c"} {
+		w.event(id, "aave", time.Hour)
+	}
+	w.item("i", "S30", "Aave")
+	ctx, cancel := context.WithCancel(w.ctx())
+	var answered sync.WaitGroup
+	answered.Add(2)
+	w.onScore(func(ctx context.Context, _, text string) (float64, contracts.Usage, error) {
+		if text == "b" {
+			answered.Wait()
+			cancel()
+			return 0, contracts.Usage{}, ctx.Err()
+		}
+		answered.Done()
+		return map[string]float64{"a": 0.95, "c": 0.9}[text], contracts.Usage{TokensIn: 10}, nil
+	})
+	w.p.router.Do(ctx, w.get("i"))
+	same(t, w.state("i"), "NEW - - - 0")
+	same(t, w.paid("i"), "2 20 0")
+	w.model.take()
+	w.scores(map[string]float64{"b": 0.95})
+	w.settle()
+	same(t, w.model.take(), "b")
+	same(t, w.state("i"), "WITH_AGENT - ADDED a 0")
+	same(t, w.paid("i"), "3 30 1")
 }

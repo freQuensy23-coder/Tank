@@ -49,6 +49,7 @@ type Pipeline struct {
 
 	mu      sync.Mutex
 	stopped chan struct{}
+	answers map[string]map[string]answer
 }
 
 var _ contracts.Pipeline = (*Pipeline)(nil)
@@ -63,7 +64,7 @@ func New(d Deps) (*Pipeline, error) {
 	}
 	d.Log = d.Log.With(redact.LoggerKey, "tank.pipeline")
 	p := &Pipeline{
-		Deps: d, views: views,
+		Deps: d, views: views, answers: map[string]map[string]answer{},
 		filterLoop: &workloop.Loop[string, rows.Item]{
 			Name: "filter", Slots: filterSlots, Timeout: workTimeout, Clock: d.Clock, Log: d.Log, Lost: d.Lost,
 		},
@@ -72,9 +73,9 @@ func New(d Deps) (*Pipeline, error) {
 		},
 	}
 	p.router = &router{
-		Pipeline: p, answers: map[string]map[string]float64{},
-		window: seconds(d.Gen.ThresholdFloat("routing_window_days", defaultWindowDays) * 24 * 60 * 60),
-		wait:   seconds(d.Gen.ThresholdFloat("release_sibling_wait_s", defaultSiblingWait)),
+		Pipeline: p,
+		window:   seconds(d.Gen.ThresholdFloat("routing_window_days", defaultWindowDays) * 24 * 60 * 60),
+		wait:     seconds(d.Gen.ThresholdFloat("release_sibling_wait_s", defaultSiblingWait)),
 	}
 	return p, nil
 }
@@ -136,7 +137,7 @@ func (p *Pipeline) cutoff(name string) (float64, error) {
 	return value, nil
 }
 
-func (p *Pipeline) fail(ctx context.Context, item rows.Item, class string, stage newsdb.Stage, after time.Duration) (rows.ItemStatus, error) {
+func (p *Pipeline) fail(ctx context.Context, item rows.Item, class string, stage newsdb.Stage, after time.Duration) error {
 	var status rows.ItemStatus
 	err := p.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) (err error) {
 		status, err = newsdb.Fail(ctx, tx, item.ItemID, class, stage, after, p.Clock.Now())
@@ -145,5 +146,8 @@ func (p *Pipeline) fail(ctx context.Context, item rows.Item, class string, stage
 		}
 		return p.OpsCards.Items(ctx, tx, item.ItemID)
 	})
-	return status, err
+	if err == nil && status != rows.ItemNew {
+		p.forget(item.ItemID)
+	}
+	return err
 }

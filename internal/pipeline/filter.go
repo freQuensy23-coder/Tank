@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
@@ -27,10 +28,11 @@ func (f filter) Do(ctx context.Context, item rows.Item) workloop.Outcome {
 	if err != nil {
 		return workloop.Retry(err)
 	}
-	score, usage, err := f.Classifier.Score(ctx, f.views.FilterQuestion(), f.views.FilterState(f.views.Item(item)))
+	given, err := f.ask(ctx, item)
 	if err != nil {
-		return workloop.Retry(errors.Join(err, f.paidFailure(ctx, item.ItemID, usage)))
+		return workloop.Retry(err)
 	}
+	score, usage := given.score, given.usage
 	err = f.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 		if err := newsdb.AddScore(ctx, tx, item.ItemID, newsdb.Score{
 			Relevance: &score, Calls: 1, TokensIn: usage.TokensIn, TokensOut: usage.TokensOut, Now: f.Clock.Now(),
@@ -49,16 +51,29 @@ func (f filter) Do(ctx context.Context, item rows.Item) workloop.Outcome {
 	if err != nil {
 		return workloop.Retry(err)
 	}
+	f.forget(item.ItemID)
 	return workloop.Done()
 }
 
-func (f filter) paidFailure(ctx context.Context, itemID string, usage contracts.Usage) error {
-	if usage == (contracts.Usage{}) {
-		return nil
+func (f filter) ask(ctx context.Context, item rows.Item) (answer, error) {
+	state := f.views.FilterState(f.views.Item(item))
+	key, err := record.SHA256(state)
+	if err != nil {
+		return answer{}, err
 	}
-	return newsdb.AddScore(ctx, f.Store, itemID, newsdb.Score{
-		Calls: 1, TokensIn: usage.TokensIn, TokensOut: usage.TokensOut, Now: f.Clock.Now(),
-	})
+	if given, ok := f.known(item.ItemID, key); ok {
+		return given, nil
+	}
+	score, usage, err := f.Classifier.Score(ctx, f.views.FilterQuestion(), state)
+	if err != nil {
+		if usage != (contracts.Usage{}) {
+			err = errors.Join(err, f.spend(ctx, item.ItemID, usage))
+		}
+		return answer{}, err
+	}
+	given := answer{score: score, usage: usage}
+	f.remember(item.ItemID, key, given)
+	return given, nil
 }
 
 func (f filter) Later(ctx context.Context, item rows.Item, at time.Time) error {
@@ -66,6 +81,5 @@ func (f filter) Later(ctx context.Context, item rows.Item, at time.Time) error {
 }
 
 func (f filter) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {
-	_, err := f.fail(ctx, item, class, newsdb.StageFilter, after)
-	return err
+	return f.fail(ctx, item, class, newsdb.StageFilter, after)
 }

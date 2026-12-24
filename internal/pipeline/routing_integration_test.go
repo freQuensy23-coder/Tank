@@ -128,7 +128,7 @@ func TestParity_route_item(t *testing.T) {
 			got["message"], err = record.Decode(w.message("new"))
 			must(t, err)
 		}
-		if problem := golden.Diff(c.Out, got, golden.CompareOptions{IntEqFloat: true}); problem != "" {
+		if problem := golden.Diff(c.Out, got, golden.CompareOptions{}); problem != "" {
 			t.Errorf("%s: %s\n%s", c.Name, c.Args, problem)
 		}
 	}

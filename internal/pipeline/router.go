@@ -32,9 +32,6 @@ var (
 type router struct {
 	*Pipeline
 	window, wait time.Duration
-
-	mu      sync.Mutex
-	answers map[string]map[string]float64
 }
 
 var _ workloop.Source[string, rows.Item] = (*router)(nil)
@@ -58,7 +55,7 @@ func (r *router) Do(ctx context.Context, item rows.Item) workloop.Outcome {
 			return workloop.Later(earlier(now.Add(siblingRecheck), deadline))
 		}
 	}
-	for {
+	for ; ; now = r.Clock.Now() {
 		route, err := r.choose(ctx, item, related, now)
 		if err != nil {
 			return workloop.Retry(err)
@@ -143,58 +140,31 @@ func (r *router) score(ctx context.Context, itemID string, view record.Record, c
 			return nil, err
 		}
 		if known, ok := r.known(itemID, key); ok {
-			scores[i] = known
+			scores[i] = known.score
 			continue
 		}
 		asking.Go(func() {
 			defer func() {
-				if caught := recover(); caught != nil {
+				if recover() != nil {
+					r.Log.Error("Decision-1 call panicked", "class", string(fault.Panic), "at", panicSite())
 					failures[i] = fault.Wrap(fault.Panic, nil, "Decision-1 call panicked")
 				}
 			}()
 			scores[i], usages[i], failures[i] = r.Classifier.Score(ctx, r.views.RouteQuestion(), state)
 			if failures[i] == nil {
-				r.remember(itemID, key, scores[i])
+				r.remember(itemID, key, answer{score: scores[i], usage: usages[i]})
 			}
 			paid[i] = failures[i] == nil || usages[i] != (contracts.Usage{})
 		})
 	}
 	asking.Wait()
-	spent := newsdb.Score{Now: r.Clock.Now()}
+	var spent []contracts.Usage
 	for i, usage := range usages {
 		if paid[i] {
-			spent.Calls++
-			spent.TokensIn += usage.TokensIn
-			spent.TokensOut += usage.TokensOut
+			spent = append(spent, usage)
 		}
 	}
-	failure := errors.Join(failures...)
-	if spent.Calls > 0 {
-		failure = errors.Join(failure, newsdb.AddScore(ctx, r.Store, itemID, spent))
-	}
-	return scores, failure
-}
-
-func (r *router) known(itemID, key string) (float64, bool) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	score, ok := r.answers[itemID][key]
-	return score, ok
-}
-
-func (r *router) remember(itemID, key string, score float64) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.answers[itemID] == nil {
-		r.answers[itemID] = map[string]float64{}
-	}
-	r.answers[itemID][key] = score
-}
-
-func (r *router) forget(itemID string) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	delete(r.answers, itemID)
+	return scores, errors.Join(errors.Join(failures...), r.spend(ctx, itemID, spent...))
 }
 
 func (r *router) give(ctx context.Context, item rows.Item, route rows.Route) error {
@@ -229,9 +199,5 @@ func (r *router) Later(ctx context.Context, item rows.Item, at time.Time) error 
 }
 
 func (r *router) Fail(ctx context.Context, item rows.Item, class string, _ bool, after time.Duration) error {
-	status, err := r.fail(ctx, item, class, newsdb.StageRoute, after)
-	if err == nil && status != rows.ItemNew {
-		r.forget(item.ItemID)
-	}
-	return err
+	return r.fail(ctx, item, class, newsdb.StageRoute, after)
 }

@@ -251,7 +251,7 @@ def written_scenarios():
     )
     yield "exactly-the-cutoff", scenario(aave, events=[event("a", 1, ["aave"])], scores={"a": 0.5})
     yield "below-the-cutoff", scenario(aave, events=[event("a", 1, ["aave"])], scores={"a": 0.4999999})
-    yield "zero-cutoff", scenario(aave, events=[event("a", 1, ["aave"])], scores={"a": 0}, cutoff=0)
+    yield "zero-cutoff", scenario(aave, events=[event("a", 1, ["aave"])], scores={"a": 0.0}, cutoff=0)
     yield "token-only", scenario(aave, events=[event("a", 1, [], ["aave:AAVE"])], scores={"a": 0.7})
     yield "other-token", scenario(aave, events=[event("a", 1, ["uniswap"], ["uniswap:UNI"])])
     yield "window-edges", scenario(
