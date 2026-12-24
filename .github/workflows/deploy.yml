@@ -47,7 +47,7 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     environment: production
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - name: Deploy only from main
         run: |
@@ -63,7 +63,7 @@ jobs:
           sha=$(git rev-parse --verify "${INPUT_SHA:-HEAD}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "$sha is not a commit of main"; exit 1; }
           mkdir -p "$RUNNER_TEMP/tank-orchestrator"
-          cp scripts/deploy/deploy.sh scripts/deploy/*.py "$RUNNER_TEMP/tank-orchestrator/"
+          cp scripts/deploy/*.sh scripts/deploy/*.py "$RUNNER_TEMP/tank-orchestrator/"
           git checkout -q "$sha"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Wait for the CI images of the commit
@@ -115,12 +115,18 @@ jobs:
           fi
           if git cat-file -e "$SHA:deploy/grafana/nginx/compose.yaml" 2>/dev/null; then files+=(deploy/grafana/nginx/compose.yaml); fi
           if git cat-file -e "$SHA:apify/x-reader" 2>/dev/null; then files+=(apify/x-reader); fi
+          if git cat-file -e "$SHA:deploy/schema-version" 2>/dev/null; then
+            git show "$SHA:deploy/schema-version" | cmp -s - <(printf '1\n') || { echo 'Unsupported schema version'; exit 1; }
+            files+=(deploy/schema-version tools/openma_export/export.py)
+            if git cat-file -e "$SHA:deploy/cutover-chats" 2>/dev/null; then files+=(deploy/cutover-chats); fi
+          fi
           git archive "$SHA" "${files[@]}" | ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n bash -eu -c '
             install -d -m 700 $release
             stage=\$(mktemp -d $release/.stage.XXXXXXXX)
             trap \"rm -rf \$stage\" EXIT
             tar -x -C \$stage -p --no-same-owner
             if [ -d $release/stack ]; then diff -qr \$stage $release/stack; else mv -T \$stage $release/stack; fi'"
-          tar -C "$RUNNER_TEMP/tank-orchestrator" -cf - deploy.sh apify_worker.py grafana.py |
+          tar -C "$RUNNER_TEMP/tank-orchestrator" -cf - deploy.sh schema.sh cutover.sh replay.sh apify_worker.py grafana.py |
             ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n tar -C /srv/tank-deploy --no-same-owner -xf -"
-          ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n /srv/tank-deploy/deploy.sh $SHA"
+          ssh "${ssh_opts[@]}" -o ServerAliveInterval=30 -o ServerAliveCountMax=20 "$SSH_USER@$SSH_HOST" \
+            "sudo -n bash -o pipefail -c '/srv/tank-deploy/deploy.sh $SHA 2>&1 | tee -ip /srv/tank-deploy/deploy.log'"

@@ -75,6 +75,7 @@ class Rehearsal:
         self.work = options.work.resolve()
         self.old_commit = options.old
         self.new_commit = options.new
+        self.patches = [file.resolve() for file in options.patch]
         self.sandbox = options.sandbox_image
         self.project = "tankgo-deploy-" + secrets.token_hex(4)
         self.store = self.project + "-store"
@@ -127,6 +128,9 @@ class Rehearsal:
             archive.extractall(folder, filter="data")
         for path, content in (extra or {}).items():
             (folder / path).write_text(content)
+        if commit == self.new_commit:
+            for file in self.patches:
+                self.run("patch", "-p1", "-i", file, cwd=folder)
         self.run("chmod", "-R", "u+rwX,go+rX", folder)
         return folder
 
@@ -420,6 +424,7 @@ def main():
     parser.add_argument("--old", default=OLD_COMMIT)
     parser.add_argument("--new", default="HEAD")
     parser.add_argument("--sandbox-image", required=True)
+    parser.add_argument("--patch", type=Path, action="append", default=[], help="a change to rehearse before it is committed")
     parser.add_argument("--keep", action="store_true")
     options = parser.parse_args()
     rehearsal = Rehearsal(options)

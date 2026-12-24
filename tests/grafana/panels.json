@@ -1,0 +1,291 @@
+{
+ "tank-pipeline 1 Feeds · last 50 reads": {
+  "Source": [
+   "S02",
+   "S01",
+   "S03"
+  ],
+  "Feed": [
+   "page",
+   "rss",
+   "json"
+  ],
+  "Last read": [
+   1767226260000,
+   1767226200000,
+   null
+  ],
+  "Last successful read": [
+   null,
+   1767226200000,
+   null
+  ],
+  "OK reads": [
+   0,
+   3,
+   0
+  ],
+  "Failed reads": [
+   2,
+   1,
+   0
+  ],
+  "Pause until": [
+   4102444800000,
+   null,
+   null
+  ],
+  "Last error": [
+   "HTTP 503",
+   null,
+   null
+  ]
+ },
+ "tank-pipeline 2 Agent sessions started · by current status": {
+  "Time": [
+   1767225600000,
+   1767226200000
+  ],
+  "CLOSED": [
+   1,
+   null
+  ],
+  "FAILED": [
+   null,
+   2
+  ],
+  "OPEN": [
+   1,
+   3
+  ]
+ },
+ "tank-pipeline 3 Failed sessions · by reason": {
+  "Reason": [
+   "All failed sessions",
+   "model_rate_limited_error",
+   "No reason recorded"
+  ],
+  "Failed sessions": [
+   2,
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 4 Analyst model turns": {
+  "Time": [
+   1767225600000,
+   1767226200000
+  ],
+  "Model turns": [
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 5 Session start to first sent card": {
+  "Time": [
+   1767225600000
+  ],
+  "Median": [
+   200
+  ],
+  "P95": [
+   200
+  ],
+  "Sessions": [
+   1
+  ]
+ },
+ "tank-pipeline 35 Cards · delivery": {
+  "Evidence": [
+   "Created in range",
+   "Created · FAILED",
+   "Created · NO MESSAGE",
+   "Created · SENT",
+   "Sent in range",
+   "Sent · without a session"
+  ],
+  "Cards": [
+   5,
+   1,
+   1,
+   3,
+   3,
+   1
+  ]
+ },
+ "tank-pipeline 36 Publication decisions · calls in range": {
+  "Outcome": [
+   "All publication calls",
+   "NOT PUBLISHED",
+   "PUBLISHED",
+   "REFUSED",
+   "Unknown"
+  ],
+  "Recorded reason": [
+   null,
+   "BELOW_MAJOR",
+   "FIRST_CARD",
+   "Unknown / unclassified",
+   "Unknown / unclassified"
+  ],
+  "Calls": [
+   4,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 6 Watches of the analyst · current state": {
+  "Kind": [
+   "METRIC",
+   "METRIC",
+   "MILESTONE",
+   "MILESTONE",
+   "REVIEW"
+  ],
+  "Current state": [
+   "ARMED",
+   "FIRED",
+   "CONFIRMED",
+   "EXPIRED",
+   "FIRED"
+  ],
+  "Watches": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 7 Fired watches of the analyst · used by a decision": {
+  "Kind": [
+   "METRIC",
+   "REVIEW"
+  ],
+  "Used by a decision": [
+   true,
+   false
+  ],
+  "Fired watches": [
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 8 Milestones of the analyst · by creation time": {
+  "Current state": [
+   "All states",
+   "CONFIRMED",
+   "EXPIRED"
+  ],
+  "Milestones": [
+   2,
+   1,
+   1
+  ]
+ },
+ "tank-pipeline 31 Agent sessions · current outcome": {
+  "Current outcome": [
+   "Execution error",
+   "Idle or finished",
+   "INCOMPLETE",
+   "Pending / running"
+  ],
+  "Sessions": [
+   2,
+   1,
+   1,
+   3
+  ]
+ },
+ "tank-pipeline 33 Session start to first importance grade": {
+  "Time": [
+   1767225600000
+  ],
+  "Median": [
+   120
+  ],
+  "P95": [
+   174
+  ],
+  "Sessions": [
+   2
+  ]
+ },
+ "tank-queue 1 Waiting now": {
+  "work": [
+   5
+  ]
+ },
+ "tank-queue 2 Running now": {
+  "work": [
+   2
+  ]
+ },
+ "tank-queue 3 Scheduled for later": {
+  "work": [
+   3
+  ]
+ },
+ "tank-queue 5 Work by kind": {
+  "work": [
+   "news item",
+   "analyst turn",
+   "price backfill",
+   "Telegram message"
+  ],
+  "due": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "running": [
+   null,
+   1,
+   1,
+   null
+  ],
+  "scheduled": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "tank-queue 6 Failed and expired work": {
+  "Time": [
+   1767225600000,
+   1767226200000
+  ],
+  "Expired": [
+   1,
+   null
+  ],
+  "Failed": [
+   2,
+   2
+  ]
+ },
+ "tank-queue 7 Failed or expired work by kind": {
+  "work": [
+   "analyst session",
+   "news item",
+   "news item",
+   "Telegram message"
+  ],
+  "outcome": [
+   "Failed",
+   "Expired",
+   "Failed",
+   "Failed"
+  ],
+  "failures": [
+   2,
+   1,
+   1,
+   1
+  ]
+ }
+}
