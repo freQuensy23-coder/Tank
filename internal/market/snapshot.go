@@ -3,9 +3,7 @@ package market
 import (
 	"context"
 	"slices"
-	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -15,19 +13,9 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-const (
-	countedReach = 90 * 24 * time.Hour
-	knownToUs    = "KNOWN_TO_US_AT"
-)
+const knownToUs = "KNOWN_TO_US_AT"
 
 var supplyMetrics = []string{"dc.class", "mt.move_class", "mt.divergence_state"}
-
-const countsSQL = `SELECT instrument_id, count() AS n FROM mkt.klines_1m FINAL
-WHERE instrument_id IN {ids:Array(String)}
-  AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {cutoff:DateTime64(6, 'UTC')}
-  AND open_time + INTERVAL 60 SECOND <= {cutoff:DateTime64(6, 'UTC')}
-  AND complete AND c > 0 AND recorded_at <= {assembled:DateTime64(6, 'UTC')}
-GROUP BY instrument_id`
 
 func (s *Service) Snapshot(ctx context.Context, eventID, tokenID string, m contracts.Moment, anchor *contracts.Anchor) (record.Record, error) {
 	if m.Cutoff.IsZero() {
@@ -132,31 +120,6 @@ func anchorView(anchor contracts.Anchor) (record.Record, error) {
 	view := stamp.Fields("ts")
 	view["type"] = anchor.Kind
 	return view, nil
-}
-
-func (s *Service) seriesCounts(ctx context.Context, ids []string, m contracts.Moment) (record.Record, error) {
-	counts := record.Record{}
-	if len(ids) == 0 {
-		return counts, nil
-	}
-	for _, id := range ids {
-		counts[id] = 0
-	}
-	listed, err := clickhouse.Literal(ids, "Array(String)")
-	if err != nil {
-		return nil, err
-	}
-	found, err := s.series.Rows(ctx, countsSQL, clickhouse.Params{
-		"ids": listed, "start": clickhouse.Time(m.Cutoff.Add(-countedReach)), "cutoff": clickhouse.Time(m.Cutoff),
-		"assembled": clickhouse.Time(m.Assembled),
-	})
-	if err != nil {
-		return nil, err
-	}
-	for _, row := range found {
-		counts[record.Str(row, "instrument_id")] = row["n"]
-	}
-	return counts, nil
 }
 
 func (s *Service) latestSupply(ctx context.Context, tokenID string, m contracts.Moment) ([]any, error) {

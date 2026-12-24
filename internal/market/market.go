@@ -66,6 +66,7 @@ type Service struct {
 	capture  contracts.Capture
 	registry *registry
 	replay   bool
+	counts   dayCounts
 
 	mu    sync.Mutex
 	waits map[waitKey]waited
