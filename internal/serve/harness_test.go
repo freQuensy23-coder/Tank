@@ -195,7 +195,7 @@ sources:
 		"TANK_BUILD_SHA": strings.Repeat("0", 40), "TANK_DATABASE_URL": databaseURL, "TANK_CLICKHOUSE_URL": marketURL,
 		"TANK_CODEX_GATEWAY_HOST": "127.0.0.1", "TANK_CODEX_GATEWAY_PORT": "0", "TANK_CODEX_GATEWAY_KEY": fakeKey,
 		"TANK_FOUNDRY_API_KEY": fakeKey, "TANK_FIRECRAWL_API_KEY": fakeKey, "TANK_TELEGRAM_TOKEN": "7:FAKE",
-		"TANK_OPS_PROGRESS_DELAY_S": "0", "TANK_SANDBOX_IMAGE": "tankgo-agent-sandbox-test",
+		"TANK_OPS_PROGRESS_DELAY_S": "0", "TANK_SANDBOX_IMAGE": "tankgo-wiring-test-none",
 		"TANK_SANDBOX_NETWORK": "tankgo-wiring-test-none", "TANK_SANDBOX_MEMORY_MIB": "1024", "TANK_AGENT_DB_PASSWORD": fakeKey,
 	}
 	return w
