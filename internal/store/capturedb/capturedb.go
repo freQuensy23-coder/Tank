@@ -94,6 +94,12 @@ func DeleteTargets(ctx context.Context, q store.Querier, expiredBefore time.Time
 	return q.Exec(ctx, `DELETE FROM tank.capture_targets WHERE expires_at < @before::timestamptz`, pgx.NamedArgs{"before": expiredBefore})
 }
 
+func DueBackfills(ctx context.Context, q store.Querier, now time.Time) ([]rows.Target, error) {
+	return store.Collect[rows.Target](ctx, q, `SELECT * FROM tank.capture_targets
+WHERE backfill_status IN ('PENDING', 'RUNNING')
+ORDER BY (expires_at IS NULL OR expires_at > @now::timestamptz) DESC, priority DESC, anchor DESC, token_id, event_id`, pgx.NamedArgs{"now": now})
+}
+
 func ClaimBackfill(ctx context.Context, q store.Querier, k TargetKey) (claimed bool, err error) {
 	return one(q.Exec(ctx, `UPDATE tank.capture_targets SET backfill_status = 'RUNNING'
 WHERE event_id = @event AND token_id = @token AND anchor = @anchor::timestamptz AND backfill_status IN ('PENDING', 'RUNNING')`, k.args()))

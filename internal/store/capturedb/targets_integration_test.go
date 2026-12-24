@@ -265,6 +265,7 @@ func TestAnOrderKeepsItsBackfillUntilTheAnchorMoves(t *testing.T) {
 	second := capturedb.TargetKey{EventID: "ev", TokenID: "aave", Anchor: order.Anchor}
 	finish(t, s, second, rows.BackfillComplete, "", false)
 	claim(t, s, second, true)
+	finish(t, s, first, rows.BackfillComplete, "", false)
 	finish(t, s, second, rows.BackfillPartial, "INCOMPLETE_VENUE_WINDOWS_EXCLUDED", true)
 	finish(t, s, second, rows.BackfillComplete, "", false)
 	claim(t, s, second, false)
@@ -329,6 +330,39 @@ func TestAFailedBackfillIsRepeatedWhenAskedAgain(t *testing.T) {
 	if got := load(t, s, "ev", "aave"); got.BackfillStatus != rows.BackfillComplete || got.BackfillReason != nil {
 		t.Fatalf("%+v", got)
 	}
+}
+
+func TestBackfillsOfEndedOrdersAreDueLast(t *testing.T) {
+	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
+	addEvents(t, s, event{ID: "ev", KnownAt: *at(-100)}, event{ID: "other", KnownAt: now})
+	for _, target := range []rows.Target{
+		{EventID: "ev", TokenID: "ended", Priority: 4, Anchor: *at(-100), ExpiresAt: at(0)},
+		{EventID: "ev", TokenID: "running", Priority: 1, Anchor: *at(-1)},
+		{EventID: "other", TokenID: "newer", Priority: 2, Anchor: *at(-1), ExpiresAt: at(1)},
+		{EventID: "ev", TokenID: "older", Priority: 2, Anchor: *at(-2)},
+		{EventID: "ev", TokenID: "done", Priority: 4, Anchor: now},
+		{EventID: "ev", TokenID: "failed", Priority: 4, Anchor: now},
+	} {
+		save(t, s, target, now)
+	}
+	key := func(token string, anchor time.Time) capturedb.TargetKey {
+		return capturedb.TargetKey{EventID: "ev", TokenID: token, Anchor: anchor}
+	}
+	claim(t, s, key("running", *at(-1)), true)
+	claim(t, s, key("done", now), true)
+	finish(t, s, key("done", now), rows.BackfillComplete, "", true)
+	claim(t, s, key("failed", now), true)
+	finish(t, s, key("failed", now), rows.BackfillFailed, "x", true)
+	due, err := capturedb.DueBackfills(ctx, s, now)
+	var tokens []string
+	for _, target := range due {
+		tokens = append(tokens, target.TokenID)
+	}
+	if err != nil || !slices.Equal(tokens, []string{"newer", "older", "running", "ended"}) {
+		t.Fatalf("%q %v", tokens, err)
+	}
+	claim(t, s, key("ended", due[3].Anchor), true)
+	finish(t, s, key("ended", due[3].Anchor), rows.BackfillComplete, "", true)
 }
 
 func TestABackfillCannotFinishAsUnfinished(t *testing.T) {

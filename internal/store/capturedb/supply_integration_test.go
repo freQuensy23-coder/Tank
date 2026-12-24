@@ -101,6 +101,25 @@ func TestSupplyIsReadAsKnownAtTheCutoff(t *testing.T) {
 	}
 }
 
+func TestAFailedReadingDoesNotHideTheLastAvailableOne(t *testing.T) {
+	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
+	reason := "RPC_FAILED"
+	failed := reading(rows.SupplyInventory, "", now, "c")
+	failed.Reason = &reason
+	never := reading(rows.SupplyLending, "", now, "d")
+	never.Reason = &reason
+	add(t, s, reading(rows.SupplyInventory, "", *at(-2), "a"), reading(rows.SupplyInventory, "", *at(-1), "b"), failed, never,
+		reading(rows.SupplyInventory, "", *at(1), "e"), reading(rows.SupplyChainLiquidity, "Ethereum", now, "f"))
+	newest, err := capturedb.NewestSupply(ctx, s, "aave", now)
+	if err != nil || marks(newest) != "fcd" {
+		t.Fatalf("%s %v", marks(newest), err)
+	}
+	available, err := capturedb.NewestAvailableSupply(ctx, s, "aave", now)
+	if err != nil || marks(available) != "fb" {
+		t.Fatalf("%s %v", marks(available), err)
+	}
+}
+
 func TestInventoryIsKeptLongerThanOtherSupply(t *testing.T) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
 	const day = 24.0

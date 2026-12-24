@@ -39,6 +39,12 @@ WHERE token_id = @token AND ts <= @known::timestamptz
 ORDER BY kind, chain, ts DESC`, pgx.NamedArgs{"token": tokenID, "known": knownBy})
 }
 
+func NewestAvailableSupply(ctx context.Context, q store.Querier, tokenID string, knownBy time.Time) ([]rows.SupplyObs, error) {
+	return store.Collect[rows.SupplyObs](ctx, q, `SELECT DISTINCT ON (kind, chain) * FROM tank.supply_obs
+WHERE token_id = @token AND ts <= @known::timestamptz AND reason IS NULL
+ORDER BY kind, chain, ts DESC`, pgx.NamedArgs{"token": tokenID, "known": knownBy})
+}
+
 func SupplySince(ctx context.Context, q store.Querier, tokenID string, kind rows.SupplyKind, from, knownBy time.Time) ([]rows.SupplyObs, error) {
 	return store.Collect[rows.SupplyObs](ctx, q, `SELECT * FROM tank.supply_obs
 WHERE token_id = @token AND kind = @kind AND ts >= @from::timestamptz AND ts <= @known::timestamptz

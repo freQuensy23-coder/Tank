@@ -144,7 +144,11 @@ SELECT 'i', toString(d), toStartOfDay(now64(6, 'UTC')) - toIntervalDay(d) + toIn
 	if after := value(t, client, "SELECT count() FROM system.mutations WHERE database = {database:String}"); after != mutations {
 		t.Fatalf("%s mutations became %s", mutations, after)
 	}
-	if other := apply(from("days_50")); other == first {
+	slower := apply(strings.Replace(from("days_60"), "EVERY 5 MINUTE", "EVERY 7 MINUTE", 1))
+	if slower == first {
+		t.Fatal("the view kept its old interval")
+	}
+	if other := apply(from("days_50")); other == slower {
 		t.Fatal("the old view stayed")
 	}
 	if kept := value(t, client, "SELECT count() FROM mkt.preserved_days FINAL WHERE day IN (toDate(now('UTC')) - 60, toDate(now('UTC')) - 50, toDate('1970-01-01'))"); kept != "3" {
