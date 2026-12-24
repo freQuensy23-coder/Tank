@@ -78,6 +78,6 @@ Checks of the source:
 
 ## CI and deployment
 
-`ci.yml` runs on every pull request and every push to `main`. It calls `test-suite.yml` and `capture.yml`, checks the source, and builds the five images ([DOCKER_BUILDS.md](DOCKER_BUILDS.md)). The report of a lane must contain every selected test, and a skipped test fails it. For a pull request everything must be finished within 15 minutes ([CI_BUDGET.md](CI_BUDGET.md)).
+`ci.yml` runs on every pull request and every push to `main`. It calls `test-suite.yml` and `go-suite.yml`, checks the source, and builds the five images ([DOCKER_BUILDS.md](DOCKER_BUILDS.md)). The report of a lane must contain every selected test, and a skipped test fails it. For a pull request everything must be finished within 15 minutes ([CI_BUDGET.md](CI_BUDGET.md)).
 
 A push to `main` also publishes the images under the commit SHA. `deploy.yml` starts when its CI has passed ([OPERATIONS.md](OPERATIONS.md#deployment)). `tools/ci/rehearsal` runs the deploy script with real containers and synthetic data: the cutover, its failure, the way back, and a release with a new migration.
