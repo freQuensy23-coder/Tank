@@ -1,0 +1,209 @@
+package codexgw
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"log/slog"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/config"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/httpx"
+	"github.com/freQuensy23-coder/Tank/internal/redact"
+)
+
+const (
+	responsesURL = "https://chatgpt.com/backend-api/codex/responses"
+	tokenURL     = "https://auth.openai.com/oauth/token"
+	clientID     = "app_EMoamEEZ73f0CkXaXp7hrann"
+
+	connectLimit     = 15 * time.Second
+	responseIdle     = 120 * time.Second
+	tokenIdle        = 30 * time.Second
+	credentialsLimit = 45 * time.Second
+	shutdownGrace    = 5 * time.Second
+	sharedFailure    = time.Second
+)
+
+var _ contracts.ModelGateway = (*Gateway)(nil)
+
+type Deps struct {
+	Gen       *config.Generation
+	Clock     clock.Clock
+	Log       *slog.Logger
+	Transport http.RoundTripper
+}
+
+type Gateway struct {
+	key      string
+	address  string
+	authPath string
+	clock    clock.Clock
+	log      *slog.Logger
+	model    *http.Client
+	tokens   *http.Client
+	secrets  *secretSet
+
+	credentialsLimit time.Duration
+	rename           func(from, to string) error
+	listening        func(net.Addr)
+
+	refreshing chan struct{}
+	failure    *refreshFailure
+	refreshes  int
+
+	mu    sync.Mutex
+	tasks map[*credentialsTask]struct{}
+}
+
+func New(d Deps) (*Gateway, error) {
+	if d.Gen == nil || d.Clock == nil || d.Log == nil {
+		return nil, fault.Config("The model gateway needs settings, a clock and a logger")
+	}
+	s := d.Gen.Settings()
+	client := func(idle time.Duration) *http.Client {
+		return httpx.NewClient(httpx.Options{
+			Connect: connectLimit, Read: idle, HTTP1Only: true, Transport: d.Transport,
+		})
+	}
+	return &Gateway{
+		key:              s.GatewayKey.Reveal(),
+		address:          net.JoinHostPort(s.GatewayHost, strconv.Itoa(s.GatewayPort)),
+		authPath:         s.CodexAuthPath,
+		clock:            d.Clock,
+		log:              d.Log.With(redact.LoggerKey, "tank.codex_gateway"),
+		model:            client(responseIdle),
+		tokens:           client(tokenIdle),
+		secrets:          &secretSet{},
+		credentialsLimit: credentialsLimit,
+		rename:           os.Rename,
+		listening:        func(net.Addr) {},
+		refreshing:       make(chan struct{}, 1),
+		tasks:            map[*credentialsTask]struct{}{},
+	}, nil
+}
+
+func (g *Gateway) Preflight(context.Context) error {
+	if g.key != "" {
+		if clean(g.key) == "" {
+			return errKeyMissing
+		}
+		if err := g.secrets.remember(g.key); err != nil {
+			return errKeyMissing
+		}
+	}
+	current, err := g.load()
+	if err != nil {
+		return err
+	}
+	if current.needsRefresh(g.clock.Now()) && current.refresh == "" {
+		return errLoginRequired
+	}
+	return nil
+}
+
+func (g *Gateway) Run(ctx context.Context) error {
+	if err := g.Preflight(ctx); err != nil {
+		return err
+	}
+	defer g.release()
+	if g.key == "" {
+		<-ctx.Done()
+		return nil
+	}
+	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", g.address)
+	if err != nil {
+		return err
+	}
+	requests := context.WithoutCancel(ctx)
+	server := &http.Server{
+		Handler:     http.HandlerFunc(g.serve),
+		BaseContext: func(net.Listener) context.Context { return requests },
+		ErrorLog:    log.New(io.Discard, "", 0),
+	}
+	served := make(chan error, 1)
+	go func() {
+		served <- g.guard(func() error { return server.Serve(listener) })
+	}()
+	g.listening(listener.Addr())
+	select {
+	case err := <-served:
+		return errors.Join(err, server.Close())
+	case <-ctx.Done():
+	}
+	grace, cancel := context.WithTimeout(requests, shutdownGrace)
+	defer cancel()
+	err = server.Shutdown(grace)
+	if errors.Is(err, context.DeadlineExceeded) {
+		err = server.Close()
+	}
+	<-served
+	if err != nil {
+		return errCloseFailed
+	}
+	return nil
+}
+
+func (g *Gateway) release() {
+	g.mu.Lock()
+	waiting := make([]*credentialsTask, 0, len(g.tasks))
+	for task := range g.tasks {
+		waiting = append(waiting, task)
+	}
+	g.mu.Unlock()
+	for _, task := range waiting {
+		<-task.done
+	}
+	g.model.CloseIdleConnections()
+	g.tokens.CloseIdleConnections()
+}
+
+func (g *Gateway) guard(work func() error) (err error) {
+	defer func() {
+		if cause := recover(); cause != nil {
+			err = fault.Wrap(fault.Panic, nil, "%s", fault.Panic)
+			g.log.Error("Codex gateway panicked", "error", string(fault.Panic), "site", panicSite())
+		}
+	}()
+	return work()
+}
+
+func panicSite() string {
+	callers := make([]uintptr, 32)
+	frames := runtime.CallersFrames(callers[:runtime.Callers(2, callers)])
+	panicking := false
+	for {
+		frame, more := frames.Next()
+		inRuntime := strings.HasPrefix(frame.Function, "runtime.")
+		if panicking && !inRuntime {
+			return fmt.Sprintf("%s:%d", filepath.Base(frame.File), frame.Line)
+		}
+		panicking = panicking || frame.Function == "runtime.gopanic"
+		if !more {
+			return ""
+		}
+	}
+}
+
+func (g *Gateway) warn(format string, args ...any) {
+	g.log.Warn(fmt.Sprintf(format, args...))
+}
+
+func (g *Gateway) closeBody(body io.Closer) {
+	if body.Close() != nil {
+		g.log.Warn("Codex upstream response cleanup failed")
+	}
+}
