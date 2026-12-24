@@ -36,7 +36,7 @@ func diffRows(tokenID, before, after string) []row {
 			marker = " "
 		}
 		line = strings.Map(func(r rune) rune {
-			if r < ' ' {
+			if r < ' ' || r == '\ufffe' || r == '\uffff' {
 				return -1
 			}
 			return r
