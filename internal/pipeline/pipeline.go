@@ -89,6 +89,8 @@ func (p *Pipeline) Wake() {
 
 func (p *Pipeline) Idle() bool { return p.filterLoop.Idle() && p.routeLoop.Idle() }
 
+func (p *Pipeline) Running() int { return len(p.filterLoop.Busy()) + len(p.routeLoop.Busy()) }
+
 func (p *Pipeline) Run(ctx context.Context) error {
 	stopped := make(chan struct{})
 	p.mu.Lock()
