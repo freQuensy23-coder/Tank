@@ -126,7 +126,7 @@ func TestPort_test_invalid_candidate_cannot_replace_valid_snapshot(t *testing.T)
 	s := deployment(t, map[string]string{"thresholds.yaml": "filter_cutoff: 0.71\n"})
 	old := resolve(t, s)
 	write(t, s.ConfigDir+"/thresholds.yaml", "filter_cutoff: [\n")
-	if _, err := config.Resolve(s); fault.KindOf(err) != string(config.YAMLError) {
+	if _, err := config.Resolve(s); fault.KindOf(err) != string(fault.YAMLError) {
 		t.Fatalf("got %v", err)
 	}
 	write(t, s.ConfigDir+"/thresholds.yaml", "filter_cutoff: 0.71\n")
@@ -257,7 +257,7 @@ func TestPort_test_frozen_config_is_parsed_once_and_callers_get_copies(t *testin
 func TestGenerationErrors(t *testing.T) {
 	g := generation(t, map[string]string{"thresholds.yaml": "present: null\nratio: 0.5\ncount: 7\nwhole: 3.0\n"})
 	_, err := g.YAML("registry")
-	expect(t, err, config.FileNotFoundError, "Configuration snapshot has no registry.yaml")
+	expect(t, err, fault.FileNotFoundError, "Configuration snapshot has no registry.yaml")
 	if !errors.Is(err, fs.ErrNotExist) {
 		t.Error("a missing file is not fs.ErrNotExist")
 	}

@@ -103,6 +103,8 @@ func hasState(err error, code string) bool {
 	return errors.As(err, &state) && state.Code == code
 }
 
+func Classify(ctx context.Context, err error) error { return translate(ctx, err) }
+
 func translate(ctx context.Context, err error) error {
 	if err == nil {
 		return nil

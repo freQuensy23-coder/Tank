@@ -5,10 +5,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const (
-	exactStrictMajority = "EXACT_STRICT_MAJORITY"
-	invalidOperation    = fault.Kind("InvalidOperation")
-)
+const exactStrictMajority = "EXACT_STRICT_MAJORITY"
 
 func Compare(actual any, op string, target any) (bool, error) {
 	if actual == nil {
@@ -58,9 +55,9 @@ func equalsHalf(target any) (bool, error) {
 	n := numberOf(target)
 	switch n.kind {
 	case invalid:
-		return false, fault.Wrap(invalidOperation, nil, "[<class 'decimal.ConversionSyntax'>]")
+		return false, fault.Wrap(fault.InvalidOperation, nil, "[<class 'decimal.ConversionSyntax'>]")
 	case unrepresentable, signalingNaN:
-		return false, fault.Wrap(invalidOperation, nil, "[<class 'decimal.InvalidOperation'>]")
+		return false, fault.Wrap(fault.InvalidOperation, nil, "[<class 'decimal.InvalidOperation'>]")
 	case finite:
 		return compareNumbers(n, parseNumber("0.5")) == 0, nil
 	}

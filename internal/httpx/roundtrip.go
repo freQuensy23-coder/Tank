@@ -90,7 +90,7 @@ func (t *roundTripper) prepare(req *http.Request, ctx context.Context, upload *s
 }
 
 var (
-	errStalledWrite = fault.Wrap(fault.TransportError, nil, "The write operation timed out")
+	errStalledWrite = fault.Wrap(fault.WriteTimeout, nil, "The write operation timed out")
 	errStalledRead  = fault.Wrap(fault.ReadTimeout, nil, "The read operation timed out")
 )
 

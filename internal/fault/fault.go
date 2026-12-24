@@ -32,7 +32,15 @@ const (
 	CancelledError     Kind = "CancelledError"
 	Panic              Kind = "Panic"
 
+	DecodingError       Kind = "DecodingError"
+	ReadError           Kind = "ReadError"
+	RemoteProtocolError Kind = "RemoteProtocolError"
+	UnsupportedProtocol Kind = "UnsupportedProtocol"
+	WriteError          Kind = "WriteError"
+	WriteTimeout        Kind = "WriteTimeout"
+
 	DivisionByZero     Kind = "DivisionByZero"
+	FileNotFoundError  Kind = "FileNotFoundError"
 	InvalidOperation   Kind = "InvalidOperation"
 	OSError            Kind = "OSError"
 	OverflowError      Kind = "OverflowError"
@@ -40,6 +48,7 @@ const (
 	StatisticsError    Kind = "StatisticsError"
 	UnicodeDecodeError Kind = "UnicodeDecodeError"
 	UnicodeEncodeError Kind = "UnicodeEncodeError"
+	YAMLError          Kind = "YAMLError"
 )
 
 func base(kind string) Kind {

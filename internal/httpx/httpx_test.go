@@ -17,7 +17,9 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -340,7 +342,7 @@ func TestAStalledUploadEnds(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, err = client.Do(req)
-	if fault.KindOf(httpx.Classify(err)) != "TransportError" || httpx.NotSent(err) {
+	if fault.KindOf(httpx.Classify(err)) != "WriteTimeout" || !httpx.IsTimeout(err) || httpx.NotSent(err) {
 		t.Fatalf("%v", err)
 	}
 }
@@ -362,6 +364,16 @@ func TestFailuresAreClassifiedByPhase(t *testing.T) {
 		_, _ = io.WriteString(conn, "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nabc")
 		_ = conn.Close()
 	})
+	garbage := listen(t, func(conn net.Conn) {
+		_, _ = http.ReadRequest(bufio.NewReader(conn))
+		_, _ = io.WriteString(conn, "garbage\r\n\r\n")
+		_ = conn.Close()
+	})
+	corrupt := listen(t, func(conn net.Conn) {
+		_, _ = http.ReadRequest(bufio.NewReader(conn))
+		_, _ = io.WriteString(conn, "HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\nContent-Length: 3\r\n\r\nabc")
+		_ = conn.Close()
+	})
 	redirecting := testkit.Server(t, http.RedirectHandler("http://"+refusedAddress, http.StatusFound))
 	secure := httptest.NewUnstartedServer(http.NotFoundHandler())
 	secure.Config.ErrorLog = log.New(io.Discard, "", 0)
@@ -378,9 +390,11 @@ func TestFailuresAreClassifiedByPhase(t *testing.T) {
 		"handshake timeout": {"https://" + closed, "ConnectTimeout", true},
 		"blocked name":      {"http://offline-boundary.invalid/", "ConnectError", true},
 		"blocked address":   {"http://203.0.113.10/", "ConnectError", true},
-		"scheme":            {"gopher://127.0.0.1/", "TransportError", true},
-		"cut":               {"http://" + cut, "TransportError", false},
-		"short":             {"http://" + short, "TransportError", false},
+		"scheme":            {"gopher://127.0.0.1/", "UnsupportedProtocol", true},
+		"cut":               {"http://" + cut, "RemoteProtocolError", false},
+		"short":             {"http://" + short, "RemoteProtocolError", false},
+		"garbage":           {"http://" + garbage, "RemoteProtocolError", false},
+		"corrupt body":      {"http://" + corrupt, "DecodingError", false},
 		"second hop":        {redirecting.URL, "ConnectError", false},
 	} {
 		connect := 10 * time.Second
@@ -501,5 +515,43 @@ func TestACustomTransportKeepsHeadersAndDecoding(t *testing.T) {
 	}
 	if body, err := httpx.ReadLimited(resp, 10); err != nil || string(body) != "ok" {
 		t.Fatalf("%q %v", body, err)
+	}
+}
+
+func TestFamiliesFollowTheClassesOfHttpx(t *testing.T) {
+	for _, c := range []struct {
+		kind                              fault.Kind
+		timeout, transport, request, http bool
+	}{
+		{fault.ConnectTimeout, true, true, true, true},
+		{fault.ReadTimeout, true, true, true, true},
+		{fault.WriteTimeout, true, true, true, true},
+		{fault.ConnectError, false, true, true, true},
+		{fault.ReadError, false, true, true, true},
+		{fault.WriteError, false, true, true, true},
+		{fault.RemoteProtocolError, false, true, true, true},
+		{fault.UnsupportedProtocol, false, true, true, true},
+		{fault.TransportError, false, true, true, true},
+		{"CaptureRateLimited", false, true, true, true},
+		{fault.TooManyRedirects, false, false, true, true},
+		{fault.DecodingError, false, false, true, true},
+		{fault.HTTPStatusError, false, false, false, true},
+		{fault.TimeoutError, false, false, false, false},
+		{fault.CancelledError, false, false, false, false},
+		{fault.ValueError, false, false, false, false},
+	} {
+		err := fault.Wrap(c.kind, nil, "text")
+		got := []bool{httpx.IsTimeout(err), httpx.IsTransport(err), httpx.IsRequestError(err), httpx.IsHTTPError(err)}
+		if !slices.Equal(got, []bool{c.timeout, c.transport, c.request, c.http}) {
+			t.Errorf("%s: %v", c.kind, got)
+		}
+	}
+	for op, kind := range map[string]string{"read": "ReadError", "write": "WriteError"} {
+		if got := fault.KindOf(httpx.Classify(&net.OpError{Op: op, Err: syscall.ECONNRESET})); got != kind {
+			t.Errorf("%s: %s", op, got)
+		}
+	}
+	if httpx.IsTimeout(nil) || httpx.IsHTTPError(nil) {
+		t.Error("nil is not an error")
 	}
 }

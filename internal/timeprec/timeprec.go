@@ -36,7 +36,6 @@ type PropagateOptions struct {
 	PrecisionAliases []string
 	BucketSize       string
 	MissingReason    string
-	Mapping          bool
 }
 
 func New(value *time.Time, precision, reason string, anchor Anchor) (Timestamp, error) {

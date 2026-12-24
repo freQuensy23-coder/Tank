@@ -17,6 +17,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/httpx"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
@@ -123,7 +124,7 @@ func (c *Client) Stream(ctx context.Context, query string, params Params) iter.S
 		for {
 			line, err := reader.ReadBytes('\n')
 			if err != nil && !errors.Is(err, io.EOF) {
-				yield(nil, transportError(err))
+				yield(nil, httpx.Classify(err))
 				return
 			}
 			line = bytes.TrimRight(line, "\r\n")
@@ -169,7 +170,7 @@ func (c *Client) discard(body io.ReadCloser, err error) error {
 	if closeErr := body.Close(); err == nil {
 		err = closeErr
 	}
-	return transportError(err)
+	return httpx.Classify(err)
 }
 
 func (c *Client) post(ctx context.Context, body io.Reader, params Params) (io.ReadCloser, error) {
@@ -187,13 +188,13 @@ func (c *Client) post(ctx context.Context, body io.Reader, params Params) (io.Re
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base+"?"+settings.Encode(), body)
 	if err != nil {
-		return nil, transportError(err)
+		return nil, httpx.Classify(err)
 	}
 	req.Header.Set("X-ClickHouse-User", c.user)
 	req.Header.Set("X-ClickHouse-Key", c.password)
 	resp, err := c.http.Do(req)
 	if err != nil {
-		return nil, transportError(err)
+		return nil, httpx.Classify(err)
 	}
 	if resp.StatusCode == http.StatusOK {
 		return resp.Body, nil
@@ -201,38 +202,9 @@ func (c *Client) post(ctx context.Context, body io.Reader, params Params) (io.Re
 	defer func() { _ = resp.Body.Close() }()
 	text, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, transportError(err)
+		return nil, httpx.Classify(err)
 	}
 	return nil, &StatusError{Status: resp.StatusCode, Body: string(text)}
-}
-
-func transportError(err error) error {
-	var wrapped *url.Error
-	if errors.As(err, &wrapped) {
-		err = wrapped.Err
-	}
-	if err == nil || errors.Is(err, context.Canceled) {
-		return err
-	}
-	for cause := err; cause != nil; cause = errors.Unwrap(cause) {
-		if cause == context.DeadlineExceeded {
-			return err
-		}
-	}
-	kind := fault.TransportError
-	var timeout interface{ Timeout() bool }
-	timedOut := errors.As(err, &timeout) && timeout.Timeout()
-	var op *net.OpError
-	dialing := errors.As(err, &op) && op.Op == "dial"
-	switch {
-	case dialing && timedOut:
-		kind = fault.ConnectTimeout
-	case dialing:
-		kind = fault.ConnectError
-	case timedOut:
-		kind = fault.ReadTimeout
-	}
-	return fault.Wrap(kind, err, "%s", err.Error())
 }
 
 type StatusError struct {

@@ -14,12 +14,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const (
-	FileNotFoundError fault.Kind = "FileNotFoundError"
-	OSError           fault.Kind = "OSError"
-	YAMLError         fault.Kind = "YAMLError"
-)
-
 type Generation struct {
 	settings      Settings
 	configVersion string
@@ -93,7 +87,7 @@ func isYAML(name string) bool {
 func parseMapping(name string, content []byte) (configtree.Mapping, error) {
 	value, err := configtree.SafeLoadOrdered(content)
 	if err != nil {
-		return nil, fault.Wrap(YAMLError, err, "%s: %s", name, err.Error())
+		return nil, fault.Wrap(fault.YAMLError, err, "%s: %s", name, err.Error())
 	}
 	mapping, ok := value.(configtree.Mapping)
 	if !ok {
@@ -155,7 +149,7 @@ func (g *Generation) Has(rel string) bool {
 }
 
 func missing(name string) error {
-	return fault.Wrap(FileNotFoundError, fs.ErrNotExist, "Configuration snapshot has no %s", name)
+	return fault.Wrap(fault.FileNotFoundError, fs.ErrNotExist, "Configuration snapshot has no %s", name)
 }
 
 func (g *Generation) Bytes(rel string) ([]byte, error) {
@@ -303,7 +297,7 @@ func captureTree(root string) (map[string][]byte, error) {
 	case errors.Is(err, fs.ErrNotExist):
 		return nil, fault.Value("No versioned inputs in %s", root)
 	case errors.As(err, &pathError):
-		return nil, fault.Wrap(OSError, err, "%s", err.Error())
+		return nil, fault.Wrap(fault.OSError, err, "%s", err.Error())
 	}
 	return nil, fault.Wrap(fault.ValueError, err, "%s", err.Error())
 }

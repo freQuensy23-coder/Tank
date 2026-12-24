@@ -16,8 +16,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
-const decodingError = fault.Kind("DecodingError")
-
 func decode(resp *http.Response, method string) {
 	if method == http.MethodHead || resp.StatusCode == http.StatusSwitchingProtocols {
 		return
@@ -125,7 +123,7 @@ func (b *decodedBody) explain(err error) error {
 	case errors.Is(err, io.EOF):
 		return io.EOF
 	}
-	return fault.Wrap(decodingError, err, "%s", err.Error())
+	return fault.Wrap(fault.DecodingError, err, "%s", err.Error())
 }
 
 func (b *decodedBody) Close() error {

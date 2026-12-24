@@ -19,6 +19,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
+const captureRateLimited fault.Kind = "CaptureRateLimited"
+
 var ErrTooLarge = errors.New("response is larger than the limit")
 
 type phaseError struct {
@@ -77,7 +79,52 @@ func kindOf(err error) fault.Kind {
 	if timedOut(err) {
 		return fault.ReadTimeout
 	}
+	return brokenPhase(err)
+}
+
+func brokenPhase(err error) fault.Kind {
+	var op *net.OpError
+	switch {
+	case errors.As(err, &op) && op.Op == "read":
+		return fault.ReadError
+	case errors.As(err, &op) && op.Op == "write":
+		return fault.WriteError
+	case errors.Is(err, io.EOF), errors.Is(err, io.ErrUnexpectedEOF),
+		strings.Contains(err.Error(), "malformed "), strings.Contains(err.Error(), "server closed idle connection"):
+		return fault.RemoteProtocolError
+	case strings.Contains(err.Error(), "unsupported protocol scheme"):
+		return fault.UnsupportedProtocol
+	}
 	return fault.TransportError
+}
+
+func IsTimeout(err error) bool {
+	switch fault.Kind(fault.KindOf(Classify(err))) {
+	case fault.ConnectTimeout, fault.ReadTimeout, fault.WriteTimeout:
+		return true
+	}
+	return false
+}
+
+func IsTransport(err error) bool {
+	switch fault.Kind(fault.KindOf(Classify(err))) {
+	case fault.TransportError, fault.ConnectError, fault.ReadError, fault.WriteError, fault.RemoteProtocolError,
+		fault.UnsupportedProtocol, captureRateLimited:
+		return true
+	}
+	return IsTimeout(err)
+}
+
+func IsRequestError(err error) bool {
+	switch fault.Kind(fault.KindOf(Classify(err))) {
+	case fault.TooManyRedirects, fault.DecodingError:
+		return true
+	}
+	return IsTransport(err)
+}
+
+func IsHTTPError(err error) bool {
+	return fault.KindOf(Classify(err)) == string(fault.HTTPStatusError) || IsRequestError(err)
 }
 
 func connecting(err error) bool {
