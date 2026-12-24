@@ -86,6 +86,8 @@ The replay evidence integration uses one dedicated `sealed-replay-evidence` volu
 
 ## Start, checks and recovery
 
+When the heartbeat says `LOW DISK SPACE`, free space on the data disk before the next deploy: `tank-data`, `pg-data`, `clickhouse-data` and `openma-data` share it. With less than 2 GiB free ClickHouse refuses inserts, merges and deletion (`NOT_ENOUGH_SPACE`, 03 §14), even `TRUNCATE`, so the space must come from elsewhere, such as unused OpenMA sandbox disk images. Do not restart `tank-capture` meanwhile: the rows ClickHouse refused exist only in its memory and are written once space is back.
+
 Filter and routing cutoffs remain the uncalibrated 0.5 midpoint under the recorded user decision. Decision-1 requires its own offline calibration before any measured-quality claim. `tank-capture` holds every exchange stream and REST request; `serve` reads the market tables it writes. Record actual coverage and interruptions for acceptance.
 
 Before starting `tank serve`, validate the configured source and instrument identities and discover live instrument sizes. Keep the current midpoints explicitly uncalibrated until labeled Decision-1 measurements are reviewed. Exchange fields are interpreted by `semantics.yaml` immediately; there is no runtime meaning self-test or semantic-confidence gate. Missing data, incomplete coverage and stale observations still limit Data Confidence. Exact DefiLlama project IDs and metric availability are recorded in `config/fundamentals_evidence.json`; parent rollups are consumed once, and World Chain ETH gas is not WLD capture.
