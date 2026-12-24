@@ -171,6 +171,6 @@ def test_superseded_automatic_deploy_never_reaches_production():
 
 def test_a_stopped_service_has_time_to_write_what_it_holds():
     services = yaml.safe_load((ROOT / "compose.yaml").read_text())["services"]
-    for name in ("tank", "tank-capture"):
+    for name, least in (("tank", 65), ("tank-capture", 30)):
         grace = services[name].get("stop_grace_period", "10s")
-        assert int(grace.removesuffix("s")) >= 30, name
+        assert int(grace.removesuffix("s")) >= least, name

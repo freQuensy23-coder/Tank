@@ -80,7 +80,7 @@ services:
   tank:
     <<: *tank
     restart: unless-stopped
-    stop_grace_period: 40s
+    stop_grace_period: 75s
     depends_on:
       postgres: {condition: service_healthy}
       clickhouse: {condition: service_healthy}
