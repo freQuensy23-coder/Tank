@@ -124,6 +124,10 @@ func (s server) repair(w http.ResponseWriter, r *http.Request) {
 	if !read(w, r, &request) {
 		return
 	}
+	if request.Start.IsZero() || request.End.IsZero() {
+		refuse(w, http.StatusBadRequest, ReasonInvalidRequest)
+		return
+	}
 	if !s.Leader.Held() {
 		refuse(w, http.StatusServiceUnavailable, captureapi.ReasonNotLeader)
 		return

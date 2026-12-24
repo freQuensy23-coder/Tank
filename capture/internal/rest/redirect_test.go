@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/budget"
 )
 
 func TestFetchWithManualRedirectsReturnsTheRedirect(t *testing.T) {
@@ -97,5 +99,17 @@ func TestFetchRefusesAnAnswerOverTheLimit(t *testing.T) {
 	c, _, _ = newClient(t, ok(strings.Repeat("x", FetchLimit)))
 	if got, err := c.Fetch(context.Background(), "GET", "https://www.okx.com/help/x", nil, nil, nil, -1); err != nil || len(got.Body) != FetchLimit {
 		t.Fatalf("an answer of exactly the limit was refused: %v", err)
+	}
+}
+
+func TestFetchCountsAHostInAnySpellingAsOne(t *testing.T) {
+	c, ex, _ := newClient(t, canned{status: http.StatusTeapot}, ok("must not be read"))
+	_, err := c.Fetch(context.Background(), "GET", "https://API.Kraken.com/0/public/Time", nil, nil, nil, -1)
+	var banned *budget.BannedError
+	if !errors.As(err, &banned) || banned.Host != "api.kraken.com" {
+		t.Fatalf("got %v", err)
+	}
+	if _, err := c.Fetch(context.Background(), "GET", "https://api.kraken.com/0/public/Time", nil, nil, nil, -1); !errors.As(err, &banned) || len(ex.requests) != 1 {
+		t.Fatalf("a banned host was asked again: %v, %d requests", err, len(ex.requests))
 	}
 }

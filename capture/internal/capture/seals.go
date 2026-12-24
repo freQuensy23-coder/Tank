@@ -140,8 +140,8 @@ func (s *Sealer) Rebuilt(key flow.Key, bar *flow.Bar, proofs []flow.Proof, now t
 	}
 	bar.Coverage = slices.Concat(live.Coverage, proofs, bar.Coverage)
 	s.acc.Bars[key] = bar
-	if s.seals[key] != nil {
-		if !s.revise(key, now) {
+	if sealed := s.seals[key]; sealed != nil {
+		if !s.revise(key, now) && sealed.row.Complete {
 			s.acc.Bars[key] = live
 			return true
 		}

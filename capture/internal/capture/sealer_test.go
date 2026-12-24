@@ -342,3 +342,35 @@ func TestHyperliquidQuietMinutesByWatermark(t *testing.T) {
 		t.Fatalf("quiet minute sealed by the same connection's watermark: %v", row)
 	}
 }
+
+func TestTwoPartialRepairsProveASealedMinuteTogether(t *testing.T) {
+	r := newRig(t, "okx", "PERP_LINEAR")
+	base := r.clock.Now()
+	r.s.Connected(r.inst, 1, base, nil)
+	r.s.Trade(r.inst, r.trade(1, at(base, 10)), 1)
+	r.clock.set(at(base, 20))
+	r.s.Disconnected(r.inst, 1, "STREAM_DISCONNECTED: reset")
+	bridge := r.s.Connected(r.inst, 2, at(base, 90), nil)
+	r.s.RepairDone(r.inst.ID, bridge.start, bridge.end)
+	r.tick(at(base, 91))
+	if row := r.last(base); !r.sealed(base) || row.Complete {
+		t.Fatalf("sealed incomplete: %v", row)
+	}
+	key := flow.KeyOf(r.inst.ID, base)
+	half := func(from, to float64) {
+		acc := flow.New()
+		acc.EmptyMinute(r.inst, base)
+		acc.Add(r.trade(1, at(base, 10)), false)
+		bar := acc.Bars[key]
+		bar.Coverage = nil
+		proof := flow.Proof{Start: at(base, from), End: at(base, to), Complete: true, Source: sourceREST, Observed: at(base, 95)}
+		if !r.s.Rebuilt(key, bar, []flow.Proof{proof}, at(base, 95)) {
+			t.Fatal("a sealed minute in memory is held")
+		}
+	}
+	half(0, 40)
+	half(40, 60)
+	if row := r.last(base); !row.Complete || row.NBuy != 1 {
+		t.Fatalf("both halves are proven: %+v", row)
+	}
+}

@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/budget"
@@ -62,7 +63,7 @@ func (c *Client) Fetch(ctx context.Context, method, rawURL string, params, heade
 	if !Allowed(u) {
 		return nil, ErrHostNotAllowed
 	}
-	host := u.Hostname()
+	host := strings.ToLower(u.Hostname())
 	var payload map[string]any
 	if m, ok := body.(map[string]any); ok {
 		payload = m

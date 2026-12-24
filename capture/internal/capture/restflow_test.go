@@ -3,6 +3,7 @@ package capture
 import (
 	"context"
 	"log/slog"
+	"strconv"
 	"testing"
 	"time"
 
@@ -10,6 +11,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/capture/internal/venue"
 	"github.com/freQuensy23-coder/Tank/internal/marketdata"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
+	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 type restRig struct {
@@ -224,4 +226,48 @@ func TestSweepRepairsOKXSwapWithDiscoveredContractMultiplier(t *testing.T) {
 			t.Fatalf("swap minute %d sizes are contracts times ctVal: buy_qty %s", m, qty)
 		}
 	}
+}
+
+func TestAHandoffRetryRebuildsWholeMinutes(t *testing.T) {
+	for _, name := range []string{"binance", "coinbase", "kraken"} {
+		r := newRESTRig(t, name)
+		r.prints(1000, r.base.Add(-5*time.Minute+500*time.Millisecond), r.base.Add(12*time.Minute), time.Second)
+		if err := r.s.handoff(context.Background(), r.inst, r.base.Add(2*time.Minute+30*time.Second), minuteOf(r.base, 5), 1); err != nil {
+			t.Fatal(err)
+		}
+		if err := r.mem.Flush(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if gaps := r.log.gaps("TRADE_INTEGRITY"); len(gaps) != 0 {
+			t.Errorf("%s: a listing without holes: %v", name, gaps)
+		}
+		for m := 2; m < 5; m++ {
+			if row := r.bar(minuteOf(r.base, m)); row == nil || !row.Complete || row.NBuy+row.NSell != 60 {
+				t.Errorf("%s minute %d: %+v", name, m, row)
+			}
+		}
+	}
+}
+
+func TestAHandoffHoleIsAskedAgainAndHeals(t *testing.T) {
+	r := newRESTRig(t, "binance")
+	clock := newStepClock(r.base.Add(40 * time.Minute))
+	r.s.clock = clock
+	r.prints(1000, r.base.Add(-5*time.Minute), r.base.Add(5*time.Minute), time.Second)
+	whole := r.v.trades
+	r.v.trades = whole[:(5+4)*60+20]
+	before, after := whole[(5+4)*60+19], whole[(5+4)*60+40]
+	r.s.retryHandoff(r.inst, minuteOf(r.base, 5), &checkpoint{since: r.base}, []gapPair{{
+		&normalize.Trade{TradeID: strconv.FormatInt(before.id, 10), TS: before.ts},
+		&normalize.Trade{TradeID: strconv.FormatInt(after.id, 10), TS: after.ts},
+	}}, pagingInfo{restLast: before.id, restLastSet: true})
+	r.v.trades = whole
+	clock.wake(t, HandoffRetry)
+	testkit.Eventually(t, 5*time.Second, func() bool {
+		if err := r.mem.Flush(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		row := r.bar(minuteOf(r.base, 4))
+		return row != nil && row.Complete && row.NBuy+row.NSell == 60
+	})
 }

@@ -78,8 +78,8 @@ func (ss *session) liquidations(want bool) error {
 }
 
 func (ss *session) stopPreparing(iid string) {
-	if cancel := ss.preparing[iid]; cancel != nil {
-		cancel()
+	if current := ss.preparing[iid]; current != nil {
+		current.cancel()
 		delete(ss.preparing, iid)
 	}
 }
@@ -97,7 +97,8 @@ func (ss *session) remove(iid string) {
 func (ss *session) prepare(ctx context.Context, iid string, delay time.Duration) {
 	s := ss.s
 	ctx, cancel := context.WithCancel(ctx)
-	ss.preparing[iid] = cancel
+	current := &preparation{cancel: cancel}
+	ss.preparing[iid] = current
 	state := &memberState{conn: ss.id, endpoint: ss.g.endpoint, state: statePreparing, beat: &ss.beat}
 	s.mu.Lock()
 	if old := ss.states()[iid]; old != nil && !ss.g.depth {
@@ -119,9 +120,9 @@ func (ss *session) prepare(ctx context.Context, iid string, delay time.Duration)
 		if err != nil {
 			return err
 		}
-		answer(prepared{iid: iid, member: member})
+		answer(prepared{by: current, iid: iid, member: member})
 		return nil
-	}, func(err error) { answer(prepared{iid: iid, err: err}) })
+	}, func(err error) { answer(prepared{by: current, iid: iid, err: err}) })
 }
 
 func (s *Service) prepareMember(ctx context.Context, iid string, depth bool) (*stream.Member, error) {
@@ -153,7 +154,7 @@ func (s *Service) prepareMember(ctx context.Context, iid string, depth bool) (*s
 }
 
 func (ss *session) prepared(ctx context.Context, p prepared) {
-	if _, waiting := ss.preparing[p.iid]; !waiting || !ss.active[p.iid] {
+	if ss.preparing[p.iid] != p.by || !ss.active[p.iid] {
 		return
 	}
 	ss.stopPreparing(p.iid)

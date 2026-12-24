@@ -76,7 +76,15 @@ func TestAFailedRepairIsNotAnAnswer(t *testing.T) {
 		}
 	}
 	r := newRig(t)
-	r.refused(r.ask("POST", "/repair", `{"start":"yesterday"}`), 400, captureapi.Failure{Reason: "INVALID_REQUEST"})
+	r.lead()
+	for _, request := range []string{
+		`{"start":"yesterday"}`, `{}`,
+		`{"token_id":"aave:AAVE","end":"2026-12-20T12:00:00Z","budget_ms":45000}`,
+		`{"token_id":"aave:AAVE","start":"2026-12-19T12:00:00Z","budget_ms":45000}`,
+	} {
+		r.service.repair = failing(errors.New("reached the service"))
+		r.refused(r.ask("POST", "/repair", request), 400, captureapi.Failure{Reason: "INVALID_REQUEST"})
+	}
 }
 
 func TestACallerThatHangsUpEndsTheRepair(t *testing.T) {

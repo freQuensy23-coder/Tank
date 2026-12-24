@@ -35,7 +35,10 @@ type frame struct {
 	err  error
 }
 
+type preparation struct{ cancel context.CancelFunc }
+
 type prepared struct {
+	by     *preparation
 	iid    string
 	member *stream.Member
 	err    error
@@ -50,7 +53,7 @@ type session struct {
 	opened       time.Time
 	lastObserved time.Time
 	active       map[string]bool
-	preparing    map[string]context.CancelFunc
+	preparing    map[string]*preparation
 	pending      map[string][]any
 	index        map[string]*venue.Instrument
 	ready        chan prepared
@@ -66,7 +69,7 @@ func (g *group) open(conn Conn, desired map[string]bool) *session {
 	s := g.s
 	ss := &session{
 		g: g, s: s, conn: conn, id: s.connSeq.Add(1), opened: s.clock.Now(),
-		active: map[string]bool{}, preparing: map[string]context.CancelFunc{}, pending: map[string][]any{},
+		active: map[string]bool{}, preparing: map[string]*preparation{}, pending: map[string][]any{},
 		index: map[string]*venue.Instrument{}, ready: make(chan prepared, preparedQueue),
 		inbox: make(chan frame, StreamBacklogFrames+1),
 	}

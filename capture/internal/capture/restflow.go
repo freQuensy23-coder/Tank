@@ -144,12 +144,22 @@ func (s *Service) retryHandoff(inst *venue.Instrument, end time.Time, cp *checkp
 	if before == nil || cp.handoffRetry >= HandoffRetries {
 		return
 	}
-	retry := &checkpoint{since: pytime.MinuteFloor(before.TS), last: flow.PointOf(before), handoffRetry: cp.handoffRetry + 1}
 	s.after(HandoffRetry, func(ctx context.Context) {
-		if err := s.backfill(ctx, inst, end, retry); err != nil && !errors.Is(err, ErrStopped) {
+		if err := s.handoff(ctx, inst, before.TS, end, cp.handoffRetry+1); err != nil && !errors.Is(err, ErrStopped) {
 			s.warn("handoff retry failed", err, "instrument", inst.ID)
 		}
 	})
+}
+
+func (s *Service) handoff(ctx context.Context, inst *venue.Instrument, before, end time.Time, attempt int) error {
+	since := pytime.MinuteFloor(before)
+	previous, _, err := s.series.FlowBar(ctx, inst.ID, since.Add(-time.Minute))
+	if err != nil {
+		return err
+	}
+	retry := s.resume(ctx, inst, since, previous)
+	retry.handoffRetry = attempt
+	return s.backfill(ctx, inst, end, retry)
 }
 
 func (r *restFlow) minutes() []int64 { return slices.Sorted(maps.Keys(r.built)) }
