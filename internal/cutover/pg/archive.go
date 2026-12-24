@@ -30,7 +30,8 @@ FROM ops.source_checkpoints` + sortedDocuments
 
 	jobsSQL = `SELECT document || jsonb_build_object('status', status, 'expires_at', expires_at, 'run_after', run_after,
 	'created_at', created_at) AS document FROM ops.jobs WHERE status IN ('QUEUED', 'RUNNING')
-	OR status IN ('FAILED', 'EXPIRED') AND type IN ('FILTER_ITEM', 'ROUTE_ITEM')
+	OR status IN ('FAILED', 'EXPIRED') AND (type IN ('FILTER_ITEM', 'ROUTE_ITEM')
+		OR type = 'AGENT_MESSAGE' AND document #>> '{payload,kind}' IN ('NEW_ITEM', 'ITEM_ADDED'))
 	OR type = 'AGENT_MESSAGE' AND document #>> '{payload,kind}' = 'MILESTONE'` + sortedDocuments
 	noticesSQL = `SELECT document FROM out.ops_notices WHERE kind IS DISTINCT FROM 'ITEM_PROGRESS'` + sortedDocuments
 	ledgerSQL  = `SELECT document FROM out.deliveries d WHERE alert_id IS NOT NULL OR question_id IS NOT NULL

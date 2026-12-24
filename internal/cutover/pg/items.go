@@ -6,7 +6,9 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -22,6 +24,7 @@ const (
 	sessionFailed   = "SESSION_FAILED"
 	deferredItem    = 2
 	ordinaryItem    = 1
+	jobsKept        = 30 * 24 * time.Hour
 )
 
 var (
@@ -42,11 +45,14 @@ func itemKey(sourceID, externalID string) string { return sourceID + "\x00" + ex
 func itemJobs(jobs []record.Record) map[string]record.Record {
 	newest := map[string]record.Record{}
 	for _, job := range jobs {
-		kind := record.Str(job, "type")
-		if kind != "FILTER_ITEM" && kind != "ROUTE_ITEM" {
+		kind, payload := record.Str(job, "type"), record.Map(job, "payload")
+		switch told := record.Str(payload, "kind"); {
+		case kind == "FILTER_ITEM" || kind == "ROUTE_ITEM":
+		case kind == agentMessageJob && (told == string(contracts.NewItem) || told == string(contracts.ItemAdded)):
+		default:
 			continue
 		}
-		key := kind + ":" + record.Str(record.Map(job, "payload"), "item_id")
+		key := kind + ":" + record.Str(payload, "item_id")
 		if known := newest[key]; known == nil || record.Str(job, "created_at") >= record.Str(known, "created_at") {
 			newest[key] = job
 		}
@@ -79,7 +85,7 @@ func (p *plan) planItems() error {
 		if record.Truthy(old["deferrable"]) {
 			row.Priority = deferredItem
 		}
-		if reason := settle(&row, old, jobs); reason != "" {
+		if reason := p.settle(&row, old, jobs); reason != "" {
 			p.refuse("ingest.source_items", id, reason)
 			continue
 		}
@@ -99,7 +105,7 @@ func externalID(old record.Record) string {
 	return items.ExternalID(scalar(old, "external_id"))
 }
 
-func settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (reason string) {
+func (p *plan) settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (reason string) {
 	if row.SourceID == webSource || record.Truthy(old["evidence_kind"]) {
 		row.Status = rows.ItemEvidence
 		return ""
@@ -114,7 +120,7 @@ func settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (r
 	switch decision {
 	case "", "PENDING":
 		if !finished {
-			unfinished(row, jobs["FILTER_ITEM:"+row.ItemID])
+			p.unfinished(row, jobs["FILTER_ITEM:"+row.ItemID])
 			return ""
 		}
 	case "SKIP":
@@ -135,27 +141,27 @@ func settle(row *rows.Item, old record.Record, jobs map[string]record.Record) (r
 	}
 	row.Route = routeOf(old)
 	if !finished && (row.Route == nil || row.Route.Decision == "") {
-		unfinished(row, jobs["ROUTE_ITEM:"+row.ItemID])
+		p.unfinished(row, jobs["ROUTE_ITEM:"+row.ItemID])
 		return ""
 	}
 	return extracted(row, old)
 }
 
-func unfinished(row *rows.Item, job record.Record) {
+func (p *plan) unfinished(row *rows.Item, job record.Record) {
 	row.Status = rows.ItemNew
-	switch record.Str(job, "status") {
-	case "FAILED":
-		row.Status, row.Outcome = rows.ItemFailed, ptr(errorClass(job))
-	case "EXPIRED":
-		row.Status, row.Outcome = rows.ItemExpired, ptr(errorClass(job))
+	class := errorName.FindString(record.Str(job, "last_error"))
+	switch status := record.Str(job, "status"); {
+	case status == "FAILED":
+		row.Status, row.Outcome = rows.ItemFailed, ptr(cmpOr(class, status))
+	case status == "EXPIRED":
+		row.Status = rows.ItemExpired
+		if class != "" {
+			row.Outcome = &class
+		}
+	case job == nil && row.ObservedAt.Before(p.Now.Add(-jobsKept)):
+		row.Status = rows.ItemExpired
+		p.leave("ingest.source_items", row.ItemID, "it was never finished and no job continues it; it becomes EXPIRED")
 	}
-}
-
-func errorClass(job record.Record) string {
-	if name := errorName.FindString(record.Str(job, "last_error")); name != "" {
-		return name
-	}
-	return record.Str(job, "status")
 }
 
 func extracted(row *rows.Item, old record.Record) (refused string) {

@@ -116,6 +116,7 @@ type plan struct {
 	replaced   map[string]string
 	claimOf    map[string]string
 	told       map[string]bool
+	readers    map[string]lastRead
 	said       map[string]bool
 	places     map[string]string
 	askedChats map[string]bool

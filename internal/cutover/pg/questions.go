@@ -3,6 +3,7 @@ package pg
 import (
 	"cmp"
 	"encoding/json"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -264,14 +265,16 @@ func (p *plan) incomingRow(old, question record.Record, ledger []record.Record) 
 		Attempts: int16(number(old, "attempts")), Error: text(old, "last_error"), Status: rows.TelegramHandled,
 	}
 	switch status := record.Str(old, "status"); {
-	case status == "RECEIVED" && question != nil:
+	case status == "RECEIVED" && question != nil && (record.Str(question, "status") != "PROMPTED" || prompted(ledger)):
 		row.Error = nil
 	case status == "RECEIVED" && slices.ContainsFunc(ledger, isSentNotice):
 		row.Status = rows.TelegramRefused
 	case status == "RECEIVED":
 		row.Status = rows.TelegramNew
-		if at := number(old, "retry_at"); at > p.Now.Unix() {
-			row.NextAttemptAt = time.Unix(at+1, 0).UTC()
+		if seconds, ok := record.Float(old, "retry_at"); ok {
+			if at := time.Unix(int64(math.Ceil(seconds)), 0).UTC(); at.After(p.Now) {
+				row.NextAttemptAt = at
+			}
 		}
 	case status == statusFailed:
 		row.Status = rows.TelegramRefused
@@ -279,6 +282,16 @@ func (p *plan) incomingRow(old, question record.Record, ledger []record.Record) 
 		row.Error = nil
 	}
 	return row, nil
+}
+
+func prompted(ledger []record.Record) bool {
+	var prompts []record.Record
+	for _, entry := range ledger {
+		if record.Str(entry, "purpose") == "PROMPT" {
+			prompts = append(prompts, entry)
+		}
+	}
+	return newestSent(prompts) != nil || unresolved(prompts)
 }
 
 func isSentNotice(entry record.Record) bool {

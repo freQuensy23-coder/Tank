@@ -65,15 +65,16 @@ func isScout(session record.Record) bool {
 	return record.Truthy(session["proposal_id"]) || record.Truthy(session["replay_run_id"])
 }
 
-func (p *plan) readBy(sessions []record.Record) map[string]string {
-	type reading struct {
-		session string
-		at      int64
-	}
-	last := map[string]reading{}
+type lastRead struct {
+	session string
+	at      int64
+}
+
+func (p *plan) readBy(sessions []record.Record) map[string]lastRead {
+	last := map[string]lastRead{}
 	note := func(item, session string, at int64) {
 		if known, ok := last[item]; item != "" && (!ok || at >= known.at) {
-			last[item] = reading{session: session, at: at}
+			last[item] = lastRead{session: session, at: at}
 		}
 	}
 	for _, session := range sessions {
@@ -89,11 +90,7 @@ func (p *plan) readBy(sessions []record.Record) map[string]string {
 			}
 		}
 	}
-	readers := make(map[string]string, len(last))
-	for item, reading := range last {
-		readers[item] = reading.session
-	}
-	return readers
+	return last
 }
 
 func (p *plan) planSessions() error {
@@ -105,13 +102,13 @@ func (p *plan) planSessions() error {
 		}
 		usable = append(usable, old)
 	}
-	readers := p.readBy(usable)
+	p.readers = p.readBy(usable)
 	named := map[string]bool{}
 	carded := map[string]bool{}
 	for i := range p.items {
 		item := &p.items[i].row
-		if session, ok := readers[item.ItemID]; ok && item.Status != rows.ItemNew {
-			named[session], item.SessionID = true, &session
+		if read, ok := p.readers[item.ItemID]; ok && item.Status != rows.ItemNew {
+			named[read.session], item.SessionID = true, &read.session
 		}
 	}
 	for _, card := range p.cards {
@@ -401,7 +398,7 @@ func (p *plan) absorbedBy(itemID string, absorbed []string) string {
 }
 
 func (p *plan) readsItem(session record.Record, itemID string) bool {
-	return p.readBy([]record.Record{session})[itemID] != ""
+	return p.readBy([]record.Record{session})[itemID].session != ""
 }
 
 func (p *plan) eventInput(job, payload record.Record, at time.Time) {
@@ -508,10 +505,18 @@ func (p *plan) reminderInput(job, payload record.Record, at time.Time) {
 }
 
 func (p *plan) settleItems() error {
+	ended := itemJobs(p.old.jobs)
 	for i := range p.items {
 		item := &p.items[i].row
 		if item.Status != rows.ItemWithAgent || p.told[item.ItemID] {
 			continue
+		}
+		read, wasRead := p.readers[item.ItemID]
+		if job := ended[agentMessageJob+":"+item.ItemID]; !wasRead || job != nil && instant(job, "created_at") > read.at {
+			if p.unfinished(item, job); item.Status != rows.ItemNew {
+				item.SessionID = nil
+				continue
+			}
 		}
 		if item.SessionID != nil {
 			id := *item.SessionID
