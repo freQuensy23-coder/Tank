@@ -281,7 +281,6 @@ export class RetainedSessionLifecycle<R extends RetainedRuntime> {
       throw error;
     }
   }
-  isStopped(): boolean { return this.phase === 'stopped'; }
   takeRuntimeReplaced(): boolean {
     const replaced = this.runtimeReplaced;
     this.runtimeReplaced = false;
