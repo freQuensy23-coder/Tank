@@ -23,9 +23,10 @@ import (
 )
 
 const (
-	sendLimit   = 150 * time.Second
-	settleLimit = 10 * time.Second
-	lastAttempt = 4
+	sendLimit    = 150 * time.Second
+	settleLimit  = 10 * time.Second
+	lastAttempt  = 4
+	mostRefusals = 3
 
 	expired = "EXPIRED"
 )
@@ -82,7 +83,9 @@ func (l *lane) Do(ctx context.Context, row rows.TelegramMessage) workloop.Outcom
 		return workloop.Retry(&failure{class: class, after: after})
 	}
 	at := l.Clock.Now()
-	l.settle(ctx, row, func(ctx context.Context) error { return l.record(ctx, row, sent, at) })
+	if refused := l.settle(ctx, row, func(ctx context.Context) error { return l.record(ctx, row, sent, at) }); refused != nil {
+		return workloop.GiveUp(fault.KindOf(refused))
+	}
 	return workloop.Done()
 }
 
@@ -103,7 +106,7 @@ func (l *lane) verdict(row rows.TelegramMessage, err error) (class string, final
 	return class, false, refused.After
 }
 
-func (l *lane) settle(ctx context.Context, row rows.TelegramMessage, write func(ctx context.Context) error) {
+func (l *lane) settle(ctx context.Context, row rows.TelegramMessage, write func(ctx context.Context) error) error {
 	base, cancel := context.WithCancel(context.WithoutCancel(ctx))
 	var helper sync.WaitGroup
 	defer helper.Wait()
@@ -119,15 +122,22 @@ func (l *lane) settle(ctx context.Context, row rows.TelegramMessage, write func(
 		<-grace.Done()
 		cancel()
 	})
+	refusals := 0
 	for try := 0; ; try++ {
 		err := guarded(base, write)
 		if err == nil {
 			l.log(ctx, slog.LevelInfo, "Telegram message sent", row)
-			return
+			return nil
 		}
 		l.log(ctx, slog.LevelError, "A sent Telegram message could not be recorded", row, "class", fault.KindOf(err))
+		if store.Refused(err) {
+			refusals++
+		}
+		if refusals == mostRefusals {
+			return err
+		}
 		if l.Clock.Sleep(base, settlePauses[min(try, len(settlePauses)-1)]) != nil {
-			return
+			return nil
 		}
 	}
 }
