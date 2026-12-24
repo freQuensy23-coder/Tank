@@ -180,7 +180,7 @@ func (r *runner) calculate(c *calculation) (result *rows.Analysis, err error) {
 		if err = c.ctx.Err(); err != nil {
 			return nil, err
 		}
-		err = guard(func() (err error) {
+		err = fault.Guard(func() (err error) {
 			result, err = r.work(c.ctx, c.request)
 			return err
 		})
@@ -188,7 +188,7 @@ func (r *runner) calculate(c *calculation) (result *rows.Analysis, err error) {
 			return result, nil
 		}
 		r.log.Warn("Market truth was not calculated", "event", c.eventID, "token", c.tokenID, "try", try,
-			"error", fault.KindOf(err), "site", siteOf(err))
+			"error", fault.KindOf(err), "site", fault.Site(err))
 		if try == tries || c.ctx.Err() != nil {
 			return nil, err
 		}

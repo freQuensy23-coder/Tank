@@ -22,12 +22,12 @@ const longestNote = 500
 func (s *Service) poll(ctx context.Context, f *feed) {
 	p := &poll{Service: s, feed: f}
 	var found reading
-	err := guard(func() error { return p.load(ctx) })
+	err := fault.Guard(func() error { return p.load(ctx) })
 	if err != nil {
 		p.unread(ctx, "cannot load the state of a feed", err)
 		return
 	}
-	err = guard(func() (err error) {
+	err = fault.Guard(func() (err error) {
 		if found, err = p.read(ctx); err != nil {
 			return err
 		}
@@ -40,16 +40,16 @@ func (s *Service) poll(ctx context.Context, f *feed) {
 	if ctx.Err() != nil {
 		return
 	}
-	s.Log.Warn("source feed read", "feed", f.label(), "ok", false, "class", fault.KindOf(err), "at", site(err),
+	s.Log.Warn("source feed read", "feed", f.label(), "ok", false, "class", fault.KindOf(err), "at", fault.Site(err),
 		"items", p.stored.inserted)
-	if err := guard(func() error { return p.fail(ctx, err) }); err != nil {
+	if err := fault.Guard(func() error { return p.fail(ctx, err) }); err != nil {
 		p.unread(ctx, "cannot store a failed feed read", err)
 	}
 }
 
 func (p *poll) unread(ctx context.Context, message string, err error) {
 	if ctx.Err() == nil {
-		p.Log.Error(message, "feed", p.feed.label(), "class", fault.KindOf(err), "at", site(err))
+		p.Log.Error(message, "feed", p.feed.label(), "class", fault.KindOf(err), "at", fault.Site(err))
 	}
 }
 
@@ -166,7 +166,7 @@ func (p *poll) writeWithNotice(
 		return err
 	}
 	p.Log.Error("entry errors are reported again after the next read", "feed", p.feed.label(),
-		"class", fault.KindOf(err), "at", site(err))
+		"class", fault.KindOf(err), "at", fault.Site(err))
 	known := slices.DeleteFunc(slices.Clone(seen), func(key string) bool { return slices.Contains(freshKeys, key) })
 	return p.write(ctx, tx, result, known)
 }

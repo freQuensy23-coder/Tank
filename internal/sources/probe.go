@@ -45,7 +45,7 @@ func (s *Service) probe(ctx context.Context) []record.Record {
 			host := hosts[hostOf(f.url)]
 			host.Lock()
 			defer host.Unlock()
-			if err := guard(func() error { return s.try(ctx, f, results[i]) }); err != nil {
+			if err := fault.Guard(func() error { return s.try(ctx, f, results[i]) }); err != nil {
 				explain(results[i], err)
 			}
 			timeprec.CollectionClock(s.Clock.Now()).Into(results[i], "finished_at")

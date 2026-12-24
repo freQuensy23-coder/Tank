@@ -85,9 +85,9 @@ func each[T any](ctx context.Context, u *upkeep, what string, all []T, id func(T
 		if err := ctx.Err(); err != nil {
 			return errors.Join(append(failures, err)...)
 		}
-		if err := watch.Guard(func() error { return do(ctx, one) }); err != nil {
+		if err := fault.Guard(func() error { return do(ctx, one) }); err != nil {
 			u.log.Warn("The timer could not settle one row", "step", what, "id", id(one),
-				"error", fault.KindOf(err), "site", watch.Site(err))
+				"error", fault.KindOf(err), "site", fault.Site(err))
 			failures = append(failures, err)
 		}
 	}
@@ -242,7 +242,7 @@ func (u *upkeep) refresh(ctx context.Context, r eventsdb.Refresh) error {
 	}
 	limited, cancel := context.WithTimeout(ctx, refreshTimeout)
 	defer cancel()
-	err = watch.Guard(func() error { return u.truth.Refresh(limited, r.EventID, r.TokenID, r.Cutoff) })
+	err = fault.Guard(func() error { return u.truth.Refresh(limited, r.EventID, r.TokenID, r.Cutoff) })
 	if err != nil && ctx.Err() == nil {
 		u.refused[refreshKey(r)] = true
 	}

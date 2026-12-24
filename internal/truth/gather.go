@@ -5,6 +5,7 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/truth/condition"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 	"github.com/freQuensy23-coder/Tank/internal/truth/statements"
@@ -15,7 +16,7 @@ func read[T any](ctx context.Context, group *errgroup.Group, wanted bool, target
 		return
 	}
 	group.Go(func() error {
-		return guard(func() (err error) {
+		return fault.Guard(func() (err error) {
 			*target, err = run(ctx)
 			return err
 		})

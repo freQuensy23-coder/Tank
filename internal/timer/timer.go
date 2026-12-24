@@ -139,10 +139,10 @@ func (t *Timer) perform(ctx context.Context, s *step, now time.Time) error {
 		limited, cancel = context.WithTimeout(ctx, s.Timeout)
 	}
 	defer cancel()
-	err := watch.Guard(func() error { return s.Run(limited, now) })
+	err := fault.Guard(func() error { return s.Run(limited, now) })
 	s.release(now, err == nil)
 	if err != nil && ctx.Err() == nil {
-		t.log.Error(s.Name+" maintenance failed; next tick will retry", "error", fault.KindOf(err), "site", watch.Site(err))
+		t.log.Error(s.Name+" maintenance failed; next tick will retry", "error", fault.KindOf(err), "site", fault.Site(err))
 	}
 	return err
 }

@@ -37,7 +37,7 @@ func (s *Service) schedule(ctx context.Context) error {
 			return err
 		}
 		wait := longestWait
-		err := guard(func() (err error) {
+		err := fault.Guard(func() (err error) {
 			if !ensured {
 				if err = s.ensure(ctx); err != nil {
 					return err
@@ -50,7 +50,7 @@ func (s *Service) schedule(ctx context.Context) error {
 		if err != nil {
 			wait = longestWait
 			if ctx.Err() == nil {
-				s.Log.Error("cannot schedule feed reads", "class", fault.KindOf(err), "at", site(err))
+				s.Log.Error("cannot schedule feed reads", "class", fault.KindOf(err), "at", fault.Site(err))
 			}
 		}
 		s.pause(ctx, wait)

@@ -11,7 +11,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/capturedb"
-	"github.com/freQuensy23-coder/Tank/internal/watch"
 )
 
 const (
@@ -65,8 +64,8 @@ func (u *upkeep) deleteOld(ctx context.Context, now time.Time) error {
 			return err
 		}},
 	} {
-		if err := watch.Guard(func() error { return rule.run(ctx) }); err != nil {
-			u.log.Warn("Old rows were not deleted", "table", rule.name, "error", fault.KindOf(err), "site", watch.Site(err))
+		if err := fault.Guard(func() error { return rule.run(ctx) }); err != nil {
+			u.log.Warn("Old rows were not deleted", "table", rule.name, "error", fault.KindOf(err), "site", fault.Site(err))
 			failures = append(failures, err)
 		}
 	}

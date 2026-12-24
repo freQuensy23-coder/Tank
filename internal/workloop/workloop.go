@@ -134,7 +134,7 @@ func (l *Loop[K, R]) start(ctx context.Context, src Source[K, R]) {
 	}
 	var rows []R
 	var keys []K
-	err := guard(func() (err error) {
+	err := fault.Guard(func() (err error) {
 		if rows, err = src.Due(ctx, l.Clock.Now(), busy, free); err != nil {
 			return err
 		}
@@ -233,7 +233,7 @@ func (l *Loop[K, R]) do(ctx context.Context, src Source[K, R], row R) (outcome O
 		ctx, cancel = context.WithTimeout(ctx, l.Timeout)
 		defer cancel()
 	}
-	if err := guard(func() error {
+	if err := fault.Guard(func() error {
 		outcome = src.Do(ctx, row)
 		return nil
 	}); err != nil {
@@ -267,7 +267,7 @@ func (l *Loop[K, R]) record(parent context.Context, write func(ctx context.Conte
 		cancel()
 	})
 	for {
-		err := guard(func() error {
+		err := fault.Guard(func() error {
 			attempt, stop := context.WithTimeout(ctx, recordTimeout)
 			defer stop()
 			return write(attempt)
@@ -286,5 +286,5 @@ func (l *Loop[K, R]) report(message string, err error) {
 	if l.Log == nil {
 		return
 	}
-	l.Log.Error(message, redact.LoggerKey, "tank."+l.Name, "class", fault.KindOf(err), "at", site(err))
+	l.Log.Error(message, redact.LoggerKey, "tank."+l.Name, "class", fault.KindOf(err), "at", fault.Site(err))
 }

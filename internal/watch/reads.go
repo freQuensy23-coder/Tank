@@ -74,7 +74,7 @@ func (m *marketReads) sweep() {
 		if read.err != nil {
 			m.log.Warn("EVAL_CONDITIONS: market read for "+read.key.eventID+" "+read.key.tokenID+" at "+
 				timeprec.ISO(read.cutoff)+" failed in the background ("+fault.KindOf(read.err)+
-				"); its conditions are read again", "site", Site(read.err))
+				"); its conditions are read again", "site", fault.Site(read.err))
 			delete(m.started, key)
 		} else if read.used || now-read.touched > m.keep {
 			delete(m.started, key)
@@ -155,7 +155,7 @@ func (m *marketReads) start(ctx context.Context, key readKey, needed []condexpr.
 	moment := contracts.Moment{Cutoff: cutoff, Assembled: m.clock.Now()}
 	m.running.Go(func() {
 		var truth record.Record
-		err := Guard(func() (err error) {
+		err := fault.Guard(func() (err error) {
 			truth, err = m.truth.Conditions(own, key.eventID, key.tokenID, moment, needed)
 			return err
 		})

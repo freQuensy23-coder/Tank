@@ -120,7 +120,7 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 			break
 		}
 		until := min(started+c.batch, c.clock.Mono()+c.single)
-		err := Guard(func() error { return c.check(ctx, &b, condition, cutoff, until) })
+		err := fault.Guard(func() error { return c.check(ctx, &b, condition, cutoff, until) })
 		if ctx.Err() != nil {
 			return errors.Join(append(failures, ctx.Err())...)
 		}
@@ -132,7 +132,7 @@ func (c *Checker) Check(ctx context.Context, now time.Time) error {
 		}
 		if err != nil {
 			c.log.Warn("EVAL_CONDITIONS: a condition failed", "watch_id", condition.watch.WatchID,
-				"error", fault.KindOf(err), "site", Site(err))
+				"error", fault.KindOf(err), "site", fault.Site(err))
 			failures = append(failures, err)
 		}
 	}

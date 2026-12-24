@@ -1,13 +1,10 @@
-package watch
+package fault
 
 import (
-	"errors"
 	"fmt"
 	"path/filepath"
 	"runtime"
 	"strings"
-
-	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
 const panicFrames = 32
@@ -15,7 +12,7 @@ const panicFrames = 32
 type panicError struct{ site string }
 
 func (e *panicError) Error() string     { return "panic at " + e.site }
-func (e *panicError) ErrorKind() string { return string(fault.Panic) }
+func (e *panicError) ErrorKind() string { return string(Panic) }
 
 func Guard(run func() error) (err error) {
 	defer func() {
@@ -24,14 +21,6 @@ func Guard(run func() error) (err error) {
 		}
 	}()
 	return run()
-}
-
-func Site(err error) string {
-	var raised *panicError
-	if errors.As(err, &raised) {
-		return raised.site
-	}
-	return fault.Site(err)
 }
 
 func panicSite() string {

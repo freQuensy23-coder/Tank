@@ -153,6 +153,10 @@ func SafeText(err error) (text string, ok bool) {
 }
 
 func Site(err error) string {
+	var raised *panicError
+	if errors.As(err, &raised) {
+		return raised.site
+	}
 	var frames []string
 	collectSites(err, &frames)
 	return strings.Join(frames, " > ")

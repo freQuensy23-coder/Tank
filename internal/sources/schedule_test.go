@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
@@ -65,11 +66,11 @@ func TestAResultIsWrittenAlthoughTheReaderStops(t *testing.T) {
 
 func TestAPanicOfAPollIsAnError(t *testing.T) {
 	var none map[string]int
-	err := guard(func() error {
+	err := fault.Guard(func() error {
 		none["x"] = 1
 		return nil
 	})
-	if err == nil || site(err) == "" {
+	if err == nil || fault.Site(err) == "" {
 		t.Error(err)
 	}
 }
