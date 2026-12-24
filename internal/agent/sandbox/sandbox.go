@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 
 	"github.com/containerd/errdefs"
 	"github.com/moby/moby/client"
@@ -52,6 +53,7 @@ type Sandbox struct {
 
 	mu    sync.Mutex
 	locks map[string]*sessionLock
+	using map[string]*os.File
 }
 
 type sessionLock struct {
@@ -89,7 +91,7 @@ func New(d Deps) (*Sandbox, error) {
 		data: data, name: d.Name, instance: instance,
 		uid: os.Getuid(), gid: os.Getgid(),
 		replay: settings.Replay, sheets: settings.TokenContextEnabled && !settings.Replay,
-		locks: map[string]*sessionLock{},
+		locks: map[string]*sessionLock{}, using: map[string]*os.File{},
 	}
 	if s.name == "" {
 		s.name = defaultName
@@ -148,6 +150,51 @@ func (s *Sandbox) lock(ctx context.Context, sessionID string) (func(), error) {
 	}
 }
 
+func (s *Sandbox) use(sessionID string) error {
+	folder, err := os.Open(Folder(s.data, sessionID))
+	if err != nil {
+		return err
+	}
+	for err = syscall.EINTR; errors.Is(err, syscall.EINTR); {
+		err = syscall.Flock(int(folder.Fd()), syscall.LOCK_SH)
+	}
+	if err != nil {
+		closeQuietly(folder)
+		return err
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if before := s.using[sessionID]; before != nil {
+		closeQuietly(before)
+	}
+	s.using[sessionID] = folder
+	return nil
+}
+
+func (s *Sandbox) leave(sessionID string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if folder := s.using[sessionID]; folder != nil {
+		closeQuietly(folder)
+		delete(s.using, sessionID)
+	}
+}
+
+func (s *Sandbox) usedElsewhere(sessionID string) bool {
+	s.mu.Lock()
+	own := s.using[sessionID] != nil
+	s.mu.Unlock()
+	if own {
+		return false
+	}
+	folder, err := os.Open(Folder(s.data, sessionID))
+	if err != nil {
+		return false
+	}
+	defer closeQuietly(folder)
+	return errors.Is(syscall.Flock(int(folder.Fd()), syscall.LOCK_EX|syscall.LOCK_NB), syscall.EWOULDBLOCK)
+}
+
 func checkSession(sessionID string) error {
 	if !sessionName.MatchString(sessionID) {
 		return fault.Value("The session id cannot name a sandbox")
@@ -166,6 +213,9 @@ func (s *Sandbox) Open(ctx context.Context, sessionID string, files contracts.Se
 	defer unlock()
 	f := s.folder(sessionID)
 	if err := f.prepare(); err != nil {
+		return nil, err
+	}
+	if err := s.use(sessionID); err != nil {
 		return nil, err
 	}
 	if err := f.writeSheets(files.Sheets); err != nil {
@@ -207,6 +257,7 @@ func (s *Sandbox) Remove(ctx context.Context, sessionID string) error {
 		return err
 	}
 	defer unlock()
+	s.leave(sessionID)
 	if err := s.removeContainer(ctx, s.containerName(sessionID)); err != nil {
 		return err
 	}
@@ -254,7 +305,7 @@ func (s *Sandbox) Sweep(ctx context.Context, keep func(ctx context.Context, sess
 			return err
 		}
 		wanted, err := keep(ctx, session)
-		if err == nil && !wanted {
+		if err == nil && !wanted && !s.usedElsewhere(session) {
 			err = s.Remove(ctx, session)
 		}
 		problems = append(problems, err)
@@ -263,6 +314,12 @@ func (s *Sandbox) Sweep(ctx context.Context, keep func(ctx context.Context, sess
 }
 
 func (s *Sandbox) Close(context.Context) error {
+	s.mu.Lock()
+	for session, folder := range s.using {
+		closeQuietly(folder)
+		delete(s.using, session)
+	}
+	s.mu.Unlock()
 	return s.docker.Close()
 }
 

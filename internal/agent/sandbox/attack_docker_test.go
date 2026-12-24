@@ -3,6 +3,7 @@
 package sandbox_test
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"os"
@@ -178,4 +179,35 @@ func TestBrowserAfterItsContainerIsLost(t *testing.T) {
 	docker(t, "rm", "-f", containerOf(t, id))
 	next := open(t, s, id, contracts.SessionFiles{})
 	says(t, s, next, "browser_navigate", page, "Loaded file:///workspace/p.html (HTTP 200)")
+}
+
+func TestSweepLeavesTheSandboxesOfARunningReplayOrDoctor(t *testing.T) {
+	t.Parallel()
+	base := newSetup(t, nil)
+	serve, ctx := base.start(t), testkit.Context(t)
+	replay := base.with(variables{"TANK_REPLAY": "true", "TANK_REPLAY_AGENT_DB_PASSWORD": replaySecret}).start(t)
+	id, own := session(t), session(t)
+	box := open(t, replay, id, contracts.SessionFiles{})
+	run(t, box, "echo kept > note")
+	open(t, serve, own, contracts.SessionFiles{})
+	nobody := func(context.Context, string) (bool, error) { return false, nil }
+	if err := serve.Sweep(ctx, nobody); err != nil {
+		t.Fatal(err)
+	}
+	prints(t, box, "cat note", "kept")
+	if _, err := os.Stat(sandbox.Folder(base.data, own)); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("the service left its own folder: %v", err)
+	}
+	if err := replay.Close(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := serve.Sweep(ctx, nobody); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(sandbox.Folder(base.data, id)); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("the folder of an ended replay is left: %v", err)
+	}
+	if left := docker(t, "ps", "-aq", "--filter", "label=org.tank.sandbox.session="+id); left != "" {
+		t.Error("the container of an ended replay is left")
+	}
 }
