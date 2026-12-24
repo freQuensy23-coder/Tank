@@ -7,6 +7,9 @@ import (
 	"errors"
 	"slices"
 	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -180,7 +183,7 @@ func TestFailedStatementInASavepointLeavesTheParentUsable(t *testing.T) {
 }
 
 func TestPort_pg_cancel_active_query_keeps_connection_usable(t *testing.T) {
-	s := probe(t, 1)
+	s, other := probe(t, 1), testkit.Postgres(t)
 	ctx, cancel := context.WithCancel(testkit.Context(t))
 	defer cancel()
 	var pid uint32
@@ -195,6 +198,10 @@ func TestPort_pg_cancel_active_query_keeps_connection_usable(t *testing.T) {
 		})
 	}()
 	<-entered
+	testkit.Eventually(t, 5*time.Second, func() bool {
+		return one[int64](t, other, "SELECT count(*) FROM pg_stat_activity WHERE pid = @pid AND wait_event = 'PgSleep'",
+			pgx.NamedArgs{"pid": int64(pid)}) == 1
+	})
 	cancel()
 	if err := <-done; !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
