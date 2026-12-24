@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"math"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -268,5 +269,26 @@ func TestConcurrentCallersNeverExceedOneBudget(t *testing.T) {
 	all.Wait()
 	if admitted.Load() != 7 {
 		t.Fatalf("%d requests were admitted", admitted.Load())
+	}
+}
+
+type recordingClock struct {
+	*clock.Fake
+	slept []time.Duration
+}
+
+func (c *recordingClock) Sleep(ctx context.Context, d time.Duration) error {
+	c.slept = append(c.slept, d)
+	return c.Fake.Sleep(ctx, d)
+}
+
+func TestALongWaitAsksAgainEveryFiveSeconds(t *testing.T) {
+	c := &recordingClock{Fake: clock.NewFake(start)}
+	b := ratebudget.New(c)
+	if err := b.Acquire(t.Context(), ratebudget.Bucket{Key: "k", Capacity: 1, Window: 12}, ratebudget.Options{}); err != nil {
+		t.Fatal(err)
+	}
+	if want := []time.Duration{5 * time.Second, 5 * time.Second, 2 * time.Second}; !slices.Equal(c.slept, want) {
+		t.Fatalf("%v", c.slept)
 	}
 }

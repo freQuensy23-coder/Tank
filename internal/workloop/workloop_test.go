@@ -731,3 +731,24 @@ func (s *fakeSource) Fail(context.Context, int, string, bool, time.Duration) err
 	s.due = s.clock.Now().Add(workloop.Delay(s.attempts, 15*time.Second, 15*time.Minute))
 	return nil
 }
+
+func TestAWakeDuringTheQuestionIsNotLost(t *testing.T) {
+	bubble(t, func(t *testing.T, ctx context.Context, _ context.CancelFunc) {
+		s := newTable()
+		l, _ := newLoop(1)
+		l.Poll = time.Hour
+		var idle []bool
+		s.dueErr = func() error {
+			idle = append(idle, l.Idle())
+			if len(idle) == 1 {
+				l.Wake()
+			}
+			return nil
+		}
+		run(ctx, l, s)
+		synctest.Wait()
+		if !reflect.DeepEqual(idle, []bool{false, false}) || !l.Idle() {
+			t.Fatalf("%v", idle)
+		}
+	})
+}
