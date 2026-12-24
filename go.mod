@@ -11,7 +11,6 @@ ignore (
 )
 
 require (
-	github.com/andybalholm/cascadia v1.3.5
 	github.com/cloudwego/eino v0.9.24
 	github.com/cloudwego/eino-ext/components/model/agenticopenai v0.2.5
 	github.com/containerd/errdefs v1.0.0
@@ -24,7 +23,6 @@ require (
 	github.com/mymmrac/telego v1.11.2
 	github.com/openai/openai-go/v3 v3.44.0
 	github.com/spf13/cobra v1.10.2
-	github.com/yuin/goldmark v1.8.8
 	golang.org/x/net v0.57.0
 	golang.org/x/sync v0.22.0
 	golang.org/x/text v0.40.0
