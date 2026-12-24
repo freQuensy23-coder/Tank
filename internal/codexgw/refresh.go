@@ -27,10 +27,13 @@ type refreshFailure struct {
 }
 
 func (g *Gateway) credentials(ctx context.Context, rejected *credentials) (*credentials, error) {
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
 	task := &credentialsTask{done: make(chan struct{})}
-	g.mu.Lock()
-	g.tasks[task] = struct{}{}
-	g.mu.Unlock()
+	if !g.track(task) {
+		return nil, fault.Runtime("The model gateway is closed")
+	}
 	detached, cancel := context.WithTimeout(context.WithoutCancel(ctx), g.credentialsLimit)
 	go func() {
 		defer cancel()
@@ -49,6 +52,15 @@ func (g *Gateway) credentials(ctx context.Context, rejected *credentials) (*cred
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	}
+}
+
+func (g *Gateway) track(task *credentialsTask) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if !g.closed {
+		g.tasks[task] = struct{}{}
+	}
+	return !g.closed
 }
 
 func (g *Gateway) currentCredentials(ctx context.Context, rejected *credentials) (*credentials, error) {

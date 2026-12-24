@@ -639,6 +639,8 @@ def documents():
     yield auth(top={"auth_mode": "apikey"})
     yield json.dumps({"tokens": {"access_token": jwt(), "account_id": "a"}})
     yield from ("{}", "[]", "", "{", "null", "\ufeff" + auth(), auth() + " " * 1024 * 1024)
+    for last in ("20261217", "20261215", "20261217T000000Z", "2026-W51-4", "2026W514", "20261317"):
+        yield auth(jwt(None), top={"last_refresh": last})
 
 
 def tokens():

@@ -456,3 +456,67 @@ func TestEinoResponsesModelThroughTheRoundTripper(t *testing.T) {
 		t.Errorf("sent %v", sent)
 	}
 }
+
+func TestOpenStreamIsCutWhenTheGraceEnds(t *testing.T) {
+	var upstream *blockingBody
+	s := start(t, newRig(t, authFile(fakeJWT(farExpiry)), testKey, testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
+		upstream = &blockingBody{first: strings.NewReader(created), ctx: req.Context(), closed: make(chan struct{})}
+		return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: upstream}, nil
+	})))
+	s.gateway.shutdownGrace = 30 * time.Millisecond
+	resp, err := s.post(t.Context(), testKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if _, err := io.ReadFull(resp.Body, make([]byte, len(created))); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.stop(); err != nil {
+		t.Error(err)
+	}
+	select {
+	case <-upstream.closed:
+	default:
+		t.Error("Run ended before its request")
+	}
+	if rest, err := io.ReadAll(resp.Body); err == nil {
+		t.Errorf("the cut stream looks complete: %q", rest)
+	}
+	if lines := s.log.all(); strings.Contains(lines, "interrupted") {
+		t.Errorf("log %s", lines)
+	}
+}
+
+type closingBody struct {
+	reading chan struct{}
+	closed  chan struct{}
+}
+
+func (b closingBody) Read([]byte) (int, error) {
+	close(b.reading)
+	<-b.closed
+	return 0, http.ErrBodyReadAfterClose
+}
+
+func (b closingBody) Close() error {
+	close(b.closed)
+	return nil
+}
+
+func TestClosingAStreamDuringAReadIsNotAnInterruption(t *testing.T) {
+	r := newRig(t, authFile(fakeJWT(farExpiry)), "", nil)
+	upstream := closingBody{reading: make(chan struct{}), closed: make(chan struct{})}
+	body := r.gateway.stream(t.Context(), upstream)
+	go func() {
+		<-upstream.reading
+		_ = body.Close()
+	}()
+	raw, err := io.ReadAll(body)
+	if len(raw) > 0 || !errors.Is(err, http.ErrBodyReadAfterClose) {
+		t.Errorf("%q, %v", raw, err)
+	}
+	if lines := r.log.lines(); len(lines) > 0 {
+		t.Errorf("log %v", lines)
+	}
+}

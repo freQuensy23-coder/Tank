@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"unicode/utf8"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -30,6 +31,7 @@ type streamBody struct {
 	ready    []byte
 	end      error
 	close    sync.Once
+	closed   atomic.Bool
 }
 
 func (g *Gateway) stream(ctx context.Context, upstream io.ReadCloser) io.ReadCloser {
@@ -66,6 +68,8 @@ func (s *streamBody) fill() {
 		s.end = io.EOF
 	case s.ctx.Err() != nil:
 		s.end = s.ctx.Err()
+	case s.closed.Load():
+		s.end = http.ErrBodyReadAfterClose
 	default:
 		err = httpx.Classify(err)
 		if httpx.IsHTTPError(err) {
@@ -80,6 +84,7 @@ func (s *streamBody) fill() {
 }
 
 func (s *streamBody) Close() error {
+	s.closed.Store(true)
 	s.close.Do(func() { s.gateway.closeBody(s.upstream) })
 	return nil
 }

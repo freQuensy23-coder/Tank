@@ -58,6 +58,7 @@ type Gateway struct {
 	secrets  *secretSet
 
 	credentialsLimit time.Duration
+	shutdownGrace    time.Duration
 	rename           func(from, to string) error
 	listening        func(net.Addr)
 
@@ -65,8 +66,9 @@ type Gateway struct {
 	failure    *refreshFailure
 	refreshes  int
 
-	mu    sync.Mutex
-	tasks map[*credentialsTask]struct{}
+	mu     sync.Mutex
+	tasks  map[*credentialsTask]struct{}
+	closed bool
 }
 
 func New(d Deps) (*Gateway, error) {
@@ -89,6 +91,7 @@ func New(d Deps) (*Gateway, error) {
 		tokens:           client(tokenIdle),
 		secrets:          &secretSet{},
 		credentialsLimit: credentialsLimit,
+		shutdownGrace:    shutdownGrace,
 		rename:           os.Rename,
 		listening:        func(net.Addr) {},
 		refreshing:       make(chan struct{}, 1),
@@ -119,6 +122,7 @@ func (g *Gateway) Run(ctx context.Context) error {
 	if err := g.Preflight(ctx); err != nil {
 		return err
 	}
+	g.reopen()
 	defer g.release()
 	if g.key == "" {
 		<-ctx.Done()
@@ -128,9 +132,15 @@ func (g *Gateway) Run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	requests := context.WithoutCancel(ctx)
+	requests, abort := context.WithCancel(context.WithoutCancel(ctx))
+	defer abort()
+	var running sync.RWMutex
 	server := &http.Server{
-		Handler:     http.HandlerFunc(g.serve),
+		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			running.RLock()
+			defer running.RUnlock()
+			g.serve(w, r)
+		}),
 		BaseContext: func(net.Listener) context.Context { return requests },
 		ErrorLog:    log.New(io.Discard, "", 0),
 	}
@@ -144,12 +154,15 @@ func (g *Gateway) Run(ctx context.Context) error {
 		return errors.Join(err, server.Close())
 	case <-ctx.Done():
 	}
-	grace, cancel := context.WithTimeout(requests, shutdownGrace)
+	grace, cancel := context.WithTimeout(requests, g.shutdownGrace)
 	defer cancel()
 	err = server.Shutdown(grace)
 	if errors.Is(err, context.DeadlineExceeded) {
 		err = server.Close()
 	}
+	abort()
+	running.Lock()
+	defer running.Unlock()
 	<-served
 	if err != nil {
 		return errCloseFailed
@@ -157,8 +170,15 @@ func (g *Gateway) Run(ctx context.Context) error {
 	return nil
 }
 
+func (g *Gateway) reopen() {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.closed = false
+}
+
 func (g *Gateway) release() {
 	g.mu.Lock()
+	g.closed = true
 	waiting := make([]*credentialsTask, 0, len(g.tasks))
 	for task := range g.tasks {
 		waiting = append(waiting, task)

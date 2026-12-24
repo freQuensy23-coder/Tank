@@ -27,6 +27,7 @@ var (
 	documentStyle = record.Style{ASCII: true, AllowNaN: true}
 	jwtShape      = regexp.MustCompile(`^[A-Za-z0-9_-]+\.([A-Za-z0-9_-]+)\.[A-Za-z0-9_-]+$`)
 	digitsOnly    = regexp.MustCompile(`^[0-9.]*$`)
+	compactDate   = regexp.MustCompile(`^([0-9]{4})([0-9]{2})([0-9]{2})$`)
 	tokenNames    = []string{"access_token", "refresh_token", "id_token"}
 )
 
@@ -187,6 +188,7 @@ func (c *credentials) needsRefresh(now time.Time) bool {
 	}
 	last, _ := c.document.Get("last_refresh")
 	text, ok := last.(string)
+	text = compactDate.ReplaceAllString(text, "$1-$2-$3")
 	if !ok || digitsOnly.MatchString(text) {
 		return true
 	}

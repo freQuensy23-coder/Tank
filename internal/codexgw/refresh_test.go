@@ -267,3 +267,37 @@ func TestAuthFileMayNotBeALink(t *testing.T) {
 		t.Errorf("error %v", err)
 	}
 }
+
+func TestNoRefreshStartsAfterTheGatewayStopped(t *testing.T) {
+	document := authFile(fakeJWT(pastExpiry))
+	r := newRig(t, document, "", untouched(t))
+	stopped, stop := context.WithCancel(t.Context())
+	stop()
+	if err := r.gateway.Run(stopped); err != nil {
+		t.Fatal(err)
+	}
+	status, text := r.ask(t.Context(), question)
+	if status != http.StatusBadGateway || !strings.Contains(text, `"codex_gateway_failed"`) {
+		t.Errorf("reply %d %s", status, text)
+	}
+	if raw, err := os.ReadFile(r.path); err != nil || string(raw) != document {
+		t.Errorf("the file changed: %v", err)
+	}
+}
+
+func TestACancelledCallerStartsNoRefresh(t *testing.T) {
+	r := newRig(t, authFile(fakeJWT(pastExpiry)), "", testkit.RoundTripFunc(func(*http.Request) (*http.Response, error) {
+		t.Error("a refresh was started")
+		return renewed(fakeJWT(nextExpiry)), nil
+	}))
+	cancelled, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, text := r.ask(cancelled, question); text != context.Canceled.Error() {
+		t.Errorf("reply %q", text)
+	}
+	stopped, stop := context.WithCancel(t.Context())
+	stop()
+	if err := r.gateway.Run(stopped); err != nil {
+		t.Error(err)
+	}
+}
