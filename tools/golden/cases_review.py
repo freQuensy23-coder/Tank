@@ -231,7 +231,8 @@ def outcome_cases():
         ),
     )
     yield case(
-        "reference-wins", changed(rows, 59, reference_points=[reference(end, end - timedelta(microseconds=1))])
+        "reference-wins",
+        changed(rows, 59, reference_points=[reference(end, end - timedelta(microseconds=1))]),
     )
     points = {
         "other-boundary": reference(end - MINUTE, end - 2 * MINUTE),
@@ -261,7 +262,11 @@ def fractional_cases():
             own = bars_of(instrument, START, 61, close="101" if instrument == TOKEN else "100")
             own[0].update(complete=False, h="9999", l="0.0001", boundary_segments=left)
             own[60].update(
-                complete=False, h="9999", l="0.0001", boundary_segments=right, reference_points=list(references)
+                complete=False,
+                h="9999",
+                l="0.0001",
+                boundary_segments=right,
+                reference_points=list(references),
             )
             rows += own
         return rows
@@ -419,7 +424,9 @@ def random_ledger(seed):
             }
         )
         if pick.random() < 0.5:
-            checks.append(audit(pick, {"event_id": event_id}, ["secondary_exists", "secondary_accepted"], quiet))
+            checks.append(
+                audit(pick, {"event_id": event_id}, ["secondary_exists", "secondary_accepted"], quiet)
+            )
         for version in range(1, pick.randint(1, 4)):
             created = known + timedelta(minutes=7 * version)
             decisions = {}

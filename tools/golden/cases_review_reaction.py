@@ -42,7 +42,9 @@ def anchor(event, now):
 
 
 def window(at, checkpoint):
-    found = Scheduler._reaction_window(None, {"anchor": {"ts": at, "ts_prec": "EXACT"}, "checkpoint": checkpoint})
+    found = Scheduler._reaction_window(
+        None, {"anchor": {"ts": at, "ts_prec": "EXACT"}, "checkpoint": checkpoint}
+    )
     return {"start": iso(found["start"]), "end": iso(found["end"])}
 
 
@@ -91,7 +93,13 @@ async def benchmark(record):
     stamp = collection_clock(END)
     try:
         measured = await Scheduler._measure_benchmark(
-            SimpleNamespace(repo=None, market=None), {"token_id": "bitcoin:BTC"}, stamp, None, None, stamp, stamp
+            SimpleNamespace(repo=None, market=None),
+            {"token_id": "bitcoin:BTC"},
+            stamp,
+            None,
+            None,
+            stamp,
+            stamp,
         )
     finally:
         clickhouse_market.client, truth_sql.benchmark_reaction = kept
@@ -171,7 +179,9 @@ def cases():
     documents = {
         "complete": truth_document(),
         "empty": {},
-        "no-spot": truth_document(spot={"EVENT": {"venues": [], "composite_max": None, "reason": "INCOMPLETE"}}),
+        "no-spot": truth_document(
+            spot={"EVENT": {"venues": [], "composite_max": None, "reason": "INCOMPLETE"}}
+        ),
         "no-anchor": truth_document(relative={"windows": {"EVENT": {"r_raw": None, "reason": "INCOMPLETE"}}}),
         "no-interest": truth_document(derivatives={"windows": {"EVENT": {"synchronized": None}}}),
         "bybit-connected-before": bybit(end - timedelta(hours=4)),
