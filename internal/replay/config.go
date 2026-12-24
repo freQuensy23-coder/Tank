@@ -48,7 +48,7 @@ func replaySettings(s config.Settings, databaseURL string) config.Settings {
 }
 
 func yamlText(document record.Record) ([]byte, error) {
-	return record.Dumps(yamlNumbers(document), record.Style{SortKeys: true})
+	return json.Marshal(yamlNumbers(document))
 }
 
 func yamlNumbers(value any) any {
@@ -67,6 +67,8 @@ func yamlNumbers(value any) any {
 		return out
 	case json.Number:
 		return yamlNumber(string(x))
+	case float64:
+		return yamlNumber(record.FloatRepr(x))
 	}
 	return value
 }

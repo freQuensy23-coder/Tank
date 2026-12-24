@@ -67,7 +67,6 @@ type fixture struct {
 	id, bundle   string
 	cutoffPolicy string
 	known        map[string]time.Time
-	phased       bool
 	clock        *TrustedClock
 }
 
@@ -79,7 +78,6 @@ func (c *Case) readFixture(given record.Record, manifest []Verified) error {
 	read := &fixture{
 		id: record.Str(row, "fixture_id"), bundle: record.Str(row, "bundle_id"),
 		cutoffPolicy: record.Str(row, "cutoff_policy"), known: map[string]time.Time{},
-		phased: len(record.List(row, "phases")) > 0,
 	}
 	if !fixtureName.MatchString(read.id) {
 		return refuse("invalid fixture identifier")

@@ -111,6 +111,13 @@ func kindOfID(id string) string {
 	return ""
 }
 
+func IsGeneratedID(key, value string) bool {
+	if single, many := strings.CutSuffix(key, "_ids"); many {
+		key = single + "_id"
+	}
+	return value != "" && (kindOfKey(key) != "" || idText.FindString(value) == value)
+}
+
 type renamer struct {
 	names map[string]string
 	count map[string]int
