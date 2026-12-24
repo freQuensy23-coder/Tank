@@ -35,7 +35,7 @@ func (p *player) analyses(found *result.Document) error {
 			continue
 		}
 		decided := without(row, "truth")
-		decided["feed"], decided["decision"] = feedOwn, unversioned(row["decision"])
+		decided["feed"], decided["decision"] = feedOwn, without(unversioned(row["decision"]), "provenance")
 		if err := p.document.Add(Decisions, decided); err != nil {
 			return err
 		}
@@ -43,7 +43,7 @@ func (p *player) analyses(found *result.Document) error {
 	return nil
 }
 
-func unversioned(value any) any {
+func unversioned(value any) record.Record {
 	row, _ := value.(record.Record)
 	return without(row, "code_version", "config_version")
 }

@@ -1,4 +1,5 @@
 import copy
+import importlib
 import json
 import sys
 from decimal import Decimal
@@ -9,10 +10,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "src")]
 
-import export_case  # noqa: E402
-import market_rows  # noqa: E402
-import neutral_rows  # noqa: E402
-import verify_fixtures  # noqa: E402
+export_case = importlib.import_module("export_case")
+market_rows = importlib.import_module("market_rows")
+neutral_rows = importlib.import_module("neutral_rows")
+verify_fixtures = importlib.import_module("verify_fixtures")
 
 COMMIT = "a" * 40
 NOW = "2026-12-24T00:00:00Z"

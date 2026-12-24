@@ -1,1 +1,23 @@
-[]
+[
+  {"id": "P1", "verdict": "PROPOSED", "path": "tool_results.**.checked_sources", "kind": "MISSING", "reason": "The checked sources are in the text of public_basis, like the timing confidence of difference 48"},
+  {"id": "P2", "verdict": "PROPOSED", "path": "tool_results.**.event_time.quote", "kind": "MISSING", "reason": "The quote of the event time is not a field"},
+  {"id": "P2", "verdict": "PROPOSED", "path": "tool_results.**.event_time.precision_reason", "kind": "MISSING", "reason": "The reason of a missing precision is not a field, like the *_prec_reason fields of difference 15"},
+  {"id": "P3", "verdict": "PROPOSED", "path": "tool_results.**.session_finalized_at", "kind": "MISSING", "reason": "The time when the session ended is not a field of the event"},
+  {"id": "P4", "verdict": "PROPOSED", "path": "tool_results.*.result.supply_obs[].*", "kind": "MISSING", "old": "^null$", "reason": "Columns of other kinds of supply rows that Python always shows as null"},
+  {"id": "P4", "verdict": "PROPOSED", "path": "tool_results.*.result.unlocks[].*", "kind": "MISSING", "old": "^null$", "reason": "Empty columns of an unlock"},
+  {"id": "P5", "verdict": "PROPOSED", "path": "tool_results.*.result.supply_obs[].received_ts", "kind": "MISSING", "reason": "The time of receipt of a supply row is not shown; ts is there"},
+  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.proposal_id", "kind": "MISSING", "reason": "The id of a governance vote is not a public field of an item; it is in the external id"},
+  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.published_at_basis", "kind": "MISSING", "reason": "Not a public field of an item in delta-sources-routing 2.15"},
+  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.publisher_cms_*", "kind": "MISSING", "reason": "Not a public field of an item in delta-sources-routing 2.15"},
+  {"id": "P7", "verdict": "PROPOSED", "path": "tool_results.get_market_truth.**.volume_native", "kind": "CHANGED", "old": "\\.0+\"$", "reason": "Trailing zeros of a volume are dropped"},
+  {"id": "P8", "verdict": "PROPOSED", "path": "tool_results.get_event.result.event.alerted_at", "kind": "MISSING", "reason": "The time of the first alert is not a field of the event; the cards have it"},
+  {"id": "P8", "verdict": "PROPOSED", "path": "tool_results.get_event.result.event.first_card_*", "kind": "MISSING", "reason": "How late the first card was is not a field of the event; the cards and known_to_us_at have it"},
+  {"id": "P9", "verdict": "PROPOSED", "path": "truths.truth.**.*_prec", "kind": "CHANGED", "old": "^\"BUCKET\\(1m\\)\"$", "new": "^\"EXACT\"$", "reason": "The boundaries of a window are named EXACT, Python names the same minute BUCKET(1m)"},
+  {"id": "P9", "verdict": "PROPOSED", "path": "decisions.decision.cutoff_prec", "kind": "CHANGED", "old": "BUCKET", "new": "EXACT", "reason": "The boundaries of a window are named EXACT, Python names the same minute BUCKET(1m)"},
+  {"id": "P10", "verdict": "PROPOSED", "path": "truths.truth.**.backfill_runs[].started_at", "kind": "CHANGED", "new": "^null$", "reason": "The start of a backfill is not stored, only its end"},
+  {"id": "P11", "verdict": "PROPOSED", "path": "truths.truth.data_confidence.freshness[].metric_key", "kind": "CHANGED", "old": "\\.book\\.depth\"$", "new": "^null$", "reason": "A book row has no metric key any more, the instrument names the source"},
+  {"id": "G2", "verdict": "GO_DEFECT", "path": "truths.truth.derivatives.**.synchronized.*", "kind": "CHANGED", "old": "^(null|\"INCOMPLETE\")$", "new": "^(null|\"COLLECTION_ONLY\")$", "reason": "The composite of all venues says COLLECTION_ONLY although every venue in it is EXACT; Python says that the precision is unknown"},
+  {"id": "G3", "verdict": "GO_DEFECT", "path": "truths.truth.data_confidence.freshness[]", "kind": "EXTRA", "new": "\"kind\":\"MARK_PRICE\"", "reason": "The mark price that came with an open interest reading is checked as a ticker of its own, Python has no such entry"},
+  {"id": "PY1", "verdict": "PYTHON_DEFECT", "path": "ops_cards.html", "kind": "CHANGED", "old": "Опубликовано в Alerts", "new": "Обновление не опубликовано в Alerts", "reason": "Python keeps the headline of the first card although a newer update was refused"},
+  {"id": "G1", "verdict": "GO_DEFECT", "path": "ops_cards.html", "kind": "CHANGED", "old": "Second reason", "new": "Routine parameter change", "reason": "A second NO_EVENT decision does not replace the reason of the first one"}
+]

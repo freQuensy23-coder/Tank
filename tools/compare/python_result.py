@@ -37,6 +37,12 @@ def truth(row):
     }
 
 
+def verdict(row, *without):
+    kept = compared(row, "provenance", *without)
+    kept["conditions"] = [compared(entry, "created_by", "last_shown_by") for entry in row["conditions"]]
+    return kept
+
+
 def evaluation(entry):
     given = entry["input"]
     return {
@@ -44,7 +50,7 @@ def evaluation(entry):
         "event": given["event"]["event_id"],
         "token_id": given["beneficiary"].get("token_id"),
         "cutoff": given["market_truth"]["cutoff"],
-        "decision": compared(entry["decision"], "thresholds_version"),
+        "decision": verdict(entry["decision"], "thresholds_version"),
     }
 
 
@@ -56,7 +62,7 @@ def decision(row):
         "token_id": row["token_id"],
         "cutoff": row["cutoff"],
         "action": row["action"],
-        "decision": compared(row),
+        "decision": verdict(row),
     }
 
 

@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
 ONDO, UNI, AAVE = "ondo:ONDO", "uniswap:UNI", "aave:AAVE"
+FRESH = 14 / 60
 DIMENSIONS = (
     "economic_directness",
     "magnitude",
@@ -245,11 +246,11 @@ def reads(when, token, name):
 
 
 def market(when, *tokens, name=None):
-    return step(when, "get_market_truth", {"token_ids": list(tokens)}, name or f"market_{when}")
+    return step(when + FRESH, "get_market_truth", {"token_ids": list(tokens)}, name or f"market_{when}")
 
 
 def decide(when, token, name=None):
-    return step(when, "get_decision", {"token_id": token}, name or f"decision_{when}")
+    return step(when + FRESH, "get_decision", {"token_id": token}, name or f"decision_{when}")
 
 
 def ondo_steps():
@@ -413,6 +414,62 @@ def uni_steps():
     ]
 
 
+def call_steps(*later):
+    cited = claims_of("record", 0, 1)
+    given = assessment("STRUCTURAL_SHOCK", cited, (9, 9, 9, 9, 6, 9, 8), impact_start="NOW")
+    mechanism = {"type": "BUYBACK", "active": True, "conditional_on": None, "evidence": cited}
+    captured = chain(UNI, cited) | {
+        "token_mechanism": mechanism,
+        "effective_fees": activity("2000000", "USD"),
+        "capture_score": 8,
+    }
+    return [
+        message(0, 0),
+        step(
+            2,
+            "record_event",
+            event(
+                "Uniswap launches the VolatilePair Hook on Ethereum mainnet",
+                UNI,
+                "Hook Labs",
+                UNI_CLAIMS,
+                "2026-10-14T14:53:23Z",
+                UNI_NEWS,
+            ),
+            "record",
+        ),
+        step(
+            4,
+            "set_assessment",
+            {"assessment": given["assessment"] | {"capture_chains": [captured]}},
+            "assess",
+        ),
+        step(5, "set_beneficiaries", beneficiaries([edge(UNI, "PRIMARY", "VENUE_DEX", cited)]), "edges"),
+        market(75, UNI),
+        decide(76, UNI),
+        step(77, "publish_card", card("FULL", "Uniswap launched the hook."), "card"),
+        step(78, "get_event", {}, "event_with_call"),
+        *later,
+    ]
+
+
+def exit_steps():
+    fall = arm(UNI, "UNI falls", [("price.vs_anchor_pct", "<", 0, None, None)], 3)
+    return call_steps(
+        step(80, "set_watch_condition", fall, "arm_fall"),
+        market(100, UNI),
+        decide(101, UNI),
+        step(102, "publish_card", card("UPDATE", "The buying goes on."), "card_hold"),
+        market(190, UNI),
+        decide(191, UNI),
+        step(192, "publish_card", card("UPDATE", "The price fell back."), "card_fall"),
+        market(260, UNI),
+        decide(261, UNI),
+        step(262, "publish_card", card("UPDATE", "The price stays low."), "card_low"),
+        step(270, "get_event", {}, "event_last"),
+    )
+
+
 def aave_steps():
     facts = [claim("Aave V4 Deployment on Tempo", "Aave V4", "deploys on", "Tempo", "STATE", "PROPOSED")]
     cited = claims_of("record", 0)
@@ -497,10 +554,11 @@ def quiet_steps():
     ]
 
 
+PLANTED = {"complete": True, "depth": 20}
 CASES = {
     "ondo-private-markets": {
         "start": at("2026-10-05T18:50:00"),
-        "cutoff": at("2026-10-05T21:30:00"),
+        "market_end": at("2026-10-05T21:30:00"),
         "tokens": [(ONDO, "ONDO", 5)],
         "sheets": {ONDO: "# Ondo\n\nOndo issues tokenized securities.\n"},
         "news": [ONDO_NEWS],
@@ -509,16 +567,38 @@ CASES = {
     },
     "uniswap-volatilepair": {
         "start": at("2026-10-14T14:55:00"),
-        "cutoff": at("2026-10-14T21:50:00"),
+        "market_end": at("2026-10-14T21:50:00"),
         "tokens": [(UNI, "UNI", 4)],
         "sheets": {UNI: "# Uniswap\n\nUniswap is an exchange.\n"},
         "news": [UNI_NEWS, UNI_LATER],
         "seen": [timedelta(), minutes(24)],
         "steps": uni_steps(),
     },
+    "uniswap-exit": {
+        "start": at("2026-10-14T14:55:00"),
+        "market_end": at("2026-10-14T19:30:00"),
+        "planted": PLANTED | {"moves": [(5, 110, 0.00012, 0.62), (110, 200, -0.0004, 0.3)]},
+        "tokens": [(UNI, "UNI", 4)],
+        "sheets": {UNI: "# Uniswap\n\nUniswap is an exchange.\n"},
+        "news": [UNI_NEWS],
+        "seen": [timedelta()],
+        "steps": exit_steps(),
+    },
+    "uniswap-expiry": {
+        "start": at("2026-10-14T14:55:00"),
+        "market_end": at("2026-10-14T16:30:00"),
+        "quiet_after": at("2026-10-14T17:00:00"),
+        "cutoff": at("2026-10-22T09:00:00"),
+        "planted": PLANTED | {"moves": [(5, 95, 0.00012, 0.62)]},
+        "tokens": [(UNI, "UNI", 4)],
+        "sheets": {UNI: "# Uniswap\n\nUniswap is an exchange.\n"},
+        "news": [UNI_NEWS],
+        "seen": [timedelta()],
+        "steps": call_steps(step(10920, "get_event", {}, "event_last")),
+    },
     "aave-tempo": {
         "start": at("2026-10-16T00:05:00"),
-        "cutoff": at("2026-10-16T15:00:00"),
+        "market_end": at("2026-10-16T15:00:00"),
         "tokens": [(AAVE, "AAVE", 3)],
         "sheets": {},
         "news": [AAVE_NEWS, AAVE_LATER],
@@ -527,7 +607,7 @@ CASES = {
     },
     "aave-no-event": {
         "start": at("2026-10-16T14:45:00"),
-        "cutoff": at("2026-10-16T14:55:00"),
+        "market_end": at("2026-10-16T14:55:00"),
         "tokens": [(AAVE, "AAVE", 3)],
         "sheets": {},
         "news": [AAVE_LATER],

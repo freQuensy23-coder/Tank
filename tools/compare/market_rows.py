@@ -89,8 +89,9 @@ def liquidation(entry, quote):
     del quote
     row, at = dict(entry["row"]), stored(entry["row"]["ts"])
     key = row.pop("event_hash")
-    del row["complete_feed"], row["venue"]
-    return row | identity(row, entry["known_at"], at) | {"storage_key": key, "ts": at, "ts_prec": "EXACT"}
+    del row["venue"]
+    found = row | identity(row, entry["known_at"], at) | {"storage_key": key, "ts": at, "ts_prec": "EXACT"}
+    return found | {"coverage": "COMPLETE" if found.pop("complete_feed") else "SAMPLED"}
 
 
 CHANGES = {"KLINE": bar, "FLOW_BAR": flow_bar, "BOOK": book, "LIQUIDATION": liquidation}

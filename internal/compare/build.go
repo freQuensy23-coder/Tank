@@ -93,7 +93,8 @@ func (e *engines) analysis() (err error) {
 		return err
 	}
 	e.truth, err = truth.New(truth.Deps{
-		Store: w.Store, ClickHouse: w.ClickHouse, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Log: e.log, Market: e.market,
+		Store: w.Store, ClickHouse: w.ClickHouse, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Log: e.log,
+		Market: &filled{Market: e.market, store: w.Store, clock: w.Clock},
 	})
 	return err
 }

@@ -28,7 +28,7 @@ REMOTE = {"id": SESSION, "status": "idle", "agent": SNAPSHOT}
 FINISHED = ("DONE", "FAILED", "EXPIRED")
 ALERTS, OPS = "-1001", "-1002"
 TOKEN = "1:compare"
-MINUTE = timedelta(minutes=1)
+MINUTE, HOUR = timedelta(minutes=1), timedelta(hours=1)
 
 
 class Clock:
@@ -148,6 +148,7 @@ class World:
         self.transport = Transport()
         self.http = httpx.AsyncClient(transport=httpx.MockTransport(self.transport.telegram))
         market = MarketService(repo, self.settings, http=self.http)
+        self.market = market
         self.truth = MarketTruthService(repo, self.settings, market)
         self.evaluations = []
         engine = recorded(DecisionEngine(self.settings), self.evaluations)
@@ -156,7 +157,7 @@ class World:
         self.sessions.request = self.transport.openma
         self.sessions.start_stream = lambda session: None
         self.delivery = DeliveryService(repo, self.settings, http=self.http)
-        self.scheduler = Scheduler(repo, self.settings, None, self.truth)
+        self.scheduler = Scheduler(repo, self.settings, market, self.truth)
         self.scheduler.launch = lambda name, operation: None
         self.sources = SourceService(repo, self.settings, http=self.http)
         self.supply = sorted(case["supply"], key=lambda entry: entry["known_at"])
@@ -175,6 +176,16 @@ class World:
                 raise ValueError(f"{table} has no columns {sorted(unknown)}")
             for start in range(0, len(rows), 20000):
                 await self.repo.clickhouse.insert(table, rows[start : start + 20000])
+
+    async def start(self):
+        await self.market._record_started_tiers()
+
+    async def escalate(self, payload):
+        tokens = payload.get("tokens") or [payload["token_id"]]
+        await self.market.escalate(payload["event_id"], tokens, anchor=payload.get("anchor"))
+        for row in await self.repo.list("mkt.backfill_runs", filters={"status": "PENDING"}, limit=1000):
+            ended = {"status": "COMPLETE", "reason": None, "finished_at": market_rows.shown(self.clock.now)}
+            await self.repo.put("mkt.backfill_runs", row["backfill_id"], row | ended)
 
     async def reach(self, moment):
         if moment < self.clock.now:
@@ -283,6 +294,9 @@ class World:
                 result = await self.truth.assess(
                     payload["event_id"], payload["token_id"], self.boundary(payload)
                 )
+                await self.scheduler.refresh_truth_after_assessment(result)
+            elif kind == "ESCALATE_TOKENS":
+                await self.escalate(payload)
             elif kind == "DELIVER":
                 await self.delivery.deliver(payload)
             elif kind == "AGENT_MESSAGE":
@@ -338,12 +352,15 @@ async def steps(world, case):
     known = market_rows.moment
     plan = [(known(step["at"]), 1, number, step) for number, step in enumerate(case["steps"])]
     first, last = plan[0][0], known(case["cutoff"])
+    quiet = known(case["quiet_after"]) if case.get("quiet_after") else None
     minute = first.replace(second=0, microsecond=0) + MINUTE
     while minute <= last:
         plan.append((minute, 0, 0, {"tick": True}))
-        minute += MINUTE
+        minute += MINUTE if quiet is None or minute < quiet else HOUR
     plan.sort(key=lambda entry: entry[:3])
     await world.prepare()
+    world.clock.now = first
+    await world.start()
     results, calls = {}, []
     for moment, _, _, step in plan:
         await world.reach(moment)

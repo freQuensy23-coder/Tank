@@ -46,7 +46,7 @@ func evaluate(d *Document, gen *config.Generation, raw []byte) error {
 		if err := d.Add(Decisions, record.Record{
 			"feed": feedPython, "event": in.Event["event_id"], "token_id": in.Beneficiary["token_id"],
 			"cutoff":   in.MarketTruth["cutoff"],
-			"decision": without(answer, "code_version", "config_version", "thresholds_version"),
+			"decision": without(answer, "provenance", "code_version", "config_version", "thresholds_version"),
 		}); err != nil {
 			return err
 		}

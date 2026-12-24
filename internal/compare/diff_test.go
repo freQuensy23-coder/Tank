@@ -98,8 +98,17 @@ func TestMarketTruthAllowsOnlyRoundingOfNumbers(t *testing.T) {
 	if found := Diff("c", old, parsed(t, sample(newEvent, newOther, `"move":1.5=>"move":1.5000000000000002`))); len(found) != 0 {
 		t.Errorf("a rounding is reported: %+v", found)
 	}
-	if found := Diff("c", old, parsed(t, sample(newEvent, newOther, `"move":1.5=>"move":"1.5"`))); len(found) != 1 {
-		t.Errorf("another type is not reported: %+v", found)
+	for _, planted := range []string{`"move":1.5=>"move":"1.5"`, `"move":1.5=>"move":1.50001`} {
+		if found := Diff("c", old, parsed(t, sample(newEvent, newOther, planted))); len(found) != 1 {
+			t.Errorf("%s: found %+v", planted, found)
+		}
+	}
+	text := parsed(t, sample(newEvent, newOther, `"move":1.5=>"move":"2.50"`))
+	if found := Diff("c", text, parsed(t, sample(newEvent, newOther, `"move":1.5=>"move":"2.5000000000000001"`))); len(found) != 0 {
+		t.Errorf("a rounding of a decimal text is reported: %+v", found)
+	}
+	if found := Diff("c", text, parsed(t, sample(newEvent, newOther, `"move":1.5=>"move":"2.5 USD"`))); len(found) != 1 {
+		t.Errorf("another text is not reported: %+v", found)
 	}
 }
 
@@ -170,5 +179,16 @@ func TestResultDocumentsAreChecked(t *testing.T) {
 	}
 	if again := parsed(t, string(text)); len(again.Rows(Cards)) != 1 || len(Merge(d, again).Rows(Cards)) != 2 {
 		t.Errorf("the document %s is not read again", text)
+	}
+}
+
+func TestEntriesOfOneInstrumentAreComparedWithEachOther(t *testing.T) {
+	list := func(text string) *Document {
+		return parsed(t, `{"truths":[{"token_id":"t","cutoff":"c","list":[`+text+`]}]}`)
+	}
+	found := Diff("c", list(`{"instrument_id":"a","x":1},{"instrument_id":"b","x":2.0}`),
+		list(`{"instrument_id":"a","x":3},{"instrument_id":"b","x":2},{"instrument_id":"c","x":4}`))
+	if len(found) != 2 || found[0].Path != "truths.list[].x" || found[0].Kind != Changed || found[1].Kind != Extra {
+		t.Errorf("found %+v", found)
 	}
 }

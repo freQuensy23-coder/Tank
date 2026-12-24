@@ -21,10 +21,20 @@ INTEREST = {
     "binance": "binance.usdm.openInterest",
     "bybit": "bybit.linear.open-interest",
     "okx": "okx.swap.open-interest",
+    "hyperliquid": "hyperliquid.perp.ctx",
 }
-RATES = {"binance": "binance.usdm.funding", "bybit": "bybit.linear.funding", "okx": "okx.swap.funding"}
+RATES = {
+    "binance": "binance.usdm.funding",
+    "bybit": "bybit.linear.funding",
+    "okx": "okx.swap.funding",
+    "hyperliquid": "hyperliquid.perp.funding",
+}
 SPOT = ("binance:spot:{0}USDT", "coinbase:spot:{0}-USD", "okx:spot:{0}-USDT")
 PERP = ("binance:perp_linear:{0}USDT", "bybit:perp_linear:{0}USDT", "okx:perp_linear:{0}-USDT-SWAP")
+SPOT_SHARES, PERP_SHARES = (1, 0.25, 0.4, 0.3, 0.1), (2.5, 1.1, 0.8, 0.5)
+MORE_SPOT = ("bybit:spot:{0}USDT", "kraken:spot:{0}/USD")
+MORE_PERP = ("hyperliquid:perp_linear:{0}",)
+DOLLARS = ("-USD", "/USD")
 
 
 def shown(at):
@@ -52,9 +62,17 @@ def candles(path):
 
 
 class Market:
-    def __init__(self, candles, seed, end):
+    def __init__(self, candles, seed, end, start, complete=False, depth=1, moves=()):
         self.candles, self.chance, self.end = candles, random.Random(seed), end
-        self.rows = []
+        self.complete, self.depth, self.rows = complete, depth, []
+        self.moves = [(start + first * MINUTE, start + last * MINUTE, *move) for first, last, *move in moves]
+
+    def planted(self, at):
+        shift, lean = 0, None
+        for first, last, drift, leaning in self.moves:
+            shift += drift * max(0, (min(at, last) - first) / MINUTE)
+            lean = leaning if first <= at < last else lean
+        return math.exp(shift), lean
 
     def add(self, series, known, **row):
         self.rows.append({"series": series, "known_at": shown(known), "row": row})
@@ -73,14 +91,15 @@ class Market:
 
     def bars(self, token, symbol, instrument, scale, places, flow):
         venue = instrument.split(":")[0]
-        rate = Decimal(1) if instrument.endswith("-USD") else TETHER
+        rate = Decimal(1) if instrument.endswith(DOLLARS) else TETHER
         common = {"instrument_id": instrument, "token_id": token, "venue": venue}
         closes = {}
         for at, first, last, volume in self.minutes(symbol, instrument, scale):
             if at + MINUTE > self.end:
                 break
             shift = self.chance.uniform(-0.0002, 0.0002)
-            first, last = first * (1 + shift), last * (1 + shift)
+            (before, lean), (after, _) = self.planted(at), self.planted(at + MINUTE)
+            first, last = first * (1 + shift) * before, last * (1 + shift) * after
             native = text(volume, 2)
             closing = text(last, places)
             prices = {
@@ -104,12 +123,12 @@ class Market:
             )
             closes[at] = last
             if flow and at >= self.end - FLOW:
-                self.flow(common, at, first, last, volume, places, rate, known)
+                self.flow(common, at, first, last, volume, places, rate, known, lean)
         return closes
 
-    def flow(self, common, at, first, last, volume, places, rate, known):
+    def flow(self, common, at, first, last, volume, places, rate, known, lean):
         chance, pieces, whole = self.chance, [], empty()
-        lean = min(max(0.5 + (last / first - 1) * 60, 0.1), 0.9)
+        lean = lean or min(max(0.5 + (last / first - 1) * 60, 0.1), 0.9)
         trades = []
         for start, end in ((0, 23), (23, 60)):
             share = volume * (end - start) / 60
@@ -147,10 +166,10 @@ class Market:
         )
 
     def books(self, token, instrument, closes, places):
-        chance, base = self.chance, chance_base(instrument)
-        rate = Decimal(1) if instrument.endswith("-USD") else TETHER
+        chance, base = self.chance, chance_base(instrument) * self.depth
+        rate = Decimal(1) if instrument.endswith(DOLLARS) else TETHER
         for minute in range(26 * 60, 0, -1):
-            at = self.end - minute * MINUTE + 5 * SECOND
+            at = self.end - minute * MINUTE + 55 * SECOND
             price = closes[(at - MINUTE).replace(second=0, microsecond=0)]
             middle, half = Decimal(text(price, places + 1)), chance.uniform(0.5, 4)
             depth = {}
@@ -222,14 +241,14 @@ class Market:
             rate = text(chance.gauss(0.00008, 0.0001), 8)
             self.reading(token, instrument, "FUNDING_SETTLED", at, funding, rate, interval_h="8")
             at += timedelta(hours=8)
-        for minute in range(90, 0, -1):
+        for minute in range(480, 0, -1):
             rate = text(chance.gauss(0.0001, 0.00001), 8)
             at = self.end - minute * MINUTE + 11 * SECOND
             self.reading(token, instrument, "FUNDING_ESTIMATE", at, funding, rate, interval_h="8")
         self.volumes(token, instrument, f"{RATES[venue].rpartition('.')[0]}.ticker", closes)
 
     def volumes(self, token, instrument, key, closes):
-        for minute in range(960, 0, -10):
+        for minute in range(960, 0, -4):
             at = self.end - minute * MINUTE + 20 * SECOND
             total = text(3e7 * self.chance.uniform(0.9, 1.1), 1)
             dollars = {}
@@ -259,17 +278,20 @@ class Market:
             )
 
     def token(self, token, symbol, places):
-        shares = (1, 0.25, 0.4)
-        for template, share in zip(SPOT, shares, strict=True):
+        spot, perp = SPOT, PERP
+        if self.complete:
+            spot, perp = SPOT + MORE_SPOT, PERP + MORE_PERP
+        for template, share in zip(spot, SPOT_SHARES, strict=False):
             instrument = template.format(symbol)
             closes = self.bars(token, symbol, instrument, share, places, True)
             self.books(token, instrument, closes, places)
             self.volumes(token, instrument, f"{instrument.split(':')[0]}.spot.ticker", closes)
-        for template, share in zip(PERP, (2.5, 1.1, 0.8), strict=True):
+        for template, share in zip(perp, PERP_SHARES, strict=False):
             instrument = template.format(symbol)
             closes = self.bars(token, symbol, instrument, share, places, True)
             self.derivatives(token, instrument, closes, places)
-            self.liquidations(token, instrument, closes, places)
+            if not self.complete:
+                self.liquidations(token, instrument, closes, places)
 
 
 def chance_base(instrument):
@@ -459,8 +481,8 @@ def main():
     prices = candles(options.candles)
     options.folder.mkdir(parents=True, exist_ok=True)
     for name, given in CASES.items():
-        start, end = given["start"], given["cutoff"]
-        market = Market(prices, name, end)
+        start, end = given["start"], given["market_end"]
+        market = Market(prices, name, end, start, **given.get("planted", {}))
         for token, symbol, places in given["tokens"]:
             market.token(token, symbol, places)
         for token, symbol, places in (("bitcoin:BTC", "BTC", 2), ("ethereum:ETH", "ETH", 2)):
@@ -468,7 +490,8 @@ def main():
         case = {
             "version": 1,
             "case_id": name,
-            "cutoff": shown(end),
+            "cutoff": shown(given.get("cutoff", end)),
+            "quiet_after": shown(given["quiet_after"]) if "quiet_after" in given else None,
             "registry": registry,
             "config": documents,
             "sheets": given["sheets"],

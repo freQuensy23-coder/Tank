@@ -3,6 +3,7 @@ package compare
 import (
 	"maps"
 	"math"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -18,8 +19,14 @@ const (
 	Changed Kind = "CHANGED"
 	Order   Kind = "ORDER"
 
-	truthLevel = 3
-	tolerance  = 1e-9
+	truthLevel  = 3
+	tolerance   = 1e-9
+	alignDigits = 8
+)
+
+var (
+	decimal  = regexp.MustCompile(`^-?\d+(\.\d+)?([eE][-+]?\d+)?$`)
+	fraction = regexp.MustCompile(`-?\d+\.\d+([eE][-+]?\d+)?`)
 )
 
 type Difference struct {
@@ -38,11 +45,12 @@ type comparison struct {
 	name  string
 	row   string
 	names *names
+	fed   *names
 	found []Difference
 }
 
 func Diff(name string, old, fresh *Document) []Difference {
-	c := &comparison{name: name, names: newNames()}
+	c := &comparison{name: name, names: newNames(), fed: newNames()}
 	for _, l := range lists() {
 		c.level = l.level
 		c.list(l, old.Rows(l.name), fresh.Rows(l.name))
@@ -77,7 +85,12 @@ func (c *comparison) list(l list, old, fresh []record.Record) {
 		if l.name == ToolResults {
 			path += "." + record.Str(before[label], "tool")
 		}
-		if row, ok := after[label]; ok {
+		if row, ok := after[label]; ok && before[label]["feed"] == feedPython {
+			own := c.names
+			c.names = c.fed
+			c.object(path, before[label], row)
+			c.names = own
+		} else if ok {
 			c.object(path, before[label], row)
 		} else {
 			c.add(Missing, path, before[label], nil)
@@ -133,7 +146,7 @@ func (c *comparison) scalar(key string, old, fresh any) bool {
 		if identifierKey(key) && identifier.FindString(before) == before && identifier.FindString(after) == after {
 			return c.names.same(before, after)
 		}
-		return c.names.texts(before, after)
+		return c.names.texts(before, after) || c.level == truthLevel && close(old, fresh)
 	}
 	if record.Equal(old, fresh) && canonical(old) == canonical(fresh) {
 		return true
@@ -142,22 +155,38 @@ func (c *comparison) scalar(key string, old, fresh any) bool {
 }
 
 func close(old, fresh any) bool {
-	a, numeric := old.(float64)
-	b, both := fresh.(float64)
-	if !numeric || !both {
+	_, text := old.(string)
+	_, both := fresh.(string)
+	a, numeric := number(old)
+	b, comparable := number(fresh)
+	if text != both || !numeric || !comparable {
 		return false
 	}
 	return math.Abs(a-b) <= tolerance*max(math.Abs(a), math.Abs(b))
 }
 
+func number(value any) (float64, bool) {
+	text, ok := value.(string)
+	if !ok {
+		text = canonical(value)
+	}
+	if !decimal.MatchString(text) {
+		return 0, false
+	}
+	n, err := strconv.ParseFloat(text, 64)
+	return n, err == nil
+}
+
 func (c *comparison) array(path, key string, old, fresh []any) {
-	before, after := unnamed(old), unnamed(fresh)
+	before, after := c.unnamed(old), c.unnamed(fresh)
 	if len(old) == len(fresh) && !slices.Equal(before, after) &&
 		slices.Equal(slices.Sorted(slices.Values(before)), slices.Sorted(slices.Values(after))) {
 		c.add(Order, path, old, fresh)
 		return
 	}
 	pairs, left, right := aligned(before, after)
+	alike, left, right := paired(old, fresh, left, right)
+	pairs = append(pairs, alike...)
 	for _, pair := range pairs {
 		c.value(path, key, old[pair[0]], fresh[pair[1]])
 	}
@@ -201,12 +230,46 @@ func aligned(old, fresh []string) (pairs [][2]int, left, right []int) {
 	return pairs, open, right
 }
 
-func unnamed(values []any) []string {
+func paired(old, fresh []any, left, right []int) (pairs [][2]int, before, after []int) {
+	after = slices.Clone(right)
+	for _, i := range left {
+		kind := described(old[i])
+		at := slices.IndexFunc(after, func(j int) bool { return kind != "" && described(fresh[j]) == kind })
+		if at < 0 {
+			before = append(before, i)
+			continue
+		}
+		pairs = append(pairs, [2]int{i, after[at]})
+		after = slices.Delete(after, at, at+1)
+	}
+	return pairs, before, after
+}
+
+func described(value any) string {
+	row, ok := value.(record.Record)
+	if !ok || row["instrument_id"] == nil && row["venue"] == nil {
+		return ""
+	}
+	return canonical([]any{row["instrument_id"], row["venue"], row["collection"], row["kind"], row["condition"]})
+}
+
+func (c *comparison) unnamed(values []any) []string {
 	texts := make([]string, len(values))
 	for i, value := range values {
 		texts[i] = blanked(canonical(value))
+		if c.level == truthLevel {
+			texts[i] = fraction.ReplaceAllStringFunc(texts[i], rounded)
+		}
 	}
 	return texts
+}
+
+func rounded(text string) string {
+	n, err := strconv.ParseFloat(text, 64)
+	if err != nil {
+		return text
+	}
+	return strconv.FormatFloat(n, 'g', alignDigits, 64)
 }
 
 func canonical(value any) string {
