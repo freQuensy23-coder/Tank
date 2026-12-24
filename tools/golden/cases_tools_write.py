@@ -333,6 +333,11 @@ def observation_cases():
         "upper": "https://BLOG.Uniswap.org:443/x",
         "parent": "https://uniswap.org/x",
         "snapshot": "https://snapshot.org/#/x",
+        "percent": "https://blog.uniswap.org/100%-live",
+        "port": "https://blog.uniswap.org:main/x",
+        "login": "https://a:b@blog.uniswap.org/x",
+        "tab": "https://blog.\tuniswap.org/x",
+        "bare": "blog.uniswap.org/x",
     }
     for (name, url), kind in itertools.product(pages.items(), ("FETCHED_PAGE", "SEARCH_RESULT")):
         for source in ("S01", "S14", "S15", "S24"):

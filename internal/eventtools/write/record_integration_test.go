@@ -215,3 +215,16 @@ meta = '{"evidence_kind": "SEARCH_RESULT"}' WHERE item_id = $1`, page)
 	same(t, view["next_milestone"], nil)
 	same(t, len(view["milestone_resolutions"].([]any)), 1)
 }
+
+func TestPort_test_observation_uses_explicit_certainty_not_automatic_primary_promotion(t *testing.T) {
+	w := newWorld(t)
+	first, second, third := w.item(1, "S01"), w.item(2, "S01"), w.item(3, "S01")
+	official := claims(claim("STATE", "LIVE", "It is live."))
+	id := w.record("A", first, official, `"certainty": "MEDIUM"`)
+	w.ok("A", second, "add_observation", observation("CORROBORATION", official))
+	same(t, w.load(id).Event.Certainty, "MEDIUM")
+	w.ok("A", third, "add_observation", observation("CORROBORATION", official,
+		`"certainty": "LOW", "certainty_reason": "Agent revised confidence"`))
+	event := w.load(id).Event
+	same(t, event.Certainty+" "+*event.CertaintyReason, "LOW Agent revised confidence")
+}

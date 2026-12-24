@@ -1,13 +1,15 @@
 package write
 
 import (
-	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
+
+var authority = regexp.MustCompile(`^(?:[A-Za-z][A-Za-z0-9+.\-]*:)?//([^/?#]*)`)
 
 type registry struct {
 	owners       map[string]string
@@ -117,11 +119,18 @@ func (r registry) officialSources(entityIDs, tokenIDs []string) []string {
 }
 
 func hostOf(address string) string {
-	parsed, err := url.Parse(address)
-	if err != nil {
+	address = strings.TrimLeftFunc(address, func(r rune) bool { return r <= ' ' })
+	found := authority.FindStringSubmatch(strings.NewReplacer("\t", "", "\r", "", "\n", "").Replace(address))
+	if found == nil {
 		return ""
 	}
-	return strings.ToLower(parsed.Hostname())
+	host := found[1][strings.LastIndexByte(found[1], '@')+1:]
+	if _, inside, bracketed := strings.Cut(host, "["); bracketed {
+		host, _, _ = strings.Cut(inside, "]")
+	} else {
+		host, _, _ = strings.Cut(host, ":")
+	}
+	return strings.ToLower(host)
 }
 
 func records(r record.Record, key string) []record.Record {

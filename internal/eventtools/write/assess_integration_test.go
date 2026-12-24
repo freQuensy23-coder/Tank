@@ -3,10 +3,13 @@
 package write_test
 
 import (
+	"errors"
 	"slices"
+	"sync"
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -154,4 +157,60 @@ func TestToolsAreRefusedBeforeAnEvent(t *testing.T) {
 	}
 	w.refused("A", item, "merge_into", into("EVT-00000000000000000000000001"), "")
 	same(t, w.list(`SELECT DISTINCT tool_status FROM tank.agent_messages`), string(rows.ToolRefused))
+}
+
+func TestPort_test_assessment_refuses_the_retired_criterion_fields(t *testing.T) {
+	w := newWorld(t)
+	id, evidence := w.mapped()
+	for field, value := range map[string]string{
+		"criterion": `"M2"`, "criterion_claim_id": `"` + evidence + `"`, "criterion_venue_id": `"binance"`,
+		"structural_gates": `[{"gate": "G1", "satisfied": true, "evidence": ["` + evidence + `"]}]`,
+	} {
+		w.refused("A", "", "set_assessment", assessment("MAJOR", `"`+field+`": `+value), field)
+	}
+	same(t, w.load(id).Event.Class, nil)
+}
+
+func TestPort_test_stored_level_is_exactly_the_agent_level(t *testing.T) {
+	w := newWorld(t)
+	id, _ := w.mapped()
+	for _, class := range []string{"LOW", "MATERIAL", "MAJOR", "STRUCTURAL_SHOCK"} {
+		same(t, w.ok("A", "", "set_assessment", assessment(class))["class"], class)
+		event := w.load(id).Event
+		same(t, []any{*event.Class, event.Assessment.ClassReasons, event.Lifecycle}, []any{class, "[New flow]", "OPEN"})
+	}
+}
+
+func TestWritersOfOneEventAtOnceLoseNothing(t *testing.T) {
+	w := newWorld(t)
+	id, evidence := w.mapped()
+	items := []string{w.item(2, "S01"), w.item(3, "S01"), w.item(4, "S01")}
+	calls := []contracts.ToolCall{
+		w.call("A", "", "set_assessment", assessment("MAJOR")),
+		w.call("A", "", "set_beneficiaries", beneficiaries(edge("uniswap:UNI", "PRIMARY", evidence, 4))),
+	}
+	for _, item := range items {
+		calls = append(calls, w.call("A", item, "add_observation",
+			observation("STATE_UPDATE", claims(claim("STATE", "MONEY_FLOWING", "Money flows.")))))
+	}
+	results, failures := make([]contracts.ToolResult, len(calls)), make([]error, len(calls))
+	var group sync.WaitGroup
+	for i, call := range calls {
+		group.Go(func() { results[i], failures[i] = w.dispatch(call) })
+	}
+	group.Wait()
+	must(t, errors.Join(failures...))
+	for _, result := range results {
+		same(t, result.Status, rows.ToolOK)
+	}
+	s := w.load(id)
+	same(t, []any{len(s.Readings), s.Event.Stage, *s.Event.Class, len(s.Event.Beneficiaries.Edges)},
+		[]any{4, "MONEY_FLOWING", "MAJOR", 1})
+	raised := 0
+	for _, reading := range s.Readings[1:] {
+		if reading.StageAfter != nil {
+			raised++
+		}
+	}
+	same(t, raised, 1)
 }

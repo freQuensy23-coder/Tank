@@ -224,7 +224,7 @@ func TestParity_set_assessment(t *testing.T) {
 				"raised": append([]string{}, found.sources...),
 			}, nil
 		},
-	}, golden.CompareOptions{IntEqFloat: true})
+	}, golden.CompareOptions{})
 }
 
 func TestParity_set_beneficiaries(t *testing.T) {
@@ -255,5 +255,5 @@ func TestParity_set_beneficiaries(t *testing.T) {
 			}
 			return record.Record{"result": shown, "edges": edges}, nil
 		},
-	}, golden.CompareOptions{IntEqFloat: true})
+	}, golden.CompareOptions{})
 }
