@@ -8,7 +8,10 @@ import (
 	"golang.org/x/net/html/atom"
 )
 
-const maxDepth = 400
+const (
+	maxDepth = 400
+	maxCells = 1 << 18
+)
 
 var (
 	dropped = map[atom.Atom]bool{
@@ -28,21 +31,32 @@ var (
 	lineEnds   = regexp.MustCompile(`[ \t]+\n`)
 )
 
-func markdown(page string) string {
+type writer struct {
+	stop    func() bool
+	stopped bool
+}
+
+func markdown(page string, stop func() bool) (text string, finished bool) {
 	root, err := html.Parse(strings.NewReader(page))
 	if err != nil {
-		return page
+		return page, true
 	}
-	text := tidy(inside(root, 0))
+	w := &writer{stop: stop}
+	text = tidy(w.inside(root, 0))
 	if title := pageTitle(root); title != "" && !strings.Contains(text, title) {
-		return strings.TrimSpace("# " + title + "\n\n" + text)
+		text = strings.TrimSpace("# " + title + "\n\n" + text)
 	}
-	return text
+	return text, !w.stopped
 }
 
 func tidy(text string) string {
-	text = lineEnds.ReplaceAllString(text, "\n")
-	return strings.Trim(blankLines.ReplaceAllString(text, "\n\n"), "\n ")
+	if strings.Contains(text, " \n") || strings.Contains(text, "\t\n") {
+		text = lineEnds.ReplaceAllString(text, "\n")
+	}
+	if strings.Contains(text, "\n\n\n") {
+		text = blankLines.ReplaceAllString(text, "\n\n")
+	}
+	return strings.Trim(text, "\n ")
 }
 
 func pageTitle(n *html.Node) string {
@@ -90,13 +104,16 @@ func attribute(n *html.Node, name string) string {
 	return ""
 }
 
-func inside(n *html.Node, depth int) string {
+func (w *writer) inside(n *html.Node, depth int) string {
 	if depth > maxDepth {
 		return flat(rawText(n, 0))
 	}
 	var out strings.Builder
 	for child := range n.ChildNodes() {
-		part := render(child, depth+1)
+		if w.stopped = w.stopped || w.stop(); w.stopped {
+			return ""
+		}
+		part := w.render(child, depth+1)
 		if strings.HasPrefix(part, " ") && (out.Len() == 0 || strings.HasSuffix(out.String(), " ") || strings.HasSuffix(out.String(), "\n")) {
 			part = strings.TrimLeft(part, " ")
 		}
@@ -105,14 +122,14 @@ func inside(n *html.Node, depth int) string {
 	return out.String()
 }
 
-func render(n *html.Node, depth int) string {
+func (w *writer) render(n *html.Node, depth int) string {
 	switch n.Type {
 	case html.TextNode:
 		return spaces.ReplaceAllString(n.Data, " ")
 	case html.ElementNode:
-		return element(n, depth)
+		return w.element(n, depth)
 	case html.DocumentNode:
-		return inside(n, depth)
+		return w.inside(n, depth)
 	}
 	return ""
 }
@@ -125,16 +142,16 @@ func block(text string) string {
 	return "\n\n" + text + "\n\n"
 }
 
-func element(n *html.Node, depth int) string {
+func (w *writer) element(n *html.Node, depth int) string {
 	switch tag := n.DataAtom; {
 	case dropped[tag]:
 		return ""
 	case blocks[tag]:
-		return block(inside(n, depth))
+		return block(w.inside(n, depth))
 	}
 	switch n.DataAtom {
 	case atom.H1, atom.H2, atom.H3, atom.H4, atom.H5, atom.H6:
-		if title := flat(inside(n, depth)); title != "" {
+		if title := flat(w.inside(n, depth)); title != "" {
 			return "\n\n" + strings.Repeat("#", int(n.Data[1]-'0')) + " " + title + "\n\n"
 		}
 		return ""
@@ -145,32 +162,38 @@ func element(n *html.Node, depth int) string {
 	case atom.Pre:
 		return "\n\n" + fence(rawText(n, 0)) + "\n\n"
 	case atom.Blockquote:
-		return block(prefixed(tidy(inside(n, depth)), "> ", "> "))
+		return block(prefixed(tidy(w.inside(n, depth)), "> ", "> "))
 	case atom.Ul, atom.Ol, atom.Menu:
-		return list(n, depth)
+		return w.list(n, depth)
 	case atom.Li:
-		return block(inside(n, depth))
+		return block(w.inside(n, depth))
 	case atom.Table:
-		return table(n, depth)
+		return w.table(n, depth)
 	case atom.A:
-		return link(n, depth)
+		return w.link(n, depth)
 	case atom.Img:
 		return picture(n)
 	case atom.Strong, atom.B:
-		return wrapped(inside(n, depth), "**")
+		return wrapped(w.inside(n, depth), "**")
 	case atom.Em, atom.I:
-		return wrapped(inside(n, depth), "_")
+		return wrapped(w.inside(n, depth), "_")
 	case atom.Code, atom.Kbd, atom.Samp:
 		return wrapped(rawText(n, 0), "`")
 	}
-	return inside(n, depth)
+	return w.inside(n, depth)
 }
 
 func fence(code string) string {
-	mark := "```"
-	for strings.Contains(code, mark) {
-		mark += "`"
+	run, longest := 0, 2
+	for i := range len(code) {
+		if code[i] != '`' {
+			run = 0
+			continue
+		}
+		run++
+		longest = max(longest, run)
 	}
+	mark := strings.Repeat("`", longest+1)
 	return mark + "\n" + strings.Trim(code, "\n") + "\n" + mark
 }
 
@@ -189,14 +212,14 @@ func prefixed(text, first, rest string) string {
 	return strings.Join(lines, "\n")
 }
 
-func list(n *html.Node, depth int) string {
+func (w *writer) list(n *html.Node, depth int) string {
 	number := 1
 	if start := attribute(n, "start"); start != "" {
 		number = max(atoiOr(start, 1), 0)
 	}
 	var out strings.Builder
 	for child := range n.ChildNodes() {
-		text := tidy(render(child, depth+1))
+		text := tidy(w.render(child, depth+1))
 		if text == "" {
 			continue
 		}
@@ -217,8 +240,8 @@ func list(n *html.Node, depth int) string {
 	return gap + strings.TrimPrefix(out.String(), "\n") + gap
 }
 
-func link(n *html.Node, depth int) string {
-	text, target := inside(n, depth), attribute(n, "href")
+func (w *writer) link(n *html.Node, depth int) string {
+	text, target := w.inside(n, depth), attribute(n, "href")
 	label := flat(text)
 	if label == "" || target == "" || strings.HasPrefix(strings.ToLower(target), "javascript:") {
 		return text
@@ -255,7 +278,7 @@ func wrapped(text, mark string) string {
 	return padding(text, mark+core+mark)
 }
 
-func table(n *html.Node, depth int) string {
+func (w *writer) table(n *html.Node, depth int) string {
 	var rows [][]string
 	var caption string
 	var collect func(n *html.Node, depth int)
@@ -263,13 +286,13 @@ func table(n *html.Node, depth int) string {
 		for child := range n.ChildNodes() {
 			switch child.DataAtom {
 			case atom.Tr:
-				if cells := tableCells(child, depth); len(cells) > 0 {
+				if cells := w.tableCells(child, depth); len(cells) > 0 {
 					rows = append(rows, cells)
 				}
 			case atom.Thead, atom.Tbody, atom.Tfoot:
 				collect(child, depth+1)
 			case atom.Caption:
-				caption = tidy(inside(child, depth+1))
+				caption = tidy(w.inside(child, depth+1))
 			}
 		}
 	}
@@ -290,8 +313,9 @@ func table(n *html.Node, depth int) string {
 	}
 	var out strings.Builder
 	out.WriteString(caption + "\n\n")
+	padded := width <= maxCells/len(rows)
 	for i, row := range rows {
-		for len(row) < width {
+		for padded && len(row) < width {
 			row = append(row, "")
 		}
 		for j, cell := range row {
@@ -305,11 +329,11 @@ func table(n *html.Node, depth int) string {
 	return block(out.String())
 }
 
-func tableCells(row *html.Node, depth int) []string {
+func (w *writer) tableCells(row *html.Node, depth int) []string {
 	var cells []string
 	for child := range row.ChildNodes() {
 		if child.DataAtom == atom.Td || child.DataAtom == atom.Th {
-			cells = append(cells, tidy(inside(child, depth+1)))
+			cells = append(cells, tidy(w.inside(child, depth+1)))
 		}
 	}
 	return cells

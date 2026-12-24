@@ -5,6 +5,9 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 )
 
 func TestBrowserReplies(t *testing.T) {
@@ -87,11 +90,11 @@ func TestMarkdown(t *testing.T) {
 		"<a href='javascript:x()'>press</a>":                                "press",
 		"":                                                                  "",
 	} {
-		if got := markdown(page); got != want {
+		if got, _ := markdown(page, never); got != want {
 			t.Errorf("%s:\n got %q\nwant %q", page, got, want)
 		}
 	}
-	deep := markdown(strings.Repeat("<div>", 5000) + "end" + strings.Repeat("</div>", 5000))
+	deep, _ := markdown(strings.Repeat("<div>", 5000)+"end"+strings.Repeat("</div>", 5000), never)
 	if !strings.Contains(deep, "end") {
 		t.Errorf("a deep page gave %q", deep)
 	}
@@ -133,15 +136,15 @@ func TestPageForms(t *testing.T) {
 		{fetched{status: 500, contentType: "text/html", body: []byte("<p>x</p>")}, rawNote + "<p>x</p>"},
 		{fetched{status: 200, contentType: "application/pdf", body: []byte("%PDF\xff")}, rawNote + "%PDF\uFFFD"},
 	} {
-		if got := present(c.page, 1000); got != c.want {
+		if got := present(c.page, 1000, never); got != c.want {
 			t.Errorf("%+v: got %q", c.page, got)
 		}
 	}
 	const cut = "\n\n…[truncated to 50000 chars]"
-	if got := present(fetched{status: 200, contentType: "application/json", body: []byte(strings.Repeat("x", 60000))}, 50000); got != rawNote+strings.Repeat("x", 50000-len([]rune(rawNote)))+cut {
+	if got := present(fetched{status: 200, contentType: "application/json", body: []byte(strings.Repeat("x", 60000))}, 50000, never); got != rawNote+strings.Repeat("x", 50000-len([]rune(rawNote)))+cut {
 		t.Errorf("a long raw page ends with %q", got[len(got)-60:])
 	}
-	if got := present(fetched{status: 404, contentType: "text/plain", body: []byte(strings.Repeat("x", 60000))}, 60000); got != rawNote+strings.Repeat("x", 50000)+"\n...(truncated, total 60000 chars)" {
+	if got := present(fetched{status: 404, contentType: "text/plain", body: []byte(strings.Repeat("x", 60000))}, 60000, never); got != rawNote+strings.Repeat("x", 50000)+"\n...(truncated, total 60000 chars)" {
 		t.Errorf("got %d characters", len(got))
 	}
 }
@@ -198,5 +201,33 @@ func TestAnswerOfAStoppedContainerIsNotOutput(t *testing.T) {
 	_, _ = w.Write([]byte("17\nthe container is not running\n"))
 	if err := w.flush(); err != nil || w.refused || kept.text() != "the container is not running\n" {
 		t.Errorf("refused %v, kept %q, %v", w.refused, kept.text(), err)
+	}
+}
+
+func never() bool { return false }
+
+func TestHostilePagesAreConvertedInTime(t *testing.T) {
+	for name, page := range map[string]string{
+		"a run of backticks":       "<pre>" + strings.Repeat("`", 1<<20),
+		"a wide and a long table":  "<table><tr>" + strings.Repeat("<td>a", 1<<12) + strings.Repeat("<tr><td>b", 1<<14),
+		"much text in nested tags": strings.Repeat("<div>", 390) + strings.Repeat("abc de\n", 1<<18),
+	} {
+		start := clock.System{}.Mono()
+		if text := present(fetched{status: 200, contentType: "text/html", body: []byte(page)}, 100, never); text == "" {
+			t.Errorf("%s: no text", name)
+		}
+		if took := (clock.System{}).Mono() - start; took > 20*time.Second {
+			t.Errorf("%s took %s", name, took)
+		}
+	}
+	page := fetched{status: 200, contentType: "text/html", body: []byte(strings.Repeat("<blockquote>", 390) + strings.Repeat("a<br>", 1<<15))}
+	calls := 0
+	got := present(page, 1000, func() bool { calls++; return calls > 500 })
+	if !strings.HasPrefix(got, rawNote+"<blockquote>") || calls > 501 {
+		t.Errorf("got %.200q after %d calls", got, calls)
+	}
+	wide, _ := markdown("<table><tr><td>a<td>b<tr><td>c</table>", never)
+	if wide != "| a | b |\n| --- | --- |\n| c |  |" {
+		t.Errorf("got %q", wide)
 	}
 }

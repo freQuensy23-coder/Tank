@@ -19,6 +19,7 @@ import (
 const (
 	fetchTime     = 20 * time.Second
 	fetchMargin   = 5 * time.Second
+	convertTime   = 20 * time.Second
 	maxRedirects  = 10
 	maxPage       = 32 << 20
 	fetchAgent    = "OMA-Agent/1.0 (+web_fetch)"
@@ -134,7 +135,10 @@ func fetchTool(ctx context.Context, b *Box, a fetchArgs) (answer, error) {
 	if a.MaxLength != nil && *a.MaxLength >= 1 {
 		limit = whole(a.MaxLength, limit)
 	}
-	return answer{text: present(page, limit)}, nil
+	clock := b.sandbox.clock
+	start := clock.Mono()
+	text := present(page, limit, func() bool { return ctx.Err() != nil || clock.Mono()-start > convertTime })
+	return answer{text: text}, nil
 }
 
 func decodeBody(page fetched) string {
@@ -149,7 +153,7 @@ func decodeBody(page fetched) string {
 	return validText(decoded)
 }
 
-func present(page fetched, limit int) string {
+func present(page fetched, limit int, stop func() bool) string {
 	media, _, err := mime.ParseMediaType(page.contentType)
 	if err != nil {
 		media, _, _ = strings.Cut(page.contentType, ";")
@@ -164,13 +168,21 @@ func present(page fetched, limit int) string {
 		if readable {
 			text = decodeBody(page)
 		}
-		return shortPage(rawNote+truncateResult(pytext.UTF16Prefix(text, limit), 0), limit)
+		return rawPage(text, limit)
 	}
 	text := decodeBody(page)
 	if strings.Contains(media, "html") {
-		text = markdown(text)
+		made, finished := markdown(text, stop)
+		if !finished {
+			return rawPage(text, limit)
+		}
+		text = made
 	}
 	return shortPage(text, limit)
+}
+
+func rawPage(text string, limit int) string {
+	return shortPage(rawNote+truncateResult(pytext.UTF16Prefix(text, limit), 0), limit)
 }
 
 func shortPage(text string, limit int) string {
