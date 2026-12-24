@@ -16,6 +16,12 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
+const (
+	goCard   = "sendRichMessage"
+	goAnswer = "Bold answer"
+	goSheet  = "Fresh proposal."
+)
+
 type resent struct {
 	Sent, Failures, Questions, Received []string
 }

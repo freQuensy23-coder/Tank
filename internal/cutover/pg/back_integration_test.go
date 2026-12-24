@@ -19,12 +19,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const (
-	goCard   = "sendRichMessage"
-	goAnswer = "Bold answer"
-	goSheet  = "Fresh proposal."
-)
-
 func inTx(t *testing.T, s *store.Store, fn func(ctx context.Context, tx store.Tx) error) {
 	t.Helper()
 	if err := s.InTx(testkit.Context(t), fn); err != nil {
