@@ -33,7 +33,7 @@ WHERE storage_key = @key AND status IN ('QUEUED', 'RUNNING')`
   at_prec_reason, status, message_ref)
 SELECT @key, @document::jsonb, true, r.alert_id, r.version, r.channel, r.attempt, r.at, r.at_prec, r.at_prec_reason, r.status,
   r.message_ref
-FROM jsonb_populate_record(NULL::out.deliveries, @document::jsonb) r
+FROM jsonb_populate_record(NULL::"out".deliveries, @document::jsonb) r
 WHERE NOT EXISTS (SELECT 1 FROM out.deliveries d WHERE d.storage_key = @key)`
 
 	incomingSQL = `UPDATE ops.telegram_messages SET status = @patch::jsonb ->> 'status', document = document || @patch::jsonb
