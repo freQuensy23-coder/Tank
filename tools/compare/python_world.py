@@ -29,6 +29,7 @@ FINISHED = ("DONE", "FAILED", "EXPIRED")
 ALERTS, OPS = "-1001", "-1002"
 TOKEN = "1:compare"
 MINUTE, HOUR = timedelta(minutes=1), timedelta(hours=1)
+TICK = 14
 
 
 class Clock:
@@ -349,7 +350,7 @@ async def play(case, clock, repo, folder):
 
 
 def ticks(first, last, quiet=None):
-    minute = first.replace(second=0, microsecond=0) + MINUTE
+    minute = first.replace(second=TICK, microsecond=0) + MINUTE
     while minute <= last:
         yield minute
         minute += MINUTE if quiet is None or minute < quiet else HOUR

@@ -267,8 +267,8 @@ def test_ticks_come_every_minute_and_later_every_hour():
     first = market_rows.moment("2026-10-01T00:00:14Z")
     quiet, last = (market_rows.moment(text) for text in ("2026-10-01T00:02:00Z", "2026-10-01T03:00:00Z"))
     found = [at.strftime("%H:%M:%S") for at in python_world.ticks(first, last, quiet)]
-    assert found == ["00:01:00", "00:02:00", "01:02:00", "02:02:00"]
-    assert len(list(python_world.ticks(first, last))) == 180
+    assert found == ["00:01:14", "00:02:14", "01:02:14", "02:02:14"]
+    assert len(list(python_world.ticks(first, last))) == 179
 
 
 def test_planted_moves_add_up_and_give_the_lean_of_the_flow():

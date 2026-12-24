@@ -485,6 +485,7 @@ def main():
         market = Market(prices, name, end, start, **given.get("planted", {}))
         for token, symbol, places in given["tokens"]:
             market.token(token, symbol, places)
+        market.moves = []
         for token, symbol, places in (("bitcoin:BTC", "BTC", 2), ("ethereum:ETH", "ETH", 2)):
             market.bars(token, symbol, SPOT[0].format(symbol), 1, places, False)
         case = {
