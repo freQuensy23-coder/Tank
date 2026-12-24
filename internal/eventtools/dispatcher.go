@@ -212,6 +212,5 @@ func (d *Dispatcher) showFailure(tool string, f failure) (contracts.ToolResult, 
 	if err != nil {
 		return contracts.ToolResult{}, err
 	}
-	projected, _ := d.contract.Project(shown["error"]).(record.Record)
-	return contracts.ToolResult{Status: f.status, Text: text, Reason: record.Str(projected, "reason")}, nil
+	return contracts.ToolResult{Status: f.status, Text: text, Reason: f.reason}, nil
 }

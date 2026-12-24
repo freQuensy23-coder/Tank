@@ -104,9 +104,13 @@ func fillCard(row rows.Card, old record.Record, chains []any, watches []string) 
 			Text: record.Str(entry, "description"), FactIDs: list(record.Strings(entry, "evidence")),
 		})
 	}
+	frozen := without(event, "claims", "contradictions", "beneficiary_map", "beneficiary_edges", "evidence_labels",
+		"token_labels", "thresholds")
+	if name := record.Str(event, "public_at_prec"); name != "" {
+		frozen["public_precision"] = string(*precision(name))
+	}
 	evidence := record.Record{
-		"event": without(event, "claims", "contradictions", "beneficiary_map", "beneficiary_edges", "evidence_labels",
-			"token_labels", "thresholds"),
+		"event": frozen,
 		"facts": facts, "contradictions": contradictions, "assessment": frozenAssessment(shown, chains),
 		"beneficiaries": frozenBeneficiaries(event), "shown": stripped(records(shown, "beneficiaries")),
 		"decisions": frozenDecisions(shown), "inputs": record.Map(shown, "preliminary_text"),

@@ -430,6 +430,7 @@ func TestCardFreezesWhatItSaid(t *testing.T) {
 	card, message := w.Cards()[0], w.Messages()[0]
 	event, gate := record.Map(card.Evidence, "event"), record.Map(card.Evidence, "gate")
 	if event["statement"] != "World opens access" || event["event_state"] != "APPROVED" || gate["reason"] != "INITIAL" ||
+		event["public_precision"] != "EXACT" ||
 		gate["trigger_item_id"] != "ITM-00000000000000000000000001" || gate["trigger_freshness"] != "FRESH" ||
 		gate["compared_version"] != nil || record.Path(card.Evidence, "inputs", "what") != args["what"] {
 		t.Fatal(event, gate)

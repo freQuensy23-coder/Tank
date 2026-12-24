@@ -79,7 +79,7 @@ func (s *Set) readDraft(
 	d.markFreshness(call)
 	d.frozen = record.CloneRecord(d.event)
 	delete(d.frozen, "publication_trigger_freshness")
-	d.frozen["decision_ids"] = d.decisionIDs()
+	d.frozen["decision_ids"], d.frozen["public_precision"] = d.decisionIDs(), d.snapshot.Event.PublicPrecision
 	d.facts = []rows.Fact{}
 	claims := []any{}
 	for _, reading := range eventdom.Readings(d.snapshot) {

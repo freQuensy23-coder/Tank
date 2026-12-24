@@ -37,7 +37,9 @@ func TestCoarseTimesStayCoarse(t *testing.T) {
 	patch(t, admin, `UPDATE evt.events SET document = document || '{"public_at": "2026-12-23T00:00:00Z", "public_at_prec": "DAY"}' WHERE storage_key = 'EVT-SEED-open'`)
 	patch(t, admin, `UPDATE ingest.source_items SET document = document || '{"published_at": "2026-12-23T10:00:00Z", "published_at_precision": "HOUR", "published_prec": "HOUR"}' WHERE storage_key = 'ITM-SEED-open'`)
 	patch(t, admin, `UPDATE ingest.source_items SET document = document || '{"published_at": "2026-12-23T00:00:00Z", "published_at_precision": "DAY", "published_prec": "DAY"}' WHERE storage_key = 'ITM-SEED-first'`)
+	patch(t, admin, `UPDATE out.alerts SET document = jsonb_set(document, '{card_struct,event}', coalesce(document #> '{card_struct,event}', '{}') || '{"public_at_prec": "BUCKET(1d)"}') WHERE document ->> 'event_id' = 'EVT-SEED-open'`)
 	convert(t, c)
+	same(t, admin, `SELECT DISTINCT evidence #>> '{event,public_precision}' FROM tank.cards WHERE event_id = 'EVT-SEED-open'`, "DAY")
 	same(t, admin, `SELECT public_precision FROM tank.events WHERE event_id = 'EVT-SEED-open'`, "DAY")
 	same(t, admin, `SELECT published_precision FROM tank.items WHERE item_id IN ('ITM-SEED-first', 'ITM-SEED-open') ORDER BY item_id`, "DAY|HOUR")
 	if found := faults(t, c); len(found) > 0 {

@@ -265,7 +265,7 @@ func TestPort_test_numeric_map_version_ten_removes_old_token(t *testing.T) {
 	mapped["analysis_set"] = []any{}
 	mapped["edges"].([]any)[0].(record.Record)["current"] = false
 	w.Build(start)
-	w.Refused("Decision for 'World (WLD) · world:WLD' requires a current-map beneficiary edge and Market Truth "+
+	w.Refused("Decision for 'world:WLD' requires a current-map beneficiary edge and Market Truth "+
 		"(no edge); use a registry token_id from the analysis set: []",
 		"get_decision", record.Record{"token_id": scenario.Token})
 	w.Refused("token_ids outside analysis set", "get_market_truth", record.Record{"token_ids": []any{scenario.Token}})
