@@ -6,6 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
+import cases_sources_parsers_errors
+import cases_sources_parsers_x
 import yaml
 
 from tank import sources
@@ -676,3 +678,5 @@ def cases():
     yield from page_cases()
     yield from json_cases()
     yield from instrument_cases()
+    yield from cases_sources_parsers_x.cases()
+    yield from cases_sources_parsers_errors.cases()
