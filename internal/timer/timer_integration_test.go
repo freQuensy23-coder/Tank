@@ -260,12 +260,7 @@ func TestAMilestoneSendsTwoMessages(t *testing.T) {
 			"Timer expiry is not evidence that the source milestone failed.",
 	} {
 		var payload rows.MilestonePayload
-		raw := string(sent[i].Payload)
-		if i == 3 {
-			raw = strings.Replace(raw, `"due_at":"2026-10-18T12:01:00Z",`, "", 1)
-			raw = strings.Replace(raw, `"source_id":"S14",`, "", 1)
-		}
-		strict(t, json.RawMessage(raw), &payload)
+		strict(t, sent[i].Payload, &payload)
 		if payload.Kind != "MILESTONE" || payload.Instruction != text || payload.Milestone != "name of m" || payload.WatchID != "m" ||
 			payload.EventID != "e" || payload.Outcome != nil || !payload.VerificationRequired || payload.Quotes == nil ||
 			payload.Evidence == nil || sent[i].Priority != 1 {

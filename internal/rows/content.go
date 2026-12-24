@@ -44,6 +44,8 @@ type MilestonePayload struct {
 	EventID              string          `json:"event_id"`
 	WatchID              string          `json:"watch_id"`
 	Milestone            string          `json:"milestone"`
+	DueAt                string          `json:"due_at,omitempty"`
+	SourceID             string          `json:"source_id,omitempty"`
 	Outcome              *string         `json:"outcome"`
 	Quotes               []string        `json:"quotes"`
 	Evidence             []record.Record `json:"evidence"`
@@ -175,6 +177,9 @@ func TelegramKeyIncoming(chatID, messageID int64) string {
 func TelegramKeyStall(at time.Time) string { return "stall:" + at.UTC().Format("20060102T1504") }
 func TelegramKeyHeartbeat(day time.Time) string {
 	return "heartbeat:" + day.UTC().Format(time.DateOnly)
+}
+func TelegramKeyTurnFailed(messageID int64) string {
+	return "turn-failed:" + strconv.FormatInt(messageID, 10)
 }
 func TelegramKeyDeliveryFailed(messageRow int64) string {
 	return "delivery-failed:" + strconv.FormatInt(messageRow, 10)

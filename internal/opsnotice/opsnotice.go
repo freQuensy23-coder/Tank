@@ -204,7 +204,7 @@ func (n *Notices) InputFailed(
 	}
 	lines = append(lines, "Ошибка: "+class)
 	return n.send(ctx, tx, contracts.OutMessage{
-		Key: "turn-failed:" + strconv.FormatInt(*input.Message, 10), EventID: event, SessionID: sessionID,
+		Key: rows.TelegramKeyTurnFailed(*input.Message), EventID: event, SessionID: sessionID,
 		Content: rows.NoticeContent{Text: strings.Join(lines, "\n")},
 	})
 }
