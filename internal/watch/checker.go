@@ -1,0 +1,321 @@
+package watch
+
+import (
+	"cmp"
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"slices"
+	"strconv"
+	"time"
+
+	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/condexpr"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/eventdom"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/redact"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
+	"github.com/freQuensy23-coder/Tank/internal/workloop"
+)
+
+const (
+	StepName = "EVAL_CONDITIONS"
+
+	batchBudget     = 15 * time.Second
+	conditionBudget = 8 * time.Second
+	keepUnusedReads = 600 * time.Second
+	checkTimeout    = 50 * time.Second
+
+	messagePriority = 1
+)
+
+type Deps struct {
+	Store    *store.Store
+	Truth    contracts.Truth
+	Sessions contracts.Sessions
+	Clock    clock.Clock
+	Log      *slog.Logger
+}
+
+type Checker struct {
+	store         *store.Store
+	sessions      contracts.Sessions
+	clock         clock.Clock
+	log           *slog.Logger
+	reads         *marketReads
+	batch, single time.Duration
+	attempted     map[string]time.Time
+}
+
+func New(d Deps) (*Checker, error) {
+	if d.Log == nil {
+		d.Log = slog.New(slog.DiscardHandler)
+	}
+	log := d.Log.With(redact.LoggerKey, "tank.watch")
+	return &Checker{
+		store: d.Store, sessions: d.Sessions, clock: d.Clock, log: log, batch: batchBudget, single: conditionBudget,
+		attempted: map[string]time.Time{},
+		reads: &marketReads{
+			truth: d.Truth, clock: d.Clock, log: log, keep: keepUnusedReads,
+			started: map[readKey]*marketRead{}, cancels: map[*marketRead]context.CancelFunc{},
+		},
+	}, nil
+}
+
+func (c *Checker) Step() workloop.Step {
+	return workloop.Step{Name: StepName, Every: time.Minute, Timeout: checkTimeout, Run: c.Check}
+}
+
+func (c *Checker) Close() { c.reads.close() }
+
+type armed struct {
+	watch rows.Watch
+	expr  condexpr.Expr
+	err   error
+}
+
+type batch struct {
+	needed map[pair][]condexpr.Requirement
+	truths map[truthKey]answer
+	waited map[truthKey]bool
+	events map[string]loaded
+}
+
+type truthKey struct {
+	pair
+	at    int64
+	exact bool
+}
+
+type answer struct {
+	reading
+	err error
+}
+
+type loaded struct {
+	eventsdb.Snapshot
+	err error
+}
+
+func (c *Checker) Check(ctx context.Context, now time.Time) error {
+	cutoff := timeprec.MinuteFloor(now)
+	watches, err := eventsdb.LiveWatches(ctx, c.store, rows.WatchMetric)
+	if err != nil {
+		return err
+	}
+	c.reads.sweep()
+	conditions := c.order(watches)
+	b := batch{needed: needs(conditions), truths: map[truthKey]answer{}, waited: map[truthKey]bool{},
+		events: map[string]loaded{}}
+	started := c.clock.Mono()
+	var failures []error
+	for i, condition := range conditions {
+		if c.clock.Mono()-started > c.batch {
+			c.log.Warn("EVAL_CONDITIONS budget of " + seconds(c.batch) + "s reached; " +
+				count(len(conditions)-i) + " of " + count(len(conditions)) + " conditions continue next minute")
+			break
+		}
+		until := min(started+c.batch, c.clock.Mono()+c.single)
+		err := Guard(func() error { return c.check(ctx, &b, condition, cutoff, until) })
+		if ctx.Err() != nil {
+			return errors.Join(append(failures, ctx.Err())...)
+		}
+		c.attempted[condition.watch.WatchID] = cutoff
+		if errors.Is(err, errStillReading) {
+			c.log.Warn("EVAL_CONDITIONS: market read for " + condition.watch.WatchID + " still running after " +
+				seconds(c.single) + "s; it continues in the background and serves the next minute")
+			continue
+		}
+		if err != nil {
+			c.log.Warn("EVAL_CONDITIONS: a condition failed", "watch_id", condition.watch.WatchID,
+				"error", fault.KindOf(err), "site", Site(err))
+			failures = append(failures, err)
+		}
+	}
+	return errors.Join(failures...)
+}
+
+func (c *Checker) order(watches []rows.Watch) []armed {
+	conditions := make([]armed, len(watches))
+	attempted := make(map[string]time.Time, len(watches))
+	for i, watch := range watches {
+		expr, err := condexpr.Parse(watch.Expr)
+		conditions[i] = armed{watch: watch, expr: expr, err: err}
+		if at, known := c.attempted[watch.WatchID]; known {
+			attempted[watch.WatchID] = at
+		}
+	}
+	c.attempted = attempted
+	slices.SortFunc(conditions, func(a, b armed) int {
+		return cmp.Or(
+			first(len(a.expr.Requirements()) == 0, len(b.expr.Requirements()) == 0),
+			attempted[a.watch.WatchID].Compare(attempted[b.watch.WatchID]),
+			first(invalidates(a.watch), invalidates(b.watch)),
+			cmp.Compare(a.watch.WatchID, b.watch.WatchID),
+		)
+	})
+	return conditions
+}
+
+func first(a, b bool) int {
+	switch {
+	case a == b:
+		return 0
+	case a:
+		return -1
+	}
+	return 1
+}
+
+func invalidates(w rows.Watch) bool { return w.Role != nil && *w.Role == "INVALIDATION" }
+
+func needs(conditions []armed) map[pair][]condexpr.Requirement {
+	needed := map[pair][]condexpr.Requirement{}
+	for _, condition := range conditions {
+		p := pairOf(condition.watch)
+		needed[p] = append(needed[p], condition.expr.Requirements()...)
+	}
+	for p, all := range needed {
+		slices.SortFunc(all, func(a, b condexpr.Requirement) int {
+			return cmp.Or(cmp.Compare(a.Metric, b.Metric), cmp.Compare(a.Window, b.Window))
+		})
+		needed[p] = slices.Compact(all)
+	}
+	return needed
+}
+
+func pairOf(w rows.Watch) pair {
+	p := pair{eventID: w.EventID}
+	if w.TokenID != nil {
+		p.tokenID = *w.TokenID
+	}
+	return p
+}
+
+func (c *Checker) check(ctx context.Context, b *batch, a armed, cutoff time.Time, until time.Duration) error {
+	if !a.watch.ExpiresAt.After(cutoff) {
+		return c.expire(ctx, a.watch, cutoff)
+	}
+	if a.err != nil {
+		return a.err
+	}
+	if a.expr.Milestone() || a.expr.Timed {
+		return nil
+	}
+	p := pairOf(a.watch)
+	event := record.Record{}
+	if slices.ContainsFunc(a.expr.All, condexpr.Leaf.ReadsEvent) {
+		snapshot, err := c.snapshot(ctx, b, p.eventID)
+		if err != nil {
+			return err
+		}
+		event["event_state"] = snapshot.Event.Stage
+		event["contradiction_fatal"] = eventdom.Fatal(snapshot, p.tokenID)
+	}
+	asked := condition{expr: a.expr, created: a.watch.CreatedAt, needsClear: a.watch.NeedsClear, event: event}
+	result, err := asked.evaluate(ctx, cutoff, func(ctx context.Context, at time.Time, exact bool) (reading, error) {
+		return c.read(ctx, b, p, at, exact, until)
+	})
+	switch {
+	case err != nil:
+		return err
+	case result.cleared:
+		return c.clear(ctx, a.watch)
+	case result.fired:
+		return c.fire(ctx, a.watch, cutoff, result.counters)
+	}
+	return nil
+}
+
+func (c *Checker) snapshot(ctx context.Context, b *batch, eventID string) (eventsdb.Snapshot, error) {
+	found, known := b.events[eventID]
+	if !known {
+		found.Snapshot, found.err = eventsdb.Load(ctx, c.store, eventID)
+		b.events[eventID] = found
+	}
+	return found.Snapshot, found.err
+}
+
+func (c *Checker) read(ctx context.Context, b *batch, p pair, at time.Time, exact bool, until time.Duration) (reading, error) {
+	key := truthKey{pair: p, at: at.UnixMicro(), exact: exact}
+	found, known := b.truths[key]
+	if !known {
+		most := until - c.clock.Mono()
+		if b.waited[key] {
+			most = 0
+		}
+		found.reading, found.err = c.reads.get(ctx, p, b.needed[p], at, exact, most)
+		if errors.Is(found.err, errStillReading) {
+			b.waited[key] = true
+			return found.reading, found.err
+		}
+		b.truths[key] = found
+	}
+	return found.reading, found.err
+}
+
+func (c *Checker) expire(ctx context.Context, w rows.Watch, cutoff time.Time) error {
+	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
+			return err
+		}
+		_, err := eventsdb.SetWatch(ctx, tx, w.WatchID, []rows.WatchStatus{rows.WatchArmed}, rows.WatchExpired, cutoff)
+		return err
+	})
+}
+
+func (c *Checker) clear(ctx context.Context, w rows.Watch) error {
+	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
+			return err
+		}
+		_, err := eventsdb.ClearWatch(ctx, tx, w.WatchID)
+		return err
+	})
+}
+
+func (c *Checker) fire(ctx context.Context, w rows.Watch, cutoff time.Time, counters record.Record) error {
+	return c.store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		if _, err := eventsdb.Lock(ctx, tx, w.EventID); err != nil {
+			return err
+		}
+		fired, err := eventsdb.Fire(ctx, tx, w.WatchID, cutoff)
+		if err != nil || fired == nil {
+			return err
+		}
+		view := eventdom.WatchView(*fired)
+		view["counters"], view["last_evaluated_at"] = counters, timeprec.ISO(cutoff)
+		return Post(ctx, tx, c.sessions, contracts.ConditionFired, fired.EventID, contracts.KeyWatch(fired.WatchID),
+			record.Record{"watch_id": fired.WatchID, "token_id": optional(fired.TokenID), "condition": view})
+	})
+}
+
+func Post(ctx context.Context, tx store.Tx, sessions contracts.Sessions, kind contracts.InputKind, eventID, key string, payload record.Record) error {
+	payload["kind"], payload["event_id"] = string(kind), eventID
+	encoded, err := record.Dumps(payload, record.FingerprintStyle)
+	if err != nil {
+		return err
+	}
+	_, err = sessions.Post(ctx, tx, contracts.Input{
+		To: contracts.Address{EventID: eventID}, Kind: kind, Key: key, Priority: messagePriority,
+		Payload: json.RawMessage(encoded),
+	})
+	return err
+}
+
+func optional(s *string) any {
+	if s == nil {
+		return nil
+	}
+	return *s
+}
+
+func seconds(d time.Duration) string { return strconv.FormatFloat(d.Seconds(), 'f', -1, 64) }
+
+func count(n int) string { return strconv.Itoa(n) }
