@@ -121,7 +121,6 @@ type world struct {
 	traps    []string
 	sprung   []string
 	hit      chan string
-	think    func(r request) string
 	asked    int
 
 	outputs   string

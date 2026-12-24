@@ -56,10 +56,7 @@ func (p *program) db() *cobra.Command {
 func (p *program) dbScript() *cobra.Command {
 	var applied string
 	made := command("script", "Print the pending PostgreSQL migrations as one script.", func(context.Context, []string) error {
-		var known []string
-		for _, version := range strings.FieldsFunc(applied, func(r rune) bool { return r == ',' || r == ' ' || r == '\n' }) {
-			known = append(known, version)
-		}
+		known := strings.FieldsFunc(applied, func(r rune) bool { return r == ',' || r == ' ' || r == '\n' })
 		script, err := store.MigrationScript(known)
 		if err != nil {
 			return err
