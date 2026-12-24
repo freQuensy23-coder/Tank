@@ -41,7 +41,7 @@ func replaySettings(s config.Settings, databaseURL string) config.Settings {
 	s.DatabaseURL = config.Secret(databaseURL)
 	s.TankDBPassword, s.AgentDBPassword = "", ""
 	s.FoundryAPIKey, s.TelegramToken, s.ApifyAPIToken, s.FirecrawlAPIKey = "", "", "", ""
-	s.EtherscanAPIKey, s.OpenRouterAPIKey = "", ""
+	s.EtherscanAPIKey, s.OpenRouterAPIKey, s.GatewayKey = "", "", ""
 	s.TelegramAlertsChat, s.TelegramOpsChat = alertsChat, opsChat
 	s.Sandbox.DatabaseURL = s.AgentDatabaseURL()
 	return s
