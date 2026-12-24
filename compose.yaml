@@ -68,6 +68,7 @@ services:
   tank-capture:
     image: ghcr.io/frequensy23-coder/tank/tank-capture:${TANK_VERSION:?}
     restart: unless-stopped
+    stop_grace_period: 30s
     init: true
     environment:
       TANK_DB_PASSWORD: ${TANK_DB_PASSWORD:?}
