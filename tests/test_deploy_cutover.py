@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 OLD, NEW = "a" * 40, "c" * 40
 DOCKER = r"""#!/usr/bin/python3 -IS
-import json, os, re, sys
+import json, os, re, signal, sys
 from pathlib import Path
 
 host = Path(os.environ["HOST"])
@@ -23,6 +23,8 @@ running = json.loads(up.read_text()) if up.exists() else []
 def note(entry):
     with (host / "calls").open("a") as calls:
         calls.write(entry + "\n")
+    if re.search(os.environ.get("INTERRUPT") or "^$", entry):
+        os.kill(int((host / "pid").read_text()), signal.SIGTERM)
     if entry.split(" ", 1)[1:] and re.search(os.environ.get("BREAK") or "^$", entry):
         sys.exit(1)
 
@@ -89,7 +91,7 @@ def host(tmp_path):
         shutil.copyfile(ROOT / "scripts/deploy" / name, tmp_path / name)
     marker = "previous=$(cat deployed 2>/dev/null || true)"
     source = (ROOT / "scripts/deploy/deploy.sh").read_text()
-    hook = 'verify() { [ "$VERIFY" = yes ]; }\nnsenter() { :; }\ncurl() { :; }\n'
+    hook = 'verify() { [ "$VERIFY" = yes ]; }\nnsenter() { :; }\ncurl() { :; }\necho $$ > pid\n'
     (tmp_path / "deploy.sh").write_text(source.replace(marker, hook + marker))
     (tmp_path / "grafana.py").write_text("")
     (tmp_path / ".env").touch(mode=0o600)
@@ -116,7 +118,7 @@ def host(tmp_path):
     return tmp_path
 
 
-def deploy(host, sha, *, verify=True, broken=""):
+def deploy(host, sha, *, verify=True, broken="", interrupt=""):
     (host / "calls").unlink(missing_ok=True)
     result = subprocess.run(
         ["bash", host / "deploy.sh", sha],
@@ -130,6 +132,7 @@ def deploy(host, sha, *, verify=True, broken=""):
             "VERIFY": "yes" if verify else "no",
             "LIMIT": "30" if verify else "0",
             "BREAK": broken,
+            "INTERRUPT": interrupt,
         },
     )
     calls = host / "calls"
@@ -199,6 +202,23 @@ def test_a_failed_conversion_is_reverted(host, broken):
     assert result.returncode == 1 and f"rolled back to {OLD}" in result.stdout, result.stdout + result.stderr
     assert "new tank cutover ch --revert" in calls and not any("cutover back" in call for call in calls)
     assert calls[-5:] == OLD_SERVICES and not (host / "new-schema").exists()
+
+
+@pytest.mark.parametrize("step", ["new tank cutover ch$", "new tank sessions", "new up tank hold"])
+def test_a_deploy_stopped_before_the_release_returns_to_the_old_release(host, step):
+    result, calls = deploy(host, NEW, interrupt=step)
+    assert result.returncode == 143 and f"rolled back to {OLD}" in result.stdout, (
+        result.stdout + result.stderr
+    )
+    assert "new up tank" not in calls and "new tank cutover ch --revert" in calls
+    assert calls[-5:] == OLD_SERVICES and not (host / "new-schema").exists()
+
+
+def test_a_release_that_has_begun_is_not_taken_back_by_a_signal(host):
+    result, calls = deploy(host, NEW, interrupt="new up tank$")
+    assert result.returncode == 0 and f"VERIFIED {NEW}" in result.stdout, result.stdout + result.stderr
+    assert calls == [*CONVERSION, "new up tank"]
+    assert (host / "deployed").read_text() == NEW + "\n"
 
 
 def test_a_deploy_that_died_in_the_conversion_starts_again_from_the_old_release(host):
