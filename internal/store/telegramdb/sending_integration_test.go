@@ -82,6 +82,49 @@ func TestAQueuedMessageIsReadBack(t *testing.T) {
 	}
 }
 
+func TestNULInAKeyIsRemoved(t *testing.T) {
+	s, ctx := prepared(t), testkit.Context(t)
+	key := rows.TelegramKeyFile("S1", "c\x001")
+	id := enqueue(t, s, notice(key))
+	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
+		known, inserted, err := telegramdb.Enqueue(ctx, tx, notice(key))
+		equal(t, inserted, false)
+		equal(t, known, id)
+		return err
+	})
+	row, err := telegramdb.ByKey(ctx, s, key)
+	must(t, err)
+	equal(t, row.DedupKey, "file:S1:c1")
+}
+
+func TestCrossingChangesOfOpsCardsDoNotDeadlock(t *testing.T) {
+	s := prepared(t)
+	touch(t, s, now, "I1", "I2", "I3")
+	var attempts atomic.Int32
+	var group sync.WaitGroup
+	for i := range 20 {
+		items := []string{"I1", "I2", "I3"}
+		if i%2 == 1 {
+			items = []string{"I3", "I2", "I1"}
+		}
+		group.Go(func() {
+			if err := s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
+				attempts.Add(1)
+				return telegramdb.Touch(ctx, tx, items, ops, delay, now)
+			}); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	group.Wait()
+	equal(t, attempts.Load(), 20)
+	for _, item := range []string{"I1", "I2", "I3"} {
+		row, err := telegramdb.ByKey(testkit.Context(t), s, rows.TelegramKeyItem(item))
+		must(t, err)
+		equal(t, row.WantedRev, 21)
+	}
+}
+
 func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 	s := prepared(t)
 	addCard(t, s, "E1", 1, rows.CardFull, false, 0)

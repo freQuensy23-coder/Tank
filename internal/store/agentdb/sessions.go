@@ -90,13 +90,8 @@ func sessionArgs(s rows.Session) pgx.NamedArgs {
 	if sheets == nil {
 		sheets = map[string]int32{}
 	}
-	reason := s.StatusReason
-	if reason != nil {
-		clean := store.CleanText(*reason)
-		reason = &clean
-	}
 	return pgx.NamedArgs{
-		"session": s.SessionID, "event": s.EventID, "status": string(s.Status), "reason": reason,
+		"session": s.SessionID, "event": s.EventID, "status": string(s.Status), "reason": clean(s.StatusReason),
 		"opened": s.OpenedAt, "last_input": s.LastInputAt, "closed": s.ClosedAt, "turn_started": s.TurnStartedAt,
 		"turn_attempts": s.TurnAttempts, "next_turn": s.NextTurnAt, "reminders": s.RemindersSent, "sheets": sheets,
 		"sandbox": s.SandboxSpec, "model": s.Model, "prompt": s.PromptVersion,

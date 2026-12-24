@@ -106,7 +106,7 @@ func Enqueue(ctx context.Context, tx store.Tx, m rows.TelegramMessage) (id int64
 		due = m.CreatedAt
 	}
 	id, inserted, err = store.One[int64](ctx, tx, enqueueSQL, pgx.NamedArgs{
-		"kind": string(m.Kind), "key": m.DedupKey, "chat": m.ChatID, "reply_to": m.ReplyTo, "event": m.EventID,
+		"kind": string(m.Kind), "key": store.CleanText(m.DedupKey), "chat": m.ChatID, "reply_to": m.ReplyTo, "event": m.EventID,
 		"version": m.CardVersion, "item": m.ItemID, "session": m.SessionID, "sheet": m.SheetID,
 		"content": cleanJSON(m.Content), "due": due, "created": m.CreatedAt,
 	})

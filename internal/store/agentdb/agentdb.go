@@ -33,6 +33,14 @@ type StallFacts struct {
 	ModelCallsWithin int
 }
 
+func clean(text *string) *string {
+	if text == nil {
+		return nil
+	}
+	cleaned := store.CleanText(*text)
+	return &cleaned
+}
+
 func single[T any](ctx context.Context, q store.Querier, sql string, args pgx.NamedArgs) (*T, error) {
 	row, found, err := store.One[T](ctx, q, sql, args)
 	if err != nil || !found {

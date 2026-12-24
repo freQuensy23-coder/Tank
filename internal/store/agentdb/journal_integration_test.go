@@ -80,6 +80,19 @@ func TestASecondResultOfOneCallTakesItsEffectBack(t *testing.T) {
 	equal(t, text(t, s, "SELECT statement FROM tank.events"), "x")
 }
 
+func TestNULInTheNamesOfACallIsRemoved(t *testing.T) {
+	s, ctx := testkit.Postgres(t), testkit.Context(t)
+	addSession(t, s, openSession("S1", ""))
+	appendMessage(t, s, result("S1", "c\x001", "no\x00such\xed\xa0\x80", rows.ToolError, `{}`, now))
+	for _, call := range []string{"c\x001", "c1"} {
+		got, err := agentdb.Result(ctx, s, "S1", call)
+		must(t, err)
+		if got == nil || *got.CallID != "c1" || *got.Tool != "nosuch" {
+			t.Fatalf("%q: %+v", call, got)
+		}
+	}
+}
+
 func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 	s := testkit.Postgres(t)
 	addSession(t, s, openSession("S1", ""))

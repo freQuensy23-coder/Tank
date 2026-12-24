@@ -46,7 +46,7 @@ func ByMessage(ctx context.Context, q store.Querier, chatID, messageID int64) (*
 }
 
 func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.TelegramMessage, error) {
-	return single[rows.TelegramMessage](ctx, q, byKeySQL, pgx.NamedArgs{"key": dedupKey})
+	return single[rows.TelegramMessage](ctx, q, byKeySQL, pgx.NamedArgs{"key": store.CleanText(dedupKey)})
 }
 
 func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.TelegramMessage, error) {

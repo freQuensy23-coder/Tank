@@ -43,10 +43,10 @@ func TestSheetsAreWrittenAndReadBack(t *testing.T) {
 	s, ctx := prepared(t), testkit.Context(t)
 	imported := rows.Sheet{
 		TokenID: "aave", Revision: ptr(int32(7)), BaseRevision: 6, Status: rows.SheetApproved, Markdown: "# v\x007", Reason: ptr("im\x00port"),
-		EventID: ptr("E1"), FactIDs: []string{"R1.1"}, CreatedAt: now, DecidedAt: &now, DecidedBy: ptr(int64(42)),
+		EventID: ptr("E1"), FactIDs: []string{"R1\x00.1"}, CreatedAt: now, DecidedAt: &now, DecidedBy: ptr(int64(42)),
 	}
 	imported.SheetID = addSheet(t, s, imported)
-	imported.Markdown, imported.Reason = "# v7", ptr("import")
+	imported.Markdown, imported.Reason, imported.FactIDs = "# v7", ptr("import"), []string{"R1.1"}
 	current, err := telegramdb.CurrentSheet(ctx, s, "aave")
 	must(t, err)
 	if !reflect.DeepEqual(*current, imported) {
@@ -81,7 +81,7 @@ func TestSheetsAreWrittenAndReadBack(t *testing.T) {
 }
 
 func TestAStaleProposalIsRefused(t *testing.T) {
-	s, ctx := prepared(t), testkit.Context(t)
+	s := prepared(t)
 	first, rival := propose(t, s, "aave", 0, "# v1"), propose(t, s, "aave", 0, "# rival")
 	approved, err := decide(t, s, first, rows.SheetApproved)
 	must(t, err)
@@ -106,10 +106,10 @@ func TestAStaleProposalIsRefused(t *testing.T) {
 	if none, err := decide(t, s, rival+1, rows.SheetApproved); err != nil || none != nil {
 		t.Fatalf("%v %v", none, err)
 	}
-	_, err = s.Exec(ctx, "UPDATE tank.token_sheets SET status = 'APPROVED', revision = base_revision + 1 WHERE sheet_id = $1", rival)
-	if err == nil {
-		t.Fatal("the database approved a stale base")
-	}
+	refused(t, s, "UniqueViolation", "token_sheets_revision_idx", func(ctx context.Context, tx store.Tx) error {
+		_, err := tx.Exec(ctx, "UPDATE tank.token_sheets SET status = 'APPROVED', revision = base_revision + 1 WHERE sheet_id = $1", rival)
+		return err
+	})
 	refused(t, s, "CheckViolation", "token_sheets_revision_check", func(ctx context.Context, tx store.Tx) error {
 		_, err := telegramdb.AddSheet(ctx, tx, rows.Sheet{TokenID: "x", Revision: ptr(int32(5)), Status: rows.SheetApproved, CreatedAt: now})
 		return err

@@ -44,7 +44,7 @@ WHERE session_id = @session AND kind = 'TOOL_RESULT' AND seq > @after AND tool_s
 func Append(ctx context.Context, tx store.Tx, m rows.Message) (seq int32, err error) {
 	args := pgx.NamedArgs{
 		"session": m.SessionID, "kind": string(m.Kind), "key": m.DedupKey, "priority": m.Priority,
-		"call": m.CallID, "tool": m.Tool, "tool_status": (*string)(m.ToolStatus), "content": m.Content,
+		"call": clean(m.CallID), "tool": clean(m.Tool), "tool_status": (*string)(m.ToolStatus), "content": m.Content,
 		"replaces_to": m.ReplacesTo, "tokens_in": m.TokensIn, "tokens_out": m.TokensOut, "created": m.CreatedAt,
 	}
 	for {
@@ -60,7 +60,7 @@ func View(ctx context.Context, q store.Querier, sessionID string) ([]rows.Messag
 }
 
 func Result(ctx context.Context, q store.Querier, sessionID, callID string) (*rows.Message, error) {
-	return single[rows.Message](ctx, q, resultSQL, pgx.NamedArgs{"session": sessionID, "call": callID})
+	return single[rows.Message](ctx, q, resultSQL, pgx.NamedArgs{"session": sessionID, "call": store.CleanText(callID)})
 }
 
 func LastResult(ctx context.Context, q store.Querier, sessionIDs []string, tool string, statuses ...rows.ToolStatus) (*rows.Message, error) {

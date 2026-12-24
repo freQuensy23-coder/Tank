@@ -69,9 +69,9 @@ func SheetAt(ctx context.Context, q store.Querier, tokenID string, revision int3
 }
 
 func AddSheet(ctx context.Context, tx store.Tx, s rows.Sheet) (sheetID int64, err error) {
-	facts := s.FactIDs
-	if facts == nil {
-		facts = []string{}
+	facts := make([]string, len(s.FactIDs))
+	for i, id := range s.FactIDs {
+		facts[i] = store.CleanText(id)
 	}
 	reason := s.Reason
 	if reason != nil {
