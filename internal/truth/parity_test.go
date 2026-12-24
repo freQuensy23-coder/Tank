@@ -189,9 +189,9 @@ func factsOf(in flow.Input) (map[string][]string, error) {
 	return texts, nil
 }
 
-func replay(t *testing.T, file string) {
+func replay(t *testing.T, path string) {
 	t.Helper()
-	golden.Run(t, "testdata/golden/"+file+".jsonl.gz", map[string]func(golden.Case) (any, error){
+	golden.Run(t, path, map[string]func(golden.Case) (any, error){
 		"market_truth": func(c golden.Case) (any, error) {
 			in, _ := inputOf(t, c)
 			truth, err := document(in)
@@ -208,4 +208,22 @@ func replay(t *testing.T, file string) {
 	}, golden.CompareOptions{IntEqFloat: true})
 }
 
-func TestParity_compute_market_truth(t *testing.T) { replay(t, "suite") }
+func TestParity_suite(t *testing.T) { replay(t, "testdata/golden/suite.jsonl.gz") }
+
+func TestParity_compute_market_truth(t *testing.T) { replay(t, "testdata/golden/worlds.jsonl.gz") }
+
+func TestParity_compute_condition_values(t *testing.T) {
+	replay(t, "condition/testdata/golden/values.jsonl.gz")
+}
+
+func TestParity_benchmark_reaction(t *testing.T) {
+	golden.Run(t, "testdata/golden/benchmark.jsonl.gz", map[string]func(golden.Case) (any, error){
+		"benchmark": func(c golden.Case) (any, error) {
+			var args struct {
+				Row model.BenchmarkReaction `json:"row"`
+			}
+			decode(t, c.Args, &args)
+			return benchmarkDocument(args.Row)
+		},
+	}, golden.CompareOptions{})
+}

@@ -4,15 +4,20 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 from cases_truth_context import CONTAINERS, EVERY, UNRECORDED, under
+from cases_truth_engine_fuzz import worlds
+from cases_truth_engine_moves import condition_needs, needs, selections
 from truth_engine_rows import revived
 
 from tank.analysis import truth, truth_sql
+from tank.util import jsonable
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCUMENTS = "internal/truth/testdata/golden/{}.jsonl.gz"
+CONDITIONS = "internal/truth/condition/testdata/golden/{}.jsonl.gz"
 MOVES = (*truth.RISK_ORDER, "PASSIVE_SPOT_ABSORPTION", "UNKNOWN")
 SHAPE = "Literal TDD §2 bare fields retained"
 
@@ -102,5 +107,31 @@ def recorded():
         yield DOCUMENTS.format("suite"), f"{entry['test']} {calls[entry['test']]}", FUNCTIONS[name], args
 
 
+def benchmark(row):
+    decimals = {name: Decimal(row[name]) for name in ("price_start", "price_end") if row.get(name)}
+    return jsonable(truth.benchmark_reaction(truth_sql.BenchmarkReaction.decode(row | decimals)))
+
+
+def benchmarks():
+    row = {"venue": "binance", "quote_volume_24h": 5.5, "price_start": "100.50", "price_end": "101.000"}
+    row |= {"price_start_observed_at": "2026-12-20T11:00:00Z", "price_end_observed_at": "2026-12-20T12:00:00.25Z"}
+    row |= {"r_raw": 0.004975124378109453, "venues": 2}
+    yield "complete", row
+    yield "no-end", row | {"price_end": None, "price_end_observed_at": None, "r_raw": None}
+    yield "no-start", row | {"price_start": None, "price_start_observed_at": None, "r_raw": None}
+    yield "flat", row | {"r_raw": 0.0}
+    yield "nothing", dict.fromkeys(row) | {"venues": 0, "quote_volume_24h": 0.0}
+
+
 def cases():
     yield from recorded()
+    for index, args, requirements in worlds(market_truth):
+        yield DOCUMENTS.format("worlds"), f"world-{index}", market_truth, args
+        asked = args | {"requirements": requirements}
+        yield CONDITIONS.format("values"), f"world-{index}", condition_values, asked
+    for name, function, args in selections():
+        yield CONDITIONS.format("moves"), name, function, args
+    for name, args in needs():
+        yield CONDITIONS.format("needs"), name, condition_needs, args
+    for name, row in benchmarks():
+        yield DOCUMENTS.format("benchmark"), name, benchmark, {"row": row}

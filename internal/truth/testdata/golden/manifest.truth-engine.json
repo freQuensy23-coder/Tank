@@ -5,9 +5,17 @@
   "unicode": "15.1.0",
   "now": "2026-12-24T00:00:00Z",
   "files": {
+    "benchmark.jsonl.gz": {
+      "cases": 5,
+      "sha256": "24cd8d815971bf42ac1c9a6f65a5431c1e7743dbe81250318f0d89d5762ff881"
+    },
     "suite.jsonl.gz": {
       "cases": 149,
       "sha256": "91d5fb7a50bbe8cb32734d164fdbe7b941b283ee42de21a3c1c2ca07cf25cf2d"
+    },
+    "worlds.jsonl.gz": {
+      "cases": 39,
+      "sha256": "1b895fba180c44cf9cabe7d0d276ebd4c11f48c6ed63567f29935574171e5bfe"
     }
   }
 }

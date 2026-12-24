@@ -390,6 +390,12 @@ func (e evaluation) state() (out measured, err error) {
 	if !m.Anchored {
 		m.Relative = withoutAnchor(m.Relative)
 	}
+	spots := append(model.Ordered[model.Spot]{}, m.Spots...)
+	for i := range spots {
+		if spots[i].Key != m.Primary {
+			spots[i].Value.SizeProfile = nil
+		}
+	}
 	out.document, err = documentOf(struct {
 		Spot        model.Ordered[model.Spot] `json:"spot"`
 		Derivatives any                       `json:"derivatives"`
@@ -400,7 +406,7 @@ func (e evaluation) state() (out measured, err error) {
 		Primary     string                    `json:"primary_window"`
 		Selection
 	}{
-		m.Spots, record.Object{{Key: "windows", Value: record.Object{{Key: m.Primary, Value: struct {
+		spots, record.Object{{Key: "windows", Value: record.Object{{Key: m.Primary, Value: struct {
 			model.Derivatives
 			Features Features `json:"support_features"`
 		}{s.Derivatives, s.Features}}}}},
