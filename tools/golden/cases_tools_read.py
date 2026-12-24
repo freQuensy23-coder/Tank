@@ -1,36 +1,42 @@
 import json
 import subprocess
+import sys
+import tempfile
 import types
 from pathlib import Path
 
 import httpx
 import zstandard
 
+from tank.agents.context import ModelContext, clean_value
 from tank.event_tools import EventToolService
 from tank.settings import Settings
 from tank.storage import MemoryRepository
+from tank.util import canonical_json
 
 ROOT = Path(__file__).resolve().parents[2]
 FIRECRAWL_COMMIT = "4128e1a17b33f924a47d5cd70655152558e93ebe"
 ANSWERS = "internal/websearch/testdata/golden/answers.jsonl.gz"
 CHECKS = "internal/webpage/testdata/golden/checks.jsonl.gz"
+RESULTS = "internal/eventtools/web/testdata/golden/results.jsonl.gz"
 TEXTS = "internal/webpage/testdata/golden/texts.jsonl.gz"
 
 
-def firecrawl():
+def firecrawl(name):
     source = subprocess.run(
-        ["git", "show", FIRECRAWL_COMMIT + ":src/tank/search.py"],
+        ["git", "show", f"{FIRECRAWL_COMMIT}:src/tank/{name}.py"],
         cwd=ROOT,
         capture_output=True,
         text=True,
         check=True,
     ).stdout
-    module = types.ModuleType("tank_firecrawl_search")
-    exec(compile(source, "tank_firecrawl_search.py", "exec"), module.__dict__)
+    module = types.ModuleType("tank." + name)
+    exec(compile(source, f"firecrawl/{name}.py", "exec"), module.__dict__)
     return module
 
 
-SEARCH = firecrawl()
+SEARCH = firecrawl("search")
+WEB = firecrawl("event_tools")
 
 
 def failure(error):
@@ -258,6 +264,86 @@ def page_cases():
         yield TEXTS, name, page_text, (zstandard.ZstdDecompressor().decompressobj().decompress(packed),)
 
 
+def without_bookkeeping(value, hidden=frozenset()):
+    if isinstance(value, dict):
+        return {
+            key: without_bookkeeping(item, hidden)
+            for key, item in value.items()
+            if key not in hidden and "_prec_" not in key + "_"
+        }
+    if isinstance(value, list):
+        return [without_bookkeeping(item, hidden) for item in value]
+    return value
+
+
+async def shown(tool, service, value):
+    context = ModelContext(service.repo, service.settings, {"session_id": "SES-1"})
+    value = without_bookkeeping(value, {"extraction_status"})
+    return canonical_json(clean_value(await context.result(tool, value)))
+
+
+def web_tools(**kwargs):
+    options = Settings(config_dir=ROOT / "config", data_dir=Path(tempfile.mkdtemp()), user_agent="Tank contact")
+    return WEB.EventToolService(MemoryRepository(), options, None, None, **kwargs)
+
+
+async def fetched(url, body, media_type):
+    def respond(request):
+        return httpx.Response(200, content=body, headers={"content-type": media_type} if media_type else {})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        service = web_tools(http=http)
+        row = await service.fetch_page({"url": url}, {"session_id": "SES-1"})
+    return {"item_id": row["item_id"], "text": await shown("fetch_page", service, row)}
+
+
+class Answers:
+    def __init__(self, results, attempts):
+        self.results, self.attempts = results, attempts
+
+    async def search(self, query, on_attempt):
+        if not self.results:
+            raise SEARCH.SearchError(
+                "NO_RESULTS", "Firecrawl returned no search results", attempts=self.attempts
+            )
+        return SEARCH.SearchResponse(results=self.results, attempts=self.attempts)
+
+
+async def searched(results, attempts):
+    sys.modules["tank.search"] = SEARCH
+    service = web_tools(search=Answers(results, attempts))
+    try:
+        value = await service.web_search({"query": "q"}, {"session_id": "SES-1"})
+    finally:
+        del sys.modules["tank.search"]
+    ids = [row["item_id"] for row in value["items"]]
+    return {"item_ids": ids, "text": await shown("web_search", service, value)}
+
+
+def web_cases():
+    html = "<title>T</title><p>World \u20ac ITM-00000000000000000000000001 is live</p>".encode()
+    for name, args in {
+        "page": ("https://www.sec.gov/x?a=1", html, "text/html; charset=utf-8"),
+        "no-type": ("https://example.org/", b"plain", None),
+        "empty": ("https://example.org/", b"", "text/html"),
+        "long": ("https://example.org/long", b"word " * 9000, "text/plain"),
+        "id-in-address": ("https://example.org/web-" + "0" * 32, html, "text/html"),
+    }.items():
+        yield RESULTS, f"fetch-{name}", fetched, args
+    row = {"title": "Official \u20ac", "href": "https://example.test/official", "body": "A fact."}
+    for name, results in {
+        "one": [row],
+        "http": [{**row, "href": "http://example.test/plain"}],
+        "same-twice": [row, row],
+        "many": [{**row, "href": f"https://example.test/{n}", "title": "" if n else "x"} for n in range(10)],
+        "bare": [{"title": "", "href": "https://example.test/bare", "body": ""}],
+        "nothing": [],
+        "secret-address": [row, {**row, "href": "https://user:pw@example.test/"}],
+    }.items():
+        yield RESULTS, f"search-{name}", searched, (results, 1 + len(results) % 3)
+
+
 def cases():
+    yield from web_cases()
     yield from page_cases()
     yield from search_cases()
