@@ -18,7 +18,7 @@
 <rect x="0" y="0" width="1680" height="2191" fill="#FFFFFF"/>
 <text x="32.0" y="46.0" font-size="22" fill="#1F2933" text-anchor="start" xml:space="preserve"><tspan font-weight="700">Tank V0 — how it works: product view</tspan></text>
 <text x="32.0" y="70.0" font-size="13" fill="#52606D" text-anchor="start" xml:space="preserve">What Tank watches, what it does with each new item, and what the operator receives. Tank only reads data and never trades; every decision stays with the operator.</text>
-<text x="32.0" y="92.0" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">Source: 01 PRD v2.3 (16 Oct 2026). Formulas and thresholds behind each step are in 03 TDD; processes and integrations in 02 HLD.</text>
+<text x="32.0" y="92.0" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">Source: 01 PRD v2.3 (16 Oct 2026, amended 24 Dec 2026). Formulas and thresholds behind each step are in 03 TDD; processes and integrations in 02 HLD.</text>
 <rect x="1262.0" y="30.0" width="22.0" height="13.0" rx="3" fill="#F5F7FA" stroke="#9AA5B1" stroke-width="1.0"/>
 <text x="1292.0" y="41.0" font-size="11.5" fill="#52606D" text-anchor="start" xml:space="preserve">What Tank watches</text>
 <rect x="1262.0" y="49.0" width="22.0" height="13.0" rx="3" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
@@ -212,21 +212,6 @@
 <text x="1004.0" y="1265.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="208.0">arrives</text>
 <path d="M 865.0 1247.0 L 994.0 1247.0" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-a)" stroke-linejoin="round"/>
 <text x="929.5" y="1241.0" font-size="11" fill="#52606D" text-anchor="middle" xml:space="preserve">no</text>
-<rect x="994.0" y="1310.0" width="228.0" height="152.0" rx="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
-<circle cx="1014.0" cy="1328.0" r="11" fill="#334E68"/>
-<text x="1014.0" y="1332.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" xml:space="preserve"><tspan font-weight="700">8</tspan></text>
-<text x="1034.0" y="1332.0" font-size="13" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="178.0"><tspan font-weight="700">Record the reaction</tspan></text>
-<text x="1035.0" y="1354.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="1046.0" y="1354.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">−24 h, −4 h, −1 h and +15 m,</text>
-<text x="1046.0" y="1369.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">+1 h, +4 h, +24 h, +72 h around</text>
-<text x="1046.0" y="1384.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">the event</text>
-<text x="1035.0" y="1402.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="1046.0" y="1402.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">Price (raw and net of BTC), spot</text>
-<text x="1046.0" y="1417.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">flow, open interest in tokens,</text>
-<text x="1046.0" y="1432.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">funding, liquidations</text>
-<text x="1035.0" y="1450.5" font-size="11.5" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="1046.0" y="1450.0" font-size="11.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="166.0">Frozen once recorded</text>
-<path d="M 715.0 1296.0 L 1108.0 1296.0 L 1108.0 1310.0" fill="none" stroke="#334E68" stroke-width="1.5" marker-end="url(#ah-s)" stroke-linejoin="round"/>
 <rect x="1262.0" y="154.0" width="386.0" height="520.0" rx="8" fill="#EEF8F1" stroke="#38A169" stroke-width="1.5"/>
 <text x="1274.0" y="178.0" font-size="13.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0"><tspan font-weight="700">Telegram «Tank Alerts» — decision card</tspan></text>
 <rect x="1274.0" y="191.0" width="362.0" height="293.0" rx="6" fill="#FFFFFF" stroke="#CBD2D9" stroke-width="1.0"/>
@@ -257,7 +242,7 @@
 <text x="1286.0" y="555.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">MAJOR: full card ≤ 8 min</text>
 <text x="1275.0" y="574.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="1286.0" y="574.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">Every card version is stored with its evidence — sources, quotes,</text>
-<text x="1286.0" y="590.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">market data, every analysis step — and can be reproduced</text>
+<text x="1286.0" y="590.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">market data, grades and decisions — and never changed</text>
 <text x="1275.0" y="609.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="1286.0" y="609.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">Updates go as replies in the card's thread when an action, the</text>
 <text x="1286.0" y="625.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">grade, the stage or its verification, or a decisive condition</text>
@@ -277,7 +262,7 @@
 <text x="1286.0" y="829.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0"><tspan font-weight="700">HEARTBEAT</tspan> daily at 08:00 UTC</text>
 <text x="1275.0" y="848.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="1286.0" y="848.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0"><tspan font-weight="700">AGENT STALL</tspan> — work waits 15 min for a stalled agent</text>
-<rect x="1262.0" y="883.0" width="386.0" height="131.0" rx="8" fill="#F0F4F8" stroke="#627D98" stroke-width="1.2"/>
+<rect x="1262.0" y="883.0" width="386.0" height="112.0" rx="8" fill="#F0F4F8" stroke="#627D98" stroke-width="1.2"/>
 <text x="1274.0" y="907.0" font-size="13.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0"><tspan font-weight="700">Review (operator, 14-day shadow mode)</tspan></text>
 <text x="1275.0" y="929.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="1286.0" y="929.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">Every card with its versions, evidence, delivery status and the</text>
@@ -285,8 +270,6 @@
 <text x="1275.0" y="964.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
 <text x="1286.0" y="964.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">Labels for cards: CATCH · LATE · FALSE ALARM · NOISE; for</text>
 <text x="1286.0" y="980.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">events without a card: CORRECT SILENCE · MISS</text>
-<text x="1275.0" y="999.5" font-size="12" fill="#7B8794" text-anchor="start" xml:space="preserve">•</text>
-<text x="1286.0" y="999.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="350.0">Scout proposals: approve for testing · test more · reject</text>
 <path d="M 960.0 1000.0 L 1243.0 1000.0" fill="none" stroke="#2F855A" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="996.2" y="983.0" width="218.6" height="15.0" fill="#FFFFFF" opacity="0.92"/>
 <text x="1105.5" y="993.0" font-size="11" fill="#2F855A" text-anchor="middle" xml:space="preserve"><tspan font-weight="700">STRUCTURAL SHOCK: first card ≤ 3 min</tspan></text>
@@ -394,9 +377,10 @@
 <text x="1274.0" y="1260.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">milestone or a fired condition is added to it, even while it runs →</text>
 <text x="1274.0" y="1276.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">the steps it affects run again → a threaded update when a decision</text>
 <text x="1274.0" y="1292.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">changes</text>
-<rect x="1262.0" y="1321.0" width="386.0" height="93.0" rx="8" fill="#FFF8E6" stroke="#C99A2E" stroke-width="1.2"/>
-<text x="1274.0" y="1345.0" font-size="13.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0"><tspan font-weight="700">Scout for unknown patterns</tspan></text>
-<text x="1274.0" y="1367.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">A beneficiary layer, market behavior or discovery path outside the</text>
-<text x="1274.0" y="1383.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">known patterns → a proposal to the operator, who approves</text>
-<text x="1274.0" y="1399.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">testing</text>
+<rect x="1262.0" y="1321.0" width="386.0" height="109.0" rx="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+<text x="1274.0" y="1345.0" font-size="13.5" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0"><tspan font-weight="700">Market reaction, on request</tspan></text>
+<text x="1274.0" y="1367.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">Price (raw and net of BTC), spot flow, open interest in tokens,</text>
+<text x="1274.0" y="1383.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">funding and liquidations at −24 h, −4 h, −1 h and +15 m, +1 h,</text>
+<text x="1274.0" y="1399.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">+4 h, +24 h, +72 h around the event. Calculated from the stored</text>
+<text x="1274.0" y="1415.0" font-size="12" fill="#1F2933" text-anchor="start" xml:space="preserve" data-maxw="362.0">market data when the operator asks for it</text>
 </svg>
