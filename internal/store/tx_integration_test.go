@@ -9,47 +9,32 @@ import (
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/model"
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
 var errRollback = errors.New("rollback")
 
-func TestPort_nested_transaction_rollback_and_exact_filters(t *testing.T) {
-	s, ctx := testkit.Postgres(t), testkit.Context(t)
+func TestAFailedTransactionLeavesNothing(t *testing.T) {
+	s := testkit.Postgres(t)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		put(t, tx, model.Tokens, "a", record.Record{"token_id": "a", "symbol": "A", "null": nil})
+		exec(t, tx, addFeed, "a")
 		err := tx.InTx(ctx, func(_ context.Context, inner store.Tx) error {
-			put(t, inner, model.Tokens, "b", record.Record{"token_id": "b"})
+			exec(t, inner, addFeed, "b")
 			return errRollback
 		})
-		if !errors.Is(err, errRollback) {
-			t.Errorf("nested error %v", err)
+		if !errors.Is(err, errRollback) || feeds(t, tx) != "a" {
+			t.Errorf("nested error %v, feeds %s", err, feeds(t, tx))
 		}
-		get(t, tx, model.Tokens, "a")
-		absent(t, tx, model.Tokens, "b")
 		return nil
 	})
-	for _, check := range []struct {
-		filter store.Filter
-		want   int
-	}{{store.Filter{"null": nil}, 1}, {store.Filter{"missing": nil}, 0}, {store.Filter{"symbol": "A"}, 1}, {nil, 1}} {
-		found, err := s.List(ctx, model.Tokens, check.filter, 1000)
-		must(t, err)
-		if len(found) != check.want {
-			t.Errorf("%v found %d", check.filter, len(found))
-		}
-	}
-	err := s.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		must(t, tx.Delete(ctx, model.Tokens, "a"))
+	err := s.InTx(testkit.Context(t), func(_ context.Context, tx store.Tx) error {
+		exec(t, tx, addFeed, "c")
 		return errRollback
 	})
-	if !errors.Is(err, errRollback) {
-		t.Fatal(err)
+	if !errors.Is(err, errRollback) || feeds(t, s) != "a" {
+		t.Fatalf("error %v, feeds %s", err, feeds(t, s))
 	}
-	get(t, s, model.Tokens, "a")
 }
 
 func TestAfterCommitRunsOnceTheOuterTransactionIsCommitted(t *testing.T) {
@@ -58,21 +43,20 @@ func TestAfterCommitRunsOnceTheOuterTransactionIsCommitted(t *testing.T) {
 	note := func(name string) func(context.Context) {
 		return func(ctx context.Context) {
 			idle(t, s)
-			_, found, err := s.Find(ctx, model.Tokens, "a")
-			must(t, err)
-			if !found {
-				t.Errorf("%s ran before the commit was visible", name)
+			names, err := store.Collect[string](ctx, s, "SELECT source_id FROM tank.feeds", nil)
+			if err != nil || len(names) != 1 {
+				t.Errorf("%s ran before the commit was visible: %v %v", name, names, err)
 			}
 			order = append(order, name)
 		}
 	}
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		put(t, tx, model.Tokens, "a", record.Record{"token_id": "a"})
+		exec(t, tx, addFeed, "a")
 		tx.AfterCommit(note("first"))
 		must(t, tx.InTx(ctx, func(ctx context.Context, inner store.Tx) error {
 			inner.AfterCommit(note("second"))
-			return inner.WithLock(ctx, "k", func(_ context.Context, locked store.Tx) error {
-				locked.AfterCommit(note("third"))
+			return inner.InTx(ctx, func(_ context.Context, deeper store.Tx) error {
+				deeper.AfterCommit(note("third"))
 				return nil
 			})
 		}))
@@ -114,20 +98,13 @@ func TestStoreRefusesItsOwnTransactionContext(t *testing.T) {
 	first, second := testkit.Postgres(t), testkit.Postgres(t)
 	inTx(t, first, func(ctx context.Context, tx store.Tx) error {
 		calls := map[string]func(ctx context.Context) error{
-			"find": func(ctx context.Context) error { _, _, err := first.Find(ctx, model.Tokens, "a"); return err },
-			"list": func(ctx context.Context) error { _, err := first.List(ctx, model.Tokens, nil, 1); return err },
-			"all":  func(ctx context.Context) error { _, err := gather(first.All(ctx, model.Tokens, nil, 1)); return err },
-			"exec": func(ctx context.Context) error { _, err := first.Exec(ctx, "SELECT 1"); return err },
+			"query": func(ctx context.Context) error { _, err := first.Query(ctx, "SELECT 1"); return err },
+			"exec":  func(ctx context.Context) error { _, err := first.Exec(ctx, "SELECT 1"); return err },
 			"tx": func(ctx context.Context) error {
 				return first.InTx(ctx, func(context.Context, store.Tx) error { return nil })
 			},
-			"lock": func(ctx context.Context) error {
-				return first.WithLock(ctx, "k", func(context.Context, store.Tx) error { return nil })
-			},
-			"put": func(ctx context.Context) error {
-				_, err := first.Put(ctx, model.Tokens, "a", record.Record{})
-				return err
-			},
+			"session lock": func(ctx context.Context) error { _, _, err := first.AcquireSessionLock(ctx, "k"); return err },
+			"version":      first.CheckVersion,
 			"other": func(ctx context.Context) error {
 				return second.InTx(ctx, func(ctx context.Context, _ store.Tx) error { _, err := first.Exec(ctx, "SELECT 1"); return err })
 			},
@@ -137,18 +114,12 @@ func TestStoreRefusesItsOwnTransactionContext(t *testing.T) {
 				t.Errorf("%s: %v", name, err)
 			}
 		}
-		if err := first.Migrate(ctx); !errors.Is(err, store.ErrStoreInTx) {
-			t.Errorf("migrate: %v", err)
-		} else {
-			refused(t, err, fault.RuntimeError, "Migrations require their own connection outside an application transaction")
+		exec(t, tx, addFeed, "a")
+		seen, err := store.Collect[string](store.Detached(ctx), first, "SELECT source_id FROM tank.feeds", nil)
+		if err != nil || len(seen) != 0 {
+			t.Errorf("detached read %v %v", seen, err)
 		}
-		put(t, tx, model.Tokens, "a", record.Record{"token_id": "a"})
-		_, found, err := first.Find(store.Detached(ctx), model.Tokens, "a")
-		if err != nil || found {
-			t.Errorf("detached read found=%v err=%v", found, err)
-		}
-		_, _, err = second.Find(ctx, model.Tokens, "a")
-		return err
+		return second.CheckVersion(ctx)
 	})
 }
 
@@ -161,52 +132,35 @@ func TestPanicRollsBackAndReleasesTheConnection(t *testing.T) {
 			}
 		}()
 		_ = s.InTx(testkit.Context(t), func(_ context.Context, tx store.Tx) error {
-			put(t, tx, model.Tokens, "a", record.Record{"token_id": "a"})
+			exec(t, tx, addFeed, "a")
 			panic("boom")
 		})
 	}()
-	absent(t, s, model.Tokens, "a")
-	idle(t, s)
-}
-
-func TestPort_pg_early_iterator_exit_releases_transaction(t *testing.T) {
-	s := probe(t, 1)
-	for doc, err := range s.All(testkit.Context(t), model.Tokens, nil, 1) {
-		must(t, err)
-		if doc["token_id"] != "one" {
-			t.Fatal(doc)
-		}
-		break
+	if got := feeds(t, s); got != "" {
+		t.Fatal(got)
 	}
 	idle(t, s)
-	get(t, s, model.Tokens, "two")
 }
 
 func TestPort_pg_child_task_uses_own_connection_and_savepoints(t *testing.T) {
 	s := probe(t, 4)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		exec(t, tx, "INSERT INTO reg.tokens VALUES ('parent-uncommitted','{}')")
+		exec(t, tx, addFeed, "parent")
 		child := store.Detached(ctx)
-		_, found, err := s.Find(child, model.Tokens, "parent-uncommitted")
-		if err != nil || found {
-			t.Errorf("found=%v err=%v", found, err)
-		}
-		must(t, s.InTx(child, func(ctx context.Context, own store.Tx) error {
+		return s.InTx(child, func(ctx context.Context, own store.Tx) error {
 			if own.Pgx().Conn() == tx.Pgx().Conn() {
 				t.Error("the child shares the connection of its parent")
 			}
-			_, err := own.Exec(ctx, "INSERT INTO reg.tokens VALUES ('child-committed','{}')")
+			if got := feeds(t, own); got != "one" {
+				t.Errorf("the child sees %s", got)
+			}
+			_, err := own.Exec(ctx, addFeed, "child")
 			return err
-		}))
-		_ = tx.InTx(ctx, func(ctx context.Context, inner store.Tx) error {
-			_, err := inner.Exec(ctx, "INSERT INTO reg.tokens VALUES ('savepoint-rollback','{}')")
-			must(t, err)
-			return errRollback
 		})
-		absent(t, tx, model.Tokens, "savepoint-rollback")
-		return nil
 	})
-	same(t, get(t, s, model.Tokens, "child-committed"), record.Record{})
+	if got := feeds(t, s); got != "child,one,parent" {
+		t.Fatal(got)
+	}
 }
 
 func TestFailedStatementInASavepointLeavesTheParentUsable(t *testing.T) {
@@ -217,10 +171,12 @@ func TestFailedStatementInASavepointLeavesTheParentUsable(t *testing.T) {
 			return err
 		})
 		refused(t, err, "DataError", "division by zero")
-		put(t, tx, model.Tokens, "a", record.Record{"token_id": "a"})
+		exec(t, tx, addFeed, "a")
 		return nil
 	})
-	get(t, s, model.Tokens, "a")
+	if got := feeds(t, s); got != "a" {
+		t.Fatal(got)
+	}
 }
 
 func TestPort_pg_cancel_active_query_keeps_connection_usable(t *testing.T) {
@@ -244,7 +200,7 @@ func TestPort_pg_cancel_active_query_keeps_connection_usable(t *testing.T) {
 		t.Fatal(err)
 	}
 	idle(t, s)
-	if after := one[int32](t, s, "SELECT pg_backend_pid()"); uint32(after) != pid {
+	if after := one[int32](t, s, "SELECT pg_backend_pid()", nil); uint32(after) != pid {
 		t.Fatal("the cancelled query cost the connection")
 	}
 }
@@ -261,7 +217,9 @@ func TestPort_pg_cancel_during_enter_rolls_back_without_running_body(t *testing.
 		t.Fatal(err)
 	}
 	idle(t, s)
-	get(t, s, model.Tokens, "one")
+	if got := feeds(t, s); got != "one" {
+		t.Fatal(got)
+	}
 }
 
 func TestPort_pg_repeated_cancel_during_transaction_exit(t *testing.T) {
@@ -269,7 +227,7 @@ func TestPort_pg_repeated_cancel_during_transaction_exit(t *testing.T) {
 	ctx, cancel := context.WithCancel(testkit.Context(t))
 	defer cancel()
 	err := s.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-		_, err := tx.Exec(ctx, "INSERT INTO reg.tokens VALUES ('cancelled','{}')")
+		_, err := tx.Exec(ctx, addFeed, "cancelled")
 		must(t, err)
 		cancel()
 		return ctx.Err()
@@ -278,14 +236,16 @@ func TestPort_pg_repeated_cancel_during_transaction_exit(t *testing.T) {
 		t.Fatal(err)
 	}
 	idle(t, s)
-	absent(t, s, model.Tokens, "cancelled")
+	if got := feeds(t, s); got != "one" {
+		t.Fatal(got)
+	}
 }
 
 func TestClosedStoreRefusesWork(t *testing.T) {
 	s := testkit.Postgres(t)
 	s.Close()
 	s.Close()
-	_, err := s.List(testkit.Context(t), model.Tokens, nil, 1)
+	_, err := s.Exec(testkit.Context(t), "SELECT 1")
 	refused(t, err, fault.RuntimeError, "Repository.open() must be called first")
 	if _, _, err := s.AcquireSessionLock(testkit.Context(t), "k"); !errors.Is(err, store.ErrNotOpen) {
 		t.Fatal(err)

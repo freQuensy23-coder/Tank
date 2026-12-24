@@ -15,6 +15,9 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
 func TestPort_external_schema_clones_isolate_writes(t *testing.T) {
@@ -30,12 +33,8 @@ func TestPort_external_schema_clones_isolate_writes(t *testing.T) {
 	if !absent {
 		t.Fatal("a write in one database is visible in the other")
 	}
-	var versions []string
-	if err := second.Pool().QueryRow(ctx, "SELECT array_agg(version ORDER BY version) FROM ops.schema_migrations").Scan(&versions); err != nil {
+	if err := second.CheckVersion(ctx); err != nil {
 		t.Fatal(err)
-	}
-	if len(versions) < 16 || versions[0] != "001_schema.sql" || !slices.Contains(versions, "015_agent_history.sql") {
-		t.Fatalf("migrations %v", versions)
 	}
 }
 
@@ -47,11 +46,11 @@ func TestEmptyDatabaseHasNoSchema(t *testing.T) {
 	}
 	defer closeAdmin(conn)
 	var absent bool
-	if err := conn.QueryRow(ctx, "SELECT to_regnamespace('ops') IS NULL").Scan(&absent); err != nil {
+	if err := conn.QueryRow(ctx, "SELECT to_regnamespace('tank') IS NULL").Scan(&absent); err != nil {
 		t.Fatal(err)
 	}
 	if !absent {
-		t.Fatal("the empty database has the schema ops")
+		t.Fatal("the empty database has the schema tank")
 	}
 }
 
@@ -98,27 +97,56 @@ func TestDatabasesCanBeCreatedConcurrently(t *testing.T) {
 	}
 }
 
-func TestAgentRoleReadsAndCannotWrite(t *testing.T) {
+func TestTheServiceUsesTheRoleOfProduction(t *testing.T) {
+	ctx, s := Context(t), Postgres(t)
+	role, _, err := store.One[string](ctx, s, "SELECT current_user::text", nil)
+	if err != nil || role != serviceRole {
+		t.Fatalf("%s %v", role, err)
+	}
+	for _, statement := range []string{
+		"DELETE FROM tank.items",
+		"ALTER TABLE tank.items ADD COLUMN extra text",
+		"INSERT INTO tank.schema_migrations (version) VALUES ('x')",
+	} {
+		if _, err := s.Exec(ctx, statement); fault.KindOf(err) != "InsufficientPrivilege" {
+			t.Errorf("%s: %v", statement, err)
+		}
+	}
+	var owners []string
+	if err := Admin(t, s).QueryRow(ctx, "SELECT array_agg(DISTINCT tableowner::text) FROM pg_tables WHERE schemaname='tank'").Scan(&owners); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(owners, []string{ownerRole}) {
+		t.Fatalf("owners %v", owners)
+	}
+}
+
+func TestAgentRolesReadAndCannotWrite(t *testing.T) {
 	ctx := Context(t)
-	owner := Postgres(t)
-	agent, err := pgx.Connect(ctx, AgentRoleURL(t, owner))
-	if err != nil {
-		t.Fatal(err)
+	service := Postgres(t)
+	for role, target := range map[string]string{
+		agentRole: AgentRoleURL(t, service), replayAgentRole: ReplayAgentRoleURL(t, service),
+	} {
+		agent, err := pgx.Connect(ctx, target)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer closeAdmin(agent)
+		var user, database string
+		var events int
+		if err := agent.QueryRow(ctx, "SELECT current_user, current_database(), (SELECT count(*) FROM tank.events)").Scan(&user, &database, &events); err != nil {
+			t.Fatal(err)
+		}
+		if user != role || database != databaseOf(service) {
+			t.Fatalf("connected as %s to %s", user, database)
+		}
+		checkRefusal(ctx, t, agent, "DELETE FROM tank.events", "25006")
+		if _, err := agent.Exec(ctx, "SET default_transaction_read_only = off"); err != nil {
+			t.Fatal(err)
+		}
+		checkRefusal(ctx, t, agent, "DELETE FROM tank.events", "42501")
+		checkRefusal(ctx, t, agent, "SELECT * FROM tank.feeds", "42501")
 	}
-	defer closeAdmin(agent)
-	var user, database string
-	var events int
-	if err := agent.QueryRow(ctx, "SELECT current_user, current_database(), (SELECT count(*) FROM evt.events)").Scan(&user, &database, &events); err != nil {
-		t.Fatal(err)
-	}
-	if user != agentRole || database != owner.Pool().Config().ConnConfig.Database {
-		t.Fatalf("connected as %s to %s", user, database)
-	}
-	checkRefusal(ctx, t, agent, "DELETE FROM ops.jobs", "25006")
-	if _, err := agent.Exec(ctx, "SET default_transaction_read_only = off"); err != nil {
-		t.Fatal(err)
-	}
-	checkRefusal(ctx, t, agent, "DELETE FROM ops.jobs", "42501")
 }
 
 func checkRefusal(ctx context.Context, t *testing.T, conn *pgx.Conn, statement, code string) {
@@ -133,6 +161,10 @@ func checkRefusal(ctx context.Context, t *testing.T, conn *pgx.Conn, statement, 
 func TestClickHouseDatabaseIsOwnAndWritable(t *testing.T) {
 	ctx := Context(t)
 	first, second := ClickHouse(t), ClickHouse(t)
+	found, err := first.Rows(ctx, "SELECT count() AS n FROM system.tables WHERE database = {name:String}", clickhouse.Params{"name": first.Database()})
+	if err != nil || record.PyStr(found[0]["n"]) != "6" {
+		t.Fatalf("market tables %v %v", found, err)
+	}
 	if first.Database() == second.Database() || !strings.HasPrefix(first.Database(), "mkt_test_") {
 		t.Fatalf("databases %s and %s", first.Database(), second.Database())
 	}
@@ -169,8 +201,5 @@ func TestEnvIsConnected(t *testing.T) {
 	}
 	if !env.Clock.Now().Equal(Now()) {
 		t.Fatalf("clock %s", env.Clock.Now())
-	}
-	if _, ok, err := env.Queue.Claim(Context(t)); err != nil || ok {
-		t.Fatalf("claim from an empty queue: %v, %v", ok, err)
 	}
 }

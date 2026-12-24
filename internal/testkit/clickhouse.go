@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
+	"github.com/freQuensy23-coder/Tank/internal/marketdb"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
@@ -43,7 +44,7 @@ func ClickHouse(t testing.TB) *clickhouse.Client {
 			t.Errorf("drop the ClickHouse test database %s: %v", client.Database(), err)
 		}
 	})
-	if err := client.Exec(ctx, "CREATE DATABASE mkt", nil); err != nil {
+	if err := marketdb.Create(ctx, client, client.Database()); err != nil {
 		t.Fatalf("create the ClickHouse test database %s: %v", client.Database(), err)
 	}
 	return client

@@ -20,7 +20,10 @@ import (
 const (
 	postgresVariable = "TANK_TEST_DATABASE_URL"
 	testPrefix       = "tank_test"
+	ownerRole        = "tank_owner"
+	serviceRole      = "tank"
 	agentRole        = "tank_agent"
+	replayAgentRole  = "tank_replay_agent"
 )
 
 func Postgres(t testing.TB) *store.Store {
@@ -30,35 +33,50 @@ func Postgres(t testing.TB) *store.Store {
 
 func PostgresURL(t testing.TB) string {
 	t.Helper()
-	return newDatabase(t, cloneTemplate)
+	return roleURL(t, newDatabase(t, true), serviceRole)
 }
 
 func EmptyPostgresURL(t testing.TB) string {
 	t.Helper()
-	return newDatabase(t, func(ctx context.Context, admin *pgx.Conn, _, name string) error {
-		_, err := admin.Exec(ctx, "CREATE DATABASE "+quoted(name))
-		return err
-	})
+	return serverURL(t, newDatabase(t, false), "", "")
+}
+
+func AdminURL(t testing.TB, s *store.Store) string {
+	t.Helper()
+	return serverURL(t, databaseOf(s), "", "")
+}
+
+func Admin(t testing.TB, s *store.Store) *pgx.Conn {
+	t.Helper()
+	admin := connectAdmin(Context(t), t, AdminURL(t, s))
+	t.Cleanup(func() { closeAdmin(admin) })
+	return admin
 }
 
 func AgentRoleURL(t testing.TB, s *store.Store) string {
 	t.Helper()
-	raw := adminURL(t)
-	ctx := Context(t)
-	admin := connectAdmin(ctx, t, raw)
-	defer closeAdmin(admin)
-	password := agentPassword(admin.Config().Password)
-	err := underLock(ctx, admin, func() error {
-		if err := ensureAgentRole(ctx, admin); err != nil {
-			return err
-		}
-		_, err := admin.Exec(ctx, "ALTER ROLE "+agentRole+" PASSWORD '"+password+"'")
-		return err
-	})
+	return roleURL(t, databaseOf(s), agentRole)
+}
+
+func ReplayAgentRoleURL(t testing.TB, s *store.Store) string {
+	t.Helper()
+	return roleURL(t, databaseOf(s), replayAgentRole)
+}
+
+func databaseOf(s *store.Store) string { return s.Pool().Config().ConnConfig.Database }
+
+func roleURL(t testing.TB, database, role string) string {
+	t.Helper()
+	admin, err := pgx.ParseConfig(adminURL(t))
 	if err != nil {
-		t.Fatalf("prepare the role %s: %v", agentRole, err)
+		t.Fatal(err)
 	}
-	target, err := databaseURL(raw, s.Pool().Config().ConnConfig.Database, agentRole, password)
+	return serverURL(t, database, role, rolePassword(role, admin.Password))
+}
+
+func serverURL(t testing.TB, database, user, password string) string {
+	t.Helper()
+	target, err := databaseURL(adminURL(t), database, user, password)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,22 +99,18 @@ func openStore(t testing.TB, databaseURL string) *store.Store {
 	return opened
 }
 
-func newDatabase(t testing.TB, create func(ctx context.Context, admin *pgx.Conn, raw, name string) error) string {
+func newDatabase(t testing.TB, loaded bool) string {
 	t.Helper()
 	raw := adminURL(t)
 	name := testPrefix + "_" + uniqueHex()
-	target, err := databaseURL(raw, name, "", "")
-	if err != nil {
-		t.Fatal(err)
-	}
 	ctx := Context(t)
 	admin := connectAdmin(ctx, t, raw)
 	defer closeAdmin(admin)
 	t.Cleanup(func() { dropDatabase(t, raw, name) })
-	if err := create(ctx, admin, raw, name); err != nil {
+	if err := createDatabase(ctx, admin, raw, name, loaded); err != nil {
 		t.Fatalf("create the test database %s: %v", name, err)
 	}
-	return target
+	return name
 }
 
 func dropDatabase(t testing.TB, raw, name string) {
@@ -182,8 +196,8 @@ func quoted(name string) string {
 	return pgx.Identifier{name}.Sanitize()
 }
 
-func agentPassword(adminPassword string) string {
-	sum := sha256.Sum256([]byte(agentRole + "\x00" + adminPassword))
+func rolePassword(role, adminPassword string) string {
+	sum := sha256.Sum256([]byte(role + "\x00" + adminPassword))
 	return hex.EncodeToString(sum[:])
 }
 

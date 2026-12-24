@@ -1,1 +1,2 @@
 internal/store/migrations/*.sql -text
+internal/marketdb/*.sql -text

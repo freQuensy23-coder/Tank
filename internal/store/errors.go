@@ -9,34 +9,19 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/model"
 )
 
 const (
 	programmingError fault.Kind = "ProgrammingError"
 	databaseError    fault.Kind = "DatabaseError"
 
-	codeQueryCanceled    = "57014"
-	codeLockNotAvailable = "55P03"
+	codeQueryCanceled = "57014"
 )
 
 var (
-	ErrNotFound    = fault.Wrap(fault.KeyError, nil, "Record not found")
-	ErrNotOpen     = fault.Runtime("Repository.open() must be called first")
-	ErrLockTimeout = fault.Timeout("Advisory lock was not acquired in time")
-	ErrStoreInTx   = fault.Runtime("Store method called inside its own transaction; use the transaction")
+	ErrNotOpen   = fault.Runtime("Repository.open() must be called first")
+	ErrStoreInTx = fault.Runtime("Store method called inside its own transaction; use the transaction")
 )
-
-type ImmutableRecordError struct {
-	Collection model.Collection
-	Key        string
-}
-
-func (e *ImmutableRecordError) Error() string {
-	return fmt.Sprintf("Immutable record: %s/%s", e.Collection, e.Key)
-}
-
-func (e *ImmutableRecordError) ErrorKind() string { return "ImmutableRecordError" }
 
 var stateKinds = map[string]fault.Kind{
 	"22001": "StringDataRightTruncation",
@@ -96,11 +81,6 @@ func stateKind(code string) fault.Kind {
 		}
 	}
 	return databaseError
-}
-
-func hasState(err error, code string) bool {
-	var state *pgconn.PgError
-	return errors.As(err, &state) && state.Code == code
 }
 
 func Classify(ctx context.Context, err error) error { return translate(ctx, err) }

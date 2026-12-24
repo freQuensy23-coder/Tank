@@ -30,6 +30,23 @@ type Config struct {
 	Log     *slog.Logger
 }
 
+type Querier interface {
+	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)
+	Exec(ctx context.Context, sql string, args ...any) (int64, error)
+}
+
+type Tx interface {
+	Querier
+	InTx(ctx context.Context, fn func(ctx context.Context, tx Tx) error) error
+	AfterCommit(fn func(ctx context.Context))
+	Pgx() pgx.Tx
+}
+
+var (
+	_ Querier = (*Store)(nil)
+	_ Tx      = (*level)(nil)
+)
+
 type Store struct {
 	pool   *pgxpool.Pool
 	clock  clock.Clock
@@ -51,6 +68,10 @@ func Open(ctx context.Context, cfg Config) (*Store, error) {
 	}
 	parsed.MaxConnIdleTime = maxIdleTime
 	parsed.MaxConnLifetime = maxLifetime
+	parsed.AfterConnect = func(_ context.Context, conn *pgx.Conn) error {
+		registerTypes(conn.TypeMap())
+		return nil
+	}
 	parsed.ConnConfig.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
 		return &pgconn.CancelRequestContextWatcherHandler{Conn: conn, DeadlineDelay: criticalTimeout}
 	}
@@ -108,32 +129,6 @@ func (s *Store) Exec(ctx context.Context, sql string, args ...any) (int64, error
 	}
 	tag, err := s.pool.Exec(ctx, sql, args...)
 	return tag.RowsAffected(), translate(ctx, err)
-}
-
-const tankColumnsSQL = `SELECT n.nspname || '.' || c.relname, array_agg(a.attname::text ORDER BY a.attnum)
-FROM pg_catalog.pg_class c
-JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-JOIN pg_catalog.pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
-WHERE c.relkind IN ('r', 'p') AND n.nspname = ANY($1)
-GROUP BY 1`
-
-func (s *Store) TableColumns(ctx context.Context) (map[string][]string, error) {
-	schemas := []string{"reg", "ingest", "evt", "mkt", "ana", "out", "ops", "scout", "qa"}
-	found, err := s.Query(ctx, tankColumnsSQL, schemas)
-	if err != nil {
-		return nil, err
-	}
-	result := map[string][]string{}
-	var table string
-	var columns []string
-	_, err = pgx.ForEachRow(found, []any{&table, &columns}, func() error {
-		result[table] = append([]string(nil), columns...)
-		return nil
-	})
-	if err != nil {
-		return nil, translate(ctx, err)
-	}
-	return result, nil
 }
 
 type rows struct {

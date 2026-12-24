@@ -6,68 +6,9 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
-
-type Role string
-
-const (
-	Analyst Role = "analyst"
-	Scout   Role = "scout"
-	System  Role = "system"
-)
-
-type ToolCall struct {
-	Tool          string
-	SessionID     string
-	EventID       string
-	ItemID        string
-	ProposalID    string
-	CallID        string
-	Role          Role
-	TriggerKind   string
-	TriggerItemID string
-	CalledAt      time.Time
-	Provenance    record.Record
-	Prepared      any
-}
-
-type ToolMode int
-
-const (
-	ToolRead ToolMode = iota
-	ToolWrite
-	ToolSlow
-)
-
-type ToolHandler func(ctx context.Context, db store.DB, call ToolCall, args record.Record) (any, error)
-
-type ToolPreparer func(ctx context.Context, call ToolCall, args record.Record) (any, error)
-
-type LockPlanner func(ctx context.Context, call ToolCall, args record.Record) ([]string, error)
-
-type Tool struct {
-	Name        string
-	Mode        ToolMode
-	SessionLock bool
-	EventLock   bool
-	FitResult   bool
-	ExtraLocks  LockPlanner
-	Prepare     ToolPreparer
-	Handler     ToolHandler
-}
-
-type ToolSet interface {
-	Tools() []Tool
-}
-
-type ToolDispatcher interface {
-	Mode(tool string) (ToolMode, bool)
-	SessionLocked(tool string) bool
-	Prepare(ctx context.Context, call ToolCall, args record.Record) (any, error)
-	Dispatch(ctx context.Context, db store.DB, call ToolCall, args record.Record) (any, error)
-}
 
 type ToolSchema struct {
 	Name        string
@@ -75,12 +16,63 @@ type ToolSchema struct {
 	Parameters  json.RawMessage
 }
 
+type ToolCall struct {
+	Tool, SessionID, EventID, ItemID, CallID string
+	Trigger                                  InputKind
+	CalledAt                                 time.Time
+	Raw                                      json.RawMessage
+}
+
+type LockMode int
+
+const (
+	NoLock LockMode = iota
+	LockSession
+	LockEvent
+	LockPair
+)
+
+type Tool struct {
+	Name    string
+	Lock    LockMode
+	Fit     bool
+	Prepare func(ctx context.Context, call ToolCall, args record.Record) (any, error)
+	Handle  func(ctx context.Context, tx store.Tx, call ToolCall, args record.Record, prepared any) (any, error)
+}
+
+type ToolSet interface {
+	Tools() []Tool
+}
+
+type Refusal struct {
+	Reason string
+}
+
+func (r *Refusal) Error() string     { return r.Reason }
+func (r *Refusal) ErrorKind() string { return "Refusal" }
+
+type ImageRef = rows.ImageRef
+
+type ToolResult struct {
+	Status rows.ToolStatus
+	Text   string
+	Reason string
+	Images []ImageRef
+}
+
+type ResultWriter func(ctx context.Context, tx store.Tx, r ToolResult) error
+
+type ToolDispatcher interface {
+	Has(tool string) bool
+	Dispatch(ctx context.Context, call ToolCall, write ResultWriter) (ToolResult, error)
+}
+
 type ToolContract interface {
-	Schemas(role Role) ([]ToolSchema, error)
-	Arguments(ctx context.Context, db store.DB, session record.Record, call ToolCall, raw json.RawMessage) (record.Record, error)
-	Result(ctx context.Context, db store.DB, session record.Record, tool string, result any) (any, error)
-	Project(ctx context.Context, db store.DB, session record.Record, value any) (any, error)
-	Skeleton(role Role, tool string, fixed record.Record) (any, error)
+	Schemas() ([]ToolSchema, error)
+	Arguments(ctx context.Context, q store.Querier, call ToolCall) (record.Record, error)
+	Result(tool string, value any) (string, error)
+	Project(value any) any
+	Skeleton(tool string, fixed record.Record) (any, error)
 }
 
 type Identity interface {
@@ -91,16 +83,14 @@ type Identity interface {
 	RegistryKeyFor(kind, value string) (string, bool)
 }
 
-type CapturedResult struct {
-	Status  string
-	Result  any
-	IsError bool
-}
-
-type ReferenceClock interface {
-	KnownAt(item record.Record) (timeprec.Timestamp, error)
-	Provenance(item record.Record) (record.Record, error)
-	ItemIDs() []string
+type TokenSheets interface {
+	Current(ctx context.Context, q store.Querier, tokenID string) (*rows.Sheet, error)
+	Revisions(ctx context.Context, q store.Querier) (map[string]int32, error)
+	Files(ctx context.Context, q store.Querier, revisions map[string]int32) (map[string]string, error)
+	Import(ctx context.Context, tokenID, markdown string, now time.Time) (*rows.Sheet, error)
+	Propose(ctx context.Context, tx store.Tx, call ToolCall, args record.Record) (record.Record, error)
+	Decide(ctx context.Context, sheetID int64, chatID, messageID, userID int64) (text string, applied bool, err error)
+	DiffPNG(ctx context.Context, tokenID, before, after string) ([]byte, error)
 }
 
 type SearchAttempt struct {
@@ -112,48 +102,33 @@ type SearchAttempt struct {
 }
 
 type SearchResult struct {
-	Title       string
-	URL         string
-	Description string
+	Title, URL, Description string
 }
 
 type SearchError struct {
-	Code      string
-	Category  string
-	Text      string
-	Attempts  int
-	CanRetry  bool
-	NotBefore time.Duration
+	Code, Category, Text string
+	Attempts             int
+	CanRetry             bool
+	NotBefore            time.Duration
 }
 
 func (e *SearchError) Error() string     { return e.Text }
 func (e *SearchError) ErrorKind() string { return "SearchError" }
 
 type Searcher interface {
-	Search(ctx context.Context, query string, onAttempt func(ctx context.Context, a SearchAttempt) error) ([]SearchResult, error)
+	Search(ctx context.Context, query string, onAttempt func(ctx context.Context, a SearchAttempt)) ([]SearchResult, error)
 }
 
 type Page struct {
-	URL         string
-	FinalURL    string
-	Status      int
-	ContentType string
-	Body        []byte
-	Text        string
-	Title       string
-	FetchedAt   time.Time
-	Truncated   bool
+	URL, FinalURL string
+	Status        int
+	ContentType   string
+	Body          []byte
+	Text, Title   string
+	FetchedAt     time.Time
+	Truncated     bool
 }
 
 type PageFetcher interface {
 	Fetch(ctx context.Context, url string, limit time.Duration) (Page, error)
-}
-
-type TokenContexts interface {
-	Read(ctx context.Context, db store.DB, tokenID string) (record.Record, error)
-	Snapshot(ctx context.Context, db store.DB) (map[string]string, error)
-	Import(ctx context.Context, tokenID, markdown string) (record.Record, error)
-	Propose(ctx context.Context, db store.DB, call ToolCall, args record.Record) (record.Record, error)
-	Decide(ctx context.Context, proposalID, action, chatID, messageID, userID string) (record.Record, error)
-	DiffPNG(ctx context.Context, tokenID, before, after string) ([]byte, error)
 }

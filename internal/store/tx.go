@@ -45,8 +45,6 @@ type level struct {
 	hooks []func(ctx context.Context)
 }
 
-type body func(ctx context.Context, tx Tx) error
-
 type beginner interface {
 	Begin(ctx context.Context) (pgx.Tx, error)
 }
@@ -90,46 +88,32 @@ func (l *level) rollback(ctx context.Context) {
 	}
 }
 
-func (s *Store) transact(ctx context.Context, admit func(ctx context.Context, tx pgx.Tx) (bool, error), fn body) (bool, error) {
+func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context, tx Tx) error) error {
 	if err := s.ready(ctx); err != nil {
-		return false, err
+		return err
 	}
-	hooks, admitted, err := s.attempt(ctx, admit, fn)
+	hooks, err := s.attempt(ctx, fn)
 	if err != nil {
-		return admitted, err
+		return err
 	}
 	for _, hook := range hooks {
 		hook(Detached(context.WithoutCancel(ctx)))
 	}
-	return admitted, nil
+	return nil
 }
 
-func (s *Store) attempt(ctx context.Context, admit func(ctx context.Context, tx pgx.Tx) (bool, error), fn body) ([]func(context.Context), bool, error) {
+func (s *Store) attempt(ctx context.Context, fn func(ctx context.Context, tx Tx) error) ([]func(context.Context), error) {
 	conn, err := s.pool.Acquire(ctx)
 	if err != nil {
-		return nil, false, translate(ctx, err)
+		return nil, translate(ctx, err)
 	}
 	defer conn.Release()
 	root, err := s.begin(ctx, conn)
 	if err != nil {
-		return nil, false, err
+		return nil, err
 	}
-	admitted := true
-	err = root.settle(ctx, func() error {
-		if admit != nil {
-			var err error
-			if admitted, err = admit(ctx, root.tx); err != nil || !admitted {
-				return translate(ctx, err)
-			}
-		}
-		return fn(marked(ctx, s), root)
-	})
-	return root.hooks, admitted, err
-}
-
-func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context, tx Tx) error) error {
-	_, err := s.transact(ctx, nil, fn)
-	return err
+	err = root.settle(ctx, func() error { return fn(marked(ctx, s), root) })
+	return root.hooks, err
 }
 
 func (l *level) InTx(ctx context.Context, fn func(ctx context.Context, tx Tx) error) error {

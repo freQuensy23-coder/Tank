@@ -1,0 +1,13 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "locks.jsonl.gz": {
+      "cases": 7,
+      "sha256": "f52976a0eca7687b7839dcdae82bb9474f04399e03f37b41d65e279fa609fd43"
+    }
+  }
+}

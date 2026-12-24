@@ -1,10 +1,7 @@
-"""Vectors of the foundation packages clickhouse, condexpr, eventtime, httpx, ratebudget and rawfiles."""
+"""Vectors of the foundation packages clickhouse, condexpr, eventtime and httpx."""
 
 import re
-import tempfile
-from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
@@ -15,21 +12,17 @@ from tank.event_tools import (
     CATEGORICAL_WATCH_METRICS,
     EventToolService,
     known_at,
-    write_evidence_bundle,
 )
 from tank.market.capture import event_anchor, t0_pending
 from tank.scheduler import Scheduler, compare
 from tank.sources import parsers
 from tank.sources.capture_fetch import is_exchange_url
-from tank.sources.raw_store import raw_item_path
 from tank.util import iso, parse_time
 
 CONDEXPR = "internal/condexpr/testdata/golden/condexpr.jsonl.gz"
 EVENTTIME = "internal/eventtime/testdata/golden/eventtime.jsonl.gz"
 CLICKHOUSE = "internal/clickhouse/testdata/golden/clickhouse.jsonl.gz"
 HTTPX = "internal/httpx/testdata/golden/httpx.jsonl.gz"
-RATEBUDGET = "internal/ratebudget/testdata/golden/ratebudget.jsonl.gz"
-RAWFILES = "internal/rawfiles/testdata/golden/rawfiles.jsonl.gz"
 
 T0 = "2026-10-30T06:00:00Z"
 T1 = "2026-10-27T13:00:00Z"
@@ -101,21 +94,6 @@ def fetch_url(url):
     tools = SimpleNamespace(settings=SimpleNamespace())
     tools.validate_evidence_url = lambda value: EventToolService.validate_evidence_url(tools, value)
     EventToolService.validate_fetch_url(tools, url)
-
-
-def bucket_name(key, capacity, window_s):
-    return f"{key}|{float(window_s)!r}|{float(capacity)!r}"
-
-
-def item_path(source_id, item_id, observed_at):
-    root = Path("/data")
-    return str(raw_item_path(root, source_id, item_id, observed_at).relative_to(root))
-
-
-def bundle(value):
-    with tempfile.TemporaryDirectory() as root:
-        digest, path = write_evidence_bundle(value, root)
-        return {"digest": digest, "name": Path(path).name, "bundle": value}
 
 
 def comparisons():
@@ -382,36 +360,3 @@ def cases():
         )
     ):
         yield HTTPX, f"exchange-{index}", is_exchange_url, [f"https://{host}/x"]
-
-    for index, args in enumerate(
-        (
-            ["sec.gov", 5, 1],
-            ["www.sec.gov", 300, 60],
-            ["api.etherscan.io", 50000 / 24, 3600],
-            ["api.etherscan.io", 50000, 86400],
-            ["a", 0.1, 1e16],
-        )
-    ):
-        yield RATEBUDGET, f"name-{index}", bucket_name, args
-
-    offset = (datetime(2026, 10, 18, 0, 30, tzinfo=UTC) - timedelta(hours=3)).isoformat()
-    for index, args in enumerate(
-        (
-            ["S01", "ITM_example", offset],
-            ["S01", "ITM-1", "2026-01-02T23:59:59.999999Z"],
-            ["../escape", "ITM_example", T1],
-            ["S01", "", T1],
-            ["S01", "a\n", T1],
-            ["S01", "a.b", T1],
-            ["\u0421", "a", T1],
-        )
-    ):
-        yield RAWFILES, f"path-{index}", item_path, args
-    for index, value in enumerate(
-        (
-            {},
-            {"rows": [{"b": 2}, {"a": 1}, {"b": 1.0}], "text": "\u20ac<&>\u2028", "none": None},
-            {"plain": [3, 1, 2], "mixed": [{"z": 1}, 5, "a"], "nested": {"rows": [{"b": 1}, {"a": 1}]}},
-        )
-    ):
-        yield RAWFILES, f"bundle-{index}", bundle, [value]

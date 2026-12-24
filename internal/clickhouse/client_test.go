@@ -93,6 +93,9 @@ func TestInsertRewritesTheTableButNotTheData(t *testing.T) {
 	if want := "INSERT INTO replay_1.trades FORMAT JSONEachRow\n{\"a\":\"mkt\"}\n{\"a\":2}"; (*seen)[0].body != want {
 		t.Fatalf("%q", (*seen)[0].body)
 	}
+	if (*seen)[0].query.Get("input_format_null_as_default") != "0" {
+		t.Fatal("ClickHouse would store a null as 0")
+	}
 	if client.Database() != "mkt" || replay.Database() != "replay_1" {
 		t.Fatal("WithDatabase changed the original client")
 	}

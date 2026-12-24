@@ -8,7 +8,6 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
-	"github.com/freQuensy23-coder/Tank/internal/queue"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
@@ -20,7 +19,6 @@ const (
 
 type Env struct {
 	Store *store.Store
-	Queue *queue.Queue
 	Clock *clock.Fake
 	IDs   *clock.SeqIDs
 	Gen   *config.Generation
@@ -57,15 +55,13 @@ func NewEnv(t testing.TB) *Env {
 	t.Helper()
 	url := PostgresURL(t)
 	data := t.TempDir()
-	env := &Env{
+	return &Env{
 		Store: openStore(t, url),
 		Clock: Clock(),
 		IDs:   clock.NewSeqIDs(),
 		Gen:   generation(t, data, url),
 		Data:  data,
 	}
-	env.Queue = queue.New(env.Store, env.Clock, env.IDs, quiet())
-	return env
 }
 
 func Eventually(t testing.TB, within time.Duration, ok func() bool) {

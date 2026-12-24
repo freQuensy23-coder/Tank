@@ -2,46 +2,17 @@ package contracts
 
 import (
 	"context"
-	"net/http"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
-type ModelTransport = http.RoundTripper
-
 type EntryError struct {
-	EntryIndex  *int
-	Reason      string
-	Error       string
-	EntrySHA256 string
-	Entry       record.Record
-	ProposalID  string
-	PayloadSHA  string
-	Extra       record.Record
-}
-
-func (e EntryError) Record() record.Record {
-	r := record.Record{"reason": e.Reason}
-	if e.EntryIndex != nil {
-		r["entry_index"] = *e.EntryIndex
-	}
-	for key, value := range map[string]string{
-		"error": e.Error, "entry_sha256": e.EntrySHA256, "proposal_id": e.ProposalID, "payload_sha256": e.PayloadSHA,
-	} {
-		if value != "" {
-			r[key] = value
-		}
-	}
-	if e.Entry != nil {
-		r["entry"] = e.Entry
-	}
-	for key, value := range e.Extra {
-		r[key] = value
-	}
-	return r
+	EntryIndex                      *int
+	Reason, Error                   string
+	EntrySHA256, ProposalID, Digest string
+	Entry, Extra                    record.Record
 }
 
 type Parsed struct {
@@ -67,6 +38,8 @@ type SourceParser interface {
 	Instruments(payload []byte, feed record.Record) (record.Record, error)
 	InstrumentChanges(snapshot, previous record.Record, feed record.Record, pages []InstrumentPage, foundOn map[string]int, completedAt string) (rows []record.Record, digest string, err error)
 	BinanceBody(value any) string
+	ContentHash(row record.Record) string
+	SamePublication(a, b rows.Item) bool
 }
 
 type XScan struct {
@@ -83,109 +56,30 @@ type XPosts interface {
 	Check(ctx context.Context, accounts bool) ([]record.Record, error)
 }
 
-type CaptureRequest struct {
-	Method    string
-	URL       string
-	Header    http.Header
-	Body      []byte
-	Priority  int
-	Redirects int
-	Deadline  time.Duration
-}
-
-type CaptureResponse struct {
-	Status   int
-	Header   http.Header
-	Body     []byte
-	FinalURL string
-}
-
-type RateLimitedError struct {
-	Text          string
-	RetryAfterRaw string
-}
-
-func (e *RateLimitedError) Error() string     { return e.Text }
-func (e *RateLimitedError) ErrorKind() string { return "CaptureRateLimited" }
-
-type ExchangeFetcher interface {
-	Fetch(ctx context.Context, r CaptureRequest) (CaptureResponse, error)
-}
-
 type SourcePolicy interface {
-	IsFilteredSource(sourceID, subtype, role string) bool
-	InitialRelevance(sourceID, subtype, role string) record.Record
-	ResolveAuthorOrganization(source, item record.Record) (string, error)
+	IsFiltered(sourceID, subtype, role string) bool
+	Priority(sourceID, subtype, role string, class *rows.EventClass) int16
+	AuthorOrganization(source, item record.Record) (string, error)
 }
 
-type Sources interface {
-	PollOnce(ctx context.Context, sourceID string, recapture bool) (record.Record, error)
-	Check(ctx context.Context, probe, accounts bool) ([]record.Record, error)
-	Recapture(ctx context.Context, sourceID string, externalIDs []string, apply bool) (record.Record, error)
-	Ingest(ctx context.Context, sourceID string, row record.Record) (record.Record, error)
-	Service
+type Question struct {
+	Name, Text string
 }
 
-type Pipeline interface {
-	FilterItem(ctx context.Context, itemID string) (record.Record, error)
-	RouteItem(ctx context.Context, itemID string) (record.Record, error)
-	ItemView(item record.Record) record.Record
-	EventView(event record.Record) record.Record
-	Identities(item record.Record) []string
-	CandidateEvents(ctx context.Context, db store.DB, item record.Record, at time.Time) ([]record.Record, error)
-	ScoreKey(itemID string, binding record.Record, questions record.Record, state any) (string, error)
-	Close(ctx context.Context) error
-}
-
-type UsageLedger interface {
-	Get(ctx context.Context, key string) (row record.Record, found bool, err error)
-	PutOnce(ctx context.Context, key string, row record.Record) (record.Record, error)
-}
-
-type ClassifierBinding struct {
-	Provider       string
-	Endpoint       string
-	RequestModel   string
-	ResolvedModels []string
-	SemanticModel  string
+type Usage struct {
+	TokensIn, TokensOut int32
 }
 
 type Classifier interface {
-	Score(ctx context.Context, ledger UsageLedger, item record.Record, question string, state any) (float64, error)
-	ItemState(item record.Record) any
-	RoutingState(item, event record.Record) any
-	SelectCandidates(item record.Record, events []record.Record) []record.Record
-	Binding() ClassifierBinding
+	Score(ctx context.Context, question Question, state any) (float64, Usage, error)
 	PromptVersion() string
 }
 
-type Reactions interface {
-	Ensure(ctx context.Context, db store.DB, event record.Record, now time.Time) error
-	Capture(ctx context.Context, payload record.Record, waitForSlot bool) (record.Record, error)
-	DetectLate(ctx context.Context, now time.Time) error
-	RefreshAfterAssessment(ctx context.Context, truth record.Record) error
-	Service
-}
-
-type Watch interface {
-	Evaluate(ctx context.Context, cutoff timeprec.Timestamp) (record.Record, error)
-	Close(ctx context.Context) error
-}
-
-type Scheduler interface {
-	EvalConditions(ctx context.Context, payload record.Record) (record.Record, error)
-	MilestoneCheck(ctx context.Context, payload record.Record) (record.Record, error)
-	ExpireCalls(ctx context.Context, now time.Time) error
-	Tick(ctx context.Context, now time.Time) error
-	EscalateTokens(ctx context.Context, payload record.Record) error
-	RunMarketTruth(ctx context.Context, payload record.Record) (record.Record, error)
-	Service
-}
-
-type Maintenance interface {
-	SyncRegistry(ctx context.Context) (map[string]int, error)
-	ValidateRegistry() (record.Record, error)
-	RetentionDue(ctx context.Context, now time.Time) (bool, error)
-	RunRetention(ctx context.Context, now time.Time) (record.Record, error)
-	PreservedDays(ctx context.Context) ([]string, error)
+type FeedHealth struct {
+	SourceID  string
+	Index     int
+	Failed    int
+	Reads     int
+	LastOkAt  *time.Time
+	LastError string
 }

@@ -294,16 +294,9 @@ func TestMissingServiceVariablesFailTheTest(t *testing.T) {
 	}
 }
 
-func TestTemplateFingerprintIsStable(t *testing.T) {
-	first, err := templateFingerprint()
-	if err != nil {
-		t.Fatal(err)
-	}
-	second, err := templateFingerprint()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if first != second || len(first) != 64 {
+func TestTemplateFollowsTheMigrations(t *testing.T) {
+	first, second := templateFingerprint("a"), templateFingerprint("b")
+	if first == second || first != templateFingerprint("a") || len(first) != 64 {
 		t.Fatalf("fingerprints %s and %s", first, second)
 	}
 }

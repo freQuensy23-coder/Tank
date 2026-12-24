@@ -3,53 +3,51 @@ package testkit
 import (
 	"context"
 	"crypto/sha256"
-	"encoding/binary"
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"hash"
-	"io/fs"
-	"os"
-	"path/filepath"
-	"slices"
-	"strings"
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/migrations"
-	"github.com/freQuensy23-coder/Tank/internal/testutil"
 )
 
 const (
 	templatePrefix = testPrefix + "_template_"
-	templateMarker = "tank-go-test-template:v1:"
+	templateMarker = "tank-go-test-template:v2:"
 	templateLock   = 7310465022811904
 	liveDatabase   = "tank"
 )
 
-func cloneTemplate(ctx context.Context, admin *pgx.Conn, raw, name string) error {
-	fingerprint, err := templateFingerprint()
+func createDatabase(ctx context.Context, admin *pgx.Conn, raw, name string, loaded bool) error {
+	script, err := store.MigrationScript(nil)
 	if err != nil {
 		return err
 	}
+	fingerprint := templateFingerprint(script)
 	template := templatePrefix + fingerprint[:16]
 	marker := templateMarker + fingerprint
-	clone := func() error {
-		_, err := admin.Exec(ctx, "CREATE DATABASE "+quoted(name)+" TEMPLATE "+quoted(template))
-		return err
+	create := func() error {
+		source := "template1"
+		if loaded {
+			source = template
+		}
+		statement := "CREATE DATABASE " + quoted(name) + " OWNER " + serviceRole + " TEMPLATE " + quoted(source)
+		if _, err := admin.Exec(ctx, statement); err != nil {
+			return err
+		}
+		return allowOwner(ctx, admin, name)
 	}
-	cloned := false
+	created := false
 	err = underSharedLock(ctx, admin, func() error {
 		ready, err := templateReady(ctx, admin, template, marker)
 		if err != nil || !ready {
 			return err
 		}
-		cloned = true
-		return clone()
+		created = true
+		return create()
 	})
-	if err != nil || cloned {
+	if err != nil || created {
 		return err
 	}
 	return underLock(ctx, admin, func() error {
@@ -58,12 +56,17 @@ func cloneTemplate(ctx context.Context, admin *pgx.Conn, raw, name string) error
 			return err
 		}
 		if !ready {
-			if err := buildTemplate(ctx, admin, raw, template, marker); err != nil {
+			if err := buildTemplate(ctx, admin, raw, template, marker, script); err != nil {
 				return fmt.Errorf("build the schema template: %w", err)
 			}
 		}
-		return clone()
+		return create()
 	})
+}
+
+func allowOwner(ctx context.Context, admin *pgx.Conn, database string) error {
+	_, err := admin.Exec(ctx, "GRANT CREATE ON DATABASE "+quoted(database)+" TO "+ownerRole)
+	return err
 }
 
 func templateReady(ctx context.Context, admin *pgx.Conn, template, marker string) (bool, error) {
@@ -74,28 +77,33 @@ func templateReady(ctx context.Context, admin *pgx.Conn, template, marker string
 	return ready, err
 }
 
-func buildTemplate(ctx context.Context, admin *pgx.Conn, raw, template, marker string) error {
+func buildTemplate(ctx context.Context, admin *pgx.Conn, raw, template, marker, script string) error {
 	if err := dropTemplates(ctx, admin); err != nil {
 		return err
 	}
-	if err := ensureAgentRole(ctx, admin); err != nil {
+	if err := prepareRoles(ctx, admin); err != nil {
 		return err
 	}
 	target, err := databaseURL(raw, template, "", "")
 	if err != nil {
 		return err
 	}
-	if _, err := admin.Exec(ctx, "CREATE DATABASE "+quoted(template)); err != nil {
+	if _, err := admin.Exec(ctx, "CREATE DATABASE "+quoted(template)+" OWNER "+serviceRole); err != nil {
 		return err
 	}
-	if err := migrateTemplate(ctx, target); err != nil {
-		return errors.Join(err, dropTemplate(admin, template))
-	}
-	for _, statement := range []string{
-		"COMMENT ON DATABASE " + quoted(template) + " IS '" + marker + "'",
-		"ALTER DATABASE " + quoted(template) + " ALLOW_CONNECTIONS false",
+	for _, step := range []func() error{
+		func() error { return allowOwner(ctx, admin, template) },
+		func() error { return loadAsOwner(ctx, target, script) },
+		func() error {
+			_, err := admin.Exec(ctx, "COMMENT ON DATABASE "+quoted(template)+" IS '"+marker+"'")
+			return err
+		},
+		func() error {
+			_, err := admin.Exec(ctx, "ALTER DATABASE "+quoted(template)+" ALLOW_CONNECTIONS false")
+			return err
+		},
 	} {
-		if _, err := admin.Exec(ctx, statement); err != nil {
+		if err := step(); err != nil {
 			return errors.Join(err, dropTemplate(admin, template))
 		}
 	}
@@ -126,48 +134,53 @@ func dropTemplate(admin *pgx.Conn, name string) error {
 	return err
 }
 
-func migrateTemplate(ctx context.Context, target string) error {
-	opened, err := store.Open(ctx, store.Config{URL: target, MinConn: 1, MaxConn: 4, Clock: clock.System{}, Log: quiet()})
+func loadAsOwner(ctx context.Context, target, script string) error {
+	conn, err := pgx.Connect(ctx, target)
 	if err != nil {
 		return err
 	}
-	defer opened.Close()
-	if err := opened.Migrate(ctx); err != nil {
+	defer closeAdmin(conn)
+	_, err = conn.PgConn().Exec(ctx, "BEGIN; SET LOCAL ROLE "+ownerRole+";\n"+script+"\nCOMMIT;").ReadAll()
+	return err
+}
+
+func prepareRoles(ctx context.Context, admin *pgx.Conn) error {
+	var live bool
+	if err := admin.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname=$1)", liveDatabase).Scan(&live); err != nil {
 		return err
 	}
-	var applied []string
-	if err := opened.Pool().QueryRow(ctx, "SELECT array_agg(version) FROM ops.schema_migrations").Scan(&applied); err != nil {
-		return err
+	if live {
+		return fmt.Errorf("the server holds the database %s; tests change the roles only on a dedicated test server", liveDatabase)
 	}
-	expected, err := fs.Glob(migrations.Files, "*.sql")
-	if err != nil {
-		return err
-	}
-	slices.Sort(applied)
-	slices.Sort(expected)
-	if !slices.Equal(applied, expected) {
-		return fmt.Errorf("applied migrations %v differ from the files %v", applied, expected)
+	for _, role := range []string{ownerRole, serviceRole, agentRole, replayAgentRole} {
+		if err := prepareRole(ctx, admin, role); err != nil {
+			return err
+		}
 	}
 	return nil
 }
 
-func ensureAgentRole(ctx context.Context, admin *pgx.Conn) error {
-	var live, exists bool
-	err := admin.QueryRow(ctx,
-		"SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname=$1), EXISTS (SELECT 1 FROM pg_roles WHERE rolname=$2)",
-		liveDatabase, agentRole).Scan(&live, &exists)
-	if err != nil {
+func prepareRole(ctx context.Context, admin *pgx.Conn, role string) error {
+	var exists bool
+	if err := admin.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=$1)", role).Scan(&exists); err != nil {
 		return err
 	}
-	if live {
-		return fmt.Errorf("the server holds the database %s; tests change the role %s only on a dedicated test server", liveDatabase, agentRole)
-	}
 	if !exists {
-		if _, err := admin.Exec(ctx, "CREATE ROLE "+agentRole+" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE"); err != nil {
+		if _, err := admin.Exec(ctx, "CREATE ROLE "+role+" NOSUPERUSER NOCREATEDB NOCREATEROLE"); err != nil {
 			return err
 		}
 	}
-	_, err = admin.Exec(ctx, "ALTER ROLE "+agentRole+" SET default_transaction_read_only = on")
+	if role == ownerRole {
+		return nil
+	}
+	password := rolePassword(role, admin.Config().Password)
+	if _, err := admin.Exec(ctx, "ALTER ROLE "+role+" LOGIN PASSWORD '"+password+"'"); err != nil {
+		return err
+	}
+	if role == serviceRole {
+		return nil
+	}
+	_, err := admin.Exec(ctx, "ALTER ROLE "+role+" SET default_transaction_read_only = on")
 	return err
 }
 
@@ -190,42 +203,7 @@ func locked(ctx context.Context, admin *pgx.Conn, lock, unlock string, body func
 	return errors.Join(bodyErr, err)
 }
 
-func templateFingerprint() (string, error) {
-	digest := sha256.New()
-	names, err := fs.Glob(migrations.Files, "*.sql")
-	if err != nil {
-		return "", err
-	}
-	slices.Sort(names)
-	for _, name := range names {
-		data, err := migrations.Files.ReadFile(name)
-		if err != nil {
-			return "", err
-		}
-		addPart(digest, name, data)
-	}
-	addPart(digest, "agent_grants.sql", []byte(migrations.AgentGrants))
-	runners, err := filepath.Glob(filepath.Join(testutil.Root(), "internal", "store", "migrate*.go"))
-	if err != nil {
-		return "", err
-	}
-	for _, path := range runners {
-		if strings.HasSuffix(path, "_test.go") {
-			continue
-		}
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return "", err
-		}
-		addPart(digest, filepath.Base(path), data)
-	}
-	return hex.EncodeToString(digest.Sum(nil)), nil
-}
-
-func addPart(digest hash.Hash, name string, data []byte) {
-	size := binary.BigEndian.AppendUint64(nil, uint64(len(name)))
-	size = binary.BigEndian.AppendUint64(size, uint64(len(data)))
-	digest.Write(size)
-	digest.Write([]byte(name))
-	digest.Write(data)
+func templateFingerprint(script string) string {
+	digest := sha256.Sum256([]byte(script))
+	return hex.EncodeToString(digest[:])
 }
