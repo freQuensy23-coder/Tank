@@ -1,0 +1,34 @@
+#!/bin/bash
+# `docker` of a rehearsal: a pull takes the images from the local store, every Compose call gets the overrides
+# of the rehearsal, and the clean-up of old images sees only its own.
+set -euo pipefail
+names=(tank tank-capture tank-postgres tank-clickhouse tank-openma tank-sandbox)
+registry=ghcr.io/frequensy23-coder/tank
+
+fetch() {
+  local name
+  for name in "${names[@]}"; do
+    if "$REAL_DOCKER" image inspect "$STORE/$name:$TANK_VERSION" >/dev/null 2>&1; then
+      "$REAL_DOCKER" image inspect "$registry/$name:$TANK_VERSION" >/dev/null 2>&1 ||
+        "$REAL_DOCKER" tag "$STORE/$name:$TANK_VERSION" "$registry/$name:$TANK_VERSION"
+    fi
+  done
+}
+
+if [[ $1 == image && $2 == ls && $3 == --format ]]; then
+  "$REAL_DOCKER" "$@" | { grep -E ":(${REHEARSAL_SHAS})\$" || true; }
+  exit
+fi
+if [[ $1 != compose || " $* " == *' -p tank-settings '* ]]; then exec "$REAL_DOCKER" "$@"; fi
+shift
+before=() kind=python
+while [[ $1 == -* ]]; do
+  if [[ $1 == -f && -f ${2%/*}/deploy/schema-version ]]; then kind=go; fi
+  before+=("$1" "$2")
+  shift 2
+done
+case $1 in
+  pull) fetch; exit 0 ;;
+  run) fetch ;;
+esac
+exec "$REAL_DOCKER" compose "${before[@]}" -f "$REHEARSAL/override-$kind.yaml" "$@"
