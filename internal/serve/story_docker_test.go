@@ -252,12 +252,12 @@ func TestAHeldServiceSendsNothing(t *testing.T) {
 	})
 	w.publish(company, "Uniswap launches a fee switch", "Uniswap launches a fee switch for the UNI token.")
 	w.until("the input", func() bool { return w.text(`SELECT count(*) FROM agent_messages WHERE kind = 'INPUT'`) == "1" })
-	w.until("the Ops card", func() bool { return w.text(`SELECT count(*) FROM telegram_messages`) == "1" })
+	w.until("the Ops card", func() bool { return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ITEM'`) == "1" })
 	reads := w.called(company)
 	w.until("more reads of the feed", func() bool { return w.called(company) > reads+5 })
 	p.stop()
 	w.is("0", `SELECT count(*) FROM agent_messages WHERE seq IS NOT NULL`)
-	w.is("PENDING", `SELECT status FROM telegram_messages`)
+	w.is("PENDING", `SELECT string_agg(DISTINCT status, ' ') FROM telegram_messages`)
 	if w.called("getUpdates")+w.called(codexHost) != 0 || len(w.messages(alertsChat))+len(w.messages(opsChat)) != 0 {
 		t.Error("the held service asked the model or Telegram")
 	}
