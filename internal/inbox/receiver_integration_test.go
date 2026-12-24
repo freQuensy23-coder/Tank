@@ -102,12 +102,30 @@ func TestAStorageErrorDoesNotConfirmTheBatch(t *testing.T) {
 	if w.receiver.poll(w.ctx()) == nil {
 		t.Fatal("the batch was confirmed")
 	}
-	same(t, w.receiver.offset, 0)
+	same(t, w.receiver.offset, 11)
 	_, err = admin.Exec(w.ctx(), `ALTER TABLE tank.telegram_messages DROP CONSTRAINT broken`)
 	must(t, err)
 	w.pollOnce()
 	same(t, w.receiver.offset, 12)
 	same(t, w.list(`SELECT dedup_key FROM tank.telegram_messages ORDER BY id`), "in:-1001:200 | in:-1001:201")
+}
+
+func TestAButtonBeforeAStorageErrorIsHandledOnce(t *testing.T) {
+	w := newWorld(t)
+	sheet := w.proposal(7)
+	w.on("getChatMember", func(object) (int, string) { return 200, `{"ok":true,"result":{"status":"member"}}` })
+	w.updates = []object{
+		click(10, sheet, 7),
+		{"update_id": 11, "message": message(opsChat, 201, 100, object{"text": "hi"})},
+	}
+	admin := testkit.Admin(t, w.env.Store)
+	_, err := admin.Exec(w.ctx(), `ALTER TABLE tank.telegram_messages ADD CONSTRAINT broken CHECK (message_id <> 201)`)
+	must(t, err)
+	if w.receiver.poll(w.ctx()) == nil || w.receiver.poll(w.ctx()) == nil {
+		t.Fatal("the message was confirmed")
+	}
+	same(t, w.receiver.offset, 11)
+	same(t, w.called("answerCallbackQuery"), 1)
 }
 
 func TestASecondPollerIsReportedAndPollingContinues(t *testing.T) {

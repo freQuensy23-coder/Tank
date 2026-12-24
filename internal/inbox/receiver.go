@@ -82,7 +82,6 @@ func (r *Receiver) poll(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	next := r.offset
 	for _, update := range updates {
 		if update.Callback != nil {
 			if site, err := guarded(func() error { return r.callback(ctx, update.Callback) }); err != nil {
@@ -98,9 +97,8 @@ func (r *Receiver) poll(ctx context.Context) error {
 				return err
 			}
 		}
-		next = max(next, update.ID+1)
+		r.offset = max(r.offset, update.ID+1)
 	}
-	r.offset = next
 	return nil
 }
 
