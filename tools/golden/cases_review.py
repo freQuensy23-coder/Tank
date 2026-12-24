@@ -248,6 +248,27 @@ def outcome_cases():
         yield case(f"reference-{name}", changed(rows, 59, reference_points=[point]))
     for name, case_bars in fractional_cases().items():
         yield case(f"fractional-{name}", case_bars, decision("2026-10-01T00:00:30.250000Z"))
+    fraction = parse_time("2026-10-01T00:00:30Z")
+    yield case(
+        "fractional-precise",
+        precise_edges(TOKEN, fraction, "10000000000000000.02", "10000000000000000.03", "9999999999999999.99")
+        + precise_edges(BTC, fraction, "10000000000000000.015", None, None),
+        decision(iso(fraction)),
+        truth(
+            entry_ref_price="10000000000000000.01",
+            beta_btc="1",
+            normal_ranges={"W1H": {"value": ["-0.00000000000000000049", "0.00000000000000000049"]}},
+            outcome_btc_reference={"instrument_id": BTC, "entry_ref_price": "10000000000000000.01"},
+        ),
+    )
+
+
+def precise_edges(instrument, start, close, high, low):
+    end, first = start + timedelta(hours=1), parse_time(START) + MINUTE
+    rows = bars_of(instrument, START, 61, close=close, high=high, low=low)
+    rows[0].update(complete=False, boundary_segments=[segment(start, first, close, high, low)])
+    rows[60].update(complete=False, boundary_segments=[segment(first + 59 * MINUTE, end, close, high, low)])
+    return rows
 
 
 def fractional_cases():

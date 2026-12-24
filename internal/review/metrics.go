@@ -20,10 +20,7 @@ const (
 	staleAfter  = 48 * time.Hour
 	metricsNote = "Descriptive ledger report; offline tests do not establish 14 days of live shadow operation."
 
-	metricCardsSQL = `SELECT c.event_id, c.version, c.class, c.analysis_ids, c.evidence, c.reviews, m.id IS NOT NULL AS delivered,
-	CASE WHEN m.status = 'SENT' THEN m.sent_at END AS sent_at
-FROM tank.cards c
-LEFT JOIN tank.telegram_messages m ON m.kind = 'CARD' AND m.event_id = c.event_id AND m.card_version = c.version
+	metricCardsSQL = `SELECT c.event_id, c.version, c.class, c.analysis_ids, c.evidence, c.reviews FROM tank.cards c
 WHERE c.created_at >= @since AND c.created_at < @until
 ORDER BY c.created_at, c.event_id COLLATE "C", c.version`
 
@@ -43,8 +40,8 @@ type ledgerCard struct {
 	AnalysisIDs []string
 	Evidence    json.RawMessage
 	Reviews     []rows.Review
-	Delivered   bool
-	SentAt      *time.Time
+	Delivered   bool       `db:"-"`
+	SentAt      *time.Time `db:"-"`
 }
 
 type ledgerTruth struct {
@@ -89,8 +86,10 @@ func readLedger(ctx context.Context, tx store.Tx, since, until time.Time) (found
 	if found.cards, err = store.Collect[ledgerCard](ctx, tx, metricCardsSQL, args); err != nil {
 		return found, err
 	}
+	var keys []string
 	ids := []string{}
 	for _, card := range found.cards {
+		keys = append(keys, rows.TelegramKeyCard(card.EventID, card.Version))
 		evidence, err := openEvidence(card.Evidence)
 		if err != nil {
 			return found, err
@@ -98,6 +97,15 @@ func readLedger(ctx context.Context, tx store.Tx, since, until time.Time) (found
 		ids = append(ids, card.AnalysisIDs...)
 		for _, decision := range evidence.decisions {
 			ids = append(ids, decision.AnalysisID)
+		}
+	}
+	deliveries, err := readDeliveries(ctx, tx, keys)
+	if err != nil {
+		return found, err
+	}
+	for i, key := range keys {
+		if sent, stored := deliveries[key]; stored {
+			found.cards[i].Delivered, found.cards[i].SentAt = sent.attempted(), sent.reached()
 		}
 	}
 	truths, err := store.Collect[ledgerTruth](ctx, tx, metricTruthsSQL, pgx.NamedArgs{"ids": ids})

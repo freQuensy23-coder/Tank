@@ -453,3 +453,35 @@ VALUES ($1::text, $2, $1::text, $3::timestamptz, 'WITH_AGENT')`, "I"+event, sour
 	_, err = w.service.Metrics(ctx, opened, opened, Checks{})
 	refused(t, err, "ValueError", "a nonempty explicit period is required")
 }
+
+func TestOnlyAnAttemptedDeliveryCountsForTheVerdict(t *testing.T) {
+	w := newWorld(t)
+	ctx := testkit.Context(t)
+	w.event(t, "E1", rows.ClassMajor, opened)
+	deliveries := []struct {
+		status   string
+		attempts int
+		counted  bool
+	}{{"PENDING", 0, false}, {"PENDING", 1, true}, {"SUPERSEDED", 0, false}, {"SUPERSEDED", 2, true}, {"FAILED", 0, true}, {"SENT", 0, true}}
+	audits := []string{}
+	for i, d := range deliveries {
+		version := int32(i + 1)
+		w.card(t, "E1", version, opened.Add(time.Duration(i)*time.Minute), nil)
+		w.deliver(t, "E1", version, d.status, ref(opened))
+		_, err := w.store.Exec(ctx, "UPDATE tank.telegram_messages SET attempts = $1 WHERE card_version = $2", d.attempts, version)
+		must(t, err)
+		audits = append(audits, fmt.Sprintf(`{"event_id": "E1", "version": %d, "reviewer": "ann", "reason": "read", "reproducible_verdict": true}`, version))
+	}
+	checks, err := ParseChecks([]byte("[" + strings.Join(audits, ",") + "]"))
+	must(t, err)
+	for i, d := range deliveries {
+		from := opened.Add(time.Duration(i) * time.Minute)
+		found, err := w.service.Metrics(ctx, from, from.Add(time.Minute), checks)
+		must(t, err)
+		numerator := 0
+		if d.counted {
+			numerator = 1
+		}
+		expect(t, fmt.Sprintf("S9 of %+v", d), record.Path(plain(t, found), "metrics", "S9", "numerator"), numerator)
+	}
+}

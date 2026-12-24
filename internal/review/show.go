@@ -22,24 +22,11 @@ const (
 	SELECT version, reviews FROM tank.cards WHERE event_id = @event_id) found
 ORDER BY version NULLS FIRST`
 
-	deliveriesSQL = `SELECT card_version AS version, status, attempts, error, message_id, created_at, sent_at
-FROM tank.telegram_messages WHERE event_id = @event_id AND kind = 'CARD' AND card_version = ANY(@versions::int[])`
-
 	analysesSQL = `SELECT analysis_id, cutoff, truth FROM tank.token_analyses WHERE analysis_id = ANY(@ids::text[])`
 
 	firedSQL = `SELECT watch_id, token_id, fired_at FROM tank.watches
 WHERE event_id = @event_id AND fired_at IS NOT NULL ORDER BY fired_at, watch_id COLLATE "C"`
 )
-
-type deliveryRow struct {
-	Version   int32
-	Status    string
-	Attempts  int16
-	Error     *string
-	MessageID *int64
-	CreatedAt time.Time
-	SentAt    *time.Time
-}
 
 type analysisRow struct {
 	AnalysisID string
@@ -57,7 +44,7 @@ type subject struct {
 	cards      []cardRow
 	pagination record.Object
 	evidence   []cardEvidence
-	deliveries map[int32]deliveryRow
+	deliveries map[string]delivery
 	analyses   map[string]analysisRow
 	fired      []Fired
 	reviews    []any
@@ -89,7 +76,7 @@ func (s *Service) Show(ctx context.Context, page Page) (record.Object, error) {
 			proof = proof.Set("reason", "MISSING_ANALYSIS")
 		}
 		var delivery any
-		if sent, ok := found.deliveries[card.Version]; ok {
+		if sent, ok := found.deliveries[rows.TelegramKeyCard(card.EventID, card.Version)]; ok {
 			delivery = sent.document()
 		}
 		versions[i] = record.Object{
@@ -112,25 +99,16 @@ func (s *Service) snapshot(ctx context.Context, read func(ctx context.Context, t
 	})
 }
 
-func (d deliveryRow) document() record.Object {
-	return record.Object{
-		{Key: "status", Value: d.Status}, {Key: "attempts", Value: int(d.Attempts)}, {Key: "error", Value: optional(d.Error)},
-		{Key: "message_id", Value: optional(d.MessageID)}, {Key: "created_at", Value: timeprec.ISO(d.CreatedAt)},
-		{Key: "sent_at", Value: moment(d.SentAt)},
-	}
-}
-
 func readSubject(ctx context.Context, tx store.Tx, page Page) (subject, error) {
-	found := subject{deliveries: map[int32]deliveryRow{}, analyses: map[string]analysisRow{}, reviews: []any{}}
+	found := subject{analyses: map[string]analysisRow{}, reviews: []any{}}
 	var err error
 	if found.cards, found.pagination, err = readCards(ctx, tx, page); err != nil {
 		return found, err
 	}
-	named := pgx.NamedArgs{"event_id": page.EventID, "versions": []int32{}, "ids": []string{}}
-	var versions []int32
-	var ids []string
+	var keys []string
+	ids := []string{}
 	for _, card := range found.cards {
-		versions = append(versions, card.Version)
+		keys = append(keys, rows.TelegramKeyCard(card.EventID, card.Version))
 		evidence, err := openEvidence(card.Evidence)
 		if err != nil {
 			return found, err
@@ -141,14 +119,10 @@ func readSubject(ctx context.Context, tx store.Tx, page Page) (subject, error) {
 			ids = append(ids, decision.AnalysisID)
 		}
 	}
-	named["versions"], named["ids"] = append([]int32{}, versions...), append([]string{}, ids...)
-	deliveries, err := store.Collect[deliveryRow](ctx, tx, deliveriesSQL, named)
-	if err != nil {
+	if found.deliveries, err = readDeliveries(ctx, tx, keys); err != nil {
 		return found, err
 	}
-	for _, delivery := range deliveries {
-		found.deliveries[delivery.Version] = delivery
-	}
+	named := pgx.NamedArgs{"event_id": page.EventID, "ids": ids}
 	analyses, err := store.Collect[analysisRow](ctx, tx, analysesSQL, named)
 	if err != nil {
 		return found, err

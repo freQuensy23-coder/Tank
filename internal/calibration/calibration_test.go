@@ -212,6 +212,8 @@ func TestMessage(t *testing.T) {
 		"No items labeled relevant": refuse("No items labeled relevant"),
 		"plain":                     fault.Value("plain"),
 		missing.Error():             missing,
+		"too long":                  fault.Wrap("ValidationError", nil, "too long"),
+		"Calibration failed (KeyError); completed usage and failures are retained in the output directory":     fault.Key("source_id"),
 		"Calibration failed (RuntimeError); completed usage and failures are retained in the output directory": fault.Runtime("secret"),
 	} {
 		if got := Message(err); got != want {

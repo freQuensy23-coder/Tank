@@ -21,7 +21,6 @@ import (
 
 const (
 	concurrency  = 8
-	callTimeout  = 30 * time.Second
 	providerPath = "/providers/microsoft/v1/systemone"
 	served       = "microsoft-decision-1"
 )
@@ -176,8 +175,6 @@ func (s *Service) answer(ctx context.Context, answers cache, itemID string, ques
 	if err != nil || found {
 		return score, err
 	}
-	ctx, cancel := context.WithTimeout(ctx, callTimeout)
-	defer cancel()
 	score, usage, err := s.classifier.Score(ctx, question, state)
 	if err != nil {
 		return 0, err
@@ -197,13 +194,9 @@ func Message(err error) string {
 	var syntax *json.SyntaxError
 	var path *fs.PathError
 	var link *os.LinkError
-	switch kind := fault.KindOf(err); kind {
-	case string(PacketError), "ValueError", string(fault.ConfigurationError), "JSONDecodeError", "UnicodeDecodeError":
+	kind := fault.KindOf(err)
+	if fault.IsRefusal(err) && kind != string(fault.KeyError) || errors.As(err, &path) || errors.As(err, &link) || errors.As(err, &syntax) {
 		return err.Error()
-	default:
-		if errors.As(err, &path) || errors.As(err, &link) || errors.As(err, &syntax) {
-			return err.Error()
-		}
-		return "Calibration failed (" + kind + "); completed usage and failures are retained in the output directory"
 	}
+	return "Calibration failed (" + kind + "); completed usage and failures are retained in the output directory"
 }
