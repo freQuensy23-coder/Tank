@@ -15,7 +15,6 @@ func Tools(schemas []contracts.ToolSchema) (json.RawMessage, error) {
 		Name        string          `json:"name"`
 		Description string          `json:"description"`
 		Parameters  json.RawMessage `json:"parameters"`
-		Strict      bool            `json:"strict"`
 	}
 	tools := make([]function, len(schemas))
 	for i, s := range schemas {

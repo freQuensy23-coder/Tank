@@ -102,6 +102,16 @@ func status(kind, rest string) string {
 	return `{"id":"r","object":"response","status":"` + kind + `","output":[]` + rest + `}`
 }
 
+func TestToolsLeaveStrictnessToTheServer(t *testing.T) {
+	tools, err := llm.Tools([]contracts.ToolSchema{{Name: "bash", Parameters: json.RawMessage(`{"type":"object"}`)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `[{"type":"function","name":"bash","description":"","parameters":{"type":"object"}}]`; string(tools) != want {
+		t.Errorf("OpenMA sends no strict field, and the server then holds the arguments to the schema: got %s", tools)
+	}
+}
+
 func TestRequestShape(t *testing.T) {
 	c, s, _ := client(t, reply{status: 200, body: answered})
 	tools, err := llm.Tools([]contracts.ToolSchema{{
@@ -133,7 +143,7 @@ func TestRequestShape(t *testing.T) {
 	if _, given := body["stream"]; given {
 		t.Error("a streaming request")
 	}
-	if !strings.Contains(s.raw[0], `{"type":"object","z":1,"a":2}`) || !strings.Contains(s.raw[0], `"strict":false`) {
+	if !strings.Contains(s.raw[0], `{"type":"object","z":1,"a":2}`) || strings.Contains(s.raw[0], `"strict"`) {
 		t.Error("the parameters of a tool were rewritten")
 	}
 	if s.urls[0] != "http://codex.internal/v1/responses" || s.headers[0].Get("Authorization") != "" {
