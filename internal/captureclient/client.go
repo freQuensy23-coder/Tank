@@ -117,6 +117,10 @@ func (c *Client) Repair(ctx context.Context, tokenID string, start, end time.Tim
 	}
 	var out captureapi.RepairResponse
 	if err := c.call(ctx, budget+repairGrace, http.MethodPost, "/repair", request, &out); err != nil {
+		var failure *failed
+		if errors.As(err, &failure) {
+			return nil, fault.Runtime("%s", failure.Reason)
+		}
 		return nil, err
 	}
 	return out.Instruments, nil

@@ -5,9 +5,12 @@ import random
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlencode
 
+REGISTRY = "internal/market/testdata/golden/registry.jsonl.gz"
+SNAPSHOTS = "internal/market/testdata/golden/snapshots.jsonl.gz"
 SUPPLY = "internal/supply/testdata/golden/supply.jsonl.gz"
 NOW = datetime(2026, 12, 24, tzinfo=UTC)
 KEY = "FAKE-etherscan-key"
@@ -517,7 +520,444 @@ def budget_scenario(seed):
     }
 
 
+async def market_of(documents):
+    from tank.market.service import MarketService
+    from tank.storage import MemoryRepository
+
+    async def put(collection, key, row, **_):
+        await market.repo.put(collection, str(key), {"config_version": "config", **row})
+
+    market = MarketService(MemoryRepository(), fake_settings(documents, data_dir="absent"), http=object())
+    market._put = put
+    return market
+
+
+async def registry_views(documents, tokens):
+    from tank.market.normalize import venue_key
+
+    market, views = await market_of(documents), {}
+    for token in tokens:
+        own = [row for row in market.instruments.values() if row["token_id"] == token]
+        peers = market._peer_instruments(token)
+        views[token] = {
+            "own": [[row["instrument_id"], venue_key(row)] for row in own],
+            "peers": [row["instrument_id"] for row in peers],
+            "semantics": market._instrument_semantics([*own, *peers]),
+        }
+        if len(tokens) > 5:
+            views[token]["semantics"] = [
+                [row["instrument_id"], row["metric_key"]] for row in views[token]["semantics"]
+            ]
+    return views
+
+
+async def follow_orders(market, orders, moment):
+    from tank.util import parse_time
+
+    spans = [
+        (parse_time(row["active_from"]), row["expires_at"] and parse_time(row["expires_at"]), row)
+        for row in orders
+    ]
+    changes = {at for start, end, _ in spans for at in (start, end) if at is not None}
+    tokens = {row["token_id"] for row in orders}
+    for at in [NOW - timedelta(days=3000), *sorted(changes)]:
+        moment.now = at
+        for start, end, row in spans:
+            key = row["token_id"] + ":" + row["event_id"]
+            if start <= at and (end is None or end > at):
+                hot = {"since": row["active_from"], "priority": 1, "expires_at": row["expires_at"]}
+                await market.repo.put(
+                    "mkt.hot_tokens", key, {"token_id": row["token_id"], "event_id": row["event_id"], **hot}
+                )
+            else:
+                await market.repo.delete("mkt.hot_tokens", key)
+        for token in market.tokens:
+            hot = token in tokens and await market.repo.list("mkt.hot_tokens", filters={"token_id": token})
+            await market._record_capture_tier(token, "HOT" if hot else "BASE", "x")
+    moment.now = NOW
+
+
+def known_tier(metadata):
+    started = (NOW - timedelta(days=3000)).isoformat().replace("+00:00", "Z")
+    if metadata["tier_effective_at"] == started:
+        metadata["tier_effective_at"] = None
+    return metadata
+
+
+def stated_rows(result):
+    stored = ("recorded_at", "config_version", "code_version", "semantic_fingerprint", "observed_at")
+    if "supply" in result:
+        listed = [
+            {
+                name: value
+                for name, value in row.items()
+                if (value is not None or name.endswith("ts_prec_reason")) and not name.startswith(stored)
+            }
+            for row in result["supply"]
+        ]
+        result["supply"] = sorted(listed, key=lambda row: (row["kind"], row.get("chain", ""), row["ts"]))
+    if "backfill_runs" in result:
+        kept = ("event_id", "token_id", "anchor", "status", "reason", "finished_at")
+        result["backfill_runs"] = [{name: row[name] for name in kept} for row in result["backfill_runs"]]
+    return result
+
+
+async def capture_views(documents, orders, streams, asked):
+    with moving_clock() as moment:
+        market = await market_of(documents)
+        await follow_orders(market, orders, moment)
+        for index, row in enumerate(streams):
+            await market.repo.put("mkt.capture_streams", str(index), row)
+        return [known_tier(await market._capture_metadata(token, cutoff)) for token, cutoff in asked]
+
+
+async def snapshots(documents, orders, streams, klines, supply, runs, asked):
+    from tank.market import service
+    from tank.time_precision import collection_clock
+
+    before = service.time
+    service.time = SimpleNamespace(monotonic=lambda: 1000.0)
+    try:
+        with moving_clock() as moment:
+            market = await market_of(documents)
+            await follow_orders(market, orders, moment)
+            for index, row in enumerate(streams):
+                await market.repo.put("mkt.capture_streams", str(index), row)
+            for index, row in enumerate(klines):
+                await market.repo.put("mkt.klines_1m", str(index), {"interval_s": 60, **row})
+            for index, row in enumerate(supply):
+                stamps = {
+                    name: value
+                    for field in ("ts", "received_ts")
+                    for name, value in collection_clock(row["ts"]).fields(field).items()
+                }
+                await market.repo.put(
+                    "mkt.supply_obs", str(index), {**row, **stamps, "recorded_at": stamps["ts"]}
+                )
+            for index, row in enumerate(runs):
+                await market.repo.put(
+                    "mkt.backfill_runs",
+                    f"BF-{index}",
+                    {**row, "backfill_id": f"BF-{index}", "started_at": row["anchor"]},
+                )
+            results = []
+            for step in asked:
+                if step["do"] == "wait":
+                    result = await market.wait_capture(step["event_id"], step["token_id"], timeout_s=0)
+                elif step["do"] == "condition":
+                    result = await market.condition_snapshot(
+                        step["token_id"],
+                        step["cutoff"],
+                        anchor=step["anchor"],
+                        requirements=[{"metric": metric} for metric in step["metrics"]],
+                    )
+                else:
+                    result = await market.snapshot(step["token_id"], step["cutoff"], step["anchor"])
+                if "capture_metadata" in result:
+                    known_tier(result["capture_metadata"])
+                results.append(stated_rows(result))
+            return results
+    finally:
+        service.time = before
+
+
+def real_registry():
+    import yaml
+
+    root = Path(__file__).resolve().parents[2] / "config"
+    registry = yaml.safe_load((root / "registry.yaml").read_text())
+    return {
+        "registry": {
+            "tokens": [
+                {name: row.get(name) for name in ("token_id", "symbol", "sector")}
+                for row in registry["tokens"]
+            ],
+            "instruments": [
+                {
+                    name: row.get(name)
+                    for name in ("instrument_id", "token_id", "venue", "market_type", "active")
+                }
+                for row in registry["instruments"]
+            ],
+            "sector_baskets": registry["sector_baskets"],
+        },
+        "semantics": yaml.safe_load((root / "semantics.yaml").read_text()),
+    }
+
+
+def small_registry():
+    def listed(venue, market, base, **fields):
+        token = {
+            "BTC": "bitcoin:BTC",
+            "ETH": "ethereum:ETH",
+            "UNI": "uniswap:UNI",
+            "CRV": "curve:CRV",
+            "GRT": "graph:GRT",
+        }[base]
+        kind = "spot" if market == "SPOT" else "perp"
+        return {
+            "instrument_id": f"{venue}:{kind}:{base}",
+            "token_id": token,
+            "venue": venue,
+            "market_type": market,
+            "quote_asset": "USDT",
+            "metadata_status": "LIVE_VERIFIED",
+            **fields,
+        }
+
+    metric = {"semantic_confidence": "UNKNOWN", "confidence": 1, "critical": True, "cadence_s": 60}
+    return {
+        "registry": {
+            "tokens": [
+                {"token_id": "bitcoin:BTC", "symbol": "BTC", "sector": "BENCHMARK"},
+                {"token_id": "ethereum:ETH", "symbol": "ETH", "sector": "BENCHMARK"},
+                {"token_id": "uniswap:UNI", "symbol": "UNI", "sector": "DEX_EXECUTION"},
+                {"token_id": "curve:CRV", "symbol": "CRV", "sector": "DEX_EXECUTION"},
+                {"token_id": "graph:GRT", "symbol": "GRT", "sector": None},
+            ],
+            "instruments": [
+                listed("binance", "SPOT", "BTC"),
+                listed("binance", "SPOT", "ETH", active=False),
+                listed("binance", "PERP_LINEAR", "UNI"),
+                listed("okx", "PERP_LINEAR", "UNI", active=True),
+                listed("bybit", "PERP_LINEAR", "UNI"),
+                listed("hyperliquid", "PERP_LINEAR", "UNI"),
+                listed("binance", "SPOT", "UNI"),
+                listed("coinbase", "SPOT", "UNI"),
+                listed("kraken", "SPOT", "CRV"),
+                listed("binance.usdm", "SPOT", "GRT"),
+                {"instrument_id": "kraken.pro:GRT", "token_id": "graph:GRT", "venue": "Kraken.Pro"},
+            ],
+            "sector_baskets": [
+                {
+                    "sector": "DEX_EXECUTION",
+                    "constituents": ["uniswap:UNI", "curve:CRV"],
+                    "weighting": "EQUAL",
+                },
+                {"sector": "BENCHMARK", "constituents": ["bitcoin:BTC", "ethereum:ETH"]},
+                {"sector": None, "constituents": ["graph:GRT"]},
+            ],
+        },
+        "semantics": {
+            "metrics": [
+                {"metric_key": key, **metric}
+                for key in (
+                    "binance.spot.aggTrade",
+                    "binance.usdm.openInterest",
+                    "binance.usdm.openInterestHist",
+                    "bybit.linear.open-interest",
+                    "kraken.spot.trade",
+                    "hyperliquid.perp.ctx",
+                    "okx.swap.open-interest",
+                )
+            ]
+        },
+        "thresholds": {
+            "base_oi_funding_interval_s": 300,
+            "hot_ticker_interval_s": 300,
+            "book_interval_s": 10,
+        },
+    }
+
+
+def iso_text(at):
+    return at.isoformat().replace("+00:00", "Z")
+
+
+def some_streams(rng, documents):
+    rows = []
+    for instrument in documents["registry"]["instruments"]:
+        if rng.random() < 0.15:
+            continue
+        since = NOW - timedelta(seconds=rng.choice([30, 600, 7200, 90000]))
+        seen = NOW - timedelta(seconds=rng.choice([0, 5, 400, 100000]))
+        common = {"instrument_id": instrument["instrument_id"], "token_id": instrument["token_id"]}
+        rows.append(
+            {
+                **common,
+                "stream": "WS",
+                "state": rng.choice(["CONNECTED", "CONNECTED", "CONNECTED", "DISCONNECTED"]),
+                "updated_at": iso_text(NOW - timedelta(seconds=rng.choice([0, 30, 31]))),
+                "connected_since": iso_text(since) if rng.random() < 0.9 else None,
+                "watermark_ts": iso_text(seen) if rng.random() < 0.8 else None,
+                "last_trade_ts": iso_text(seen) if rng.random() < 0.8 else None,
+            }
+        )
+        polls = [iso_text(NOW - timedelta(seconds=60 * n)) for n in range(rng.randint(0, 5), -1, -1)]
+        rows.append(
+            {
+                **common,
+                "stream": "KLINES_POLL",
+                "state": "CONNECTED",
+                "updated_at": iso_text(NOW),
+                "recent_polls": polls,
+            }
+        )
+    return rows
+
+
+def some_orders(rng, tokens, events=3):
+    rows = []
+    for token in tokens:
+        for event in rng.sample(range(events), rng.randint(0, events)):
+            start = NOW - timedelta(seconds=rng.randint(1, 200000))
+            end = rng.choice([None, start + timedelta(seconds=rng.randint(1, 300000))])
+            rows.append(
+                {
+                    "event_id": f"E{event}",
+                    "token_id": token,
+                    "active_from": iso_text(start),
+                    "expires_at": end and iso_text(end),
+                }
+            )
+    return rows
+
+
+def some_cutoffs(rng, orders):
+    moments = [NOW, NOW - timedelta(seconds=90), NOW - timedelta(hours=rng.randint(1, 60))]
+    moments += [datetime.fromisoformat(row["active_from"]) for row in orders]
+    return [iso_text(at) for at in moments]
+
+
+def some_market(rng, documents):
+    klines = []
+    for instrument in documents["registry"]["instruments"]:
+        for _ in range(rng.randint(0, 12)):
+            opened = NOW - timedelta(
+                minutes=rng.choice([1, 2, 60, 1440, 90 * 1440 - 1, 90 * 1440, 90 * 1440 + 1])
+            )
+            row = {
+                "instrument_id": instrument["instrument_id"],
+                "token_id": instrument["token_id"],
+                "venue": instrument["venue"],
+                "open_time": iso_text(opened),
+                "c": rng.choice(["1.5", "2", "0", "-1"]),
+                "complete": rng.random() < 0.8,
+                "recorded_at": iso_text(rng.choice([opened, NOW, NOW + timedelta(seconds=1)])),
+            }
+            if all(
+                (row["instrument_id"], row["open_time"]) != (k["instrument_id"], k["open_time"])
+                for k in klines
+            ):
+                klines.append(row)
+    kinds = [("LENDING", ""), ("UNLOCKS", ""), ("CHAIN_LIQUIDITY", "Base"), ("CHAIN_LIQUIDITY", "Ethereum")]
+    supply = []
+    for kind, chain in kinds:
+        for hours in rng.sample(range(-1, 12), rng.randint(0, 4)):
+            available = rng.random() < 0.6
+            supply.append(
+                {
+                    "token_id": "uniswap:UNI",
+                    "kind": kind,
+                    **({"chain": chain} if chain else {}),
+                    "ts": iso_text(NOW - timedelta(hours=hours)),
+                    "available": available,
+                    **({} if available else {"reason": "SOURCE_FAILED"}),
+                    {"LENDING": "pools", "UNLOCKS": "unlocks"}.get(kind, "series"): [
+                        {"amount": "1.50", "n": hours}
+                    ],
+                }
+            )
+    return klines, supply
+
+
+def snapshot_scenario(seed):
+    rng = random.Random(seed)
+    documents, token = small_registry(), "uniswap:UNI"
+    klines, supply = some_market(rng, documents)
+    anchor = iso_text(NOW - timedelta(hours=5))
+    status = rng.choice(["PENDING", "RUNNING", "COMPLETE", "PARTIAL", "FAILED"])
+    opened = status in ("PENDING", "RUNNING")
+    finished = None if opened else iso_text(NOW - timedelta(hours=1))
+    reason = {"PARTIAL": "INCOMPLETE_VENUE_WINDOWS_EXCLUDED", "FAILED": "broken", "COMPLETE": None}
+    run = {
+        "event_id": "E0",
+        "token_id": token,
+        "anchor": anchor,
+        "status": status,
+        "reason": reason.get(status, "PRE_EVENT_CAPTURE_PENDING"),
+        "finished_at": finished,
+    }
+    orders = [row for row in some_orders(rng, [token]) if row["event_id"] != "E0"]
+    held = {"event_id": "E0", "token_id": token, "active_from": anchor, "expires_at": None}
+    kinds = [
+        {"type": "T0", "ts": anchor, "ts_prec": "EXACT"},
+        {"type": "T1", "ts": anchor, "ts_prec": None},
+        {"type": "KNOWN_TO_US_AT", "ts": anchor, "ts_prec": "COLLECTION_ONLY"},
+    ]
+    other = {"type": "T0", "ts": iso_text(NOW - timedelta(hours=6)), "ts_prec": "EXACT"}
+    late, early = iso_text(NOW), iso_text(NOW - timedelta(hours=3, seconds=17))
+    asked = [
+        {"do": "snapshot", "token_id": token, "cutoff": late, "anchor": rng.choice(kinds)},
+        {"do": "snapshot", "token_id": token, "cutoff": early, "anchor": other},
+        {"do": "snapshot", "token_id": token, "cutoff": early, "anchor": None},
+        {"do": "wait", "event_id": "E0", "token_id": token, "anchor": anchor},
+        {"do": "snapshot", "token_id": token, "cutoff": late, "anchor": kinds[0]},
+        {
+            "do": "snapshot",
+            "token_id": rng.choice(["graph:GRT", "bitcoin:BTC"]),
+            "cutoff": late,
+            "anchor": kinds[1],
+        },
+        {"do": "condition", "token_id": token, "cutoff": early, "anchor": kinds[2], "metrics": ["dc.class"]},
+        {"do": "condition", "token_id": token, "cutoff": late, "anchor": None, "metrics": ["deriv.oi"]},
+    ]
+    return {
+        "documents": documents,
+        "orders": [held, *orders],
+        "streams": some_streams(rng, documents),
+        "klines": klines,
+        "supply": supply,
+        "runs": [run],
+        "asked": asked,
+    }
+
+
+def market_cases():
+    full, small = real_registry(), small_registry()
+    yield (
+        REGISTRY,
+        "registry-of-the-service",
+        registry_views,
+        {
+            "documents": full,
+            "tokens": [row["token_id"] for row in full["registry"]["tokens"]],
+        },
+    )
+    yield (
+        REGISTRY,
+        "registry-small",
+        registry_views,
+        {
+            "documents": small,
+            "tokens": [row["token_id"] for row in small["registry"]["tokens"]],
+        },
+    )
+    for seed in range(60):
+        rng = random.Random(seed)
+        orders = some_orders(rng, ["uniswap:UNI", "bitcoin:BTC"])
+        yield (
+            REGISTRY,
+            f"capture-{seed}",
+            capture_views,
+            {
+                "documents": small if seed % 2 else {**small, "thresholds": {}},
+                "orders": orders,
+                "streams": some_streams(rng, small),
+                "asked": [
+                    [token, cutoff]
+                    for cutoff in some_cutoffs(rng, orders)
+                    for token in ("uniswap:UNI", "bitcoin:BTC", "graph:GRT")
+                ],
+            },
+        )
+    for seed in range(12):
+        yield SNAPSHOTS, f"snapshot-{seed}", snapshots, snapshot_scenario(seed)
+
+
 def cases():
+    yield from market_cases()
+
     def one(token, answers, **fields):
         return {"documents": documents([token], **fields), "answers": QUIET | answers, "passes": ONCE}
 
