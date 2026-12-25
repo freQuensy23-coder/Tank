@@ -84,7 +84,27 @@ func newWorld(t *testing.T) *world {
 			LastInputAt: testkit.Now(), Model: "model", PromptVersion: "prompt",
 		})
 	}))
+	w.deliver(event)
 	return w
+}
+
+func (w *world) deliver(eventID string) {
+	w.t.Helper()
+	w.execute(`INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate,
+  build, created_at)
+VALUES ($1, 1, 'FULL', 'MAJOR', '{}', '{}', '{}', '{}', false, 'b', $2)`, eventID, testkit.Now())
+	w.execute(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, card_version,
+  status, created_at, sent_at)
+VALUES ('OUT', 'CARD', 'card:' || $1::text || ':1', -1001, 100, $1, 1, 'SENT', $2, $2)`, eventID, testkit.Now())
+}
+
+func (w *world) undeliver() {
+	w.t.Helper()
+	admin := testkit.Admin(w.t, w.store)
+	for _, table := range []string{"tank.telegram_messages", "tank.cards"} {
+		_, err := admin.Exec(testkit.Context(w.t), "DELETE FROM "+table)
+		must(w.t, err)
+	}
 }
 
 func newSet(t *testing.T, gen *config.Generation, now clock.Clock, edits contracts.TokenSheets) *plan.Set {

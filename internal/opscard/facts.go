@@ -13,7 +13,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 type Facts struct {
@@ -51,14 +50,6 @@ type Session struct {
 type Event struct {
 	EventID, Statement string
 	Class              string
-	AssessedAt         time.Time
-	ClassReasons       []string
-	Mapped             bool
-	MappedAt           time.Time
-	AnalysisSet        []string
-	TruthTokens        []string
-	DecidedTokens      []string
-	AnalysedAt         time.Time
 }
 
 type Card struct {
@@ -106,8 +97,7 @@ SELECT item.source_id, item.title, item.body, item.url, item.meta, item.status, 
 	item.content_hash IS NOT NULL AS fetched, item.relevance, item.scored_at, item.observed_at, item.read_at,
 	item.corroborates, item.session_id, item.status_reason, item.reminders_sent, item.turn_active,
 	inputs.keys AS input_keys, inputs.taken AS input_taken, inputs.contents AS input_contents,
-	e.event_id, e.statement, e.class, e.assessment, e.beneficiaries,
-	a.truth_tokens, a.decided_tokens, a.analysed_at,
+	e.event_id, e.statement, e.class,
 	c.version AS card_version, c.created_at AS card_at, c.status AS card_status, c.attempts AS card_attempts,
 	c.next_attempt_at AS card_due, c.error AS card_error, c.chat_id AS card_chat, c.message_id AS card_message,
 	p.chat_id AS sent_chat, p.message_id AS sent_message,
@@ -122,11 +112,6 @@ LEFT JOIN LATERAL (
 			OR starts_with(m.dedup_key, 'reminder:'))) inputs ON true
 LEFT JOIN tank.events e ON e.event_id = (SELECT event_id FROM chain WHERE merged_into IS NULL)
 LEFT JOIN LATERAL (
-	SELECT array_agg(DISTINCT token_id) AS truth_tokens,
-		array_agg(DISTINCT token_id) FILTER (WHERE decided_at IS NOT NULL) AS decided_tokens,
-		greatest(max(created_at), max(decided_at)) AS analysed_at
-	FROM tank.token_analyses WHERE event_id = e.event_id) a ON true
-LEFT JOIN LATERAL (
 	SELECT k.version, k.created_at, m.status, m.attempts, m.next_attempt_at, m.error, m.chat_id, m.message_id
 	FROM tank.cards k
 	LEFT JOIN tank.telegram_messages m ON m.dedup_key = 'card:' || k.event_id || ':' || k.version
@@ -139,7 +124,7 @@ LEFT JOIN LATERAL (
 	SELECT array_agg(m.content::text ORDER BY m.created_at DESC, m.id DESC) AS contents,
 		array_agg(m.created_at ORDER BY m.created_at DESC, m.id DESC) AS times
 	FROM tank.agent_sessions x JOIN tank.agent_messages m USING (session_id)
-	WHERE x.event_id = e.event_id AND m.kind = 'TOOL_RESULT' AND m.tool = 'publish_card'
+	WHERE x.event_id = e.event_id AND m.kind = 'TOOL_RESULT' AND m.tool IN ('report_event', 'publish_card')
 		AND m.tool_status <> 'ERROR') b ON true`
 )
 
@@ -165,11 +150,6 @@ type factRow struct {
 	EventID          *string
 	Statement        *string
 	Class            *string
-	Assessment       *rows.Assessment
-	Beneficiaries    *rows.Beneficiaries
-	TruthTokens      []string
-	DecidedTokens    []string
-	AnalysedAt       *time.Time
 	CardVersion      *int32
 	CardAt           *time.Time
 	CardStatus       *string
@@ -205,9 +185,7 @@ func Load(ctx context.Context, q store.Querier, policy PolicyPort, itemID string
 		f.Session = row.session(itemID)
 	}
 	if row.EventID != nil {
-		if f.Event, err = row.event(); err != nil {
-			return Facts{}, err
-		}
+		f.Event = &Event{EventID: *row.EventID, Statement: value(row.Statement), Class: value(row.Class)}
 	}
 	if row.CardVersion != nil {
 		f.Card = &Card{
@@ -267,27 +245,6 @@ func reminderOf(content string) (sent rows.ReminderPayload) {
 	return sent
 }
 
-func (r factRow) event() (*Event, error) {
-	e := &Event{
-		EventID: *r.EventID, Statement: value(r.Statement), Class: value(r.Class),
-		TruthTokens: r.TruthTokens, DecidedTokens: r.DecidedTokens, AnalysedAt: value(r.AnalysedAt),
-	}
-	var err error
-	if e.Class != "" && r.Assessment != nil {
-		e.ClassReasons = r.Assessment.ClassReasons
-		if e.AssessedAt, err = moment(r.Assessment.AssessedAt); err != nil {
-			return nil, err
-		}
-	}
-	if r.Beneficiaries != nil {
-		e.Mapped, e.AnalysisSet = true, r.Beneficiaries.AnalysisSet
-		if e.MappedAt, err = moment(r.Beneficiaries.MappedAt); err != nil {
-			return nil, err
-		}
-	}
-	return e, nil
-}
-
 func refusal(contents []string, times []time.Time) *Refusal {
 	for i, content := range contents {
 		var stored rows.ToolResultContent
@@ -308,13 +265,6 @@ func refusal(contents []string, times []time.Time) *Refusal {
 		return &Refusal{Reason: record.Str(shown, "reason"), At: times[i]}
 	}
 	return nil
-}
-
-func moment(text string) (time.Time, error) {
-	if text == "" {
-		return time.Time{}, nil
-	}
-	return timeprec.ParseTime(text)
 }
 
 func value[T any](p *T) (v T) {

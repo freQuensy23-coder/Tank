@@ -76,7 +76,7 @@ func seedPostgres(t *testing.T, s *store.Store) {
 			"magnitude": record.Record{"value": 6, "evidence": []any{"OBS-1.1"}}, "surprise": record.Record{"value": nil, "reason": "NOT_SUPPORTED"},
 		}}),
 		"truth": documents(record.Record{
-			"spot": record.Record{"W4H": record.Record{"direction": "BUY"}}, "relative": record.Record{"repricing_band": "PARTIAL"},
+			"spot": record.Record{"W4H": record.Record{"direction": "BUY"}}, "relative": record.Record{"windows": record.Record{"EVENT": record.Record{"r_btc_adj": 0.04}}},
 		}),
 		"decision": documents(record.Record{"thesis_grade": "B", "trade_grade": "C"}),
 		"balances": documents(record.Record{"balances": []any{
@@ -287,7 +287,7 @@ func TestEverySQLExampleRunsAsTheAgent(t *testing.T) {
 	for part, wanted := range map[string]string{
 		"AS claim_id, f ->> 'type'": "claim_id:OBS-1.1", "AS basis_bps": "basis_bps:100", "AS rate_8h": "rate_8h:0.0001",
 		"AS direction\nFROM mkt": "direction:BUY", "AS impact_100k_bps": "impact_100k_bps:12.5", "AS hour": "volume_native:6000",
-		"AS spot_4h": "thesis:B", "phraseto_tsquery": "item_id:ITM-1",
+		"AS spot_4h": "spot_4h:BUY", "phraseto_tsquery": "item_id:ITM-1",
 	} {
 		index := slices.IndexFunc(examples(t), func(e example) bool { return strings.Contains(e.statement, part) })
 		if index < 0 {

@@ -13,7 +13,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/cutover/pg/olddb"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -79,7 +78,8 @@ func work(t *testing.T, s *store.Store) {
 		if _, err := telegramdb.SetIncoming(ctx, tx, fresh.ID, rows.TelegramHandled, nil, nil, nil, ""); err != nil {
 			return err
 		}
-		_, err = eventsdb.CloseCall(ctx, tx, "EVT-SEED-open", "ethereum:ETH", "EXIT", now)
+		_, err = tx.Exec(ctx, `UPDATE tank.calls SET closed_at = $1::timestamptz, closed_by = 'EXIT'
+WHERE event_id = 'EVT-SEED-open' AND token_id = 'ethereum:ETH' AND closed_at IS NULL`, now)
 		return err
 	})
 }

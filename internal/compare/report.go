@@ -66,7 +66,8 @@ func grouped(found []Difference) []group {
 
 func (r *Report) Write(out io.Writer) error {
 	b := &strings.Builder{}
-	for level := 1; level <= 8; level++ {
+	for _, l := range lists() {
+		level := l.level
 		fmt.Fprintf(b, "level %d: %d rows, %d unexplained, %d waiting for a decision, %d accepted\n", level, r.Rows[level],
 			countLevel(r.Unexplained, level), countLevel(r.Waiting, level), countLevel(r.Accepted, level))
 	}

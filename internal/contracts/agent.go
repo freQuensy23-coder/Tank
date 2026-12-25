@@ -29,6 +29,7 @@ type Turn struct {
 	Prompt  PromptBundle
 	Box     Box
 	Notice  string
+	Effort  string
 }
 
 type TurnFailure struct {

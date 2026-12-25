@@ -4,12 +4,10 @@ package eventsdb_test
 
 import (
 	"context"
-	"slices"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -98,84 +96,6 @@ func TestAConditionFiresOnce(t *testing.T) {
 	expect(t, "seen false twice", seenFalse(t, s, "CND-2"), false)
 	expect(t, "after it was false", fire(t, s, "CND-2", at), true)
 	expect(t, "unknown watch", fire(t, s, "CND-9", at), false)
-}
-
-func TestANewDecisionReplacesItsOwnConditionsOnly(t *testing.T) {
-	t.Parallel()
-	s := testkit.Postgres(t)
-	addEvents(t, s, "EVT-1")
-	own := condition("CND-own", "EVT-1", "AAVE")
-	own.Origin, own.Role = "ANALYST", nil
-	added := condition("CND-3", "EVT-1", "AAVE")
-	added.NeedsClear = true
-	addWatches(t, s, condition("CND-1", "EVT-1", "AAVE"), condition("CND-2", "EVT-1", "AAVE"), own)
-	fire(t, s, "CND-1", at)
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		snapshot, err := eventsdb.Load(ctx, tx, "EVT-1")
-		if err != nil {
-			return err
-		}
-		for _, w := range snapshot.Watches {
-			if w.Origin == "DECISION" && w.Status == rows.WatchArmed {
-				if _, err := eventsdb.SetWatch(ctx, tx, w.WatchID, []rows.WatchStatus{rows.WatchArmed}, rows.WatchCancelled, at); err != nil {
-					return err
-				}
-			}
-		}
-		if err := eventsdb.ConsumeWatches(ctx, tx, []string{"CND-1"}, at); err != nil {
-			return err
-		}
-		return eventsdb.AddWatch(ctx, tx, added)
-	})
-	expect(t, "watches", text(t, s, "SELECT concat_ws(' ', watch_id, status, needs_clear, consumed_at IS NOT NULL) FROM tank.watches ORDER BY watch_id"),
-		"CND-1 FIRED f t, CND-2 CANCELLED f f, CND-3 ARMED t f, CND-own ARMED f f")
-}
-
-func TestARepeatedConditionKeepsItsArmedWatch(t *testing.T) {
-	t.Parallel()
-	s := testkit.Postgres(t)
-	addEvents(t, s, "EVT-1")
-	own, other := condition("CND-own", "EVT-1", "AAVE"), condition("CND-uni", "EVT-1", "UNI")
-	own.Origin, own.Role = "ANALYST", nil
-	addWatches(t, s, own, other)
-	decision := func(id, role string, value any) string {
-		t.Helper()
-		asked := eventdom.Condition{TokenID: "AAVE", Role: role, Text: "x", ExpiresAt: own.ExpiresAt,
-			Expr: record.Record{"metric": "price.close_vs_level", "op": "<", "value": value}}
-		var plan eventdom.WatchPlan
-		inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-			snapshot, err := eventsdb.Load(ctx, tx, "EVT-1")
-			if err != nil {
-				return err
-			}
-			mine := slices.DeleteFunc(snapshot.Watches, func(w rows.Watch) bool { return *w.TokenID != "AAVE" })
-			plan = eventdom.Reconcile([]eventdom.Condition{asked}, mine, at)
-			for _, dropped := range plan.Cancel {
-				if _, err := eventsdb.SetWatch(ctx, tx, dropped, []rows.WatchStatus{rows.WatchArmed}, rows.WatchCancelled, at); err != nil {
-					return err
-				}
-			}
-			for _, added := range plan.Add {
-				added.WatchID, added.EventID = id, "EVT-1"
-				if err := eventsdb.AddWatch(ctx, tx, added); err != nil {
-					return err
-				}
-			}
-			return nil
-		})
-		return strings.Join(plan.Keep, " ")
-	}
-	expect(t, "first decision keeps", decision("CND-1", "INVALIDATION", 1e-5), "")
-	expect(t, "fires", fire(t, s, "CND-1", at), true)
-	expect(t, "the condition that fired is asked for again", decision("CND-2", "INVALIDATION", 1e-5), "")
-	expect(t, "still true a minute later", fire(t, s, "CND-2", at), false)
-	expect(t, "seen false", seenFalse(t, s, "CND-2"), true)
-	expect(t, "one more decision keeps", decision("CND-3", "INVALIDATION", 1e-5), "CND-2")
-	expect(t, "fires with a decision in between", fire(t, s, "CND-2", at), true)
-	expect(t, "armed once more", decision("CND-4", "INVALIDATION", 1e-5), "")
-	expect(t, "another condition keeps", decision("CND-5", "UPGRADE", 330.0), "")
-	expect(t, "watches", text(t, s, `SELECT concat_ws(' ', watch_id, status, needs_clear) FROM tank.watches ORDER BY watch_id COLLATE "C"`),
-		"CND-1 FIRED f, CND-2 FIRED f, CND-4 CANCELLED t, CND-5 ARMED f, CND-own ARMED f, CND-uni ARMED f")
 }
 
 func TestAMilestoneGoesThroughItsStates(t *testing.T) {

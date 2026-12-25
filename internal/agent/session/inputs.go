@@ -23,6 +23,8 @@ type payload struct {
 	QuestionID   int64               `json:"question_id"`
 	RemindedKind contracts.InputKind `json:"reminded_kind"`
 	Missing      string              `json:"missing"`
+	TurnMinutes  float64             `json:"turn_minutes"`
+	Undisturbed  bool                `json:"undisturbed"`
 }
 
 type input struct {

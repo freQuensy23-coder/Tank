@@ -22,7 +22,7 @@ WHERE item_id = ANY(@ids::text[])`
 	eventsByID = `SELECT event_id, statement, public_at FROM tank.events WHERE event_id = ANY(@ids::text[])`
 
 	watchesByID = `SELECT watch_id, event_id, token_id, kind, origin, role, text, expr, source_id, due_at, expires_at,
-	status, needs_clear, fired_at, consumed_at, created_at FROM tank.watches WHERE watch_id = ANY(@ids::text[])`
+	status, needs_clear, fired_at, consumed_at, created_at, every_min FROM tank.watches WHERE watch_id = ANY(@ids::text[])`
 
 	factsByReading = `SELECT r.reading_id, r.event_id, f.v AS fact FROM tank.event_items r
 CROSS JOIN LATERAL jsonb_array_elements(r.facts) AS f(v)

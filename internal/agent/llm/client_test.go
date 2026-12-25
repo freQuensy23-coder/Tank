@@ -151,6 +151,22 @@ func TestRequestShape(t *testing.T) {
 	}
 }
 
+func TestARequestMayAskForAnotherEffort(t *testing.T) {
+	c, s, _ := client(t, reply{status: 200, body: answered}, reply{status: 200, body: answered})
+	r := hello()
+	r.Effort = "high"
+	for _, request := range []llm.Request{r, hello()} {
+		if _, err := c.Generate(testkit.Context(t), request); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for i, want := range []string{"high", "medium"} {
+		if reasoning, _ := s.bodies[i]["reasoning"].(map[string]any); reasoning["effort"] != want || reasoning["summary"] != "auto" {
+			t.Errorf("request %d: reasoning %v, want the effort %s", i, reasoning, want)
+		}
+	}
+}
+
 func TestAnswerKeepsReasoningPhaseAndTokensThroughStorage(t *testing.T) {
 	c, s, _ := client(t, reply{status: 200, body: answered}, reply{status: 200, body: answered})
 	first, err := c.Generate(testkit.Context(t), hello())

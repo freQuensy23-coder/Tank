@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "publish_research",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "class": {
+      "enum": [
+        "SHOCK",
+        "MAJOR",
+        "MATERIAL",
+        "LOW"
+      ],
+      "description": "The class of the event as the research leaves it, judged anew: it may be higher or lower than on the card."
+    },
+    "class_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "\\S",
+      "description": "Why this class, in one or two sentences with the decisive number or fact."
+    },
+    "card_was_wrong": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 400,
+      "description": "What the first card got wrong or left misleading, said plainly. null only when the card holds."
+    },
+    "what_happened": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "What happened according to the primary sources of both sides: each party's own release or statement. When the counterparty is silent, say so and what the silence means."
+    },
+    "size": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "How big it is in numbers against market cap, revenue, volume or supply, with the calculation shown. Name the missing input when a number cannot be computed."
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "The mechanism through which it reaches the token and its holders, or the statement that none is established."
+    },
+    "who_else": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "Who else wins or loses: suppliers, partners, competitors, execution venues and their tokens, each with the mechanism; or that no other winner or loser is credible, and why."
+    },
+    "market": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "What the market already knew; price and flows before and after the news; who traded before the news when the data allows it."
+    },
+    "unknown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What is still unknown, and how and when each point resolves."
+    },
+    "verdict": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "\\S",
+      "description": "The plain verdict: important or not, and why."
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "What you would do as an investor and why, in your own words: act or not, how, at what price or fact the view changes, and what would prove you wrong. Tank takes no action on it."
+    },
+    "not_verified": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What you could not verify, including work left unfinished at the deadline. Say that nothing is left only when every answer rests on a checked source."
+    },
+    "watch_plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What Tank watches from now on and how often: the wake schedule and the conditions you armed, or why the event needs no watching."
+    },
+    "more": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 6000,
+      "description": "Free form: your own expert questions with their answers, tables, sources and anything else an investor needs to decide that does not fit the fields above."
+    }
+  },
+  "required": [
+    "class",
+    "class_reason",
+    "card_was_wrong",
+    "what_happened",
+    "size",
+    "mechanism",
+    "who_else",
+    "market",
+    "unknown",
+    "verdict",
+    "recommendation",
+    "not_verified",
+    "watch_plan"
+  ],
+  "description": "Publish the deep research report of the current event: one message that replies to the first delivered card. Available only in the RESEARCH turn that Tank opens after the first card, and once per event: a second call is refused, later additions go with post_finding. Call it no later than turn.publish_by of the RESEARCH message (UTC; read the clock with `date -u` in the sandbox), even when the work is not complete, and name in not_verified what you could not check. A RESEARCH turn that Tank ended early for a more urgent input of the event continues in a later RESEARCH turn, where the report is still due. It also saves the class that the research supports; when that differs from the card, the reader sees both. Every answer is short and to the point, in the language of the card, with its numbers, the calculation that gives them and the source; an answer that cannot be given says so and names the missing input. Markdown is formatted as in answers. Refused until a card of the event has been delivered. published=true with delivery_status=QUEUED means accepted for delivery, not already sent."
+}

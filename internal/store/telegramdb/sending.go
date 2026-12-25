@@ -38,7 +38,7 @@ ORDER BY m.next_attempt_at, m.id LIMIT 1`
 
 	dueRestSQL = `SELECT ` + unthreadedColumns + `, coalesce(m.reply_to, CASE WHEN m.kind = 'ANSWER' THEN (
     SELECT b.message_id FROM tank.telegram_messages b
-    WHERE b.dedup_key = 'answer:' || (m.content->>'question') || ':' || ((m.content->>'part')::int - 1)
+    WHERE b.dedup_key = regexp_replace(m.dedup_key, '[^:]+$', '') || ((m.content->>'part')::int - 1)
       AND b.chat_id = m.chat_id) END) AS reply_to
 FROM tank.telegram_messages m
 WHERE m.direction = 'OUT' AND m.status = 'PENDING' AND m.kind IN ('ANSWER','FILE','NOTICE','SHEET_PROPOSAL')

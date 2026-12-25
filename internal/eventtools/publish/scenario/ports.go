@@ -19,8 +19,8 @@ import (
 var (
 	_ compute.MarketPort   = (*Market)(nil)
 	_ compute.TruthPort    = (*Truth)(nil)
+	_ compute.OpsCardsPort = (*OpsCards)(nil)
 	_ publish.OutboxPort   = (*Outbox)(nil)
-	_ publish.OpsCardsPort = (*OpsCards)(nil)
 )
 
 type Market struct {
@@ -72,6 +72,7 @@ func (o *Outbox) Enqueue(ctx context.Context, tx store.Tx, m contracts.OutMessag
 	return telegramdb.Enqueue(ctx, tx, rows.TelegramMessage{
 		Direction: rows.Out, Kind: m.Kind, DedupKey: m.Key, ChatID: m.ChatID, EventID: &m.EventID,
 		CardVersion: &m.CardVersion, SessionID: &m.SessionID, NextAttemptAt: m.NotBefore, CreatedAt: o.clock.Now(),
+		ReplyTo: m.ReplyTo,
 	})
 }
 

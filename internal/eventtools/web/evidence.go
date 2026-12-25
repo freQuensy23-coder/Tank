@@ -23,16 +23,23 @@ const (
 
 type evidence struct {
 	kind, feed, url, title, text string
+	requested                    string
 	original                     []byte
 	mediaType                    string
 	observedAt                   time.Time
 }
 
+func (e evidence) redirected() bool { return e.requested != "" && e.requested != e.url }
+
 func (e evidence) id(sessionID string) (string, error) {
-	digest, err := record.SHA256(record.Record{
+	known := record.Record{
 		"url": e.url, "raw_sha256": record.SHA256Bytes(e.original), "media_type": e.mediaType,
 		evidenceKind: e.kind, "session": sessionID,
-	})
+	}
+	if e.redirected() {
+		known[items.MetaRequestedURL] = e.requested
+	}
+	digest, err := record.SHA256(known)
 	if err != nil {
 		return "", err
 	}
@@ -48,13 +55,16 @@ func (e evidence) item(sessionID string) (rows.Item, error) {
 	if err != nil {
 		return rows.Item{}, err
 	}
+	meta := record.Record{
+		evidenceKind: e.kind, "raw_media_type": e.mediaType, "raw_size_bytes": len(e.original),
+	}
+	if e.redirected() {
+		meta[items.MetaRequestedURL] = e.requested
+	}
 	return rows.Item{
 		ItemID: id, SourceID: webSource, ExternalID: id, Feed: &e.feed, URL: &e.url, Title: &e.title, Body: &e.text,
 		ContentHash: &hash, ObservedAt: e.observedAt, NextAttemptAt: e.observedAt,
-		Meta: record.Record{
-			evidenceKind: e.kind, "raw_media_type": e.mediaType, "raw_size_bytes": len(e.original),
-		},
-		Status: rows.ItemEvidence, SessionID: &sessionID,
+		Meta: meta, Status: rows.ItemEvidence, SessionID: &sessionID,
 	}, nil
 }
 

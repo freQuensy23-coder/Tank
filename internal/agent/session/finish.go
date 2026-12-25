@@ -15,7 +15,7 @@ import (
 
 const reminderPriority = 1
 
-func (s *Service) finish(ctx context.Context, sessionID string, active input, text string) error {
+func (s *Service) finish(ctx context.Context, sessionID string, active input, text string, yielded bool) error {
 	if strings.TrimSpace(text) == "" {
 		text = EmptyText
 	}
@@ -24,8 +24,14 @@ func (s *Service) finish(ctx context.Context, sessionID string, active input, te
 		if err != nil || session == nil || session.TurnStartedAt == nil {
 			return err
 		}
+		started := *session.TurnStartedAt
 		endTurn(session)
 		session.LastInputAt = later(session.LastInputAt, s.Clock.Now())
+		if active.Kind == contracts.Research {
+			if err := s.continueResearch(ctx, tx, session, active, started, yielded); err != nil {
+				return err
+			}
+		}
 		if err := s.remind(ctx, tx, session, active); err != nil {
 			return err
 		}
@@ -54,7 +60,7 @@ func endTurn(session *rows.Session) {
 
 func (s *Service) remind(ctx context.Context, tx store.Tx, session *rows.Session, active input) error {
 	waiting, err := agentdb.Waiting(ctx, tx, session.SessionID)
-	if err != nil || len(waiting) > 0 {
+	if err != nil || len(waiting) > 0 && waiting[0].Priority < contracts.BackgroundPriority {
 		return err
 	}
 	check := review{session: *session, turnSeq: *active.row.Seq, limit: s.reminders}

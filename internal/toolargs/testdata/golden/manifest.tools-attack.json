@@ -6,8 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "attack.jsonl.gz": {
-      "cases": 5191,
-      "sha256": "8bdd01876fb51cc32464cbab42ea0c4d08a7aede9dcffb9b374f92ed1286f587"
+      "cases": 1586,
+      "sha256": "89b1ad38e8463c69bb46d484c505539a1ca669471f10bc4e1c55ff9ae2dc11fd"
     }
   }
 }

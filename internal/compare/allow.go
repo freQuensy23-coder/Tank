@@ -12,10 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 )
 
-const (
-	acceptedDifferences = 49
-	anyDepth            = "**"
-)
+const anyDepth = "**"
 
 type Verdict string
 
@@ -68,8 +65,8 @@ func Findings() (*AllowList, error) { return ParseFindings(classified) }
 
 func ParseAllowList(raw []byte) (*AllowList, error) {
 	return parseRules(raw, func(one Rule) error {
-		if one.Number < 1 || one.Number > acceptedDifferences {
-			return fault.Value("The allow-list names the accepted difference %d, which does not exist", one.Number)
+		if one.Number < 1 {
+			return fault.Value("An accepted difference needs its number")
 		}
 		if one.ID != "" || one.Verdict != "" {
 			return fault.Value("The accepted difference %d has no id and no verdict of its own", one.Number)

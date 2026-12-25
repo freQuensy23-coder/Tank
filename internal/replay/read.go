@@ -293,7 +293,9 @@ func (c *Case) readMessages(given record.Record) error {
 			if !slices.ContainsFunc(c.items, func(item Item) bool { return item.Ref == read.item }) {
 				return refuse("insufficient_fixture: the source item %s of a message is absent", read.item)
 			}
-		case contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
+		case contracts.ConditionFired, contracts.Milestone:
+		case contracts.CallExpired:
+			return refuse("this replay needs CALL_EXPIRED messages, and calls no longer expire")
 		default:
 			return refuse("Invalid subsequent replay message")
 		}

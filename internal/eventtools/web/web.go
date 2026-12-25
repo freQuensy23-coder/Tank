@@ -11,6 +11,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/webpage"
@@ -152,7 +153,8 @@ func (s *Set) fetch(ctx context.Context, _ contracts.ToolCall, args record.Recor
 		return nil, err
 	}
 	return evidence{
-		kind: fetchedPage, feed: "web:page", url: page.FinalURL, title: page.Title, text: page.Text,
+		kind: fetchedPage, feed: "web:page", url: page.FinalURL, requested: pytext.Strip(record.Str(args, "url")),
+		title: page.Title, text: page.Text,
 		original: page.Body, mediaType: page.ContentType, observedAt: page.FetchedAt,
 	}, nil
 }

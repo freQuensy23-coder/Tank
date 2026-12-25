@@ -143,13 +143,16 @@ func TestTwoTakersGetOneInput(t *testing.T) {
 
 func TestAMergeMovesNewsAndLeavesQuestionsAndReminders(t *testing.T) {
 	s := movingCase(t)
+	addInput(t, s, input("S2", contracts.KeyResearch("E2"), contracts.ResearchPriority, 0),
+		input("S2", contracts.KeyScheduleWake("W", now), contracts.WakePriority, 0),
+		input("S1", contracts.KeyResearch("E1"), contracts.ResearchPriority, 0))
 	moved := move(t, s, "S2", "S1", agentdb.MoveMerge)
 	equal(t, keys(moved), "item:I2 item:I1:2")
 	if m := moved[1]; m.SessionID != "S1" || m.Priority != 50 || !m.CreatedAt.Equal(now.Add(-time.Minute)) || m.Seq != nil ||
 		string(m.Content) != `{"payload":{"key":"item:I1"}}` {
 		t.Fatalf("%+v", m)
 	}
-	equal(t, keys(waiting(t, s, "S1")), "item:I2 item:I1:2")
+	equal(t, keys(waiting(t, s, "S1")), "research:E1 item:I2 item:I1:2")
 	equal(t, keys(waiting(t, s, "S2")), "telegram:77 reminder:1")
 	equal(t, text(t, s, itemStates), "I1 S1 WITH_AGENT, I2 S1 WITH_AGENT, I3 S2 WITH_AGENT")
 	addInput(t, s, input("S1", contracts.KeyReminder(1), 1, 0), input("S1", contracts.KeyMerge("E2"), 1, 0))

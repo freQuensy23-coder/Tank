@@ -83,26 +83,6 @@ func (p *program) coverage() *cobra.Command {
 	})
 }
 
-func (p *program) reaction() *cobra.Command {
-	var token string
-	made := command("reaction EVENT_ID", "Measure how the market moved around an event.", func(ctx context.Context, args []string) error {
-		return p.opened(ctx, func(a *app.App) (any, error) {
-			s, done, err := a.Reaction()
-			if err != nil {
-				return nil, err
-			}
-			defer done()
-			found, err := s.Measure(ctx, args[0], token)
-			if err != nil {
-				return nil, err
-			}
-			return found, nil
-		})
-	})
-	made.Flags().StringVar(&token, "token-id", "", "Only this token.")
-	return made
-}
-
 func (p *program) reanalyse() *cobra.Command {
 	var ids []string
 	var limit int

@@ -44,9 +44,8 @@ func blanked(text string) string { return identifier.ReplaceAllString(text, "@")
 func identifierKey(key string) bool {
 	single := strings.TrimSuffix(strings.TrimSuffix(key, "s"), "_id")
 	switch single {
-	case "event", "item", "reading", "observation", "obs", "fact", "claim", "analysis", "mta", "dec", "watch", "cond",
-		"condition", "call", "edge", "alert", "ems", "outlook", "out", "session":
+	case "event", "item":
 		return strings.HasSuffix(strings.TrimSuffix(key, "s"), "_id")
 	}
-	return key == "duplicate_of" || key == "merged_into"
+	return key == "duplicate_of"
 }

@@ -29,6 +29,8 @@ const (
 	pollEvery        = 5 * time.Second
 	defaultKeepDays  = 7
 	defaultReminders = 20
+
+	defaultWakeMinutes = 10
 )
 
 type Deps struct {
@@ -54,6 +56,8 @@ type Service struct {
 	folder    string
 	keepDays  float64
 	reminders int
+	limits    map[contracts.InputKind]time.Duration
+	research  researchRules
 	replay    bool
 	sheets    bool
 	loop      *workloop.Loop[string, *job]
@@ -81,14 +85,19 @@ func New(d Deps) (*Service, error) {
 		d.Log = slog.New(slog.DiscardHandler)
 	}
 	d.Log = d.Log.With(redact.LoggerKey, "tank.sessions")
-	settings := d.Gen.Settings()
+	settings, research := d.Gen.Settings(), readResearchRules(d.Gen)
 	s := &Service{
 		Deps: d, agent: agent, replay: settings.Replay,
 		folder:    filepath.Join(settings.DataDir, sessionsFolder),
 		sheets:    settings.TokenContextEnabled && !settings.Replay,
 		keepDays:  d.Gen.ThresholdFloat("session_keep_days", defaultKeepDays),
 		reminders: d.Gen.ThresholdInt("agent_completion_reminders_per_session", defaultReminders),
-		boxes:     map[string]contracts.Box{},
+		limits: map[contracts.InputKind]time.Duration{
+			contracts.Research:     minutes(research.turn),
+			contracts.ScheduleWake: minutes(d.Gen.ThresholdFloat("wake_turn_limit_min", defaultWakeMinutes)),
+		},
+		research: research,
+		boxes:    map[string]contracts.Box{},
 		loop: &workloop.Loop[string, *job]{
 			Name: "sessions", Slots: agent.MaxRunning, Poll: pollEvery, Clock: d.Clock, Log: d.Log, Lost: d.Lost,
 		},
@@ -98,6 +107,8 @@ func New(d Deps) (*Service, error) {
 	}
 	return s, nil
 }
+
+func minutes(n float64) time.Duration { return time.Duration(n * float64(time.Minute)) }
 
 func (s *Service) Session(ctx context.Context, q store.Querier, sessionID string) (*rows.Session, error) {
 	return agentdb.Session(ctx, q, sessionID)

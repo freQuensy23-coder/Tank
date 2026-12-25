@@ -14,8 +14,8 @@ import (
 
 func ownEventOnly() []string {
 	return []string{
-		"add_observation", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", "publish_card",
-		"schedule_milestone", "set_watch_condition", "propose_token_context_edit", "merge_into",
+		"get_market_truth", "schedule_milestone", "set_watch_condition", "propose_token_context_edit", "merge_into",
+		"set_wake_schedule", "post_finding", "publish_research",
 	}
 }
 
@@ -91,7 +91,7 @@ func TestAClosedSessionWithoutAnEventRecordsNothing(t *testing.T) {
 	item := w.item(50, "SES-2")
 	w.exec(`UPDATE tank.agent_sessions SET status = 'CLOSED', closed_at = opened_at WHERE session_id = 'SES-2'`)
 	before := withoutResults(w.state())
-	result := w.dispatch(w.call("SES-2", "record_event", extraction("Launch"), item))
+	result := w.dispatch(w.call("SES-2", "report_event", news("MAJOR"), item))
 	same(t, string(result.Status)+" "+result.Reason, "REFUSED Agent session SES-2 is not open")
 	same(t, withoutResults(w.state()), before)
 	call := w.call("SES-9", "get_event", `{}`)
@@ -102,6 +102,7 @@ func TestAClosedSessionWithoutAnEventRecordsNothing(t *testing.T) {
 
 func TestADisarmDuringTheFiringEndsInOneState(t *testing.T) {
 	w := newWorld(t)
+	w.delivered("SES-1")
 	for round := range 12 {
 		w.dispatch(w.call("SES-1", "set_watch_condition", metric(round)))
 		id := w.list(`SELECT watch_id FROM tank.watches WHERE status = 'ARMED'`)
@@ -128,7 +129,6 @@ func TestNewsThatTheAgentLeftUnfinishedIsDoneOnceItIsRecorded(t *testing.T) {
 	w := newWorld(t)
 	item := w.item(50, "SES-1")
 	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'AGENT_INCOMPLETE' WHERE item_id = $1`, item)
-	raw := strings.Replace(observation("CORROBORATION"), "{", `{"item_id": "`+item+`", `, 1)
-	same(t, w.dispatch(w.call("SES-1", "add_observation", raw)).Status, rows.ToolOK)
+	same(t, w.dispatch(w.call("SES-1", "report_event", repeated(), item)).Status, rows.ToolOK)
 	same(t, w.list(`SELECT concat(status, outcome) FROM tank.items WHERE item_id = $1`, item), "DONE")
 }

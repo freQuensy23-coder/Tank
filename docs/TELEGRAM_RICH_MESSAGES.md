@@ -1,10 +1,10 @@
 # Telegram card formatting
 
-Cards use the Telegram Bot API method `sendRichMessage` with `rich_message.blocks`. The score line is a table with the full names of the seven dimensions, the scores out of 10 and the stored explanation of each. A missing score is "Not assessed"; zero stays zero. Texts of the agent are plain strings, never read as HTML or Markdown.
+A new card is one short text message, about five lines: the header with the level, the tokens and the type of source; what happened; why it matters; "Not confirmed" when there is something; the last line with the link to the source, its time and "deep report in about 30 minutes". It is sent with `sendMessage` as HTML with a bold header and the source as a link. Texts of the agent are escaped, never read as HTML or Markdown. An update has the same shape, starts with `UPDATE` and promises no report.
 
-`publish_card` stores the finished message in `tank.cards.body`: the blocks, and the same card as plain text, which is used when a reader asks about it. The sender sends exactly this content, also when it tries again. A second message for the same version cannot exist, because its key in `tank.telegram_messages` is unique.
+`report_event` stores the finished message in `tank.cards.body` as plain text, which is also used when a reader asks about it. Cards of earlier releases keep their `rich_message` blocks; one that still waits is sent with `sendRichMessage`. The sender sends exactly this content, also when it tries again. A second message for the same version cannot exist, because its key in `tank.telegram_messages` is unique.
 
-Tank sets no length limit of its own. A card above Telegram's own limits, 32,768 characters or 500 blocks, is refused when it is published, with the counts. Nothing is cut.
+The schema of `report_event` caps every text of a card, so a card always fits one message. Nothing is cut.
 
 Replies and forwarded messages may carry `rich_message` instead of `text`. The receiver turns texts, tables, nested blocks and lists into plain text before it looks for the card and passes the question to the agent.
 

@@ -3,7 +3,6 @@ package eventdom
 import (
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 )
 
@@ -24,25 +23,7 @@ type StageChange struct {
 	At        time.Time
 }
 
-type Derived struct {
-	OpenCalls         []rows.Call
-	UntoldCalls       []rows.Call
-	UntoldMilestones  []rows.Watch
-	NewestByToken     map[string]rows.Analysis
-	NewestDecidedOnes map[string]rows.Analysis
-}
-
-type Condition struct {
-	TokenID, Role, Text string
-	Expr                record.Record
-	ExpiresAt           time.Time
-}
-
-type WatchPlan struct {
-	Keep   []string
-	Cancel []string
-	Add    []rows.Watch
-}
+type Derived struct{ UntoldMilestones []rows.Watch }
 
 type References struct {
 	OpenCallTokens  map[string]bool

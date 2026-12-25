@@ -13,7 +13,6 @@ type Document struct {
 	Analyses    []record.Record
 	Cards       []record.Record
 	Watches     []record.Record
-	Calls       []record.Record
 	ToolResults []record.Record
 }
 
@@ -25,7 +24,7 @@ type section struct {
 func (d *Document) sections() []section {
 	return []section{
 		{"items", &d.Items}, {"events", &d.Events}, {"analyses", &d.Analyses}, {"cards", &d.Cards},
-		{"watches", &d.Watches}, {"calls", &d.Calls}, {"tool_results", &d.ToolResults},
+		{"watches", &d.Watches}, {"tool_results", &d.ToolResults},
 	}
 }
 

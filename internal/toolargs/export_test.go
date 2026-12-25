@@ -1,3 +1,3 @@
 package toolargs
 
-func IsReference(field string) bool { return fieldKind("", field) != "" }
+func IsReference(field string) bool { return fieldKind(field) != "" }

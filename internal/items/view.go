@@ -17,6 +17,7 @@ const (
 	MetaMedia           = "media"
 	MetaRecaptured      = "recaptured"
 	MetaPublishedReason = "published_reason"
+	MetaRequestedURL    = "requested_url"
 
 	webClass       = "SECONDARY"
 	collectionOnly = "COLLECTION_ONLY"
@@ -36,7 +37,7 @@ const (
 
 func Hidden(name string) bool {
 	switch name {
-	case MetaRepository, MetaAssets, MetaCMS, MetaMedia, MetaRecaptured, MetaPublishedReason:
+	case MetaRepository, MetaAssets, MetaCMS, MetaMedia, MetaRecaptured, MetaPublishedReason, MetaRequestedURL:
 		return true
 	}
 	return false

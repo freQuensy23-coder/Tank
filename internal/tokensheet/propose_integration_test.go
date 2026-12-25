@@ -22,15 +22,11 @@ func (w *world) replay(c record.Record) (any, error) {
 	if text := record.Str(c, "sheet"); text != "" {
 		w.imported(token, text)
 	}
-	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event,
-		append([]string{}, record.Strings(c, "mentioned")...))
-	if edges := record.List(c, "edges"); len(edges) > 0 {
-		raw, err := record.Canonical(record.Record{"edges": edges})
-		if err != nil {
-			return nil, err
-		}
-		w.execute(`UPDATE tank.events SET beneficiaries = $2::jsonb WHERE event_id = $1`, event, raw)
+	tokens := append([]string{}, record.Strings(c, "mentioned")...)
+	for _, edge := range record.List(c, "edges") {
+		tokens = append(tokens, record.Str(edge.(record.Record), "token_id"))
 	}
+	w.execute(`UPDATE tank.events SET token_ids = $2 WHERE event_id = $1`, event, tokens)
 	if changed := record.Map(c, "settings"); changed != nil {
 		bot, chat := "fake", opsChat
 		if value, given := changed["telegram_token"]; given && value == nil {

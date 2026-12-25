@@ -45,7 +45,7 @@ func TestKillBetweenEffectAndCommitLeavesNeither(t *testing.T) {
 	if class(t, s, created) != "" || results(t, s) != 0 {
 		t.Error("a killed call left something")
 	}
-	got := dispatch(t, with(t, s, setClass(nil)), call("set_assessment", "c1", assessed()))
+	got := dispatch(t, with(t, s, setClass(nil)), call("post_finding", "c1", finding))
 	if got.Status != rows.ToolOK || class(t, s, created) != "MATERIAL" || results(t, s) != 1 {
 		t.Errorf("the call after the restart: %+v", got)
 	}
@@ -57,7 +57,7 @@ func dieInTheTransaction(t *testing.T, url string) {
 	})
 	must(t, err)
 	defer s.Close()
-	c := call("set_assessment", "c1", assessed())
+	c := call("post_finding", "c1", finding)
 	_, err = with(t, s, setClass(nil)).Dispatch(testkit.Context(t), c,
 		func(ctx context.Context, tx store.Tx, r contracts.ToolResult) error {
 			if err := writer(c)(ctx, tx, r); err != nil {

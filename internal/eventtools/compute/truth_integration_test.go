@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish/scenario"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -17,16 +18,6 @@ import (
 )
 
 const second = "uniswap:UNI"
-
-func two(t *testing.T) record.Record {
-	start := scenario.Start(t)
-	mapped := record.Map(start, "map")
-	edge := record.CloneRecord(mapped["edges"].([]any)[0].(record.Record))
-	edge["edge_id"], edge["token_id"], edge["role"] = "EDG-uniswap", second, "SECONDARY"
-	mapped["edges"] = append(mapped["edges"].([]any), edge)
-	mapped["analysis_set"] = []any{scenario.Token, second}
-	return start
-}
 
 func asked(tokens ...any) record.Record { return record.Record{"token_ids": tokens} }
 
@@ -36,29 +27,6 @@ func paths(shown record.Record) []string {
 		found = append(found, record.Str(entry.(record.Record), "path"))
 	}
 	return found
-}
-
-func TestPort_test_least_repriced_ranks_all_credible_tokens_on_partial_refresh(t *testing.T) {
-	w := scenario.New(t)
-	start := two(t)
-	start["truths"] = []any{}
-	w.Build(start)
-	early, heavy := w.Truths(), w.Truths()
-	record.Map(early, "relative")["repricing_band"] = "UNPRICED"
-	record.Map(heavy, "relative")["repricing_band"] = "HEAVY"
-	w.AddTruth(second, testkit.Now().Add(-5*time.Minute), early)
-	w.Truth.Fresh = map[string]record.Record{scenario.Token: heavy}
-	shown := w.Accepted("get_market_truth", asked(scenario.Token))
-	if least := record.Map(shown, "least_repriced_edge"); least["role"] != "SECONDARY" {
-		t.Fatal(shown)
-	}
-	stored := w.Event().Beneficiaries.LeastRepriced
-	if stored == nil || *stored.EdgeID != "EDG-uniswap" {
-		t.Fatalf("%+v", stored)
-	}
-	if !slices.Equal(w.Market.Captured, []string{scenario.Token}) || !slices.Equal(w.Ops.Events, []string{scenario.Event}) {
-		t.Fatal(w.Market.Captured, w.Ops.Events)
-	}
 }
 
 func TestPort_test_market_truth_before_a_scheduled_t0_escalates_at_t1_then_again_at_t0(t *testing.T) {
@@ -119,8 +87,7 @@ func TestPort_test_market_analysis_boundary_rejects_collection_clock_precision(t
 }
 
 func TestTokenAskedTwiceIsCalculatedOnce(t *testing.T) {
-	w := scenario.New(t)
-	w.Build(two(t))
+	w := scenario.Begin(t)
 	shown := w.Accepted("get_market_truth", asked(scenario.Token, second, scenario.Token))
 	want := []string{
 		"/workspace/market_truth/world_WLD_20261224T0000Z.json", "/workspace/market_truth/uniswap_UNI_20261224T0000Z.json",
@@ -140,21 +107,6 @@ func TestMarketTruthFailuresLeaveNoAnswer(t *testing.T) {
 	w.Truth.Err, w.Ops.Err = nil, errors.New("lost")
 	if result := w.Dispatch("get_market_truth", asked(scenario.Token)); result.Status != rows.ToolError {
 		t.Fatal(result)
-	}
-	if w.Event().Beneficiaries.LeastRepriced != nil {
-		t.Fatal("the ranking of a failed call was kept")
-	}
-}
-
-func TestEventClosedMeanwhileKeepsItsMap(t *testing.T) {
-	w := scenario.Begin(t)
-	w.Truth.Before = func() { w.ChangeEvent(record.Record{"lifecycle": "CLOSED"}) }
-	shown := w.Accepted("get_market_truth", asked(scenario.Token))
-	if _, ranked := shown["least_repriced_edge"]; ranked || len(paths(shown)) != 1 {
-		t.Fatal(shown)
-	}
-	if w.Event().Beneficiaries.LeastRepriced != nil {
-		t.Fatal("a closed event was changed")
 	}
 }
 
@@ -199,28 +151,25 @@ func TestMarketTruthNeverLeavesTheWorkspace(t *testing.T) {
 	}
 }
 
-func TestPort_test_late_replay_ranks_beneficiaries_on_the_newest_stored_truth(t *testing.T) {
+func TestMarketDataWorksForEveryEventWorthResearching(t *testing.T) {
 	w := scenario.New(t)
-	start := two(t)
-	start["truths"] = []any{}
-	w.Build(start)
-	called := testkit.Now().Add(-30 * time.Minute)
-	band := func(name string) record.Record {
-		truth := w.Truths()
-		record.Map(truth, "relative")["repricing_band"] = name
-		return truth
+	fit := asked(scenario.Token, second)
+	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
+	w.ChangeEvent(record.Record{"class": "LOW"})
+	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
+	w.Announce(contracts.CardNews{What: "x", Why: "y", Link: rows.LinkOrigin, Lead: "z"}, record.Record{"class": "MATERIAL"})
+	w.ChangeEvent(record.Record{"class": "LOW"})
+	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
+	w.Send()
+	w.Accepted("get_market_truth", fit)
+	w.ChangeEvent(record.Record{"class": "MATERIAL"})
+	shown := w.Accepted("get_market_truth", fit)
+	if _, ranked := shown["least_repriced_edge"]; ranked || len(paths(shown)) != 2 {
+		t.Fatal(shown)
 	}
-	w.AddTruth(scenario.Token, called.Add(10*time.Minute), band("UNPRICED"))
-	w.AddTruth(second, called.Add(time.Minute), band("HEAVY"))
-	w.Truth.Fresh = map[string]record.Record{second: band("NEGATIVE")}
-	late := w.Call("get_market_truth", asked(second))
-	late.CalledAt = called.Add(5 * time.Second)
-	result, err := w.Tools.Dispatch(testkit.Context(t), late, scenario.Write(late))
-	scenario.Must(t, err)
-	if result.Status != rows.ToolOK || !w.Truth.Cutoffs[0].Equal(called) {
-		t.Fatal(result.Text, w.Truth.Cutoffs)
+	if !slices.Equal(w.Market.Captured, []string{scenario.Token, second, scenario.Token, second}) {
+		t.Fatal(w.Market.Captured)
 	}
-	if least := w.Event().Beneficiaries.LeastRepriced; least == nil || *least.EdgeID == "EDG-uniswap" {
-		t.Fatalf("%+v", least)
-	}
+	w.Refused("Ask for at most 5 tokens in one call", "get_market_truth",
+		asked("world:WLD", "uniswap:UNI", "bitcoin:BTC", "ethereum:ETH", "aave:AAVE", scenario.Token))
 }

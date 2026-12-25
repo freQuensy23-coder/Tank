@@ -177,6 +177,8 @@ var inputNames = map[contracts.InputKind]string{
 	contracts.ConditionFired: "сработало условие наблюдения",
 	contracts.Milestone:      "наступил срок этапа события",
 	contracts.CallExpired:    "истёк срок рекомендации",
+	contracts.Research:       "исследование после первой карточки",
+	contracts.ScheduleWake:   "проверка по расписанию",
 }
 
 func (n *Notices) InputFailed(

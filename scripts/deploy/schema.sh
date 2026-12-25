@@ -52,3 +52,19 @@ SQL
   printf 'SET ROLE tank_owner;\n%s\n' "$script" | admin tank -1 || return 1
   echo "PostgreSQL is at $(admin tank -c 'SELECT max(version) FROM tank.schema_migrations')"
 }
+
+withdraw_ahead() {
+  local ahead
+  ahead=$(admin tank -c "SELECT to_regclass('tank.schema_migrations_ahead') IS NOT NULL") || return 1
+  [ "$ahead" = t ] || return 0
+  ahead=$(admin tank -c "SELECT count(*) FROM tank.schema_migrations_ahead WHERE version = '0002_deep_research'") || return 1
+  [ "$ahead" != 0 ] || return 0
+  stop_service tank 75 || return 1
+  admin tank -1 <<'SQL' || return 1
+SET ROLE tank_owner;
+DELETE FROM tank.agent_messages WHERE kind = 'INPUT' AND seq IS NULL
+  AND (starts_with(dedup_key, 'research:') OR starts_with(dedup_key, 'wake:'));
+UPDATE tank.watches SET status = 'CANCELLED' WHERE kind = 'SCHEDULE' AND status = 'ARMED';
+SQL
+  echo 'waiting research and wake schedules, unknown to this release, are withdrawn'
+}

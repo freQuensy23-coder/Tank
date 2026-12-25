@@ -20,9 +20,18 @@ var (
 )
 
 func (s *Service) Post(ctx context.Context, tx store.Tx, in contracts.Input) (contracts.Posted, error) {
+	if in.Priority >= contracts.BackgroundPriority && !s.background() {
+		return contracts.Posted{Skipped: true}, nil
+	}
 	target, _, err := s.address(ctx, tx, in.To)
 	if err != nil {
 		return contracts.Posted{}, err
+	}
+	if in.IfIdle {
+		busy, err := s.occupied(ctx, tx, target)
+		if err != nil || busy {
+			return contracts.Posted{SessionID: target.SessionID, Skipped: busy}, err
+		}
 	}
 	added, err := s.add(ctx, tx, target, in.Key, in.Priority, in.Payload)
 	if err != nil {
@@ -32,6 +41,16 @@ func (s *Service) Post(ctx context.Context, tx store.Tx, in contracts.Input) (co
 		s.Log.Warn("The session already has this input", "session_id", target.SessionID, "key", in.Key)
 	}
 	return contracts.Posted{SessionID: target.SessionID, Duplicate: !added}, nil
+}
+
+func (s *Service) background() bool { return !s.replay && s.loop.Slots > 1 }
+
+func (s *Service) occupied(ctx context.Context, tx store.Tx, session rows.Session) (bool, error) {
+	if session.TurnStartedAt != nil || session.TurnAttempts > 0 {
+		return true, nil
+	}
+	waiting, err := agentdb.Waiting(ctx, tx, session.SessionID)
+	return len(waiting) > 0, err
 }
 
 func (s *Service) PostItem(

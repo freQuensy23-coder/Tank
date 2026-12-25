@@ -4,15 +4,10 @@ package replay
 
 import (
 	"context"
-	"slices"
-	"strings"
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-
 	"github.com/freQuensy23-coder/Tank/internal/clock"
-	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/sourceparse"
 	"github.com/freQuensy23-coder/Tank/internal/sources"
@@ -114,69 +109,6 @@ func TestAReadThatTheClockHasPassedDoesNotMoveIt(t *testing.T) {
 	must(t, l.reach(t.Context(), at(t, "2020-03-01T12:15:00Z")))
 	same(t, timeprec.ISO(w.Clock.Now()), "2020-03-01T12:15:00Z")
 	refused(t, l.reach(t.Context(), at(t, "2020-03-01T12:30:01Z")), "clock must advance monotonically within cutoff")
-}
-
-const openCallSQL = `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at)
-SELECT 'CAL-1', event_id, 'uniswap:UNI', version, @opened::timestamptz FROM tank.cards`
-
-func (s *stage) caller(opened string) {
-	var refusals []string
-	s.analyst(&refusals)
-	think := s.think
-	s.think = func(ctx context.Context, turn contracts.Turn, ask ask) error {
-		if err := think(ctx, turn, ask); err != nil || turn.Kind != contracts.NewItem {
-			return err
-		}
-		_, err := store.Affected(ctx, s.world.Store, openCallSQL, pgx.NamedArgs{"opened": opened})
-		return err
-	}
-}
-
-func expiring(timer string) record.Record {
-	return record.Record{"messages": []any{
-		record.Record{"at": "2020-03-01T12:01:00Z", "kind": "NEW_ITEM", "item": "i1"},
-		record.Record{"at": "2020-03-01T12:10:00Z", "kind": "CONDITION_FIRED"},
-		record.Record{"at": timer, "kind": "CALL_EXPIRED", "call": "CAL-OLD"},
-	}}
-}
-
-func TestPort_native_replay_reruns_expiry(t *testing.T) {
-	for name, tc := range map[string]struct{ opened, timer string }{
-		"in its own minute":        {"2020-02-23T12:12:00Z", "2020-03-01T12:12:00Z"},
-		"later in the same minute": {"2020-02-23T12:10:30Z", "2020-03-01T12:10:40Z"},
-	} {
-		t.Run(name, func(t *testing.T) {
-			s := newStage(t)
-			s.caller(tc.opened)
-			report := s.finished(s.given(expiring(tc.timer)), FreshSession)
-			kinds := strings.Fields(s.kinds())
-			slices.Sort(kinds)
-			same(t, strings.Join(kinds, " "), "CALL_EXPIRED CONDITION_FIRED NEW_ITEM")
-			same(t, record.Str(report.Output.Calls[0], "closed_by"), "EXPIRED")
-		})
-	}
-}
-
-func TestACallExpiresAtItsOwnTimeAlsoWhenTheClockHasPassedIt(t *testing.T) {
-	s := newStage(t)
-	s.caller("2020-02-23T12:12:00Z")
-	think := s.think
-	s.think = func(ctx context.Context, turn contracts.Turn, ask ask) error {
-		if turn.Kind == contracts.ConditionFired {
-			ask("fetch_page", record.Record{"url": "https://late.io"})
-		}
-		return think(ctx, turn, ask)
-	}
-	late := page("2020-03-01T12:13:00Z", "Late", nil)
-	late["arguments"] = record.Record{"url": "https://late.io"}
-	changes := expiring("2020-03-01T12:12:00Z")
-	changes["web"] = []any{page("2020-03-01T12:01:30Z", "Announcement", nil), late}
-	var closed string
-	s.before = func(w *World) {
-		closed = s.list(w, `SELECT to_char(closed_at AT TIME ZONE 'UTC', 'HH24:MI') FROM tank.calls`)
-	}
-	s.finished(s.given(changes), FreshSession)
-	same(t, []any{s.kinds(), closed}, []any{"NEW_ITEM CONDITION_FIRED CALL_EXPIRED", "12:12"})
 }
 
 func TestAPanicWaitsForTheRunningServices(t *testing.T) {

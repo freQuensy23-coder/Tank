@@ -51,7 +51,7 @@ func hotSet(t *testing.T, raw []byte) (any, error) {
 	s, ctx, now := testkit.Postgres(t), testkit.Context(t), testkit.Now()
 	defer s.Close()
 	addEvents(t, s, args.Events...)
-	setCalls(t, s, args.Calls)
+	holdRecordedCalls(t, s, args.Calls)
 	addWatches(t, s, args.Watches)
 	classes := map[string]int16{}
 	for _, e := range args.Events {
@@ -82,7 +82,7 @@ func hotSet(t *testing.T, raw []byte) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	setCalls(t, s, args.LaterCalls)
+	holdRecordedCalls(t, s, args.LaterCalls)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		_, err := capturedb.RefreshExpiry(ctx, tx, now)
 		return err
@@ -423,7 +423,7 @@ func TestAnExpiredOrderStartsAgain(t *testing.T) {
 	}
 }
 
-func TestExpiryFollowsCallsWatchesAndTheEvent(t *testing.T) {
+func TestExpiryFollowsWatchesAndTheEventAndNoOldCall(t *testing.T) {
 	s, now := testkit.Postgres(t), testkit.Now()
 	addEvents(t, s,
 		event{ID: "called", KnownAt: *at(-500)}, event{ID: "watched", KnownAt: *at(-500)},
@@ -431,13 +431,13 @@ func TestExpiryFollowsCallsWatchesAndTheEvent(t *testing.T) {
 		event{ID: "verified", KnownAt: *at(-1), PublicAt: at(-2), EventTime: at(-3), Verified: true},
 		event{ID: "vague", KnownAt: *at(-1), Verified: true}, event{ID: "old", KnownAt: *at(-73)}, event{ID: "dropped", KnownAt: now},
 	)
-	setCalls(t, s, []protection{{EventID: "called", TokenID: "x", Status: "OPEN"}, {EventID: "known", TokenID: "other", Status: "OPEN"}, {EventID: "dropped", TokenID: "x", Status: "OPEN"}})
+	execute(t, s, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at) VALUES ('c', 'called', 'x', 1, now())`, nil)
 	addWatches(t, s, []protection{
 		{EventID: "watched", TokenID: "x", Status: "ARMED", ExpiresAt: *at(1)},
 		{EventID: "known", TokenID: "x", Status: "ARMED", ExpiresAt: now},
 		{EventID: "public", TokenID: "x", Status: "CANCELLED", ExpiresAt: *at(1)},
 	})
-	want := map[string]*time.Time{"called": nil, "watched": nil, "known": at(71), "public": at(70), "verified": at(69), "vague": at(71), "old": at(0), "dropped": at(-1)}
+	want := map[string]*time.Time{"called": at(0), "watched": nil, "known": at(71), "public": at(70), "verified": at(69), "vague": at(71), "old": at(0), "dropped": at(-1)}
 	for id := range want {
 		expires := at(9)
 		if id == "dropped" {

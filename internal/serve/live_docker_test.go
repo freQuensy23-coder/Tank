@@ -564,7 +564,7 @@ const slowQuestion = "Запусти в песочнице одной коман
 
 func TestLiveKillsInsideCallsAndTools(t *testing.T) {
 	w, l := newLiveWorld(t, "kills", launch)
-	w.arm("inside:1", "model:3", "tool:record_event", "inside:5", "tool:set_assessment")
+	w.arm("inside:1", "model:3", "tool:report_event", "inside:5", "tool:publish_research")
 	s, _ := w.first(l)
 	s.idle("the analysis", 1)
 	kills := s.kills
@@ -689,7 +689,7 @@ func TestLiveCompactions(t *testing.T) {
 	for n, question := range []string{
 		"Запомни кодовое слово проверки: ФЛАМИНГО-7. Прочитай целиком /home/user/.skills/tank-data/references/DATA_GUIDE.md тремя частями и скажи, " +
 			"сколько в нём примеров SQL.",
-		"Прочитай ещё раз целиком DATA_GUIDE.md и skills tank-event-analyst (все JSON-схемы в /home/user/.skills/tank-event-analyst) по одному файлу и перечисли поля publish_card.",
+		"Прочитай ещё раз целиком DATA_GUIDE.md и skills tank-event-analyst (все JSON-схемы в /home/user/.skills/tank-event-analyst) по одному файлу и перечисли поля report_event.",
 		"Какое кодовое слово я просил запомнить, какой event_id у нашего события, какой класс ты ему поставил и какие два главных факта его обосновали? Без инструментов.",
 	} {
 		l.ask(question)

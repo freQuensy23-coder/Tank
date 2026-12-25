@@ -77,6 +77,7 @@ func TestSaveKeepsWhatMayOnlyMoveOneWay(t *testing.T) {
 	want := next
 	want.KnownAt, want.LastNewsAt, want.MajorAt = at, at, ptr(at)
 	want.Entities, want.Reviews = []rows.Entity{}, fullEvent("EVT-1").Reviews
+	want.Assessment, want.Beneficiaries = fullEvent("EVT-1").Assessment, fullEvent("EVT-1").Beneficiaries
 	same(t, "saved event", stored, want)
 
 	next.KnownAt, next.LastNewsAt, next.MajorAt = at.Add(-time.Hour), at.Add(time.Hour), ptr(at.Add(time.Hour))
@@ -108,36 +109,19 @@ func TestSaveDoesNotReviveAMergedEvent(t *testing.T) {
 	must(t, save(*merged))
 }
 
-func TestReviewsAreAppended(t *testing.T) {
+func TestTheReviewsOfThePastStayReadable(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvents(t, s, "EVT-1")
 	addCard(t, s, card("EVT-1", 1, rows.CardFull, at), "PENDING")
-	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		return errors.Join(
-			eventsdb.AddReview(ctx, tx, "EVT-1", rows.Review{Label: "LATE", Notes: "a"}),
-			eventsdb.AddReview(ctx, tx, "EVT-1", rows.Review{Label: "NOISE", MissReason: ptr("m")}),
-			eventsdb.AddCardReview(ctx, tx, "EVT-1", 1, rows.Review{Label: "CATCH"}),
-			eventsdb.AddCardReview(ctx, tx, "EVT-1", 1, rows.Review{Label: "FALSE_ALARM", Reviewer: "r"}))
-	})
+	exec(t, s, `UPDATE tank.events SET reviews = '[{"label": "LATE", "notes": "a"}, {"label": "NOISE", "miss_reason": "m"}]'`)
+	exec(t, s, `UPDATE tank.cards SET reviews = '[{"label": "CATCH"}, {"label": "FALSE_ALARM", "reviewer": "r"}]'`)
 	stored, err := eventsdb.Get(ctx, s, "EVT-1")
 	must(t, err)
 	same(t, "event reviews", stored.Reviews, []rows.Review{{Label: "LATE", Notes: "a"}, {Label: "NOISE", MissReason: ptr("m")}})
 	sent, err := eventsdb.Card(ctx, s, "EVT-1", 1)
 	must(t, err)
 	same(t, "card reviews", sent.Reviews, []rows.Review{{Label: "CATCH"}, {Label: "FALSE_ALARM", Reviewer: "r"}})
-	for want, add := range map[string]func(ctx context.Context, tx store.Tx) error{
-		"Missing evt.events: EVT-9": func(ctx context.Context, tx store.Tx) error {
-			return eventsdb.AddReview(ctx, tx, "EVT-9", rows.Review{})
-		},
-		"Missing out.alerts: EVT-1:2": func(ctx context.Context, tx store.Tx) error {
-			return eventsdb.AddCardReview(ctx, tx, "EVT-1", 2, rows.Review{})
-		},
-	} {
-		if err := s.InTx(ctx, add); !errors.Is(err, eventsdb.ErrNotFound) || err.Error() != want {
-			t.Errorf("%v, want %s", err, want)
-		}
-	}
 }
 
 func TestReadingsAndFacts(t *testing.T) {

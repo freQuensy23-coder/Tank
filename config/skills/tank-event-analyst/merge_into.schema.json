@@ -6,11 +6,11 @@
   "properties": {
     "event_id": {
       "type": "string",
-      "description": "Event ID (EVT-\u2026); find it with read-only SQL (tank-data data guide, \u00abFinding record IDs for tool arguments\u00bb), \u00abEvents by statement, time or token\u00bb."
+      "description": "The earlier open event: its event_key (EVT-…) from the brief or from list_open_events, or an ID found with read-only SQL (tank-data data guide, «Finding record IDs for tool arguments»), «Events by statement, time or token»."
     }
   },
   "required": [
     "event_id"
   ],
-  "description": "Merge the current event into the earlier open event that covers the same real-world development, named by its event_id. Observations and claims move to the surviving event, which keeps the earlier known-to-us time; the current event becomes MERGED."
+  "description": "Merge the event of this session into the earlier open event that covers the same real-world development. Sources and claims move to the surviving event, which keeps the earlier known-to-us time; a report that the reader was promised for this event is delivered by the survivor."
 }

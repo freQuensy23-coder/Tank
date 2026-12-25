@@ -1,21 +1,20 @@
 package write
 
 import (
-	"regexp"
-	"strings"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-var dateOnly = regexp.MustCompile(`^\d{4}-(\d{2}-\d{2}|W\d{2}(-\d)?)$|^\d{4}W\d{2}\d?$`)
+const staleGrade = "STALE"
 
 type publicTime struct {
 	at        *time.Time
 	precision *rows.Precision
-	basis     string
+	basis     *string
 }
 
 func readPublic(args record.Record) (publicTime, error) {
@@ -29,51 +28,36 @@ func readPublic(args record.Record) (publicTime, error) {
 	case rows.PrecisionExact, rows.PrecisionHour, rows.PrecisionDay:
 		precision = declared
 	}
-	return publicTime{at: stamp.Value, precision: &precision, basis: record.Str(given, "basis")}, nil
+	public := publicTime{at: stamp.Value, precision: &precision}
+	if basis := pytext.Strip(record.Str(given, "basis")); basis != "" {
+		public.basis = &basis
+	}
+	return public, nil
 }
 
-func readEventTime(args record.Record) (*time.Time, error) {
-	stamp, err := timeprec.Propagate(args, "event_time", timeprec.PropagateOptions{})
-	if err != nil {
-		return nil, err
+func freshness(public publicTime, seen time.Time, knownBefore bool) string {
+	if knownBefore {
+		return staleGrade
 	}
-	if stamp.Precision != timeprec.Exact || dateOnly.MatchString(record.Str(record.Map(args, "event_time"), "value")) {
-		return nil, nil
+	if public.at == nil {
+		return "FRESH"
 	}
-	return stamp.Value, nil
-}
-
-func timingConfidence(args record.Record, precision rows.Precision) string {
-	if given := record.Str(args, "timing_confidence"); given != "" {
-		return given
+	latest := *public.at
+	switch *public.precision {
+	case rows.PrecisionHour:
+		latest = latest.Add(time.Hour)
+	case rows.PrecisionDay:
+		latest = latest.Add(24 * time.Hour)
 	}
-	switch precision {
-	case rows.PrecisionExact:
-		return "HIGH"
-	case rows.PrecisionUnknown:
-		return "LOW"
+	switch age := seen.Sub(latest); {
+	case age <= time.Hour:
+		return "FRESH"
+	case age <= 4*time.Hour:
+		return "NORMAL"
+	case age <= 8*time.Hour:
+		return "MEDIUM"
+	case age <= 24*time.Hour:
+		return "POOR"
 	}
-	return "MEDIUM"
-}
-
-func basisText(basis string, checked []string, claims []rows.Fact, confidence string) *string {
-	var lines []string
-	if basis != "" {
-		lines = append(lines, basis)
-	}
-	for _, source := range checked {
-		lines = append(lines, "checked sources: "+source)
-	}
-	for _, claim := range claims {
-		if !claim.Verified && claim.VerificationMissing != nil && *claim.VerificationMissing != "" {
-			lines = append(lines, "failed checks: "+*claim.VerificationMissing)
-		}
-	}
-	if confidence != "" {
-		lines = append(lines, "timing confidence: "+confidence)
-	}
-	if len(lines) == 0 {
-		return nil
-	}
-	return pointer(strings.Join(lines, "\n"))
+	return "OLD"
 }

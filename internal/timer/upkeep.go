@@ -2,6 +2,7 @@ package timer
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"slices"
@@ -16,27 +17,30 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 	"github.com/freQuensy23-coder/Tank/internal/watch"
 )
 
 const (
-	defaultCallDays  = 7
 	defaultCloseDays = 7
 
 	stepTimeout      = 50 * time.Second
 	refreshTimeout   = 25 * time.Minute
 	retentionTimeout = 30 * time.Minute
 
-	closedByExpiry = "EXPIRED"
-
 	dueText    = "Verify outcome against the scheduled official source; retain a quote. Mark a missed window explicitly."
-	missedText = "Milestone verification window elapsed without accepted resolution. Re-score; verify source outcome. " +
+	missedText = "Milestone verification window elapsed without accepted resolution. Verify the outcome at its source and report it. " +
 		"Timer expiry is not evidence that the source milestone failed."
 
 	dueReviews = `SELECT w.watch_id, w.event_id FROM tank.watches w JOIN tank.events e USING (event_id)
 WHERE w.status = 'ARMED' AND w.kind = 'REVIEW'
+	AND (w.due_at <= @now::timestamptz OR w.expires_at <= @now::timestamptz OR e.lifecycle <> 'OPEN')
+ORDER BY w.due_at, w.watch_id COLLATE "C"`
+
+	dueSchedules = `SELECT w.watch_id, w.event_id FROM tank.watches w JOIN tank.events e USING (event_id)
+WHERE w.status = 'ARMED' AND w.kind = 'SCHEDULE'
 	AND (w.due_at <= @now::timestamptz OR w.expires_at <= @now::timestamptz OR e.lifecycle <> 'OPEN')
 ORDER BY w.due_at, w.watch_id COLLATE "C"`
 
@@ -48,8 +52,6 @@ ORDER BY due_at, watch_id COLLATE "C"`
 	quietEvents = `SELECT e.event_id FROM tank.events e
 WHERE e.lifecycle = 'OPEN' AND (@id::text IS NULL OR e.event_id = @id)
 	AND e.last_news_at <= @before::timestamptz
-	AND NOT EXISTS (SELECT 1 FROM tank.calls c WHERE c.event_id = e.event_id
-		AND (c.closed_at IS NULL OR c.closed_at > @before::timestamptz))
 	AND NOT EXISTS (SELECT 1 FROM tank.watches w WHERE w.event_id = e.event_id
 		AND (w.status = 'ARMED' OR w.status = 'FIRED' AND w.kind = 'MILESTONE' OR w.fired_at > @before::timestamptz))
 	AND NOT EXISTS (SELECT 1 FROM tank.cards d WHERE d.event_id = e.event_id
@@ -61,16 +63,16 @@ ORDER BY e.event_id COLLATE "C"`
 )
 
 type upkeep struct {
-	store               *store.Store
-	clock               clock.Clock
-	truth               contracts.Truth
-	sessions            contracts.Sessions
-	log                 *slog.Logger
-	callDays, closeDays float64
-	settling            time.Duration
-	retentionHour       int
-	refused             map[eventRefresh]bool
-	retained            time.Time
+	store         *store.Store
+	clock         clock.Clock
+	truth         contracts.Truth
+	sessions      contracts.Sessions
+	log           *slog.Logger
+	closeDays     float64
+	settling      time.Duration
+	retentionHour int
+	refused       map[eventRefresh]bool
+	retained      time.Time
 }
 
 type eventRefresh struct {
@@ -146,6 +148,46 @@ func (u *upkeep) reviews(ctx context.Context, now time.Time) error {
 	})
 }
 
+func (u *upkeep) schedules(ctx context.Context, now time.Time) error {
+	minute := timeprec.MinuteFloor(now)
+	return u.eachWatch(ctx, "schedules", dueSchedules, minute, func(ctx context.Context, tx store.Tx, event rows.Event, w rows.Watch) error {
+		if w.Status != rows.WatchArmed || w.Kind != rows.WatchSchedule {
+			return nil
+		}
+		var ended rows.WatchStatus
+		switch {
+		case !w.ExpiresAt.After(minute):
+			ended = rows.WatchExpired
+		case event.Lifecycle != rows.LifecycleOpen || event.EventID != w.EventID:
+			ended = rows.WatchCancelled
+		case w.DueAt.After(minute):
+			return nil
+		}
+		if ended != "" {
+			if _, err := eventsdb.SetWatch(ctx, tx, w.WatchID, []rows.WatchStatus{rows.WatchArmed}, ended, minute); err != nil {
+				return err
+			}
+			return agentdb.DropWaitingKeys(ctx, tx, contracts.KeyScheduleWakes(w.WatchID))
+		}
+		if err := eventsdb.NextTick(ctx, tx, w.WatchID, minute.Add(time.Duration(*w.EveryMin)*time.Minute)); err != nil {
+			return err
+		}
+		payload, err := json.Marshal(rows.WakePayload{
+			Kind: string(contracts.ScheduleWake), EventID: w.EventID, WatchID: w.WatchID, Question: w.Text,
+			EveryMinutes: *w.EveryMin, TickAt: timeprec.ISO(minute), EndsAt: timeprec.ISO(w.ExpiresAt),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = u.sessions.Post(ctx, tx, contracts.Input{
+			To: contracts.Address{EventID: w.EventID}, Kind: contracts.ScheduleWake,
+			Key: contracts.KeyScheduleWake(w.WatchID, minute), Priority: contracts.WakePriority, IfIdle: true,
+			Payload: payload,
+		})
+		return err
+	})
+}
+
 func (u *upkeep) milestones(ctx context.Context, now time.Time) error {
 	return u.eachWatch(ctx, "milestones", dueMilestones, now, func(ctx context.Context, tx store.Tx, _ rows.Event, w rows.Watch) error {
 		from, to := []rows.WatchStatus{rows.WatchArmed}, rows.WatchFired
@@ -171,51 +213,6 @@ func (u *upkeep) milestones(ctx context.Context, now time.Time) error {
 		settled, err := eventsdb.SetWatch(ctx, tx, w.WatchID, from, to, now)
 		return watch.Changed(settled != nil, err)
 	})
-}
-
-func (u *upkeep) expireCalls(ctx context.Context, now time.Time) error {
-	before := now.Add(-days(u.callDays))
-	due, err := eventsdb.DueCalls(ctx, u.store, before)
-	if err != nil {
-		return err
-	}
-	return each(ctx, u, "calls", due, func(c rows.Call) string { return c.CallID }, func(ctx context.Context, c rows.Call) error {
-		return watch.Settle(ctx, u.store, u.settling, func(ctx context.Context, tx store.Tx) error {
-			if _, err := eventsdb.Lock(ctx, tx, c.EventID); err != nil {
-				return err
-			}
-			open, err := eventsdb.OpenCalls(ctx, tx, c.EventID)
-			if err != nil {
-				return err
-			}
-			for _, call := range open {
-				if call.CallID != c.CallID {
-					continue
-				}
-				if err := watch.Post(ctx, tx, u.sessions, contracts.CallExpired, call.EventID,
-					contracts.KeyCallExpired(call.CallID), record.Record{"call": callView(call)}); err != nil {
-					return err
-				}
-				return watch.Changed(eventsdb.CloseCall(ctx, tx, call.EventID, call.TokenID, closedByExpiry, now))
-			}
-			return nil
-		})
-	})
-}
-
-func callView(c rows.Call) record.Record {
-	view := record.Record{
-		"call_id": c.CallID, "event_id": c.EventID, "token_id": c.TokenID, "status": "OPEN",
-		"opened_by_version": int64(c.CardVersion), "opened_at": timeprec.ISO(c.OpenedAt),
-		"entry_ref_price": nil, "invalidation_price": nil,
-	}
-	if c.EntryPrice != nil {
-		view["entry_ref_price"] = *c.EntryPrice
-	}
-	if c.InvalidationPrice != nil {
-		view["invalidation_price"] = *c.InvalidationPrice
-	}
-	return view
 }
 
 func (u *upkeep) refreshAnalyses(ctx context.Context, now time.Time) error {

@@ -5,11 +5,16 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
@@ -73,9 +78,77 @@ func (c *Cards) view(f Facts) any {
 
 func TestParity_render(t *testing.T) {
 	cards, facts := newCards(t, nil), storedFacts(t)
-	golden.Run(t, vectors("cards"), map[string]func(golden.Case) (any, error){
-		"ops_card": func(c golden.Case) (any, error) { return cards.view(facts[c.Name]), nil },
-	}, golden.CompareOptions{})
+	parity(t, func(c golden.Case) (any, error) { return cards.view(facts[c.Name]), nil })
+}
+
+func retired() []string {
+	return []string{
+		"reminded_then_assessed", "below_major", "low_with_codes", "needs_beneficiaries", "beneficiaries_never_chosen",
+		"needs_market", "market_never_read", "needs_decision", "needs_decision_running", "blocked_incomplete",
+		"blocked_without_one_decision", "blocked_no_map", "blocked_then_analysed", "blocked_then_reassessed",
+		"reassessed_after_card", "reassessed_while_the_card_waits",
+	}
+}
+
+func parity(t *testing.T, run func(golden.Case) (any, error)) {
+	t.Helper()
+	market := regexp.MustCompile(`<b>Рынок:</b>[^\n]*\n`)
+	for _, c := range golden.Load(t, vectors("cards")) {
+		if slices.Contains(retired(), c.Name) {
+			continue
+		}
+		t.Run(c.Name, func(t *testing.T) {
+			got, err := run(c)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, err := record.DecodeRecord(c.Out)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want["html"] = market.ReplaceAllString(record.Str(want, "html"), "")
+			expected, err := json.Marshal(want)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if differences := golden.Diff(expected, got, golden.CompareOptions{}); differences != "" {
+				t.Error(differences)
+			}
+		})
+	}
+}
+
+func TestAReportWithoutACardSaysWhy(t *testing.T) {
+	at := testkit.Now()
+	for _, c := range []struct {
+		class, reason string
+		sent, repeats bool
+		code, text    string
+	}{
+		{"LOW", "LOW_CLASS", false, false, codeBelowCard, "Низкая значимость"},
+		{"MATERIAL", "NO_LEAD", false, false, codeBelowCard, "нет конкретной зацепки"},
+		{"MAJOR", "STALE", false, false, codeBlocked, "нового в ней нет"},
+		{"MAJOR", "NO_MATERIAL_CHANGE", true, false, codeBlocked, "Обновление не опубликовано"},
+		{"MAJOR", "NO_MATERIAL_CHANGE", true, true, codeConfirmed, "Подтверждение существующего события"},
+		{"LOW", "", false, false, codeBelowCard, "Низкая значимость"},
+		{"MAJOR", "", false, false, codeIncomplete, "решение о публикации"},
+	} {
+		f := Facts{
+			ItemID: "I", SourceID: "S16", Title: "Title", Status: rows.ItemDone, ObservedAt: at,
+			Reading: &Reading{At: at, Corroborates: c.repeats}, Session: &Session{Accepted: true},
+			Event: &Event{EventID: "E", Statement: "S", Class: c.class},
+		}
+		if c.reason != "" {
+			f.Refusal = &Refusal{Reason: c.reason, At: at}
+		}
+		if c.sent {
+			f.Card = &Card{Version: 1, At: at.Add(-time.Hour), Status: rows.TelegramSent}
+		}
+		got := Render(f, newCards(t, nil).limits, at)
+		if got.Code != c.code || !strings.Contains(got.HTML, c.text) {
+			t.Errorf("%+v: %s\n%s", c, got.Code, got.HTML)
+		}
+	}
 }
 
 func TestParity_source_summary(t *testing.T) {

@@ -9,6 +9,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -172,6 +173,18 @@ func TestAFetchedPageIsStoredOncePerSession(t *testing.T) {
 	dispatch(t, d, "SES-1", "fetch_page", "c3", `{"url": "https://e.org/old"}`)
 	if n := len(stored(t, s)); n != 3 {
 		t.Fatalf("%d rows for another session and a changed page", n)
+	}
+	if item.Meta["requested_url"] != "https://e.org/old" || strings.Contains(got.Text, "/old") {
+		t.Fatalf("the address before the redirect: %v %s", item.Meta, got.Text)
+	}
+	direct := dispatch(t, d, "SES-1", "fetch_page", "c4", `{"url": "https://e.org/page"}`)
+	pages := stored(t, s)
+	unredirected := slices.ContainsFunc(pages, func(page rows.Item) bool {
+		_, known := page.Meta["requested_url"]
+		return !known && *page.SessionID == "SES-1"
+	})
+	if direct.Status != rows.ToolOK || len(pages) != 4 || !unredirected {
+		t.Fatalf("%s: %d rows, one of them without a redirect: %v", direct.Status, len(pages), unredirected)
 	}
 }
 

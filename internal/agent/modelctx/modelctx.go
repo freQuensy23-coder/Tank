@@ -17,15 +17,22 @@ type ContractPort interface {
 	Describe(ctx context.Context, q store.Querier, value any) (any, error)
 }
 
+type BriefPort interface {
+	Brief(ctx context.Context, q store.Querier, itemID string) (record.Record, error)
+}
+
 type Deps struct {
 	Gen          *config.Generation
 	ToolContract ContractPort
+	Brief        BriefPort
 }
 
 type Context struct {
-	contract ContractPort
-	tools    []string
-	sources  map[string]record.Record
+	contract                                    ContractPort
+	brief                                       BriefPort
+	tools                                       []string
+	sources                                     map[string]record.Record
+	researchMinutes, reportMinutes, wakeMinutes float64
 }
 
 func New(d Deps) (*Context, error) {
@@ -33,7 +40,12 @@ func New(d Deps) (*Context, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &Context{contract: d.ToolContract, sources: map[string]record.Record{}}
+	c := &Context{
+		contract: d.ToolContract, brief: d.Brief, sources: map[string]record.Record{},
+		researchMinutes: d.Gen.ThresholdFloat("research_turn_limit_min", defaultResearchMinutes),
+		reportMinutes:   d.Gen.ThresholdFloat("research_report_min", defaultReportMinutes),
+		wakeMinutes:     d.Gen.ThresholdFloat("wake_turn_limit_min", defaultWakeMinutes),
+	}
 	for _, value := range record.List(configured, "sources") {
 		source, _ := value.(record.Record)
 		c.sources[record.Str(source, "source_id")] = source
@@ -59,8 +71,16 @@ func (c *Context) Message(
 	switch kind {
 	case contracts.CompletionReminder:
 		content, err = c.reminder(ctx, q, s, message)
-	case contracts.NewItem, contracts.ItemAdded, contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
+	case contracts.NewItem:
+		if content, err = c.input(ctx, q, s, message); err == nil {
+			err = c.briefed(ctx, q, content, record.Str(message, "item_id"))
+		}
+	case contracts.ItemAdded, contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
 		content, err = c.input(ctx, q, s, message)
+	case contracts.Research:
+		content, err = c.research(ctx, q, s, message)
+	case contracts.ScheduleWake:
+		content, err = c.wake(ctx, q, s, message)
 	default:
 		return "", fault.Value("An input of kind %s has no text of this kind", kind)
 	}
@@ -111,4 +131,15 @@ func (c *Context) input(ctx context.Context, q store.Querier, s rows.Session, me
 		content["current_event"] = event
 	}
 	return content, nil
+}
+
+func (c *Context) briefed(ctx context.Context, q store.Querier, content record.Record, itemID string) error {
+	if c.brief == nil || itemID == "" {
+		return nil
+	}
+	brief, err := c.brief.Brief(ctx, q, itemID)
+	if err == nil && brief != nil {
+		content["brief"] = brief
+	}
+	return err
 }

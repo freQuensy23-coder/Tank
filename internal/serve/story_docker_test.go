@@ -165,6 +165,10 @@ func (w *world) story() *service {
 		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'CARD' AND status = 'SENT'`) == "1"
 	})
 	s.finished("NEW_ITEM", "1")
+	s.until("the research report", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE dedup_key LIKE 'report:%' AND status = 'SENT'`) == "1"
+	})
+	s.finished("RESEARCH", "1")
 	w.publish(paper, "Uniswap fee switch is confirmed", "Uniswap confirms the launch of the fee switch for the UNI token.")
 	s.until("the second item", func() bool { return w.text(`SELECT count(*) FROM items WHERE status = 'DONE'`) == "2" })
 	s.until("the watch", func() bool {
@@ -174,7 +178,7 @@ func (w *world) story() *service {
 	cards := w.messages(alertsChat)
 	w.reply(cards[len(cards)-1].id, "Is the switch live?")
 	s.until("the answer", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ANSWER' AND status = 'SENT'`) == "1"
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE dedup_key LIKE 'answer:%' AND status = 'SENT'`) == "1"
 	})
 	return s
 }
@@ -188,15 +192,18 @@ func (w *world) settled() {
 	w.is("2", `SELECT count(*) FROM event_items`)
 	w.is("1", `SELECT count(*) FROM cards`)
 	w.is("1", `SELECT count(*) FROM watches WHERE kind = 'REVIEW'`)
-	w.is("1", `SELECT count(*) FROM token_analyses WHERE decision IS NOT NULL`)
-	w.is("CONDITION_FIRED ITEM_ADDED NEW_ITEM USER_QUESTION",
+	w.is("1", `SELECT count(*) FROM token_analyses WHERE decision IS NULL`)
+	w.is("CONDITION_FIRED ITEM_ADDED NEW_ITEM RESEARCH USER_QUESTION",
 		`SELECT string_agg(content->'payload'->>'kind', ' ' ORDER BY content->'payload'->>'kind' COLLATE "C") FROM agent_messages WHERE kind = 'INPUT'`)
 	w.is("0", `SELECT count(*) FROM (SELECT 1 FROM agent_messages WHERE kind = 'TOOL_RESULT' GROUP BY call_id HAVING count(*) > 1) twice`)
 	w.is("0", `SELECT count(*) FROM agent_messages, json_array_elements(content->'content_blocks') b WHERE kind = 'ASSISTANT'
 AND b->>'type' = 'function_tool_call' AND NOT EXISTS (SELECT 1 FROM agent_messages r WHERE r.kind = 'TOOL_RESULT'
   AND r.call_id = b->'function_tool_call'->>'call_id')`)
 	w.is("1", `SELECT count(*) FROM telegram_messages WHERE kind = 'CARD'`)
-	w.is("1", `SELECT count(*) FROM telegram_messages WHERE kind = 'ANSWER'`)
+	w.is("answer:1 report:1", `SELECT string_agg(k || ':' || n, ' ' ORDER BY k) FROM (
+SELECT split_part(dedup_key, ':', 1) AS k, count(*) AS n FROM telegram_messages WHERE kind = 'ANSWER' GROUP BY 1) x`)
+	w.is("1", `SELECT count(*) FROM telegram_messages r JOIN telegram_messages c ON c.kind = 'CARD' AND c.message_id = r.reply_to
+WHERE r.dedup_key LIKE 'report:%' AND r.session_id = (SELECT session_id FROM agent_sessions)`)
 	w.is("1", `SELECT count(*) FROM telegram_messages WHERE direction = 'IN'`)
 	read := w.text(`SELECT content->>'text' FROM agent_messages WHERE kind = 'TOOL_RESULT' AND tool = 'bash' AND tool_status = 'OK' ORDER BY seq LIMIT 1`)
 	if !strings.Contains(read, "news 1\nfact ") || !strings.Contains(read, "klines 200 0") {
@@ -210,7 +217,7 @@ func TestNewsBecomesACardAndAnAnswer(t *testing.T) {
 	s := w.story()
 	s.process.stop()
 	w.settled()
-	if sent := w.messages(alertsChat); len(sent) != 2 {
+	if sent := w.messages(alertsChat); len(sent) != 3 {
 		t.Errorf("the alerts chat got %d messages: %+v", len(sent), sent)
 	}
 }
@@ -218,7 +225,7 @@ func TestNewsBecomesACardAndAnAnswer(t *testing.T) {
 func TestKilledAtEveryStep(t *testing.T) {
 	w := newDockerWorld(t)
 	steps := []string{
-		"feed:" + company, "classify:relevant", "firecrawl", "sandbox:NEW_ITEM", "send:card", "feed:" + paper, "classify:same_event", "question shown", "question stored", "send:answer",
+		"feed:" + company, "classify:relevant", "firecrawl", "sandbox:NEW_ITEM", "send:card", "send:report", "feed:" + paper, "classify:same_event", "question shown", "question stored", "send:answer",
 	}
 	for kind, tools := range plans {
 		for _, tool := range append(slices.Clone(tools), "final") {
@@ -239,7 +246,7 @@ func TestKilledAtEveryStep(t *testing.T) {
 	for _, m := range w.messages(alertsChat) {
 		sent[w.sending(m.body)]++
 	}
-	if len(sent) != 2 || sent["card"] != 2 || sent["answer"] != 2 {
+	if len(sent) != 3 || sent["card"] != 2 || sent["report"] != 2 || sent["answer"] != 2 {
 		t.Errorf("a message whose sending was killed is sent once more, the alerts chat got %v", sent)
 	}
 	t.Logf("%d kills: %v", s.kills, w.sprung)

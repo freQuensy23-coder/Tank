@@ -10,9 +10,8 @@ import (
 )
 
 const (
-	mergeBlocked = `SELECT EXISTS (SELECT 1 FROM tank.calls WHERE event_id = @absorbed AND closed_at IS NULL)
-	OR EXISTS (SELECT 1 FROM tank.telegram_messages
-		WHERE event_id = @absorbed AND direction = 'OUT' AND kind = 'CARD' AND status = 'PENDING')`
+	mergeBlocked = `SELECT EXISTS (SELECT 1 FROM tank.telegram_messages
+	WHERE event_id = @absorbed AND direction = 'OUT' AND kind = 'CARD' AND status = 'PENDING')`
 
 	mergeTimes = `UPDATE tank.events t SET known_at = LEAST(t.known_at, s.known_at),
 	last_news_at = GREATEST(t.last_news_at, s.last_news_at)
@@ -23,9 +22,9 @@ FROM tank.events s WHERE t.event_id = @survivor AND s.event_id = @absorbed`
 SELECT reading_id FROM moved ORDER BY created_at, reading_id COLLATE "C"`
 
 	mergeConditions = `UPDATE tank.watches SET status = 'CANCELLED'
-WHERE event_id = @absorbed AND kind = 'METRIC' AND status = 'ARMED'`
+WHERE event_id = @absorbed AND kind IN ('METRIC', 'SCHEDULE') AND status = 'ARMED'`
 
-	mergeWatches = `UPDATE tank.watches SET event_id = @survivor WHERE event_id = @absorbed AND kind <> 'METRIC'`
+	mergeWatches = `UPDATE tank.watches SET event_id = @survivor WHERE event_id = @absorbed AND kind NOT IN ('METRIC', 'SCHEDULE')`
 
 	mergeMilestones = `SELECT watch_id, text FROM tank.watches
 WHERE event_id = @survivor AND kind = 'MILESTONE' AND status IN ('ARMED', 'FIRED')

@@ -45,30 +45,22 @@ func TestALateBackfillRepeatsTheAnalysisForThirtyMinutes(t *testing.T) {
 	}
 }
 
-func TestACallAndItsMessageAreSettledTogether(t *testing.T) {
+func TestAWatchAndItsMessageAreSettledTogether(t *testing.T) {
 	f := newFixture(t)
-	watchtest.AddEvent(t, f.env.Store, "e", noon.Add(-7*day))
-	f.card("e", 1, noon.Add(-7*day), "SENT")
-	f.call("c", "e", "T", noon.Add(-7*day+time.Microsecond))
-	f.ok(noon)
-	f.messages()
+	watchtest.AddEvent(t, f.env.Store, "e", noon)
+	watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "r", "e", noon))
 	lost := errors.New("lost after the message was added")
 	f.sessions.After = func(context.Context, store.Tx) error { return lost }
-	if err := f.tick(noon.Add(time.Minute)); !errors.Is(err, lost) {
+	if err := f.tick(noon); !errors.Is(err, lost) {
 		t.Fatal(err)
 	}
 	f.messages()
-	f.read("open", "SELECT coalesce(closed_by, 'open') FROM tank.calls")
+	f.watches("r ARMED")
 	f.sessions.After = nil
+	f.ok(noon.Add(time.Minute))
 	f.ok(noon.Add(2 * time.Minute))
-	f.ok(noon.Add(3 * time.Minute))
-	f.messages("call-expired:c")
-	f.read("EXPIRED", "SELECT closed_by FROM tank.calls")
-	f.events("e OPEN")
-	f.ok(noon.Add(2*time.Minute + 7*day - time.Microsecond))
-	f.events("e OPEN")
-	f.ok(noon.Add(3*time.Minute + 7*day))
-	f.events("e CLOSED")
+	f.messages("watch:r")
+	f.watches("r FIRED")
 }
 
 func TestAMilestoneConfirmedBeforeItIsDueSendsNothing(t *testing.T) {
@@ -131,13 +123,11 @@ func TestTheClockMayStepOverAMinuteInBothDirections(t *testing.T) {
 	_ = stop()
 }
 
-func TestALockedEventDoesNotKeepTheWatchesAndCallsOfOthersFromTheirMinute(t *testing.T) {
+func TestALockedEventDoesNotKeepTheWatchesOfOthersFromTheirMinute(t *testing.T) {
 	f := newFixture(t)
 	f.timer.upkeep.settling = time.Second
 	for _, id := range []string{"held", "z-free"} {
 		watchtest.AddEvent(t, f.env.Store, id, noon.Add(-8*day))
-		f.card(id, 1, noon.Add(-8*day), "SENT")
-		f.call("call-"+id, id, "T", noon.Add(-8*day))
 		watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "review-"+id, id, noon), dated(rows.WatchMilestone, "stone-"+id, id, noon))
 	}
 	watchtest.Must(t, f.env.Store.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
@@ -152,7 +142,7 @@ func TestALockedEventDoesNotKeepTheWatchesAndCallsOfOthersFromTheirMinute(t *tes
 		return nil
 	}))
 	f.watches("review-held ARMED, review-z-free FIRED, stone-held ARMED, stone-z-free FIRED")
-	f.messages("watch:review-z-free", "watch:stone-z-free", "call-expired:call-z-free")
+	f.messages("watch:review-z-free", "watch:stone-z-free")
 	f.ok(noon.Add(time.Minute))
 	f.watches("review-held FIRED, review-z-free FIRED, stone-held FIRED, stone-z-free FIRED")
 }

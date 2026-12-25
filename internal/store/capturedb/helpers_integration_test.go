@@ -51,13 +51,15 @@ VALUES (@id, 1, 'FULL', 'LOW', '{}', '{}', '{}', '{}', false, 'x', @known::times
 	}
 }
 
-func setCalls(t *testing.T, s *store.Store, calls []protection) {
+func holdRecordedCalls(t *testing.T, s *store.Store, calls []protection) {
 	t.Helper()
-	execute(t, s, `UPDATE tank.calls SET closed_at = opened_at, closed_by = 'EXIT' WHERE closed_at IS NULL`, nil)
+	execute(t, s, `UPDATE tank.watches SET status = 'CANCELLED' WHERE text = 'recorded call'`, nil)
 	for _, c := range calls {
-		execute(t, s, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at, closed_at, closed_by)
-VALUES (gen_random_uuid()::text, @event, @token, 1, @now::timestamptz, CASE WHEN @open THEN NULL ELSE @now::timestamptz END, CASE WHEN @open THEN NULL ELSE 'EXIT' END)`,
-			pgx.NamedArgs{"event": c.EventID, "token": c.TokenID, "open": c.Status == "OPEN", "now": testkit.Now()})
+		if c.Status == "OPEN" {
+			execute(t, s, `INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, expires_at, status, created_at)
+VALUES (gen_random_uuid()::text, @event, @token, 'METRIC', 'ANALYST', 'recorded call', '{}', @now::timestamptz + interval '1 year', 'ARMED', @now::timestamptz)`,
+				pgx.NamedArgs{"event": c.EventID, "token": c.TokenID, "now": testkit.Now()})
+		}
 	}
 }
 

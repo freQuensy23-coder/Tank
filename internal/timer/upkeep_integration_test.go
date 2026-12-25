@@ -4,6 +4,7 @@ package timer
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -79,8 +80,8 @@ func TestAnAnalysisMadeMeanwhileIsNotRepeated(t *testing.T) {
 	}
 }
 
-func TestTheSessionIsLockedBeforeTheWatchAndTheCall(t *testing.T) {
-	for name, table := range map[string]string{"review": "watches", "milestone": "watches", "rule": "watches", "call": "calls"} {
+func TestTheSessionIsLockedBeforeTheWatch(t *testing.T) {
+	for name, table := range map[string]string{"review": "watches", "milestone": "watches", "rule": "watches"} {
 		t.Run(name, func(t *testing.T) {
 			f := newFixture(t)
 			watchtest.AddEvent(t, f.env.Store, "e", noon)
@@ -96,9 +97,6 @@ func TestTheSessionIsLockedBeforeTheWatchAndTheCall(t *testing.T) {
 				f.truth.Answer = func(context.Context, watchtest.Read) (record.Record, error) {
 					return record.Record{"data_confidence": record.Record{"class": "HIGH"}}, nil
 				}
-			case "call":
-				f.card("e", 1, noon.Add(-8*day), "SENT")
-				f.call("c", "e", "T", noon.Add(-8*day))
 			}
 			ctx := testkit.Context(t)
 			ticked := make(chan error, 1)
@@ -122,14 +120,9 @@ func TestTheSessionIsLockedBeforeTheWatchAndTheCall(t *testing.T) {
 func TestARowSettledDuringItsMessageLeavesNoMessage(t *testing.T) {
 	f := newFixture(t)
 	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	f.card("e", 1, noon.Add(-8*day), "SENT")
-	f.call("c", "e", "T", noon.Add(-8*day))
 	watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "r", "e", noon), dated(rows.WatchMilestone, "s", "e", noon))
 	f.sessions.After = func(ctx context.Context, tx store.Tx) error {
-		if _, err := tx.Exec(ctx, "UPDATE tank.watches SET status = 'CANCELLED'"); err != nil {
-			return err
-		}
-		_, err := tx.Exec(ctx, "UPDATE tank.calls SET closed_at = now(), closed_by = 'EXIT'")
+		_, err := tx.Exec(ctx, "UPDATE tank.watches SET status = 'CANCELLED'")
 		return err
 	}
 	f.ok(noon)
@@ -137,7 +130,7 @@ func TestARowSettledDuringItsMessageLeavesNoMessage(t *testing.T) {
 	f.watches("r ARMED, s ARMED")
 	f.sessions.After = nil
 	f.ok(noon.Add(time.Minute))
-	f.messages("watch:r", "watch:s", "call-expired:c")
+	f.messages("watch:r", "watch:s")
 }
 
 func TestDeletionKeepsWhatIsStillNeeded(t *testing.T) {
@@ -201,7 +194,8 @@ VALUES ('T', 'UNLOCKS', '', $1, '{}')`, noon.Add(-8*day))
 	if _, err := admin.Exec(testkit.Context(t), "ALTER TABLE tank.token_analyses RENAME TO hidden"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.timer.steps[6].Run(testkit.Context(t), noon); err == nil {
+	at := slices.IndexFunc(f.timer.steps, func(s *step) bool { return s.Name == "retention" })
+	if err := f.timer.steps[at].Run(testkit.Context(t), noon); err == nil {
 		t.Fatal("the deletion must fail")
 	}
 	f.read("0", "SELECT count(*)::text FROM tank.supply_obs")

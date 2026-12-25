@@ -192,6 +192,11 @@ func TestStallFacts(t *testing.T) {
 		!facts.RunningSince.Equal(now.Add(-20*time.Minute)) || facts.ModelCallsWithin != 0 {
 		t.Fatalf("%+v", facts)
 	}
+	addSession(t, s, openSession("S2", ""))
+	addInput(t, s, input("S2", "research:E", 4, 9*time.Hour), input("S1", "wake:W:20261224T0000", 3, 8*time.Hour))
+	if facts := stall(); facts.Waiting != 2 || !facts.OldestWaiting.Equal(now.Add(-time.Hour)) {
+		t.Fatalf("background inputs count as waiting: %+v", facts)
+	}
 	appendMessage(t, s, assistant("running", since.Add(-time.Second)))
 	appendMessage(t, s, result("running", "c", "bash", rows.ToolOK, `{}`, now))
 	equal(t, stall().ModelCallsWithin, 0)

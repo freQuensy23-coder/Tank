@@ -23,7 +23,6 @@ const (
 	sessionID = "SES-00000000000000000000000001"
 	eventID   = "EVT-00000000000000000000000001"
 	watchID   = "CND-00000000000000000000000001"
-	callID    = "CAL-00000000000000000000000001"
 	readingID = "OBS-00000000000000000000000001"
 	itemOne   = "ITM-00000000000000000000000001"
 )
@@ -149,15 +148,6 @@ func (w *world) addEvent(x extraction, known time.Time) {
 	})
 	id := eventID
 	w.session.EventID = &id
-}
-
-func (w *world) expireCall(at time.Time) {
-	w.t.Helper()
-	w.exec(`INSERT INTO tank.cards
-(event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-VALUES ($1, 1, 'FULL', 'MATERIAL', '{world:WLD}', '{"text": "card"}', '{}', '{}', false, 'b', $2)`, eventID, at.Add(-time.Hour))
-	w.exec(`INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at, closed_at, closed_by)
-VALUES ($1, $2, 'world:WLD', 1, $3, $4, 'EXPIRED')`, callID, eventID, at.Add(-time.Hour), at)
 }
 
 func (w *world) input(seq int, key string) {

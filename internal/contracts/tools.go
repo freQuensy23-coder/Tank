@@ -30,6 +30,7 @@ const (
 	LockSession
 	LockEvent
 	LockPair
+	LockReport
 )
 
 type Tool struct {

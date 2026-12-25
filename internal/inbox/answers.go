@@ -76,12 +76,19 @@ func (s *Service) Record(ctx context.Context, tx store.Tx, question int64, text 
 }
 
 func (s *Service) say(ctx context.Context, tx store.Tx, to rows.TelegramMessage, parts []tgformat.Chunk) error {
+	return s.sayAs(ctx, tx, to, "", parts, func(part int) string { return rows.TelegramKeyAnswer(to.ID, part) })
+}
+
+func (s *Service) sayAs(
+	ctx context.Context, tx store.Tx, to rows.TelegramMessage, class rows.EventClass, parts []tgformat.Chunk,
+	key func(part int) string,
+) error {
 	message := contracts.OutMessage{
 		Kind: rows.TelegramAnswer, ChatID: to.ChatID, ReplyTo: to.MessageID,
 		EventID: value(to.EventID), ItemID: value(to.ItemID), SessionID: value(to.SessionID),
 	}
 	for i, part := range parts {
-		content := rows.AnswerContent{Text: part.Text, Question: to.ID, Part: i, Parts: len(parts)}
+		content := rows.AnswerContent{Text: part.Text, Question: to.ID, Part: i, Parts: len(parts), Class: class}
 		if len(part.Entities) > 0 {
 			entities, err := json.Marshal(part.Entities)
 			if err != nil {
@@ -89,7 +96,7 @@ func (s *Service) say(ctx context.Context, tx store.Tx, to rows.TelegramMessage,
 			}
 			content.Entities = entities
 		}
-		message.Key, message.Content = rows.TelegramKeyAnswer(to.ID, i), content
+		message.Key, message.Content = key(i), content
 		_, added, err := s.Outbox.Enqueue(ctx, tx, message)
 		if err != nil || !added {
 			return err

@@ -47,9 +47,6 @@ func (d *Document) order() {
 	arrange(d.Watches, func(row record.Record) []any {
 		return []any{event(row), row["token_id"], row["due_at"], row["expires_at"], row["kind"], row["text"]}
 	})
-	arrange(d.Calls, func(row record.Record) []any {
-		return []any{event(row), row["token_id"], row["opened_at"], whole(row, "card_version")}
-	})
 	arrange(d.ToolResults, func(row record.Record) []any { return []any{whole(row, "n")} })
 }
 

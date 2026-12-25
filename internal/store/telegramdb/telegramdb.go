@@ -34,6 +34,14 @@ const (
 JOIN tank.telegram_messages m ON m.dedup_key = 'card:' || c.event_id || ':' || c.version
 WHERE c.event_id = @event ORDER BY c.version`
 
+	threadCardSQL = `WITH RECURSIVE story AS (
+  SELECT @event::text AS event_id, 0 AS depth
+  UNION ALL
+  SELECT e.event_id, s.depth + 1 FROM tank.events e JOIN story s ON e.merged_into = s.event_id)
+` + selectSQL + `JOIN story s ON s.event_id = m.event_id
+WHERE m.direction = 'OUT' AND m.kind = 'CARD' AND m.status = 'SENT'
+ORDER BY s.depth, m.sent_at, m.id LIMIT 1`
+
 	setContentSQL = `UPDATE tank.telegram_messages SET content = @content WHERE id = @id`
 )
 
@@ -51,6 +59,10 @@ func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.Telegra
 
 func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.TelegramMessage, error) {
 	return store.Collect[rows.TelegramMessage](ctx, q, cardMessagesSQL, pgx.NamedArgs{"event": eventID})
+}
+
+func ThreadCard(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
+	return single[rows.TelegramMessage](ctx, q, threadCardSQL, pgx.NamedArgs{"event": eventID})
 }
 
 func SetContent(ctx context.Context, tx store.Tx, id int64, content json.RawMessage) error {

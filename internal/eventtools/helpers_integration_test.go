@@ -27,13 +27,13 @@ const (
 
 	unbound = "SES-new"
 
-	recorded = `{"is_event": true, "statement": "World product is live", "certainty": "HIGH",
-"certainty_reason": "Official launch", "entities": [], "token_ids": [], "freshness": "FRESH", "next_milestone": null,
-"event_time": {"value": "2026-12-23T10:00:00Z", "precision": "EXACT", "quote": null},
-"public_at": {"value": "2026-12-23T10:00:00Z", "precision": "EXACT", "quote": null, "basis": "Primary source"},
-"checked_sources": ["https://example.org/launch"], "claims": []}`
-	observed = `{"link": "CORROBORATION", "claims": [], "freshness": "FRESH",
-"public_at": {"value": "2026-12-23T10:00:00Z", "precision": "EXACT", "quote": null, "basis": "Source"}}`
+	recorded = `{"outcome": "EVENT", "what_happened": "World product is live", "class": "MATERIAL",
+"why_it_matters": "New users get the token", "certainty": "HIGH", "entities": [], "token_ids": [], "known_before": false, "sources": [
+{"url": "https://example.org/launch", "quote": "The product is live", "verified": true}]}`
+	repeated = `{"outcome": "EVENT", "relation": "SAME_FACT", "what_happened": "World product is live", "class": "MATERIAL",
+"why_it_matters": "New users get the token", "certainty": "HIGH", "entities": [], "token_ids": [], "known_before": false, "sources": [
+{"url": "https://example.org/launch", "quote": "The product is live", "verified": true}]}`
+	finding = `{"text": "MATERIAL"}`
 )
 
 func must(t *testing.T, err error) {
@@ -41,25 +41,6 @@ func must(t *testing.T, err error) {
 	if err != nil {
 		t.Fatal(err)
 	}
-}
-
-func assessed() string {
-	dims := map[string]any{}
-	for _, name := range []string{
-		"economic_directness", "magnitude", "permanence", "distribution_expansion", "mechanical_flows", "surprise",
-		"implementation",
-	} {
-		dims[name] = map[string]any{
-			"value": nil, "reason": "NOT_SUPPORTED", "rationale": "Judged from the launch", "evidence": []any{},
-		}
-	}
-	raw, _ := json.Marshal(map[string]any{"assessment": map[string]any{
-		"dims": dims, "class": "MATERIAL", "impact_horizon": map[string]any{
-			"impact_start": "WEEKS", "ramp_shape": "GRADUAL", "dependencies": []any{}, "time_to_materiality": "Unknown",
-			"timing_confidence": "LOW",
-		},
-	}})
-	return string(raw)
 }
 
 func event(id string) rows.Event {
@@ -170,9 +151,9 @@ func dispatch(t *testing.T, d *eventtools.Dispatcher, c contracts.ToolCall) cont
 	return got
 }
 
-func recordEvent(id string) contracts.Tool {
+func reportEvent(id string) contracts.Tool {
 	return contracts.Tool{
-		Name: "record_event", Lock: contracts.LockSession,
+		Name: "report_event", Lock: contracts.LockReport,
 		Handle: func(ctx context.Context, tx store.Tx, c contracts.ToolCall, _ record.Record, _ any) (any, error) {
 			if err := eventsdb.Insert(ctx, tx, event(id)); err != nil {
 				return nil, err
@@ -193,9 +174,9 @@ func recordEvent(id string) contracts.Tool {
 
 func setClass(after func(ctx context.Context, tx store.Tx) error) contracts.Tool {
 	return contracts.Tool{
-		Name: "set_assessment", Lock: contracts.LockEvent,
+		Name: "post_finding", Lock: contracts.LockEvent,
 		Handle: func(ctx context.Context, tx store.Tx, c contracts.ToolCall, args record.Record, _ any) (any, error) {
-			class := record.Path(args, "assessment", "class")
+			class := record.Str(args, "text")
 			_, err := tx.Exec(ctx, `UPDATE tank.events SET class = $2 WHERE event_id = $1`, c.EventID, class)
 			if err == nil && after != nil {
 				err = after(ctx, tx)
