@@ -11,12 +11,15 @@ import tarfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OLD_COMMIT = "2be71f92d2257f067cd419efdd1d4002889c870b"
+RECORDED = datetime(2026, 12, 24, 1, 43, tzinfo=UTC)
+MOMENT = re.compile(r"\b20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d")
 PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
 NAMES = ("tank", "tank-capture", "tank-postgres", "tank-clickhouse", "tank-openma", "tank-sandbox")
 PERPS = (
@@ -68,6 +71,12 @@ NEW_FEED = """INSERT INTO mkt.klines_1m (instrument_id, token_id, venue, open_ti
 INSERT INTO mkt.readings (instrument_id, token_id, venue, metric, ts, source, value, interval_h, recorded_at, _version)
  SELECT i, 'bitcoin:BTC', splitByChar(':', i)[1], m, now(), 'rest:rehearsal', 1, 8, now64(6, 'UTC'), 1
  FROM (SELECT arrayJoin({perps}) AS i, arrayJoin(['OI', 'FUNDING_ESTIMATE']) AS m);"""
+
+
+def as_if_recorded_now(text):
+    """Move every moment of the recorded rows by the age of the recording, so that they do not expire."""
+    age = datetime.now(UTC).replace(second=0, microsecond=0) - RECORDED
+    return MOMENT.sub(lambda found: (datetime.fromisoformat(found[0]) + age).isoformat(), text)
 
 
 class Rehearsal:
@@ -429,7 +438,7 @@ class Rehearsal:
         self.say("fill the old databases")
         rows = {}
         with gzip.open(ROOT / "internal/cutover/pg/testdata/old.jsonl.gz", "rt") as lines:
-            for table, row in map(json.loads, lines):
+            for table, row in map(json.loads, as_if_recorded_now(lines.read()).splitlines()):
                 rows.setdefault(table, []).append(row)
         script = [
             'ALTER TABLE "out".ops_notices DROP CONSTRAINT current_notice_kind;',
