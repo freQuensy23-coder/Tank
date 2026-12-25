@@ -38,6 +38,7 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 
 - Write every PR description in English from `.github/pull_request_template.md`. The `pr-description` CI check fails when its blocks are missing or out of order.
 - Make the before, after and red diff images of a changed diagram with `scripts/diagram_diff.sh <base-ref> <diagram.svg> <out-dir>`.
+- `diagrams/tank_v0_product_view.svg` shows the path of a news item from the sources to Telegram. When a PR changes something it shows (a source, a filter or routing rule, a step, who decides it, a place where the path ends, a message in Telegram), edit `diagrams/tank_v0_product_view.json` in the same PR, run `python3 scripts/render_product_diagram.py --png`, and attach before, after and diff to the description. Never edit the SVG by hand; CI fails when it does not match the JSON. The text is in Russian, short, and says at every decision who decides and how.
 - After a database schema change, regenerate the schema diagrams with `python3 scripts/render_db_schema.py --png`.
 - After a change of the tables the agent reads, update `config/skills/tank-data`; `go test -tags integration ./docs` runs every SQL example of the skills.
 

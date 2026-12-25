@@ -23,9 +23,14 @@ List every change, nothing left out: which specification is added, what is added
 ### Product diagram
 
 <!--
-Only when something already shown on the product diagram changes, or the user explicitly asked to show something new
-on it. The diagram stays high level: a detail it did not show before is not added unless the user asked.
-Attach three images: the diagram before, the diagram after, and the diff with the changes highlighted in red.
+The path of a news item: diagrams/tank_v0_product_view.svg, drawn from diagrams/tank_v0_product_view.json.
+Required when the PR changes something the diagram shows: a source, a filter or routing rule, a step, who decides it
+(code, filter model or agent), a place where the path ends, or a message in Telegram. Otherwise delete this section.
+Edit the JSON, never the SVG, then run: python3 scripts/render_product_diagram.py --png
+Images: scripts/diagram_diff.sh <base-ref> diagrams/tank_v0_product_view.svg <out-dir>
+Attach three: before, after, and the diff with the changes in red.
+Keep it readable by someone who does not know the code: every decision names who decides and how, in plain words.
+No volumes, counters or internal names.
 -->
 
 | Before | After | Diff |
