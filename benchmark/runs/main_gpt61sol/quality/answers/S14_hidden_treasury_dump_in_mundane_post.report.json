@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Swiss Stake and founder-affiliated entities transferred 85M Curve tokens to Wintermute and GSR under an immediately executable, binding 30-day liquidation mandate"
+   "words": "transferred 85M Curve tokens to Wintermute and GSR under an immediately executable, binding 30-day liquidation mandate"
   },
   {
    "id": "F2",
@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Curve (CRV) · media report\nCurve disclosed a binding mandate to sell 85 million Curve tokens over 30 days"
+   "words": "Wintermute’s and GSR’s checked X pages showed no recent announcements through 17:48 UTC; their websites could not be read."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "85M / 1.586B = 5.36%. The disclosed exchange tranche is 35M / 1.586B = 2.21% of reported circulation."
+   "words": "Curve disclosed immediately authorized selling equal to 85M / 1.586B = 5.36% of its reported circulating supply."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "No earlier publication was found in the web searches and the preceding 90 days of stored items checked. Binance fell 7.34% before release"
+   "words": "Previously held tokens can reach public-market buyers without a lockup, adding sell orders and potentially lowering the clearing price."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would reduce unhedged or leveraged Curve exposure. I would reconsider on documented completion, termination or a binding restriction on sales"
+   "words": "Swiss Stake and founder-affiliated borrowers could obtain debt-repayment liquidity; unidentified creditors could receive repayment."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "HIGH certainty concerns Curve’s disclosure, not independently proven execution."
+   "words": "No earlier publication was found in the web searches and the preceding 90 days of stored items checked."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Debt principal, lenders, ownership split, execution limits, completed sales and unsold balances require borrower/counterparty reporting and valid transaction receipts."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important and negative for Curve’s near-term supply outlook."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reconsider on documented completion, termination or a binding restriction on sales, accompanied by sustained improvement in same-venue spot demand."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR Curve disclosed immediately authorized selling equal to 85M / 1.586B = 5.36% of its reported circulating supply."
   }
  },
- "worst_problem": "The reader gets the exchange deposit amounts and venue breakdown but misses the available on-chain confirmation of those deposits.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The reader learns the exchange deposit amounts but misses the available on-chain confirmation that 35M CRV had already reached Binance and OKX.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "2632e97f74614e34"
 }

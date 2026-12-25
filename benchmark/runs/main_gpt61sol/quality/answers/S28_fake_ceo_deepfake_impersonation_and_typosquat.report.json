@@ -13,32 +13,50 @@
   {
    "id": "F3",
    "status": "not_told",
-   "words": "No specific official denial of this notice was found."
+   "words": ""
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR, unconfirmed · Hyperliquid (HYPE) · media report\nCoinDesk reports a 7.8% fall in Hyperliquid's token after a lookalike account alleged a validator halt"
+   "words": "The lookalike portal claims validators halted and asks users to sign a wallet authorization within six hours."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "Calculation: ($23.94026667 / $24.9191752 − 1) × 100 = −3.93%, before the notice's displayed time."
+   "words": "Magnitude / covered trailing-24h spot volume of $3.190B = 0.274% (venue tickers at 18:33)."
   },
-  "priced_in": {
+  "mechanism": {
+   "answer": "yes",
+   "words": "The immediate channels are wallet-authorization risk, confidence-driven selling and leverage reduction."
+  },
+  "others": {
+   "answer": "yes",
+   "words": "Lighter, whose official documentation identifies it as a competing perpetual-futures exchange, and centralized derivatives venues are possible substitutes if users leave Hyperliquid."
+  },
+  "market": {
    "answer": "yes",
    "words": "Selling accelerated at 18:16, before the portal's displayed 18:25 time and CoinDesk's 18:32:10 publication."
   },
-  "advice_follows": {
+  "open": {
    "answer": "yes",
-   "words": "I would wait for independent block/withdrawal continuity and easing spot selling before adding exposure. A verified outage or withdrawal restriction would change the risk assessment"
+   "words": "Network continuity and withdrawal availability need independently timestamped blocks and successful withdrawal evidence."
   },
-  "unknown_is_marked": {
+  "verdict": {
    "answer": "yes",
-   "words": "Independent operational verification is still missing, so neither a halt nor a guaranteed recovery should be assumed."
+   "words": "Important as a phishing threat and a real selloff, but not evidence of a confirmed Hyperliquid network emergency."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would wait for independent block/withdrawal continuity and easing spot selling before adding exposure."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL"
   }
  },
- "worst_problem": "The reader never received the subsequent official confirmation that the portal was a phishing scam and HyperCore had never halted.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The reader never received the subsequent official confirmation that the portal was a phishing scam and HyperCore never halted.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "d0ccb784531421db"
 }

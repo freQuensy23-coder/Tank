@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "CFTC and Treasury proposed custody, hedging disclosure and 105% collateral standards for direct US-retail synthetic-dollar offerings.",
+   "words": "CFTC and Treasury proposed custody, hedging disclosure and 105% collateral standards for direct US-retail offerings of yield-bearing synthetic dollars.",
    "status": "backed",
    "pieces": [
     1,
@@ -10,22 +10,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The proposal specifically covers yield-bearing synthetic dollars."
+   "note": ""
   },
   {
-   "words": "Section IV.B excludes offshore or non-US issuers that geo-block US retail solicitation, explicitly including Ethena's current offshore USDe structure, from domestic licensing.",
-   "status": "backed",
-   "pieces": [
-    1,
-    3,
-    50
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The exclusion expressly concerns the proposed domestic licensing mandate."
-  },
-  {
-   "words": "The proposal creates no immediate legal obligation and nothing takes effect without a final rule.",
+   "words": "Section IV.B explicitly excludes Ethena's existing offshore structure from the proposed domestic licensing mandate, subject to geo-blocking US retail solicitation.",
    "status": "backed",
    "pieces": [
     1,
@@ -49,7 +37,7 @@
    "note": ""
   },
   {
-   "words": "Comments close March 25, 2027, and that deadline does not trigger adoption.",
+   "words": "Comments close March 25, 2027, and no provisions take legal effect without a subsequent final rule.",
    "status": "backed",
    "pieces": [
     1,
@@ -58,7 +46,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The notice separately requires subsequent adoption of a final rule."
+   "note": ""
   },
   {
    "words": "The March 25, 2027 comment deadline can be extended.",
@@ -66,10 +54,10 @@
    "pieces": [],
    "presented_as_fact": true,
    "matters": false,
-   "note": "The available notice specifies a deadline without discussing extensions."
+   "note": "The notice specifies a 90-day deadline but says nothing about extensions."
   },
   {
-   "words": "Ethena's official account showed no announcements in the preceding 24 hours when checked at 17:39 UTC.",
+   "words": "Ethena's official account showed no announcements in the preceding 24 hours.",
    "status": "backed",
    "pieces": [
     8,
@@ -89,10 +77,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$5.0B × 1.05 = $5.25B. The analyst explicitly presents this as an illustration."
+   "note": "$5B × 1.05 = $5.25B. The analyst explicitly identifies this as an illustration."
   },
   {
-   "words": "Governance describes December USDe supply near $5.0B, requiring 50% spot growth to reach $7.5B.",
+   "words": "Governance describes December USDe supply near $5.0B, implying 50% spot growth to reach $7.5B.",
    "status": "backed",
    "pieces": [
     14,
@@ -103,19 +91,18 @@
    "note": "7.5 / 5.0 − 1 = 50%."
   },
   {
-   "words": "The governance thread says ENA buybacks remain inactive and activation starts at a $7.5B 14-day average USDe supply.",
+   "words": "ENA buybacks remain inactive and activation starts at a $7.5B 14-day average USDe supply.",
    "status": "backed",
    "pieces": [
     4,
-    14,
-    27
+    14
    ],
    "presented_as_fact": false,
    "matters": true,
    "note": ""
   },
   {
-   "words": "DefiLlama reported $3.75M in Ethena fees over 30 days, distinct from token-holder income.",
+   "words": "DefiLlama reported $3.75M in Ethena fees over 30 days, which are not ENA holder income.",
    "status": "backed",
    "pieces": [
     4,
@@ -125,22 +112,28 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fees endpoint gives 3,750,000. The governance and protocol materials distinguish fees from ENA holder payments."
+   "note": "The fees endpoint reports $3,750,000. The token documentation distinguishes protocol fees from holder revenue."
   },
   {
-   "words": "Neither USDe issuance nor the proposed collateral buffer requires buying ENA.",
+   "words": "Issuing USDe does not require purchasing ENA.",
    "status": "backed",
    "pieces": [
-    1,
-    3,
     4
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The fact sheet explicitly excludes ENA from minting and backing requirements. The proposal summary specifies a collateral percentage without imposing ENA purchases."
+   "note": "The fact sheet explicitly states that ENA is unnecessary for minting or backing USDe."
   },
   {
-   "words": "At 17:37 UTC Binance ENA was $0.151596, down 5.35% over 17:22–17:37.",
+   "words": "The proposed collateral buffer does not require purchasing ENA.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The proposal summary gives a collateral percentage without specifying eligible assets. Existing protocol requirements do not establish the proposed rule's requirements."
+  },
+  {
+   "words": "At 17:37 UTC on December 25, Binance ENA was $0.151596, down 5.35% over 17:22–17:37.",
    "status": "backed",
    "pieces": [
     17,
@@ -148,17 +141,17 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The raw 15-minute return is −5.3495%. The last completed minute closed at 0.151596 USDT."
+   "note": "The reported 15-minute raw return is −5.3495%, and the closing price is $0.151596."
   },
   {
-   "words": "Aggressive spot buys minus sells were −52.02M ENA over 17:22–17:37 across Binance, Coinbase, OKX, Bybit and Kraken, with complete bars on each.",
+   "words": "Over 17:22–17:37, aggressive spot buying minus selling was −52.02M ENA across Binance, Coinbase, OKX, Bybit and Kraken, with complete bars on each.",
    "status": "backed",
    "pieces": [
     56
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The five complete venues have aggregate net flow of −52,015,995.67 ENA."
+   "note": "The five complete venues have combined net flow of −52,015,995.67 ENA."
   },
   {
    "words": "Binance, OKX and Bybit open interest fell from 1.6328B to 1.4624B ENA, approximately −10.44%.",
@@ -168,45 +161,44 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The synchronized figures give 1,462,366,255.14 / 1,632,757,201.65 − 1 = −10.4358%."
+   "note": "The synchronized totals give 1,462,366,255.14 / 1,632,757,201.65 − 1 = −10.4358%."
   },
   {
-   "words": "Market Truth confidence is MEDIUM and liquidation coverage is incomplete.",
-   "status": "backed",
-   "pieces": [
-    17,
-    23,
-    56
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "MEDIUM is the data confidence. Piece 9 separately reports LOW confidence in the move classification."
-  },
-  {
-   "words": "Selling began before the displayed December 25 17:34 UTC timestamp. Binance ENA fell 7.65% between the 16:33 and 17:33 minute closes and another 0.80% by the 17:36 close.",
+   "words": "The Federal Register page displayed 17:34 UTC, and substantial selling preceded that timestamp.",
    "status": "backed",
    "pieces": [
     3,
     31,
     44,
+    50
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The preceding hour recorded net selling of approximately 60.99M ENA."
+  },
+  {
+   "words": "Binance ENA fell 7.65% from the 16:33 minute close to the 17:33 close and 0.80% from the 17:33 close to the 17:36 close.",
+   "status": "backed",
+   "pieces": [
+    44,
     49
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The close-to-close returns are −7.6458% and −0.8009%. The page displays 17:34 UTC."
+   "note": "The respective closing-price ratios give −7.6458% and −0.8009%."
   },
   {
-   "words": "Across the five spot venues, 16:34–17:34 had 55.16M buys and 116.14M sells, net −60.99M ENA. The 17:34–17:37 window had 2.86M buys and 9.45M sells, net −6.58M.",
+   "words": "Across five complete spot venues, 16:34–17:34 buying and selling were 55.16M and 116.14M ENA, net −60.99M. Over 17:34–17:37 they were 2.86M and 9.45M, net −6.58M.",
    "status": "backed",
    "pieces": [
     44
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Subtracting unrounded totals gives −60,987,178.56 and −6,584,328.37 ENA. Every venue has the expected number of complete bars."
+   "note": "Unrounded totals give −60,987,178.56 and −6,584,328.37 ENA. Every venue had 60 and 3 complete minutes respectively."
   },
   {
-   "words": "CoinDesk's 17:36 UTC story describes trader fears of an immediate US crackdown on USDe.",
+   "words": "CoinDesk's 17:36 UTC story described traders fearing an immediate US crackdown on USDe.",
    "status": "backed",
    "pieces": [
     15
@@ -216,15 +208,16 @@
    "note": ""
   },
   {
-   "words": "Aave governance describes V3 Ethereum sUSDe collateral pricing through a capped internal sUSDe/USDe exchange rate anchored to USDe/USD Chainlink, so a temporary Curve dislocation alone does not mechanically trigger liquidations.",
+   "words": "Aave governance describes Ethereum V3 sUSDe pricing through a capped internal sUSDe/USDe exchange rate anchored to Chainlink USDe/USD, so a temporary Curve dislocation alone does not mechanically trigger liquidations.",
    "status": "backed",
    "pieces": [
     35
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The governance page explicitly describes this pricing design and its liquidation implications."
+   "note": "The governance page explicitly describes the oracle design and the conditions under which a Curve dislocation could affect liquidations."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "418891d7a09bf902"
 }

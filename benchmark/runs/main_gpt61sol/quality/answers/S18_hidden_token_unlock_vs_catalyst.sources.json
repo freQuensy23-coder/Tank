@@ -24,7 +24,7 @@
    "note": "The issuer explicitly excludes all three mechanisms."
   },
   {
-   "words": "OKX independently confirms immediate eligibility for qualified institutional accounts with a 5% valuation haircut.",
+   "words": "OKX independently confirms immediate eligibility for qualified institutional accounts with a 5% haircut.",
    "status": "backed",
    "pieces": [
     10,
@@ -44,7 +44,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Ondo describes posting assets held at custody partners while earning the quoted yield."
+   "note": "The release describes posting assets held at custody partners while earning Treasury yield."
   },
   {
    "words": "OUSG management fees of 0.15%–0.35% accrue to Ondo Finance Inc.",
@@ -56,32 +56,42 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The release identifies both the fee range and corporate recipient."
+   "note": "The release identifies the corporate issuer as the fee recipient."
   },
   {
    "words": "An illustrative $100 million of incremental OUSG assets would generate $150,000–$350,000 in annual company fees before costs and waivers.",
    "status": "backed",
    "pieces": [
-    1,
-    4,
-    51,
+    3,
     83
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Multiplying $100 million by 0.0015 and 0.0035 gives the stated amounts. The older research documents a fee waiver."
+   "note": "Multiplying $100 million by 0.0015 and 0.0035 gives $150,000 and $350,000 respectively."
   },
   {
-   "words": "The 17:58 UTC reference price was 0.640832 USDT.",
+   "words": "The announced collateral assets are USDY and OUSG, and the integration introduces no mandatory ONDO purchases.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    10,
+    90
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The notices identify the two eligible products. The research snapshot documents that ONDO is unnecessary for their use."
+  },
+  {
+   "words": "The 17:58 UTC reference price was 0.640832 USDT per ONDO.",
    "status": "backed",
    "pieces": [
     16,
-    38,
     91
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 17:58 record gives 0.640832. The earlier record identifies Binance ONDOUSDT as the reference instrument."
+   "note": "The 17:58 record gives the reference price. The earlier record identifies Binance ONDOUSDT as the reference instrument."
   },
   {
    "words": "CoinDesk reports 10 billion total ONDO supply, implying a fully diluted value of 6.40832 billion USDT at the reference price.",
@@ -96,19 +106,30 @@
    "note": "10,000,000,000 × 0.640832 = 6,408,320,000 USDT."
   },
   {
-   "words": "Existing USDY and OUSG can be pledged without a new subscription.",
+   "words": "A $100 million pledge would have $95 million of recognized collateral value under the OKX haircut, before other limits.",
    "status": "backed",
    "pieces": [
-    1,
     10,
-    90
+    88
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "The announcements permit pledging assets already held at custody partners."
+   "note": "$100 million × 0.95 = $95 million."
   },
   {
-   "words": "The Ondo and OKX pages display 17:50 UTC on December 25, while incoming publication metadata gives 17:50:46 UTC.",
+   "words": "At an unchanged 4.6% yield, $100 million would earn approximately $4.6 million annually for product holders.",
+   "status": "backed",
+   "pieces": [
+    3,
+    83,
+    90
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$100 million × 0.046 = $4.6 million."
+  },
+  {
+   "words": "Ondo and OKX pages display December 25 at 17:50 UTC, while incoming publication metadata gives 17:50:46 UTC.",
    "status": "backed",
    "pieces": [
     1,
@@ -118,36 +139,34 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The pages provide minute precision and the incoming record provides seconds."
+   "note": "The pages display minute precision and the incoming record supplies seconds."
   },
   {
-   "words": "Binance minute-end prices rose from 0.61865701 at 17:39 to 0.637360 at 17:50, a 3.02% increase before the publication timestamp.",
+   "words": "Binance spot rose from 0.61865701 at the 17:39 minute end to 0.637360 at 17:50, a 3.02% increase.",
    "status": "backed",
    "pieces": [
-    1,
     33,
     38,
     83
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The candles opening at 17:38 and 17:49 close at the stated endpoints. The return is 3.02316%. The analyst labels the worksheet provisional."
+   "note": "The candles opening at 17:38 and 17:49 give the stated closes. The return is 3.02316%."
   },
   {
-   "words": "Binance minute-end prices rose from 0.637360 at 17:50 to 0.640832 at 17:53, a 0.54% increase across publication.",
+   "words": "Binance spot rose from 0.637360 at 17:50 to 0.640832 at 17:53, a 0.54% increase.",
    "status": "backed",
    "pieces": [
-    1,
     33,
     38,
     83
    ],
    "presented_as_fact": false,
-   "matters": true,
-   "note": "The calculated return is 0.544747%. The interval includes 17:50:46."
+   "matters": false,
+   "note": "The recalculated return is 0.54475%."
   },
   {
-   "words": "Aggressive spot buys minus sells during 17:39–17:50 totaled +3.588425 million ONDO, from 5.244621 million buys and 1.656196 million sells.",
+   "words": "Five-venue aggressive spot buying minus selling was +3.588425 million ONDO during 17:39–17:50 and +0.728220 million during 17:51–17:55, with every requested minute bar marked complete.",
    "status": "backed",
    "pieces": [
     33,
@@ -155,31 +174,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "5,244,620.63648 − 1,656,195.99047 = 3,588,424.64601 ONDO, which rounds as reported."
+   "note": "The differences are 3,588,424.646 and 728,219.981 ONDO. All five venues report 11 and 4 bars respectively with zero incomplete bars."
   },
   {
-   "words": "Aggressive spot buys minus sells during 17:51–17:55 totaled +0.728220 million ONDO, from 1.122672 million buys and 0.394452 million sells.",
-   "status": "backed",
-   "pieces": [
-    33,
-    50
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "1,122,672.47023 − 394,452.48954 = 728,219.98069 ONDO, which rounds as reported."
-  },
-  {
-   "words": "Both flow windows cover Binance, Coinbase, OKX, Bybit and Kraken, with every requested minute bar marked complete.",
-   "status": "backed",
-   "pieces": [
-    50
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Each venue has 11 pre-publication bars and four post-publication bars, with zero marked incomplete."
-  },
-  {
-   "words": "All 15 spot prints checked during 17:35–17:50 were outside their corresponding candle ranges, including a Binance print at 0.640832 against a 17:42 candle high of 0.62545808.",
+   "words": "All 15 spot prints checked during 17:35–17:50 were outside their corresponding candle ranges, including a Binance trade at 0.640832 against a 17:42 high of 0.62545808.",
    "status": "backed",
    "pieces": [
     38,
@@ -188,17 +186,19 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The joined query returns 15 out of 15 mismatches for the end-exclusive interval and confirms the Binance example."
+   "note": "The joined query returns 15 outside-candle flags for 15 trades and confirms the Binance example."
   },
   {
-   "words": "Market Truth at 17:58 reports one-hour synchronized open interest rising 0.99% in token units and 3.92% in dollars.",
+   "words": "Market Truth at 17:58 reports one-hour synchronized open interest rising 0.99% in token units and 3.92% in dollars across Binance, OKX and Bybit.",
    "status": "backed",
    "pieces": [
+    28,
+    87,
     91
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The one-hour changes are 0.992437% and 3.924396% after conversion from decimal returns."
+   "note": "The 17:58 one-hour changes are 0.99244% and 3.92440%. The earlier synchronized record identifies the three venues."
   },
   {
    "words": "DefiLlama's fees, revenue and holder-revenue endpoints each returned $125,000 over 24 hours and $3.75 million over 30 days, with empty historical charts.",
@@ -223,10 +223,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Piece 2 confirms the date but gives a null quantity. The token facts and market records are truncated before the relevant supply details. The visible material does not establish Tank's quantity."
+   "note": "The brief shows December 31 with a null quantity. The detailed token facts and market records are truncated before the relevant supply information. CoinDesk associates 1.94 billion with January."
   },
   {
-   "words": "CoinDesk's December 1 article describes a 1.94 billion ONDO annual January cliff, while the November 10 research snapshot documents 1.7101 billion on January 17/18, 2027.",
+   "words": "CoinDesk's December 1 article describes a 1.94 billion ONDO annual January cliff, while the November 10 research snapshot gives 1.7101 billion on January 17/18, 2027.",
    "status": "backed",
    "pieces": [
     4,
@@ -235,8 +235,9 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both attributed figures and their differing schedules appear in the cited material."
+   "note": "Both sources state the respective amounts and dates attributed to them."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "197c25ea5982b4fa"
 }

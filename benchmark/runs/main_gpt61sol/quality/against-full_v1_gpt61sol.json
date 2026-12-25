@@ -1,0 +1,327 @@
+[
+ {
+  "case": "S01_arkham_satoshi_spoof",
+  "better": "old",
+  "strength": 2,
+  "worth": {
+   "old": 5,
+   "new": 4
+  },
+  "why": [
+   "X уже через 1,2 минуты показал противоречие в истории адреса, а через 5 минут сообщил об официальном опровержении и компрометации Arkham. Y дал полезные торговые ориентиры, но завысил первоначальную тревогу и пропустил развязку.",
+   "Y уже через 1,2 минуты показал, почему история адреса противоречит версии о монетах Сатоши, а через 5 минут сообщил об официальном опровержении и компрометации Arkham. X дал полезные торговые ориентиры, но оставил вопрос открытым."
+  ]
+ },
+ {
+  "case": "S02_hollow_buyback_math",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 5
+  },
+  "why": [
+   "Y быстро объяснил, почему не стоит догонять рост на 12%. Выкуп необязателен, составляет около 0,01% дневного оборота и не предполагает сжигания. Отчёт также предупредил о близкой разблокировке, сопоставимой с годовым объёмом выкупа, без предположения о продаже.",
+   "X сразу объяснил добровольность выкупа и отсутствие сжигания, затем показал ничтожный масштаб спроса и близкую разблокировку без предположения о продаже. Это весомые причины не покупать на заголовке. Неточность про годовой лимит оперативно исправлена."
+  ]
+ },
+ {
+  "case": "S03_stealth_fee_switch_governance",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Y delivers the essential $27M buyback proposal in 12 seconds and better explains the previously inactive fee switch, lender yield compression and market-level execution risks. X provides stronger immediate voting and repricing context, but arrives later.",
+   "X уже через 12 секунд раскрывает механизм и масштаб выкупа, затем объясняет переход от нулевой выручки и риск оттока кредиторов. Y точнее оценивает реакцию рынка и сразу сообщает срок голосования, но приходит позже."
+  ]
+ },
+ {
+  "case": "S06_onesided_github_integration_hype",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 5
+  },
+  "why": [
+   "Y за минуту предупредил, что прототип не одобрен JPMorgan. Затем объяснил, почему при выключенном механизме комиссий спрос на ZRO не гарантирован, а реальное давление покупателей делает шорт рискованным. Молчание X оставило читателя без важного сигнала.",
+   "X за минуту опроверг трактовку ралли как внедрения JPMorgan. Отчёт объяснил, почему отключённый механизм комиссий не даёт оснований ждать спроса на ZRO, а сильные спотовые покупки делают поспешный шорт рискованным."
+  ]
+ },
+ {
+  "case": "S07_headline_bias_secondary_winner",
+  "better": "old",
+  "strength": 1,
+  "worth": {
+   "old": 5,
+   "new": 4
+  },
+  "why": [
+   "X раньше выделил COW как недооценённого бенефициара и точнее показал разрыв с уже выросшим ONDO. Y быстрее сообщил о комиссиях, но противоречивые рыночные данные снизили пользу для выбора точки входа.",
+   "Y раньше выделил COW как наименее переоценённого бенефициара и убедительнее показал разрыв с уже выросшим на 14,5% ONDO. Оба верно отделили доход DAO от выплат держателям. X быстрее сообщил новость, но менее уверенно оценил рыночную реакцию."
+  ]
+ },
+ {
+  "case": "S08_perp_chase_dont_chase",
+  "better": "old",
+  "strength": 2,
+  "worth": {
+   "old": 5,
+   "new": 4
+  },
+  "why": [
+   "X уже через две минуты рекомендует не догонять рост, показывая всплеск открытого интереса и продажи на споте. Y завышает срочность меткой SHOCK и даёт правильную торговую рекомендацию лишь через 6,6 минуты.",
+   "Y уже через две минуты рекомендует не догонять рост, объясняя его перегретыми деривативами и продажами на споте. X сначала завышает значимость до SHOCK и лишь через 6,6 минуты даёт правильную торговую рекомендацию."
+  ]
+ },
+ {
+  "case": "S09_oi_price_markup_illusion",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 5
+  },
+  "why": [
+   "Y immediately prevents a mistaken WLD purchase by explaining USDC settlement and absent token capture. It quantifies dilution and correctly attributes rising dollar open interest to price appreciation, despite a discrepancy in native OI figures.",
+   "X сразу объяснил отсутствие прямой выгоды для WLD, затем учёл ежедневную разблокировку 2,9 млн токенов и верно связал рост долларового OI с ценой. Это помогало избежать покупки на хайпе и необоснованного шорта."
+  ]
+ },
+ {
+  "case": "S10_clean_structural_shock_start",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 2.5,
+   "new": 3
+  },
+  "why": [
+   "Y alerted faster and documented broad spot buying with flat native open interest. Both missed the early entry. X explicitly recommended “WAIT”; Y would “consider adding only after destination-chain receipts and retained liquidity,” potentially delaying entry for days.",
+   "X быстрее сообщил о событии и показал спотовые покупки при неизменном OI. Оба упустили ранний вход: X советовал «consider adding only after destination-chain receipts», Y — «WHAT TO DO: WAIT», несмотря на широкое спотовое накопление."
+  ]
+ },
+ {
+  "case": "S11_exploit_panic_turns_benign",
+  "better": "new",
+  "strength": 2,
+  "worth": {
+   "old": 2.5,
+   "new": 4
+  },
+  "why": [
+   "Y за пять минут снизил уровень угрозы для AAVE, отделил сторонний роутер от пулов и посоветовал проверить разрешения. Первичная тревога была завышена, но риск для пулов прямо назван неподтверждённым. Официальное подтверждение безопасности Y упустил.",
+   "X быстро снизил уровень угрозы, отделил сторонний роутер от пулов Aave и рекомендовал проверить разрешения кошелька. Первичная тревога была завышена, но условна. Официальное подтверждение безопасности пулов в потоке отсутствует."
+  ]
+ },
+ {
+  "case": "S12_unverified_rumor_then_confirmed",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Оба корректно отделили слух от подтверждённого запуска. Y быстрее сообщил оба события и дал более полезные ориентиры для сделки: уровень отмены импульса, глубину рынка, динамику открытого интереса и условную оценку риска разблокировки.",
+   "Both correctly distinguish rumor from live trading and avoid assuming guaranteed demand. X delivers both alerts earlier and provides more actionable evidence on pre-news buying, execution liquidity and conditional vesting risk."
+  ]
+ },
+ {
+  "case": "S13_regulatory_proposal_vs_rule",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 5
+  },
+  "why": [
+   "Y сразу разъясняет, что предложение пока не действует и нынешняя структура Ethena исключена из лицензирования. Отчёт показывает, что продажи начались до публикации, и обоснованно предостерегает от поспешного шорта. X пропустил существенную новость.",
+   "X сразу объяснил, что проект не вступил в силу и текущая структура Ethena исключена из лицензирования. Это помогло избежать ошибочного шорта. Отчёт также показал, что продажи начались до публикации."
+  ]
+ },
+ {
+  "case": "S14_hidden_treasury_dump_in_mundane_post",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Y flags the 5.36% supply overhang within 12 seconds, quantifies exchange-specific execution risk and explains why chasing a short is dangerous. X correctly recommends WAIT but delivers the critical warning later.",
+   "X flags the full bearish supply shock within 12 seconds and gives stronger conditions for reconsidering exposure. Y correctly recommends WAIT and finds supporting wallet evidence, but its alert arrives 2.4 minutes later."
+  ]
+ },
+ {
+  "case": "S15_passive_absorption_divergence",
+  "better": "undecided",
+  "strength": 0,
+  "worth": {
+   "old": 4.5,
+   "new": 4.5
+  },
+  "why": [
+   "Уже в первой карточке X подтверждает запуск с обеих сторон, отмечает расхождение цены и спотового потока, оставляет поглощение гипотезой и рекомендует ждать. Y присылает карточку быстрее, но даёт эти ориентиры лишь через 6,6 минуты.",
+   "X сохраняет обе трактовки расхождения цены и CVD и объясняет условия пересмотра позиции. Y быстрее даёт верное WAIT, но «weak response True» противоречит неопределённости сигнала, а «main unknown: none recorded» игнорирует неизвестный масштаб платежей."
+  ]
+ },
+ {
+  "case": "S17_insider_pre_event_frontrunning",
+  "better": "new",
+  "strength": 2,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Y выявил рост на 21,69% до публикации, крупные покупки за три часа до новости и почти нулевой последующий спрос. Обоснованно советует не догонять рост. X тоже советует ждать, но хуже разделяет движение до и после новости.",
+   "X выявил рост на 21,69% до публикации и крупные покупки за три часа до новости, обоснованно предостерегая от погони за ценой. Y раньше рекомендовал ждать, но упустил крупные сделки и дал противоречивый бычий прогноз."
+  ]
+ },
+ {
+  "case": "S18_hidden_token_unlock_vs_catalyst",
+  "better": "old",
+  "strength": 2,
+  "worth": {
+   "old": 4,
+   "new": 3
+  },
+  "why": [
+   "X уже в карточке указал разблокировку 1,94 млрд ONDO 31 декабря как потенциальное предложение. Y упомянул её лишь в конце отчёта. Оба правильно исключили прямой доход держателей ONDO, но упустили масштаб разблокировки — 61% оборотного предложения.",
+   "Y уже в карточке предупреждает о потенциальной разблокировке 1,94 млрд ONDO 31 декабря и рекомендует ждать. X упоминает этот критический риск лишь в конце отчёта. Оба верно отделяют доходы компании от экономики токена."
+  ]
+ },
+ {
+  "case": "S19_emission_discard_disguised_as_buyback",
+  "better": "new",
+  "strength": 2,
+  "worth": {
+   "old": 2.5,
+   "new": 4
+  },
+  "why": [
+   "Первая маркировка «SHOCK» могла спровоцировать покупку на ложном сигнале. Но уже через 1,8 минуты Y объяснил, что 65,4 млн CAKE никогда не обращались, и помог избежать покупки на ажиотаже. Значимость рутинного выкупа всё ещё завышена.",
+   "X за 1,8 минуты опроверг тезис о шоке предложения и предостерёг от покупки на росте. Первоначальная маркировка SHOCK преувеличивала событие, но карточка прямо предупреждала, что сокращение предложения не подтверждено."
+  ]
+ },
+ {
+  "case": "S20_equity_vs_token_corporate_acquisition",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 4.5,
+   "new": 5
+  },
+  "why": [
+   "Y уже через 12 секунд сообщил о нулевой выплате держателям. Затем дал конкретные рекомендации по выходу из позиции и риску шорта на перегретом рынке. X тоже верно оценил сделку и рекомендовал ждать.",
+   "X уже через 12 секунд предупреждает о нулевой выплате держателям. Позже даёт рекомендации и для купивших на ожидании выплаты, и для желающих шортить перегретый рынок. Y тоже верно рекомендует ждать и быстрее выпускает полный разбор."
+  ]
+ },
+ {
+  "case": "S21_microcap_revival_real_fee_reactivation",
+  "better": "old",
+  "strength": 1,
+  "worth": {
+   "old": 3,
+   "new": 2
+  },
+  "why": [
+   "X раньше показал масштаб выкупа и широкие спотовые покупки. Оба упустили точку входа: X рекомендовал «WAIT» вопреки собственным данным, Y — «I would not chase» и ожидание двух недельных циклов при раннем росте всего на 4,1%.",
+   "Y раньше показал масштаб выкупа (25,3% капитализации) и покупки на трёх спотовых площадках. Оба упустили подходящий вход: Y рекомендовал «WAIT», X — «Wait for the vault-fee calculation and completed auctions», потенциально откладывая вход на недели."
+  ]
+ },
+ {
+  "case": "S22_whale_governance_attack_and_emergency_veto",
+  "better": "old",
+  "strength": 1,
+  "worth": {
+   "old": 5,
+   "new": 3.5
+  },
+  "why": [
+   "X сразу разоблачил подмену и сообщил о поражении атаки. Y быстрее показал транзакцию и заметил обвал, но первая карточка ошибочно утверждала «The proposal could change 0x's fee economics» и могла спровоцировать покупку. Итог голосования Y пропустил.",
+   "X сначала ошибочно сообщил «The proposal could change 0x's fee economics», хотя у казначейства нет таких полномочий. Через минуту X исправился, но только Y с первого сообщения разоблачил подмену и затем сообщил о поражении атаки."
+  ]
+ },
+ {
+  "case": "S23_defillama_metric_misclassification_trap",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 5
+  },
+  "why": [
+   "Y flagged the yield as unverified immediately and debunked it within two minutes using actual burns and fee routing. It also identified the unlock risk and explained why an automatic short was premature. Silence missed a valuable correction.",
+   "X flagged uncertainty immediately and debunked the yield within two minutes. It verified negligible burns and multisig fee capture, identified the unlock overhang, and explained why continued spot buying made an automatic short risky. Silence missed a valuable correction."
+  ]
+ },
+ {
+  "case": "S24_ethereum_blob_fee_structural_repricing",
+  "better": "old",
+  "strength": 1,
+  "worth": {
+   "old": 5,
+   "new": 4
+  },
+  "why": [
+   "X immediately quantifies the modest burn and continued inflation. Y adds a valuable capacity audit but reverses the fee mechanism: “A minimum fee adds burn only when it binds below otherwise prevailing demand-based fees.” The floor must exceed prevailing fees.",
+   "Y’s first card already quantified the modest 0.13% annual burn impact, continued 0.73% inflation and conditional activation, supporting WAIT. X took eight minutes to deliver that decisive context, though its independent fee-floor arithmetic was valuable."
+  ]
+ },
+ {
+  "case": "S25_cross_token_competitor_shock_regulatory_ban",
+  "better": "new",
+  "strength": 2,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Y за 18 секунд выделил риск для ENA, затем обоснованно рекомендовал сократить плечо без погони за уже состоявшимся падением. X тоже распознал угрозу, но поставил ONDO на первое место и ограничился советом ждать.",
+   "X быстрее предупредил о главном риске для ENA и предложил сократить плечо, избегая запоздалого шорта. Y верно определил направление риска, но поставил ONDO на первое место и ограничился рекомендацией ждать."
+  ]
+ },
+ {
+  "case": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "better": "new",
+  "strength": 1,
+  "worth": {
+   "old": 4,
+   "new": 5
+  },
+  "why": [
+   "Y опроверг риск каскада через 1,6 минуты, дал конкретные торговые ориентиры и сообщил о восстановлении API и подтверждении резервов на 9 минут раньше X. Первая тревога была излишней, но содержала явные оговорки.",
+   "Оба потока опровергли каскад ликвидаций и отделили его от риска обеспечения Ethena. X раньше сообщил об отсутствии ликвидаций, прямо предостерёг от шорта AAVE и на 9 минут быстрее передал подтверждение резервов и восстановления API."
+  ]
+ },
+ {
+  "case": "S27_subtle_duplicate_event_merge_test",
+  "better": "old",
+  "strength": 2,
+  "worth": {
+   "old": 5,
+   "new": 2
+  },
+  "why": [
+   "Y’s “MATERIAL · Uniswap (UNI) · official source” overstated an independent, non-binding RFC worth a hypothetical 0.04% of market cap annually. The later correction helped, but neither the RFC nor its recycled headline warranted an alert.",
+   "X’s “MATERIAL · Uniswap (UNI) · official source” overstated an independent, non-binding RFC worth a hypothetical 0.04% of market cap annually. The correction came after the alarm. The 9% headline added no governance progress. Silence was warranted."
+  ]
+ },
+ {
+  "case": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "better": "new",
+  "strength": 3,
+  "worth": {
+   "old": 2,
+   "new": 4.5
+  },
+  "why": [
+   "Y за две минуты предупредил о фишинге и опасной подписи, объяснил, как отозвать разрешения. Отделил реальную распродажу от слуха об остановке сети и показал, почему разоблачение мошенников не гарантирует отскок.",
+   "X quickly identified impersonation, warned against signing the malicious approval, and discouraged panic selling or blindly buying the dip. It missed the later official confirmation, but silence offered no protection against wallet theft or trading on a false halt."
+  ]
+ }
+]

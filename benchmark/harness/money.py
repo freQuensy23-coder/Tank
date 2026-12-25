@@ -35,7 +35,7 @@ def candles(symbol: str, start: int, end: int) -> dict[int, float]:
     for base in ("https://data-api.binance.vision/api/v3/klines", "https://fapi.binance.com/fapi/v1/klines"):
         found: dict[int, float] = {}
         for at in range(start, end, 1000 * 60_000):
-            params = {
+            params: dict[str, str | int] = {
                 "symbol": f"{symbol}USDT",
                 "interval": "1m",
                 "startTime": at,
@@ -259,7 +259,7 @@ def main() -> None:
     elif args.command == "prepare":
         prepare(args.run_dir)
     elif args.command == "ask":
-        quality.ask(args.run_dir, args.model, args.via, args.workers, "", ".advice")
+        quality.ask_judges(args.run_dir, args.model, args.via, args.workers, "", ".advice")
     else:
         write_report(args.run_dir)
 

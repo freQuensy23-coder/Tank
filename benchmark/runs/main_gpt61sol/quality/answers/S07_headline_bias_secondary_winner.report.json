@@ -3,42 +3,60 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "exclusively settled by CoW Protocol, with a signed 5-basis-point fee payable to CoW DAO. ... $9M ÷ $64M stated CoW market cap = 14.1%"
+   "words": "exclusively settled by CoW Protocol, with a signed 5-basis-point fee payable to CoW DAO. $9M ÷ $64M stated CoW market cap = 14.1%"
   },
   {
    "id": "F2",
    "status": "told",
-   "words": "its token is explicitly excluded from the fees, and its recorded rally already preceded BlackRock's release. ... Ondo $0.61993778→$0.70347857 (+13.48%)"
+   "words": "its token is explicitly excluded from the fees, and its recorded rally already preceded BlackRock's release. Ondo $0.61993778→$0.70347857 (+13.48%)"
   },
   {
    "id": "F3",
    "status": "told",
-   "words": "CoW is the better fundamental diligence candidate ... Ondo $0.61993778→$0.70347857 (+13.48%); CoW $0.11585558→$0.11290347 (−2.55%)"
+   "words": "CoW is the better fundamental diligence candidate, but I would take no immediate position solely on the $9M projection or apparent price lag."
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · CoW Protocol (COW), Ondo (ONDO) · official source\nBlackRock says its live redemption service with Ondo exclusively uses CoW Protocol"
+   "words": "CoW's own official account confirms exclusivity and the DAO fee; its forum calls the agreement executed and live. I found no separate Ondo release"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$18B/year × 0.05% = $9M/year projected DAO revenue. $9M ÷ $64M stated CoW market cap = 14.1%"
+   "words": "$18B/year × 0.05% = $9M/year projected DAO revenue. $9M ÷ $64M stated CoW market cap = 14.1%; this is NOT a holder yield."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "CoW's forum page is stamped 16:45 UTC, before BlackRock's 17:13 UTC release. ... 16:44→17:12 UTC: Ondo $0.61993778→$0.70347857 (+13.48%); CoW $0.11585558→$0.11290347 (−2.55%)"
+   "words": "That strengthens resources governed by CoW token holders, but treasury income is not their personal income."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would take no immediate position solely on the $9M projection or apparent price lag. I would reconsider after attributable redemption volumes reconcile with treasury receipts"
+   "words": "Ondo's fund products gain a redemption facility, but their governance token receives no stated share. CoW solvers gain institutional auctions"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Operational launch is announced; actual fee receipts were not independently established. ... Raw prints conflict with minute aggregates, preventing a reliable informed-buying or accumulation claim."
+   "words": "These moves follow the forum's displayed publication time. From 17:14→17:18 UTC, recorded closes were flat for both."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Realized volumes and attributable DAO receipts resolve through the first treasury reconciliation. Contract duration, minimum commitments, fee exemptions and net operating costs require the full agreement"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for CoW DAO's business, not an Ondo-token fee windfall. The projected annual fee income is substantial relative to CoW's stated revenue base and capitalization."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reconsider after attributable redemption volumes reconcile with treasury receipts, the use of incremental fees is clear, and market data reconciles."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
   }
  },
+ "rules_broken": [],
  "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "a361c70ea27e3c72"
 }

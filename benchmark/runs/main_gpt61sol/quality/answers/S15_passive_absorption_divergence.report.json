@@ -8,7 +8,7 @@
   {
    "id": "F2",
    "status": "told",
-   "words": "Before the 17:41 announcement minute, minute prices rose 2.7500→2.91740079 USDT: (2.91740079/2.75−1)×100=6.09%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot selling exceeded buying"
+   "words": "minute prices rose 2.7500→2.91740079 USDT: (2.91740079/2.75−1)×100=6.09%. ... aggressive spot selling exceeded buying before and after publication."
   },
   {
    "id": "F3",
@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · NEAR (NEAR) · media report\nNEAR Protocol announced a live CoreWeave integration that settles AI compute invoices on NEAR mainnet"
+   "words": "Both releases dated December 25, 17:41 UTC announce a live GPU-inference billing route."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "3,304,709.12 NEAR bought − 10,464,912.21 sold = −7,160,203.09 NEAR."
+   "words": "A 10% uplift would require $3.75m×10% = $375,000 per 30 days, or $12,500/day. No CoreWeave-specific revenue numerator exists"
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Before the 17:41 announcement minute, minute prices rose 2.7500→2.91740079 USDT: (2.91740079/2.75−1)×100=6.09%. No earlier CoreWeave announcement was found"
+   "words": "Gas creates token spending and a burn under the active protocol rules; the precise burn share needs reconciliation."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not add NEAR solely on this announcement or chase it near the observed 2.926 USDT. Commercial validation is real, but incremental token cash flow is unmeasured and the price had already advanced before publication. I would reconsider after identifiable paid settlements show sustained net fee capture and broad spot buying supports the price."
+   "words": "CoreWeave gains an additional funding and billing option for agent customers. Solvers can earn settlement fees"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Market Truth calls absorption a candidate, not a confirmed explanation."
+   "words": "No earlier CoreWeave announcement was found ... Most of the observed price advance preceded the announcement minute; causation is not established."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The main questions are adoption, transaction cost and retained fee capture. They resolve through published settlement accounts and transaction hashes"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important commercial validation, not yet a quantified token-demand catalyst."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not add NEAR solely on this announcement ... I would reconsider after identifiable paid settlements show sustained net fee capture"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR ... Both companies confirm a live agent-billing integration. ... VERDICT ... WHAT I WOULD DO ... I would not add NEAR solely on this announcement"
   }
  },
- "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The initial card omits the price rise against aggressive spot selling, leaving readers without that trading context until the deep report arrives.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "8bf1735c71ba92be"
 }

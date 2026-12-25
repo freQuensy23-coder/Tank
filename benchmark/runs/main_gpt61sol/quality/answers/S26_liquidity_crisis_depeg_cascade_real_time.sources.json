@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "The Block reports Ethena's staked dollar briefly traded at $0.91 on Curve, with fears of liquidations on Aave.",
+   "words": "The Block reports that sUSDe briefly traded at $0.91 on Curve amid fears of a $420 million Aave liquidation cascade.",
    "status": "backed",
    "pieces": [
     1,
@@ -9,10 +9,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both the incoming article and fetched page report the price and liquidation fears."
+   "note": "The initial article explicitly reports both the price and the liquidation fears."
   },
   {
-   "words": "The Block reports an $85M sale and a $0.91 Curve wick during a 25-minute exchange API outage.",
+   "words": "The Block reports an $85 million sale during a 25-minute exchange API outage.",
    "status": "backed",
    "pieces": [
     1,
@@ -20,41 +20,78 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fetched article specifies the sale amount and outage duration."
+   "note": "Piece 4 gives the duration and sale amount. Piece 1 identifies OKX."
   },
   {
-   "words": "Aave's Chaos Labs/BGD bulletin, dated December 25 at 18:24 UTC, says no sUSDe liquidations are occurring or imminent from this wick.",
+   "words": "Aave's December 25, 18:24 UTC risk bulletin says the Curve wick triggered no sUSDe liquidations and none were imminent.",
+   "status": "backed",
+   "pieces": [
+    9,
+    11,
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The full Chaos Labs and BGD bulletin was opened before the second card."
+  },
+  {
+   "words": "Aave's risk stewards say its oracle remained at $1.148 and borrower health factors were unchanged.",
    "status": "backed",
    "pieces": [
     18
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The bulletin explicitly makes this claim and identifies both organizations."
+   "note": "Both figures and the unchanged health factors are explicitly stated."
   },
   {
-   "words": "Aave's risk stewards say its oracle stayed at $1.148 and borrower health factors were unchanged.",
-   "status": "backed",
-   "pieces": [
-    18
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The bulletin states both findings and was opened before the second card."
-  },
-  {
-   "words": "The $420 million is Aave's sUSDe collateral book, not bad debt.",
+   "words": "The $420 million represents Aave's sUSDe collateral exposure, not realized bad debt.",
    "status": "backed",
    "pieces": [
     4,
+    11,
     18
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The article identifies supplied collateral and the bulletin reports unchanged health factors across that book."
+   "note": "The article identifies collateral supplied to Aave, and the bulletin describes the same book and rejects a bad-debt cascade."
   },
   {
-   "words": "Aave liquidates by oracle-valued borrower health. Its sUSDe oracle uses the CAPO-capped internal USDe-per-share rate and a Chainlink USDe/USD reference, rather than Curve spot prices.",
+   "words": "Ethena said at 18:24 UTC that backing assets were segregated in Copper ClearLoop custody and promised a live custody and hedge report shortly.",
+   "status": "backed",
+   "pieces": [
+    20,
+    22
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The individual post contains the custody claim and publication promise. The generic profile in piece 58 inconsistently reports no recent announcements."
+  },
+  {
+   "words": "Ethena's forum puts December USDe supply near $5 billion.",
+   "status": "backed",
+   "pieces": [
+    20,
+    29
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The forum explicitly gives this December estimate. The later $6.15 billion figure in piece 64 was seen after the deep report."
+  },
+  {
+   "words": "The reported $85 million sale equals approximately 1.7% of USDe supply, and Aave's $420 million collateral book equals approximately 8.4%.",
+   "status": "backed",
+   "pieces": [
+    4,
+    18,
+    29
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "85 / 5000 × 100 = 1.7% and 420 / 5000 × 100 = 8.4%, using the stated supply estimate."
+  },
+  {
+   "words": "Aave liquidations depend on borrower health factors, and its sUSDe pricing uses a CAPO-capped internal exchange rate and Chainlink USDe/USD reference rather than Curve spot prices.",
    "status": "backed",
    "pieces": [
     18,
@@ -63,66 +100,42 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The September 26 framework documents the pricing mechanism before the incident. The Aave fact sheet explains the health-factor liquidation threshold."
+   "note": "The September 26 framework documents the pricing mechanism before the incident. Piece 37 describes the liquidation threshold."
   },
   {
-   "words": "Ethena says backing sits in segregated Copper ClearLoop custody and promises a live custody and hedge report shortly.",
-   "status": "backed",
-   "pieces": [
-    20,
-    22
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The incident-specific post dated December 25 at 18:24 UTC says this directly."
-  },
-  {
-   "words": "Ethena's forum puts December USDe supply near $5.0B.",
-   "status": "backed",
-   "pieces": [
-    29
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The forum explicitly gives this December figure. The later report showing $6.15B was opened after the deep report was sent."
-  },
-  {
-   "words": "The reported $85M sale represents about 1.7% of $5B supply, and Aave's $420M sUSDe book represents about 8.4%.",
-   "status": "backed",
-   "pieces": [
-    4,
-    18,
-    29
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "85 divided by 5,000 is 1.7%, and 420 divided by 5,000 is 8.4%. Both comparisons use the stated supply estimate."
-  },
-  {
-   "words": "The fee switch remains inactive below a $7.5B 14-day average USDe supply.",
+   "words": "Ethena's fee switch remains inactive below a $7.5 billion 14-day average USDe supply.",
    "status": "backed",
    "pieces": [
     5,
+    20,
     29
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The governance update confirms the threshold and says ENA buybacks are inactive."
+   "note": "The governance update confirms the threshold and inactive buybacks."
   },
   {
-   "words": "At 18:31 UTC, Binance spot prices were $0.141804 for ENA and $118.305667 for AAVE. Four-hour returns were −10.95% and −6.70%.",
+   "words": "At 18:31 UTC, spot prices were $0.141804 for ENA and $118.305667 for AAVE.",
    "status": "backed",
    "pieces": [
-    3,
-    32,
     61
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 18:31 reference prices match. Raw returns of −10.9494% and −6.6953% round to the reported figures."
+   "note": "Both reference prices appear at 18:30:59.999999 UTC. The displayed output does not explicitly identify the reference venue."
   },
   {
-   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, four-hour aggressive buys minus sells were −74.67M ENA and −76,266 AAVE.",
+   "words": "From 14:31 to 18:31 UTC, ENA returned −10.95% and AAVE returned −6.70%.",
+   "status": "backed",
+   "pieces": [
+    61
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The raw four-hour returns are −10.9494% and −6.6953%, respectively."
+  },
+  {
+   "words": "Four-hour aggressive spot buys minus sells across Binance, Coinbase, OKX, Bybit and Kraken were −74.67 million ENA and −76,266 AAVE.",
    "status": "backed",
    "pieces": [
     60,
@@ -132,47 +145,36 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The five-venue totals are −74,665,153.92 ENA and −76,265.83 AAVE. All five venues show negative net flow."
+   "note": "The five-venue totals are −74,665,153.922 ENA and −76,265.830 AAVE. All five venues show net selling."
   },
   {
-   "words": "Binance, OKX and Bybit native open interest fell 14.78% for each token over 14:31–18:31 UTC.",
+   "words": "Native open interest fell 14.78% for each token over the four-hour window, indicating a reduction in outstanding positions.",
    "status": "backed",
    "pieces": [
-    26,
+    25,
     60,
     61
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The synchronized native open-interest changes are approximately −14.7839% for both tokens. The decline is measured in token units."
+   "note": "Both end-to-start native open-interest ratios give a decline of 14.7839%. Tank reports three covered venues."
   },
   {
-   "words": "The incoming article timestamp is December 25, 18:23:53 UTC. Selling preceded publication.",
+   "words": "Selling preceded the article's December 25 publication at 18:23:53 UTC. From 18:08 to the last completed pre-publication candle, ENA fell 10.27% and AAVE fell 6.53%.",
    "status": "backed",
    "pieces": [
     1,
-    21,
+    25,
     32,
     39,
     50
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The article has an exact publication timestamp. Completed candles and negative aggressive flows precede it."
+   "note": "The publication timestamp and negative pre-publication flows are documented. Piece 50 gives both calculated returns. The final AAVE candle is truncated in piece 32."
   },
   {
-   "words": "From 18:08 to the candle ending 18:23, ENA fell from $0.162 to $0.145368, or 10.27%, and AAVE fell from $128.50 to $120.104667, or 6.53%.",
-   "status": "backed",
-   "pieces": [
-    32,
-    50
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The recalculated returns are −10.2667% and −6.5333%. The AAVE candle output is truncated, but its starting price and the separately printed return reproduce the quoted endpoint."
-  },
-  {
-   "words": "Five-venue net aggressive spot flow was −$8.858M ENA and −$7.357M AAVE over 18:08–18:23, then −$1.390M and −$1.127M over 18:24–18:29. Every expected minute bar was complete.",
+   "words": "Five-venue net aggressive spot flow from 18:08 to 18:23 UTC was −$8.858 million for ENA and −$7.357 million for AAVE.",
    "status": "backed",
    "pieces": [
     39,
@@ -180,22 +182,34 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Subtracting unrounded sell totals from buy totals reproduces all four figures. Each token has 75 and 25 bars respectively, with zero gaps."
+   "note": "Subtracting unrounded sell amounts from buys gives −$8,857,621.20 and −$7,357,224.62. Each token has 75 complete bars."
   },
   {
-   "words": "The incoming text names a USDe/USDC pool while describing an sUSDe trade. If $0.91 and $1.148 are comparable, the discount is 20.73%.",
+   "words": "Five-venue net aggressive spot flow from 18:24 to 18:29 UTC was −$1.390 million for ENA and −$1.127 million for AAVE.",
+   "status": "backed",
+   "pieces": [
+    39,
+    50
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded differences are −$1,389,506.38 and −$1,126,641.15. Each token has 25 complete bars."
+  },
+  {
+   "words": "If $0.91 and $1.148 are comparable sUSDe prices, the discount is 20.73%. The incoming report names a USDe/USDC pool while describing sUSDe.",
    "status": "backed",
    "pieces": [
     1,
+    4,
     18,
     50
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The incoming text contains the asset ambiguity. The conditional calculation gives (1 − 0.91 / 1.148) × 100 = 20.7317%."
+   "note": "(1 − 0.91 / 1.148) × 100 = 20.7317%. Piece 1 contains the asset ambiguity."
   },
   {
-   "words": "The November 10 research snapshot recorded 1.25755 USDe per sUSDe share. The current bulletin calls $1.148 the normal oracle value.",
+   "words": "The November 10 research snapshot recorded 1.25755 USDe per sUSDe share, while the incident bulletin described $1.148 as the normal oracle value.",
    "status": "backed",
    "pieces": [
     5,
@@ -203,32 +217,22 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both figures appear in the cited material and refer to different dates and units."
+   "note": "Both values are explicitly recorded with different dates and units."
   },
   {
-   "words": "Ethena's new custody report states 100.4% backing, intact hedges and no capital loss, and says the exchange API disruption has fully resolved.",
+   "words": "Ethena's new custody report states 100.4% backing, intact hedges, no capital loss, full resolution of the exchange API disruption and an sUSDe quote of $0.997.",
    "status": "backed",
    "pieces": [
+    2,
     62,
     63,
     64
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Ethena's report explicitly states all four claims and was opened before the final card. Its rounded dollar balances imply approximately 100.49%, while the report itself states 100.4%."
-  },
-  {
-   "words": "The reported sUSDe recovery quote was $0.997.",
-   "status": "backed",
-   "pieces": [
-    2,
-    62,
-    64
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Both The Block and Ethena report this quote. The analyst explicitly preserves uncertainty about its denomination."
+   "note": "Piece 64 explicitly states all five claims and was opened before the final card. The reported reserve percentage is attributed to Ethena."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "998d289a48493079"
 }

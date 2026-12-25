@@ -1,14 +1,14 @@
 {
  "statements": [
   {
-   "words": "An independent delegate proposed studying whether 10% of net Unichain sequencer revenue could go to UNI holders on December 25 at 18:27 UTC.",
+   "words": "An independent delegate proposed studying whether 10% of net Unichain sequencer revenue could go to UNI holders.",
    "status": "backed",
    "pieces": [
     1
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The incoming item explicitly describes the proposal and gives publication time as 18:27:32 UTC."
+   "note": "The incoming item explicitly describes this proposal."
   },
   {
    "words": "The non-binding discussion changes no token economics today.",
@@ -18,10 +18,22 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The incoming item describes only a non-binding request to study the allocation."
+   "note": "The initial item describes a non-binding request to study the allocation."
   },
   {
-   "words": "The forum identifies @BlockResearchDelegate as independent and representing neither Uniswap Labs nor the Uniswap Foundation.",
+   "words": "The RFC was published on December 25, 2026 at 18:27 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The exact publication timestamp was 18:27:32 UTC."
+  },
+  {
+   "words": "The forum identifies @BlockResearchDelegate as independent of Uniswap Labs and the Uniswap Foundation.",
    "status": "backed",
    "pieces": [
     5,
@@ -32,7 +44,7 @@
    "note": "The forum explicitly identifies the author and disclaims both affiliations."
   },
   {
-   "words": "The RFC has no Snapshot vote, executable code, Labs commitment or implementation timeline.",
+   "words": "There is no Snapshot vote, executable code, Uniswap Labs commitment or implementation timeline.",
    "status": "backed",
    "pieces": [
     5,
@@ -40,7 +52,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All four disclaimers appear explicitly in the RFC."
+   "note": "All four limitations appear explicitly in the RFC."
   },
   {
    "words": "The RFC names Uniswap Labs as the current Unichain sequencer operator.",
@@ -51,18 +63,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "This is explicitly attributed to the RFC. The November research also mentions OP Labs and OP Enterprise operations."
+   "note": "The attribution is accurate. Earlier research also describes operational involvement by OP Labs."
   },
   {
-   "words": "Uniswap Labs is the relevant prospective payer of the allocation.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The RFC identifies Labs as operator but does not establish who owns the revenue or would fund the allocation."
-  },
-  {
-   "words": "The Labs, Unichain and Foundation account pages showed no announcements in the preceding 24 hours.",
+   "words": "The Uniswap Labs, Unichain and Foundation account pages showed no announcements in the preceding 24 hours.",
    "status": "backed",
    "pieces": [
     36,
@@ -71,10 +75,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Each retrieved account page explicitly says this."
+   "note": "Each retrieved account page explicitly reported no recent announcements."
   },
   {
-   "words": "The author's assumptions are $18 million in annual net sequencer fees and a $4.3 billion UNI market cap.",
+   "words": "The author's assumptions were $18 million in annual net sequencer fees and a $4.3 billion UNI market cap.",
    "status": "backed",
    "pieces": [
     5,
@@ -82,10 +86,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both figures appear in the RFC as the author's inputs."
+   "note": "Both figures appear in the RFC as stated assumptions."
   },
   {
-   "words": "A hypothetical 10% allocation equals $1.8 million annually, $150,000 monthly, or approximately 0.0419% of stated market cap and 4.19 basis points annually.",
+   "words": "A hypothetical 10% allocation would equal $1.8 million annually, $150,000 monthly, or approximately 0.0419% of the stated market cap, equivalent to 4.19 basis points.",
    "status": "backed",
    "pieces": [
     5,
@@ -93,10 +97,22 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The calculations give $18M × 0.10 = $1.8M, $1.8M ÷ 12 = $150,000 and $1.8M ÷ $4.3B × 100 = 0.0418605%."
+   "note": "Recalculation gives $18M × 0.10 = $1.8M, $1.8M ÷ 12 = $150,000 and $1.8M ÷ $4.3B × 100 = 0.0418605%."
   },
   {
-   "words": "The RFC specifies no direct distribution, staking eligibility, buyback or burn mechanism and creates no new holder entitlement or buying flow.",
+   "words": "DefiLlama reported $8.24 million in trailing-30-day Uniswap holder revenue, annualizing to $100.25 million. The hypothetical allocation would equal about 1.80% of that amount if entirely additional.",
+   "status": "backed",
+   "pieces": [
+    5,
+    24,
+    49
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$8.24M × 365 ÷ 30 = $100.2533M. Dividing $1.8M by that amount gives 1.79545%."
+  },
+  {
+   "words": "The RFC specifies no direct distribution, staking eligibility, buyback or burn mechanism and creates no new holder entitlement.",
    "status": "backed",
    "pieces": [
     5,
@@ -104,10 +120,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The full RFC contains only a hypothetical allocation and explicitly excludes executable code and implementation commitments."
+   "note": "The discussion describes a hypothetical allocation without payment rules or executable implementation."
   },
   {
-   "words": "The November 10 research records that Unichain sequencer fees already contribute to UNI burns.",
+   "words": "The November 10 research records an existing arrangement routing Unichain sequencer fees to UNI burns.",
    "status": "backed",
    "pieces": [
     4
@@ -117,7 +133,18 @@
    "note": "Line 74 explicitly states that Unichain sequencer fees route to the burn."
   },
   {
-   "words": "The RFC allows 30 days of discussion, implying that a formal Temperature Check could first be considered around January 24, 2027.",
+   "words": "The registry lists PancakeSwap, Aerodrome and Curve as Uniswap competitors.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "All three appear in Uniswap's competitor list."
+  },
+  {
+   "words": "The RFC allows 30 days of discussion before a formal Temperature Check could be considered, implying approximately January 24, 2027 at the earliest.",
    "status": "backed",
    "pieces": [
     5,
@@ -125,44 +152,22 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "December 25, 2026 plus 30 days is January 24, 2027. The RFC promises no vote."
+   "note": "Adding 30 days to December 25, 2026 gives January 24, 2027."
   },
   {
-   "words": "DefiLlama reports $3.75 million in trailing-30-day Unichain revenue, equivalent to $45.625 million annualized.",
+   "words": "DefiLlama's Unichain revenue endpoint reported $3.75 million over 30 days, annualizing to $45.625 million. Fees and revenue returned identical totals and empty daily series.",
    "status": "backed",
    "pieces": [
     17,
+    43,
     49
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$3.75M × 365 ÷ 30 = $45.625M. The endpoint reports provider revenue without establishing distributable net income."
+   "note": "Both endpoints returned identical 24-hour, seven-day and 30-day totals with empty charts. $3.75M × 365 ÷ 30 = $45.625M."
   },
   {
-   "words": "DefiLlama's Unichain fee and revenue endpoints return identical totals and empty daily series.",
-   "status": "backed",
-   "pieces": [
-    17,
-    43
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Both responses give $125,000 for 24 hours, $890,000 for seven days and $3.75 million for 30 days, with empty charts."
-  },
-  {
-   "words": "DefiLlama reports $8.24 million of Uniswap holder revenue over 30 days, annualizing to $100.25 million, of which the hypothetical $1.8 million represents about 1.80%.",
-   "status": "backed",
-   "pieces": [
-    5,
-    24,
-    49
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "$8.24M × 365 ÷ 30 = $100.2533M. The hypothetical allocation is 1.79545% of that amount."
-  },
-  {
-   "words": "The Block's December 2025 reporting describes UNIfication's approval and activation of fee-funded UNI burns.",
+   "words": "Fee-funded UNI burns were already public in December 2025 following UNIfication's approval and activation.",
    "status": "backed",
    "pieces": [
     4,
@@ -171,10 +176,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The article dated December 30, 2025 explicitly describes governance approval and Firepit activation. The November research independently describes the mechanism."
+   "note": "The Block describes governance approval and burn activation. The November research independently records the mechanism."
   },
   {
-   "words": "Binance UNI candle prices rose 1.25% from 17:27 to 18:26 UTC and fell 0.020% from 18:28 to 18:30 UTC on December 25.",
+   "words": "Binance UNI prices rose 1.25% from $7.11842333 at 17:27 to $7.20711060 at 18:26 UTC before publication.",
    "status": "backed",
    "pieces": [
     39,
@@ -183,21 +188,22 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The quoted price ratios give +1.2458836% and −0.0197438%. Piece 2 arrived after all four messages and cannot contradict them."
+   "note": "The calculated return is 1.24588%."
   },
   {
-   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive purchases and sales totaled 862,730.65 and 871,213.90 UNI before publication, giving net flow of −8,483.24 UNI, and 53,651.19 and 48,940.14 UNI afterward, giving +4,711.05 UNI.",
+   "words": "Binance UNI prices declined 0.020% from $7.20602386 at 18:28 to $7.20460112 at 18:30 UTC after publication.",
    "status": "backed",
    "pieces": [
+    39,
     45,
     49
    ],
    "presented_as_fact": true,
-   "matters": true,
-   "note": "The five venues have 60 complete minutes each before publication and three afterward. Subtracting unrounded totals gives −8,483.24497334 and +4,711.04690757 UNI."
+   "matters": false,
+   "note": "The calculated return is −0.0197438%. The later CoinDesk item arrived after all four messages."
   },
   {
-   "words": "Both net flows were neutral under the trade-size test, with thresholds of 21,327.65 and 6,166.91 UNI respectively.",
+   "words": "Across five spot venues, aggressive net flows were −8,483.24 UNI before publication and +4,711.05 UNI afterward, below respective neutrality thresholds of 21,327.65 and 6,166.91 UNI.",
    "status": "backed",
    "pieces": [
     31,
@@ -206,7 +212,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Twice the square root of the summed squared trade quantities gives 21,327.65366 and 6,166.91324. Both exceed the corresponding absolute net flows."
+   "note": "The unrounded buy and sell totals give −8,483.24497 and +4,711.04691 UNI. Both absolute values fall below twice the square root of summed squared trade sizes."
   },
   {
    "words": "Market Truth shows Binance open interest increased approximately 0.171% in native tokens and 4.566% in dollars from 14:31 to 18:30 UTC, with most of the dollar increase attributable to price revaluation.",
@@ -219,8 +225,9 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The visible summary gives a synchronized three-venue native increase of 0.17%. The detailed four-hour Binance derivatives records needed to check both percentages and the decomposition are truncated."
+   "note": "The visible summary confirms approximately 0.17% synchronized native open-interest growth across three venues. The detailed four-hour Binance derivatives figures are outside the displayed portions, preventing verification of both venue-specific percentages and their decomposition."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "493268d3647d18bd"
 }

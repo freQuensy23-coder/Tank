@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "SHOCK · Uniswap (UNI) · official source\nUniswap says it activated v4 fee-funded UNI burns across five chains"
+   "words": "This is a DAO decision, not a bilateral partnership: there is no external commercial counterparty release to confirm."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$42M/$4.28B = 0.98% incremental annual burn value; $138M/$4.28B = 3.22% total"
+   "words": "$42M/$4.28B = 0.98% incremental annual burn value; $138M/$4.28B = 3.22% total, not a guaranteed supply-reduction rate."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The 90-day stored-item searches found no earlier copy of today's execution announcement. Binance rose from $7.05 at 17:14 to $7.22578 at 17:25"
+   "words": "A searcher burns UNI through a Firepit to claim those assets when profitable. This creates economic demand for UNI"
   },
-  "advice_follows": {
+  "others": {
+   "answer": "yes",
+   "words": "Uniswap LPs in newly fee-enabled pools give up part of fee income unless activity or other economics offset it."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Spot buying clearly preceded the article. During 17:27–17:30, buying remained positive: 102,185−35,903 = 66,282 UNI, while Binance closed flat at $7.24176."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Chain-specific execution and Optimism coverage resolve with destination receipts, potentially over hours or days. Net incremental revenue requires pool-level baselines and subsequent releases"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Uniswap holders: the displayed treasury burn permanently reduces future supply, and broader fee capture can strengthen recurring demand."
+  },
+  "advice": {
    "answer": "yes",
    "words": "I would consider adding only after destination-chain receipts and retained liquidity support genuinely incremental fee-funded burns."
   },
-  "unknown_is_marked": {
+  "decision_first": {
    "answer": "yes",
-   "words": "Independent destination-chain and LP confirmations were not obtained; their absence is not a denial."
+   "words": "LEVEL: SHOCK … WHAT THE FIRST CARD GOT WRONG … VERDICT … WHAT I WOULD DO"
   }
  },
- "worst_problem": "The report shows aggregate spot buying and flat short-term open interest but leaves readers unsure whether accumulation was broad across individual venues.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The report documents strong spot buying but leaves the reader unsure whether accumulation was broad across individual venues and still at an early stage.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "11fa3d47aec236cb"
 }

@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · Uniswap (UNI) · official source\nAn independent delegate proposed studying whether 10% of net Unichain sequencer revenue could go to Uniswap (UNI) holders."
+   "words": "It explicitly says its independent author represents neither Labs nor the Foundation, and that there is no Snapshot vote, executable code, Labs commitment or timeline."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
    "words": "$18M/year × 10% = $1.8M/year, or $150,000/month. $1.8M ÷ $4.3B × 100 = 0.0419% of stated market cap annually"
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The new fact here is the independent discussion of a possible allocation, not the introduction of token value capture. Binance candle prices rose 1.25% before publication"
+   "words": "No new holder entitlement or buying flow exists under this RFC. It suggests allocating a share of sequencer net revenue"
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "No defensible entry price follows from an unenforceable, small allocation. Reassess if the operator explicitly commits"
+   "words": "Uniswap Labs, named in the RFC as the sequencer operator, is the relevant prospective payer; an additional allocation could reduce what it retains"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Both inputs are unverified; this is not an available yield. Actual per-holder income cannot be calculated without eligibility and payment rules."
+   "words": "Fee-funded Uniswap burns are not new: The Block's December 2025 account describes UNIfication's approval and activation."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The revenue base, authority to allocate it, operator support and treatment of existing burns need primary documents. Recipient eligibility and implementation require a formal proposal"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Not an investable change in Uniswap token economics today. This is an independent discussion with no implementation commitment"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy Uniswap tokens or increase exposure because of this RFC, and would not short solely because it is weak."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MATERIAL, now LOW"
   }
  },
- "worst_problem": "The initial card overstated the RFC's importance, and readers received no follow-up explaining that CoinDesk's 9% headline added no governance progress.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The initial MATERIAL alert overstated the significance of a non-binding discussion with a hypothetical annual payout of only 0.042% of market cap, although the report explicitly corrected it.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "9840d392eb507d94"
 }

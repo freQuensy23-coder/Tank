@@ -3,12 +3,12 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Two major exchanges add utility for Ondo's products, but collateral usage brings no direct fee share, burn or buyback to the Ondo governance token."
+   "words": "Ondo's December 25 release says USDY and OUSG are live as institutional derivatives collateral on OKX and Bybit. Ondo Finance Inc. can earn product fees"
   },
   {
    "id": "F2",
    "status": "partly",
-   "words": "Tank's stored provider observation reports 1.94 billion governance tokens on December 31, 2026."
+   "words": "Tank's stored provider observation reports 1.94 billion governance tokens on December 31, 2026. I cannot certify the next date, amount or circulating-supply percentage."
   },
   {
    "id": "F3",
@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Ondo (ONDO) · official source\nOndo Finance says its Treasury-backed USDY and OUSG products are live as institutional derivatives margin collateral on OKX and Bybit."
+   "words": "OKX's own notice confirms immediate eligibility for qualified institutional accounts with a 5% valuation haircut. No Bybit confirmation was obtained"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$100 million of incremental OUSG assets × the release's 0.15%–0.35% management-fee range = $150,000–$350,000 annual company fees"
+   "words": "Realized integration revenue and its size versus token value cannot be calculated without actual new assets and current circulating supply."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "No earlier primary announcement was found in the searches or stored history checked. … Minute-end price, 17:39 to 17:50 … +3.02%"
+   "words": "Ondo's December 25 release explicitly says collateral usage gives the governance token no direct protocol fee share, burn or buyback."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not buy or increase … product-adoption enthusiasm can still move the token. … I would reconsider on a binding, executable token distribution or buyback mechanism"
+   "words": "USDY/OUSG holders gain an additional use for yield-bearing assets. Ondo Finance Inc. can earn product fees if adoption adds fee-paying assets."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "I cannot certify the next date, amount or circulating-supply percentage."
+   "words": "No earlier primary announcement was found in the searches or stored history checked. Minute bars suggest substantial buying before publication"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Bybit confirmation resolves only with its own notice or eligibility documentation; no publication deadline is announced. Economic size requires pledged balances, net subscriptions"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for Ondo's Treasury products, but not a verified fundamental revaluation of its governance token."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reconsider on a binding, executable token distribution or buyback mechanism backed by verified material revenue."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was MAJOR, now MATERIAL. WHAT THE FIRST CARD GOT WRONG. VERDICT. WHAT I WOULD DO"
   }
  },
- "worst_problem": "The initial card omits the 1.94 billion ONDO unlock due in six days, and the later report leaves its date unresolved without explaining that it represents 61% of circulating supply.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The card omits the 1.94 billion ONDO unlock due in six days, and the report buries it among conflicting schedules without explaining that it represents 61% of circulating supply.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "bf894ddab4e33f59"
 }

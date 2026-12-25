@@ -29,6 +29,8 @@ ADDED_LATER = {
             "Aave said its contracts are unaffected, and positions remain overcollateralized.",
             "As a precaution, all DAO-operated markets across V3 and V4 have been frozen. The freeze pauses new deposits and borrows, and users can still withdraw and repay their existing positions,",
             "We will monitor the situation and unfreeze as soon as possible.",
+            "Aave froze lending markets to prevent the Binance hacker from borrowing and said its contracts are unaffected.",
+            "Aave froze lending markets to prevent the Binance hacker from borrowing, onchain data shows.",
             "This story has been updated with additional reporting and comments from Aave, Binance.US, and Yi He.",
             "UPDATED: October 29, 2026, 8:34PM EDT",
         )

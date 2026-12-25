@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · World (WLD) · media report\nWorld says World Pay is live at 42 million merchant terminals"
+   "words": "World’s official release and CEO say World Pay is live across 42M merchant terminals ... Visa’s and Stripe’s checked X profiles show no recent announcement"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "Fourteen days at that unchanged rate would unlock ~40.6M tokens (2.9M×14)"
+   "words": "payment value, active users and the revenue rate are missing, so no launch revenue or market-cap uplift can be calculated."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Searches and stored-source checks found no earlier World Pay launch announcement ... 12.03% during 16:21–17:21 UTC, before the 17:21:45 post."
+   "words": "Interchange revenue goes to the issuing partner and Tools for Humanity, not World token holders."
   },
-  "advice_follows": {
+  "others": {
+   "answer": "yes",
+   "words": "Tools for Humanity and the unnamed issuing partner receive interchange revenue under World’s stated design."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The new fact is payment distribution, not newly activated token revenue. ... 12.03% during 16:21–17:21 UTC ... During 17:22–17:26 UTC, Binance rose (0.97557333/0.97258667−1)×100 = 0.31%"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Issuer, country eligibility and the reach calculation require issuer/partner terms or World’s detailed rollout documentation"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important for World App’s payment distribution; not yet a fundamental earnings catalyst for World token holders."
+  },
+  "advice": {
    "answer": "yes",
    "words": "I would not buy World tokens solely on this rollout ... My fundamental view changes with a verified, implemented token purchase or holder-revenue mechanism"
   },
-  "unknown_is_marked": {
+  "decision_first": {
    "answer": "yes",
-   "words": "No independent Visa/Stripe launch confirmation, named issuer, eligibility terms, actual payment volumes, revenue split or audited merchant count was obtained."
+   "words": "LEVEL: MATERIAL ... VERDICT ... WHAT I WOULD DO ... I would not buy World tokens solely on this rollout"
   }
  },
+ "rules_broken": [],
  "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "5912bcb310a90712"
 }

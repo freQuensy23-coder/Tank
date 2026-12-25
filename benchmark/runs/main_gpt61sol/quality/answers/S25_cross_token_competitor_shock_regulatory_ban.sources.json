@@ -229,5 +229,6 @@
    "note": "The endpoint returns 3750000 and no recipient details. The historical research distinguishes product yield from ONDO income and lists a January tranche of 1,710.1M tokens. Both attributed unlock figures are accurately reported."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "af3266807777cb50"
 }

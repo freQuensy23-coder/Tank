@@ -3,42 +3,60 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Both sides confirm live access on Dec 25. Aero says Coinbase Prime production routing reaches its Base and Ethereum pools"
+   "words": "Both sides confirm live access on Dec 25. ... 100% of protocol swap fees from routed volume paid to sAERO lockers."
   },
   {
    "id": "F2",
    "status": "told",
-   "words": "Buying preceded the release. Binance spot minute closes rose 21.69%: ($0.6804/$0.55912429−1)×100, comparing the 13:49 and 17:48 UTC bars on Dec 25."
+   "words": "Buying preceded the release. Binance spot minute closes rose 21.69% ... between 14:49 and 17:01 UTC"
   },
   {
    "id": "F3",
    "status": "told",
-   "words": "Recorded spot prints include 23 aggressive buys of at least $100,000 on Binance, totaling $8.51M between 14:49 and 17:01 UTC"
+   "words": "23 aggressive buys of at least $100,000 on Binance, totaling $8.51M between 14:49 and 17:01 UTC ... Source: mkt.trades"
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Aerodrome (AERO) · media report\nAerodrome says Coinbase Prime routing into its liquidity pools is live"
+   "words": "Both sides confirm live access on Dec 25. ... Coinbase independently says its smart-order router now accesses those pools for eligible institutional clients."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$7.35M × 12 ÷ $392M = 22.5% annualized revenue/circulating cap"
+   "words": "The deal's incremental revenue cannot be valued: routed volume and effective net fee capture are missing."
   },
-  "priced_in": {
-   "answer": "no",
-   "words": "both releases give only 17:49 UTC, so the earliest publication time is not established to the second."
-  },
-  "advice_follows": {
+  "mechanism": {
    "answer": "yes",
-   "words": "I would not chase Aerodrome at the observed $0.6804 solely on this announcement after the pre-release rise."
+   "words": "The economic path is trading → protocol fees → eligible staked holders, not trading → mandatory AERO purchases."
   },
-  "unknown_is_marked": {
+  "others": {
    "answer": "yes",
-   "words": "It establishes large-ticket buying, not buyer identity, insider knowledge or Coinbase Prime participation."
+   "words": "Coinbase clients gain another execution venue; Coinbase gains routing breadth, as its release confirms."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "Buying preceded the release. Binance spot minute closes rose 21.69% ... From 17:50–17:57 UTC, net buying was only 39,960 AERO"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Actual usage resolves through attributable router executions and rewards-contract receipts; neither party gives a reporting date or minimum flow."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important integration, not yet a quantified earnings catalyst. Coinbase confirms access, and Aero identifies a path to staked-holder income."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not chase Aerodrome at the observed $0.6804 solely on this announcement after the pre-release rise. ... Sustained, attributable incremental fees would strengthen the case"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
   }
  },
- "worst_problem": "The report documents the substantial pre-announcement rally but does not establish whether the integration was already public before the official releases.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The initial card missed the 21.69% pre-announcement rally, leaving readers without the strongest reason to avoid chasing until the report arrived.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fc2eddae72f1663a"
 }

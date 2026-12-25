@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · LayerZero (ZRO) · media report\nLayerZero published an experimental bank-ledger bridge prototype"
+   "words": "LayerZero's GitHub page describes an independent experimental OFT adapter ... The Kinexys newsroom checked on December 25 lists other releases and makes no LayerZero announcement."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "During 17:00–17:15, price rose 6.31%: ($1.829327/$1.720787−1)×100."
+   "words": "No contract value, settlement volume, tariff or ZRO allocation is disclosed for this prototype, so incremental revenue and token demand cannot be calculated."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The repository page is labelled December 25, 16:59 UTC. The incoming article timestamp is 17:11:30 UTC. ... 16:59–17:11 | $1.720787 → $1.806069; +4.96%"
+   "words": "No adapter-specific ZRO purchase, staking, burn or buyback obligation is established. ... ordinary messages use native gas tokens, not mandatory ZRO payments."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not buy LayerZero's ZRO on the claim that JPMorgan adopted it. ... broad spot buying and rising native open interest can sustain the move. ... bank-side confirmation, verifiable deployment and an explicit route from usage to ZRO demand."
+   "words": "Verification-network operators and executors could earn fees only if real traffic develops; no selected supplier or traffic commitment is disclosed."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "The page's 16:59 UTC label is not independently verified first-public availability; inaccessible commit history prevents a tighter chronology."
+   "words": "16:00–16:59 | $1.595012 → $1.713034; +7.40% ... 16:59–17:11 | $1.720787 → $1.806069; +4.96% ... 17:11–17:15 | $1.813821 → $1.829327; +0.85%"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Bank willingness to test or deploy, a commercial agreement, technical readiness and token economics remain open. They resolve through bank-side statements, identifiable deployments and fee terms"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important as a speculative trading event, but not yet a material improvement in LayerZero's business or ZRO economics."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy LayerZero's ZRO on the claim that JPMorgan adopted it. ... bank-side confirmation, verifiable deployment and an explicit route"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL ... This is a real but experimental engineering release, not a bank integration. ... VERDICT ... WHAT I WOULD DO"
   }
  },
- "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The card shows 16:00 UTC for GitHub while the report gives a 16:59 UTC repository label, leaving the publication chronology unclear.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "72143ed7f25b3746"
 }

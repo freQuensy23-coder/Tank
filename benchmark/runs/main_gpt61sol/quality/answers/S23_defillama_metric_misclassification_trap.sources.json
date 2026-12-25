@@ -9,7 +9,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The incoming news mentions the campaign. The article explicitly describes the burned-coins label."
+   "note": "The incoming news mentions the campaign, and the article gives the burned-coins label and amount."
   },
   {
    "words": "Plasma's documentation says priority fees go to its controlled multisig and are neither burned nor distributed to holders.",
@@ -19,43 +19,42 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The documentation identifies a Plasma-controlled 5-of-8 Gnosis Safe."
+   "note": "The documentation explicitly identifies the Plasma-controlled 5-of-8 Safe."
   },
   {
-   "words": "PlasmaScan reports less than 12 XPL, worth less than $1, burned over 30 days and no outbound burns or holder distributions from the Safe.",
+   "words": "PlasmaScan reports less than 12 XPL, worth less than $1, burned over 30 days.",
    "status": "backed",
    "pieces": [
     20
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The explorer explicitly gives both the burn bound and zero outbound distributions."
+   "note": "Both bounds appear explicitly in the explorer output."
   },
   {
-   "words": "The reported $18.4 million in fees does not represent a holder payout or a large supply reduction.",
+   "words": "PlasmaScan reports no outbound burns or holder distributions from the fee-recipient Safe.",
    "status": "backed",
    "pieces": [
-    17,
-    19,
-    20,
-    21
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The documented fee routing and explorer figures support this conclusion. The GitHub issue also attributes the surge to priority fees."
-  },
-  {
-   "words": "The dashboard correction is pending.",
-   "status": "backed",
-   "pieces": [
-    19
+    20
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The issue describes a pending PR. The update places this statement under 'Not confirmed'."
+   "note": ""
   },
   {
-   "words": "DefiLlama's fees, revenue and holders-revenue API requests each returned $1.42 million over 24 hours, $7.9 million over seven days and $18.4 million over 30 days, with the methodology 'Burned coins (all chain fees).'",
+   "words": "Plasma destroys EIP-1559 base fees.",
+   "status": "backed",
+   "pieces": [
+    4,
+    17,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November fact sheet quotes the documented base-fee burn mechanism, and the explorer reports EIP-1559 burns."
+  },
+  {
+   "words": "DefiLlama's fees, revenue and holders-revenue API requests each returned $1.42 million over 24 hours, $7.9 million over seven days and $18.4 million over 30 days, with the methodology “Burned coins (all chain fees).”",
    "status": "backed",
    "pieces": [
     8,
@@ -67,27 +66,26 @@
    "note": "All three responses contain identical totals and methodology."
   },
   {
-   "words": "Plasma destroys EIP-1559 base fees while routing priority fees to its controlled multisig.",
+   "words": "The reported fees are not a holder payout or a large supply reduction.",
    "status": "backed",
    "pieces": [
-    4,
     17,
+    19,
     20
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The November fact sheet quotes the base-fee burn rule. The documentation and explorer confirm priority-fee routing."
+   "note": "The documented fee routing and explorer figures support this conclusion."
   },
   {
-   "words": "A GitHub issue dated Dec. 25 at 18:02 UTC alleges that the adapter sets dailyHoldersRevenue = dailyFees, preceding CoinDesk's 18:09:24 UTC publication.",
+   "words": "A GitHub issue dated Dec. 25 at 18:02 UTC alleges that the adapter sets dailyHoldersRevenue = dailyFees and describes a pending correction.",
    "status": "backed",
    "pieces": [
-    1,
     19
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The issue predates the incoming publication timestamp by approximately seven minutes."
+   "note": "The issue describes a pending PR to set holders revenue to zero. It does not establish maintainer approval."
   },
   {
    "words": "The GitHub issue attributes the surge to a temporary incentivized USDT0 spam/arbitrage campaign.",
@@ -97,7 +95,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The report accurately attributes this characterization to the issue author."
+   "note": "The attribution accurately reflects the issue author's claim."
   },
   {
    "words": "The Plasma, DefiLlama and USDT0 account pages showed no announcements in the preceding 24 hours.",
@@ -112,7 +110,7 @@
    "note": "Each account page explicitly reports no recent announcements."
   },
   {
-   "words": "At Binance's captured price of $0.06311017, the 30-day burn of less than 12 XPL was worth less than $0.76.",
+   "words": "At the captured Binance price of $0.06311017, the explorer's 30-day burn bound is worth less than $0.76.",
    "status": "backed",
    "pieces": [
     20,
@@ -121,10 +119,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "12 × 0.06311017 = $0.75732204."
+   "note": "12 × $0.06311017 = $0.75732204."
   },
   {
-   "words": "The scheduled monthly unlock of approximately 227.8 million XPL falls on Dec. 25 and is worth $14.38 million at the captured price.",
+   "words": "The scheduled monthly unlock falls on Dec. 25 and amounts to approximately 227.8 million XPL, worth $14.38 million at $0.06311017.",
    "status": "backed",
    "pieces": [
     17,
@@ -133,10 +131,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The schedule specifies the 25th of each month through September 2028. Multiplication gives $14,376,496.73."
+   "note": "The schedule specifies the 25th of each month through September 2028. Multiplication gives $14,376,496.726."
   },
   {
-   "words": "Using the article's $255 million market cap, $18.4 million multiplied by 12 gives an annualized gross-fee ratio of 86.59%, versus the headline's 72%.",
+   "words": "Using CoinDesk's $255 million market capitalization, annualizing $18.4 million by multiplying by 12 gives 86.59%, versus the headline's 72%.",
    "status": "backed",
    "pieces": [
     3,
@@ -145,10 +143,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "18.4 × 12 ÷ 255 × 100 = 86.5882%. The analyst explicitly treats the denominator as unverified."
+   "note": "18.4 × 12 ÷ 255 × 100 = 86.5882%. The article body says more than 72%, while its headline says 72%."
   },
   {
-   "words": "Hyperliquid hosts XPL derivatives and uses trading fees for purchases of its own HYPE token.",
+   "words": "Hyperliquid hosts Plasma derivatives and uses trading fees for HYPE market buybacks.",
    "status": "backed",
    "pieces": [
     5,
@@ -158,10 +156,10 @@
    ],
    "presented_as_fact": true,
    "matters": false,
-   "note": "The registry and market data identify the XPL perpetual. The Assistance Fund documentation describes automatic HYPE purchases."
+   "note": "The registry lists the XPL perpetual, and Hyperliquid's documentation describes automatic spot HYPE purchases."
   },
   {
-   "words": "Before CoinDesk's article, Binance XPL rose from $0.05360000 at 17:44 to $0.06205349 at 18:08 UTC, a gain of 15.77%.",
+   "words": "Buying preceded CoinDesk's Dec. 25 article published at 18:09:24 UTC. Binance rose from $0.05360000 at 17:44 to $0.06205349 at 18:08, gaining 15.77%.",
    "status": "backed",
    "pieces": [
     1,
@@ -170,44 +168,43 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The candle prices give a 15.7714% increase. Both minutes precede publication."
+   "note": "The price calculation gives 15.7714%, and the positive net flow window ends before publication."
   },
   {
-   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys and sells were 8.429 million and 9.003 million XPL during 17:00–17:44 UTC, giving net selling of 0.574 million XPL.",
+   "words": "Across the five spot venues, aggressive buys and sells during 17:00–17:44 were 8.429 million and 9.003 million XPL, for net selling of 0.574 million.",
    "status": "backed",
    "pieces": [
-    35,
     44
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The unrounded difference is −574,359.82 XPL."
+   "note": "8,428,748.56 − 9,003,108.38 = −574,359.82 XPL."
   },
   {
-   "words": "Across the same five venues during 17:44–18:09 UTC, aggressive buys were 19.923 million XPL and sells were 10.263 million, giving net buying of 9.660 million XPL.",
+   "words": "During 17:44–18:09, aggressive buys were 19.923 million XPL and sells were 10.263 million, for net buying of 9.660 million.",
    "status": "backed",
    "pieces": [
-    1,
-    35,
-    44
+    44,
+    53
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The unrounded difference is 9,659,593.72 XPL. The window ends before publication."
+   "note": "19,922,912.05 − 10,263,318.33 = 9,659,593.72 XPL."
   },
   {
-   "words": "During 18:10–18:15 UTC, aggressive purchases of 1.838 million XPL exceeded sales of 1.395 million by 0.443 million, while Binance gained 0.56% from $0.06275794 to $0.06311017.",
+   "words": "During 18:10–18:15, Binance gained 0.56% and the five spot venues recorded 1.838 million XPL of aggressive buys and 1.395 million of sells, for net buying of 0.443 million.",
    "status": "backed",
    "pieces": [
     38,
-    44
+    44,
+    53
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The net flow is 442,960.42 XPL and the price return is 0.56125%."
+   "note": "The return is 0.56125%. Net buying was 442,960.42 XPL, with positive flow at each venue."
   },
   {
-   "words": "The three comparison windows contained 220, 125 and 25 complete venue-minute bars respectively, with no missing bars.",
+   "words": "Binance, Coinbase, OKX, Bybit and Kraken supplied 220, 125 and 25 complete venue-minute bars respectively across the three windows, with no missing bars.",
    "status": "backed",
    "pieces": [
     35,
@@ -215,20 +212,22 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The counts match five venues multiplied by 44, 25 and 5 minutes. The script reports zero incomplete bars in every window."
+   "note": "The expected counts are 44 × 5, 25 × 5 and 5 × 5. The output reports those counts and zero incomplete bars in every window."
   },
   {
-   "words": "Market Truth's synchronized Binance, OKX and Bybit open interest rose from 372.353 million to 422.090 million XPL during approximately 14:13–18:13 UTC, an increase of 13.36%.",
+   "words": "Market Truth's synchronized Binance/OKX/Bybit open interest rose from 372.353 million to 422.090 million XPL during approximately 14:13–18:13 UTC, an increase of 13.36%.",
    "status": "cut",
    "pieces": [
     24,
     29,
-    53
+    53,
+    54
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The endpoints and 13.3573% increase are verified, as is the four-hour coverage of three venues. The derivatives output is truncated before the synchronized venue membership can be confirmed."
+   "note": "The synchronized totals and 13.3573% increase are backed, as is the four-hour window covering three venues. The derivatives output is truncated before the synchronized venue list, so the exact three-venue membership cannot be verified."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "6174102acda43c3b"
 }

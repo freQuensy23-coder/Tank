@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "The Block reports that 0x's proposed 0.5% trading fee and treasury rebalance reached voting quorum after one wallet cast 18 million ZRX in favor.",
+   "words": "The Block reports that the proposal titled '50 bps Fee Switch & Treasury Rebalance' reached quorum after one wallet voted 18 million ZRX in favor.",
    "status": "backed",
    "pieces": [
     1,
@@ -9,10 +9,18 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The article reports the proposal title and affirmative vote. The title's 50 basis points equal 0.5%. It does not establish an executable fee change."
+   "note": "The article explicitly reports the title, affirmative vote and quorum. Fifty basis points equals 0.5%."
   },
   {
-   "words": "Proposal #16's decoded transaction transfers all 6,062,555 treasury ZRX to its proposer and contains no executable fee switch.",
+   "words": "The first card said the proposal could change 0x's fee economics.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "At the time of the first card, the available article established only the proposal's title. It did not establish executable fee-changing authority. Contrary evidence arrived later."
+  },
+  {
+   "words": "Proposal #16 transfers all 6,062,555 treasury ZRX to its proposer and contains no executable fee switch.",
    "status": "backed",
    "pieces": [
     13,
@@ -21,22 +29,23 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The decoded proposal specifies a single transfer of 100% of the treasury balance. This describes the proposed action, not completed execution."
+   "note": "The decoded proposal and community alert were available before the second card. They describe the proposed action without establishing execution."
   },
   {
-   "words": "The transaction targets the canonical ZRX contract with zero native ETH and calls transfer(address,uint256) to proposer 0x1743DFe7EEe92b75B18D4A876dB5027433f27440.",
+   "words": "The single executable call targets the canonical ZRX contract, has zero native ETH value and transfers 6,062,555 ZRX to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440.",
    "status": "backed",
    "pieces": [
     4,
     7,
+    13,
     15
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The target, recipient, signature and zero value match. Dividing 6062555000000000000000000 by 10^18 gives 6,062,555 ZRX."
+   "note": "The target and recipient match the decoded calldata. Dividing 6062555000000000000000000 by 10^18 gives 6,062,555 ZRX."
   },
   {
-   "words": "ZrxTreasury cannot change Settler, Swap API or Matcha fees.",
+   "words": "ZrxTreasury cannot control Settler, Swap API or Matcha fees, and the proposed transfer creates no token-holder revenue entitlement or change in token supply.",
    "status": "backed",
    "pieces": [
     7,
@@ -46,23 +55,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The architecture discussion explicitly limits treasury governance to its own balance."
+   "note": "The architecture sources establish the limits of treasury authority. The sole instruction transfers existing tokens."
   },
   {
-   "words": "The transfer neither mints nor burns tokens and creates no holder-revenue entitlement.",
-   "status": "backed",
-   "pieces": [
-    7,
-    13,
-    15,
-    16
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The sole executable action transfers existing ZRX. The research snapshot also documents the absence of a holder-revenue mechanism."
-  },
-  {
-   "words": "A community security alert dated December 25 at 18:09 UTC independently described the discrepancy between the proposal title and its executable action.",
+   "words": "A community security alert dated December 25 at 18:09 UTC described the mismatch between the proposal title and its executable transaction.",
    "status": "backed",
    "pieces": [
     11,
@@ -70,13 +66,12 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The forum alert describes the full treasury transfer and lack of fee-setting authority."
+   "note": "The forum alert explicitly identifies the treasury transfer and absence of a fee switch."
   },
   {
-   "words": "The checked official accounts @0xProject, @zeroexprotocol, @abandeali1 and @matchaxyz showed no recent announcements.",
+   "words": "The four checked official accounts showed no recent announcements.",
    "status": "backed",
    "pieces": [
-    4,
     21,
     37,
     46,
@@ -84,10 +79,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All four fetched profiles reported no announcements in the preceding 24 hours. The later CEO confirmation was first seen after the report was sent."
+   "note": "Each captured profile reported no announcements in the preceding 24 hours. Pieces 2, 71 and 78 were seen after the report was sent."
   },
   {
-   "words": "The sources report a three-day voting window and The Block reports an 18 million ZRX affirmative vote against a 10 million ZRX quorum, or 1.8 times the threshold.",
+   "words": "The reported voting period was three days, and the 18 million affirmative vote was 1.8 times the 10 million ZRX quorum.",
    "status": "backed",
    "pieces": [
     6,
@@ -98,10 +93,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The reported voting period is 259,200 seconds. The ratio is 18/10 = 1.8."
+   "note": "259,200 seconds equals three days. 18 million divided by 10 million equals 1.8."
   },
   {
-   "words": "The November 10 research snapshot already recorded the proposer's address holding 149.16 million ZRX.",
+   "words": "The November 10 snapshot already recorded the proposer address holding 149.16 million ZRX, with an exchange-like or custodial deposit pattern inferred.",
    "status": "backed",
    "pieces": [
     7,
@@ -109,10 +104,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The full wallet address matches the proposer. The snapshot describes the custodian interpretation as an inference."
+   "note": "The historical address matches the proposer. The snapshot explicitly qualifies the custody interpretation as an inference."
   },
   {
-   "words": "At approximately $0.10258098, the proposed transfer was worth $621,903, compared with the sources' $536,000 valuation.",
+   "words": "At approximately $0.10258098 around 18:16 UTC, the treasury transfer was worth $621,903, compared with the sources' $536,000 valuation.",
    "status": "backed",
    "pieces": [
     15,
@@ -130,7 +125,6 @@
    "status": "backed",
    "pieces": [
     7,
-    15,
     63,
     69
    ],
@@ -139,7 +133,7 @@
    "note": "The calculated share is 0.7145898% and the indicative capitalization is $87,029,350.86."
   },
   {
-   "words": "The transfer represents 0.925% of $67.2 million trailing-24-hour turnover on five covered venues at their 18:10 tickers.",
+   "words": "The transfer represents 0.925% of $67.2 million in trailing 24-hour turnover across the five covered venues at their 18:10 tickers.",
    "status": "backed",
    "pieces": [
     8,
@@ -147,10 +141,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "$621,902.83 divided by $67,200,000 gives 0.92545%."
+   "note": "$621,902.83 divided by $67,200,000 equals 0.92545%."
   },
   {
-   "words": "Binance spot rose from $0.08850 at 17:43 UTC to $0.10101643 at 18:07 UTC, gaining 14.14% before The Block's 18:08:32 publication.",
+   "words": "Binance spot rose 14.14% from $0.08850 at 17:43 to $0.10101643 at 18:07, before The Block's 18:08:32 publication.",
    "status": "backed",
    "pieces": [
     1,
@@ -159,10 +153,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The candle prices imply a 14.14286% gain. Both candles precede publication."
+   "note": "The minute prices give a 14.14286% increase. The publication timestamp is explicit."
   },
   {
-   "words": "At 18:16 UTC the reference price was $0.102581, approximately 1.55% above the last full pre-article minute, with no confirmed reversal visible.",
+   "words": "At 18:16 the reference price was $0.102581, approximately 1.55% above the last full pre-article minute, with no confirmed reversal visible.",
    "status": "backed",
    "pieces": [
     60,
@@ -171,10 +165,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The calculated increase is approximately 1.5488%. The reversal data were obtained after the report was sent."
+   "note": "The increase was approximately 1.5488%. Evidence of the subsequent decline was obtained after the report was sent."
   },
   {
-   "words": "Five-venue aggressive buys and sells were 8.244M and 4.283M ZRX during 17:42–18:08, 0.822M and 0.515M during 18:08–18:12, and 0.225M and 0.208M during 18:12–18:14. Only the first two differences were significant.",
+   "words": "Five-venue aggressive buys and sells were 8.244M and 4.283M ZRX from 17:42–18:08, 0.822M and 0.515M from 18:08–18:12, and 0.225M and 0.208M from 18:12–18:14.",
    "status": "backed",
    "pieces": [
     24,
@@ -182,10 +176,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The complete bars give net buying of 3,960,533, 306,564 and 17,330 ZRX respectively. The script reports significance as true, true and false."
+   "note": "The complete bars give net purchases of 3,960,533, 306,564 and 17,330 ZRX respectively. The script reports significance for the first two windows only."
   },
   {
-   "words": "At the 18:16 cutoff, Market Truth reports four-hour net aggressive buying of 4.231M ZRX across five venues and a Bitcoin-adjusted return of +15.90%, outside the normal range of −4.68% to +5.41%.",
+   "words": "Market Truth reported broad four-hour net aggressive buying of 4.231M ZRX and a Bitcoin-adjusted return of +15.90%, outside the normal range of −4.68% to +5.41%, at 18:16.",
    "status": "backed",
    "pieces": [
     66,
@@ -194,10 +188,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The recorded net flow is 4,231,485.79 ZRX. All five venues have positive net flow. The adjusted return is 15.9048%."
+   "note": "The underlying values are 4,231,485.79 ZRX and +15.9048%. All five covered spot venues had positive net flow."
   },
   {
-   "words": "Across Binance, OKX and Bybit perpetuals, native open interest rose from 144.982M to 164.339M ZRX between 14:16 and approximately 18:16, gaining 13.35%. Dollar open interest rose 29.22%, and each venue's last settled eight-hour funding rate was +0.01% at 16:00 UTC.",
+   "words": "Across Binance, OKX and Bybit, native perpetual open interest rose from 144.982M to 164.339M ZRX, or 13.35%, while dollar open interest rose 29.22%. Each venue settled eight-hour funding at +0.01% at 16:00 UTC.",
    "status": "backed",
    "pieces": [
     66,
@@ -205,10 +199,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The precise native and dollar changes are 13.3513% and 29.2248%. All three settled funding entries are 0.0001."
+   "note": "The synchronized observations give +13.3513% native and +29.2248% dollar open interest. All three settled rates were 0.0001."
   },
   {
-   "words": "At 18:16 the five covered spot books showed $1.50M of bids within 1% below the market, making the transfer's marked value 41.5% of displayed bid depth.",
+   "words": "At 18:16, displayed spot bids within 1% totaled $1.50M, making the proposed transfer worth 41.5% of that depth.",
    "status": "backed",
    "pieces": [
     18,
@@ -217,10 +211,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 18:16 aggregate bid depth is $1,500,000. Dividing $621,902.83 by this amount gives 41.4602%."
+   "note": "The 18:16 aggregate bid depth was $1,500,000. Dividing $621,902.83 by that amount gives 41.4602%."
   },
   {
-   "words": "On all five covered spot venues the price fell from $0.10258098 in the 18:17 minute to $0.078765 in the 18:18 minute, a 23.22% drop and 11.0% below Binance's 17:43 price.",
+   "words": "All five covered spot venues fell from $0.10258098 in the 18:17 minute to $0.078765 in the 18:18 minute, a 23.22% decline and 11.0% below the 17:43 Binance price.",
    "status": "backed",
    "pieces": [
     60,
@@ -230,7 +224,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All five complete candle pairs match. The recalculated returns are −23.21676% and −11.0%."
+   "note": "All five complete candle pairs match. The calculated returns are −23.21676% and −11.0%."
   },
   {
    "words": "At the 18:19 cutoff, the trailing 15-minute spot aggregate remained buy-positive and included the preceding rally.",
@@ -243,8 +237,9 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The window began at 18:04 and included both the rally and the drop. Net aggressive buying was 969,423.05 ZRX."
+   "note": "The window began at 18:04 and recorded net aggressive purchases of 969,423.05 ZRX. It spans both the final part of the rally and the decline."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "8f53e10e3de737a9"
 }

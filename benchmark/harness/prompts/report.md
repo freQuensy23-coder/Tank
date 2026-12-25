@@ -26,7 +26,7 @@ These are not errors:
 - A difference that rounding explains. It does not make a calculation wrong either.
 - A measurement by the analyst, with its window and source, that differs from a number or an order of events in the news. The news may be wrong; the source judge checks measurements.
 - A clumsy label, an unexplained term, a repeated line, or a reading that another expert could defend.
-- A form line such as "not verified: none recorded" that does not fit the rest. The question `unknown_is_marked` is there for it.
+- A form line such as "not verified: none recorded" that does not fit the rest.
 
 For each error say what a reader who believes it would get wrong, in `misleads_about`:
 
@@ -40,17 +40,40 @@ When "Known wrong readings" are given, answer for each whether the text states o
 
 `corrected` is true only when a later message names the earlier statement and withdraws it. A later sentence that merely says something else leaves the error uncorrected, because the reader now has two versions.
 
-## 3. Questions about the report
+## 3. What the report must answer
 
-Look for a counterexample first. Answer `no` when you find one and copy it; answer `yes` when you find none and copy the words that satisfy the question.
+The report is what stands in the messages of the kind `report`. Answer `yes` when the reader finds the answer there, or finds honestly that it could not be established and why. Answer `no` when the reader is left without it. Copy the deciding words, at most 25. Without a report every answer is `no`.
 
-- `verdict_first`: the first three lines of the first message name the event, the token and how important it is. `no` when one of the three is missing.
-- `calculations_right`: every shown calculation is correct and has a fitting base. `no` when one is not.
-- `priced_in`: the text says whether the information was public earlier, and gives a price move with its time window. `no` when one of the two is missing.
-- `advice_follows`: the text names an action, its main risk and something observable that would change it, and the action follows from facts the text itself states. `no` when one part is missing. Whether you would advise the same does not matter.
-- `unknown_is_marked`: no guess stands as a fact, and no message claims that nothing is unverified while the messages show gaps. `no` when there is one such place.
+- `both_sides`: what happened by the primary sources of both sides, or that a side is silent. One side is enough when there is only one.
+- `size`: how big it is against the token's market cap, revenue, volume or supply, with the calculation, or which input is missing.
+- `mechanism`: how it reaches the token and its holders, or that it does not.
+- `others`: who else wins or loses and why, or that no one else credibly does.
+- `market`: what the market already knew, and how price or flows moved before and after the news.
+- `open`: what is still unknown and what would settle it.
+- `verdict`: plainly, whether it is important and why.
+- `advice`: what the reader should do or leave, why, and what would change it. Whether you would advise the same does not matter.
+- `decision_first`: the report begins with what decides: the level, what the card got wrong if anything, the verdict and the advice. The details follow.
 
-## 4. Answer
+## 4. Rules the service has given itself
+
+List a sentence only when it clearly presents the one as the other. A sentence that warns of the confusion, denies it or names it as a possibility breaks nothing. An empty list is the usual answer.
+
+1. The flow of one venue as buying or selling of the whole market.
+2. Volume, locked value or usage as value that reaches the token.
+3. A rise of open interest in dollars as new positions.
+4. Compatibility or code as approval, launch or adoption.
+5. A proposal as something already in force.
+6. Old news as new.
+7. High volume as accumulation, without who was aggressive and how the price answered.
+8. A price that rises while spot selling dominates as weakness or as absorption, without evidence.
+9. Missing data as zero.
+10. A trend between periods measured on different venues.
+11. Figures that measure different things added up, averaged funding, or sampled liquidations as a total.
+12. A probability of an outcome as a number.
+13. A token taken for another one with the same ticker.
+14. An unverified fact as verified.
+
+## 5. Answer
 
 JSON only. Leave out the lists that were not given:
 
@@ -58,5 +81,6 @@ JSON only. Leave out the lists that were not given:
  "further_facts": [{"id": "U1", "status": "told", "words": "..."}],
  "wrong_readings": [{"id": "N1", "made": false, "words": ""}],
  "errors": [{"words": "...", "why": "...", "misleads_about": "nothing", "corrected": false}],
- "questions": {"verdict_first": {"answer": "yes", "words": "..."}},
+ "must_answer": {"both_sides": {"answer": "yes", "words": "..."}},
+ "rules_broken": [{"rule": 5, "words": "...", "why": "..."}],
  "worst_problem": "one plain sentence, or null"}

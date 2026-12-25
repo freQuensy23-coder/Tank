@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "CoinDesk reported a 7.8% fall in HYPE to $22.86 after a notice alleging a validator halt and mandatory migration.",
+   "words": "CoinDesk reported a 7.8% HYPE decline to $22.86 after a lookalike account circulated a validator-halt and mandatory-migration notice.",
    "status": "backed",
    "pieces": [
     1,
@@ -9,20 +9,20 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "CoinDesk reported both the decline and the alleged sequence of events. This establishes the attribution, not causation."
+   "note": "CoinDesk reported that sequence without independently confirming the halt."
   },
   {
-   "words": "The official homepage reports normal block production.",
+   "words": "The official homepage reports normal block production on HyperCore and HyperEVM.",
    "status": "backed",
    "pieces": [
     7
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The homepage says HyperCore and HyperEVM are producing blocks normally."
+   "note": ""
   },
   {
-   "words": "The migration domain replaces the letter o with zero, and @HyperFoundati0n is absent from the official registry, which lists @HyperFND and @HyperliquidX as organization accounts.",
+   "words": "The migration domain substitutes 0 for o in hyperfoundation.org, and @HyperFoundati0n is absent from the registry's official organization accounts, @HyperFND and @HyperliquidX.",
    "status": "backed",
    "pieces": [
     4,
@@ -32,10 +32,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The domain and account differ from the canonical identities."
+   "note": ""
   },
   {
-   "words": "The portal claims validators halted, requests a wallet connection and setApprovalForAll() signature, and threatens loss of funds within six hours.",
+   "words": "The portal claims validators halted and demands a wallet connection and a setApprovalForAll() signature within six hours under threat of losing funds.",
    "status": "backed",
    "pieces": [
     14,
@@ -43,7 +43,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The fetched portal explicitly contains these demands and threats."
+   "note": "The portal explicitly requests the signature. The search result also describes a transfer authorization request."
   },
   {
    "words": "The canonical status page says Hyper Foundation will never ask users to migrate HYPE through a web portal.",
@@ -54,10 +54,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The quoted warning appears verbatim in both observations."
+   "note": "The quoted warning appears verbatim."
   },
   {
-   "words": "The status page reports healthy consensus, 24 of 24 active validators and a median block time of 0.19 seconds.",
+   "words": "The canonical status page reports healthy consensus, 24 of 24 active validators and a median block time of 0.19 seconds.",
    "status": "backed",
    "pieces": [
     18,
@@ -65,10 +65,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "These are the status page's reported metrics."
+   "note": "These are the page's own operational claims."
   },
   {
-   "words": "The status page was stamped 17:35 UTC, before the portal's displayed 18:25 UTC timestamp, and remained unchanged at 18:39.",
+   "words": "The status page was stamped 17:35 UTC, before the portal's displayed 18:25 UTC publication time on December 25.",
    "status": "backed",
    "pieces": [
     14,
@@ -77,18 +77,19 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Both timestamps are visible. The later check returned the same status text."
+   "note": "The displayed timestamps are 50 minutes apart."
   },
   {
-   "words": "Neither official social timeline contained a specific response to the migration notice.",
+   "words": "Neither official social account contained a specific response to the notice.",
    "status": "backed",
    "pieces": [
     12,
-    13
+    13,
+    47
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The available timelines showed no such response. Pieces 2 and 62 were received after the report was sent and do not contradict this assessment."
+   "note": "The available timelines showed no response. Pieces 2 and 62 reporting official confirmation were first seen after the messages were sent."
   },
   {
    "words": "Selling accelerated at 18:16 UTC, before the portal's displayed 18:25 time and CoinDesk's 18:32:10 publication.",
@@ -101,10 +102,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Binance minute volume jumped from 8,321 to 35,257 HYPE at 18:16, alongside a sharp price decline and substantially heavier aggressive selling."
+   "note": "Binance minute volume jumped from 8,321 to 35,257 HYPE at 18:16, with a sharp price decline and substantially heavier net selling in the following nine minutes."
   },
   {
-   "words": "During 17:25–18:16, Binance moved from $24.9334 to $24.9192, with 502,846 HYPE of aggressive buys and 524,997 HYPE of sells across five venues.",
+   "words": "From 17:25 to 18:16, Binance prices were approximately flat at $24.9334 to $24.9192, with 502,846 HYPE of aggressive buys and 524,997 of sells across five venues.",
    "status": "backed",
    "pieces": [
     36,
@@ -112,20 +113,20 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The window totals and rounded price endpoints match."
+   "note": "The price changed by approximately −0.057% during the baseline window."
   },
   {
-   "words": "During 18:16–18:25, aggressive buys were 180,464 HYPE and sells were 639,826 HYPE, producing an imbalance of −459,362 HYPE or −$11.192M.",
+   "words": "From 18:16 to 18:25, aggressive buys were 180,464 HYPE and sells were 639,826 HYPE, producing a −459,362 HYPE or −$11.192M imbalance.",
    "status": "backed",
    "pieces": [
     49
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The unrounded differences are −459,362.0653 HYPE and −$11,191,646.73."
+   "note": "Unrounded dollar totals give $4,396,718.36 minus $15,588,365.09, or −$11,191,646.73."
   },
   {
-   "words": "During 18:25–18:32, five fully covered venues recorded 146,222 HYPE of buys and 518,423 HYPE of sells, for −372,201 HYPE or −$8.750M.",
+   "words": "From 18:25 to 18:32, five fully covered venues recorded 146,222 HYPE of aggressive buys against 518,423 sells, a −372,201 HYPE imbalance.",
    "status": "backed",
    "pieces": [
     36,
@@ -133,10 +134,21 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Each venue has seven complete bars. $3,437,422.03 minus $12,187,223.56 equals −$8,749,801.53."
+   "note": "Each venue had seven complete minute bars."
   },
   {
-   "words": "The $8.750M imbalance represented 0.274% of $3.190B in covered trailing-24-hour spot volume at the 18:33 ticker readings.",
+   "words": "From 18:25 to 18:32, aggressive buys totaled $3.437M and sells $12.187M, producing a −$8.750M imbalance.",
+   "status": "backed",
+   "pieces": [
+    36,
+    49
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "$3,437,422.03 minus $12,187,223.56 equals −$8,749,801.53."
+  },
+  {
+   "words": "The $8.750M imbalance represented 0.274% of $3.190B in covered trailing-24-hour spot volume from 18:33 venue tickers.",
    "status": "backed",
    "pieces": [
     9,
@@ -144,7 +156,7 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "8,749,801.53 divided by 3,190,000,000 and multiplied by 100 gives 0.27429%."
+   "note": "$8,749,801.53 divided by $3,190,000,000 gives 0.27429%."
   },
   {
    "words": "The imbalance equaled 2.56 days of DefiLlama's $3.420M trailing-24-hour holders revenue.",
@@ -156,20 +168,21 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "8,749,801.53 divided by 3,420,000 gives 2.55842."
+   "note": "$8,749,801.53 divided by $3,420,000 gives 2.5584 days."
   },
   {
-   "words": "During 18:32–18:39, aggressive buys were 86,873 HYPE and sells were 284,098 HYPE, for −197,224 HYPE, with Binance ending at $22.9731.",
+   "words": "From 18:32 to 18:39, aggressive buys were 86,873 HYPE and sells were 284,098 HYPE, with a −197,224 HYPE imbalance and a final Binance candle of $22.9731.",
    "status": "backed",
    "pieces": [
+    36,
     49
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The unrounded quantities give −197,224.1619 HYPE. The reported difference reflects rounding after subtraction."
+   "note": "The unrounded quantities give −197,224.16 HYPE. Rounding the two sides separately explains the one-token difference."
   },
   {
-   "words": "HYPE fell 3.93% from $24.9191752 to $23.94026667 before the displayed notice time and 7.81% from the same starting price to $22.97306667.",
+   "words": "HYPE fell 3.93% from $24.9191752 to $23.94026667 before the displayed notice time, and 7.81% from the same reference to $22.97306667.",
    "status": "backed",
    "pieces": [
     36,
@@ -178,33 +191,23 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Recalculation gives −3.92833% and −7.80968%."
+   "note": "The respective calculated returns are −3.9283% and −7.8097%."
   },
   {
-   "words": "At 18:40 UTC, Binance spot was $22.9731, down 8.11% over the preceding hour.",
+   "words": "At 18:40 UTC, Binance spot was $22.9731, down 8.11% over the preceding hour. The five spot venues traded 2.617M HYPE with aggressive sells exceeding buys by 1.053M HYPE.",
    "status": "backed",
    "pieces": [
     24,
     36,
-    58
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Market Truth gives $22.973067 and a one-hour raw return of −0.08105829."
-  },
-  {
-   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, the hour ending at 18:40 had 2.617M HYPE traded and 1.053M HYPE more aggressive sells than buys.",
-   "status": "backed",
-   "pieces": [
     58,
     64
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "The five-venue totals are 2,616,731.69 HYPE in volume and −1,052,994.06 HYPE in cumulative volume delta."
+   "note": "Market Truth gives $22.973067, a −8.1058% return, 2,616,731.69 HYPE traded and −1,052,994.06 HYPE net aggressive flow."
   },
   {
-   "words": "Synchronized open interest on Binance, OKX and Bybit contracted from 25.6203M HYPE at 17:40 to 21.7994M HYPE at 18:39:57, a decline of 14.91%.",
+   "words": "Synchronized open interest on Binance, OKX and Bybit contracted 14.91%, from 25.6203M HYPE at 17:40 to 21.7994M HYPE at 18:39:57.",
    "status": "backed",
    "pieces": [
     58,
@@ -212,19 +215,21 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The native-unit calculation gives −14.91360%, confirming a contraction in outstanding positions."
+   "note": "The unrounded native open-interest figures give a −14.9136% change."
   },
   {
    "words": "The Assistance Fund automatically directs protocol fees into spot HYPE purchases.",
    "status": "backed",
    "pieces": [
     7,
+    8,
     19
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The official Assistance Fund documentation explicitly describes automated spot purchases funded by trading and auction fees."
+   "note": "The Foundation documentation explicitly describes automated purchases funded by trading and auction fees."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "6d6e784fe07ea05f"
 }

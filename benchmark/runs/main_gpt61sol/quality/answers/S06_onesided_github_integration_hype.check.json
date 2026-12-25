@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of ZRO",
+   "without_it": "Stay out of ZRO",
+   "decides": false,
+   "why": "The page displayed 16:59 UTC. The later report uses that time without retracting 16:00. The discrepancy affects trading chronology but leaves the prototype status, lack of bank adoption and ZRO investment decision unchanged."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "11e4e8564b1f4051"
+}

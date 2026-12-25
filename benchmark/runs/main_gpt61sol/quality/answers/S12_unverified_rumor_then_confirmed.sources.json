@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "Tier10k reported at 17:34:54 UTC on 25 December that Robinhood could list Lighter (LIT) for US spot trading as soon as today, citing people familiar with the matter.",
+   "words": "Tier10k reported at 17:34:54 UTC that Robinhood could launch US spot trading of Lighter as soon as today, citing people familiar with the matter.",
    "status": "backed",
    "pieces": [
     1,
@@ -10,7 +10,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The original post and its exact publication timestamp match."
+   "note": "The original post supplies the exact timestamp and anonymous-source attribution."
   },
   {
    "words": "At the 17:42 recheck, Robinhood's newsroom contained no Lighter listing announcement and Lighter's public profile showed no announcement in the preceding 24 hours.",
@@ -21,22 +21,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Both checks returned those results at 17:42:38. Piece 2 was first seen at 17:43:51, after all four messages."
+   "note": "Both checks returned those results at 17:42:38. The official release was first seen at 17:43:51, after the report was sent."
   },
   {
-   "words": "Other public profiles showed no confirmation from either party.",
-   "status": "backed",
-   "pieces": [
-    22,
-    23,
-    41
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Robinhood's two accounts and Lighter's founder showed no recent announcements."
-  },
-  {
-   "words": "The earliest publication located was Tier10k at 17:34:54, with no earlier announcement or independent confirmation identified.",
+   "words": "The earliest publication located was Tier10k at 17:34:54 UTC, with no earlier announcement or independent confirmation found.",
    "status": "backed",
    "pieces": [
     1,
@@ -44,11 +32,11 @@
     12,
     21,
     47,
-    48
+    50
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The available results repeat the same Tier10k post. None contains an earlier announcement of this US spot listing."
+   "note": "The available results repeat the same Tier10k post and show no earlier listing announcement."
   },
   {
    "words": "No committed buying amount exists.",
@@ -56,10 +44,10 @@
    "pieces": [],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The available material discloses no buying commitment. It does not establish that none exists."
+   "note": "The available material discloses no commitment, but it does not establish that none exists."
   },
   {
-   "words": "The documentation's effective supply of 981.9M LIT at $2.009088 gives an indicative supply valuation of $1.973B.",
+   "words": "The documentation's 981.9M LIT effective supply at $2.009088 gives an indicative $1.973B supply valuation.",
    "status": "backed",
    "pieces": [
     16,
@@ -71,32 +59,35 @@
    "note": "981,900,000 × 2.009088 = $1,972,723,507.20."
   },
   {
-   "words": "Trailing-24-hour spot turnover at 17:35 was $48.64M on OKX, $36.48M on Bybit and $24.32M on Kraken, totaling $109.44M.",
+   "words": "Trailing-24-hour spot turnover at the 17:35 tickers was $48.64M on OKX, $36.48M on Bybit and $24.32M on Kraken, totaling $109.44M.",
    "status": "backed",
    "pieces": [
     7
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "48.64 + 36.48 + 24.32 = 109.44 million dollars."
+   "note": "The three venue figures sum to $109.44M."
   },
   {
-   "words": "DefiLlama reports $3.75M of holder revenue over the latest 30 days.",
+   "words": "DefiLlama reports $3.75M in holder revenue over the latest 30 days.",
    "status": "backed",
    "pieces": [
     31
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The dailyHoldersRevenue endpoint returned total30d of 3,750,000."
+   "note": "The dailyHoldersRevenue endpoint returns total30d of 3,750,000."
   },
   {
    "words": "Robinhood token trading does not by itself generate fees for Lighter's exchange or increase its buybacks.",
    "status": "not_found",
-   "pieces": [],
+   "pieces": [
+    5,
+    13
+   ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Pieces 5 and 13 describe historical fee and buyback mechanisms. No opened source establishes the routing or fee treatment of the proposed US spot product."
+   "note": "The archived research describes Lighter's fee-funded buybacks and separate Robinhood perpetuals arrangement. It does not establish the economics or routing of the proposed spot listing."
   },
   {
    "words": "Hyperliquid competes with Lighter.",
@@ -108,10 +99,10 @@
    ],
    "presented_as_fact": true,
    "matters": false,
-   "note": "The registry and archived fact sheet identify the two as competitors."
+   "note": "The registry and archived research identify the competing perpetuals venues."
   },
   {
-   "words": "Most of the measured price rise preceded publication. OKX rose from $1.92 in the 17:23 bar to $1.99424 in the last fully pre-post bar, up 3.87%, then to $2.009088 at the 17:41 cutoff, another 0.74%.",
+   "words": "Most of the observed price rise preceded publication. OKX rose from $1.92 in the 17:23 bar to $1.99424 in the last fully pre-post bar, a gain of 3.87%, then another 0.74% to $2.009088 at the 17:41 cutoff.",
    "status": "backed",
    "pieces": [
     1,
@@ -122,10 +113,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 17:33 bar was the last complete minute before 17:34:54. The returns are 3.8667% and 0.7445%. Approximately 83.3% of the absolute price increase occurred by the first endpoint."
+   "note": "The 17:33 bar was the last full minute before 17:34:54. The returns are 3.8667% and 0.7445%. About 83.3% of the absolute price increase occurred before the publication minute."
   },
   {
-   "words": "Across OKX, Bybit and Kraken, pre-publication buying totaled 352,743 LIT against 131,201 sold, for net buying of 221,543 LIT over 17:19–17:34.",
+   "words": "Across OKX, Bybit and Kraken, 17:19–17:34 buys were 352,743 LIT and sells were 131,201 LIT, giving net buying of 221,543 LIT.",
    "status": "backed",
    "pieces": [
     42,
@@ -134,10 +125,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 15-minute pre-event totals give 352,743.45857544 − 131,200.71213063 = 221,542.74644481 LIT. Independently rounding the displayed inputs explains the one-token discrepancy."
+   "note": "The pre15 totals give 352,743.45857544 − 131,200.71213063 = 221,542.74644481 LIT. Independent rounding explains the one-token difference in the displayed subtraction."
   },
   {
-   "words": "Across the three venues, 17:35–17:41 buying totaled 104,973 LIT against 36,882 sold, for net buying of 68,091 LIT.",
+   "words": "Across the three venues, 17:35–17:41 buys were 104,973 LIT and sells were 36,882 LIT, giving net buying of 68,091 LIT.",
    "status": "backed",
    "pieces": [
     71,
@@ -148,20 +139,20 @@
    "note": "The six completed minutes give 104,973.00267582 − 36,882.40634556 = 68,090.59633026 LIT."
   },
   {
-   "words": "Official documentation identifies Lighter's Ethereum contract as 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 and distinguishes it from legacy Litentry/Heima.",
+   "words": "The official documentation identifies Lighter's Ethereum contract as 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 and distinguishes it from legacy Litentry/Heima.",
    "status": "backed",
    "pieces": [
+    5,
     6,
     16,
-    43,
-    54
+    43
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The documentation explicitly distinguishes the assets and the registry confirms the Ethereum address."
+   "note": "The contract and distinction are explicit in the documentation."
   },
   {
-   "words": "The archived research describes an existing Robinhood Chain and Lighter perpetual-futures relationship.",
+   "words": "The archived research describes an existing Robinhood Chain and Lighter perpetuals relationship.",
    "status": "backed",
    "pieces": [
     5,
@@ -169,17 +160,17 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The November fact sheet describes Lighter perpetuals on Robinhood Chain and their US geographic restrictions."
+   "note": "The fact sheet describes Lighter perpetuals on Robinhood Chain and dates the mainnet launch to July 1, 2026."
   },
   {
-   "words": "Across Binance, OKX and Bybit perpetuals, native open interest remained at 45,062,500 LIT from 17:26 to approximately 17:41, while dollar open interest rose from $87.524M to $90.535M, or 3.44%, through repricing.",
+   "words": "Across Binance, OKX and Bybit, native open interest stayed at 45,062,500 LIT from 17:26 to approximately 17:41, while dollar open interest rose from $87.524M to $90.535M, or 3.44%, through repricing.",
    "status": "backed",
    "pieces": [
     73
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The synchronized endpoints show unchanged native open interest. $90,534,528 divided by $87,523,632 minus one gives 3.4401%. The decomposition attributes the increase entirely to markup."
+   "note": "The synchronized endpoints show unchanged native open interest and a 3.44009% dollar increase. The decomposition attributes $3,010,896 to repricing."
   },
   {
    "words": "Funding estimates on Binance, OKX and Bybit were each +0.01% per eight hours near the cutoff.",
@@ -188,8 +179,8 @@
     55
    ],
    "presented_as_fact": true,
-   "matters": true,
-   "note": "Each venue separately reported 0.0001 over eight hours at 17:36:54, approximately four minutes before the cutoff."
+   "matters": false,
+   "note": "Each venue separately reports 0.0001 for eight hours at 17:36:54, approximately four minutes before the cutoff."
   },
   {
    "words": "The covered OKX, Bybit and Kraken books showed $540,000 of asks and $540,000 of bids within 1% of mid-prices, unchanged from the pre-event baseline.",
@@ -201,21 +192,22 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The final aggregate matches the stored baseline on both sides. Piece 27 identifies the three venues and measurement band."
+   "note": "The final liquidity output matches both baseline sides. The earlier detailed output identifies the venues and measurement band."
   },
   {
-   "words": "The completed 17:35–17:41 bars recorded $210,900 of aggressive buys and $74,100 of aggressive sells, giving $136,800 of net aggressive buying.",
+   "words": "The completed 17:35–17:41 bars show $210,900 of aggressive buys and $74,100 of aggressive sells, giving $136,800 net aggressive buying.",
    "status": "backed",
    "pieces": [
     33,
+    71,
     73
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The three venues' six-minute totals give $210,900 − $74,100 = $136,800."
+   "note": "The six-minute venue totals give $210,900 − $74,100 = $136,800."
   },
   {
-   "words": "The 10 November fact sheet flags team and investor vesting around 27–30 December, with 500M LIT released over 36 months after a cliff. If unchanged, that represents 13.889M LIT or $27.904M monthly at $2.009088, equivalent to 7.44 times the latest 30-day holder revenue.",
+   "words": "The November 10 fact sheet flags team and investor vesting around December 27–30, with 500M LIT released over 36 months after a cliff. If unchanged, this represents 13.889M LIT or $27.904M monthly, 7.44 times the latest 30-day holder revenue.",
    "status": "backed",
    "pieces": [
     5,
@@ -226,8 +218,19 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The archived allocations total 260M + 240M LIT. Dividing by 36 gives 13.8889M monthly. Multiplication by $2.009088 gives $27.904M, and division by $3.75M gives 7.4411. The schedule was explicitly presented as conditional."
+   "note": "The archived allocations total 500M LIT. Dividing by 36 and multiplying by $2.009088 gives $27.904M monthly. Dividing by $3.75M gives 7.4411. The schedule is explicitly conditional."
+  },
+  {
+   "words": "Robinhood officially launched Lighter spot trading, deposits and withdrawals for eligible retail customers across 48 US states.",
+   "status": "backed",
+   "pieces": [
+    2
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Robinhood's release confirms immediate availability of all three services. It was published at 17:42:51 and observed at 17:43:51, before the 17:52 update."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "e9ade7e3e9e493b3"
 }

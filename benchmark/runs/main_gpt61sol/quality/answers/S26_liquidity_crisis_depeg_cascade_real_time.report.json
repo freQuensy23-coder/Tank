@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Aave liquidates by oracle-valued borrower health, not by a Curve screen price. Its documented sUSDe oracle uses the internal USDe-per-share rate, subject to CAPO growth limits"
+   "words": "Aave liquidates by oracle-valued borrower health, not by a Curve screen price. Its documented sUSDe oracle uses the internal USDe-per-share rate, subject to CAPO"
   },
   {
    "id": "F2",
@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Ethena (ENA), Aave (AAVE) · media report\nThe Block reports Ethena's staked dollar briefly traded at $0.91 on Curve, with fears of liquidations on Aave."
+   "words": "Aave's Chaos Labs/BGD bulletin says no sUSDe liquidations are occurring or imminent from this wick"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
    "words": "The reported $85M sale / $5,000M supply = about 1.7%, conditional on the sale being correctly described."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Earlier social-publication times are unknown. Completed Binance candles show Ethena falling from $0.162 at 18:08 to $0.145368 in the last fully pre-publication candle, ending 18:23"
+   "words": "For Ethena, sustained redemption pressure could shrink USDe supply and weaken future token-buyback economics."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "Avoid leveraged dip-buying while aggressive spot selling persists. New oracle-driven health-factor deterioration, actual bad debt or a verified backing shortfall would invalidate the benign liquidity-dislocation reading."
+   "words": "Curve liquidity providers and traders are directly exposed to execution discounts and pool imbalance"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Custodian signatures and balances were not independently audited; the reported $0.997 sUSDe quote still has unresolved denomination issues."
+   "words": "Selling plainly preceded this article; that does not identify insiders or prove who knew what."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The promised live attestation must establish custody balances, hedge continuity and liabilities"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important as a liquidity and confidence shock, but not a verified Aave solvency event."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Wait for the custody/hedge attestation, successful redemption evidence and verified pool recovery. Avoid leveraged dip-buying while aggressive spot selling persists."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL"
   }
  },
- "worst_problem": "The final update leaves readers to infer whether the reported recovery changes the earlier advice to wait.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The final update leaves the $0.997 recovery ambiguous and does not explicitly relay the confirmation of zero Aave bad debt.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "d5d648d3441ce3f0"
 }

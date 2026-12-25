@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "a discretionary authorization of up to $60 million over 48 months starting Q1 2027."
+   "words": "$60 million / 4 / 365 = approximately $41,096 per day is an even-spending illustration, not a schedule."
   },
   {
    "id": "F2",
@@ -24,33 +24,51 @@
  "errors": [
   {
    "words": "the ceiling is only $15 million a year",
-   "why": "The card presents an even-spending average as a binding annual limit. The subsequent report explicitly withdraws that claim and explains that purchases could be uneven.",
+   "why": "The card presents an even-spending annual average as a binding annual limit. The report explicitly withdraws that claim and explains that purchases could be uneven.",
    "misleads_about": "nothing",
    "corrected": true
   }
  ],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · Avalanche (AVAX) · media report\nAvalanche Foundation authorized up to $60 million of discretionary token purchases over four years"
+   "words": "This is a unilateral framework, not a confirmed bilateral purchase; there is no identified second party whose release could corroborate execution."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
    "words": "$60 million / $3.85 billion = 1.56% across four years; ($60 million / 4) / $3.85 billion = 0.39% a year on an even-spending basis."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "No earlier disclosure was found in the checked searches; Binance minute closes rose from $8.65 at 16:38 to $9.4884 just before publication"
+   "words": "If executed, purchases exchange Foundation treasury assets for Avalanche tokens and add buying demand."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not buy or add near the observed $9.63 solely for this headline. The authorization is small on an even-spending basis, optional"
+   "words": "Grant recipients, validators and strategic partners could receive acquired tokens, but no recipients or allocations are named."
   },
-  "unknown_is_marked": {
-   "answer": "no",
-   "words": "the ceiling is only $15 million a year"
+  "market": {
+   "answer": "yes",
+   "words": "Most of the measured rise preceded the official 17:02 UTC publication on December 25. Five covered spot venues showed net aggressive buying both before and after publication."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Quarterly allocations, funding, execution venues, wallets, reporting cadence and actual utilization remain undisclosed in the checked release. Board decisions and execution disclosures would resolve them"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Real, modest support optionality—not a $60 million immediate purchase, burn or structural supply shock. The headline overstates immediacy."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy or add near the observed $9.63 solely for this headline."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL A real but discretionary treasury program, not a supply shock. WHAT THE FIRST CARD GOT WRONG VERDICT WHAT I WOULD DO"
   }
  },
- "worst_problem": "The first card incorrectly presented the annual spending average as a hard cap, although the subsequent report explicitly corrected it.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The initial card incorrectly described $15 million as an annual ceiling, but the report explicitly corrected it.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "3b69af08713b30d8"
 }

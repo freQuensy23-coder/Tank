@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "The SEC's stated theory challenges the synthetic-yield model behind USDe. It alleges issuer-managed futures-yield products remain within scope despite mint-portal geoblocking"
+   "words": "The SEC's stated theory challenges the synthetic-yield model behind USDe."
   },
   {
    "id": "F2",
@@ -13,32 +13,63 @@
   {
    "id": "F3",
    "status": "not_applicable",
-   "words": ""
+   "words": "MAJOR primarily for Ethena: the SEC's stated theory targets its core synthetic-yield model, not just a competitor."
   }
  ],
- "errors": [],
- "questions": {
-  "verdict_first": {
+ "errors": [
+  {
+   "words": "The SEC says it obtained an asset freeze against SynthDollar's $1.1 billion synthetic yield token",
+   "why": "The SEC announced an asset freeze against SynthDollar Labs. The card incorrectly identifies the token itself as the target of the freeze, implying a restriction on USDSy that the release does not establish.",
+   "misleads_about": "real",
+   "corrected": false
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Ethena (ENA), Ondo (ONDO), USDSy +1 · official source\nThe SEC says it obtained an asset freeze against SynthDollar's $1.1 billion synthetic yield token"
+   "words": "On Dec 25, the SEC says SDNY granted an emergency order and asset freeze against SynthDollar, issuer of $1.1B USDSy/sUSDSy [1]."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$1.1B/$5B≈22%. From its roughly $5B spot figure, $7.5B/$5B−1=50% growth"
+   "words": "Against the roughly $5B USDe supply stated on the governance page [4], $1.1B/$5B≈22%."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Sector risk appeared in Dec 20 reporting [2]. Binance candle-end prices from 18:03 to 18:19 UTC on Dec 25 show Ethena $0.16724409→$0.146475 (−12.42%)"
+   "words": "If applied to Ethena, distribution restrictions could reduce USDe demand, prompt redemptions and hedged-position unwinds, and weaken future revenue."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would reduce leveraged Ethena exposure rather than buy the dip on a “competitor removed” thesis. An order narrowly inapplicable to Ethena, with stable operations, would weaken the bearish interpretation."
+   "words": "Circle and Tether could gain dollar balances if users rotate, but no rotation was verified."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "The complaint and order were not obtained: verified evidence is the SEC announcement, not a final industry-wide judicial ruling."
+   "words": "Sector risk appeared in Dec 20 reporting [2]."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Whether the order reaches Ethena's structure resolves through the actual court documents and any Ethena-specific regulator action—not price alone."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "MAJOR primarily for Ethena: the SEC's stated theory targets its core synthetic-yield model, not just a competitor."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reduce leveraged Ethena exposure rather than buy the dip on a “competitor removed” thesis."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
   }
  },
- "worst_problem": "The initial alert omitted the substantial ENA sell-off that had already occurred, leaving readers without important trading context until the detailed report arrived.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [
+  {
+   "rule": 14,
+   "words": "The SEC says it obtained an asset freeze against SynthDollar's $1.1 billion synthetic yield token",
+   "why": "The card presents a freeze targeting the token as confirmed when the announcement establishes a freeze against its issuer."
+  }
+ ],
+ "worst_problem": "The initial card could lead readers to believe USDSy itself was frozen, although the SEC announced an asset freeze against its issuer and the order's scope remained unverified.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "a85496c9b128b014"
 }

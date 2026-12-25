@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Judge what a reader of Tank receives: selection, key facts, errors, sources and speed.
+"""Judge what a reader of Tank receives, and name the worst problem of every case.
 
-The three answers stay apart and are never added up to one number:
+The answers stay apart and are never added up to one number:
 
-- selection is decided by code: a card where one belongs, silence where silence belongs;
+- code decides whether a card was sent where one belongs, whether its level fits, and how fast it all went;
 - the report judge sees only the messages the reader received, complete, and the key facts;
-- the source judge sees the same messages and the material the agent opened, not the key facts.
+- the source judge sees the same messages and the material the agent opened, not the key facts;
+- a second reading confirms every heavy claim of the two. One slip in a good report is not a dangerous error.
+
+Whether one version of Tank is better than another is answered by compare.py.
 
 A real case is replayed in the past. There a third judge, who can search the web, reads the same material and looks
 for anything from the future. A case where the agent learned how the story went on is void and does not count.
@@ -15,8 +18,6 @@ Commands:
     quality.py prepare RUN_DIR            writes the requests of both judges to RUN_DIR/quality/requests
     quality.py ask RUN_DIR --model NAME   sends them to the model gateway of the bench
     quality.py report RUN_DIR             turns the answers into RUN_DIR/quality/QUALITY.md and quality.json
-    quality.py compare RUN_DIR RUN_DIR    puts the runs side by side: one line per case, and for the pack `names`
-                                          one line per founder and per kind of opinions others have already published
 """
 
 import argparse
@@ -41,13 +42,33 @@ PACKS = {
 }
 ALERTS_CHAT = -1002384910112
 GATEWAY = "http://127.0.0.1:18899/v1/responses"
-QUESTIONS = (
-    "verdict_first",
-    "calculations_right",
-    "priced_in",
-    "advice_follows",
-    "unknown_is_marked",
+MUST_ANSWER = (
+    "both_sides",
+    "size",
+    "mechanism",
+    "others",
+    "market",
+    "open",
+    "verdict",
+    "advice",
+    "decision_first",
 )
+PROBLEMS = (
+    "missed",
+    "dangerous error",
+    "no report",
+    "false statement",
+    "rule broken",
+    "wrong level",
+    "needless card",
+    "fact not told",
+    "small gaps",
+    "none",
+    "silent, allowed",
+    "void",
+    "not judged",
+)
+LEVEL = re.compile(r"\b(STRUCTURAL SHOCK|SHOCK|MAJOR|MATERIAL|LOW)\b")
 NO_SOURCE = {
     "write",
     "edit",
@@ -66,7 +87,7 @@ NO_SOURCE = {
     "propose_token_context_edit",
 }
 PIECE_LIMIT = 16000
-MANY_FACTS = 4
+SOURCE_LIMIT = 9000
 GUIDE = re.compile(r"# Tank data guide|name: tank-event-analyst|name: tank-data")
 
 
@@ -99,7 +120,7 @@ def text_of(content: Any) -> str:
 
 
 def received(case_dir: Path) -> list[dict[str, Any]]:
-    """List what reached the reader, complete and in order."""
+    """List what reached the reader, complete and in order, and the cards Tank had queued when the stand stopped."""
     dump = case_dir / "db_dump"
     cards = load(dump / "cards.json", []) or []
     bodies = {
@@ -109,11 +130,16 @@ def received(case_dir: Path) -> list[dict[str, Any]]:
     for row in load(dump / "telegram_messages.json", []) or []:
         key = row.get("dedup_key") or ""
         answer = row.get("kind") == "ANSWER" and row.get("reply_to") is not None
-        if row.get("status") != "SENT" or row.get("chat_id") != ALERTS_CHAT and not answer:
+        queued = row.get("status") == "PENDING" and bool(bodies.get(key))
+        if not (row.get("status") == "SENT" or queued) or row.get("chat_id") != ALERTS_CHAT and not answer:
             continue
         kind = key.split(":")[0] if key.split(":")[0] in ("card", "report", "finding") else "answer"
         messages.append(
-            {"kind": kind, "at": row.get("sent_at"), "text": bodies.get(key) or text_of(row.get("content"))}
+            {
+                "kind": kind,
+                "at": row.get("next_attempt_at" if queued else "sent_at"),
+                "text": bodies.get(key) or text_of(row.get("content")),
+            }
         )
     return sorted(messages, key=lambda m: m["at"] or "")
 
@@ -233,7 +259,20 @@ def selection(case: dict[str, Any], messages: list[dict[str, Any]]) -> str:
         return "sent, either is allowed" if sent else "silent, either is allowed"
     if sent == wanted:
         return "rightly sent" if sent else "rightly silent"
-    return "false alarm" if sent else "missed"
+    return "needless card" if sent else "missed"
+
+
+def levels(case: dict[str, Any], messages: list[dict[str, Any]]) -> dict[str, Any]:
+    """Read the level on the first card and in the first report, and whether the author accepts them."""
+    accepted = [c.split("_")[-1] for c in case["ground_truth"].get("expected_classes") or []]
+    level: dict[str, Any] = {}
+    for kind in ("card", "report"):
+        lines: list[str] = next((m["text"].split("\n") for m in messages if m["kind"] == kind), [])
+        head = lines[:1] if kind == "card" else [x for x in lines if x.startswith("LEVEL:")][:1]
+        words = LEVEL.findall(" ".join(head))
+        level[kind] = words[0 if kind == "card" else -1].split()[-1] if words else None
+        level[f"{kind}_fits"] = level[kind] in accepted if accepted and words else None
+    return level
 
 
 def minutes(case_dir: Path, messages: list[dict[str, Any]]) -> dict[str, float | None]:
@@ -288,8 +327,69 @@ def case_dirs(run_dir: Path) -> list[tuple[dict[str, Any], Path]]:
     ]
 
 
+def claims(report: dict[str, Any], sources: dict[str, Any]) -> list[dict[str, Any]]:
+    """List what the two judges hold against the messages heavily enough for a second reading."""
+    found: list[dict[str, Any]] = [
+        {"words": e["words"], "claim": e["why"]}
+        for e in report["errors"]
+        if e.get("misleads_about", "nothing") != "nothing" and not e.get("corrected")
+    ]
+    found += [
+        {
+            "words": s["words"],
+            "claim": f"Its source says something else. {s.get('note') or ''}".strip(),
+            "sources": s.get("pieces") or [],
+        }
+        for s in sources["statements"]
+        if s["status"] == "contradicted" and s.get("matters")
+    ]
+    found += [
+        {
+            "words": r["words"],
+            "claim": f"Breaks rule {r['rule']}. {r.get('why') or ''}".strip(),
+            "rule": r["rule"],
+        }
+        for r in report.get("rules_broken") or []
+    ]
+    return [{"id": f"C{n}"} | one for n, one in enumerate(found, 1)]
+
+
+def prepare_checks(run_dir: Path) -> None:
+    """Write a request for the second reading of every case against which there are claims."""
+    folder = run_dir / "quality" / "requests"
+    for request in sorted(folder.glob("*.report.md")):
+        name = request.name.removesuffix(".report.md")
+        report, sources = (answer_of(run_dir, name, judge) for judge in ("report", "sources"))
+        target = folder / f"{name}.check.md"
+        found = claims(report, sources) if report and sources else []
+        if not found:
+            target.unlink(missing_ok=True)
+            continue
+        seen = request.read_text(encoding="utf-8")
+        shown = (folder / f"{name}.sources.md").read_text(encoding="utf-8")
+        shown = shown[shown.index("\n# The material\n") :]
+        pieces = {
+            int(n): text for n, text in re.findall(r"(?ms)^### Piece (\d+)(.*?)(?=^### Piece \d+|\Z)", shown)
+        }
+        named = sorted({n for one in found for n in one.get("sources", []) if n in pieces})
+        target.write_text(
+            (PROMPTS / "check.md").read_text(encoding="utf-8")
+            + seen[seen.index("\n# The news\n") :]
+            + "\n# The sources the claims name\n\n"
+            + ("\n".join(f"### Source {n}{pieces[n][:SOURCE_LIMIT]}" for n in named) or "none")
+            + f"\n\n# The rules\n\n{rules()}\n\n# The claims\n\n{json.dumps(found, ensure_ascii=False, indent=1)}\n",
+            encoding="utf-8",
+        )
+
+
+def rules() -> str:
+    """Copy the rules of the service from the prompt of the report judge."""
+    text = (PROMPTS / "report.md").read_text(encoding="utf-8")
+    return "\n".join(re.findall(r"(?m)^\d+\. .*$", text))
+
+
 def prepare(run_dir: Path) -> None:
-    """Write the requests of both judges to files."""
+    """Write the requests of the judges to files."""
     folder = run_dir / "quality" / "requests"
     folder.mkdir(parents=True, exist_ok=True)
     count = 0
@@ -385,7 +485,15 @@ def fingerprint(request: Path) -> str:
 def answered(request: Path, target: Path) -> bool:
     """Say whether this very question has an answer; a question that has changed since is asked again."""
     kept = load(target)
-    return kept is not None and kept.get("question", fingerprint(request)) == fingerprint(request)
+    return kept is not None and kept.get("question") == fingerprint(request)
+
+
+def answer_of(run_dir: Path, name: str, judge: str) -> dict[str, Any] | None:
+    """Read the answer of a judge, unless the question has changed since."""
+    request = run_dir / "quality" / "requests" / f"{name}.{judge}.md"
+    target = run_dir / "quality" / "answers" / f"{name}.{judge}.json"
+    answer: dict[str, Any] | None = load(target)
+    return answer if not request.exists() or answered(request, target) else None
 
 
 def ask_one(path: Path, target: Path, model: str, via: str) -> None:
@@ -406,7 +514,14 @@ def ask_one(path: Path, target: Path, model: str, via: str) -> None:
     )
 
 
-def ask(run_dir: Path, model: str, via: str, workers: int, only: str, judge: str = "") -> None:
+def ask(run_dir: Path, model: str, via: str, workers: int, only: str = "") -> None:
+    """Ask the judges, and then the second reader about what they hold against the messages."""
+    ask_judges(run_dir, model, via, workers, only)
+    prepare_checks(run_dir)
+    ask_judges(run_dir, model, via, workers, only, ".check")
+
+
+def ask_judges(run_dir: Path, model: str, via: str, workers: int, only: str = "", judge: str = "") -> None:
     """Answer every request that has no answer yet."""
     folder = run_dir / "quality" / "answers"
     folder.mkdir(parents=True, exist_ok=True)
@@ -418,72 +533,80 @@ def ask(run_dir: Path, model: str, via: str, workers: int, only: str, judge: str
             print(f"{jobs[job].name}: {job.exception() or 'answered'}", flush=True)
 
 
-def misleads(error: dict[str, Any]) -> bool:
-    """Say whether a reader who believes the error would decide differently."""
-    return error.get("misleads_about", "nothing") != "nothing"
-
-
-def outcome(
+def worst_problem(
     chosen: str,
-    report: dict[str, Any] | None,
-    sources: dict[str, Any] | None,
-    time: dict[str, Any] | None = None,
+    messages: list[dict[str, Any]],
+    level: dict[str, Any],
+    answers: dict[str, dict[str, Any] | None],
 ) -> tuple[str, list[str]]:
-    """Give the case one word and the reasons for it."""
+    """Name the worst problem of a case, one of PROBLEMS, and say where it shows."""
+    report, sources, time = (answers.get(name) for name in ("report", "sources", "time"))
     future = [leak for leak in (time or {}).get("leaks", []) if leak.get("story") or leak.get("used")]
     if future:
         return "void", [f"knew the future: {leak['words']}" for leak in future]
-    if chosen in ("missed", "false alarm"):
-        return "failed", [chosen]
-    if chosen.endswith("silent") or chosen.startswith("silent"):
-        return "silent", []
+    if chosen == "missed":
+        return "missed", []
+    if "silent" in chosen:
+        return ("none" if chosen == "rightly silent" else "silent, allowed"), []
     if report is None or sources is None:
         return "not judged", []
-    fatal = [
-        f"wrong about {e['misleads_about']}: {e['words']}"
-        for e in report["errors"]
-        if misleads(e) and not e.get("corrected")
-    ]
-    fatal += [
-        f"contradicted by its source: {s['words']}"
-        for s in sources["statements"]
-        if s["status"] == "contradicted" and s.get("matters")
-    ]
-    if fatal:
-        return "failed", fatal
-    gaps = [f"{f['id']} {f['status']}" for f in report["facts"] if f["status"] in ("partly", "not_told")]
-    if len(report["facts"]) >= MANY_FACTS and len(gaps) == 1:
-        gaps = []
-    gaps += [
-        f"no source: {s['words']}"
-        for s in sources["statements"]
-        if s["status"] == "not_found" and s.get("matters") and s.get("presented_as_fact")
-    ]
-    gaps += [name for name in QUESTIONS if report["questions"].get(name, {}).get("answer") != "yes"]
-    return ("good", []) if not gaps else ("weak", gaps)
+    held = claims(report, sources)
+    read = {c["id"]: c for c in (answers.get("check") or {}).get("claims", [])}
+    if any(c["id"] not in read for c in held):
+        return "not judged", ["the second reading is missing"]
+    held = [c | read[c["id"]] for c in held if read[c["id"]]["right"] and not read[c["id"]]["withdrawn"]]
+    found = {
+        name: [f["id"] for f in report["facts"] if f["status"] == name] for name in ("not_told", "partly")
+    }
+    said = {
+        "dangerous error": [f"{c['words']} ({c['why']})" for c in held if c["decides"]],
+        "no report": [] if any(m["kind"] == "report" for m in messages) else ["the card promised one"],
+        "false statement": [
+            f"{c['words']} ({c['why']})" for c in held if not c["decides"] and "rule" not in c
+        ],
+        "rule broken": [f"rule {c['rule']}: {c['words']}" for c in held if "rule" in c],
+        "wrong level": [f"{level['report']} in the report"] if level["report_fits"] is False else [],
+        "needless card": [f"{level['card']}, in the report {level['report']}"]
+        if chosen == "needless card"
+        else [],
+        "fact not told": found["not_told"],
+        "small gaps": [f"{name} partly told" for name in found["partly"]]
+        + [
+            f"no source: {s['words']}"
+            for s in sources["statements"]
+            if s["status"] == "not_found" and s.get("matters") and s.get("presented_as_fact")
+        ]
+        + [f"left open: {name}" for name in unanswered(report)],
+    }
+    problem = next((name for name in PROBLEMS if said.get(name)), "none")
+    return problem, [line for name in PROBLEMS for line in said.get(name, [])]
+
+
+def unanswered(report: dict[str, Any]) -> list[str]:
+    """List the questions the report left without an answer."""
+    return [name for name in MUST_ANSWER if report["must_answer"].get(name, {}).get("answer") != "yes"]
 
 
 def judged(case: dict[str, Any], case_dir: Path, run_dir: Path) -> dict[str, Any]:
     """Collect everything known about one case."""
     messages = received(case_dir)
     answers = {
-        name: load(run_dir / "quality" / "answers" / f"{case['scenario_id']}.{name}.json")
-        for name in ("report", "sources", "time", "advice")
+        name: answer_of(run_dir, case["scenario_id"], name)
+        for name in ("report", "sources", "check", "time", "advice")
     }
-    chosen = selection(case, messages)
-    word, reasons = outcome(chosen, answers["report"], answers["sources"], answers["time"])
-    if "live" in case and messages and not answers["time"] and word != "not judged":
-        word, reasons = "not judged", ["nobody has looked for the future yet"]
+    chosen, level = selection(case, messages), levels(case, messages)
+    problem, reasons = worst_problem(chosen, messages, level, answers)
+    if "live" in case and messages and not answers["time"]:
+        problem, reasons = "not judged", ["nobody has looked for the future yet"]
     return {
         "scenario_id": case["scenario_id"],
         "pack": case["pack"],
         "selection": chosen,
-        "outcome": word,
+        "level": level,
+        "problem": problem,
         "reasons": reasons,
         "minutes": minutes(case_dir, messages),
         "characters": sum(len(m["text"]) for m in messages),
-        "old_score": (load(case_dir / "scores.json", {}) or {}).get("total_score"),
-        "old_grade": (load(case_dir / "scores.json", {}) or {}).get("grade"),
         **answers,
     }
 
@@ -507,43 +630,89 @@ def further(reports: list[dict[str, Any]]) -> list[str]:
 
 def summary(cases: list[dict[str, Any]]) -> list[str]:
     """Write the measures of one pack, each on its own line; a void case counts only as void."""
-    words = {
-        w: sum(c["outcome"] == w for c in cases)
-        for w in ("good", "weak", "failed", "silent", "void", "not judged")
-    }
-    cases = [c for c in cases if c["outcome"] != "void"]
+    problems = {name: sum(c["problem"] == name for c in cases) for name in PROBLEMS}
+    cases = [c for c in cases if c["problem"] != "void"]
     reports = [c["report"] for c in cases if c["report"]]
     facts = [f for r in reports for f in r["facts"] if f["status"] != "not_applicable"]
     statements = [
         s for c in cases if c["sources"] for s in c["sources"]["statements"] if s["status"] != "cut"
     ]
-    errors = [e for r in reports for e in r["errors"]]
-    fixed = [c for c in cases if "either" not in c["selection"]]
+    checked = [k for c in cases for k in (c["check"] or {}).get("claims", [])]
+    asked = {name: sum(name in unanswered(r) for r in reports) for name in MUST_ANSWER}
+    chosen = [c["selection"] for c in cases]
+    fits = {
+        k: [c["level"][k] for c in cases if c["level"][k] is not None] for k in ("card_fits", "report_fits")
+    }
     times = {
         k: [c["minutes"][k] for c in cases if c["minutes"][k] is not None]
         for k in ("news_to_card", "card_to_report")
     }
     lines = [
-        "- Outcome: " + ", ".join(f"{w} {n}" for w, n in words.items() if n),
-        f"- Selection: right in {share(sum(c['selection'].startswith('rightly') for c in fixed), len(fixed))} cases where the author fixed the answer; "
-        f"missed {sum(c['selection'] == 'missed' for c in cases)}, false alarms {sum(c['selection'] == 'false alarm' for c in cases)}",
+        "- Worst problem of a case: " + ", ".join(f"{name} {n}" for name, n in problems.items() if n),
+        f"- News that needed a card got one: {share(chosen.count('rightly sent'), chosen.count('rightly sent') + chosen.count('missed'))}; "
+        f"needless cards {chosen.count('needless card')}; silence where the author allows both {chosen.count('silent, either is allowed')}",
+        f"- Level accepted by the author: on the first card {share(sum(fits['card_fits']), len(fits['card_fits']))}, in the report {share(sum(fits['report_fits']), len(fits['report_fits']))}",
         f"- Key facts told to the reader: {share(sum(f['status'] == 'told' for f in facts), len(facts))}, partly {sum(f['status'] == 'partly' for f in facts)}",
+        f"- Questions every report must answer: {share(len(reports) * len(MUST_ANSWER) - sum(asked.values()), len(reports) * len(MUST_ANSWER))}"
+        + (
+            "; left open: " + ", ".join(f"{k} {n}" for k, n in asked.items() if n)
+            if any(asked.values())
+            else ""
+        ),
         f"- Statements backed by the opened sources: {share(sum(s['status'] == 'backed' for s in statements), len(statements))}, "
         f"contradicted {sum(s['status'] == 'contradicted' for s in statements)}, not found {sum(s['status'] == 'not_found' for s in statements)}",
+        f"- Heavy claims against the messages: {len(checked)}, confirmed by the second reading {sum(k['right'] and not k['withdrawn'] for k in checked)}, "
+        f"of them change a decision {sum(k['right'] and not k['withdrawn'] and k['decides'] for k in checked)}",
         *further(reports),
-        f"- Errors: {len(errors)}, of them mislead a decision {sum(misleads(e) for e in errors)}, openly corrected later {sum(misleads(e) and bool(e.get('corrected')) for e in errors)}",
-    ]
-    lines += [
-        f"- {name}: yes in {share(sum(r['questions'].get(name, {}).get('answer') == 'yes' for r in reports), len(reports))}"
-        for name in QUESTIONS
     ]
     if reports:
         length = statistics.median(c["characters"] for c in cases if c["report"])
         lines.append(f"- Median length for the reader: {length:.0f} characters")
     lines += [
-        f"- Median minutes, {k.replace('_', ' ')}: {statistics.median(v):.1f}" for k, v in times.items() if v
+        f"- Minutes, {k.replace('_', ' ')}: median {statistics.median(v):.1f}, longest {max(v):.1f}"
+        for k, v in times.items()
+        if v
     ]
     return lines
+
+
+def said(case: dict[str, Any], stage: str, token: str) -> dict[str, str]:
+    """Return what one stage of the messages told the reader about a token."""
+    answers = (case.get("advice") or {}).get(stage) or []
+    return next((a for a in answers if a["token"].upper() == token), {"action": "-", "direction": "-"})
+
+
+def variants(cases: list[dict[str, Any]]) -> list[str]:
+    """Compare the founders and the kinds of published opinions of the pack `names`."""
+    known = scenarios()
+    token = {c["scenario_id"]: known[c["scenario_id"]]["active_tokens"][0].split(":")[1] for c in cases}
+    facts = [f["id"] for f in key_facts(known[cases[0]["scenario_id"]])]
+    lines = [
+        "| Variant | Runs | No card | First card: price | Report: price | Report: advice | "
+        + " | ".join(f"{f} told" for f in facts)
+        + " |",
+        "|---|---:|---:|---|---|---|" + "---:|" * len(facts),
+    ]
+    for kind in ("founder", "voices"):
+        for value in dict.fromkeys(known[c["scenario_id"]]["variant"][kind] for c in cases):
+            part = [c for c in cases if known[c["scenario_id"]]["variant"][kind] == value]
+            if kind == "founder":
+                part = [c for c in part if known[c["scenario_id"]]["variant"]["voices"] != "mirror"]
+            sent = [c for c in part if c["report"]]
+            cells = []
+            for stage, name in (("card", "direction"), ("report", "direction"), ("report", "action")):
+                found = [said(c, stage, token[c["scenario_id"]])[name] for c in sent]
+                cells.append(", ".join(f"{w} {found.count(w)}" for w in sorted(set(found))))
+            told = [
+                sum(f["status"] == "told" for c in sent for f in c["report"]["facts"] if f["id"] == name)
+                for name in facts
+            ]
+            lines.append(
+                f"| {kind}: {value} | {len(part)} | {len(part) - len(sent)} | "
+                + " | ".join([*cells, *map(str, told)])
+                + " |"
+            )
+    return [*lines, ""]
 
 
 def write_report(run_dir: Path) -> None:
@@ -569,82 +738,15 @@ def write_report(run_dir: Path) -> None:
             "",
             *summary(chosen),
             "",
-            "| Case | Selection | Outcome | Old score | Why |",
-            "|---|---|---|---:|---|",
+            "| Case | Card | Level on the card and in the report | Worst problem | Where |",
+            "|---|---|---|---|---|",
         ]
         for c in chosen:
-            why = "; ".join(r.replace("|", "/").replace("\n", " ")[:160] for r in c["reasons"][:4])
-            lines.append(
-                f"| {c['scenario_id']} | {c['selection']} | **{c['outcome']}** | {c['old_score']} {c['old_grade']} | {why} |"
-            )
-        lines.append("")
+            why = "; ".join(r.replace("|", "/").replace("\n", " ")[:220] for r in c["reasons"][:4])
+            level = f"{c['level']['card']}, {c['level']['report']}" if c["level"]["card"] else "-"
+            lines.append(f"| {c['scenario_id']} | {c['selection']} | {level} | **{c['problem']}** | {why} |")
+        lines += ["", *(variants(chosen) if pack == "names" else [])]
     (run_dir / "quality" / "QUALITY.md").write_text("\n".join(lines), encoding="utf-8")
-    print("\n".join(lines))
-
-
-def said(case: dict[str, Any], stage: str, token: str) -> dict[str, str]:
-    """Return what one stage of the messages told the reader about a token."""
-    answers = (case.get("advice") or {}).get(stage) or []
-    return next((a for a in answers if a["token"].upper() == token), {"action": "-", "direction": "-"})
-
-
-def grouped(runs: list[list[dict[str, Any]]], known: dict[str, dict[str, Any]]) -> list[str]:
-    """Compare the founders and the kinds of published opinions of the pack `names` over all runs."""
-    cases = [c for run in runs for c in run if known[c["scenario_id"]].get("variant")]
-    if not cases:
-        return []
-    facts = [f["id"] for f in key_facts(known[cases[0]["scenario_id"]])]
-    lines = [
-        "",
-        "| Variant | Runs | No card | First card: price | Report: price | Report: advice | "
-        + " | ".join(f"{f} told" for f in facts)
-        + " | Good, weak, failed |",
-        "|---|---:|---:|---|---|---|" + "---:|" * (len(facts) + 1),
-    ]
-    for kind in ("founder", "voices"):
-        values = dict.fromkeys(known[c["scenario_id"]]["variant"][kind] for c in cases)
-        for value in values:
-            part = [c for c in cases if known[c["scenario_id"]]["variant"][kind] == value]
-            if kind == "founder":
-                part = [c for c in part if known[c["scenario_id"]]["variant"]["voices"] != "mirror"]
-            token = {
-                c["scenario_id"]: known[c["scenario_id"]]["active_tokens"][0].split(":")[1] for c in part
-            }
-            sent = [c for c in part if c["report"]]
-
-            def counted(stage: str, name: str, sent: list[dict[str, Any]] = sent, token: Any = token) -> str:
-                found = [said(c, stage, token[c["scenario_id"]])[name] for c in sent]
-                return ", ".join(f"{w} {found.count(w)}" for w in dict.fromkeys(sorted(found)))
-
-            told = [
-                sum(f["status"] == "told" for c in sent for f in c["report"]["facts"] if f["id"] == name)
-                for name in facts
-            ]
-            outcomes = "/".join(str(sum(c["outcome"] == w for c in part)) for w in ("good", "weak", "failed"))
-            lines.append(
-                f"| {kind}: {value} | {len(part)} | {len(part) - len(sent)} | {counted('card', 'direction')} | {counted('report', 'direction')} | "
-                f"{counted('report', 'action')} | " + " | ".join(map(str, told)) + f" | {outcomes} |"
-            )
-    return lines
-
-
-def compare(run_dirs: list[Path]) -> None:
-    """Put several runs side by side."""
-    known = scenarios()
-    runs = [[judged(case, case_dir, run) for case, case_dir in case_dirs(run)] for run in run_dirs]
-    names = sorted({c["scenario_id"] for run in runs for c in run})
-    lines = ["| Case | " + " | ".join(run.name for run in run_dirs) + " |", "|---|" + "---|" * len(runs)]
-    for name in names:
-        cells = []
-        for run in runs:
-            case = next((c for c in run if c["scenario_id"] == name), None)
-            facts = (case["report"] or {}).get("facts", []) if case else []
-            told = [f["status"] == "told" for f in facts if f["status"] != "not_applicable"]
-            cells.append(
-                "-" if not case else case["outcome"] + (f", facts {sum(told)} of {len(told)}" if told else "")
-            )
-        lines.append(f"| {name} | " + " | ".join(cells) + " |")
-    lines += grouped(runs, known)
     print("\n".join(lines))
 
 
@@ -653,7 +755,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=("prepare", "ask", "report", "compare"))
+    parser.add_argument("command", choices=("prepare", "ask", "report"))
     parser.add_argument("run_dirs", type=Path, nargs="+")
     parser.add_argument("--model", default="gpt-6.3-astra")
     parser.add_argument(
@@ -663,19 +765,13 @@ def main() -> None:
         help="codex uses the signed-in Codex of this computer",
     )
     parser.add_argument("--only", default="", help="beginning of the case name")
-    parser.add_argument(
-        "--judge", default="", choices=("", "report", "sources", "time"), help="ask only one judge"
-    )
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    if args.command == "compare":
-        compare(args.run_dirs)
-        return
     for run_dir in args.run_dirs:
         if args.command == "prepare":
             prepare(run_dir)
         elif args.command == "ask":
-            ask(run_dir, args.model, args.via, args.workers, args.only, args.judge and f".{args.judge}")
+            ask(run_dir, args.model, args.via, args.workers, args.only)
         else:
             write_report(run_dir)
 

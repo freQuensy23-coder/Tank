@@ -1,24 +1,14 @@
 {
  "statements": [
   {
-   "words": "A Morpho governance proposal would route a 15% borrower-interest fee into purchases of Morpho tokens for distribution to stakers.",
+   "words": "A Morpho governance proposal would route a 15% borrower-interest fee into purchases of MORPHO tokens for distribution to stakers.",
    "status": "backed",
    "pieces": [
     3
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Section 4 specifies that 100% of the proposed fee revenue would fund open-market MORPHO purchases for sMORPHO holders."
-  },
-  {
-   "words": "The proposal estimates approximately $27 million in annual purchases.",
-   "status": "backed",
-   "pieces": [
-    3
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The forum explicitly estimates $27M annually at current rates."
+   "note": "The forum specifies that 100% of the proposed fee revenue would fund open-market purchases distributed to sMORPHO holders."
   },
   {
    "words": "The Morpho forum attributes MIP-142 to Paul Frambot and Gauntlet delegates and proposes coverage on Ethereum and Base.",
@@ -29,7 +19,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both forum captures identify the authors and chains."
+   "note": "Both the authors and chains appear in the forum text."
   },
   {
    "words": "Morpho's repository release says the router is deployed but awaits governance execution of the recipient and fee setters.",
@@ -39,7 +29,7 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The release reports deployment on Ethereum and Base and pending DAO Timelock execution."
+   "note": "The release names both chains and specifies pending setFeeRecipient() and setFee(1500 bps) execution."
   },
   {
    "words": "The release names Spearbit and Trail of Bits audits.",
@@ -49,10 +39,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The release identifies both auditors and gives December 12 and December 18 completion dates."
+   "note": "The release lists audit completion dates of December 12 and 18, respectively."
   },
   {
-   "words": "The proposal assumes $4.82B in curated vault TVL and $180.5M annual borrower interest, producing $27.075M annual revenue at 15%.",
+   "words": "The proposal assumes $4.82B in vault TVL and $180.5M annual borrower interest, implying $27.075M annual protocol revenue at 15%.",
    "status": "backed",
    "pieces": [
     3,
@@ -63,7 +53,7 @@
    "note": "$180.5M × 0.15 = $27.075M."
   },
   {
-   "words": "The 1.85% figure represents annual purchases divided by the proposal's stated $1.46B market cap.",
+   "words": "The approximately 1.85% figure represents $27M of annual purchases divided by the proposal's $1.46B market cap.",
    "status": "backed",
    "pieces": [
     3,
@@ -74,97 +64,58 @@
    "note": "$27M ÷ $1.46B × 100 = 1.8493%. The denominator is market capitalization."
   },
   {
-   "words": "DefiLlama reports $14.9M in trailing-30-day gross fees, equivalent to $181.283M annualized and $27.193M at a 15% fee.",
+   "words": "DefiLlama confirms $14.9M in gross fees over the trailing 30 days.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dailyFees response reports total30d of 14900000."
+  },
+  {
+   "words": "Annualizing $14.9M over 30 days gives $181.283M gross and approximately $27.193M at a 15% fee.",
    "status": "backed",
    "pieces": [
     12,
     52
    ],
-   "presented_as_fact": false,
+   "presented_as_fact": true,
    "matters": true,
-   "note": "$14.9M × 365 ÷ 30 = $181.2833M. Applying 15% gives $27.1925M."
+   "note": "$14.9M × 365 ÷ 30 = $181.2833M. Multiplying by 0.15 gives $27.1925M."
   },
   {
-   "words": "The stored fundamentals capture at 18:27 UTC on Dec 25 reports $0 protocol revenue and $0 holder revenue for both trailing 24 hours and 30 days.",
+   "words": "The stored fundamentals capture at 18:27 UTC on December 25 reports zero protocol and holder revenue over both 24 hours and 30 days.",
    "status": "cut",
    "pieces": [
     6
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The token-facts output is truncated before the relevant figures. The visible API responses do not establish all four values or the stated capture time."
+   "note": "The token-facts response is truncated. The visible fee payloads do not establish all four revenue figures or the stated capture time."
   },
   {
-   "words": "Stored technical research warns that gross fees can include liquidation bonuses.",
+   "words": "The stored technical research says DefiLlama gross fees can include liquidation bonuses.",
    "status": "backed",
    "pieces": [
     15
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Line 329 explicitly says DefiLlama counts accrued interest plus liquidation bonuses."
+   "note": "Line 329 explicitly describes interest plus liquidation bonuses."
   },
   {
-   "words": "Blue fees are set per market, while the proposal describes coverage of whitelisted curated vaults.",
+   "words": "The December 11 report described approximately $180M annual borrower interest, inactive protocol fees and 703.8M circulating tokens.",
    "status": "backed",
    "pieces": [
-    3,
-    4,
-    15
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The November research describes per-market fee settings and the forum specifies whitelisted MetaMorpho curated vaults."
-  },
-  {
-   "words": "At unchanged borrower interest, a 15% diversion reduces lenders' gross interest by 15%, taking an illustrative 5% yield to 4.25%.",
-   "status": "backed",
-   "pieces": [
-    3,
-    4,
-    15
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The historical mechanics describe interest accruing to lenders and fee shares going to the recipient. 5% × 0.85 = 4.25%."
-  },
-  {
-   "words": "The forum says favorable delegate signaling exceeds 64% of required quorum.",
-   "status": "backed",
-   "pieces": [
-    3,
-    55
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The forum explicitly uses required quorum as the denominator and describes a separate future binding vote."
-  },
-  {
-   "words": "The proposed timetable implies voting around Dec 27 at 18:40 UTC and timelock execution 72 hours after voting closes.",
-   "status": "backed",
-   "pieces": [
-    1,
-    3,
-    55
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Adding 48 hours to the Dec 25 forum timestamp gives approximately Dec 27 at 18:40 UTC. The post specifies the subsequent 72-hour delay."
-  },
-  {
-   "words": "The fee-switch option was already known, and a Dec 11 report described approximately $180M annual borrower interest, inactive fees and 703.8M circulating tokens.",
-   "status": "backed",
-   "pieces": [
-    4,
-    15,
     26
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The December article contains all three figures or conditions. November research also discusses the fee-switch option."
+   "note": "All three figures or conditions appear in the dated article."
   },
   {
-   "words": "The repository release is dated Dec 25 at 18:33 UTC, approximately seven minutes before the forum post.",
+   "words": "The repository release was dated December 25 at 18:33 UTC, approximately seven minutes before the forum post.",
    "status": "backed",
    "pieces": [
     1,
@@ -173,44 +124,57 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The release displays 18:33 UTC and the forum publication timestamp is 18:40:24 UTC."
+   "note": "The release displays 18:33 UTC and the incoming forum item records publication at 18:40:24 UTC."
   },
   {
-   "words": "Binance spot fell 0.780% during 18:03–18:33 UTC, fell another 0.031% during 18:33–18:40, and was flat at $2.01593305 during 18:41–18:45.",
+   "words": "The forum says delegate support exceeds 64% of required quorum.",
    "status": "backed",
    "pieces": [
-    44,
-    52,
-    58
+    3,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The forum describes delegate signaling and explicitly uses required quorum as the denominator."
+  },
+  {
+   "words": "The proposed timetable implies voting around December 27 at 18:40 UTC and timelock execution 72 hours after voting closes.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Adding 48 hours to the December 25 publication time gives the stated approximate opening. The post specifies the 72-hour delay."
+  },
+  {
+   "words": "The November 10 research describes market-level Blue fees and multisig execution, while MIP-142 describes curated vault coverage and timelock execution.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical research specifies per-market fees and governance multisig execution. The new proposal specifies whitelisted vaults and a timelock."
+  },
+  {
+   "words": "At unchanged borrower interest, diverting 15% reduces lenders' gross interest by 15%, taking an illustrative 5% yield to 4.25%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    15
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The three candle-window returns are −0.7796007%, −0.0312061% and 0%."
+   "note": "The historical mechanics describe lender interest and fee-recipient shares. 5% × 0.85 = 4.25%."
   },
   {
-   "words": "Across five spot venues, net aggressive buying during 18:03–18:33 was 13,355 MORPHO against a 16,280-token threshold. During 18:33–18:40 it was 10,252 against 7,998, with no individual venue passing its threshold.",
-   "status": "backed",
-   "pieces": [
-    38,
-    51
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The combined figures match the script output. Each venue's second-window buying imbalance is below twice the square root of its summed squared trade sizes."
-  },
-  {
-   "words": "During 18:41–18:45 the five spot venues recorded $371,651 turnover and 7,763 MORPHO net aggressive buying, below a 9,665-token threshold.",
-   "status": "backed",
-   "pieces": [
-    38,
-    51
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The combined output gives $371,650.59 turnover, 7,762.87 net tokens and a threshold of 9,665.31."
-  },
-  {
-   "words": "Modeled purchases of $27M annually equal $73,973 daily, about 0.0816% of $90.657M in covered trailing-24-hour spot turnover, or approximately 13.39M MORPHO annually at $2.01593305.",
+   "words": "Modeled purchases of $27M annually equal about $73,973 daily, 0.0816% of $90.657M in five-venue daily spot turnover, or 13.39M tokens annually at $2.01593305.",
    "status": "backed",
    "pieces": [
     3,
@@ -220,8 +184,43 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$27M ÷ 365 = $73,972.60. Dividing by $90,656,642.43 gives 0.081596%. At the stated price, $27M buys 13,393,302 tokens."
+   "note": "The five venue tickers are dated 18:41 UTC. Recalculation gives $73,972.60 daily, 0.081596% of turnover and 13,393,302 tokens annually."
+  },
+  {
+   "words": "Binance spot fell 0.780% during 18:03–18:33 UTC, fell 0.031% during 18:33–18:40 and remained flat at $2.01593305 during 18:41–18:45.",
+   "status": "backed",
+   "pieces": [
+    44,
+    52,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The candle endpoints give returns of −0.779601%, −0.031206% and 0%."
+  },
+  {
+   "words": "Five-venue net aggressive buying was +13,355 MORPHO against a 16,280 threshold during 18:03–18:33, then +10,252 against 7,998 during 18:33–18:40, with no individual venue exceeding its threshold in the latter window.",
+   "status": "backed",
+   "pieces": [
+    38,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The combined figures match the script output. Each venue's second-window buy-minus-sell quantity is below twice the square root of its own sum of squared trade sizes."
+  },
+  {
+   "words": "During 18:41–18:45, the five spot venues recorded $371,651 turnover and +7,763 MORPHO net aggressive buying, below the 9,665-token threshold.",
+   "status": "backed",
+   "pieces": [
+    38,
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The combined output gives $371,650.59 turnover, +7,762.87 tokens and a threshold of 9,665.31."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "c6f973052610047d"
 }

@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "Euler reports live fee-funded token buybacks at a 20% protocol fee share and permanent removal of its inflation-minting option.",
+   "words": "Euler reports live fee-funded token buybacks at a 20% protocol fee share on Ethereum and Monad, with weekly auctions resumed.",
    "status": "backed",
    "pieces": [
     1,
@@ -10,20 +10,20 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The official forum reported both changes before the first card. Permanence was an issuer claim."
+   "note": "The official governance forum reports the increase from zero to 2,000 basis points and immediate weekly Dutch auctions."
   },
   {
-   "words": "Euler's DAO forum reports a 20% default protocol share on Ethereum and Monad, resumed weekly fee auctions, and removal of the inflation-mint role.",
+   "words": "Euler reports permanent removal of its 2.718% annual inflation-minting option.",
    "status": "backed",
    "pieces": [
     4
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The execution report specifies a change from zero to 2,000 basis points and weekly Dutch auctions."
+   "note": "The forum explicitly reports permanent renunciation before the first card was sent. This supports the attribution without independently establishing irreversibility."
   },
   {
-   "words": "CEO Jonathan Han confirms this on Euler's blog.",
+   "words": "CEO Jonathan Han confirms the fee restoration, auction activation and inflation-role removal on Euler's official blog.",
    "status": "backed",
    "pieces": [
     39,
@@ -31,10 +31,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Han confirms activation, the 20% share and permanent renunciation of the 2.718% mint role. His announcement does not specify auction frequency."
+   "note": "The announcement is attributed to Han and confirms all three changes. The weekly frequency comes from the forum."
   },
   {
-   "words": "The Ethereum explorer reports successful fee-share, activation and role-revocation calls.",
+   "words": "The Ethereum explorer reports successful fee-share, activation and role-revocation calls, with an active auction controller initially priced at 25,000 EUL.",
    "status": "backed",
    "pieces": [
     12,
@@ -42,21 +42,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The transaction summary lists all three calls and reports success."
+   "note": "The transaction summary lists all three calls, successful execution and the initial auction price."
   },
   {
-   "words": "The Ethereum explorer reports an active controller with an initial price of 25,000 Euler tokens.",
-   "status": "backed",
-   "pieces": [
-    12,
-    47
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The explorer explicitly gives active=true and initPrice=25000 EUL."
-  },
-  {
-   "words": "The 20% share applies to vault interest fees, not necessarily gross borrower interest.",
+   "words": "The 20% protocol share applies to vault interest fees, leaving 80% of that fee pool for the other receiver where the default split applies.",
    "status": "backed",
    "pieces": [
     4,
@@ -64,10 +53,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The forum specifies the vault interest fee as the base. The fact sheet explains the two successive fee calculations."
+   "note": "The forum specifies the fee base. The fact sheet explains the curator and protocol split, including exceptions. The remainder is 100% minus 20%."
   },
   {
-   "words": "Auction participants pay Euler tokens to acquire protocol fee inventory. The forum says token receipts now go to the DAO Treasury.",
+   "words": "Auction participants pay EUL to acquire protocol fee inventory, and the forum says the EUL now goes to the DAO Treasury.",
    "status": "backed",
    "pieces": [
     4,
@@ -75,10 +64,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fact sheet describes payment in EUL for fee inventory. The execution report identifies the new treasury destination."
+   "note": "The fact sheet explains the auction payment mechanism. The execution report specifies the new treasury destination."
   },
   {
-   "words": "Under a 20% protocol share, 80% of that fee pool remains for the other receiver, absent overrides.",
+   "words": "Treasury receipts are neither token burns nor cash distributions to holders.",
    "status": "backed",
    "pieces": [
     4,
@@ -86,10 +75,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The fee is split between the protocol and curator receiver. The remainder is 100% minus 20%."
+   "note": "The announced mechanism routes EUL to a treasury wallet. The fact sheet describes treasury custody, previous redistribution and the absence of direct holder fee payments."
   },
   {
-   "words": "Euler reports $310M borrowed on Monad plus $170M on Ethereum = $480M. Its $28M annual gross interest implies 5.83% annual borrower interest.",
+   "words": "Euler reports $310M borrowed on Monad and $170M on Ethereum, totaling $480M and generating $28M annual gross interest, implying 5.83% annual borrower interest.",
    "status": "backed",
    "pieces": [
     4,
@@ -97,10 +86,22 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The reported balances sum to $480M. Dividing $28M by $480M gives 5.8333%."
+   "note": "310 + 170 = 480 and 28 / 480 × 100 = 5.8333%. These are issuer estimates."
   },
   {
-   "words": "At 18:50 UTC Dec 25, indicative market cap ≈$22.83M = 24.03M circulating tokens × 0.950176 USDT. Claimed $5.6M/year divided by that cap equals 24.53%.",
+   "words": "Euler claims approximately $5.6M annualized buyback funding and approximately 25% buyback yield.",
+   "status": "backed",
+   "pieces": [
+    4,
+    39,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The CEO uses a $22.1M market capitalization. Dividing $5.6M by $22.1M gives approximately 25.34%."
+  },
+  {
+   "words": "At 18:50 UTC the indicative market cap was $22.83M using 24.03M circulating EUL and a Binance price of 0.950176 USDT. The claimed $5.6M represents 24.53% of that cap.",
    "status": "backed",
    "pieces": [
     39,
@@ -110,22 +111,23 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Assuming USDT parity, the calculation gives $22,832,729.28 and 24.5262%."
+   "note": "Assuming USDT equals $1, 24,030,000 × 0.950176 = $22,832,729.28 and $5,600,000 divided by that amount equals 24.5262%."
   },
   {
-   "words": "The forum's $5.6M annual estimate applies 20% directly to $28M gross borrower interest, omitting the vault-level interest-fee fraction.",
+   "words": "The issuer's $5.6M calculation omits the vault-level interest-fee fraction under the stated fee mechanism.",
    "status": "backed",
    "pieces": [
     4,
     6,
+    12,
     39
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "$28M multiplied by 20% equals $5.6M. The documented fee structure requires an additional vault-fee factor under the default split."
+   "note": "The reported estimate equals $28M × 20%. The documented mechanism instead applies the protocol share to the vault's fraction of borrower interest. The execution summaries describe no corresponding change to that fraction."
   },
   {
-   "words": "At illustrative vault fees of 10% and 15%, funding is $0.56M and $0.84M per year, or 2.45% and 3.68% of market cap.",
+   "words": "At illustrative vault fee rates of 10% and 15%, annual funding would be $0.56M and $0.84M, equivalent to 2.45% and 3.68% of the indicative market cap.",
    "status": "backed",
    "pieces": [
     4,
@@ -136,55 +138,69 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Multiplying $28M by each illustrative fee and then by 20% reproduces both amounts and ratios."
+   "note": "$28M × 20% × 10% or 15% gives $560,000 or $840,000. Dividing by $22,832,729.28 gives 2.4526% and 3.6789%."
   },
   {
-   "words": "The November 10 supply of 27,182,818.28 tokens multiplied by 2.718% gives approximately 738,829 tokens for one optional annual mint.",
+   "words": "The November 10 supply of 27,182,818.28 EUL implied approximately 738,829 EUL for one optional annual mint.",
    "status": "backed",
    "pieces": [
     6,
     59
    ],
-   "presented_as_fact": false,
+   "presented_as_fact": true,
    "matters": true,
-   "note": "The product is 738,829.0008504 EUL. The dated fact sheet describes discretionary minting."
+   "note": "27,182,818.28 × 0.02718 = 738,829.0008504. The fact sheet describes an optional mint callable at most once per 365 days."
   },
   {
-   "words": "The May fee-zero proposal establishes a reversal of prior policy. December 22 reporting still described fees as paused.",
+   "words": "The May fee-zero proposal reversed the earlier fee policy, and December 22 reporting still described protocol fees as paused.",
    "status": "backed",
    "pieces": [
+    6,
     40,
     42
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The May page documents the reduction from 50% to zero and auction suspension. December 22 coverage reports fee capture at zero."
+   "note": "The May material records a reduction from 50% to zero and a buyback pause. December 22 coverage still reports zero protocol fee capture."
   },
   {
-   "words": "The forum says execution occurred at 02:30 UTC. The explorer page carries an 18:39 UTC heading.",
+   "words": "The forum reports execution at 02:30 UTC on December 25, while the explorer page carries an 18:39 UTC heading.",
    "status": "backed",
    "pieces": [
     4,
-    12
+    12,
+    47
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both displayed times match the report. The explorer heading does not establish the raw block timestamp."
+   "note": "Both times appear as described. The explorer heading does not explicitly identify a raw block timestamp."
   },
   {
-   "words": "The move began before the forum's 18:40:22 UTC publication on Dec 25. Binance rose 2.45% in 18:30–18:40.",
+   "words": "The price move began before the forum's December 25 publication at 18:40:22 UTC. Binance rose 2.45% during 18:30–18:40.",
    "status": "backed",
    "pieces": [
     1,
+    9,
     48
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The price rose from 0.92251467 to 0.94514667 before publication, a return of 2.4533%."
+   "note": "The publication timestamp is exact. The ten completed pre-publication bars show 0.94514667 / 0.92251467 − 1 = 2.4533%."
   },
   {
-   "words": "In the first complete post-publication minutes, 18:41–18:50, price stayed at 0.950176 USDT despite net aggressive buying on Binance, Coinbase and Kraken.",
-   "status": "not_found",
+   "words": "Across Binance, Coinbase and Kraken, 18:30–18:40 buys were 58,786.53 EUL, sells were 18,564.17 EUL and net buying was 40,222.37 EUL.",
+   "status": "backed",
+   "pieces": [
+    48,
+    59
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Each venue has ten complete bars. Unrounded totals give 58,786.53349734 − 18,564.16847283 = 40,222.36502451 EUL."
+  },
+  {
+   "words": "During 18:41–18:50, price was flat at 0.950176 USDT while the three spot venues recorded 33,754.17 EUL bought, 11,656.26 sold and 22,097.91 net bought.",
+   "status": "backed",
    "pieces": [
     48,
     67,
@@ -192,22 +208,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Positive net buying and identical opening and closing prices are supported. Individual minute prices are shown only through 18:45. The nine-minute aggregate lacks highs, lows and intermediate prices, so continuous flatness is unproven."
+   "note": "Nine complete bars per venue have identical opening and closing prices. Summed buys are 33,754.16923940 and sells are 11,656.25653994, giving 22,097.91269946 EUL net. The output does not establish every intraminute price."
   },
   {
-   "words": "Three-venue spot buys, sells and net flow were 58,786.53, 18,564.17 and +40,222.37 EUL before publication and 33,754.17, 11,656.26 and +22,097.91 EUL afterward.",
-   "status": "backed",
-   "pieces": [
-    48,
-    59,
-    69
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Summing the full-precision venue quantities reproduces both rows. All three venues report ten complete bars before publication and nine afterward. The latter query's time filter is truncated."
-  },
-  {
-   "words": "Binance and Bybit synchronized perpetual open interest rose from 3,112,868 to 3,143,739 EUL between 17:50 and 18:49:54 UTC, up 0.99% in tokens and 6.02% in dollars, mostly reflecting price. Funding was 0.01% per eight hours on both venues, within normal ranges.",
+   "words": "Binance and Bybit synchronized perpetual open interest rose from 3,112,868 to 3,143,739 EUL between 17:50 and 18:49:54 UTC, up 0.99% in tokens and 6.02% in dollars, mostly from price. Both funding estimates were 0.01% per eight hours within normal ranges, and aggregate spot depth within 1% was $1.08M on each side.",
    "status": "backed",
    "pieces": [
     67,
@@ -215,10 +219,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Native open interest rose 0.9917% and dollar open interest rose 6.0161%. The decomposition attributes most of the dollar increase to price. Both eight-hour rates were 0.0001 and marked WITHIN."
+   "note": "Native open interest increased 0.9917% and dollar open interest increased 6.0161%. The decomposition attributes approximately $140,178 of the $169,510 increase to price. Both funding readings are 0.0001 and liquidity is reported as normal."
   },
   {
-   "words": "DefiLlama's fees, protocol-revenue and holder-revenue endpoints each returned $125,000 over 24 hours and $3.75M over 30 days, with empty historical charts. Annualizing the daily amount gives $45.625M.",
+   "words": "DefiLlama's fee, protocol-revenue and holder-revenue endpoints each returned $125,000 over 24 hours and $3.75M over 30 days with empty historical charts. Annualizing the daily figure gives $45.625M.",
    "status": "backed",
    "pieces": [
     31,
@@ -227,8 +231,9 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "All three responses contain identical totals and empty chart arrays. $125,000 multiplied by 365 equals $45,625,000."
+   "note": "All three responses contain identical totals and empty chart arrays. $125,000 × 365 = $45,625,000."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "5c48ebada7622bae"
 }

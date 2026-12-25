@@ -1,0 +1,24 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Reduce leveraged ENA exposure; avoid chasing ONDO.",
+   "without_it": "Reduce leveraged ENA exposure; avoid chasing ONDO.",
+   "decides": false,
+   "why": "The release identifies the issuer as the freeze target. The report clarifies the distinction without explicitly retracting the card. The ENA regulatory risk and ONDO product carve-out remain unchanged."
+  },
+  {
+   "id": "C2",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Reduce leveraged ENA exposure; avoid chasing ONDO.",
+   "without_it": "Reduce leveraged ENA exposure; avoid chasing ONDO.",
+   "decides": false,
+   "why": "The card attributes an unverified token-level freeze to the SEC, violating rule 14. The later report identifies the issuer and leaves operational consequences unresolved. The trading recommendation rests on the broader legal theory."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "45c308d465e1831c"
+}

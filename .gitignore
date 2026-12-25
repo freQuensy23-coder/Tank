@@ -33,3 +33,4 @@ benchmark/runs/main_gpt61sol/summary_raw.json
 benchmark/runs/real_*/
 benchmark/runs/names_*/
 benchmark/runs/full_v1_gpt61sol/
+benchmark/runs/*/quality/against-*/

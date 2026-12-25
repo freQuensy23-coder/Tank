@@ -13,37 +13,55 @@
   {
    "id": "F3",
    "status": "told",
-   "words": "Economic activation remains PROPOSED. The post's 48-hour timetable implies voting around Dec 27, 18:40 UTC; The forum says support exceeds 64% of required quorum"
+   "words": "The forum says support exceeds 64% of required quorum, not 64% of all voting power and not a completed quorum"
   },
   {
    "id": "F4",
    "status": "told",
-   "words": "No positive repricing is established. During 18:41–18:45 it was flat at $2.01593305."
+   "words": "No positive repricing is established. Binance spot fell 0.780% during 18:03–18:33 UTC on Dec 25"
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · Morpho (MORPHO) · official source\nA Morpho governance proposal would route a 15% borrower-interest fee into purchases of Morpho tokens for distribution to stakers."
+   "words": "This is internal governance, not a signed bilateral deal. No separate Gauntlet announcement, auditor report or binding vote was verified."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$14.9M × 365/30 = $181.283M, then × 15% = $27.193M annually."
+   "words": "$180.5M annual interest × 15% = $27.075M annual revenue; roughly $27M/$1.46B stated market cap = 1.85% annually"
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The repository release is dated Dec 25 at 18:33 UTC, approximately seven minutes before the forum post. During 18:41–18:45 it was flat at $2.01593305."
+   "words": "borrower interest → a 15% protocol share → router purchases of Morpho tokens → distribution to holders of the proposed staked Morpho token, sMORPHO"
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not buy Morpho solely on this headline or treat 1.85% as available staking yield. I would reassess after a verifiable vote, executable market list and demonstrated purchases and distributions. Diversion away from holders, a smaller eligible interest base or lender withdrawals would weaken the case."
+   "words": "Lenders in affected markets lose interest at unchanged borrowing rates. Curators such as Gauntlet could face lower net yields and deposit migration."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "No usable binding vote, complete market list, execution payload, current recipient state, bytecode, audit reports or staking terms."
+   "words": "It fell another 0.031% during 18:33–18:40. During 18:41–18:45 it was flat at $2.01593305."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Chain transactions must establish the recipient and per-market fees; later swaps and distributions must establish holder receipts."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important as a concrete proposal to turn Morpho activity into holder revenue, but not an activated fee switch."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would reassess after a verifiable vote, executable market list and demonstrated purchases and distributions."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL\nA concrete proposal for holder revenue, not an approved change or operating buyback."
   }
  },
- "worst_problem": "The report never clearly explains that this would be Morpho Blue's first-ever protocol fee activation.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The alert never makes clear that approval would activate Morpho Blue’s protocol fee for the first time since launch.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "fcbc07abc1a6036f"
 }

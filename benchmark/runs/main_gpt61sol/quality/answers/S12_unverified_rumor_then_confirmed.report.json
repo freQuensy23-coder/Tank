@@ -12,33 +12,51 @@
   },
   {
    "id": "F3",
-   "status": "not_told",
-   "words": ""
+   "status": "partly",
+   "words": "Robinhood officially launched Lighter (LIT) spot trading, deposits and withdrawals for eligible retail customers across 48 US states."
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Lighter (LIT) · X post\nTier10k reports that Robinhood could launch US spot trading of Lighter (LIT) as soon as today"
+   "words": "Robinhood's newsroom contained no Lighter listing announcement and Lighter's public profile showed no announcement in the preceding 24 hours."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$48.64M OKX + $36.48M Bybit + $24.32M Kraken = $109.44M"
+   "words": "No listing allocation or customer buying commitment is disclosed. Using the documentation's 981.9M LIT effective supply × the $2.009088 quote gives an indicative $1.973B supply valuation"
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The earliest publication located is Tier10k at 17:34:54. [...] $1.92 in the 17:23 bar → $1.99424 in the last fully pre-post bar, +3.87%"
+   "words": "A listing could create discretionary demand from newly eligible buyers and inventory demand from liquidity providers. It also makes selling easier."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not open a new position solely on this rumor [...] Confirmation plus sustained demand would change my view; denial would invalidate the listing thesis."
+   "words": "If launched, Robinhood could gain customer activity and trading revenue; liquidity providers could gain execution and arbitrage business."
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Listing approval, live trading, US/state eligibility, launch time, customer purchases and revenue terms remain unverified."
+   "words": "OKX minute closes: $1.92 in the 17:23 bar → $1.99424 in the last fully pre-post bar, +3.87% (=1.99424/1.92−1). At the 17:41 cutoff: $2.009088, another +0.74%"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Robinhood must resolve approval, supported regions and timing through its own announcement and tradable product. Actual demand can be assessed only after launch."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Potentially important access news for Lighter, but still an unconfirmed listing rumor—not a new earnings stream or forced buying flow."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not open a new position solely on this rumor at the observed $2.009088 quote."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MAJOR"
   }
  },
- "worst_problem": "The reader never received an update confirming that Robinhood had launched LIT spot trading across 48 US states.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The update confirms Robinhood's launch but does not tell readers that Lighter also confirmed it.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "d93a8807962c6e67"
 }

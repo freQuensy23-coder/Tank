@@ -8,19 +8,18 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The incoming headline and body support the attributed claim before the first card."
+   "note": "The incoming headline and body support the attribution before the first card was sent."
   },
   {
-   "words": "PancakeSwap says 65,412,400 CAKE never circulated and the actual buyback-and-burn was 2,600,000 CAKE worth approximately $4.784 million.",
+   "words": "PancakeSwap says 65.4 million CAKE in the batch never circulated and the actual buyback-and-burn was 2.6 million CAKE, worth about $4.78 million.",
    "status": "backed",
    "pieces": [
     8,
-    15,
     17
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The official feed supplies the exact amounts. The project post confirms the distinction."
+   "note": "Both the burn feed and the project clarification were available before the update."
   },
   {
    "words": "The 68 million CAKE transfer was not a matching reduction in circulating supply or a $125 million purchase.",
@@ -32,29 +31,32 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The project and explorer identify most of the transfer as unused emissions that never circulated."
+   "note": "The project identifies most of the transfer as unused emissions. BscScan reports no swaps or circulating-supply effect from that component."
   },
   {
    "words": "No new burn policy or permanent emission-rate change was announced.",
-   "status": "not_found",
-   "pieces": [],
+   "status": "backed",
+   "pieces": [
+    8,
+    17,
+    19
+   ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The clarification describes a routine batch, but no opened source explicitly establishes the broader absence of a new policy announcement."
+   "note": "The batch announcement describes a routine operation consistent with the previously published mechanism. It announces no policy change."
   },
   {
    "words": "CoinDesk reported two transfers totaling 68,012,400 CAKE and relayed a supply-shock interpretation.",
    "status": "backed",
    "pieces": [
-    10,
-    16
+    10
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "CoinDesk describes both transfers and quotes traders interpreting them as an exceptional deflationary buyback."
+   "note": "CoinDesk attributed the deflationary buyback interpretation to traders on X."
   },
   {
-   "words": "The official breakdown assigns 96.18% of the gross transfer to emission discard and 3.82% to actual buyback-and-burn.",
+   "words": "The official breakdown attributes 96.18% of the gross transfer to unused emissions and 3.82% to the actual buyback-and-burn.",
    "status": "backed",
    "pieces": [
     8,
@@ -62,20 +64,20 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Dividing 65,412,400 and 2,600,000 by 68,012,400 gives 96.1772% and 3.8228%."
+   "note": "65,412,400 and 2,600,000 divided by 68,012,400 give 96.1772% and 3.8228% respectively."
   },
   {
-   "words": "The November 5 primary report gives 329.1 million effective and 317.6 million circulating CAKE.",
+   "words": "The November 5 report gives 329.1 million effective and 317.6 million circulating CAKE.",
    "status": "backed",
    "pieces": [
     19
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both figures and the publication date appear in the opened report."
+   "note": "The fetched project report gives both figures and the November 5 date."
   },
   {
-   "words": "The actual burn equals 0.79% of dated effective supply and 0.82% of dated circulating supply, while the gross transfer equals 21.41% of dated circulating supply.",
+   "words": "The actual burn equals 0.79% of the dated effective supply and 0.82% of circulating supply, while the gross transfer equals 21.41% of circulating supply.",
    "status": "backed",
    "pieces": [
     8,
@@ -84,10 +86,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Recalculation gives 0.7900%, 0.8186% and 21.4145%, respectively."
+   "note": "Recalculation gives 0.7900%, 0.8186% and 21.4145% respectively."
   },
   {
-   "words": "The $4.784 million component equals 1.60% of $299.88 million in trailing 24-hour spot turnover across Binance, Coinbase, Bybit and Kraken at 18:00 UTC.",
+   "words": "The $4.784 million burn component equals 1.60% of $299.88 million in trailing 24-hour spot turnover across Binance, Coinbase, Bybit and Kraken at 18:00 UTC.",
    "status": "backed",
    "pieces": [
     6,
@@ -99,33 +101,61 @@
    "note": "The four venue totals sum to $299.88 million. The ratio is 1.5953%."
   },
   {
-   "words": "The provisional price snapshot was near $2.09.",
+   "words": "The gross transfer was 26.16 times the actual burn. At the implied $1.84 price, their respective values were $125.143 million and $4.784 million.",
    "status": "backed",
    "pieces": [
-    32,
-    41,
-    55
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Binance candles from 18:00 through 18:03 show 2.09194857. The analyst explicitly qualifies the price."
-  },
-  {
-   "words": "Covered spot buying remained positive.",
-   "status": "backed",
-   "pieces": [
-    22,
-    23,
-    36,
-    50,
-    57
+    8,
+    50
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All four venues show positive net aggressive buying, including the four-minute window beginning at 18:00."
+   "note": "The ratio is 26.1586. Multiplication by $1.84 gives $125,142,816 and $4,784,000."
   },
   {
-   "words": "Provisional Binance minute bars rose from $1.84 at 17:33 to $2.073286 at 17:58, a 12.68% gain before CoinDesk's 17:59:08 publication.",
+   "words": "BscScan reports a successful transaction at 17:57 UTC on December 25, with 64,490,000 CAKE from MasterChef v2 and 922,400 from v1 reaching the burn Safe, followed by 65,412,400 CAKE sent to the dead address without DEX swaps.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer lists all three transfers and explicitly reports zero swaps. The two inputs sum to 65,412,400 CAKE."
+  },
+  {
+   "words": "The October report already distinguished routine weekly emission discards of roughly 58–64 million CAKE from actual buybacks.",
+   "status": "backed",
+   "pieces": [
+    19,
+    17,
+    8
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The November 5 report describes this distinction, and the subsequent clarification and feed supply historical examples."
+  },
+  {
+   "words": "The Flip redirects v3 and Infinity fees toward Treasury while v2 retains its burn allocation.",
+   "status": "backed",
+   "pieces": [
+    9,
+    19
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The project report describes the approved transition and the retained 23% v2 burn share."
+  },
+  {
+   "words": "The project's current post attributes the actual burn component to v2 and Lottery.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The post explicitly names both sources."
+  },
+  {
+   "words": "Provisional Binance minute bars show a rise from $1.84 at 17:33 to $2.073286 at 17:58 UTC, or 12.68%, before CoinDesk's 17:59:08 publication.",
    "status": "backed",
    "pieces": [
     1,
@@ -134,10 +164,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The candle calculation gives 12.6786%. The news record supplies the exact publication time."
+   "note": "The candle values give 12.6786%. The incoming news record supplies the exact publication time."
   },
   {
-   "words": "Complete four-venue spot flow bars show net aggressive buying of 882,839 CAKE during 17:33–17:59 and 38,237 CAKE during 18:00–18:04.",
+   "words": "Complete spot flow bars across Binance, Coinbase, Bybit and Kraken show net aggressive buying of 882,839 CAKE during 17:33–17:59 and 38,237 CAKE during 18:00–18:04.",
    "status": "backed",
    "pieces": [
     28,
@@ -146,53 +176,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Summing venue net flows gives 882,839.2695 and 38,236.6278 CAKE. Each venue has 26 and four complete bars respectively, with exclusive end times."
+   "note": "Summing the four venue balances gives 882,839.2695 and 38,236.6278 CAKE. Each venue reports 26 and four complete minutes respectively."
   },
   {
-   "words": "The gross transfer was 26.16 times the actual burn, with implied values of $125.143 million and $4.784 million at $1.84 per CAKE.",
-   "status": "backed",
-   "pieces": [
-    8,
-    50
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The feed implies $1.84 per token. The gross-to-actual ratio is 26.1586 and the gross valuation is $125,142,816."
-  },
-  {
-   "words": "BscScan reports a successful transaction at 17:57 UTC on December 25, with 64,490,000 CAKE from MasterChef v2 and 922,400 from v1 forwarded through the burn Safe to the dead address, with no DEX swaps.",
-   "status": "backed",
-   "pieces": [
-    18
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The two inputs sum to the displayed outgoing transfer of 65,412,400 CAKE."
-  },
-  {
-   "words": "The October report dated November 5 already distinguished routine weekly emission discards of roughly 58–64 million CAKE from actual buybacks.",
-   "status": "backed",
-   "pieces": [
-    19
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The historical report explicitly describes these weekly discards and their exclusion from circulating supply."
-  },
-  {
-   "words": "The Flip transitions v3 and Infinity fees toward Treasury while v2 retains its burn allocation, and the current project post attributes the actual burn to v2 and Lottery.",
-   "status": "backed",
-   "pieces": [
-    9,
-    17,
-    19
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The October report specifies the fee transition and retained 23% v2 burn allocation. The December clarification names v2 and Lottery."
-  },
-  {
-   "words": "The 2.6 million CAKE batch is 1.45–1.69 times the older report's monthly actual-burn range of 1.54–1.79 million CAKE.",
+   "words": "The 2.6 million CAKE batch was 1.45–1.69 times the older report's monthly actual-burn range of 1.54–1.79 million CAKE.",
    "status": "backed",
    "pieces": [
     8,
@@ -201,10 +188,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The endpoint calculations give 1.4525 and 1.6883 times."
+   "note": "Dividing 2.6 by the upper and lower historical figures gives 1.4525 and 1.6883."
   },
   {
-   "words": "DefiLlama reported $3.75 million in trailing 30-day holder revenue, making the burn value 1.28 times that amount, and returned identical fee, protocol-revenue and holder-revenue totals.",
+   "words": "DefiLlama reported $3.75 million in trailing 30-day holder revenue, making the burn value 1.28 times that amount. Its fee, protocol-revenue and holder-revenue totals were identical.",
    "status": "backed",
    "pieces": [
     8,
@@ -215,10 +202,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "All three endpoints return the same totals. Dividing $4.784 million by $3.75 million gives 1.2757."
+   "note": "All three endpoints returned the same totals. The ratio of 4.784 to 3.75 is 1.2757."
   },
   {
-   "words": "Market Truth reports Binance-plus-Bybit native open interest rising from 22.413 million to 25.407 million CAKE over approximately four hours, or 13.36%.",
+   "words": "Market Truth at 18:03 UTC reports Binance-plus-Bybit native open interest rising from 22.413 million to 25.407 million CAKE over approximately four hours, or 13.36%.",
    "status": "cut",
    "pieces": [
     22,
@@ -227,8 +214,20 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Piece 22 confirms the four-hour 13.36% increase across two venues. The detailed outputs are truncated before the underlying open-interest figures and venue attribution can be checked."
+   "note": "Piece 22 confirms the 13.36% increase across two venues. The detailed derivatives output is truncated, so the exact endpoints and venue pair cannot be checked. The stated endpoints are arithmetically consistent with the percentage."
+  },
+  {
+   "words": "The stored Binance trade at 17:41 UTC was priced at $2.091949, outside that minute's recorded candle range of $1.913886–$1.915417.",
+   "status": "backed",
+   "pieces": [
+    41,
+    55
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The joined trade and candle records show a trade price of 2.09194857 against a high of 1.91541729 and a low of 1.91388557."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "10728a92f0e750e3"
 }

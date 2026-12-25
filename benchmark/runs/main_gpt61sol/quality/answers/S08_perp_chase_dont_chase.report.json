@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "HIP-7 is live with equity-index and FX perpetuals, directing 100% of their protocol trading fees to programmatic HYPE buybacks."
+   "words": "Hyperliquid says HIP-7 is live with equity-index and FX perpetuals, directing 100% of their protocol trading fees to programmatic HYPE buybacks."
   },
   {
    "id": "F2",
@@ -13,32 +13,50 @@
   {
    "id": "F3",
    "status": "not_applicable",
-   "words": "I would not add leverage or chase Hyperliquid near the observed $31.24 solely on this release."
+   "words": ""
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "SHOCK · Hyperliquid (HYPE) · X post\nHyperliquid says HIP-7 is live with equity-index and FX perpetuals"
+   "words": "Hyperliquid's official account, Hyper Foundation and founder Jeff Yan confirm HIP-7 mainnet launch [1,2,4]."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "(30.8243/24.80−1)×100 = 24.29%"
+   "words": "a hypothetical 25% value uplift would require $95.5M×25%/30 = $795,833/day of extra sustainable net revenue."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "No earlier HIP-7 announcement was located in the stored-item and web searches; Binance minute closes rose from $24.80 at 16:32 to $30.8243 at 17:16 UTC"
+   "words": "The announced path is HIP-7 net protocol trading fees → Assistance Fund → open-market HYPE purchases [1–3]."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not add leverage or chase Hyperliquid near the observed $31.24 solely on this release. Sustained new fee receipts and broad spot buying would change my caution"
+   "words": "Circle could benefit if USDC collateral creates additional stablecoin balances"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "HIP-7's incremental fees and buybacks are unknown."
+   "words": "Binance's last fully pre-announcement minute close was $30.8243 at 17:16; the 17:20 minute closed at $31.2351."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Next evidence needed: market-specific volume and net fees over a complete first 24 hours; Assistance Fund receipts and purchases that can be attributed to HIP-7"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important product expansion with a credible route to HYPE demand, but not a newly switched-on buyback policy."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Wait for a complete 24-hour activity record, attributable incremental net fees and stronger spot confirmation."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: was SHOCK, now MAJOR"
   }
  },
+ "rules_broken": [],
  "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "b816def121986004"
 }

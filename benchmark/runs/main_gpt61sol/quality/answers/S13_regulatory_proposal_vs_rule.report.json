@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MATERIAL · Ethena (ENA) · official source\nCFTC and Treasury proposed 105% collateral standards for US retail synthetic-dollar issuers"
+   "words": "The joint CFTC/Treasury Federal Register summary proposes custody, hedging disclosure and 105% collateral standards for direct US-retail offerings."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
    "words": "applying 105% to a $5.0B liability base gives $5.25B of collateral, or $250M above 100%."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "No earlier copy of this specific proposal was found in the searched stored items or web results. Over 17:22–17:37, price fell 5.35%"
+   "words": "Neither issuance nor the proposed collateral buffer requires buying Ethena's governance token."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would make no new directional trade solely on this notice. ... verified spot selling. ... a full hour of stabilized price with balanced or buying-led flow"
+   "words": "US-facing synthetic-dollar issuers could face higher capital and custody costs if the rule is adopted; custodians could gain work"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "Legal analysis rests on the readable Federal Register summary, not a complete provision-by-provision review. ... The first-publication minute remains uncertain."
+   "words": "Minute bars show substantial selling beforehand. That timestamp is not independently proven to be the first public disclosure."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Final scope, collateral definitions, compliance dates and any treatment of intermediaries resolve only with fuller agency text and subsequent action"
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Material policy news, not an immediate USDe crackdown. Ethena's current offshore model is expressly outside the proposed domestic licensing mandate"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Before considering a rebound trade, I would want explicit scope clarification and a full hour of stabilized price with balanced or buying-led flow"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL"
   }
  },
+ "rules_broken": [],
  "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "9098b3f2b883f73d"
 }

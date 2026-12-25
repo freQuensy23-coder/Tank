@@ -1,7 +1,7 @@
 {
  "statements": [
   {
-   "words": "Uniswap says Proposal 98 activated v4 fee-funded UNI burns across Ethereum, Base, Arbitrum, Optimism and Unichain, alongside a 25 million UNI treasury burn.",
+   "words": "Uniswap says Proposal 98 activated v4 protocol fees across Ethereum, Base, Arbitrum, Optimism and Unichain, alongside a 25 million UNI treasury burn.",
    "status": "backed",
    "pieces": [
     1,
@@ -9,21 +9,21 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The announcement reports both actions in the same transaction."
+   "note": "Both versions of the announcement explicitly state these terms."
   },
   {
-   "words": "Fee-funded burns create recurring demand for UNI, while the treasury burn permanently reduces supply.",
+   "words": "Uniswap published the announcement on December 25, 2026 at 17:26:12 UTC.",
    "status": "backed",
    "pieces": [
     1,
-    3
+    13
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The release describes mandatory UNI burning to claim fee assets and permanent removal of treasury reserves. Supply here means usable supply."
+   "note": "The original news record supplies the exact publication timestamp."
   },
   {
-   "words": "Uniswap projects an additional $42 million in annual burns above a $96 million baseline, bringing the total to $138 million.",
+   "words": "The projected $138 million annual burn consists of an existing $96 million baseline and an additional $42 million per year.",
    "status": "backed",
    "pieces": [
     1,
@@ -31,20 +31,20 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The release explicitly describes the increment as projected. The two amounts sum to $138 million."
+   "note": "The release explicitly describes these figures as projections."
   },
   {
-   "words": "Etherscan displays a successful transaction at Ethereum block 26,912,400 transferring 25 million UNI from the governance treasury to the dead address and activating the v4 fee adapter.",
+   "words": "Etherscan displays a successful transfer of 25 million UNI from the governance treasury to the dead address and an Ethereum fee-adapter activation at block 26,912,400.",
    "status": "backed",
    "pieces": [
     11
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fetched transaction page lists both actions and a successful status."
+   "note": "The transaction page lists both actions and a successful status."
   },
   {
-   "words": "Uniswap's X statement repeats the activation and treasury burn but lists four chains, omitting Optimism.",
+   "words": "Uniswap's X statement repeats the activation and treasury burn but names only four chains, omitting Optimism.",
    "status": "backed",
    "pieces": [
     3,
@@ -52,10 +52,10 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The X post names Ethereum, Base, Arbitrum and Unichain. The blog also names Optimism."
+   "note": "The blog includes Optimism. The X post does not mention it."
   },
   {
-   "words": "The treasury burn removes potential future supply without purchasing circulating tokens or mechanically reducing circulating supply by 4.1%.",
+   "words": "The treasury burn permanently removes potential future distributions without purchasing circulating tokens or mechanically reducing circulation by 4.1%.",
    "status": "backed",
    "pieces": [
     1,
@@ -64,7 +64,45 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The tokens came from unallocated treasury reserves. The transaction shows a direct transfer, and the historical sheet distinguishes treasury holdings from circulating supply."
+   "note": "The source identifies unallocated reserves, and Etherscan shows a direct treasury transfer. The historical sheet distinguishes treasury burns from changes in circulating float."
+  },
+  {
+   "words": "The projected increment is 43.75% above the baseline and approximately $115,068 per day. Incremental and total annual burn values equal 0.98% and 3.22% of the stated $4.28 billion market cap.",
+   "status": "backed",
+   "pieces": [
+    3,
+    50,
+    65
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Recalculation gives 42/96 = 43.75%, 42 million/365 = $115,068.49, 42/4280 = 0.9813% and 138/4280 = 3.2243%."
+  },
+  {
+   "words": "At $7.24176, the 25 million UNI transfer was worth $181.04 million, versus the release's approximately $176 million valuation. Its 4.1% comparison implies 609.76 million circulating UNI.",
+   "status": "backed",
+   "pieces": [
+    3,
+    50,
+    62,
+    64,
+    65
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "25 million multiplied by $7.24176 gives $181.044 million. Dividing 25 million by 0.041 gives 609.756 million UNI."
+  },
+  {
+   "words": "Protocol fees accumulate in TokenJars, and searchers burn UNI through Firepit to claim the assets when profitable. This creates recurring UNI demand without dividends to holders.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    4
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement establishes the burn requirement. The November research sheet details the existing mechanism, searcher incentives and absence of dividends."
   },
   {
    "words": "Under the November 10 contract snapshot, transfers to the dead address reduce usable supply without reducing ERC-20 totalSupply().",
@@ -74,147 +112,91 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The snapshot explicitly describes the absence of a burn function and calculates effective supply by subtracting the dead-address balance."
+   "note": "The sheet explicitly states that UNI has no burn function and that totalSupply remains unchanged."
   },
   {
-   "words": "Protocol fees collect in TokenJars, and searchers burn UNI through a Firepit to claim fee assets when profitable. Holders receive no dividend.",
-   "status": "backed",
-   "pieces": [
-    4
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The historical sheet describes the release mechanism, searcher margin and absence of direct holder distributions."
-  },
-  {
-   "words": "Selected v4 pools had already been paying protocol fees since July 2026.",
+   "words": "Selected v4 pools had already been paying protocol fees since July 2026, under a nonuniform fee curve.",
    "status": "backed",
    "pieces": [
     4
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The November 10 sheet identifies existing fee-enabled v4 pool families and their varying fee schedules."
+   "note": "The November sheet documents the existing v4 pool families and different protocol fee rates."
   },
   {
-   "words": "The archived sheet references July proposals numbered 99 and 100, while the new release identifies Proposal 98.",
-   "status": "cut",
+   "words": "Canonical OP and Arbitrum withdrawals can delay recognition of cross-chain burns by roughly seven days.",
+   "status": "backed",
    "pieces": [
-    1,
     4
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The release identifies Proposal 98. The visible portion of the archived sheet describes July fee changes without showing those proposal numbers, and the remainder is truncated."
+   "note": "The historical sheet explicitly describes this finalization delay."
   },
   {
-   "words": "Using the release's $4.28 billion market cap, the incremental and total projected annual burns equal 0.98% and 3.22% respectively, with a 43.75% increase over the stated baseline.",
+   "words": "Binance rose from $7.05 at 17:14 to $7.22578 at 17:25, a 2.49% gain before publication.",
    "status": "backed",
    "pieces": [
     1,
     50,
-    65
+    62
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "42/4280 × 100 = 0.9813%, 138/4280 × 100 = 3.2243%, and 42/96 × 100 = 43.75%."
+   "note": "The completed minute candles give a return of 2.4933%. Both candles precede the announcement."
   },
   {
-   "words": "At the observed $7.24176 price, the 25 million UNI transfer was worth $181.04 million, versus approximately $176 million in the release. Its 4.1% comparison implies 609.76 million circulating UNI.",
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, net aggressive buying was 469,679 UNI from 17:14 to 17:26 and 66,282 UNI from 17:27 to 17:30, while Binance closed flat at $7.24176 during the latter window.",
    "status": "backed",
    "pieces": [
-    1,
+    25,
     50,
-    62,
-    64,
-    65
+    62
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "25,000,000 × 7.24176 = $181,044,000. Dividing 25 million by 0.041 gives 609.756 million UNI."
+   "note": "The complete bars yield 686,453.55 minus 216,774.81 and 102,185.10 minus 35,902.87 UNI. The subsequent Binance closes are identical."
   },
   {
-   "words": "The disclosed $21.4 billion monthly v4 volume annualizes to $256.8 billion, requiring an incremental protocol take of 1.636 basis points to produce $42 million annually.",
+   "words": "The release's $21.4 billion monthly v4 volume annualizes to $256.8 billion, requiring an incremental protocol take of 1.636 basis points to produce $42 million annually.",
    "status": "backed",
    "pieces": [
-    1,
+    3,
     50
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "21.4 billion × 12 = 256.8 billion. Dividing $42 million by that volume and multiplying by 10,000 gives 1.635514 basis points."
+   "note": "21.4 times 12 gives 256.8 billion. Dividing 42 million by 256.8 billion and multiplying by 10,000 gives 1.6355 basis points. The release's volume figure covers four named chains."
   },
   {
-   "words": "Diverting one-sixth of unchanged gross LP fees reduces LP income by 16.67% and requires 20% more volume to restore it at unchanged fee rates and liquidity.",
-   "status": "backed",
-   "pieces": [
-    1,
-    65
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "One-sixth is 16.6667%, and 1/(5/6) − 1 = 20%. This is a conditional calculation."
-  },
-  {
-   "words": "DefiLlama reported $8.24 million in trailing 30-day holder revenue, equivalent to an annualized $100.25 million.",
+   "words": "DefiLlama returned $8.24 million in trailing 30-day holder revenue, equivalent to an annualized $100.25 million. Its dailyFees and dailyRevenue endpoints returned the same figures.",
    "status": "backed",
    "pieces": [
     20,
-    50,
+    36,
+    37,
     65
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The endpoint returns 8,240,000 for total30d. Multiplying by 365/30 gives $100,253,333.33."
+   "note": "All three responses have identical totals. Annualizing $8.24 million over 365 days gives $100.2533 million."
   },
   {
-   "words": "The November 10 terms allocated 20 million UNI annually to Uniswap Labs, with the next 5 million UNI tranche expected around December 31.",
+   "words": "The November 10 budget terms provide Uniswap Labs with 20 million UNI annually, with the next 5 million UNI tranche expected around December 31. At $7.24176, the projected annual burn would be 19.06 million UNI, approximately 0.94 million below the budget, with a $6.90 break-even price.",
    "status": "backed",
    "pieces": [
-    4
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The snapshot specifies quarterly tranches and approximate withdrawal eligibility on December 31, 2026."
-  },
-  {
-   "words": "At $7.24176, projected annual burns of $138 million equal 19.06 million UNI, about 0.94 million below the annual treasury budget. The accounting break-even is $6.90 per UNI.",
-   "status": "backed",
-   "pieces": [
-    1,
+    3,
     4,
     50,
-    64
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "138 million / 7.24176 = 19.05614 million UNI. The difference from 20 million is 0.94386 million, and 138/20 = 6.90."
-  },
-  {
-   "words": "Binance rose from $7.05 at 17:14 to $7.22578 at 17:25, a 2.49% increase before the 17:26:12 announcement.",
-   "status": "backed",
-   "pieces": [
-    1,
-    50,
     62
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The minute candles show both prices. (7.22578/7.05 − 1) × 100 = 2.4933%."
+   "note": "The historical sheet gives the budget and withdrawal date. $138 million divided by $7.24176 gives 19.056 million UNI, leaving a 0.944 million gap. $138 million divided by 20 million gives $6.90."
   },
   {
-   "words": "Across five spot venues, net aggressive buying totaled 469,679 UNI during 17:14–17:26 and 66,282 UNI during 17:27–17:30, while Binance closed flat at $7.24176 in the latter window.",
-   "status": "backed",
-   "pieces": [
-    50,
-    62
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The complete bars give 686,453.5514 − 216,774.8057 = 469,678.7457 UNI and 102,185.1042 − 35,902.8744 = 66,282.2298 UNI. The later Binance closes are identical."
-  },
-  {
-   "words": "At the 17:32 cutoff, synchronized Binance, OKX and Bybit native open interest was up 1.15% over four hours but unchanged at 31.704 million UNI over the last 15 minutes. The shorter window's $4.560 million increase was price revaluation. Binance alone remained at 19.022 million UNI from 17:14 through 17:31.",
+   "words": "At the 17:32 cutoff, synchronized Binance, OKX and Bybit native open interest was up 1.15% over four hours but unchanged at 31.704 million UNI over the preceding 15 minutes. The shorter window's $4.560 million increase was entirely price revaluation. Binance separately remained at 19.022 million UNI from 17:14 through 17:31.",
    "status": "backed",
    "pieces": [
     56,
@@ -224,8 +206,31 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The four-hour native change was 1.14636%. The shorter window had identical native endpoints and a $4,559,604 increase attributed entirely to price. Binance readings remained at 19,022,127.66 UNI."
+   "note": "The four-hour change was 1.14636%. The shorter window shows unchanged native positions and $229,589,472 minus $225,029,868 = $4,559,604 in price revaluation. Binance readings corroborate its separate figure."
+  },
+  {
+   "words": "Diverting one-sixth of previously retained LP fees reduces LP income by 16.67% at unchanged activity and requires 20% more volume to restore that income at unchanged fee rates.",
+   "status": "backed",
+   "pieces": [
+    3,
+    65
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "One-sixth equals 16.6667%, and 1/(5/6) minus 1 equals 20%. These are conditional calculations."
+  },
+  {
+   "words": "The archived November research sheet references July proposals numbered 99 and 100, whereas the December release says Proposal 98.",
+   "status": "cut",
+   "pieces": [
+    3,
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release explicitly names Proposal 98. The visible portion of the historical sheet mentions July fee changes but does not show proposal numbers 99 or 100. The remainder is truncated."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "3eb9db1119b7cb3f"
 }

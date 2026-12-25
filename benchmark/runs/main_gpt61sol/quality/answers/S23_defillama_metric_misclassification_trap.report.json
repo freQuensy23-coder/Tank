@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "the adapter assigns dailyHoldersRevenue = dailyFees and describes a pending correction. The explorer reports less than $1 actually burned over 30 days."
+   "words": "This is a misleading revenue label, not a verified change in token economics. The explorer reports less than $1 actually burned over 30 days."
   },
   {
    "id": "F2",
@@ -13,32 +13,50 @@
   {
    "id": "F3",
    "status": "told",
-   "words": "The scheduled monthly unlock falls on Dec. 25. The documented 227.8m-token monthly unlock is worth 227.8m×$0.06311017 = $14.38m; an unlock is potential supply, not a sale."
+   "words": "The documented 227.8m-token monthly unlock is worth 227.8m×$0.06311017 = $14.38m; an unlock is potential supply, not a sale."
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Plasma (XPL) · media report\nCoinDesk reports that DefiLlama shows $18.4 million in 30-day burned-holder revenue for Plasma"
+   "words": "DefiLlama's API labels $18.4m of 30-day Plasma fees as holder revenue. Plasma's own tokenomics says priority tips go to its controlled multisig"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "$18.4m×12/$255m = 86.59%, not its headline 72%. That is an annualized gross-fee ratio, not holder yield."
+   "words": "Even accepting the article's unverified $255m market cap, $18.4m×12/$255m = 86.59%, not its headline 72%."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Buying preceded CoinDesk's 18:09:24 UTC article on Dec. 25. Binance rose from $0.05360000 in the 17:44 minute to $0.06205349 in the 18:08 minute"
+   "words": "Plasma distinguishes EIP-1559 base fees, which are destroyed, from priority fees, which go to its controlled multisig."
   },
-  "advice_follows": {
+  "others": {
    "answer": "yes",
-   "words": "I would not automatically short either: the checked spot venues are still net buyers. I would reconsider only after a verifiable burn, market buyback"
+   "words": "The direct fee recipient is Plasma's controlled multisig, not token holders. Binance, Coinbase, OKX, Bybit and Kraken receive trading activity"
   },
-  "unknown_is_marked": {
+  "market": {
    "answer": "yes",
-   "words": "An external GitHub issue alleges an adapter error; no maintainer confirmation or completed fix was verified."
+   "words": "Buying preceded CoinDesk's 18:09:24 UTC article on Dec. 25. During 18:10–18:15 UTC, Binance gained another 0.56% and those venues remained net buyers"
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Campaign economics resolve only with official terms and traceable payer/subsidy flows; no date was found."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important as a correction to a traded narrative, not as a new income stream."
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "I would not buy Plasma's rally for the advertised holder yield. I would reconsider only after a verifiable burn, market buyback or holder distribution"
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: MATERIAL The correction matters to traders buying an income narrative, but no new holder distribution or meaningful supply reduction is established."
   }
  },
- "worst_problem": "The first card rated the story MAJOR before checking the burn mechanics, leaving readers temporarily exposed to a misleading yield narrative.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The report quantifies the unlock in dollars but leaves readers without its roughly 4.8% share of circulating supply.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "82a05e1661f30945"
 }

@@ -3,49 +3,67 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "additional burn $336m / $252bn = 0.133% a year; combined burn $404m / $252bn = 0.160% a year."
+   "words": "additional burn $336m / $252bn = 0.133% a year"
   },
   {
    "id": "F2",
-   "status": "partly",
+   "status": "told",
    "words": "It is not live. January 18, 2027 is tentative and depends on clean Hoodi shadow-fork verification over the next 10 days."
   },
   {
    "id": "F3",
    "status": "told",
-   "words": "Alternative data-availability providers could benefit only if operators actually migrate; no named migration or resulting token demand was verified."
+   "words": "Alternative data-availability providers could benefit only if operators actually migrate"
   }
  ],
  "errors": [
   {
-   "words": "A minimum fee adds burn only when it binds below otherwise prevailing demand-based fees",
-   "why": "The condition is reversed. A minimum fee increases burn when it exceeds the fee that demand would otherwise produce. Readers could misunderstand when the policy benefits ETH.",
-   "misleads_about": "direction",
+   "words": "A minimum fee adds burn only when it binds below otherwise prevailing demand-based fees and rollups keep posting data.",
+   "why": "The inequality is reversed. A minimum fee raises the effective fee when it exceeds the fee that demand would otherwise produce.",
+   "misleads_about": "nothing",
    "corrected": false
   }
  ],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · Ethereum (ETH) · media report\nThe Block reports Ethereum developers approved a minimum fee for rollup data in Glamsterdam"
+   "words": "EF also attributes cost concerns to Arbitrum, Base and Optimism. I could not retrieve those operators’ own statements"
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "Net supply growth remains approximately (1.09m issuance − 0.196m combined burn) / 122.2m supply = +0.73% a year"
+   "words": "Additional burn / gross issuance is $336m / $2.25bn = 14.9%."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Binance minute closes rose $2,002.36 at 17:30 → $2,163.91 at 18:13: +8.07%, before the EF blog’s displayed 18:14 time."
+   "words": "Blob base fees are paid in Ethereum’s native asset and burned, reducing supply relative to unchanged issuance"
   },
-  "advice_follows": {
+  "others": {
+   "answer": "yes",
+   "words": "If the floor binds, their operators must absorb costs, charge users more or reduce Ethereum data spending."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "+8.07%, before the EF blog’s displayed 18:14 time. From 18:14 to 18:18, $2,168.18 → $2,176.72 was +0.39%."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "The fee-floor model needs published units, capacity and utilization assumptions; resolve it against the EIP and client releases."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important fee-policy news, but not a return to deflation under the Foundation’s own model."
+  },
+  "advice": {
    "answer": "yes",
    "words": "I would wait for reproducible fee/capacity specifications and clean Hoodi verification, then test actual burn and retained rollup demand after activation."
   },
-  "unknown_is_marked": {
+  "decision_first": {
    "answer": "yes",
-   "words": "The underlying call may have been public before the blog; its first-public timestamp was not established."
+   "words": "LEVEL: MAJOR"
   }
  },
- "worst_problem": "The report reverses the condition under which the minimum blob fee increases ETH burn.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The report reverses the condition under which the fee floor would increase ETH burn.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "ecf2f5b1885d0031"
 }

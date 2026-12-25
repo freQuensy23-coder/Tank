@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"net/url"
 	"os"
@@ -249,6 +250,41 @@ func TestTheBalanceOfTodayStaysClosed(t *testing.T) {
 		address, _ := url.Parse(text)
 		if got := asOf(address.Host, address, newsDay); got != want {
 			t.Errorf("%s: %v", text, got)
+		}
+	}
+}
+
+func TestAFileOnABranchIsTheFileOfTheDay(t *testing.T) {
+	pages := newLivePages(t.TempDir())
+	const old, later = "d40b4ef1fe482eb6f52b18a38e42360967670649", "5b1383210e22a16a5dae86c705dc45c0f2da2e1d"
+	entry := func(commit, at string) string {
+		return "<entry><id>tag:github.com,2008:Grit::Commit/" + commit + "</id><updated>" + at + "</updated></entry>"
+	}
+	for address, feed := range map[string]string{
+		"https://github.com/o/r/commits/master/fees/near.ts.atom": entry(later, "2026-12-14T10:14:21Z") + entry(old, "2026-06-06T09:48:59Z"),
+		"https://github.com/o/r/commits/HEAD/fees/near.ts.atom":   entry(later, "2026-12-14T10:14:21Z") + entry(old, "2026-06-06T09:48:59Z"),
+		"https://github.com/o/r/commits/master/new.ts.atom":       entry(later, "2026-12-14T10:14:21Z"),
+	} {
+		raw, _ := json.Marshal(livePage{Method: "GET", URL: address, Status: 200, Body: base64.StdEncoding.EncodeToString([]byte(feed))})
+		if err := os.WriteFile(filepath.Join(pages.dir, "web", keyOf("GET", address, "")+".json"), raw, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	server := &Server{live: pages}
+	for asked, want := range map[string]string{
+		"https://raw.githubusercontent.com/o/r/master/fees/near.ts":            "https://raw.githubusercontent.com/o/r/" + old + "/fees/near.ts",
+		"https://raw.githubusercontent.com/o/r/refs/heads/master/fees/near.ts": "https://raw.githubusercontent.com/o/r/" + old + "/fees/near.ts",
+		"https://github.com/o/r/blob/master/fees/near.ts":                      "https://github.com/o/r/blob/" + old + "/fees/near.ts",
+		"https://api.github.com/repos/o/r/contents/fees/near.ts?ref=master":    "https://api.github.com/repos/o/r/contents/fees/near.ts?ref=" + old,
+		"https://api.github.com/repos/o/r/contents/fees/near.ts":               "https://api.github.com/repos/o/r/contents/fees/near.ts?ref=" + old,
+		"https://raw.githubusercontent.com/o/r/" + old + "/fees/near.ts":       "https://raw.githubusercontent.com/o/r/" + old + "/fees/near.ts",
+		"https://github.com/o/r/releases/tag/2.14.0":                           "https://github.com/o/r/releases/tag/2.14.0",
+		"https://raw.githubusercontent.com/o/r/master/new.ts":                  "",
+	} {
+		address, _ := url.Parse(asked)
+		open := server.fileOfTheDay(address, newsDay)
+		if open != (want != "") || open && address.String() != want {
+			t.Errorf("%s: %s, open %v", asked, address, open)
 		}
 	}
 }

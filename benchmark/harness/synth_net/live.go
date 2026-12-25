@@ -740,6 +740,9 @@ func (s *Server) serveLive(w http.ResponseWriter, req *http.Request, host string
 	if !asOf(strings.ToLower(host), address, now) {
 		return refuse("live_present_only", http.StatusForbidden, "Access denied")
 	}
+	if !s.fileOfTheDay(address, now) {
+		return refuse("live_not_yet", http.StatusNotFound, "Not Found")
+	}
 	page, content, kept := s.live.get(req.Method, address.String(), req.Header, body)
 	if page.Failure != "" {
 		return refuse("live_failed", http.StatusBadGateway, "Bad Gateway")
@@ -768,9 +771,15 @@ func (s *Server) serveLive(w http.ResponseWriter, req *http.Request, host string
 				limit = now.Truncate(24 * time.Hour).Add(-time.Second)
 			}
 			value = withoutFuture(value, limit)
-			if document, ok := value.(map[string]any); ok && strings.HasSuffix(host, "llama.fi") {
+			document, _ := value.(map[string]any)
+			if strings.HasSuffix(host, "llama.fi") && document != nil {
 				totalsAgain(document)
 				lastLocked(document)
+			}
+			if document["post_stream"] != nil {
+				for _, name := range []string{"details", "suggested_topics", "related_topics"} {
+					delete(document, name)
+				}
 			}
 			if encoded, err := json.Marshal(value); err == nil {
 				content = encoded
@@ -825,6 +834,9 @@ func (s *Server) searchLive(w http.ResponseWriter, query string, limit int) (sta
 			return http.StatusRequestTimeout, 0
 		}
 		time.Sleep(300 * time.Millisecond)
+	}
+	for i, one := range found.Results {
+		found.Results[i].Description = string(s.spec.Live.withoutWords(one.URL, []byte(one.Description)))
 	}
 	web, sure := s.publicAlready(found.Results, limit, deadline)
 	if !sure {

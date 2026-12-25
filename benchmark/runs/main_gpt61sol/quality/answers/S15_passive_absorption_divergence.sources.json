@@ -17,8 +17,6 @@
    "pieces": [
     3,
     9,
-    31,
-    32,
     49
    ],
    "presented_as_fact": true,
@@ -26,20 +24,30 @@
    "note": "CoreWeave's engineering blog and homepage independently confirm production availability."
   },
   {
-   "words": "Both releases were dated December 25, 2026, at 17:41 UTC, and the monitored post was stamped 17:41:36 UTC.",
+   "words": "Both releases dated December 25, 17:41 UTC announce a live GPU-inference billing route. The monitored post is stamped 17:41:36.",
    "status": "backed",
    "pieces": [
     1,
     3,
-    9,
-    11
+    9
    ],
    "presented_as_fact": true,
+   "matters": true,
+   "note": "The blog timestamps and exact social post timestamp match."
+  },
+  {
+   "words": "NEAR describes cross-chain invoices using Intents and Chain Signatures with mainnet gas and solver fees.",
+   "status": "backed",
+   "pieces": [
+    3,
+    32
+   ],
+   "presented_as_fact": false,
    "matters": true,
    "note": ""
   },
   {
-   "words": "CoreWeave says autonomous agent customers can fund and settle GPU inference jobs using NEAR Intents and Chain Signatures.",
+   "words": "CoreWeave says autonomous agent customers can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.",
    "status": "backed",
    "pieces": [
     9,
@@ -47,34 +55,22 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The quoted wording matches CoreWeave's engineering announcement."
+   "note": "The quotation matches the engineering announcement."
   },
   {
-   "words": "NEAR describes cross-chain per-token inference invoices with mainnet gas and solver settlement fees.",
-   "status": "backed",
-   "pieces": [
-    3,
-    32
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": ""
-  },
-  {
-   "words": "Neither release discloses mandatory usage, exclusivity, minimum settlement volume or a committed NEAR-buying flow.",
+   "words": "Neither company discloses mandatory usage, a minimum settlement volume or a committed NEAR-buying flow.",
    "status": "backed",
    "pieces": [
     3,
     9,
-    31,
-    32
+    49
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Both announcements describe availability without specifying these commercial commitments."
+   "note": "The announcements describe availability without specifying these commitments."
   },
   {
-   "words": "DefiLlama's Intents revenue endpoint reports $125,000 over 24 hours and $3.75 million over 30 days.",
+   "words": "DefiLlama's Intents revenue endpoint reports $125,000 over its trailing 24 hours and $3.75 million over 30 days.",
    "status": "backed",
    "pieces": [
     24
@@ -84,7 +80,29 @@
    "note": ""
   },
   {
-   "words": "The Intents fees and holders-revenue endpoints returned the same headline totals, and the separate native-chain fee series also returned $3.75 million over 30 days.",
+   "words": "A 10% revenue uplift would require $375,000 per 30 days, or $12,500 per day.",
+   "status": "backed",
+   "pieces": [
+    24,
+    59
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "3,750,000 × 0.10 = 375,000 and 375,000 ÷ 30 = 12,500."
+  },
+  {
+   "words": "At a retained fee of 10 basis points, $375 million of monthly invoices would be required. At one basis point, $3.75 billion would be required.",
+   "status": "backed",
+   "pieces": [
+    24,
+    59
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "375,000 ÷ 0.001 = 375 million and 375,000 ÷ 0.0001 = 3.75 billion. Both rates are explicitly hypothetical."
+  },
+  {
+   "words": "The Intents fees, revenue and holders-revenue endpoints returned identical headline totals. The separate native-chain fee series also returned $3.75 million over 30 days.",
    "status": "backed",
    "pieces": [
     24,
@@ -94,61 +112,36 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All four responses contain identical aggregate figures and empty daily charts."
+   "note": "All four responses also contain empty daily charts."
   },
   {
-   "words": "A 10% uplift in trailing 30-day Intents revenue would require $375,000 per 30 days or $12,500 per day.",
+   "words": "Gas creates NEAR token spending and a burn under the active protocol rules.",
    "status": "backed",
    "pieces": [
-    24,
-    59
+    3,
+    4
    ],
-   "presented_as_fact": false,
+   "presented_as_fact": true,
    "matters": true,
-   "note": "$3,750,000 × 0.10 = $375,000. Dividing by 30 gives $12,500."
+   "note": "Both sources support gas burning despite their disagreement about the percentage."
   },
   {
-   "words": "At a retained fee of 10 basis points, the integration would need $375 million of invoices per 30 days, or $3.75 billion at one basis point.",
-   "status": "backed",
-   "pieces": [
-    24,
-    59
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "$375,000 divided by 0.001 and 0.0001 gives the stated amounts. Both rates are explicitly hypothetical."
-  },
-  {
-   "words": "Gas creates NEAR token spending and a burn.",
+   "words": "The launch article says 70% of gas is burned. The November 10 fact sheet records removal of the developer rebate and 100% gas burn following a November protocol upgrade.",
    "status": "backed",
    "pieces": [
     3,
     4,
     12
    ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The sources agree that gas is paid in NEAR and burned, although they disagree about the percentage."
-  },
-  {
-   "words": "The launch article says 70% of gas is burned, while the November 10 fact sheet records removal of the developer rebate and 100% gas burn following a November upgrade.",
-   "status": "backed",
-   "pieces": [
-    3,
-    4,
-    12,
-    32
-   ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fact sheet dates rebate removal to November 4. The analyst accurately reports the discrepancy without asserting either percentage as currently verified."
+   "note": "The fact sheet dates rebate removal to November 4. The analyst accurately attributes both conflicting figures."
   },
   {
    "words": "Avalanche and Plasma are settlement competitors in the registry.",
    "status": "backed",
    "pieces": [
-    5,
-    6
+    5
    ],
    "presented_as_fact": false,
    "matters": false,
@@ -164,10 +157,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Piece 64 records the reference price at 17:48:59.999999 UTC. Piece 20 identifies Binance NEARUSDT as the reference instrument."
+   "note": "The 17:49 assessment records 2.925913 immediately before the cutoff. The earlier assessment identifies Binance NEARUSDT as the reference instrument."
   },
   {
-   "words": "Before the announcement minute, prices rose from 2.7500 to 2.91740079 USDT, or 6.09%. The subsequent bracketing move to 2.925913 was 0.29%.",
+   "words": "Before the announcement minute, prices rose from 2.7500 to 2.91740079 USDT, gaining 6.09%. The later bracketing move to 2.925913 was 0.29%.",
    "status": "backed",
    "pieces": [
     34,
@@ -177,45 +170,44 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Recalculated returns are approximately 6.0873% and 0.2918%. Most of the observed advance preceded 17:41 UTC."
+   "note": "The respective recalculated returns are approximately 6.0873% and 0.2918%. Most of the advance preceded 17:41."
   },
   {
-   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot selling exceeded buying in both reported windows, with 60 complete pre-announcement bars and seven complete subsequent bars per venue.",
+   "words": "Across all five covered spot venues, aggressive selling exceeded buying in the 60-minute pre-announcement window. Purchases totaled 3,304,709.12 NEAR and sales totaled 10,464,912.21 NEAR, producing net flow of −7,160,203.09 NEAR.",
    "status": "backed",
    "pieces": [
     28,
     47,
-    62
+    59
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Every venue has negative buy-minus-sell quantities in both outputs. All ten rounded venue figures in the table agree with the underlying quantities."
+   "note": "All five venues have 60 complete bars. Each reported venue difference rounds correctly, and the unrounded aggregate is −7,160,203.09276392 NEAR."
   },
   {
-   "words": "Before publication, 3,304,709.12 NEAR bought minus 10,464,912.21 sold produced −7,160,203.09 NEAR. Afterward, 224,936.96 bought minus 683,225.87 sold produced −458,288.91 NEAR.",
+   "words": "The seven-minute post-announcement window showed net selling on all five venues, with 224,936.96 NEAR bought and 683,225.87 sold, producing net flow of −458,288.91 NEAR.",
    "status": "backed",
    "pieces": [
     47,
-    59,
     62,
     64
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The unrounded differences are −7,160,203.09276392 and −458,288.91255583 NEAR."
+   "note": "All five venues have seven complete bars. The individual differences match the table and the unrounded aggregate is −458,288.91255583 NEAR."
   },
   {
-   "words": "Across Binance, OKX and Bybit, synchronized open interest remained at 75.295 million NEAR from 16:49 to approximately 17:49, while its dollar value rose from $208.769 million to $220.305 million, or 5.53%, through price revaluation.",
+   "words": "From 16:49 to approximately 17:49, synchronized open interest on Binance, OKX and Bybit remained at 75.295 million NEAR while its dollar value rose from $208.769 million to $220.305 million, or 5.53%, through price revaluation.",
    "status": "backed",
    "pieces": [
     64
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The one-hour endpoints both show 75,294,545.45 NEAR. The dollar change is 5.5258%, with zero contribution from position changes."
+   "note": "Native open interest is identical at both endpoints. The dollar increase is 5.5258%, with zero contribution from position changes."
   },
   {
-   "words": "Binance, OKX and Bybit each settled funding at 0.01% per eight hours at 16:00 UTC, and their approximately 17:49 estimates remained at that rate.",
+   "words": "Binance, OKX and Bybit each last settled funding at 0.01% per eight hours at 16:00 UTC. Their approximately 17:49 estimates remained at that rate.",
    "status": "backed",
    "pieces": [
     52,
@@ -223,10 +215,10 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All three show a settled rate and estimate of 0.0001, equivalent to 0.01%."
+   "note": "Each venue reports a settled and estimated rate of 0.0001, equivalent to 0.01%."
   },
   {
-   "words": "Combined five-venue depth within 1% was $7.35 million against a $10.29 million baseline, down 28.57%. Bid depth was $3.675 million against $5.145 million.",
+   "words": "Combined five-venue bid-and-ask depth within 1% was $7.35 million against a $10.29 million baseline, down 28.57%. Bid depth was $3.675 million against $5.145 million.",
    "status": "backed",
    "pieces": [
     21,
@@ -234,8 +226,9 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Piece 21 gives both current sides and an exact 28.5714% decline. Dividing current depth by 0.7142857 reproduces both baselines. Piece 63 confirms the bid depth and decline at 17:49."
+   "note": "Piece 21 shows combined depth and equal declines on both sides at 17:45. Dividing current depth by 1 − 0.2857142857 reproduces both baselines. Piece 63 confirms unchanged bid depth and decline at 17:49."
   }
  ],
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "94b5be0ce374d31d"
 }

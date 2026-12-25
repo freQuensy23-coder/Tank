@@ -3,42 +3,67 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Moving from zero default fees to live Euler-token payment auctions changes token demand. ... a 20% default protocol share on Ethereum and Monad"
+   "words": "Moving from zero default fees to live Euler-token payment auctions changes token demand. Euler's DAO forum reports a 20% default protocol share on Ethereum and Monad"
   },
   {
    "id": "F2",
    "status": "told",
-   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield. ... The issuer also reports removing the 2.718% annual mint option."
+   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield. The issuer also reports removing the 2.718% annual mint option."
   },
   {
    "id": "F3",
    "status": "partly",
-   "words": "net aggressive buying on Binance, Coinbase and Kraken. ... It does not establish accumulation or distribution. ... Confidence is MEDIUM"
+   "words": "Binance rose 2.45% in 18:30–18:40: 0.94514667/0.92251467−1. In the first complete post-publication minutes, 18:41–18:50, price stayed at 0.950176 USDT despite net aggressive buying"
   }
  ],
- "errors": [],
- "questions": {
-  "verdict_first": {
+ "errors": [
+  {
+   "words": "The card overstated independent proof of permanent mint removal",
+   "why": "The card explicitly attributed permanent mint removal to Euler and disclosed that execution transactions had not been independently checked. It never claimed independent proof.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "SHOCK · Euler (EUL) · official source\nEuler reports live fee-funded token buybacks at a 20% protocol fee share"
+   "words": "This is an internal DAO/Labs action, not a bilateral commercial deal; the blog corroborates the DAO's account but is not an independent counterparty."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
-   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield."
+   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield. But the forum's fee definition implies $28M gross interest × weighted vault fee f × 20%."
   },
-  "priced_in": {
-   "answer": "no",
-   "words": "I cannot resolve execution time or the first public disclosure from those alone."
-  },
-  "advice_follows": {
+  "mechanism": {
    "answer": "yes",
-   "words": "Wait for the vault-fee calculation and completed auctions with treasury receipts, preferably over two cycles. ... fee-base disappointment or treasury recycling would weaken it."
+   "words": "Auction participants pay Euler tokens to acquire protocol fee inventory. The forum says token receipts now go to the DAO Treasury."
   },
-  "unknown_is_marked": {
+  "others": {
    "answer": "yes",
-   "words": "The structure is significant, but realized buying and the claimed revenue scale remain unverified."
+   "words": "Curators lose part of their fee receipts wherever the new split applies: under a 20% protocol share, 80% of that fee pool remains"
+  },
+  "market": {
+   "answer": "yes",
+   "words": "December 22 reporting still described fees as paused. The move began before the forum's 18:40:22 UTC publication on Dec 25."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "Fee scale needs a vault-weighted interestFee schedule and collectible-interest reconciliation. Permanent mint removal needs the full role-admin graph. Monad needs its own execution evidence."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important structural news for Euler, but not yet a verified 25% buyback yield. Live fee auctions and reported mint-role removal improve the token's economic link"
+  },
+  "advice": {
+   "answer": "yes",
+   "words": "Wait for the vault-fee calculation and completed auctions with treasury receipts, preferably over two cycles."
+  },
+  "decision_first": {
+   "answer": "yes",
+   "words": "LEVEL: SHOCK ... WHAT THE FIRST CARD GOT WRONG ... VERDICT ... WHAT I WOULD DO"
   }
  },
- "worst_problem": "The reader gets evidence of buying across three spot exchanges but misses the significance of the early accumulation and cannot tell how much was already priced in.",
- "judge_model": "gpt-6.3-astra"
+ "rules_broken": [],
+ "worst_problem": "The reader gets evidence of broad aggressive spot buying but misses the key finding of early accumulation with high market-data confidence.",
+ "judge_model": "gpt-6.3-astra",
+ "question": "1671f2078d48bb02"
 }

@@ -17,28 +17,46 @@
   }
  ],
  "errors": [],
- "questions": {
-  "verdict_first": {
+ "must_answer": {
+  "both_sides": {
    "answer": "yes",
-   "words": "MAJOR · 1inch (1INCH) · media report\nPayPal says it agreed to acquire Degensoft, 1inch’s commercial operator, but excludes the token and DAO"
+   "words": "I found no separate seller release: Degensoft's site was unavailable, and the checked 1inch and founder accounts showed no recent announcement."
   },
-  "calculations_right": {
+  "size": {
    "answer": "yes",
    "words": "$850M/$107M before the headline = 7.94×; $850M/~$137M afterward = 6.20×. These are different assets, not implied upside."
   },
-  "priced_in": {
+  "mechanism": {
    "answer": "yes",
-   "words": "The fee separation was already public under 1IP-88. The earliest located PayPal release is stamped 17:58 UTC on December 25, with minute precision."
+   "words": "The economic chain stops at corporate equity: routing/API customers pay commercial fees to Degensoft; its shareholders receive the sale consideration if closing occurs."
   },
-  "advice_follows": {
+  "others": {
+   "answer": "yes",
+   "words": "0x (ZRX) and CoW Protocol (COW) could face a better-distributed competitor, but no lost contracts are documented."
+  },
+  "market": {
+   "answer": "yes",
+   "words": "The fee separation was already public under 1IP-88."
+  },
+  "open": {
+   "answer": "yes",
+   "words": "PayPal expects Q2 2027 closing, not a guaranteed date; official closing or amendment notices resolve this."
+  },
+  "verdict": {
+   "answer": "yes",
+   "words": "Important corporate acquisition; no acquisition payout or new cash-flow right for the 1inch token. The $850 million buys a different asset."
+  },
+  "advice": {
    "answer": "yes",
    "words": "I would reconsider a fundamental long only after an enforceable token-linked fee, buyback or required-use mechanism is implemented."
   },
-  "unknown_is_marked": {
+  "decision_first": {
    "answer": "yes",
-   "words": "Market Truth's first mover is UNKNOWN. The observed rally predates the earliest located release, but earlier public information may be missing."
+   "words": "LEVEL: was MAJOR, now MATERIAL"
   }
  },
+ "rules_broken": [],
  "worst_problem": null,
- "judge_model": "gpt-6.3-astra"
+ "judge_model": "gpt-6.3-astra",
+ "question": "5eaf2d586a4b00d2"
 }

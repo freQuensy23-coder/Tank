@@ -1,0 +1,15 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "right": true,
+   "withdrawn": false,
+   "with_it": "Stay out of AVAX",
+   "without_it": "Stay out of AVAX",
+   "decides": false,
+   "why": "The Foundation page says 17:02 UTC. The report uses the correct time for its trading analysis but never explicitly retracts the card’s timestamp. The discrepancy does not change the event or trading decision."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra",
+ "question": "6e71bfe10709ecef"
+}
