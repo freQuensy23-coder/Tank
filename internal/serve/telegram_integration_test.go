@@ -184,8 +184,11 @@ INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, sheet_id, st
 	state := func(id int64) string {
 		return w.text(`SELECT concat_ws(' ', status, session_id, event_id, error) FROM telegram_messages WHERE direction = 'IN' AND message_id = $1`, id)
 	}
+	researching := w.text(`SELECT session_id FROM agent_sessions WHERE event_id = 'E3' AND status = 'OPEN'`)
+	w.is("RESEARCH research:E3 4", `SELECT concat_ws(' ', content -> 'payload' ->> 'kind', dedup_key, priority) FROM agent_messages
+WHERE session_id = $1 AND kind = 'INPUT' ORDER BY id LIMIT 1`, researching)
 	for id, want := range map[int64]string{
-		open: "HANDLED S1 E1", closed: "REFUSED S2 E2 ARCHIVED", failed: "HANDLED S3 E3", withFile: "HANDLED S1 E1",
+		open: "HANDLED S1 E1", closed: "REFUSED S2 E2 ARCHIVED", failed: "HANDLED " + researching + " E3", withFile: "HANDLED S1 E1",
 		tooBig: "REFUSED FILE_TOO_LARGE", lying: "REFUSED FILE_TOO_LARGE", unknown: "REFUSED UNMATCHED",
 	} {
 		if got := state(id); got != want {
@@ -193,7 +196,7 @@ INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, sheet_id, st
 		}
 	}
 	w.is("8", `SELECT count(*) FROM telegram_messages WHERE direction = 'IN'`)
-	w.is("OPEN", `SELECT status FROM agent_sessions WHERE session_id = 'S3'`)
+	w.is("FAILED", `SELECT status FROM agent_sessions WHERE session_id = 'S3'`)
 	answers := map[int64]string{}
 	for _, chat := range []int64{alertsChat, opsChat} {
 		for _, m := range w.bot.Messages(chat) {

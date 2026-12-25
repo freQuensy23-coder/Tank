@@ -105,7 +105,7 @@ func (s *Service) lastFailure(ctx context.Context, tx store.Tx, session rows.Ses
 		}
 	}
 	switch active.Kind {
-	case contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
+	case contracts.ConditionFired, contracts.Milestone, contracts.CallExpired, contracts.Research, contracts.ScheduleWake:
 		if err := s.Notices.InputFailed(ctx, tx, session.SessionID, active.Kind, class); err != nil {
 			return err
 		}

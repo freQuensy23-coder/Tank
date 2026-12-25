@@ -31,7 +31,7 @@ func (b binding) bind(ctx context.Context, arguments record.Record) error {
 		}
 		return b.observedItem(arguments)
 	case "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", "publish_card",
-		"schedule_milestone", "set_watch_condition":
+		"schedule_milestone", "set_watch_condition", "set_wake_schedule", "post_finding", "publish_research":
 		return b.currentEvent(arguments)
 	case "get_event":
 		if _, given := arguments["event_id"]; given {

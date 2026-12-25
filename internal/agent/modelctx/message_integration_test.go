@@ -5,6 +5,7 @@ package modelctx
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -299,4 +300,80 @@ func TestAQuestionIsNotWrittenHere(t *testing.T) {
 	if err == nil || err.Error() != "An input of kind USER_QUESTION has no text of this kind" {
 		t.Errorf("error is %v", err)
 	}
+}
+
+func turnTimes(t *testing.T, content, want record.Record) {
+	t.Helper()
+	if got := fmt.Sprint(content["turn"]); got != fmt.Sprint(want) {
+		t.Fatalf("got  %s\nwant %s", got, want)
+	}
+}
+
+func TestAResearchMessageCarriesTheTaskAndTheEvent(t *testing.T) {
+	w := newWorld(t)
+	w.addItems(article("Body"))
+	w.addEvent(extraction{Statement: "S", Certainty: "HIGH", Freshness: "FRESH"}, testkit.Now())
+	research := record.Record{
+		"kind": "RESEARCH", "event_id": eventID, "card_kind": "FULL", "card_sent_at": "2026-12-24T00:00:00Z",
+	}
+	if _, err := w.message(contracts.Research, research); err == nil || !strings.Contains(err.Error(), "has no turn") {
+		t.Fatalf("a research message outside a turn: %v", err)
+	}
+	started := testkit.Now().Add(47 * time.Minute)
+	w.session.TurnStartedAt = &started
+	content := w.shown(contracts.Research, research)
+	message := record.Map(content, "message")
+	if _, shown := content["item"]; shown || record.Map(content, "current_event") == nil ||
+		message["kind"] != "RESEARCH" || message["card_kind"] != "FULL" || message["card_sent_at"] != "2026-12-24T00:00:00Z" ||
+		content["research"] != researchText(30, 25, false) {
+		t.Fatalf("content is %v", content)
+	}
+	if _, shown := content["wake"]; shown {
+		t.Fatalf("content is %v", content)
+	}
+	turnTimes(t, content, record.Record{
+		"started_at": "2026-12-24T00:47:00Z", "publish_by": "2026-12-24T01:12:00Z", "ends_at": "2026-12-24T01:17:00Z",
+	})
+	research["resumed"] = true
+	if resumed := w.shown(contracts.Research, research); resumed["research"] != researchText(30, 25, true) {
+		t.Fatalf("content is %v", resumed)
+	}
+}
+
+func TestAScheduleWakeCarriesItsQuestionAndItsTimes(t *testing.T) {
+	w := newWorld(t)
+	w.addItems(article("Body"))
+	w.addEvent(extraction{Statement: "S", Certainty: "HIGH", Freshness: "FRESH"}, testkit.Now())
+	minutes, due := int32(30), testkit.Now().Add(time.Hour)
+	w.inTx(func(ctx context.Context, tx store.Tx) error {
+		return eventsdb.AddWatch(ctx, tx, rows.Watch{
+			WatchID: "CND-SCHEDULE", EventID: eventID, Kind: rows.WatchSchedule, Origin: "ANALYST", Text: "Did they confirm?",
+			DueAt: &due, Status: rows.WatchArmed, ExpiresAt: testkit.Now().Add(48 * time.Hour), CreatedAt: testkit.Now(),
+			EveryMin: &minutes,
+		})
+	})
+	raw, err := json.Marshal(rows.WakePayload{
+		Kind: "SCHEDULE_WAKE", EventID: eventID, WatchID: "CND-SCHEDULE", Question: "Did they confirm?", EveryMinutes: 30,
+		TickAt: "2026-12-24T00:30:00Z", EndsAt: "2026-12-26T00:00:00Z",
+	})
+	must(t, err)
+	payload, err := record.DecodeRecord(raw)
+	must(t, err)
+	started := testkit.Now().Add(95 * time.Minute)
+	w.session.TurnStartedAt = &started
+	text, err := w.message(contracts.ScheduleWake, payload)
+	must(t, err)
+	content, err := record.DecodeRecord([]byte(text))
+	must(t, err)
+	message := record.Map(content, "message")
+	if _, shown := content["item"]; shown || record.Map(content, "current_event") == nil || content["wake"] != wakeText(10) ||
+		message["kind"] != "SCHEDULE_WAKE" || message["question"] != "Did they confirm?" ||
+		message["tick_at"] != "2026-12-24T00:30:00Z" || message["ends_at"] != "2026-12-26T00:00:00Z" ||
+		strings.Contains(text, "CND-SCHEDULE") {
+		t.Fatalf("content is %s", text)
+	}
+	if every, _ := record.Int(message, "every_minutes"); every != 30 {
+		t.Fatalf("content is %s", text)
+	}
+	turnTimes(t, content, record.Record{"started_at": "2026-12-24T01:35:00Z", "ends_at": "2026-12-24T01:45:00Z"})
 }

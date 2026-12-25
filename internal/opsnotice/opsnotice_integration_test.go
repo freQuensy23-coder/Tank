@@ -210,6 +210,23 @@ func TestInputThatFailedIsReportedOnce(t *testing.T) {
 	}
 }
 
+func TestAFailedBackgroundInputIsNamed(t *testing.T) {
+	for kind, name := range map[contracts.InputKind]string{
+		contracts.Research: "исследование после первой карточки", contracts.ScheduleWake: "проверка по расписанию",
+	} {
+		w := newWorld(t, Deps{})
+		w.event("EVT-1")
+		w.session("S", "EVT-1", nil)
+		w.message("S", "INPUT", "research:EVT-1", pointer(1), testkit.Now())
+		w.in(func(ctx context.Context, tx store.Tx) error { return w.InputFailed(ctx, tx, "S", kind, "GatewayError") })
+		_, content := w.one()
+		want := "TANK OPS · Агент не обработал сообщение\nСообщение: " + name + "\nСобытие: EVT-1\nОшибка: GatewayError"
+		if content.Text != want {
+			t.Errorf("got %s", content.Text)
+		}
+	}
+}
+
 func (w *world) check(at time.Time) {
 	w.t.Helper()
 	if err := w.stall(w.ctx, at); err != nil {

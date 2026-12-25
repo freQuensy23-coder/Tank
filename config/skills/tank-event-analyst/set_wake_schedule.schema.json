@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "set_wake_schedule",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "SET",
+        "OFF"
+      ]
+    },
+    "every_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 20,
+      "maximum": 1440,
+      "description": "SET only: minutes between two wakes, 20 at least and shorter than the lifetime of the schedule."
+    },
+    "question": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S",
+      "description": "SET only: the concrete question to investigate at every wake, with what would make the answer important."
+    },
+    "expires_in_hours": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 168,
+      "description": "SET only: lifetime of the schedule in hours; 48 when omitted."
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "description": "Set or switch off the recurring wake schedule of the current event. SET: every every_minutes (20 at least) Tank wakes this session with your stored question, until the schedule ends after expires_in_hours (48 by default) or the event stops being open. An event has one schedule: a new SET replaces the previous one. A wake arrives as SCHEDULE_WAKE only when the session is idle: a tick that finds a running turn or a waiting input is skipped, not queued. OFF switches the schedule off; do it as soon as the event no longer needs watching. SET is refused until the first card of the event has been delivered to Telegram."
+}

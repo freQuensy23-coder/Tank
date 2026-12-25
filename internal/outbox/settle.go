@@ -172,7 +172,8 @@ func (l *lane) recordCard(
 	ctx context.Context, tx store.Tx, row rows.TelegramMessage, sent delivered, at time.Time,
 ) error {
 	event := sent.card.EventID
-	if _, err := eventsdb.Lock(ctx, tx, event); err != nil {
+	locked, err := eventsdb.Lock(ctx, tx, event)
+	if err != nil {
 		return err
 	}
 	current, err := telegramdb.Get(ctx, tx, row.ID)
@@ -181,6 +182,15 @@ func (l *lane) recordCard(
 	}
 	if current == nil || current.MessageID != nil {
 		return errSettledBefore
+	}
+	earlier, err := telegramdb.FirstCard(ctx, tx, event)
+	if err != nil {
+		return err
+	}
+	if earlier == nil {
+		if err := l.askResearch(ctx, tx, locked[event], *sent.card, at); err != nil {
+			return err
+		}
 	}
 	if err := l.OpsCards.Event(ctx, tx, event); err != nil {
 		return err

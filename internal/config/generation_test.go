@@ -297,7 +297,7 @@ func TestRepositoryConfigurationResolves(t *testing.T) {
 		t.Errorf("got %q, want %q (%v)", g.ConfigVersion(), want, err)
 	}
 	agent, err := g.Agent()
-	if err != nil || agent.ModelID != "gpt-6.1-sol" || agent.MaxRunning != 1 {
+	if err != nil || agent.ModelID != "gpt-6.1-sol" || agent.MaxRunning != 2 {
 		t.Errorf("got %+v, %v", agent, err)
 	}
 	if got := g.Settings(); got.TelegramAlertsChat == "" || got.TelegramOpsChat == "" || got.UserAgent == config.DefaultUserAgent {

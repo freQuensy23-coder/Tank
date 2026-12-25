@@ -43,7 +43,7 @@ func outOfScope(call contracts.ToolCall, args record.Record) record.Record {
 			return scopeRefusal(noSource)
 		}
 	case "add_observation", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", publishCard,
-		"schedule_milestone", "set_watch_condition":
+		"schedule_milestone", "set_watch_condition", "set_wake_schedule", "post_finding", "publish_research":
 		if call.EventID == "" || record.Str(args, "event_id") != call.EventID {
 			return scopeRefusal(otherEvent)
 		}

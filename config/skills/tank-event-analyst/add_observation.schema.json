@@ -283,5 +283,5 @@
     "public_at",
     "freshness"
   ],
-  "description": "Add claims to the current event. The host binds the incoming source; for a callback without one (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), pass the item_id of the stored document that establishes the update, such as a page read with fetch_page. Cite claim evidence by item_id and replace prior claims of this event with supersedes_claim_ids."
+  "description": "Add claims to the current event. The host binds the incoming source; for a callback without one (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION, RESEARCH, SCHEDULE_WAKE), pass the item_id of the stored document that establishes the update, such as a page read with fetch_page. Cite claim evidence by item_id and replace prior claims of this event with supersedes_claim_ids."
 }

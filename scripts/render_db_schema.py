@@ -105,6 +105,7 @@ class Table:
     notes: list = field(default_factory=list)
     links: list = field(default_factory=list)
     facts: list = field(default_factory=list)
+    named: dict = field(default_factory=dict)
     mark: str = ""
 
     def column(self, name):
@@ -225,8 +226,10 @@ def pg_column(table, text):
 
 
 def pg_constraint(table, text):
+    name = re.match(r"CONSTRAINT\s+(\w+)\s+", text)
     text = re.sub(r"^CONSTRAINT\s+\w+\s+", "", text)
     inner, end = bracket(text, text.index("("))
+    known = len(table.notes)
     if text.startswith("PRIMARY KEY"):
         for name in names(inner):
             table.column(name).badges.append("PK")
@@ -241,6 +244,8 @@ def pg_constraint(table, text):
         table.notes.append("CHECK " + squeeze(inner))
     else:
         raise ValueError(f"{table.name}: cannot read {text[:60]}")
+    if name:
+        table.named[name[1]] = table.notes[known:]
 
 
 def pg_grant(tables, text):
@@ -270,6 +275,10 @@ def pg_alter(tables, text):
             gone = re.sub(r"^DROP\s+COLUMN\s+(IF EXISTS\s+)?", "", action).split()[0]
             table.columns = [c for c in table.columns if c.name != gone]
             table.links = [link for link in table.links if gone not in link[0]]
+        elif re.match(r"DROP\s+CONSTRAINT\s", action):
+            gone = re.sub(r"^DROP\s+CONSTRAINT\s+(IF EXISTS\s+)?", "", action).split()[0]
+            for note in table.named.pop(gone, []):
+                table.notes.remove(note)
         else:
             raise ValueError(f"{table.name}: cannot read {action[:60]}")
 

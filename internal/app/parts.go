@@ -131,7 +131,7 @@ func (w *world) assemble() (_ *parts, err error) {
 	}
 	if p.sender, err = outbox.NewSender(outbox.SenderDeps{
 		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, Outbox: w.outbox, Client: w.telegram,
-		OpsCards: w.opsCards, Notices: w.notices, TokenSheets: p.sheets,
+		OpsCards: w.opsCards, Notices: w.notices, TokenSheets: p.sheets, Sessions: p.sessions,
 	}); err != nil {
 		return nil, err
 	}

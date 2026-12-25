@@ -264,7 +264,7 @@ func TestTheStepsOfTheContractArePresent(t *testing.T) {
 	for _, s := range timer.steps {
 		names = append(names, s.Name)
 	}
-	want := []string{"EVAL_CONDITIONS", "reviews", "milestones", "calls", "refreshes", "lifecycle", "retention", "extra"}
+	want := []string{"EVAL_CONDITIONS", "reviews", "milestones", "schedules", "calls", "refreshes", "lifecycle", "retention", "extra"}
 	if !slices.Equal(names, want) {
 		t.Fatalf("steps %v", names)
 	}

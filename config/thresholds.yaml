@@ -47,6 +47,12 @@ call_expiry_days: 7
 session_keep_days: 7
 # Completion reminders one agent session may receive when a turn ends without the source item's outcome; then the item fails as AGENT_INCOMPLETE.
 agent_completion_reminders_per_session: 20
+# A RESEARCH turn, the deep analysis after the first card of an event, is ended this many minutes after it started (03 §3.2).
+research_turn_limit_min: 30
+# The RESEARCH message tells the analyst to publish the report this many minutes after the turn started, complete or not.
+research_report_min: 25
+# A SCHEDULE_WAKE turn, one tick of the wake schedule of an event, is ended this many minutes after it started (03 §3.2).
+wake_turn_limit_min: 10
 update_rate_limit_s: 900
 heartbeat_utc: 08:00
 # The heartbeat lists a source feed whose failed share of its last 50 reads (polls and article fetches) is at least this (03 §7.6).

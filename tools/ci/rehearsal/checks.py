@@ -4,6 +4,7 @@ import re
 import time
 
 PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
+RELEASED = "0001_baseline 0002_wake_schedule"
 READ_BOTH = """import os, urllib.parse, httpx, psycopg
 url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:
@@ -210,7 +211,10 @@ def checks_of_the_replay_step(r):
     env.pop("TANK_VERSION")
     r.run("bash", r.host / "replay.sh", cwd=r.host, env=env)
     assert r.sql("SELECT count(*) FROM tank.feeds", "tank_replay") == "0"
-    assert r.sql("SELECT version FROM tank.schema_migrations", "tank_replay") == "0001_baseline"
+    versions = r.sql(
+        "SELECT string_agg(version, ' ' ORDER BY version) FROM tank.schema_migrations", "tank_replay"
+    )
+    assert versions == RELEASED, versions
     password = r.secrets["TANK_REPLAY_AGENT_DB_PASSWORD"]
     replay = f"postgresql://tank_replay_agent:{password}@postgres:5432/tank_replay{OPTIONS}"
     read = 'psql "$TANK_DB_URL" -Atc "SELECT current_database(), count(*) FROM items"'
@@ -234,9 +238,9 @@ def checks_of_the_replay_step(r):
 def checks_of_the_next_release(r, applied):
     deployed(r, NEXT if applied else GO)
     versions = r.sql("SELECT string_agg(version, ' ' ORDER BY version) FROM tank.schema_migrations")
-    assert versions == ("0001_baseline 0002_rehearsal" if applied else "0001_baseline"), versions
+    assert versions == (f"{RELEASED} 0003_rehearsal" if applied else RELEASED), versions
     ahead = r.sql("SELECT string_agg(version, ' ') FROM tank.schema_migrations_ahead")
-    assert ahead == ("" if applied else "0002_rehearsal"), ahead
+    assert ahead == ("" if applied else "0003_rehearsal"), ahead
     assert r.sql("SELECT to_regclass('tank.rehearsal_marks') IS NOT NULL") == "t"
     r.until("the service asks for updates", lambda: r.polled(time.time() - 10))
     r.once()

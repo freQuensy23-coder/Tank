@@ -41,7 +41,7 @@ Develop in a local checkout; servers are not development environments, and produ
 | `internal/sources`, `internal/sourceparse`, `internal/xsensor` | Reading the sources and the X accounts |
 | `internal/pipeline`, `internal/decision1` | Filter and router |
 | `internal/agent` | Sessions, the model loop, prompts, session containers |
-| `internal/eventtools` | The 20 tools of the agent |
+| `internal/eventtools` | The 23 tools of the agent |
 | `internal/truth`, `internal/decision`, `internal/market`, `internal/supply` | Market Truth, grades and actions, market history around an event, supply data |
 | `internal/card`, `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Cards, Telegram in both directions, Tank Ops |
 | `internal/timer`, `internal/watch`, `internal/workloop` | The minute timer, conditions, and the helper of all work loops |

@@ -60,6 +60,25 @@ func TestAMergeMovesTheWorkToTheSurvivor(t *testing.T) {
 	same(t, w.waiting(survivor), "watch:W1 | item:B | watch:W2 | merge:E")
 }
 
+func TestAMergeDropsTheWaitingBackgroundWorkOfTheAbsorbedEvent(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.event("E", "F")
+	absorbed := w.mustPost(s, research("E"))
+	posted, err := w.post(s, contracts.Input{
+		To: contracts.Address{EventID: "E"}, Kind: contracts.ScheduleWake, Key: contracts.KeyScheduleWake("W", testkit.Now()),
+		Priority: contracts.WakePriority, Payload: []byte(`{"kind":"SCHEDULE_WAKE","event_id":"E"}`),
+	})
+	must(t, err)
+	same(t, posted.SessionID, absorbed)
+	w.mustPost(s, fired("E", "W2"))
+	survivor := w.mustPost(s, research("F"))
+	same(t, w.waiting(absorbed), "watch:W2 | wake:W:20261224T0000 | research:E")
+	w.tx(func(ctx context.Context, tx store.Tx) error { return s.merge(ctx, tx, "F", "E") })
+	same(t, w.waiting(absorbed), "")
+	same(t, w.waiting(survivor), "watch:W2 | merge:E | research:F")
+}
+
 func TestAMergeOpensASessionForTheSurvivor(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()

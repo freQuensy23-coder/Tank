@@ -15,6 +15,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
+const recordedDefaultHours = 72
+
 type step struct {
 	tool string
 	args record.Record
@@ -46,6 +48,9 @@ func (w *world) play(steps []step) (record.Record, error) {
 				return nil, err
 			}
 			s.args["cond_id"] = w.rules()[number-1].WatchID
+		}
+		if s.tool == conditionTool && s.args["action"] == "ARM" && s.args["expires_in_hours"] == nil {
+			s.args["expires_in_hours"] = int64(recordedDefaultHours)
 		}
 		result := w.dispatch(s.tool, s.args)
 		if result.Status == rows.ToolOK {

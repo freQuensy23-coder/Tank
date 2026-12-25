@@ -52,7 +52,17 @@ func ready(t *testing.T, tool string) (*world, contracts.ToolCall) {
 			t.Fatal(r.Text)
 		}
 	}
-	return w, w.call(holder, tool, every()[tool], item)
+	if afterTheCard(tool) {
+		w.delivered(holder)
+	}
+	return w, w.call(holder, tool, every()[tool], item, triggerOf(tool))
+}
+
+func triggerOf(tool string) string {
+	if tool == "publish_research" {
+		return string(contracts.Research)
+	}
+	return ""
 }
 
 func eachTool(t *testing.T, check func(t *testing.T, tool string)) {
@@ -69,6 +79,9 @@ func TestEveryToolActsOnceAfterACrashUnderTenConnections(t *testing.T) {
 	eachTool(t, func(t *testing.T, tool string) {
 		alone, once := ready(t, tool)
 		first := alone.dispatch(once)
+		if afterTheCard(tool) && first.Status != rows.ToolOK {
+			t.Fatalf("%s %s", first.Status, first.Text)
+		}
 		want, state := alone.counted(), alone.state()
 		same(t, alone.dispatch(once), first)
 		same(t, alone.state(), state)

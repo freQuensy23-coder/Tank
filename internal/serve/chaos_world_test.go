@@ -328,7 +328,7 @@ func newStorm(t *testing.T, seed uint64, speed int64) *storm {
 	agent := filepath.Join(s.settings["TANK_CONFIG_DIR"], "openma.yaml")
 	limits, err := os.ReadFile(agent)
 	must(t, err)
-	must(t, os.WriteFile(agent, []byte(strings.Replace(string(limits), "max_running_sessions: 1", "max_running_sessions: 4", 1)), 0o600))
+	must(t, os.WriteFile(agent, []byte(strings.Replace(string(limits), "max_running_sessions: 2", "max_running_sessions: 4", 1)), 0o600))
 	admin, err := pgx.Connect(testkit.Context(t), strings.Replace(os.Getenv("TANK_TEST_DATABASE_URL"), "/tank_test_admin", "/tank", 1))
 	must(t, err)
 	_, err = admin.Exec(testkit.Context(t), callsTrigger)

@@ -223,6 +223,7 @@ type Watch struct {
 	NeedsClear          bool
 	FiredAt, ConsumedAt *time.Time
 	CreatedAt           time.Time
+	EveryMin            *int32
 }
 
 type Session struct {

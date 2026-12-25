@@ -2,6 +2,7 @@ package timer
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"slices"
@@ -16,6 +17,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 	"github.com/freQuensy23-coder/Tank/internal/watch"
@@ -37,6 +39,11 @@ const (
 
 	dueReviews = `SELECT w.watch_id, w.event_id FROM tank.watches w JOIN tank.events e USING (event_id)
 WHERE w.status = 'ARMED' AND w.kind = 'REVIEW'
+	AND (w.due_at <= @now::timestamptz OR w.expires_at <= @now::timestamptz OR e.lifecycle <> 'OPEN')
+ORDER BY w.due_at, w.watch_id COLLATE "C"`
+
+	dueSchedules = `SELECT w.watch_id, w.event_id FROM tank.watches w JOIN tank.events e USING (event_id)
+WHERE w.status = 'ARMED' AND w.kind = 'SCHEDULE'
 	AND (w.due_at <= @now::timestamptz OR w.expires_at <= @now::timestamptz OR e.lifecycle <> 'OPEN')
 ORDER BY w.due_at, w.watch_id COLLATE "C"`
 
@@ -143,6 +150,46 @@ func (u *upkeep) reviews(ctx context.Context, now time.Time) error {
 		}
 		fired, err := eventsdb.Fire(ctx, tx, w.WatchID, minute)
 		return watch.Changed(fired != nil, err)
+	})
+}
+
+func (u *upkeep) schedules(ctx context.Context, now time.Time) error {
+	minute := timeprec.MinuteFloor(now)
+	return u.eachWatch(ctx, "schedules", dueSchedules, minute, func(ctx context.Context, tx store.Tx, event rows.Event, w rows.Watch) error {
+		if w.Status != rows.WatchArmed || w.Kind != rows.WatchSchedule {
+			return nil
+		}
+		var ended rows.WatchStatus
+		switch {
+		case !w.ExpiresAt.After(minute):
+			ended = rows.WatchExpired
+		case event.Lifecycle != rows.LifecycleOpen || event.EventID != w.EventID:
+			ended = rows.WatchCancelled
+		case w.DueAt.After(minute):
+			return nil
+		}
+		if ended != "" {
+			if _, err := eventsdb.SetWatch(ctx, tx, w.WatchID, []rows.WatchStatus{rows.WatchArmed}, ended, minute); err != nil {
+				return err
+			}
+			return agentdb.DropWaitingKeys(ctx, tx, contracts.KeyScheduleWakes(w.WatchID))
+		}
+		if err := eventsdb.NextTick(ctx, tx, w.WatchID, minute.Add(time.Duration(*w.EveryMin)*time.Minute)); err != nil {
+			return err
+		}
+		payload, err := json.Marshal(rows.WakePayload{
+			Kind: string(contracts.ScheduleWake), EventID: w.EventID, WatchID: w.WatchID, Question: w.Text,
+			EveryMinutes: *w.EveryMin, TickAt: timeprec.ISO(minute), EndsAt: timeprec.ISO(w.ExpiresAt),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = u.sessions.Post(ctx, tx, contracts.Input{
+			To: contracts.Address{EventID: w.EventID}, Kind: contracts.ScheduleWake,
+			Key: contracts.KeyScheduleWake(w.WatchID, minute), Priority: contracts.WakePriority, IfIdle: true,
+			Payload: payload,
+		})
+		return err
 	})
 }
 

@@ -23,9 +23,10 @@ type Deps struct {
 }
 
 type Context struct {
-	contract ContractPort
-	tools    []string
-	sources  map[string]record.Record
+	contract                                    ContractPort
+	tools                                       []string
+	sources                                     map[string]record.Record
+	researchMinutes, reportMinutes, wakeMinutes float64
 }
 
 func New(d Deps) (*Context, error) {
@@ -33,7 +34,12 @@ func New(d Deps) (*Context, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &Context{contract: d.ToolContract, sources: map[string]record.Record{}}
+	c := &Context{
+		contract: d.ToolContract, sources: map[string]record.Record{},
+		researchMinutes: d.Gen.ThresholdFloat("research_turn_limit_min", defaultResearchMinutes),
+		reportMinutes:   d.Gen.ThresholdFloat("research_report_min", defaultReportMinutes),
+		wakeMinutes:     d.Gen.ThresholdFloat("wake_turn_limit_min", defaultWakeMinutes),
+	}
 	for _, value := range record.List(configured, "sources") {
 		source, _ := value.(record.Record)
 		c.sources[record.Str(source, "source_id")] = source
@@ -61,6 +67,10 @@ func (c *Context) Message(
 		content, err = c.reminder(ctx, q, s, message)
 	case contracts.NewItem, contracts.ItemAdded, contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
 		content, err = c.input(ctx, q, s, message)
+	case contracts.Research:
+		content, err = c.research(ctx, q, s, message)
+	case contracts.ScheduleWake:
+		content, err = c.wake(ctx, q, s, message)
 	default:
 		return "", fault.Value("An input of kind %s has no text of this kind", kind)
 	}

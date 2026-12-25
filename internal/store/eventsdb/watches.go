@@ -12,7 +12,7 @@ import (
 
 const (
 	watchColumns = `watch_id, event_id, token_id, kind, origin, role, text, expr, source_id, due_at, expires_at, status,
-	needs_clear, fired_at, consumed_at, created_at`
+	needs_clear, fired_at, consumed_at, created_at, every_min`
 
 	watchesOfEvent = `SELECT ` + watchColumns + ` FROM tank.watches WHERE event_id = @event_id
 ORDER BY created_at, watch_id COLLATE "C"`
@@ -20,7 +20,7 @@ ORDER BY created_at, watch_id COLLATE "C"`
 	insertWatch = `INSERT INTO tank.watches (` + watchColumns + `)
 VALUES (@id, @event_id, @token_id, @kind, @origin, @role, @text, @expr::jsonb, @source_id, @due_at::timestamptz,
 	@expires_at::timestamptz, @status, @needs_clear, @fired_at::timestamptz, @consumed_at::timestamptz,
-	@created_at::timestamptz)`
+	@created_at::timestamptz, @every_min::int)`
 
 	liveWatches = `SELECT ` + watchColumns + ` FROM tank.watches
 WHERE (status = 'ARMED' OR (status = 'FIRED' AND kind = 'MILESTONE')) AND kind = @kind
@@ -44,6 +44,12 @@ WHERE watch_id = ANY(@ids::text[]) AND consumed_at IS NULL
 WHERE event_id = @event_id AND kind = 'MILESTONE' AND status = 'CONFIRMED' AND consumed_at IS NULL
 ORDER BY created_at, watch_id COLLATE "C"`
 
+	scheduleOfEvent = `SELECT ` + watchColumns + ` FROM tank.watches
+WHERE event_id = @event_id AND kind = 'SCHEDULE' AND status = 'ARMED'`
+
+	nextTick = `UPDATE tank.watches SET due_at = @due_at::timestamptz
+WHERE watch_id = @id AND kind = 'SCHEDULE' AND status = 'ARMED'`
+
 	fastSources = `SELECT source_id FROM tank.watches
 WHERE (status = 'ARMED' OR (status = 'FIRED' AND kind = 'MILESTONE')) AND kind = 'MILESTONE' AND source_id IS NOT NULL
 	AND due_at <= @now::timestamptz + interval '5 minutes' AND expires_at > @now::timestamptz
@@ -56,7 +62,7 @@ func AddWatch(ctx context.Context, tx store.Tx, w rows.Watch) error {
 		"id": w.WatchID, "event_id": w.EventID, "token_id": w.TokenID, "kind": string(w.Kind), "origin": w.Origin,
 		"role": w.Role, "text": w.Text, "expr": docs.add(w.Expr), "source_id": w.SourceID, "due_at": w.DueAt,
 		"expires_at": w.ExpiresAt, "status": string(w.Status), "needs_clear": w.NeedsClear, "fired_at": w.FiredAt,
-		"consumed_at": w.ConsumedAt, "created_at": w.CreatedAt,
+		"consumed_at": w.ConsumedAt, "created_at": w.CreatedAt, "every_min": w.EveryMin,
 	})
 	if docs.err != nil {
 		return docs.err
@@ -97,6 +103,15 @@ func ConsumeWatches(ctx context.Context, tx store.Tx, watchIDs []string, now tim
 
 func UntoldMilestones(ctx context.Context, q store.Querier, eventID string) ([]rows.Watch, error) {
 	return store.Collect[rows.Watch](ctx, q, untoldMilestones, pgx.NamedArgs{"event_id": eventID})
+}
+
+func Schedule(ctx context.Context, q store.Querier, eventID string) (*rows.Watch, error) {
+	return optional[rows.Watch](ctx, q, scheduleOfEvent, pgx.NamedArgs{"event_id": eventID})
+}
+
+func NextTick(ctx context.Context, tx store.Tx, watchID string, dueAt time.Time) error {
+	_, err := store.Affected(ctx, tx, nextTick, pgx.NamedArgs{"id": watchID, "due_at": dueAt})
+	return err
 }
 
 func FastSources(ctx context.Context, q store.Querier, now time.Time) ([]string, error) {

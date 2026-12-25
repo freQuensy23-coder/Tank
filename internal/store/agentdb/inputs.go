@@ -54,8 +54,12 @@ followed AS (
   WHERE i.item_id = k.item_id AND i.session_id = @from)
 SELECT ` + messageColumns + ` FROM put ORDER BY id`
 
-	dropRemindersSQL = `DELETE FROM tank.agent_messages
-WHERE session_id = @session AND seq IS NULL AND starts_with(dedup_key, 'reminder:')`
+	dropUnmovedSQL = `DELETE FROM tank.agent_messages WHERE session_id = @session AND seq IS NULL AND dedup_key ~ @dropped`
+
+	dropKeysSQL = `DELETE FROM tank.agent_messages WHERE seq IS NULL AND starts_with(dedup_key, @prefix::text)`
+
+	urgentSQL = `SELECT EXISTS (SELECT 1 FROM tank.agent_messages
+  WHERE session_id = @session AND seq IS NULL AND priority < @background::smallint)`
 
 	dropWaitingSQL = `WITH dropped AS (
   DELETE FROM tank.agent_messages WHERE session_id = @session AND seq IS NULL RETURNING ` + messageColumns + `)
@@ -68,10 +72,16 @@ WHERE session_id = @session AND kind = 'INPUT'
   AND (dedup_key = 'item:' || @item::text OR starts_with(dedup_key, 'item:' || @item::text || ':'))`
 )
 
-var keptKeys = map[MoveReason]string{
-	MoveMerge:   "^(telegram|reminder):",
-	MoveFailure: "^reminder:",
-}
+var (
+	keptKeys = map[MoveReason]string{
+		MoveMerge:   "^(telegram|reminder):",
+		MoveFailure: "^reminder:",
+	}
+	droppedKeys = map[MoveReason]string{
+		MoveMerge:   "^(research|wake):",
+		MoveFailure: "^reminder:",
+	}
+)
 
 func AddInput(ctx context.Context, tx store.Tx, m rows.Message) (added bool, err error) {
 	changed, err := store.Affected(ctx, tx, addInputSQL, pgx.NamedArgs{
@@ -89,16 +99,25 @@ func Take(ctx context.Context, tx store.Tx, messageID int64, content json.RawMes
 }
 
 func MoveWaiting(ctx context.Context, tx store.Tx, from, to string, why MoveReason) (moved []rows.Message, err error) {
-	if why == MoveFailure {
-		if _, err := store.Affected(ctx, tx, dropRemindersSQL, pgx.NamedArgs{"session": from}); err != nil {
-			return nil, err
-		}
+	if _, err := store.Affected(ctx, tx, dropUnmovedSQL, pgx.NamedArgs{"session": from, "dropped": droppedKeys[why]}); err != nil {
+		return nil, err
 	}
 	return store.Collect[rows.Message](ctx, tx, moveWaitingSQL, pgx.NamedArgs{"from": from, "to": to, "kept": keptKeys[why]})
 }
 
 func DropWaiting(ctx context.Context, tx store.Tx, sessionID string) (dropped []rows.Message, err error) {
 	return store.Collect[rows.Message](ctx, tx, dropWaitingSQL, pgx.NamedArgs{"session": sessionID})
+}
+
+func DropWaitingKeys(ctx context.Context, tx store.Tx, prefix string) error {
+	_, err := store.Affected(ctx, tx, dropKeysSQL, pgx.NamedArgs{"prefix": prefix})
+	return err
+}
+
+func UrgentWaiting(ctx context.Context, q store.Querier, sessionID string) (bool, error) {
+	urgent, _, err := store.One[bool](ctx, q, urgentSQL,
+		pgx.NamedArgs{"session": sessionID, "background": rows.BackgroundPriority})
+	return urgent, err
 }
 
 func AnalysisNumber(ctx context.Context, q store.Querier, sessionID, itemID string) (int, error) {

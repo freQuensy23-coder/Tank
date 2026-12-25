@@ -4,6 +4,7 @@ package attack_test
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -114,5 +115,18 @@ func every() map[string]string {
 		"send_telegram_file":         `{"filename": "report.pdf"}`,
 		"set_watch_condition":        metric(1),
 		"propose_token_context_edit": proposal(),
+		"set_wake_schedule":          `{"action": "SET", "every_minutes": 30, "question": "Did the counterparty confirm?"}`,
+		"post_finding":               `{"text": "The counterparty **confirmed** the deal."}`,
+		"publish_research":           research(),
 	}
+}
+
+func research() string {
+	return `{"what_happened": "World opened access; the partner is silent.", "size": "USD 5M of 500M revenue = 1%.",
+"mechanism": "Fees to stakers.", "market": "Price +3% one hour before.", "unknown": "The start date.",
+"verdict": "Not important.", "not_verified": "The contract text.", "watch_plan": "Every 30 minutes for 48 h."}`
+}
+
+func afterTheCard(tool string) bool {
+	return slices.Contains([]string{"set_watch_condition", "set_wake_schedule", "post_finding", "publish_research"}, tool)
 }

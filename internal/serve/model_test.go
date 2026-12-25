@@ -15,10 +15,11 @@ import (
 )
 
 const (
-	finalAnswer = "The fee switch is live"
-	interrupted = "was interrupted; its effect is unknown"
-	watchDelay  = 75 * time.Second
-	script      = `sleep 3; python3 - <<'PY'
+	finalAnswer     = "The fee switch is live"
+	researchVerdict = "Important: the switch pays the holders"
+	interrupted     = "was interrupted; its effect is unknown"
+	watchDelay      = 75 * time.Second
+	script          = `sleep 3; python3 - <<'PY'
 import os, urllib.parse, httpx, psycopg
 url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:
@@ -143,8 +144,9 @@ func (w *world) model(out http.ResponseWriter, req *http.Request) {
 var plans = map[string][]string{
 	"NEW_ITEM": {
 		"web_search", "record_event", "bash", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision",
-		"set_watch_condition", "publish_card",
+		"publish_card",
 	},
+	"RESEARCH":        {"set_watch_condition", "publish_research"},
 	"ITEM_ADDED":      {"add_observation"},
 	"CONDITION_FIRED": {"get_event"},
 	"QUESTION":        {"bash"},
@@ -252,6 +254,12 @@ func (w *world) arguments(tool string, r request) string {
 		made = object{
 			"kind": "FULL", "what": "Uniswap launches a fee switch.", "verdict": "The launch is announced",
 			"why": []any{"Fees rise", "Holders can vote"},
+		}
+	case "publish_research":
+		made = object{
+			"what_happened": "Uniswap says the fee switch is live; no counterparty.", "size": "Fees of one day against the market cap: unknown.",
+			"mechanism": "Fees buy UNI.", "market": "The price did not move before the post.", "unknown": "The first fee day.",
+			"verdict": researchVerdict, "not_verified": "The size of the fees.", "watch_plan": "One review of the confirmation.", "more": nil,
 		}
 	}
 	raw, _ := json.Marshal(made)

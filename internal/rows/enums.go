@@ -52,6 +52,7 @@ const (
 	WatchMetric    WatchKind = "METRIC"
 	WatchReview    WatchKind = "REVIEW"
 	WatchMilestone WatchKind = "MILESTONE"
+	WatchSchedule  WatchKind = "SCHEDULE"
 
 	WatchArmed     WatchStatus = "ARMED"
 	WatchFired     WatchStatus = "FIRED"

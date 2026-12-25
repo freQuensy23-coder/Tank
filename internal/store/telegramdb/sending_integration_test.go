@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"reflect"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -321,6 +322,40 @@ func TestAnswerPartsGoInOrderAndReplyToTheOneBefore(t *testing.T) {
 		t.Fatalf("%v", order)
 	}
 	equal(t, later < other, true)
+}
+
+func TestPartsOfAFindingAndOfAReportReplyToTheOneBefore(t *testing.T) {
+	s := prepared(t)
+	keyed := func(key func(part int) string, part int) rows.TelegramMessage {
+		m := answer(5, part, ptr("S1"))
+		m.DedupKey = key(part)
+		return m
+	}
+	for part := range 3 {
+		enqueue(t, s, keyed(func(part int) string { return rows.TelegramKeyFinding("S1", "call_1", part) }, part))
+	}
+	for part := range 2 {
+		enqueue(t, s, keyed(func(part int) string { return rows.TelegramKeyReport("E1", part) }, part))
+	}
+	var order []string
+	for message := int64(100); ; message++ {
+		row := due(t, s, telegramdb.LaneRest, now)
+		if row == nil {
+			break
+		}
+		equal(t, row.ReplyTo != nil, true)
+		if strings.HasSuffix(row.DedupKey, ":0") {
+			equal(t, *row.ReplyTo, int64(9005))
+		} else {
+			equal(t, *row.ReplyTo, message-1)
+		}
+		order = append(order, row.DedupKey)
+		sent(t, s, row.ID, message, 1, now)
+	}
+	want := []string{"finding:S1:call_1:0", "finding:S1:call_1:1", "finding:S1:call_1:2", "report:E1:0", "report:E1:1"}
+	if !reflect.DeepEqual(order, want) {
+		t.Fatalf("%v", order)
+	}
 }
 
 func TestAWaitingPartHoldsTheLaterOnesOnly(t *testing.T) {

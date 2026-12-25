@@ -20,6 +20,7 @@ type Deps struct {
 type Set struct {
 	Deps
 	tokens, sources map[string]bool
+	replay          bool
 }
 
 var _ contracts.ToolSet = (*Set)(nil)
@@ -33,7 +34,7 @@ func New(d Deps) (*Set, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Set{Deps: d, tokens: tokens, sources: sources}, nil
+	return &Set{Deps: d, tokens: tokens, sources: sources, replay: d.Gen.Settings().Replay}, nil
 }
 
 func listed(gen *config.Generation, file, section, key string) (map[string]bool, error) {
@@ -55,6 +56,7 @@ func (s *Set) Tools() []contracts.Tool {
 	return []contracts.Tool{
 		{Name: "schedule_milestone", Lock: contracts.LockEvent, Handle: s.scheduleMilestone},
 		{Name: "set_watch_condition", Lock: contracts.LockEvent, Handle: s.setWatchCondition},
+		{Name: "set_wake_schedule", Lock: contracts.LockEvent, Handle: s.setWakeSchedule},
 		{Name: "propose_token_context_edit", Lock: contracts.LockEvent, Handle: s.proposeEdit},
 	}
 }

@@ -32,6 +32,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/web"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/write"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
+	"github.com/freQuensy23-coder/Tank/internal/inbox"
 	"github.com/freQuensy23-coder/Tank/internal/opscard"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -151,8 +152,13 @@ func newWorld(t *testing.T) *world {
 	w.box = box
 	sheets, err := tokensheet.New(tokensheet.Deps{Store: w.base.Store, Gen: w.gen, Clock: now, Outbox: box, OpsChat: opsChat})
 	must(t, err)
+	answers, err := inbox.New(inbox.Deps{
+		Store: w.base.Store, Gen: w.gen, Clock: now, Outbox: box, AlertsChat: scenario.AlertsChat, OpsChat: opsChat,
+	})
+	must(t, err)
 	sessions, err := session.New(session.Deps{
 		Store: w.base.Store, Gen: w.gen, Clock: now, IDs: w.ids, OpsCards: w.cards, Prompts: prompts{}, TokenSheets: sheets,
+		Answers: answers,
 	})
 	must(t, err)
 	w.work = sessions
@@ -205,6 +211,21 @@ func (w *world) list(sql string, args ...any) string {
 	lines, err := pgx.CollectRows(found, pgx.RowTo[string])
 	must(w.t, err)
 	return strings.Join(lines, " | ")
+}
+
+func (w *world) delivered(sessionID string) {
+	w.t.Helper()
+	for _, sql := range []string{
+		`INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
+SELECT event_id, 1, 'FULL', 'MAJOR', '{}', '{}', '{}', '{}', false, 'b', $2 FROM tank.agent_sessions WHERE session_id = $1`,
+		`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status,
+  created_at, sent_at)
+SELECT 'OUT', 'CARD', 'card:' || event_id || ':1', -1001, 100, event_id, 1, 'SENT', $2, $2
+FROM tank.agent_sessions WHERE session_id = $1`,
+	} {
+		_, err := w.base.Admin.Exec(w.ctx(), sql, sessionID, w.base.Clock.Now())
+		must(w.t, err)
+	}
 }
 
 func (w *world) event(n int, tokens ...string) string {

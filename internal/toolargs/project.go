@@ -330,6 +330,10 @@ func describeCondition(row record.Record, r registry) record.Record {
 		description = present(row, "due_at", "created_at")
 		description["text"] = name
 	}
+	if question, ok := row["question"]; ok {
+		description = present(row, "every_minutes", "next_wake_at", "created_at")
+		description["text"] = question
+	}
 	if record.Truthy(row["token_id"]) {
 		description["token"] = r.token(record.PyStr(row["token_id"]))
 	}

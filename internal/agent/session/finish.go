@@ -2,6 +2,7 @@ package session
 
 import (
 	"context"
+	"encoding/json"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -11,11 +12,12 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 )
 
 const reminderPriority = 1
 
-func (s *Service) finish(ctx context.Context, sessionID string, active input, text string) error {
+func (s *Service) finish(ctx context.Context, sessionID string, active input, text string, yielded bool) error {
 	if strings.TrimSpace(text) == "" {
 		text = EmptyText
 	}
@@ -26,6 +28,11 @@ func (s *Service) finish(ctx context.Context, sessionID string, active input, te
 		}
 		endTurn(session)
 		session.LastInputAt = later(session.LastInputAt, s.Clock.Now())
+		if yielded && active.Kind == contracts.Research {
+			if err := s.resume(ctx, tx, session, active); err != nil {
+				return err
+			}
+		}
 		if err := s.remind(ctx, tx, session, active); err != nil {
 			return err
 		}
@@ -48,13 +55,28 @@ func (s *Service) finish(ctx context.Context, sessionID string, active input, te
 	return nil
 }
 
+func (s *Service) resume(ctx context.Context, tx store.Tx, session *rows.Session, active input) error {
+	var research rows.ResearchPayload
+	if err := json.Unmarshal(active.raw, &research); err != nil {
+		return err
+	}
+	report, err := telegramdb.ByKey(ctx, tx, rows.TelegramKeyReport(research.EventID, 0))
+	if err != nil || report != nil {
+		return err
+	}
+	research.Resumed = true
+	_, err = s.add(ctx, tx, *session, contracts.KeyResearchResumed(research.EventID, *active.row.Seq),
+		contracts.ResearchPriority, research)
+	return err
+}
+
 func endTurn(session *rows.Session) {
 	session.TurnStartedAt, session.TurnAttempts, session.NextTurnAt = nil, 0, nil
 }
 
 func (s *Service) remind(ctx context.Context, tx store.Tx, session *rows.Session, active input) error {
 	waiting, err := agentdb.Waiting(ctx, tx, session.SessionID)
-	if err != nil || len(waiting) > 0 {
+	if err != nil || len(waiting) > 0 && waiting[0].Priority < contracts.BackgroundPriority {
 		return err
 	}
 	check := review{session: *session, turnSeq: *active.row.Seq, limit: s.reminders}

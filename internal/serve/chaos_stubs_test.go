@@ -343,7 +343,7 @@ func (r request) story() int {
 }
 
 func (s *storm) plan(kind, text string, n int) []string {
-	whole := []string{"web_search", "record_event", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", "set_watch_condition", "publish_card"}
+	whole := []string{"web_search", "record_event", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", "publish_card"}
 	switch kind {
 	case "NEW_ITEM":
 		switch n / 4 % 10 {
@@ -372,6 +372,21 @@ func (s *storm) plan(kind, text string, n int) []string {
 		return []string{"add_observation", "publish_update"}
 	case "CONDITION_FIRED", "MILESTONE", "CALL_EXPIRED":
 		return []string{"get_event", "publish_update"}
+	case "RESEARCH":
+		switch n % 4 {
+		case 0:
+			return []string{"set_watch_condition", "set_wake_schedule", "publish_research"}
+		case 1:
+			return []string{"set_watch_condition", "publish_research"}
+		case 2:
+			return nil
+		}
+		return []string{"publish_research"}
+	case "SCHEDULE_WAKE":
+		if n%8 == 0 {
+			return []string{"post_finding"}
+		}
+		return nil
 	case "QUESTION":
 		switch len(text) % 4 {
 		case 0:
@@ -481,6 +496,17 @@ func (s *storm) fill(name string, n int) string {
 		made = object{"token_id": token.id}
 	case "set_watch_condition":
 		made = object{"action": "ARM", "review_at": s.moment(s.between(time.Hour, 36*time.Hour)), "review_question": "Is it confirmed?", "expires_in_hours": 48}
+	case "set_wake_schedule":
+		made = object{"action": "SET", "every_minutes": 240 + 60*s.pick(8), "question": "Is the switch confirmed?", "expires_in_hours": 24}
+	case "publish_research":
+		made = object{
+			"what_happened": token.name + " says the fee switch is live.", "size": "Unknown: the fee of a day is not published.",
+			"mechanism": "Fees buy the token.", "market": "No move before the post.", "unknown": "The first fee day.",
+			"verdict": "Important if the fees are paid.", "not_verified": "The size of the fees.", "watch_plan": "A review and a schedule.",
+			"more": nil,
+		}
+	case "post_finding":
+		made = object{"text": fmt.Sprintf("%s: the fee switch is still not confirmed, check %d.", token.name, s.pick(1<<30))}
 	case "schedule_milestone":
 		made = object{"milestone": fmt.Sprintf("VOTE_END_%d", n), "due_at": s.moment(s.between(2*time.Hour, 48*time.Hour)), "source_id": "S21"}
 	case "publish_card", "publish_update":

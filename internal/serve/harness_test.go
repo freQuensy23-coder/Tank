@@ -381,6 +381,9 @@ func (w *world) sending(body string) string {
 	if strings.Contains(body, finalAnswer) {
 		return "answer"
 	}
+	if strings.Contains(body, researchVerdict) {
+		return "report"
+	}
 	return "card"
 }
 

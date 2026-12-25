@@ -9,6 +9,7 @@
 | Date | 2026-10-16 |
 | Amendment | 2026-10-26 — preliminary cards and timed event reviews (MR #42); open implementation gaps: 03 §11.6 |
 | Amendment | 2026-12-24 — one Go service instead of the Python service and the agent server; schema `tank` with 15 tables, database `mkt` with 7; one Docker container per agent session |
+| Amendment | 2026-12-25 — deep research after the first card: input kinds RESEARCH and SCHEDULE_WAKE, the tools `publish_research`, `post_finding` and `set_wake_schedule`, two sessions at once with one place kept for other work (§6.3) |
 | Scope | Tank V0 only (V0.4) |
 | Verification | Endpoints, response fields, link patterns, limits and feed coverage below were called or read live on 16 Oct 2026, 14:00–16:30 UTC. |
 
@@ -268,10 +269,10 @@ Tank is one service: a single Go process, `tank serve`, built as a modular monol
 | `sources`, `sourceparse` | One loop over the feeds; one loop for article pages, 4 at once | S01–S28, S30–S34 at each source's cadence (15 s while escalated): conditional GET (exchange hosts through tank-capture, §3), parsing, one `items` row per new entry; S14 diffs. The position in each feed is its row in `feeds` |
 | `xsensor` | One Apify actor run per pass | S29 (the 86 X accounts, every 120 s) |
 | `pipeline`, `decision1` | Filter, 4 items at once; router, 1 item at a time | Decision-1 filter and routing (03 §3.1). A routed item becomes an input for the analyst |
-| `agent/session` | Session runner, `max_running_sessions` at once (today 1) | One session per event (03 §3.2): opens it, adds inputs, runs one turn per input, retries a failed turn, moves the inputs of a failed session to a new one, closes a session whose event is closed |
+| `agent/session` | Session runner, `max_running_sessions` at once (today 2) | One session per event (03 §3.2): opens it, adds inputs, runs one turn per input, retries a failed turn, moves the inputs of a failed session to a new one, closes a session whose event is closed. Background turns (RESEARCH, SCHEDULE_WAKE) take at most all places but one, and are ended at their time limit or when a more urgent input of their session waits (§6.3) |
 | `agent/loop`, `agent/llm`, `agent/modelctx`, `agent/prompt` | Inside a turn | The agent itself, on the Eino ADK: system prompt with the skills, model calls, tool calls, compaction of a long conversation. Every message is a row in `agent_messages` before the next step, so a turn continues after a restart where it stopped |
 | `agent/sandbox` | One Docker container per session | `bash`, `read`, `write`, `edit`, `glob`, `grep`, `web_fetch` and the browser run in it (§8) |
-| `eventtools/*`, `toolargs`, `identity` | Inside a turn | The 20 tools of the analyst: check the arguments, do the network part, then write in one transaction together with the tool result |
+| `eventtools/*`, `toolargs`, `identity` | Inside a turn | The 23 tools of the analyst: check the arguments, do the network part, then write in one transaction together with the tool result |
 | `codexgw` | An `http.RoundTripper` of the model client; with `CODEX_GATEWAY_KEY` set also an HTTP endpoint on the Compose network | Calls `gpt-6.1-sol` on the operator's ChatGPT (Codex) sign-in from the volume `codex-auth`, refreshes the token and writes the new tokens back. It logs every provider answer (status, latency, attempt, usage windows), every token refresh and every failure by code, never bodies, tokens or identifiers |
 | `market`, `captureclient`, `supply` | Supply loop; steps of the minute timer | Which tokens tank-capture must watch closely and until when (`capture_targets`), waiting for the history before an event, repair of missing minutes, and the snapshots Market Truth reads from ClickHouse. Supply context: DefiLlama (unlock datasets daily, fees, lending, stablecoins) and Etherscan |
 | `truth`, `reaction` | Inside a tool call or a timer step; one calculation at a time | Market Truth (03 §5) and the market reaction to an event (03 §8); no LLM |
@@ -289,14 +290,15 @@ Tank is one service: a single Go process, `tank serve`, built as a modular monol
 | 1 | Check the market conditions of armed watches | minute |
 | 2 | Reviews that are due | minute |
 | 3 | Milestones that are due or were missed | minute |
-| 4 | Calls open for 7 days | minute |
-| 5 | Orders to tank-capture: expiry, then the limit of 15 tokens | minute |
-| 6 | Repeat an analysis whose history arrived late | minute |
-| 7 | Close events | minute |
-| 8 | Stall alarm | minute |
-| 9 | Heartbeat, once a day from 08:00 UTC | minute |
-| 10 | Close sessions | 5 minutes |
-| 11 | Delete rows by age (§7.1) | day, after ⚙02:00 UTC |
+| 4 | Wake schedules: the tick that is due, expiry, the end with the event | minute |
+| 5 | Calls open for 7 days | minute |
+| 6 | Orders to tank-capture: expiry, then the limit of 15 tokens | minute |
+| 7 | Repeat an analysis whose history arrived late | minute |
+| 8 | Close events | minute |
+| 9 | Stall alarm | minute |
+| 10 | Heartbeat, once a day from 08:00 UTC | minute |
+| 11 | Close sessions | 5 minutes |
+| 12 | Delete rows by age (§7.1) | day, after ⚙02:00 UTC |
 
 **Retries.**
 
@@ -306,7 +308,7 @@ Tank is one service: a single Go process, `tank serve`, built as a modular monol
 | Article page | 4 | 15 s doubling to 15 min | item FAILED after 200 attempts, about 2 days |
 | Filter | 4 | 15 s doubling to 15 min | item EXPIRED after 30 failures |
 | Routing | 1 | the same; waiting for a related item costs no attempt | item EXPIRED after 30 failures |
-| Agent turn | `max_running_sessions` | 60 s | session FAILED after 2 failed attempts |
+| Agent turn | `max_running_sessions` (2; background turns at most 1) | 60 s | session FAILED after 2 failed attempts. A RESEARCH turn is ended after ⚙30 min and a SCHEDULE_WAKE turn after ⚙10 min, or earlier for a more urgent input of the same session: the turn is closed as finished and is not tried again |
 | Telegram message out | 1 per lane | 1, 2, 4, 8 s, or what Telegram asks for | FAILED after 5 attempts, or when it is 24 hours old (a proposed sheet edit and an entry-error notice: 7 days; an Ops card has no age limit) |
 | Telegram message in | 1 | 15 s, doubling, or what Telegram asks for | REFUSED after 5 attempts |
 
@@ -388,9 +390,6 @@ sequenceDiagram
       OUT->>TG: existing PARTIAL layout, marked PRELIMINARY
       OUT->>DB: SENT with message_id
     end
-    opt a concrete question merits later review
-      SES->>DB: set_watch_condition(review_at, review_question): watches row
-    end
   else MAJOR or STRUCTURAL SHOCK
     opt STRUCTURAL SHOCK
       SES->>DB: publish_card PARTIAL: card + message
@@ -409,6 +408,12 @@ sequenceDiagram
     OUT->>TG: sendRichMessage in the event thread
     OUT->>DB: SENT with message_id, call opened
   end
+  opt the first card of the event was delivered (PRELIMINARY, PARTIAL or FULL)
+    OUT->>DB: input RESEARCH in the event's session, in the transaction that records SENT
+    SES->>DB: set_wake_schedule, set_watch_condition: watches rows
+    SES->>DB: publish_research: the report, a Telegram message PENDING
+    OUT->>TG: the report as a reply to the first card
+  end
 ```
 
 ### 6.2 Market data
@@ -419,7 +424,13 @@ Inside tank-capture (§5.1), one goroutine per WebSocket connection: messages �
 
 A new item about the event reaches its session as ITEM_ADDED; a fired metric condition, a milestone outcome or an expiring call reaches it as CONDITION_FIRED, MILESTONE or CALL_EXPIRED. The ordinary analysis refreshes Market Truth and decisions as needed. UPDATE requires an ordinary original: after a PRELIMINARY-only history, the first ordinary publication is still FULL or STRUCTURAL_SHOCK PARTIAL in the same Telegram thread. An official denial of a PRELIMINARY-only event is published as a PRELIMINARY denial correction in that thread; the session is closed only after it is delivered.
 
-A timed review also uses CONDITION_FIRED, carrying review_at and review_question instead of a token prerequisite. The analyst investigates that question, records new evidence and reassesses the same event before deciding whether to publish. The minute timer uses the rows of `watches` (kind REVIEW) and the inputs of the session; there is no lead table and no automatic recurring research loop. Each review fires once or ends by cancellation/expiry.
+A timed review also uses CONDITION_FIRED, carrying review_at and review_question instead of a token prerequisite. The analyst investigates that question, records new evidence and reassesses the same event before deciding whether to publish. The minute timer uses the rows of `watches` (kind REVIEW) and the inputs of the session; there is no lead table. Each review fires once or ends by cancellation/expiry.
+
+**Research after the first card.** When the sender records the first delivered card of an open event (PRELIMINARY, PARTIAL or FULL), it adds, in the same transaction, one input RESEARCH to the event's session; the key `research:<event>` makes it once per event. The message carries the delivery time of the card and, in UTC, the start of the turn, the time the report is due and the end of the turn. The analyst researches the event in depth, publishes one report with `publish_research` and arms what it wants to watch. Later findings go out with `post_finding`. The report and the findings are Telegram messages of kind ANSWER that reply to the first delivered card and carry the session, so a reader's reply to them continues the session like a reply to a card (01 FR-A-10–11). They are not cards: nothing in the card rules or the UPDATE rules changes.
+
+**Wake-ups.** The analyst arms them itself, and Tank accepts them only after the first card of the event is delivered (01 FR-A-12): one-shot market conditions and one timed review (`set_watch_condition`, CONDITION_FIRED), and one recurring wake schedule per event (`set_wake_schedule`): a `watches` row of kind SCHEDULE with an interval of at least 20 minutes and a question. Every minute the timer looks at the schedules whose tick is due: a schedule past its expiry becomes EXPIRED, one whose event is no longer open becomes CANCELLED, and otherwise the session gets one input SCHEDULE_WAKE with the question, unless it is working or has an input waiting — then the tick is skipped. The next tick is one interval after this one, so two wakes are never closer than the interval, and a schedule that ends takes its waiting wake along. There is no research loop the analyst did not ask for: without a schedule nothing recurs. The announced milestone of an event (`record_event.next_milestone`, `schedule_milestone`) is not such a wake-up and needs no card.
+
+**Background work never delays another event.** RESEARCH and SCHEDULE_WAKE have the lowest priority of all inputs. Of the `max_running_sessions` places (2) a session whose next input is background work may take all but one, also when its turn is tried again after a failure, so one place is always free for other work; an urgent input that arrives in such a session makes it an ordinary session again. Among background inputs a scheduled wake goes before a waiting research. With one place only, background inputs are not created at all. A RESEARCH turn is ended ⚙30 minutes after it started and a SCHEDULE_WAKE turn after ⚙10 minutes (`research_turn_limit_min`, `wake_turn_limit_min`): the turn is closed as finished, the reader gets no notice, and it is not tried again. **Nor does it delay its own event:** while a background turn runs, the runner looks every 5 s for a more urgent input waiting in the same session and, when there is one, ends the turn in the same clean way; a research whose report is not published yet is then continued by a new RESEARCH input after the urgent work, a scheduled wake waits for its next tick (03 §3.2). A merge drops the waiting background inputs of the absorbed event. Waiting background inputs raise no stall alarm and hold back no completion reminder. In a replay neither kind is created.
 
 PRELIMINARY shares the composer, the card table with its versions and the sender. It reuses PARTIAL presentation and does not satisfy ordinary first-card timing. Conditions for publication and the current implementation gaps are in 03 §7.4 and §11.6.
 
@@ -446,7 +457,7 @@ PostgreSQL, schema `tank`, 15 tables and one view:
 | `token_analyses` | Market Truth of a token at one cutoff, with the outlook, grade and action derived from it | for good if a card names it, else 90 days |
 | `cards` | a published card version with its content and frozen evidence, and the reviewers' labels | for good |
 | `calls` | a START and what became of it | for good |
-| `watches` | something Tank watches for an event: a market condition, a review question, a milestone | for good |
+| `watches` | something Tank watches for an event: a market condition, a review question, a milestone, a recurring wake schedule | for good |
 | `telegram_messages` | a message to or from Telegram, with its delivery status | for good |
 | `token_sheets` | a revision of a token's research sheet, or a proposed one | for good |
 | `capture_targets` | an order to tank-capture | 90 days after it expired |
@@ -525,7 +536,7 @@ Concurrency: goroutines, with the limits of §5. A Market Truth is computed by C
 |---|---|---|
 | Venue WebSocket disconnect (tank-capture) | Socket closed / no message 30 s / ID gap | Reconnect with backoff; REST backfill by trade ID; minutes without full backfill sealed incomplete with the reason; the venue drops out of composites for those windows. |
 | Agent turn error or refusal | The turn ends with an error, or the model refuses | The turn continues once more after 60 s, from the last stored message; then the session is marked FAILED, its other waiting inputs move to a new session of the event, and the material's processing card says so; no card content is generated from it. |
-| Analyst stalled (a turn does not end, or the model stops answering) | Timer check every minute: an input has waited ⚙15 min, or a running turn has made no model call for 15 min | One AGENT_STALL notice in "Tank Ops" per stall; waiting inputs keep their order and are not dropped by the check (03 §7.6). |
+| Analyst stalled (a turn does not end, or the model stops answering) | Timer check every minute: an input other than background work (RESEARCH, SCHEDULE_WAKE) has waited ⚙15 min, or a running turn has made no model call for 15 min | One AGENT_STALL notice in "Tank Ops" per stall; waiting inputs keep their order and are not dropped by the check (03 §7.6). |
 | Decision-1 (Azure Foundry) error or outage | HTTP error, timeout or invalid answer in the filter or the router | The item is tried again after 15 s, doubling up to every 15 min; it keeps no relevance decision until a call succeeds, then is filtered and routed as usual. After 30 failures it is EXPIRED and Tank Ops shows its processing as expired (03 §3.8). |
 | Firecrawl rate limit, refused key or no credits | HTTP 429, 401/403 or 402 | A rate limit is retried after 5, 15 and 45 s, the others not; then `web_search` fails with the error, and a fact it could not confirm stays MEDIUM. No other engine is used. |
 | Session container lost | Docker reports no container, or a command cannot start | Tank creates it again from the image; the files of the session are on the volume and stay. |

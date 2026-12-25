@@ -69,6 +69,7 @@ func New(d Deps) (*Timer, error) {
 		watches.Step(),
 		{Name: "reviews", Every: time.Minute, Timeout: stepTimeout, Run: u.reviews},
 		{Name: "milestones", Every: time.Minute, Timeout: stepTimeout, Run: u.milestones},
+		{Name: "schedules", Every: time.Minute, Timeout: stepTimeout, Run: u.schedules},
 		{Name: "calls", Every: time.Minute, Timeout: stepTimeout, Run: u.expireCalls},
 		{Name: "refreshes", Every: time.Minute, Run: u.refreshAnalyses},
 		{Name: "lifecycle", Every: time.Minute, Timeout: stepTimeout, Run: u.closeEvents},

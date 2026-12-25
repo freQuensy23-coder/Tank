@@ -67,6 +67,30 @@ func TestMergeMovesEverythingThatIsStillNeeded(t *testing.T) {
 	expect(t, "absorbed event", string(gone.Lifecycle)+" "+*gone.MergedInto, "MERGED EVT-1")
 }
 
+func TestMergeEndsTheWakeScheduleOfTheAbsorbedEvent(t *testing.T) {
+	t.Parallel()
+	s := testkit.Postgres(t)
+	addEvents(t, s, "EVT-1", "EVT-2")
+	recurring := func(id, eventID string, status rows.WatchStatus) rows.Watch {
+		minutes := int32(30)
+		watch := dated(rows.WatchSchedule, id, eventID, "Did they confirm?", at)
+		watch.SourceID, watch.Status, watch.EveryMin = nil, status, &minutes
+		return watch
+	}
+	addWatches(t, s, recurring("CND-kept", "EVT-1", rows.WatchArmed), recurring("CND-ended", "EVT-2", rows.WatchArmed),
+		recurring("CND-old", "EVT-2", rows.WatchExpired))
+	mergeInto(t, s, "EVT-1", "EVT-2")
+	expect(t, "schedules", text(t, s, `SELECT concat_ws(' ', watch_id, event_id, status) FROM tank.watches ORDER BY watch_id COLLATE "C"`),
+		"CND-ended EVT-2 CANCELLED, CND-kept EVT-1 ARMED, CND-old EVT-2 EXPIRED")
+	kept, err := eventsdb.Schedule(testkit.Context(t), s, "EVT-1")
+	must(t, err)
+	gone, err := eventsdb.Schedule(testkit.Context(t), s, "EVT-2")
+	must(t, err)
+	if kept == nil || kept.WatchID != "CND-kept" || *kept.EveryMin != 30 || gone != nil {
+		t.Fatalf("%+v %+v", kept, gone)
+	}
+}
+
 func TestMergeKnownAtTakesTheEarlierTime(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)

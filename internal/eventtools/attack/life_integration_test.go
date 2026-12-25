@@ -158,7 +158,7 @@ func live(t *testing.T, rng *rand.Rand) {
 	telegram := &chat{rng: rand.New(rand.NewPCG(rng.Uint64(), 1))}
 	sender, err := outbox.NewSender(outbox.SenderDeps{
 		Store: w.base.Store, Gen: w.gen, Clock: pacedClock{w.base.Clock}, IDs: w.ids, Log: quiet, Outbox: w.box,
-		Client: telegram, OpsCards: w.cards, Notices: notices,
+		Client: telegram, OpsCards: w.cards, Notices: notices, Sessions: w.work,
 	})
 	must(t, err)
 	holds := &watchtest.Truth{Answer: func(context.Context, watchtest.Read) (record.Record, error) {

@@ -262,6 +262,10 @@ func WatchView(w rows.Watch) record.Record {
 		view["due_at"], view["source_id"] = optionalTime(w.DueAt), optional(w.SourceID)
 		return view
 	}
+	if w.Kind == rows.WatchSchedule {
+		view["question"], view["every_minutes"], view["next_wake_at"] = w.Text, int64(*w.EveryMin), optionalTime(w.DueAt)
+		return view
+	}
 	view["token_id"], view["human_text"] = optional(w.TokenID), w.Text
 	view["role"] = optional(w.Role)
 	if w.Origin == OriginAnalyst {

@@ -16,6 +16,7 @@ func ownEventOnly() []string {
 	return []string{
 		"add_observation", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision", "publish_card",
 		"schedule_milestone", "set_watch_condition", "propose_token_context_edit", "merge_into",
+		"set_wake_schedule", "post_finding", "publish_research",
 	}
 }
 
@@ -102,6 +103,7 @@ func TestAClosedSessionWithoutAnEventRecordsNothing(t *testing.T) {
 
 func TestADisarmDuringTheFiringEndsInOneState(t *testing.T) {
 	w := newWorld(t)
+	w.delivered("SES-1")
 	for round := range 12 {
 		w.dispatch(w.call("SES-1", "set_watch_condition", metric(round)))
 		id := w.list(`SELECT watch_id FROM tank.watches WHERE status = 'ARMED'`)

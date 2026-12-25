@@ -35,6 +35,7 @@ type SenderDeps struct {
 	OpsCards    contracts.OpsCards
 	Notices     contracts.Notices
 	TokenSheets contracts.TokenSheets
+	Sessions    contracts.Sessions
 }
 
 type Sender struct {

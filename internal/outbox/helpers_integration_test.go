@@ -92,6 +92,31 @@ type world struct {
 	onSent func(ctx context.Context, tx store.Tx, eventID string) error
 	html   string
 	broken error
+	posted []string
+	asked  int
+}
+
+type sessions struct {
+	contracts.Sessions
+	w *world
+}
+
+func (s sessions) Post(_ context.Context, tx store.Tx, in contracts.Input) (contracts.Posted, error) {
+	s.w.mu.Lock()
+	s.w.asked++
+	s.w.mu.Unlock()
+	tx.AfterCommit(func(context.Context) {
+		s.w.mu.Lock()
+		defer s.w.mu.Unlock()
+		s.w.posted = append(s.w.posted, fmt.Sprintf("%s %s %s %d %s", in.To.EventID, in.Kind, in.Key, in.Priority, in.Payload))
+	})
+	return contracts.Posted{SessionID: "S1"}, nil
+}
+
+func (w *world) posts() []string {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return slices.Clone(w.posted)
 }
 
 var errRefused = &net.OpError{Op: "dial", Net: "tcp", Err: errors.New("connection refused")}
@@ -193,6 +218,7 @@ func (w *world) restart(wrap func(contracts.TelegramClient) contracts.TelegramCl
 		Store: w.store, Gen: generation(w.t), Clock: w.clock, IDs: clock.SystemIDs{Clock: clock.System{}}, Lost: w.lost,
 		Log:    slog.New(redact.NewHandler(w.logs, redact.NewSet(), slog.LevelInfo)),
 		Outbox: w.box, Client: client, OpsCards: cards{w: w}, Notices: notices{w: w}, TokenSheets: joinedPreview{},
+		Sessions: sessions{w: w},
 	})
 	must(w.t, err)
 	w.Sender = sender

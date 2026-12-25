@@ -635,7 +635,7 @@
   },
   {
     "name": "add_observation",
-    "description": "Add claims to the current event. The host binds the incoming source; for a callback without one (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), pass the item_id of the stored document that establishes the update, such as a page read with fetch_page. Cite claim evidence by item_id and replace prior claims of this event with supersedes_claim_ids.",
+    "description": "Add claims to the current event. The host binds the incoming source; for a callback without one (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION, RESEARCH, SCHEDULE_WAKE), pass the item_id of the stored document that establishes the update, such as a page read with fetch_page. Cite claim evidence by item_id and replace prior claims of this event with supersedes_claim_ids.",
     "input_schema": {
       "type": "object",
       "additionalProperties": false,
@@ -2469,6 +2469,109 @@
     }
   },
   {
+    "name": "post_finding",
+    "description": "Send one finding to the reader as a reply to the first delivered card of the current event. Free text in the language of the card, short and to the point: Markdown is formatted as in answers, and a long text is split into several messages. Use it for what you learn after the research report and in wake-up turns (CONDITION_FIRED with a review question, SCHEDULE_WAKE), and only when it is new and matters for a decision; a turn that does not call it sends nothing to the reader. It is not a card: it changes no action, grade or call. Refused until a card of the event has been delivered, and in a session without an event. posted=true with delivery_status=QUEUED means accepted for delivery, not already sent.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "The finding as the reader will see it: what you established, with its numbers, the calculation and the sources."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "publish_research",
+    "description": "Publish the deep research report of the current event: one message that replies to the first delivered card. Available only in the RESEARCH turn that Tank opens after the first card, and once per event: a second call is refused, later additions go with post_finding. Call it no later than 25 minutes after the turn started, the time turn.publish_by of the RESEARCH message (UTC; read the clock with `date -u` in the sandbox), even when the work is not complete, and name in not_verified what you could not check. A RESEARCH turn that Tank ended early for a more urgent input of the event continues in a later RESEARCH turn, where the report is still due. Every answer is short and to the point, in the language of the card, with its numbers, the calculation that gives them and the source; an answer that cannot be given says so and names the missing input. Markdown is formatted as in answers. Refused until a card of the event has been delivered. published=true with delivery_status=QUEUED means accepted for delivery, not already sent.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "what_happened": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700,
+          "pattern": "\\S",
+          "description": "What happened according to the primary sources of both sides: each party's own release or statement. When the counterparty is silent, say so and what the silence means."
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700,
+          "pattern": "\\S",
+          "description": "How big it is in numbers against market cap, revenue, volume or supply, with the calculation shown. Name the missing input when a number cannot be computed."
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700,
+          "pattern": "\\S",
+          "description": "The mechanism through which it reaches the token and its holders, or the statement that none is established."
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700,
+          "pattern": "\\S",
+          "description": "What the market already knew; price and flows before and after the news; who traded before the news when the data allows it."
+        },
+        "unknown": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S",
+          "description": "What is still unknown, and how and when each point resolves."
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "\\S",
+          "description": "The plain verdict: important or not, and why."
+        },
+        "not_verified": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S",
+          "description": "What you could not verify, including work left unfinished at the deadline. Say that nothing is left only when every answer rests on a checked source."
+        },
+        "watch_plan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S",
+          "description": "What Tank watches from now on and how often: the wake schedule and the conditions you armed, or why the event needs no watching."
+        },
+        "more": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 6000,
+          "description": "Free form: your own expert questions with their answers, tables, sources and anything else an investor needs to decide that does not fit the fields above."
+        }
+      },
+      "required": [
+        "what_happened",
+        "size",
+        "mechanism",
+        "market",
+        "unknown",
+        "verdict",
+        "not_verified",
+        "watch_plan"
+      ]
+    }
+  },
+  {
     "name": "schedule_milestone",
     "description": "Schedule a dated next step for the current event, published by the registered source_id.",
     "input_schema": {
@@ -2552,7 +2655,7 @@
   },
   {
     "name": "set_watch_condition",
-    "description": "Arm metric conditions with token_id and conditions, or one timed event review with review_at and review_question. Timed reviews need no token or MarketTruth. Both arrive as CONDITION_FIRED; a review fires once, can be disarmed, and expires normally.",
+    "description": "Arm metric conditions with token_id and conditions, or one timed event review with review_at and review_question. Timed reviews need no token or MarketTruth. Both arrive as CONDITION_FIRED; a review fires once, can be disarmed, and expires normally. A rule lives expires_in_hours, 48 when omitted. ARM is refused until the first card of the event has been delivered to Telegram; DISARM is always available. For a question to look at again and again, use set_wake_schedule.",
     "input_schema": {
       "type": "object",
       "additionalProperties": false,
@@ -2643,7 +2746,8 @@
             "null"
           ],
           "minimum": 1,
-          "maximum": 168
+          "maximum": 168,
+          "description": "ARM only: lifetime of the rule in hours; 48 when omitted."
         },
         "review_at": {
           "type": [
@@ -2662,6 +2766,53 @@
           "maxLength": 500,
           "pattern": "\\S",
           "description": "ARM timed review: concrete evidence question to investigate at review_at. Required with review_at."
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "set_wake_schedule",
+    "description": "Set or switch off the recurring wake schedule of the current event. SET: every every_minutes (20 at least) Tank wakes this session with your stored question, until the schedule ends after expires_in_hours (48 by default) or the event stops being open. An event has one schedule: a new SET replaces the previous one. A wake arrives as SCHEDULE_WAKE only when the session is idle: a tick that finds a running turn or a waiting input is skipped, not queued. OFF switches the schedule off; do it as soon as the event no longer needs watching. SET is refused until the first card of the event has been delivered to Telegram.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "SET",
+            "OFF"
+          ]
+        },
+        "every_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 20,
+          "maximum": 1440,
+          "description": "SET only: minutes between two wakes, 20 at least and shorter than the lifetime of the schedule."
+        },
+        "question": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S",
+          "description": "SET only: the concrete question to investigate at every wake, with what would make the answer important."
+        },
+        "expires_in_hours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 168,
+          "description": "SET only: lifetime of the schedule in hours; 48 when omitted."
         }
       },
       "required": [

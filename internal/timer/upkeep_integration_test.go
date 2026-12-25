@@ -201,7 +201,7 @@ VALUES ('T', 'UNLOCKS', '', $1, '{}')`, noon.Add(-8*day))
 	if _, err := admin.Exec(testkit.Context(t), "ALTER TABLE tank.token_analyses RENAME TO hidden"); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.timer.steps[6].Run(testkit.Context(t), noon); err == nil {
+	if err := f.timer.steps[7].Run(testkit.Context(t), noon); err == nil {
 		t.Fatal("the deletion must fail")
 	}
 	f.read("0", "SELECT count(*)::text FROM tank.supply_obs")

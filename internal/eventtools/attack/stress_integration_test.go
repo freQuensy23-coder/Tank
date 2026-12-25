@@ -183,6 +183,7 @@ func TestTenCardsAtOncePublishOne(t *testing.T) {
 
 func TestTheLimitOfRulesAndTheNameOfAMilestoneHoldAtOnce(t *testing.T) {
 	w := newWorld(t)
+	w.delivered("SES-1")
 	w.together(append(ten(w, "SES-1", "set_watch_condition", "", metric),
 		ten(w, "SES-1", "set_watch_condition", "", func(n int) string { return metric(n + 5) })...)...)
 	w.together(append(ten(w, "SES-1", "schedule_milestone", "", func(n int) string {

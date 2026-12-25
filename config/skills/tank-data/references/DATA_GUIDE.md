@@ -176,13 +176,13 @@ A merged event names its survivor in `merged_into`.
 ## Watch conditions of an event
 
 ```sql
-SELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, created_at
+SELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, every_min, created_at
 FROM tank.watches
 WHERE event_id = %(event_id)s AND status = 'ARMED' AND kind <> 'MILESTONE'
 ORDER BY created_at;
 ```
 
-`expr` is the market condition of kind `METRIC`; for kind `REVIEW`, `text` is the question and `due_at` the time to look at it again.
+`expr` is the market condition of kind `METRIC`; for kind `REVIEW`, `text` is the question and `due_at` the time to look at it again. Kind `SCHEDULE` is the event's recurring wake schedule: `text` is its question, `every_min` the interval in minutes and `due_at` the next wake; it is switched off with `set_wake_schedule` OFF, not with DISARM.
 
 ## Registry keys
 
@@ -439,14 +439,15 @@ One thing Tank waits for.
 |---|---|---|
 | `watch_id` | text | Key, the `cond_id` of the tools |
 | `event_id`, `token_id` | text, text? | |
-| `kind` | text | `METRIC` market condition, `REVIEW` question to look at again, `MILESTONE` known date of the event |
+| `kind` | text | `METRIC` market condition, `REVIEW` question to look at again, `MILESTONE` known date of the event, `SCHEDULE` recurring wake schedule (at most one `ARMED` per event) |
 | `origin` | text | `DECISION` or `ANALYST` |
 | `role` | text? | `UPGRADE`, `DOWNGRADE`, `INVALIDATION` |
-| `text` | text | The condition, question or milestone in words |
+| `text` | text | The condition, question or milestone in words; `SCHEDULE`: the question of every wake |
 | `expr` | jsonb? | `METRIC`: `{metric, window, op, value, persist: {count, unit}}`, or `{all: […]}` with several such conditions |
 | `source_id` | text? | `MILESTONE`: the source that will confirm it |
-| `due_at`, `expires_at` | timestamptz?, timestamptz | |
-| `status` | text | `ARMED`, `FIRED`, `CONFIRMED` (a milestone with an official outcome), `EXPIRED`, `CANCELLED` |
+| `every_min` | integer? | `SCHEDULE`: minutes between two wakes, 20 at least; empty for the other kinds |
+| `due_at`, `expires_at` | timestamptz?, timestamptz | `due_at` of a `SCHEDULE` is its next wake |
+| `status` | text | `ARMED`, `FIRED`, `CONFIRMED` (a milestone with an official outcome), `EXPIRED`, `CANCELLED`; a `SCHEDULE` is only `ARMED`, `EXPIRED` or `CANCELLED` |
 | `fired_at`, `created_at` | timestamptz?, timestamptz | |
 
 Milestones ahead:

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "publish_research",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "what_happened": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "What happened according to the primary sources of both sides: each party's own release or statement. When the counterparty is silent, say so and what the silence means."
+    },
+    "size": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "How big it is in numbers against market cap, revenue, volume or supply, with the calculation shown. Name the missing input when a number cannot be computed."
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "The mechanism through which it reaches the token and its holders, or the statement that none is established."
+    },
+    "market": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S",
+      "description": "What the market already knew; price and flows before and after the news; who traded before the news when the data allows it."
+    },
+    "unknown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What is still unknown, and how and when each point resolves."
+    },
+    "verdict": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "\\S",
+      "description": "The plain verdict: important or not, and why."
+    },
+    "not_verified": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What you could not verify, including work left unfinished at the deadline. Say that nothing is left only when every answer rests on a checked source."
+    },
+    "watch_plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "\\S",
+      "description": "What Tank watches from now on and how often: the wake schedule and the conditions you armed, or why the event needs no watching."
+    },
+    "more": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 6000,
+      "description": "Free form: your own expert questions with their answers, tables, sources and anything else an investor needs to decide that does not fit the fields above."
+    }
+  },
+  "required": [
+    "what_happened",
+    "size",
+    "mechanism",
+    "market",
+    "unknown",
+    "verdict",
+    "not_verified",
+    "watch_plan"
+  ],
+  "description": "Publish the deep research report of the current event: one message that replies to the first delivered card. Available only in the RESEARCH turn that Tank opens after the first card, and once per event: a second call is refused, later additions go with post_finding. Call it no later than 25 minutes after the turn started, the time turn.publish_by of the RESEARCH message (UTC; read the clock with `date -u` in the sandbox), even when the work is not complete, and name in not_verified what you could not check. A RESEARCH turn that Tank ended early for a more urgent input of the event continues in a later RESEARCH turn, where the report is still due. Every answer is short and to the point, in the language of the card, with its numbers, the calculation that gives them and the source; an answer that cannot be given says so and names the missing input. Markdown is formatted as in answers. Refused until a card of the event has been delivered. published=true with delivery_status=QUEUED means accepted for delivery, not already sent."
+}

@@ -3,6 +3,8 @@ package session
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"sync"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -15,6 +17,11 @@ const ReplacedNotice = "The sandbox of this session was replaced with a fresh on
 	"Files under /workspace and elsewhere in the sandbox, installed packages, running processes and the browser " +
 	"profile from earlier turns are gone; files in /mnt/session/outputs and memory stores under /mnt/memory are kept, " +
 	"and this conversation and its history are intact. Recreate anything from the old sandbox that you still need."
+
+var (
+	errTurnLimit = errors.New("the turn reached its time limit")
+	errTurnYield = errors.New("the turn gave way to a more urgent input of its session")
+)
 
 func (s *Service) turn(ctx context.Context, j *job) error {
 	session, err := agentdb.Session(ctx, s.Store, j.sessionID)
@@ -54,10 +61,16 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 		given.Notice = ReplacedNotice
 	}
 	text, err := s.run(ctx, given)
+	yielded := errors.Is(err, errTurnYield)
+	if yielded || errors.Is(err, errTurnLimit) {
+		s.Log.Warn("A background turn was ended early",
+			"session_id", session.SessionID, "kind", string(given.Kind), "reason", err.Error())
+		text, err = "", nil
+	}
 	if err != nil {
 		return err
 	}
-	return s.finish(ctx, session.SessionID, *active, text)
+	return s.finish(ctx, session.SessionID, *active, text, yielded)
 }
 
 func (s *Service) activeInput(ctx context.Context, session rows.Session) (*input, error) {
@@ -120,6 +133,8 @@ func (s *Service) message(ctx context.Context, session rows.Session, active inpu
 func (s *Service) take(
 	ctx context.Context, session rows.Session, active input, prompt contracts.PromptBundle, box contracts.Box,
 ) (*rows.Session, *input, error) {
+	now := s.Clock.Now()
+	session.TurnStartedAt = &now
 	text, err := s.message(ctx, session, active, box)
 	if err != nil {
 		return nil, nil, err
@@ -139,7 +154,6 @@ func (s *Service) take(
 		if err != nil || row == nil {
 			return err
 		}
-		now := s.Clock.Now()
 		current.TurnStartedAt, current.LastInputAt = &now, later(current.LastInputAt, now)
 		current.TurnAttempts, current.NextTurnAt = 0, nil
 		s.describe(current, prompt, box)
@@ -194,7 +208,48 @@ func (s *Service) run(ctx context.Context, turn contracts.Turn) (string, error) 
 			s.Log.Warn("The browser of a session was not closed", "session_id", sessionID, "error", fault.KindOf(err))
 		}
 	}()
-	return s.TurnRunner.Run(ctx, turn)
+	bounded, stop := s.bounded(ctx, turn)
+	defer stop()
+	text, err := s.TurnRunner.Run(bounded, turn)
+	if cause := context.Cause(bounded); err != nil && ctx.Err() == nil &&
+		(errors.Is(cause, errTurnLimit) || errors.Is(cause, errTurnYield)) {
+		return "", cause
+	}
+	return text, err
+}
+
+func (s *Service) bounded(ctx context.Context, turn contracts.Turn) (context.Context, func()) {
+	started := turn.Session.TurnStartedAt
+	if !contracts.Background(turn.Kind) || started == nil {
+		return ctx, func() {}
+	}
+	limit, sessionID := s.limits[turn.Kind], turn.Session.SessionID
+	bounded, cancel := context.WithCancelCause(ctx)
+	var watching sync.WaitGroup
+	watching.Go(func() {
+		for {
+			wait := pollEvery
+			if limit > 0 {
+				left := limit - s.Clock.Now().Sub(*started)
+				if left <= 0 {
+					cancel(errTurnLimit)
+					return
+				}
+				wait = min(left, pollEvery)
+			}
+			if urgent, err := agentdb.UrgentWaiting(bounded, s.Store, sessionID); err == nil && urgent {
+				cancel(errTurnYield)
+				return
+			}
+			if s.Clock.Sleep(bounded, wait) != nil {
+				return
+			}
+		}
+	})
+	return bounded, func() {
+		cancel(nil)
+		watching.Wait()
+	}
 }
 
 func (s *Service) forgetAttempt(ctx context.Context, session rows.Session) error {
