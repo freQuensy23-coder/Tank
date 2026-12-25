@@ -54,6 +54,18 @@ These sources establish protocol compatibility, not account entitlement to a mod
 The provider omits Content-Type on its SSE responses, so nonstream collection
 uses body framing while preserving actual JSON objects.
 
+## External broker upstream
+
+Setting both `TANK_CODEX_UPSTREAM_URL` (an `http`/`https` Responses URL, for
+example a local Codex broker account route) and the secret
+`TANK_CODEX_UPSTREAM_KEY` switches the gateway to an external upstream. In that
+mode the gateway sends the translated request to that URL with
+`Authorization: Bearer <TANK_CODEX_UPSTREAM_KEY>` only: it does not read the
+OAuth file, never refreshes, and sends no `ChatGPT-Account-ID` header. The key is
+registered for redaction and appears in no logs or responses. When either value
+is empty the gateway keeps the fixed ChatGPT OAuth destination described below,
+so existing deployments are unchanged.
+
 ## Refresh and isolation
 
 Provider destinations are fixed module constants and cannot be changed by request

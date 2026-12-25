@@ -233,6 +233,24 @@ func readRequest(body io.Reader) (record.Object, error) {
 }
 
 func (g *Gateway) send(ctx context.Context, translated record.Object) (*http.Response, error) {
+	if g.upstreamURL != "" {
+		body, err := record.Dumps(translated, record.Style{Compact: true})
+		if err != nil {
+			return nil, err
+		}
+		started := g.clock.Mono()
+		upstream, err := post(ctx, g.model, g.upstreamURL, http.Header{
+			"Authorization": {"Bearer " + g.upstreamKey},
+			"Content-Type":  {"application/json"},
+			"Accept":        {"text/event-stream"},
+			"User-Agent":    {"tank-codex-gateway/0.1"},
+		}, body)
+		if err != nil {
+			return nil, err
+		}
+		g.logUpstream(ctx, upstream, g.clock.Mono()-started, 1)
+		return upstream, nil
+	}
 	current, err := g.credentials(ctx, nil)
 	if err != nil {
 		return nil, err

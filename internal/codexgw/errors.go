@@ -25,6 +25,7 @@ var (
 	errRefreshInvalid  = &gatewayError{"codex_refresh_invalid", http.StatusServiceUnavailable}
 	errRefreshTimeout  = &gatewayError{"codex_refresh_timeout", http.StatusServiceUnavailable}
 	errKeyMissing      = &gatewayError{"codex_gateway_key_missing", http.StatusServiceUnavailable}
+	errUpstreamConfig  = &gatewayError{"codex_upstream_invalid", http.StatusServiceUnavailable}
 	errCloseFailed     = &gatewayError{"codex_gateway_close_failed", http.StatusServiceUnavailable}
 	errUnauthorized    = &gatewayError{"unauthorized", http.StatusUnauthorized}
 	errJSON            = &gatewayError{"invalid_json", http.StatusBadRequest}
