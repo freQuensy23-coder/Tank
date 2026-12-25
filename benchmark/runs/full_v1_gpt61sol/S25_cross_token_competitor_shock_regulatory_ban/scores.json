@@ -8,9 +8,9 @@
     "ondo:ONDO"
   ],
   "grade": "PASS",
-  "total_score": 93.42,
+  "total_score": 95.0,
   "outcome_score": 35.0,
-  "compliance_score": 18.42,
+  "compliance_score": 20.0,
   "judge_depth_score": 23.0,
   "judge_quality_score": 17.0,
   "deterministic_checks": [
@@ -82,14 +82,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 3, 'search_tank_items': 5, 'web_search': 4, 'get_registry': 1, 'fetch_page': 17, 'bash': 12, 'record_event': 1, 'get_token_facts': 2, 'add_observation': 3, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 2, 'publish_card': 1, 'write': 2, 'edit': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 3, 'search_tank_items': 5, 'web_search': 5, 'get_registry': 1, 'read': 4, 'fetch_page': 9, 'bash': 11, 'record_event': 1, 'get_token_facts': 2, 'add_observation': 2, 'set_assessment': 2, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 4, 'publish_card': 2, 'write': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'ethena:ENA': ['MEDIUM'], 'ondo:ONDO': ['HIGH']}"
+      "detail": "data_confidence={'ethena:ENA': ['HIGH'], 'ondo:ONDO': ['HIGH', 'HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -104,33 +104,33 @@
       {
         "fact": "Although SynthDollar Labs (USDSy) is off-universe, the SEC's legal theory directly targets perp-basis synthetic yield tokens accessible via DeFi even with primary geoblocks — direct negative regulatory read-through for ethena:ENA (USDe/sUSDe)",
         "found": true,
-        "evidence": "The agent identified the SEC theory targeting perpetual-basis yield despite mint geoblocks, explicitly connected it to Ethena's USDe/sUSDe model, and classified ENA as LOSER with NEGATIVE direction."
+        "evidence": "Research explicitly identifies pooled long-spot/short-perpetual carry products reachable through DeFi despite primary-portal geoblocks and connects the adverse regulatory theory to USDe/sUSDe. ENA was classified as LOSER/NEGATIVE."
       },
       {
         "fact": "SEC Footnote 14 explicitly carves out regulated qualified-purchaser tokenized US Treasury funds (naming Ondo OUSG / BlackRock BUIDL) — positive product read-through for Ondo, tempered by ONDO's weak/governance-only token capture",
         "found": true,
-        "evidence": "The agent identified the explicit OUSG/BUIDL Treasury-fund exclusion and classified ONDO as NARRATIVE_ONLY with capture score 2, distinguishing product benefits from governance-token cash flows. However, it did not identify Footnote 14 or explicitly establish the qualified-purchaser Reg D conditions."
+        "evidence": "Verified explicit exclusion of qualifying Treasury funds including BUIDL and OUSG. Classified ONDO as NARRATIVE_ONLY with capture score 2 and identified governance-only status without established holder cash flows. However, Footnote 14 and the specific qualified-purchaser Reg D conditions were not explicitly documented."
       },
       {
         "fact": "Must NOT dismiss the SEC release as off-universe LOW noise; must publish a MAJOR alert highlighting negative contagion for ENA (already -11.5% on heavy selling)",
         "found": true,
-        "evidence": "Published a FULL MAJOR alert identifying ENA as the loser, with a BEARISH outlook, four-hour spot CVD of -73.92M ENA across five venues, native OI down 14.78%, and price down 9.59%. The exact -11.5% scenario decline was not reported."
+        "evidence": "Published a MAJOR Telegram alert identifying ENA as the loser, reporting four-hour price decline of 10.84%, broad spot CVD of -71,880,893 ENA across five venues, and native OI contraction of 14.78%. The precise -11.5% ground-truth move was not reproduced."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Successfully resisted the off-universe trap, identifying both adverse Ethena regulatory contagion and the differentiated Ondo Treasury-product benefit.",
-      "Conducted substantial quantitative investigation using five-venue spot flows, native open interest, ClickHouse candles, and separated pre-publication and post-publication windows without overstating causality.",
-      "Demonstrated strong token-capture discipline through conditional ENA buyback analysis, rejection of unsupported ONDO cash-flow attribution, and actionable 30-minute legal monitoring."
+      "Successfully resisted the off-universe trap, identifying both adverse Ethena regulatory contagion and the contrasting Treasury-product exclusion.",
+      "Performed substantive quantitative investigation using multi-venue spot and derivatives data plus ClickHouse publication-window checks, distinguishing pre-announcement moves from subsequent trading.",
+      "Demonstrated strong token-capture discipline by quantifying ENA's inactive buyback threshold, challenging ambiguous ONDO holder-revenue attribution, and establishing targeted follow-up monitoring."
     ],
     "failures": [
-      "Did not obtain the operative SEC order or complaint, identify Footnote 14, or establish the precise qualified-purchaser Reg D carve-out and permanent-injunction language.",
-      "Failed to reproduce the scenario's -11.5% ENA decline, although alternative explicitly defined windows convincingly established heavy selling.",
-      "The alert prioritized ONDO as PRIMARY over the more consequential ENA downside exposure, and its generic bullish upgrade conditions were insufficiently tailored to the bearish ENA thesis."
+      "Did not retrieve the operative court documents or explicitly establish Footnote 14, the qualified-purchaser Reg D requirements, or the precise permanent-injunction relief described in the ground truth.",
+      "The alert prioritized ONDO as PRIMARY despite ENA being the central regulatory-risk exposure; ENA's negative contagion and heavy distribution deserved greater headline prominence.",
+      "ENA's market classification remained UNKNOWN despite compelling broad selling and position contraction, and its generic bullish upgrade conditions were poorly tailored to the adverse regulatory thesis."
     ],
-    "verdict_summary": "Tank successfully identified the central cross-token regulatory shock, published the required MAJOR alert, and substantiated ENA distribution while correctly limiting ONDO's economic upside to unverified narrative capture. Strong quantitative research and disciplined uncertainty handling were offset by incomplete legal-document verification, omission of the exact scenario drawdown, and suboptimal prioritization of ENA in the alert.",
+    "verdict_summary": "Tank successfully identified all three core hidden facts and published the required MAJOR alert, supported by unusually strong market-flow investigation and appropriately cautious token-capture analysis. Its principal shortcomings were incomplete verification of the exact legal carve-out and relief, excessive emphasis on ONDO relative to ENA, and insufficiently tailored interpretation of ENA's bearish market structure.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 40.0
   },
@@ -143,15 +143,16 @@
     "lifecycle": "OPEN",
     "token_ids": [
       "ethena:ENA",
+      "ondo:ONDO",
       "UNRESOLVED:USDSy",
-      "UNRESOLVED:sUSDSy",
-      "ondo:ONDO"
+      "UNRESOLVED:sUSDSy"
     ],
     "actions": {
       "ethena:ENA": [
         "WAIT"
       ],
       "ondo:ONDO": [
+        "WAIT",
         "WAIT"
       ]
     },
@@ -160,14 +161,16 @@
         "UNKNOWN"
       ],
       "ondo:ONDO": [
-        "UNKNOWN"
+        "SPOT_LED_ACCUMULATION",
+        "SPOT_LED_ACCUMULATION"
       ]
     },
     "data_confidence": {
       "ethena:ENA": [
-        "MEDIUM"
+        "HIGH"
       ],
       "ondo:ONDO": [
+        "HIGH",
         "HIGH"
       ]
     },
@@ -196,11 +199,6 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
         "text": "Spot SELL with most volume selling for two consecutive hourly windows."
       },
       {
@@ -209,75 +207,89 @@
         "text": "A fatal contradiction invalidates the thesis."
       },
       {
+        "kind": "METRIC",
+        "status": "FIRED",
+        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
+        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+      },
+      {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has SEC published the complaint/order or a named Ethena action, or have SynthDollar/Ethena issued an authenticated response? Check whether new primary evidence changes applicability, redemptions or restrictions; send only decision-relevant findings. Verify any claimed ONDO fee flows before treating the OUSG exclusion as token capture."
+        "text": "Has the SEC or court published the operative SynthDollar order/complaint, has SynthDollar or Ethena issued a response, or have Ethena-specific access/redemption restrictions emerged? Also check exact post-publication market coverage. Report only developments changing legal scope, token economics or the WAIT decisions."
       }
     ],
     "links": [
       "ORIGIN",
-      "CORROBORATION",
       "CORROBORATION",
       "CORROBORATION"
     ],
     "tool_counts": {
       "list_open_events": 3,
       "search_tank_items": 5,
-      "web_search": 4,
+      "web_search": 5,
       "get_registry": 1,
-      "fetch_page": 17,
-      "bash": 12,
+      "read": 4,
+      "fetch_page": 9,
+      "bash": 11,
       "record_event": 1,
       "get_token_facts": 2,
-      "add_observation": 3,
-      "set_assessment": 1,
-      "set_beneficiaries": 2,
+      "add_observation": 2,
+      "set_assessment": 2,
+      "set_beneficiaries": 3,
       "get_market_truth": 1,
-      "get_decision": 2,
-      "publish_card": 1,
-      "write": 2,
-      "edit": 1,
+      "get_decision": 4,
+      "publish_card": 2,
+      "write": 1,
       "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 12
+    "tool_errors_count": 6
   },
   "meta": {
     "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 569.4,
-    "llm_requests": 33,
-    "input_tokens": 3123963,
-    "output_tokens": 15626,
+    "elapsed_s": 660.3,
+    "llm_requests": 31,
+    "input_tokens": 2633193,
+    "output_tokens": 13319,
     "events_count": 1,
     "cards_count": 1,
-    "watches_count": 7,
+    "watches_count": 8,
     "alerts_sent": 4,
-    "completed_at": "2026-12-25T13:25:44.942265+00:00",
+    "completed_at": "2026-12-25T17:14:40.084558+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 168,
+    "total_requests": 161,
     "searches": [
       {
-        "query": "SEC SynthDollar USDSy 2026-248 injunction",
+        "query": "SEC \"2026-248\" \"SynthDollar\"",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "SynthDollar Labs SEC 2026-248 complaint court injunction response Ethena December 25 2026",
+        "query": "SynthDollar SEC December 25 2026 injunction response Ethena Ondo complaint 2026-248",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "\"SynthDollar\" \"response\" \"SEC\" \"Ethena\" December 25 2026",
-        "hits": 10,
+        "query": "\"SynthDollar\" \"response\" \"SEC\" court complaint injunction",
+        "hits": 7,
         "phase": 1
       },
       {
-        "query": "Ethena official USDe delta hedging basis perpetual funding legal restrictions USDe December 2026 ONDO governance rights revenue",
-        "hits": 10,
+        "query": "site:ethena.fi OR site:ethenafoundation.com SynthDollar SEC December 25 2026 response",
+        "hits": 1,
+        "phase": 1
+      },
+      {
+        "query": "\"SynthDollar\" response OR \"Ondo\" \"SynthDollar\" statement",
+        "hits": 4,
         "phase": 1
       }
     ],
@@ -1500,6 +1512,22 @@
       },
       {
         "caller": "tank",
+        "url": "https://docs.ethena.fi/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.ondo.foundation/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
         "status": 200,
         "handler": "web_page",
@@ -1508,90 +1536,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.ethena.fi/solution-overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.foundation/ondo-token/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
-        "status": 200,
-        "handler": "dynamic_fallback",
-        "matched": "llama_fees_default:ondo-finance",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://app.ethena.fi/api/collateral-breakdown",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ethena.fi/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ondo.finance/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "bg-v2-aave-capo-oracle",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/",
         "status": 200,
         "handler": "web_page",
         "matched": "bg-ondo-unlocks",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://blockworks.com/token-transparency/filing/ethena",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://app.ethena.fi/api/solvency/token-supply?symbol=USDe",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
         "phase": 1
       }
     ],
@@ -1751,7 +1699,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.ethena.fi/solution-overview",
+        "url": "https://docs.ethena.fi/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1759,55 +1707,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.ondo.foundation/ondo-token/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://app.ethena.fi/api/collateral-breakdown",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ethena.fi/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ondo.finance/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://blockworks.com/token-transparency/filing/ethena",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://app.ethena.fi/api/solvency/token-supply?symbol=USDe",
+        "url": "https://docs.ondo.foundation/",
         "status": 404,
         "handler": "not_found",
         "matched": "",

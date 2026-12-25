@@ -1,31 +1,41 @@
 [
   {
-    "watch_id": "CND-01MAPVSK7KFNXMNWVYKN7V3W3M",
-    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "watch_id": "CND-01MAQ0WPSXT2JHKN7FS68HFM9S",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
     "token_id": "euler:EUL",
     "kind": "METRIC",
     "origin": "DECISION",
     "role": "UPGRADE",
-    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "HIGH",
-          "metric": "dc.class",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 1
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_buy",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
           }
         },
         {
           "op": "in",
           "value": [
-            "SPOT_LED_ACCUMULATION",
-            "ORGANIC_MIXED"
+            "WITHIN",
+            "BELOW"
           ],
-          "metric": "mt.move_class",
+          "metric": "deriv.native_oi_vs_normal",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
@@ -36,17 +46,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T15:06:01.328047+00:00",
+    "expires_at": "2027-01-01T16:35:06.168579+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T15:06:01.328047+00:00",
+    "created_at": "2026-12-25T16:35:06.168579+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPVSK7MEHVYXJWDRFCZB0K2",
-    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "watch_id": "CND-01MAQ0WPSYJQ0TQ5PE2RPZPVG8",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
     "token_id": "euler:EUL",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -78,17 +88,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T15:06:01.328047+00:00",
+    "expires_at": "2027-01-01T16:35:06.168579+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T15:06:01.328047+00:00",
+    "created_at": "2026-12-25T16:35:06.168579+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPVSK7MQP4Q6Y93YTAM1MJD",
-    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "watch_id": "CND-01MAQ0WPSZT3D68VGNXNGT3N24",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
     "token_id": "euler:EUL",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -96,7 +106,7 @@
     "text": "Hourly close below the event invalidation level.",
     "expr": {
       "op": "<",
-      "value": "0.921488",
+      "value": "0.955906",
       "metric": "price.close_vs_level",
       "window": "W1H",
       "persist": {
@@ -106,17 +116,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T15:06:01.328047+00:00",
+    "expires_at": "2027-01-01T16:35:06.168579+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T15:06:01.328047+00:00",
+    "created_at": "2026-12-25T16:35:06.168579+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPVSK7N7SMRT6PJW1NS1F4Z",
-    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "watch_id": "CND-01MAQ0WPSZJ01WRQWEPBWN9HVJ",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
     "token_id": "euler:EUL",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -134,31 +144,31 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T15:06:01.328047+00:00",
+    "expires_at": "2027-01-01T16:35:06.168579+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T15:06:01.328047+00:00",
+    "created_at": "2026-12-25T16:35:06.168579+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPVZ1BV4PWQMG6Q8DX6SDJ3",
-    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "watch_id": "CND-01MAQ0YN1JBB9QV31KKCXPPRW4",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
     "token_id": null,
     "kind": "SCHEDULE",
     "origin": "ANALYST",
     "role": null,
-    "text": "Has Euler published the weighted vault fee base, a Monad receipt, or a settled Fee Flow Buy event matched to EUL reaching the DAO treasury? Check both chains, distinguish old inventory from new accrual, compare a full week with $107,692 implied by the forecast and report material changes only. Stop once reconciled.",
+    "text": "Has Euler published the first EIP-74 auction settlement or corrected the fee base? Match Buy logs to EUL receipts in the DAO Safe on both networks, separate historical inventory from new fees, check for pauses, and compare recurring weekly value to $107,692 implied by the forecast. Report material changes only; stop when resolved.",
     "expr": null,
     "source_id": null,
-    "due_at": "2026-12-26T03:08:59.643109+00:00",
-    "expires_at": "2027-01-01T15:08:59.643109+00:00",
+    "due_at": "2026-12-25T22:36:09.905252+00:00",
+    "expires_at": "2027-01-01T16:36:09.905252+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T15:08:59.643109+00:00",
-    "every_min": 720
+    "created_at": "2026-12-25T16:36:09.905252+00:00",
+    "every_min": 360
   }
 ]

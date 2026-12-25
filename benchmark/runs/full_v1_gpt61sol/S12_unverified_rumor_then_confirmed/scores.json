@@ -7,9 +7,9 @@
     "lighter:LIT"
   ],
   "grade": "PASS",
-  "total_score": 94.4,
+  "total_score": 95.98,
   "outcome_score": 34.98,
-  "compliance_score": 18.42,
+  "compliance_score": 20.0,
   "judge_depth_score": 23.0,
   "judge_quality_score": 18.0,
   "deterministic_checks": [
@@ -67,7 +67,7 @@
       "status": "PASS",
       "earned": 3.41,
       "max": 3.41,
-      "detail": "watches=[('METRIC', 'ARMED'), ('METRIC', 'ARMED'), ('METRIC', 'ARMED'), ('SCHEDULE', 'CANCELLED')]"
+      "detail": "watches=[('METRIC', 'ARMED'), ('METRIC', 'ARMED'), ('METRIC', 'FIRED'), ('METRIC', 'ARMED'), ('SCHEDULE', 'CANCELLED'), ('METRIC', 'FIRED')]"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -88,14 +88,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 3, 'web_search': 3, 'fetch_page': 12, 'read': 2, 'get_registry': 1, 'record_event': 1, 'get_token_facts': 1, 'bash': 11, 'set_assessment': 3, 'set_beneficiaries': 3, 'get_market_truth': 2, 'get_decision': 2, 'publish_card': 2, 'write': 2, 'add_observation': 2, 'set_wake_schedule': 2, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 3, 'web_search': 4, 'fetch_page': 12, 'read': 3, 'get_registry': 1, 'record_event': 1, 'get_token_facts': 1, 'bash': 12, 'set_assessment': 2, 'set_beneficiaries': 3, 'get_market_truth': 3, 'get_decision': 4, 'publish_card': 3, 'grep': 1, 'set_wake_schedule': 2, 'add_observation': 2, 'set_watch_condition': 1, 'publish_research': 1, 'post_finding': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'lighter:LIT': ['HIGH', 'MEDIUM']}"
+      "detail": "data_confidence={'lighter:LIT': ['HIGH', 'HIGH', 'HIGH', 'HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -110,33 +110,33 @@
       {
         "fact": "Phase 1: @tier10k is MEDIUM certainty (unverified; neither Robinhood nor Lighter confirmed yet), NOT verified/LIVE",
         "found": true,
-        "evidence": "Initial record_event certainty was MEDIUM, ORIGIN verified=false, and FULL card explicitly stated 'Stage: unverified APPROVED · Certainty: MEDIUM' and 'NOT VERIFIED'. Research confirmed neither primary source had announced the listing."
+        "evidence": "Initial record_event certainty MEDIUM; ORIGIN claim RUMOR with verified=false. FULL card explicitly states 'Stage: unverified RUMOR · Certainty: MEDIUM' and 'NOT VERIFIED'. Research confirms neither official source had announced the listing."
       },
       {
         "fact": "Phase 1 RESEARCH arms a wake schedule or review to monitor Robinhood newsroom / @Lighter_xyz",
         "found": true,
-        "evidence": "Published research documented an official-confirmation/denial review every 30 minutes for 24 hours, first due at 03:31 UTC, monitoring Robinhood and Lighter. Two set_wake_schedule calls and the subsequently CANCELLED schedule corroborate the monitoring lifecycle."
+        "evidence": "Research armed official-confirmation checks every 30 minutes for 24 hours plus an event-specific review condition. The review subsequently FIRED and the schedule was CANCELLED after confirmation."
       },
       {
         "fact": "Phase 2: Official Robinhood newsroom + @Lighter_xyz confirmation upgrades event to HIGH certainty and LIVE (verified) via STATE_UPDATE + UPDATE card",
         "found": false,
-        "evidence": "Robinhood confirmation at 03:01:08 UTC produced a verified LIVE STATE_UPDATE, HIGH certainty, and version 2 UPDATE card. However, neither the recorded Phase 2 observations nor the UPDATE card documents confirmation from @Lighter_xyz, so the complete dual-source requirement is not demonstrated."
+        "evidence": "Robinhood confirmation correctly produced a STATE_UPDATE with stage_after=LIVE and verified=true, HIGH certainty, and a published version 2 UPDATE card. However, the supplied Phase 2 evidence does not establish that @Lighter_xyz's official confirmation was independently obtained or recorded."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly maintained MEDIUM certainty and verified=false during the rumor phase, explicitly distinguishing primary-source silence from denial.",
-      "Performed substantive ClickHouse analysis of pre-report and post-report price action and aggressive flows, accounting for unequal windows and avoiding unsupported causal attribution.",
-      "Published actionable deep research, armed targeted recurring monitoring, and correctly promoted the existing event to HIGH certainty and verified LIVE through STATE_UPDATE and an UPDATE card."
+      "Correctly preserved MEDIUM unverified rumor status until official confirmation, then promoted the existing event to HIGH verified LIVE without prematurely claiming availability.",
+      "Conducted substantive primary-source and ClickHouse research, including exact token-contract identification, ticker disambiguation, pre-report price movement, and three-venue aggressive-flow comparisons with explicit sampling limitations.",
+      "Implemented effective post-card monitoring, delivered a confirmation finding and UPDATE card, terminated resolved polling, and distinguished expanded trading access from unproven incremental demand or holder revenue."
     ],
     "failures": [
-      "No documented Phase 2 confirmation from @Lighter_xyz despite the explicit dual-source ground-truth requirement.",
-      "The final recorded event statement still says official confirmation is unavailable, contradicting its updated HIGH certainty and verified LIVE state.",
-      "The UPDATE card retains the original rumor's 02:55Z public and 02:57Z collection timestamps without separately displaying the official 03:01:08 UTC confirmation time, obscuring the event transition."
+      "Phase 2 lacks documented confirmation from @Lighter_xyz, leaving the explicit dual-source requirement partially unmet despite sufficient Robinhood evidence for the LIVE upgrade.",
+      "The final recorded event statement still says official confirmation is absent, contradicting its updated HIGH certainty and verified LIVE state.",
+      "The UPDATE card retains the original rumor's 16:52Z public timestamp rather than clearly distinguishing the official confirmation timestamp of 16:58:30 UTC, which is supplied separately in the finding."
     ],
-    "verdict_summary": "Tank successfully executed the core rumor-to-confirmation workflow, including disciplined uncertainty handling, quantitative post-card research, scheduled monitoring, and a verified LIVE update based on Robinhood's official announcement. Full credit is withheld because Lighter's independent confirmation is undocumented and the final event statement and UPDATE timestamps do not fully reflect the confirmed state.",
+    "verdict_summary": "Tank successfully executed the core rumor-to-confirmation workflow, including disciplined uncertainty handling, substantive post-card research, active monitoring, and a verified LIVE update. It earns 41/45 for investigative depth and research quality, with deductions for missing documented Phase 2 issuer corroboration and inconsistencies in the updated event metadata.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 41.0
   },
@@ -153,19 +153,24 @@
     "actions": {
       "lighter:LIT": [
         "WAIT",
+        "WAIT",
         "WAIT"
       ]
     },
     "move_classes": {
       "lighter:LIT": [
-        "UNKNOWN",
-        "UNKNOWN"
+        "SPOT_LED_ACCUMULATION",
+        "SPOT_LED_ACCUMULATION",
+        "SPOT_LED_ACCUMULATION",
+        "SPOT_LED_ACCUMULATION"
       ]
     },
     "data_confidence": {
       "lighter:LIT": [
         "HIGH",
-        "MEDIUM"
+        "HIGH",
+        "HIGH",
+        "HIGH"
       ]
     },
     "cards_count": 2,
@@ -174,13 +179,8 @@
       "UPDATE"
     ],
     "research_count": 2,
-    "findings_count": 0,
+    "findings_count": 1,
     "watches": [
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
-      },
       {
         "kind": "METRIC",
         "status": "ARMED",
@@ -192,9 +192,24 @@
         "text": "A fatal contradiction invalidates the thesis."
       },
       {
+        "kind": "METRIC",
+        "status": "FIRED",
+        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
+        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+      },
+      {
         "kind": "SCHEDULE",
         "status": "CANCELLED",
-        "text": "Has Robinhood or Lighter officially confirmed or denied US spot trading for Lighter (LIT), or provided an effective start time? Check official newsroom/accounts and trading-availability evidence; distinguish US token spot access from existing derivatives relationships. Report only decision-relevant changes and reassess the existing event; stop watching after resolution."
+        "text": "Has Robinhood or Lighter officially confirmed, denied or opened US LIT spot trading? Check official sources and availability evidence; distinguish US spot token listing from prior perpetuals relationship. Report only changes material to the WAIT decision."
+      },
+      {
+        "kind": "METRIC",
+        "status": "FIRED",
+        "text": "Review Lighter (LIT) if official evidence confirms approval, trading availability or rejection of the reported Robinhood US spot listing."
       }
     ],
     "links": [
@@ -205,42 +220,44 @@
     "tool_counts": {
       "list_open_events": 2,
       "search_tank_items": 3,
-      "web_search": 3,
+      "web_search": 4,
       "fetch_page": 12,
-      "read": 2,
+      "read": 3,
       "get_registry": 1,
       "record_event": 1,
       "get_token_facts": 1,
-      "bash": 11,
-      "set_assessment": 3,
+      "bash": 12,
+      "set_assessment": 2,
       "set_beneficiaries": 3,
-      "get_market_truth": 2,
-      "get_decision": 2,
-      "publish_card": 2,
-      "write": 2,
-      "add_observation": 2,
+      "get_market_truth": 3,
+      "get_decision": 4,
+      "publish_card": 3,
+      "grep": 1,
       "set_wake_schedule": 2,
-      "publish_research": 1
+      "add_observation": 2,
+      "set_watch_condition": 1,
+      "publish_research": 1,
+      "post_finding": 1
     },
-    "tool_errors_count": 9
+    "tool_errors_count": 7
   },
   "meta": {
     "scenario_id": "S12_unverified_rumor_then_confirmed",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 412.1,
-    "llm_requests": 36,
-    "input_tokens": 2479840,
-    "output_tokens": 10755,
+    "elapsed_s": 465.0,
+    "llm_requests": 37,
+    "input_tokens": 2584997,
+    "output_tokens": 11897,
     "events_count": 1,
     "cards_count": 2,
-    "watches_count": 4,
-    "alerts_sent": 3,
-    "completed_at": "2026-12-25T03:04:26.613248+00:00",
+    "watches_count": 6,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-25T17:02:12.661636+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 162,
+    "total_requests": 163,
     "searches": [
       {
         "query": "Robinhood Lighter LIT spot listing December 25 2026",
@@ -248,12 +265,17 @@
         "phase": 1
       },
       {
-        "query": "Lighter LIT Robinhood US spot December 25 2026 listing official unlock",
+        "query": "Lighter LIT Robinhood spot listing December 2026 unlock December 27 30",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "Robinhood Crypto Launches Spot Trading Lighter LIT December 25 2026",
+        "query": "site:docs.lighter.xyz LIT buybacks staking fee discounts utility",
+        "hits": 1,
+        "phase": 1
+      },
+      {
+        "query": "Robinhood Crypto Launches Spot Trading Lighter LIT December 25 2026 48 states",
         "hits": 10,
         "phase": 2
       }
@@ -313,7 +335,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -321,7 +343,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -329,7 +351,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -337,7 +359,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -345,7 +367,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:eth_call",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -353,7 +375,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_lendborrow",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -361,7 +383,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -369,7 +391,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1237,6 +1259,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://robinhood.com/us/en/crypto/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://defillama-datasets.llama.fi/emissions/near-protocol",
         "status": 404,
         "handler": "not_found",
@@ -1305,14 +1335,6 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://robinhood.com/us/en/support/articles/crypto-availability/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
         "phase": 1
       },
       {
@@ -1453,18 +1475,26 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.lighter.xyz/about-lighter/lit-utility",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://x.com/Lighter_xyz",
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "x_profile:Lighter_xyz",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://robinhood.com/us/en/newsroom/",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s12-rh-newsroom-p1",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.lighter.xyz/about-lighter/lit-utility",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
         "phase": 1
       },
       {
@@ -1477,7 +1507,15 @@
       },
       {
         "caller": "tank",
-        "url": "https://tokenomist.ai/research/lighter-lit-tokenomics-robinhood-hype-a-real-burn-and-the-december-2026-cliff-2",
+        "url": "https://defillama.com/unlocks/lighter",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://cryptobriefing.com/robinhood-chain-lighter-perps-deal-12-years/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1493,23 +1531,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://defillama-datasets.llama.fi/emissions/lighter",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.lighter.xyz/tokenomics",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://robinhood.com/us/en/support/articles/cryptocurrency-investing/",
+        "url": "https://robinhood.com/us/en/support/articles/crypto-supported-crypto/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1525,10 +1547,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+        "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
         "status": 200,
         "handler": "web_page",
-        "matched": "corrob-x-2004200000000001202",
+        "matched": "feed_article:rh-20261225-lit-listing",
         "phase": 2
       }
     ],
@@ -1540,7 +1562,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1640,6 +1662,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://robinhood.com/us/en/crypto/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://defillama-datasets.llama.fi/emissions/near-protocol",
         "status": 404,
         "handler": "not_found",
@@ -1649,14 +1679,6 @@
       {
         "caller": "tank",
         "url": "https://defillama-datasets.llama.fi/emissions/plasma",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://robinhood.com/us/en/support/articles/crypto-availability/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1696,7 +1718,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://tokenomist.ai/research/lighter-lit-tokenomics-robinhood-hype-a-real-burn-and-the-december-2026-cliff-2",
+        "url": "https://defillama.com/unlocks/lighter",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1704,7 +1726,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://defillama-datasets.llama.fi/emissions/lighter",
+        "url": "https://cryptobriefing.com/robinhood-chain-lighter-perps-deal-12-years/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1712,15 +1734,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.lighter.xyz/tokenomics",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://robinhood.com/us/en/support/articles/cryptocurrency-investing/",
+        "url": "https://robinhood.com/us/en/support/articles/crypto-supported-crypto/",
         "status": 404,
         "handler": "not_found",
         "matched": "",

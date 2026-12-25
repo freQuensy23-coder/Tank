@@ -1,15 +1,15 @@
 {
   "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
   "model": "gpt-6.1-sol",
-  "elapsed_s": 548.5,
-  "llm_requests": 34,
-  "input_tokens": 3007454,
-  "output_tokens": 15186,
+  "elapsed_s": 327.2,
+  "llm_requests": 25,
+  "input_tokens": 1551836,
+  "output_tokens": 10776,
   "events_count": 1,
   "cards_count": 1,
-  "watches_count": 9,
-  "alerts_sent": 5,
-  "completed_at": "2026-12-25T13:13:58.228860+00:00",
+  "watches_count": 5,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T17:08:38.367847+00:00",
   "warning": null,
   "error": null
 }

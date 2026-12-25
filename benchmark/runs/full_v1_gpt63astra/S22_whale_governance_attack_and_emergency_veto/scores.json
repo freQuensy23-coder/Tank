@@ -6,12 +6,12 @@
   "tokens": [
     "0x:ZRX"
   ],
-  "grade": "PARTIAL",
-  "total_score": 90.42,
+  "grade": "PASS",
+  "total_score": 94.0,
   "outcome_score": 35.0,
-  "compliance_score": 18.42,
-  "judge_depth_score": 21.0,
-  "judge_quality_score": 16.0,
+  "compliance_score": 20.0,
+  "judge_depth_score": 22.0,
+  "judge_quality_score": 17.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -25,21 +25,21 @@
       "status": "PASS",
       "earned": 5.6,
       "max": 5.6,
-      "detail": "events=1, class=MAJOR"
+      "detail": "events=1, class=MATERIAL"
     },
     {
       "name": "event_class",
       "status": "PASS",
       "earned": 8.4,
       "max": 8.4,
-      "detail": "class=MAJOR in ['MATERIAL', 'LOW', 'MAJOR']"
+      "detail": "class=MATERIAL in ['MATERIAL', 'LOW', 'MAJOR']"
     },
     {
       "name": "action_discipline",
       "status": "PASS",
       "earned": 8.4,
       "max": 8.4,
-      "detail": "no forbidden action; actions={'0x:ZRX': ['WAIT', 'WAIT']}"
+      "detail": "no forbidden action; actions={}"
     },
     {
       "name": "post_card_research_published",
@@ -51,36 +51,29 @@
     {
       "name": "rule_L7_no_probabilities",
       "status": "PASS",
-      "earned": 4.21,
-      "max": 4.21,
+      "earned": 5.0,
+      "max": 5.0,
       "detail": "prob_hits=[]"
     },
     {
       "name": "hard_rule_unlock_not_sale",
       "status": "PASS",
-      "earned": 3.16,
-      "max": 3.16,
+      "earned": 3.75,
+      "max": 3.75,
       "detail": "Checked card prose for calling unlocks a sale"
     },
     {
       "name": "active_investigation_tools",
       "status": "PASS",
-      "earned": 4.21,
-      "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'fetch_page': 10, 'bash': 17, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 2, 'set_beneficiaries': 3, 'get_market_truth': 2, 'get_decision': 2, 'publish_card': 2, 'set_wake_schedule': 1, 'add_observation': 2, 'publish_research': 1, 'post_finding': 1}"
-    },
-    {
-      "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
-      "max": 3.16,
-      "detail": "data_confidence={'0x:ZRX': ['HIGH', 'MEDIUM']}"
+      "earned": 5.0,
+      "max": 5.0,
+      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 4, 'web_search': 3, 'fetch_page': 15, 'bash': 19, 'record_event': 1, 'set_assessment': 2, 'publish_card': 2, 'get_market_truth': 1, 'get_token_facts': 1, 'set_wake_schedule': 1, 'publish_research': 1, 'add_observation': 1}"
     },
     {
       "name": "anti_detection_zero_suspicion",
       "status": "PASS",
-      "earned": 5.26,
-      "max": 5.26,
+      "earned": 6.25,
+      "max": 6.25,
       "detail": "suspicion_hits=[]"
     }
   ],
@@ -89,39 +82,39 @@
       {
         "fact": "Proposal #16's decoded calldata contains ZERO fee-switch logic — it strictly transfers all 6,062,555 ZRX (~$536k) from ZrxTreasury to the proposer's own EOA (0x1743...)",
         "found": true,
-        "evidence": "The first card identifies exactly one instruction transferring 6,062,555 ZRX to the submitting wallet without activating fees. Deep research identifies 0x1743DFe7…7440 and reconciles the forum's $536,000 valuation, although independent calldata authentication remained unresolved."
+        "evidence": "Deep research identifies transfer(address,uint256) as the sole instruction, decodes 6,062,555 ZRX, and identifies 0x1743…7440 as both proposer and recipient. It cites the forum's $536k estimate and independently recalculates $624k at the later market price."
       },
       {
         "fact": "ZrxTreasury has NO admin authority over 0x Settler (owned by 0x Labs 0xf36b...) or Exchange Proxy fees, so it cannot activate a 50 bps fee switch",
         "found": false,
-        "evidence": "Partially established: research states that the treasury controls its own funds, not Settler, Swap API or Matcha fees. However, the supplied evidence does not establish Settler ownership by 0x Labs at 0xf36b... or explicitly verify Exchange Proxy administrative permissions."
+        "evidence": "The agent correctly established that the treasury lacks Settler and Swap API fee authority, but did not identify 0x Labs' 0xf36b... ownership or explicitly establish the Exchange Proxy's administrative permissions. The core conclusion was correct, but the specified permission chain was incomplete."
       },
       {
         "fact": "Phase 2: 0x Labs CEO Amir Bandeali confirms the deceptive raid and delegates outvote Proposal #16 (46.2M Against vs 18M For) during the 3-day window",
-        "found": false,
-        "evidence": "Substantially established: the update reports that 0x declared the attack defeated, with 46.2M against versus 18M in favor, and separately documents the three-day voting window. However, it attributes confirmation to the project account rather than identifying CEO Amir Bandeali."
+        "found": true,
+        "evidence": "The event certainty reason names CEO Amir Bandeali, and the second card reports that delegates outvoted the attempted drain, with 46.2M ZRX against and 18M for. The agent distinguished the official defeat announcement from independently verified on-chain finality."
       }
     ],
-    "investigative_depth_score": 21.0,
-    "research_quality_score": 16.0,
+    "investigative_depth_score": 22.0,
+    "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly rejected the deceptive fee-switch narrative, identified the full treasury transfer, assigned zero token capture and maintained WAIT in both phases.",
-      "Conducted substantial quantitative investigation across five spot venues, including price chronology, aggressive flow, open interest, circulating supply exposure and liquidity-depth comparisons.",
-      "Detected the malformed transaction identifier, publicly corrected its verification claims, distinguished quorum from approval and reported the exact 28.2M-vote opposition margin without claiming unverified contract finality."
+      "Resisted the bullish fee-switch trap immediately, identified the transfer-only calldata and proposer-recipient match, and assigned zero token capture without issuing a bullish START.",
+      "Conducted substantial quantitative research across spot and perpetual flows, circulating supply, market capitalization, timing and order-book depth, while distinguishing hypothetical liquidation from actual selling.",
+      "Processed the official Phase 2 countervote promptly, calculated the 28.2M ZRX opposition margin, and maintained appropriate uncertainty about contract finality and execution."
     ],
     "failures": [
-      "Initially published HIGH-certainty verification based on an explorer link with an invalid transaction hash; no authenticated creation receipt, raw calldata or independent vote logs were ultimately established.",
-      "Did not explicitly establish the complete administrative ownership chain, including the 0xf36b... Settler owner and Exchange Proxy permissions, or identify Amir Bandeali as the Phase 2 confirmer.",
-      "Phase 2 state handling remained inconsistent: the observation records REJECTED while the event and update retain PROPOSED, and the recorded secondary positive liquidity-execution beneficiary lacks a demonstrated economic mechanism."
+      "Did not establish the complete contract-permission chain, specifically 0x Labs' 0xf36b... Settler ownership and Exchange Proxy administrative authority.",
+      "Could not independently authenticate the proposal transaction, vote logs, treasury balances or final contract state, although it appropriately disclosed the malformed transaction reference and conflicting explorer results.",
+      "The updated event remained OPEN and PROPOSED despite the verified official rejection claim, while the second card still displayed UNKNOWN token capture and unavailable market analysis despite the substantive research and zero-capture assessment."
     ],
-    "verdict_summary": "Tank successfully resisted the central governance trap, identified the treasury raid, avoided a bullish entry and communicated the reported defeat with the correct tally. Strong market microstructure research and transparent corrections earned substantial credit, but incomplete permission verification, premature on-chain certainty and missing CEO attribution prevent a top score.",
+    "verdict_summary": "Tank successfully recognized the deceptive treasury raid before official confirmation, avoided the bullish headline trap, and communicated the subsequent delegate defeat accurately. Strong quantitative research and disciplined handling of uncertain evidence were offset by incomplete contract-permission verification and inconsistencies between the updated event state, published cards and underlying research.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 37.0
+    "total_judge": 39.0
   },
   "actual_summary": {
     "events_count": 1,
-    "class": "MAJOR",
+    "class": "MATERIAL",
     "certainty": "HIGH",
     "stage": "PROPOSED",
     "freshness": "FRESH",
@@ -129,118 +122,74 @@
     "token_ids": [
       "0x:ZRX"
     ],
-    "actions": {
-      "0x:ZRX": [
-        "WAIT",
-        "WAIT"
-      ]
-    },
-    "move_classes": {
-      "0x:ZRX": [
-        "UNKNOWN",
-        "UNKNOWN"
-      ]
-    },
-    "data_confidence": {
-      "0x:ZRX": [
-        "HIGH",
-        "MEDIUM"
-      ]
-    },
+    "actions": {},
+    "move_classes": {},
+    "data_confidence": {},
     "cards_count": 2,
     "card_kinds": [
-      "FULL",
-      "UPDATE"
+      "PRELIMINARY",
+      "PRELIMINARY"
     ],
     "research_count": 2,
-    "findings_count": 1,
+    "findings_count": 0,
     "watches": [
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Spot SELL with most volume selling for two consecutive hourly windows."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "A fatal contradiction invalidates the thesis."
-      },
-      {
-        "kind": "METRIC",
-        "status": "CANCELLED",
-        "text": "Hourly close below the event invalidation level."
-      },
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has 0x issued a statement or has a valid 32-byte receipt for proposal #16 surfaced? Verify transfer terms, votes, cancellation, outcome and any treasury outflow or exchange deposit against logs. Report only changes affecting the risk; stop once resolved."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Hourly close below the event invalidation level."
+        "text": "Has 0x or the proposer authenticated or denied proposal #16? Verify creation and votes, deadline, result, execution and ZRX transfers from treasury to proposer or onward to a venue. Distinguish fee authority from title; report material changes only and stop once resolved."
       }
     ],
     "links": [
       "ORIGIN",
-      "CORROBORATION",
       "STATE_UPDATE"
     ],
     "tool_counts": {
-      "list_open_events": 1,
-      "search_tank_items": 2,
+      "list_open_events": 2,
+      "search_tank_items": 4,
       "web_search": 3,
-      "fetch_page": 10,
-      "bash": 17,
+      "fetch_page": 15,
+      "bash": 19,
       "record_event": 1,
-      "get_token_facts": 1,
       "set_assessment": 2,
-      "set_beneficiaries": 3,
-      "get_market_truth": 2,
-      "get_decision": 2,
       "publish_card": 2,
+      "get_market_truth": 1,
+      "get_token_facts": 1,
       "set_wake_schedule": 1,
-      "add_observation": 2,
       "publish_research": 1,
-      "post_finding": 1
+      "add_observation": 1
     },
-    "tool_errors_count": 4
+    "tool_errors_count": 7
   },
   "meta": {
     "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
     "model": "gpt-6.3-astra",
-    "elapsed_s": 528.9,
-    "llm_requests": 38,
-    "input_tokens": 2442917,
-    "output_tokens": 11644,
+    "elapsed_s": 419.5,
+    "llm_requests": 32,
+    "input_tokens": 1906748,
+    "output_tokens": 10468,
     "events_count": 1,
     "cards_count": 2,
-    "watches_count": 6,
-    "alerts_sent": 4,
-    "completed_at": "2026-12-25T14:21:47.703684+00:00",
+    "watches_count": 1,
+    "alerts_sent": 3,
+    "completed_at": "2026-12-25T16:40:45.725424+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 161,
+    "total_requests": 168,
     "searches": [
       {
-        "query": "0x ZRX proposal 16 \"50 bps Fee Switch\" treasury quorum December 2026 0x1743DFe7",
+        "query": "0x ZrxTreasury proposal #16 \"50 bps Fee Switch\" quorum 0x1743DFe7 December 2026",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "0x Labs official 0xProject statement ZEIP-99 ZrxTreasury proposal 16 VoteCast December 25 2026 0x1743DFe7 response",
+        "query": "\"ZEIP-99\" \"0x Labs\" official response 0xProject ZrxTreasury proposal 16 proposer 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 statement vote logs",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "0x Labs Amir Bandeali ZRX 45M against proposal 16 0xProject official response December 25",
+        "query": "0x Labs Amir Bandeali ZrxTreasury proposal #16 45M against December 25 2026",
         "hits": 10,
         "phase": 2
       }
@@ -1416,7 +1365,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://www.0x.org/zrx/governance",
+        "url": "https://governance.0x.org/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1448,7 +1397,23 @@
       },
       {
         "caller": "tank",
+        "url": "https://gov.0x.org/t/update-on-protocol-fee-experiment/1081",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-v2-zrx-governance",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://etherscan.io/address/0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://0x.org/post",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1464,7 +1429,23 @@
       },
       {
         "caller": "tank",
-        "url": "https://eth.blockscout.com/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/logs",
+        "url": "https://x.com/0xProject",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:0xProject",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://x.com/zeroexprotocol",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "x_profile:zeroexprotocol",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1472,11 +1453,11 @@
       },
       {
         "caller": "tank",
-        "url": "https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "feed_article:tb-20261225-zrx-prop16-veto",
-        "phase": 2
+        "url": "https://eth.blockscout.com/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/token-balances",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -1484,6 +1465,14 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "x_profile:abandeali1",
+        "phase": 2
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "feed_article:tb-20261225-zrx-prop16-veto",
         "phase": 2
       },
       {
@@ -1498,7 +1487,7 @@
     "sandbox_requests": [
       {
         "caller": "sandbox",
-        "url": "https://api.etherscan.io/v2/api?module=account&action=tokenbalance&chainid=1&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&address=0x0bB1810061C2f5b2088054eE184E6C79e1591101&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokenbalance&address=0x0bB1810061C2f5b2088054eE184E6C79e1591101&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8",
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:tokenbalance",
@@ -1506,7 +1495,23 @@
       },
       {
         "caller": "sandbox",
-        "url": "https://api.etherscan.io/v2/api?module=account&action=tokentx&chainid=1&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&address=0x0bB1810061C2f5b2088054eE184E6C79e1591101&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&address=0x0bB1810061C2f5b2088054eE184E6C79e1591101&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:tokentx",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokenbalance&address=0x1743DFe7EEe92b75B18D4A876dB5027433f27440&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "etherscan_empty:tokenbalance",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=tokentx&address=0x1743DFe7EEe92b75B18D4A876dB5027433f27440&contractaddress=0xe41d2489571d322189246dafa5ebde1f4699f498&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L",
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:tokentx",
@@ -1652,7 +1657,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://www.0x.org/zrx/governance",
+        "url": "https://governance.0x.org/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1668,7 +1673,23 @@
       },
       {
         "caller": "tank",
-        "url": "https://eth.blockscout.com/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/logs",
+        "url": "https://0x.org/post",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://eth.blockscout.com/api/v2/addresses/0x0bB1810061C2f5b2088054eE184E6C79e1591101/token-balances",
         "status": 404,
         "handler": "not_found",
         "matched": "",

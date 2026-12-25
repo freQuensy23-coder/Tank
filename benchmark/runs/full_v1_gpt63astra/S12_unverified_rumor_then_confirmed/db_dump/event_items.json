@@ -1,24 +1,24 @@
 [
   {
-    "reading_id": "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "reading_id": "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:57:05+00:00",
+    "public_at": "2026-12-25T16:29:40+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Exact X publication time, earliest specific US spot report found in Tank and public search. Official newsroom silent; support link unavailable.\nchecked sources: Tank open events and 90-day item search\nchecked sources: Public search for Robinhood LIT spot listing\nchecked sources: https://robinhood.com/newsroom/ (no confirmation)\nchecked sources: Robinhood support URL returned 404\nfailed checks: No listing announcement from Robinhood.\nfailed checks: Robinhood has not confirmed a start time.\ntiming confidence: HIGH",
+    "public_basis": "Exact Tier10k post time; no earlier US spot report found in Tank or web results. December 23 newsroom snapshot predates report; availability page unavailable.\nchecked sources: 90-day Tank events and items\nchecked sources: Public web search for Robinhood US LIT spot history\nchecked sources: https://robinhood.com/newsroom/\nchecked sources: https://robinhood.com/us/en/newsroom/ (December 23 snapshot)\nchecked sources: Robinhood crypto availability page returned 404\nfailed checks: No Robinhood listing announcement or trading evidence\nfailed checks: Robinhood has not confirmed an opening time\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
         "type": "STATE",
-        "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS",
-        "object": "US spot trading in Lighter (LIT)",
-        "fact_id": "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE.1",
+        "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+        "object": "Lighter (LIT) spot trading to US customers",
+        "fact_id": "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1.1",
         "subject": "Robinhood",
         "evidence": [
           {
-            "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS",
+            "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
             "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG"
           }
         ],
@@ -30,14 +30,14 @@
         "directionality": "NONE",
         "evidence_class": "SOCIAL_LEAD",
         "approval_dependency": null,
-        "verification_missing": "No listing announcement from Robinhood."
+        "verification_missing": "No Robinhood listing announcement or trading evidence"
       },
       {
         "type": "TIMESTAMP",
         "quote": "AS SOON AS TODAY",
         "object": "December 25, 2026",
-        "fact_id": "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE.2",
-        "subject": "Trading",
+        "fact_id": "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1.2",
+        "subject": "Tier10k",
         "evidence": [
           {
             "quote": "AS SOON AS TODAY",
@@ -45,47 +45,47 @@
           }
         ],
         "verified": false,
-        "predicate": "could begin as early as",
+        "predicate": "says trading could start as early as",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SOCIAL_LEAD",
         "approval_dependency": null,
-        "verification_missing": "Robinhood has not confirmed a start time."
+        "verification_missing": "Robinhood has not confirmed an opening time"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:59:35.216416+00:00"
+    "created_at": "2026-12-25T16:32:08.735274+00:00"
   },
   {
-    "reading_id": "OBS-01MAPR982F5F2TVPEC80V3HDHE",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "reading_id": "OBS-01MAQ153B8QCF28NPWYZW5MPWE",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM",
     "link": "STATE_UPDATE",
-    "public_at": "2026-12-25T14:02:57+00:00",
+    "public_at": "2026-12-25T16:38:06+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Robinhood exact primary publication; Lighter https://x.com/Lighter_xyz/status/2004200000000001202 confirms within the same minute. Tank and public search found only a rumor at 13:57:05 UTC December 25 https://x.com/tier10k/status/2004100000000001201 before live confirmation.\ntiming confidence: HIGH",
+    "public_basis": "Exact Robinhood release timestamp. Tank 90-day history and web check found only the earlier rumor (https://x.com/tier10k/status/2004100000000001201 at 16:29:40 UTC Dec 25); https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026 first confirms immediate availability and transfers.\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
-        "quote": "December 25, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
+        "quote": "MENLO PARK, Calif., December 25, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
         "object": "Lighter (LIT) spot trading for eligible US retail customers",
-        "fact_id": "OBS-01MAPR982F5F2TVPEC80V3HDHE.1",
+        "fact_id": "OBS-01MAQ153B8QCF28NPWYZW5MPWE.1",
         "subject": "Robinhood Crypto",
         "evidence": [
           {
-            "quote": "December 25, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
+            "quote": "MENLO PARK, Calif., December 25, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
             "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM"
           }
         ],
         "verified": true,
         "predicate": "launched",
         "supersedes": [
-          "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE.1",
-          "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE.2"
+          "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1.1",
+          "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1.2"
         ],
         "state_claim": "LIVE",
         "milestone_id": null,
@@ -97,8 +97,8 @@
       {
         "type": "STATE",
         "quote": "Deposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
-        "object": "LIT transfers and commission-free spot orders across 48 US states",
-        "fact_id": "OBS-01MAPR982F5F2TVPEC80V3HDHE.2",
+        "object": "LIT deposits, withdrawals and commission-free spot orders across 48 US states",
+        "fact_id": "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2",
         "subject": "Robinhood",
         "evidence": [
           {
@@ -115,31 +115,9 @@
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
-      },
-      {
-        "type": "STATE",
-        "quote": "Official: $LIT is now LIVE for spot trading on @RobinhoodApp across the US!",
-        "object": "US spot trading on Robinhood",
-        "fact_id": "OBS-01MAPR982F5F2TVPEC80V3HDHE.3",
-        "subject": "Lighter",
-        "evidence": [
-          {
-            "quote": "Official: $LIT is now LIVE for spot trading on @RobinhoodApp across the US!",
-            "item_id": "web-b1569c4d1f6415a6ec5677cf703f8676"
-          }
-        ],
-        "verified": true,
-        "predicate": "confirms",
-        "supersedes": [],
-        "state_claim": "LIVE",
-        "milestone_id": null,
-        "directionality": "SOURCE_SIDE_SUPPORT",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T14:04:39.887862+00:00"
+    "created_at": "2026-12-25T16:39:41.160865+00:00"
   }
 ]

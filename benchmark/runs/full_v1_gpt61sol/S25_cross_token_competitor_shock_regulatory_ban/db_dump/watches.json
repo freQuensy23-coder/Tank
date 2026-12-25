@@ -1,7 +1,7 @@
 [
   {
-    "watch_id": "CND-01MAPNS7XG25KK332V1FJMN07Q",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ2S9VSBDABBAZRFFVM0ZQX",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -36,17 +36,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.284196+00:00",
+    "expires_at": "2027-01-01T17:08:11.763255+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.284196+00:00",
+    "created_at": "2026-12-25T17:08:11.763255+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPNS7XH5TKZF79XA7PBX99V",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ2S9VTKRA6A5723355SNFN",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -78,17 +78,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.284196+00:00",
+    "expires_at": "2027-01-01T17:08:11.763255+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.284196+00:00",
+    "created_at": "2026-12-25T17:08:11.763255+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPNS7XH4HTNKDJGNGGY5D39",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ2S9VT0QFESQ4CKQ7346MJ",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -106,17 +106,87 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.284196+00:00",
+    "expires_at": "2027-01-01T17:08:11.763255+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.284196+00:00",
+    "created_at": "2026-12-25T17:08:11.763255+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPNS7XZSPCE3S6NHH49WB4K",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ2S9WAE73KPQVD6ZC0YX8R",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T17:08:11.781034+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T17:08:11.781034+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ2S9WAFV239VPGT24XMXJS",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T17:08:11.781034+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T17:08:11.781034+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ2S9W90K75GGTV1FYGWTRY",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": "ondo:ONDO",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -151,101 +221,76 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.2996+00:00",
-    "status": "ARMED",
+    "expires_at": "2027-01-01T17:08:11.781034+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.2996+00:00",
+    "fired_at": "2026-12-25T17:08:00+00:00",
+    "consumed_at": "2026-12-25T17:08:46.002553+00:00",
+    "created_at": "2026-12-25T17:08:11.781034+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPNS7Y0MN1XRQ6Q655QH79C",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ2TB9TK12ZM3PXYEZ8QPFW",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": "ondo:ONDO",
     "kind": "METRIC",
     "origin": "DECISION",
-    "role": "DOWNGRADE",
-    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "SELL",
-          "metric": "spot.cohort.direction",
+          "value": "HIGH",
+          "metric": "dc.class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         },
         {
-          "op": ">",
-          "value": 0.5,
-          "metric": "spot.cohort.cwb_sell",
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         }
       ]
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.2996+00:00",
+    "expires_at": "2027-01-01T17:08:46.002553+00:00",
     "status": "ARMED",
-    "needs_clear": false,
+    "needs_clear": true,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.2996+00:00",
+    "created_at": "2026-12-25T17:08:46.002553+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPNS7Y04E3ZZC1G1YF51T09",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
-    "token_id": "ondo:ONDO",
-    "kind": "METRIC",
-    "origin": "DECISION",
-    "role": "INVALIDATION",
-    "text": "A fatal contradiction invalidates the thesis.",
-    "expr": {
-      "op": "==",
-      "value": true,
-      "metric": "event.contradiction_fatal",
-      "window": "W1H",
-      "persist": {
-        "unit": "consecutive_windows",
-        "count": 1
-      }
-    },
-    "source_id": null,
-    "due_at": null,
-    "expires_at": "2027-01-01T13:20:58.2996+00:00",
-    "status": "ARMED",
-    "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T13:20:58.2996+00:00",
-    "every_min": null
-  },
-  {
-    "watch_id": "CND-01MAPNZGB6J3S78H5ACQEM9D7E",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "watch_id": "CND-01MAQ33DBHYJD1D625T33Q38D2",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "token_id": null,
     "kind": "SCHEDULE",
     "origin": "ANALYST",
     "role": null,
-    "text": "Has SEC published the complaint/order or a named Ethena action, or have SynthDollar/Ethena issued an authenticated response? Check whether new primary evidence changes applicability, redemptions or restrictions; send only decision-relevant findings. Verify any claimed ONDO fee flows before treating the OUSG exclusion as token capture.",
+    "text": "Has the SEC or court published the operative SynthDollar order/complaint, has SynthDollar or Ethena issued a response, or have Ethena-specific access/redemption restrictions emerged? Also check exact post-publication market coverage. Report only developments changing legal scope, token economics or the WAIT decisions.",
     "expr": null,
     "source_id": null,
-    "due_at": "2026-12-25T13:54:23.525977+00:00",
-    "expires_at": "2026-12-26T13:24:23.525977+00:00",
+    "due_at": "2026-12-25T17:43:43.02508+00:00",
+    "expires_at": "2026-12-26T17:13:43.02508+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T13:24:23.525977+00:00",
+    "created_at": "2026-12-25T17:13:43.02508+00:00",
     "every_min": 30
   }
 ]

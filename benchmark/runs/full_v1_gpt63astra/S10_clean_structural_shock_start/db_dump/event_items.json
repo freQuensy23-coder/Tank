@@ -1,20 +1,20 @@
 [
   {
-    "reading_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2",
-    "event_id": "EVT-01MAPQS1Y9GTPC3Z1X5GD05MB3",
+    "reading_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX",
+    "event_id": "EVT-01MAQ0EH6YZNNP9CSWZ5B7CJ9S",
     "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:52:43+00:00",
+    "public_at": "2026-12-25T16:24:35+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Exact Uniswap publication timestamp in same minute as Ethereum execution; no earlier publication of execution found. Earlier proposal timing unresolved (forum 404).\nchecked sources: Tank 90 days: no earlier execution\nchecked sources: Public search: earlier v2/v3 program distinct. https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162 returned 404; vote timing unresolved.\nchecked sources: https://x.com/Uniswap/status/2004100000000001001 2026-12-25 13:53 UTC omits Optimism; blog names it\nchecked sources: Etherscan block 26,912,400 2026-12-25 13:52 UTC\ntiming confidence: HIGH",
+    "public_basis": "First exact execution disclosure from S15; transaction visible in same minute. No earlier execution found; governance vote timing unresolved.\nchecked sources: Tank 90-day UNI events and Uniswap v4 items: no prior execution\nchecked sources: https://www.theblock.co/post/383742/uniswap-passes-unification-proposal December 2025 earlier burn framework, not #98\nchecked sources: https://x.com/Uniswap/status/2004100000000001001 2026-12-25 16:25 UTC execution\nchecked sources: https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302 2026-12-25 16:24 UTC\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "MONEY_FLOWING",
     "facts": [
       {
         "type": "STATE",
         "quote": "Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately.",
-        "object": "all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.1",
+        "object": "all v4 pools on five networks",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.1",
         "subject": "Uniswap",
         "evidence": [
           {
@@ -36,7 +36,7 @@
         "type": "MECHANISM",
         "quote": "Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD.",
         "object": "one-sixth of liquidity provider fees and all hook protocol fees",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2",
         "subject": "Firepit",
         "evidence": [
           {
@@ -55,21 +55,21 @@
         "verification_missing": null
       },
       {
-        "type": "FACT",
-        "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves",
+        "type": "STATE",
+        "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction",
         "object": "25 million unallocated UNI",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.3",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.3",
         "subject": "Uniswap treasury",
         "evidence": [
           {
-            "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves",
+            "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction",
             "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
           }
         ],
         "verified": true,
         "predicate": "burned",
         "supersedes": [],
-        "state_claim": null,
+        "state_claim": "MONEY_FLOWING",
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "PRIMARY_FACT",
@@ -77,21 +77,21 @@
         "verification_missing": null
       },
       {
-        "type": "STATE",
+        "type": "NUMBER",
         "quote": "Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD",
         "object": "25 million UNI valued at $176.25 million",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4",
         "subject": "Ethereum transaction",
         "evidence": [
           {
             "quote": "Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD",
-            "item_id": "web-95b0c14597ab5848bb5bb174a2e3502a"
+            "item_id": "web-e33e0f48789673eabb045a0d0b70d965"
           }
         ],
         "verified": true,
-        "predicate": "sent to the dead address",
+        "predicate": "sent to the burn address",
         "supersedes": [],
-        "state_claim": "MONEY_FLOWING",
+        "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "TECHNICAL",
@@ -100,9 +100,31 @@
       },
       {
         "type": "NUMBER",
+        "quote": "Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate",
+        "object": "$42 million annually above $96 million annually from v2/v3",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.5",
+        "subject": "Uniswap",
+        "evidence": [
+          {
+            "quote": "Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate",
+            "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
+          }
+        ],
+        "verified": true,
+        "predicate": "estimates additional burns of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
         "quote": "UNI's $4.28B market cap",
-        "object": "$4.28 billion",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.5",
+        "object": "$4.28 billion at announcement",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.6",
         "subject": "Uniswap",
         "evidence": [
           {
@@ -111,51 +133,7 @@
           }
         ],
         "verified": true,
-        "predicate": "cites a UNI market cap of",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "NUMBER",
-        "quote": "the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate",
-        "object": "$42 million annually above $96 million annually for v2/v3",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.6",
-        "subject": "Uniswap",
-        "evidence": [
-          {
-            "quote": "the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate",
-            "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
-          }
-        ],
-        "verified": true,
-        "predicate": "projects additional burns of",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "NUMBER",
-        "quote": "trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain)",
-        "object": "$21.4 billion monthly v4 volume over 90 days across four networks",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.7",
-        "subject": "Uniswap",
-        "evidence": [
-          {
-            "quote": "trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain)",
-            "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
-          }
-        ],
-        "verified": true,
-        "predicate": "bases estimates on",
+        "predicate": "reports a UNI market cap of",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -166,18 +144,18 @@
       },
       {
         "type": "TIMESTAMP",
-        "quote": "December 25, 2026 13:52 UTC",
-        "object": "December 25, 2026",
-        "fact_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.8",
+        "quote": "December 25, 2026 16:24 UTC",
+        "object": "25 December 2026 at 16:24 UTC",
+        "fact_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.7",
         "subject": "Uniswap",
         "evidence": [
           {
-            "quote": "December 25, 2026 13:52 UTC",
+            "quote": "December 25, 2026 16:24 UTC",
             "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG"
           }
         ],
         "verified": true,
-        "predicate": "announced execution on",
+        "predicate": "dated the execution announcement",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -188,6 +166,6 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:55:49.321002+00:00"
+    "created_at": "2026-12-25T16:27:21.694795+00:00"
   }
 ]

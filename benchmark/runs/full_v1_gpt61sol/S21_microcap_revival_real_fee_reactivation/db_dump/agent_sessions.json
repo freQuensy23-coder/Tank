@@ -1,11 +1,11 @@
 [
   {
-    "session_id": "SES-01MAPMM8W3886K7P9R4ZFW78DY",
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
+    "session_id": "SES-01MAQ2E3EB721022BMKJYHCFGH",
+    "event_id": "EVT-01MAQ2FE6ZRXVHGX88BPZ8A5P8",
     "status": "OPEN",
     "status_reason": null,
-    "opened_at": "2026-12-25T13:00:46.851687+00:00",
-    "last_input_at": "2026-12-25T13:07:22.184499+00:00",
+    "opened_at": "2026-12-25T17:02:04.747602+00:00",
+    "last_input_at": "2026-12-25T17:10:12.825385+00:00",
     "closed_at": null,
     "turn_started_at": null,
     "turn_attempts": 0,
@@ -35,7 +35,7 @@
       "hyperliquid:HYPE": 1,
       "pancakeswap:CAKE": 1
     },
-    "sandbox_spec": "85952d611096bc72baba126e151c4bb0d988ae9ad3515871c3759952143f6bed",
+    "sandbox_spec": "8a18d1a99aeecdfd61cc9a5124001f20c6cb174a59386008fa1d0a00e387750e",
     "model": "gpt-6.1-sol",
     "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
   }

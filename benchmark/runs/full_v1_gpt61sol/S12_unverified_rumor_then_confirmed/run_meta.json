@@ -1,15 +1,15 @@
 {
   "scenario_id": "S12_unverified_rumor_then_confirmed",
   "model": "gpt-6.1-sol",
-  "elapsed_s": 412.1,
-  "llm_requests": 36,
-  "input_tokens": 2479840,
-  "output_tokens": 10755,
+  "elapsed_s": 465.0,
+  "llm_requests": 37,
+  "input_tokens": 2584997,
+  "output_tokens": 11897,
   "events_count": 1,
   "cards_count": 2,
-  "watches_count": 4,
-  "alerts_sent": 3,
-  "completed_at": "2026-12-25T03:04:26.613248+00:00",
+  "watches_count": 6,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T17:02:12.661636+00:00",
   "warning": null,
   "error": null
 }

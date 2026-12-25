@@ -1,15 +1,15 @@
 {
   "scenario_id": "S17_insider_pre_event_frontrunning",
   "model": "gpt-6.1-sol",
-  "elapsed_s": 257.7,
-  "llm_requests": 23,
-  "input_tokens": 1549030,
-  "output_tokens": 7191,
+  "elapsed_s": 448.5,
+  "llm_requests": 37,
+  "input_tokens": 2835491,
+  "output_tokens": 12198,
   "events_count": 1,
   "cards_count": 1,
-  "watches_count": 4,
-  "alerts_sent": 3,
-  "completed_at": "2026-12-25T03:06:43.725116+00:00",
+  "watches_count": 6,
+  "alerts_sent": 5,
+  "completed_at": "2026-12-25T17:03:38.137335+00:00",
   "warning": null,
   "error": null
 }

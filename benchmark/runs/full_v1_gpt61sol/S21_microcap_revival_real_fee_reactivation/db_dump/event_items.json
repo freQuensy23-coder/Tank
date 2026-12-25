@@ -1,20 +1,20 @@
 [
   {
-    "reading_id": "OBS-01MAPMMZZZY4WQ2T6R152XP9D7",
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
+    "reading_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H",
+    "event_id": "EVT-01MAQ2FE6ZRXVHGX88BPZ8A5P8",
     "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T12:57:45+00:00",
+    "public_at": "2026-12-25T16:59:03+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Incoming exact publication metadata 12:57:45 UTC; official page shows 12:57 UTC. Public and Tank searches found no earlier restoration report; execution time alone is not public notice.\nchecked sources: Tank open events: no Euler EIP-74 match in 90 days.\nchecked sources: Tank 90-day item search found only incoming report.\nchecked sources: Public search and fetched official execution report, CEO blog and May fee-cut history: restoration is a different stage from prior fee suspension.\nchecked sources: Execution occurred at 02:30 UTC per report; earliest located publication is 12:57 UTC, not the execution time.\ntiming confidence: HIGH",
+    "public_basis": "Incoming primary forum publication timestamp; public history found no earlier execution announcement. Execution at 02:30 UTC is not evidence that publication occurred then; prior proposal timing unresolved.\nchecked sources: Tank open events, Euler, 90 days: none\nchecked sources: Tank items EIP-74, 90 days: incoming item only\nchecked sources: Public web history search: execution report, CEO confirmation and earlier zero-fee proposal; execution occurred 02:30 UTC, earliest supported publication 16:59 UTC\nchecked sources: Read official governance execution report and Euler CEO blog\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
         "quote": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, setting protocolFeeShare to 2000 bps (20%) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.",
-        "object": "20% protocol fee share on Ethereum and Monad",
-        "fact_id": "OBS-01MAPMMZZZY4WQ2T6R152XP9D7.1",
+        "object": "20% protocol fee share and EUL buyback controller reactivation",
+        "fact_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.1",
         "subject": "Euler",
         "evidence": [
           {
@@ -23,7 +23,7 @@
           }
         ],
         "verified": true,
-        "predicate": "executed EIP-74 setting",
+        "predicate": "has executed",
         "supersedes": [],
         "state_claim": "LIVE",
         "milestone_id": null,
@@ -33,58 +33,21 @@
         "verification_missing": null
       },
       {
-        "type": "STATE",
-        "quote": "unpausing the Fee Flow EUL buyback controller.",
-        "object": "EUL buyback controller",
-        "fact_id": "OBS-01MAPMMZZZY4WQ2T6R152XP9D7.2",
-        "subject": "Euler",
-        "evidence": [
-          {
-            "quote": "unpausing the Fee Flow EUL buyback controller.",
-            "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44"
-          }
-        ],
-        "verified": true,
-        "predicate": "unpaused the",
-        "supersedes": [],
-        "state_claim": "LIVE",
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      }
-    ],
-    "contradictions": [],
-    "created_at": "2026-12-25T13:01:10.527483+00:00"
-  },
-  {
-    "reading_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET",
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
-    "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
-    "link": "STATE_UPDATE",
-    "public_at": "2026-12-25T12:57:45+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Execution report published 12:57 UTC, CEO blog 12:58 UTC, December 25; new details from fetched primary pages.\ntiming confidence: HIGH",
-    "freshness": "FRESH",
-    "stage_after": null,
-    "facts": [
-      {
-        "type": "STATE",
+        "type": "MECHANISM",
         "quote": "Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).",
-        "object": "weekly fee-funded EUL purchases routed to DAO treasury",
-        "fact_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1",
-        "subject": "Euler",
+        "object": "EUL routed to the DAO Treasury through weekly auctions",
+        "fact_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2",
+        "subject": "Fee Flow",
         "evidence": [
           {
             "quote": "Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).",
-            "item_id": "web-0bd06bed334c9c21e871530a82d77514"
+            "item_id": "web-276d64d242188b79cdac3c928fd63a62"
           }
         ],
         "verified": true,
-        "predicate": "activated",
+        "predicate": "converts protocol fees into",
         "supersedes": [],
-        "state_claim": "LIVE",
+        "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "PRIMARY_FACT",
@@ -92,21 +55,21 @@
         "verification_missing": null
       },
       {
-        "type": "STATE",
+        "type": "FACT",
         "quote": "Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability (renouncing the 2.718%/yr mint option permanently).",
-        "object": "annual 2.718% inflation mint option",
-        "fact_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.2",
+        "object": "the 2.718% yearly inflation mint capability",
+        "fact_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.3",
         "subject": "Euler DAO",
         "evidence": [
           {
             "quote": "Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability (renouncing the 2.718%/yr mint option permanently).",
-            "item_id": "web-0bd06bed334c9c21e871530a82d77514"
+            "item_id": "web-276d64d242188b79cdac3c928fd63a62"
           }
         ],
         "verified": true,
-        "predicate": "permanently renounced the",
+        "predicate": "permanently renounced",
         "supersedes": [],
-        "state_claim": "LIVE",
+        "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "PRIMARY_FACT",
@@ -115,18 +78,18 @@
       },
       {
         "type": "NUMBER",
-        "quote": "routing an estimated ~$5.6M annualized directly into EUL buybacks.",
-        "object": "$5.6 million annualized EUL buybacks",
-        "fact_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.3",
+        "quote": "Default protocolFeeShare is now live at 20% (2000 bps) and Fee Flow buyback auctions are active immediately, routing an estimated ~$5.6M annualized directly into EUL buybacks.",
+        "object": "$5.6 million per year; not realized purchases",
+        "fact_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.4",
         "subject": "Euler CEO",
         "evidence": [
           {
-            "quote": "routing an estimated ~$5.6M annualized directly into EUL buybacks.",
-            "item_id": "web-5bef1186118a0327218a43be40e6efce"
+            "quote": "Default protocolFeeShare is now live at 20% (2000 bps) and Fee Flow buyback auctions are active immediately, routing an estimated ~$5.6M annualized directly into EUL buybacks.",
+            "item_id": "web-0cbb3be7e797738a1279c3319795ab58"
           }
         ],
         "verified": true,
-        "predicate": "estimates",
+        "predicate": "estimates annualized buybacks at",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -138,13 +101,94 @@
       {
         "type": "NUMBER",
         "quote": "At EUL's current ~$22.1M market cap ($0.92/EUL, 24.03M circulating, $25.0M FDV)",
-        "object": "approximately $22.1 million EUL market capitalization at December 25",
-        "fact_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.4",
+        "object": "approximately $22.1 million",
+        "fact_id": "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.5",
         "subject": "Euler CEO",
         "evidence": [
           {
             "quote": "At EUL's current ~$22.1M market cap ($0.92/EUL, 24.03M circulating, $25.0M FDV)",
-            "item_id": "web-5bef1186118a0327218a43be40e6efce"
+            "item_id": "web-0cbb3be7e797738a1279c3319795ab58"
+          }
+        ],
+        "verified": true,
+        "predicate": "quotes current EUL capitalization at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T17:02:48.543583+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAQ2NR2ZNKC3F2K5N0P27NGK",
+    "event_id": "EVT-01MAQ2FE6ZRXVHGX88BPZ8A5P8",
+    "item_id": "web-4242634be22a139837c06713e147f7a4",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T16:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Explorer page dated December 25, 16:58 UTC, minute precision represented as enclosing hour. Execution report separately says 02:30 UTC; exact block timestamp unresolved.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)",
+        "object": "20% protocol fee share and active auction controller",
+        "fact_id": "OBS-01MAQ2NR2ZNKC3F2K5N0P27NGK.1",
+        "subject": "Ethereum explorer",
+        "evidence": [
+          {
+            "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)",
+            "item_id": "web-4242634be22a139837c06713e147f7a4"
+          }
+        ],
+        "verified": true,
+        "predicate": "shows successful calls for",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+        "object": "vault interest fees, not explicitly gross borrower interest",
+        "fact_id": "OBS-01MAQ2NR2ZNKC3F2K5N0P27NGK.2",
+        "subject": "Euler execution report",
+        "evidence": [
+          {
+            "quote": "Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+            "item_id": "web-276d64d242188b79cdac3c928fd63a62"
+          }
+        ],
+        "verified": true,
+        "predicate": "defines the 20% share against",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).",
+        "object": "$28 million annual gross interest on $480 million borrowed",
+        "fact_id": "OBS-01MAQ2NR2ZNKC3F2K5N0P27NGK.3",
+        "subject": "Euler execution report",
+        "evidence": [
+          {
+            "quote": "Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).",
+            "item_id": "web-276d64d242188b79cdac3c928fd63a62"
           }
         ],
         "verified": true,
@@ -159,35 +203,37 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:01:35.935036+00:00"
+    "created_at": "2026-12-25T17:06:15.263189+00:00"
   },
   {
-    "reading_id": "OBS-01MAPMV6T51F5G47JXJPGZZ1FQ",
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
-    "item_id": "web-864bac54ec4ef9bbb33ce3aad4c41ee1",
+    "reading_id": "OBS-01MAQ2QAPGAWYEFFGVQE3FVGWF",
+    "event_id": "EVT-01MAQ2FE6ZRXVHGX88BPZ8A5P8",
+    "item_id": "web-4242634be22a139837c06713e147f7a4",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T12:56:00+00:00",
+    "public_at": "2026-12-25T16:58:00+00:00",
     "public_precision": "HOUR",
-    "public_basis": "Explorer page labels confirmation December 25 12:56 UTC; earlier public technical artifact than 12:57 forum report, minute precision only.\ntiming confidence: MEDIUM",
+    "public_basis": "Explorer page time is 16:58 UTC, only minute-resolved; no exact block timestamp obtained. API observation at 17:05 UTC confirms provider numbers, not realized post-reactivation auctions.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
-        "type": "STATE",
+        "type": "FACT",
         "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)",
-        "object": "default fee share changed from zero to 2,000 basis points",
-        "fact_id": "OBS-01MAPMV6T51F5G47JXJPGZZ1FQ.1",
+        "object": "a default fee-share change from 0 to 2000 bps",
+        "fact_id": "OBS-01MAQ2QAPGAWYEFFGVQE3FVGWF.1",
         "subject": "Ethereum explorer",
         "evidence": [
           {
             "quote": "ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)",
-            "item_id": "web-864bac54ec4ef9bbb33ce3aad4c41ee1"
+            "item_id": "web-4242634be22a139837c06713e147f7a4"
           }
         ],
         "verified": true,
         "predicate": "shows",
-        "supersedes": [],
-        "state_claim": "LIVE",
+        "supersedes": [
+          "OBS-01MAQ2NR2ZNKC3F2K5N0P27NGK.1"
+        ],
+        "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "TECHNICAL",
@@ -197,120 +243,39 @@
       {
         "type": "STATE",
         "quote": "FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL",
-        "object": "active Fee Flow controller",
-        "fact_id": "OBS-01MAPMV6T51F5G47JXJPGZZ1FQ.2",
+        "object": "active Fee Flow controller with 25,000 EUL initial auction price",
+        "fact_id": "OBS-01MAQ2QAPGAWYEFFGVQE3FVGWF.2",
         "subject": "Ethereum explorer",
         "evidence": [
           {
             "quote": "FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL",
-            "item_id": "web-864bac54ec4ef9bbb33ce3aad4c41ee1"
-          }
-        ],
-        "verified": true,
-        "predicate": "shows an",
-        "supersedes": [],
-        "state_claim": "LIVE",
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "STATE",
-        "quote": "EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
-        "object": "ADMIN_ROLE revocation disabling inflation minting",
-        "fact_id": "OBS-01MAPMV6T51F5G47JXJPGZZ1FQ.3",
-        "subject": "Ethereum explorer",
-        "evidence": [
-          {
-            "quote": "EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
-            "item_id": "web-864bac54ec4ef9bbb33ce3aad4c41ee1"
-          }
-        ],
-        "verified": true,
-        "predicate": "shows",
-        "supersedes": [],
-        "state_claim": "LIVE",
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      }
-    ],
-    "contradictions": [],
-    "created_at": "2026-12-25T13:04:34.11765+00:00"
-  },
-  {
-    "reading_id": "OBS-01MAPMY2B5JMSCE5S56Q53WREE",
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
-    "item_id": "web-c15f6b40a80fa298390917122b77e445",
-    "link": "CORROBORATION",
-    "public_at": "2026-12-25T13:04:45.840884+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Issuer execution report and provider endpoint observed in research; provider values have no dated chart or independent auction reconciliation.\ntiming confidence: LOW",
-    "freshness": "FRESH",
-    "stage_after": null,
-    "facts": [
-      {
-        "type": "MECHANISM",
-        "quote": "20% of vault interest fee",
-        "object": "vault interest fees, not explicitly all borrower interest",
-        "fact_id": "OBS-01MAPMY2B5JMSCE5S56Q53WREE.1",
-        "subject": "Euler execution report",
-        "evidence": [
-          {
-            "quote": "20% of vault interest fee",
-            "item_id": "web-0bd06bed334c9c21e871530a82d77514"
-          }
-        ],
-        "verified": true,
-        "predicate": "describes the 20% share as a share of",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "NUMBER",
-        "quote": "totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).",
-        "object": "$28 million annual gross interest and $5.6 million buyback estimate",
-        "fact_id": "OBS-01MAPMY2B5JMSCE5S56Q53WREE.2",
-        "subject": "Euler execution report",
-        "evidence": [
-          {
-            "quote": "totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).",
-            "item_id": "web-0bd06bed334c9c21e871530a82d77514"
+            "item_id": "web-4242634be22a139837c06713e147f7a4"
           }
         ],
         "verified": true,
         "predicate": "reports",
         "supersedes": [],
-        "state_claim": null,
+        "state_claim": "LIVE",
         "milestone_id": null,
         "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
+        "evidence_class": "TECHNICAL",
         "approval_dependency": null,
         "verification_missing": null
       },
       {
         "type": "NUMBER",
         "quote": "{\"name\":\"euler\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-        "object": "$125,000 holders revenue over 24h; scope not reconciled",
-        "fact_id": "OBS-01MAPMY2B5JMSCE5S56Q53WREE.3",
-        "subject": "DefiLlama Euler endpoint",
+        "object": "$125,000 over 24h and $3.75 million over 30d",
+        "fact_id": "OBS-01MAQ2QAPGAWYEFFGVQE3FVGWF.3",
+        "subject": "DefiLlama Euler holder-revenue endpoint",
         "evidence": [
           {
             "quote": "{\"name\":\"euler\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-            "item_id": "web-c15f6b40a80fa298390917122b77e445"
+            "item_id": "web-8d9fdcdb9899059a05505f7933ce1da4"
           }
         ],
         "verified": true,
-        "predicate": "reports",
+        "predicate": "reports holder revenue of",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -321,6 +286,6 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:06:07.845265+00:00"
+    "created_at": "2026-12-25T17:07:07.088794+00:00"
   }
 ]

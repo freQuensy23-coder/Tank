@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MAPMMZZZFKG6MXVSD1VRM330",
-    "statement": "Euler reports EIP-74 executed, restoring a 20% protocol fee share and reactivating EUL buybacks on Ethereum and Monad.",
+    "event_id": "EVT-01MAQ2FE6ZRXVHGX88BPZ8A5P8",
+    "statement": "Euler executes EIP-74: restores 20% protocol fee share and EUL buyback auctions on Ethereum and Monad, and reports permanent inflation mint-role renunciation.",
     "token_ids": [
       "euler:EUL"
     ],
@@ -17,91 +17,88 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Official execution report and CEO blog confirm live buyback auctions and permanent mint-role renunciation; run-rate is an issuer estimate, not realized flow.",
+    "certainty_reason": "Euler governance execution report and CEO's official blog confirm activation and permanent mint-role renunciation; transaction verification remains separate.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T12:57:45+00:00",
+    "public_at": "2026-12-25T16:59:03+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T13:00:46.845145+00:00",
-    "last_news_at": "2026-12-25T13:01:10.527483+00:00",
+    "known_at": "2026-12-25T17:02:04.739758+00:00",
+    "last_news_at": "2026-12-25T17:02:48.543583+00:00",
     "class": "STRUCTURAL_SHOCK",
-    "major_at": "2026-12-25T13:02:08.913342+00:00",
+    "major_at": "2026-12-25T17:03:22.097563+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "Public and Tank history checks located prior fee suspension, but not dated EIP-74 approval expectations.",
+          "rationale": "Earlier zero-fee policy established; prior EIP-74 approval timing and exact execution/public-knowledge chronology unresolved.",
           "proposed_by": "LLM"
         },
         "magnitude": {
-          "value": 8,
-          "evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.3",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.4"
-          ],
-          "rationale": "Estimated annual buybacks $5.6m / issuer spot capitalization $22.1m = 25.34%; not observed flow.",
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "CEO forecast divided by quoted capitalization is 25.34% annually, but effective vault interest-fee base and completed auctions are missing; not a measured economic numerator.",
           "proposed_by": "LLM"
         },
         "permanence": {
           "value": 10,
           "evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.2"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.3"
           ],
-          "rationale": "Permanent renunciation of annual 2.718% mint capability, per execution report.",
+          "rationale": "Official report describes permanent mint-authority renunciation; raw complete role enumeration not obtained. Fee share can still change.",
           "proposed_by": "LLM"
         },
         "implementation": {
           "value": 8,
           "reason": null,
           "evidence": [
-            "OBS-01MAPMMZZZY4WQ2T6R152XP9D7.1",
-            "OBS-01MAPMMZZZY4WQ2T6R152XP9D7.2",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.2"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.1",
+            "OBS-01MAQ2QAPGAWYEFFGVQE3FVGWF.2"
           ],
-          "rationale": "Primary execution report explicitly establishes live settings and controller.",
+          "rationale": "Live controller corroborated by explorer summary; completed post-reactivation auctions unverified.",
           "proposed_by": "LLM"
         },
         "mechanical_flows": {
           "value": 4,
           "evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.3"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2"
           ],
-          "rationale": "Weekly fee-conversion auction schedule active; realized size versus daily volume not established.",
+          "rationale": "Weekly fee-funded auction cycles active; realized size versus trading volume unverified.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
-          "value": 9,
+          "value": 8,
           "evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2"
           ],
-          "rationale": "Active fee-funded weekly EUL auction demand with tokens sent to treasury.",
+          "rationale": "Active fee auctions acquire EUL for the DAO Treasury, not cash dividends.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": null,
           "reason": "NOT_SUPPORTED",
           "evidence": [],
-          "rationale": "No new investor eligibility or access channel established.",
+          "rationale": "No new investor channel or user-access change established.",
           "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "RECURRING",
         "dependencies": [
-          "Realized auction payments depend on collected fees and auction participation; estimated run-rate depends on borrow demand."
+          "Collectible vault interest fees",
+          "Completed weekly auctions",
+          "Sustained borrowing demand"
         ],
         "impact_start": "NOW",
         "timing_confidence": "MEDIUM",
-        "time_to_materiality": "Controller active now; weekly cycles determine realized purchases. Annualized estimate is not a guaranteed payout."
+        "time_to_materiality": "Controller active; purchases depend on fee realization and auction completion. No dated first completed auction obtained."
       },
-      "assessed_at": "2026-12-25T13:02:08.913342Z",
+      "assessed_at": "2026-12-25T17:08:39.482765Z",
       "class_reasons": [
-        "Primary report confirms permanent removal of the annual inflation mint option, changing potential supply.",
-        "Fee-funded weekly EUL auctions reactivate; CEO estimates $5.6 million annualized against $22.1 million spot capitalization. This is an estimate, not realized yield."
+        "Active fee-to-EUL auctions and reported permanent removal of the inflation mint option change token demand and future supply rights.",
+        "The advertised $5.6 million yearly forecast is not independently reproducible: protocol share applies to vault interest fees, but the report multiplies gross borrower interest. Actual recurring purchases remain unquantified."
       ],
       "capture_chains": [
         {
@@ -125,11 +122,12 @@
             "type": "BUYBACK",
             "active": true,
             "evidence": [
-              "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1"
+              "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2",
+              "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.4"
             ]
           },
           "protocol_capture": {
-            "unit": "USD/year",
+            "unit": "USD/year reconciled",
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "window": null,
@@ -137,7 +135,7 @@
             "precision": null,
             "observed_at": null
           },
-          "capture_recipient": "Euler DAO treasury receives auction-acquired EUL; not cash distributions to holders.",
+          "capture_recipient": "Euler DAO Treasury",
           "eligible_activity": {
             "unit": "USD/year",
             "value": null,
@@ -148,51 +146,36 @@
             "observed_at": null
           },
           "headline_activity": {
-            "unit": "USD/year",
+            "unit": "USD/year advertised buyback forecast",
+            "value": 5600000,
+            "reason": null,
+            "window": "annualized at December 25, 2026",
+            "coverage": null,
+            "precision": "HOUR",
+            "observed_at": "2026-12-25T17:00:00Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "percent/year verified",
             "value": null,
-            "reason": "NOT_SUPPORTED",
+            "reason": "NOT_ESTIMABLE",
             "window": null,
             "coverage": null,
             "precision": null,
             "observed_at": null
           },
-          "token_flow_pct_mcap": {
-            "unit": "percent/year",
-            "value": 25.34,
-            "reason": null,
-            "window": "annualized at December 25, 2026",
-            "coverage": "Issuer estimated buybacks / issuer spot capitalization",
-            "precision": "APPROXIMATE",
-            "observed_at": "2026-12-25T12:58:00Z"
-          },
           "token_flow_annual_usd": {
-            "unit": "USD/year",
-            "value": 5600000,
-            "reason": null,
-            "window": "annualized at December 25, 2026",
-            "coverage": "Issuer estimate, not realized purchases",
-            "precision": "APPROXIMATE",
-            "observed_at": "2026-12-25T12:58:00Z"
+            "unit": "USD/year verified recurring purchases",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
           }
         }
       ],
       "added_token_ids": [],
-      "magnitude_basis": {
-        "kind": "TOKEN_MECHANICAL",
-        "numerator": {
-          "unit": "USD/year",
-          "quote": "routing an estimated ~$5.6M annualized directly into EUL buybacks.",
-          "value": 5600000,
-          "claim_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.3"
-        },
-        "denominator": {
-          "unit": "USD",
-          "quote": "At EUL's current ~$22.1M market cap ($0.92/EUL, 24.03M circulating, $25.0M FDV)",
-          "value": 22100000,
-          "claim_id": "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.4"
-        },
-        "denominator_window": "SPOT"
-      }
+      "magnitude_basis": {}
     },
     "beneficiaries": {
       "edges": [
@@ -201,17 +184,18 @@
           "layer": "LENDING_COLLATERAL",
           "capture": "DIRECT",
           "current": true,
-          "edge_id": "EDG-01MAPMR16039VQCRXX97FFYB5G",
+          "edge_id": "EDG-01MAQ2HBCWMG5DVRJ123ZDHNYF",
           "credible": true,
           "evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.2"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.1",
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2",
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.3"
           ],
           "token_id": "euler:EUL",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "euler",
-          "causal_chain": "Euler protocol fees fund weekly auctions paid in EUL, sent to DAO treasury; direct token demand rather than cash dividends.",
+          "causal_chain": "Euler vault protocol fees fund weekly auctions acquiring EUL for its DAO Treasury; removing mint authority also eliminates that inflation option.",
           "capture_class": "DIRECT",
           "capture_score": 7,
           "directionality": "NONE",
@@ -219,61 +203,61 @@
           "exposure_score": 8,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.2",
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.4"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.1",
-            "OBS-01MAPMNRSZWKCM3RAHTZWCXGET.2"
+            "OBS-01MAQ2FE6ZWJEFPPPAKQJWP73H.1"
           ],
           "negative_mechanism_evidence": []
         }
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "No external exchange named as required auction venue.",
+          "note": "No execution venue is named for the auction mechanism.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "ORACLE_DATA": {
-          "note": "No oracle change or fee recipient identified.",
+          "note": "No oracle change or incremental paid data demand established.",
           "edges": [],
-          "status": "UNKNOWN"
+          "status": "NONE"
         },
         "ISSUER_PRODUCT": {
-          "note": "No separate issuer or tokenized product selected.",
+          "note": "No separate issuer or tokenized product gains an evidenced fee stream.",
           "edges": [],
           "status": "NONE"
         },
         "INTEROPERABILITY": {
-          "note": "No messaging or bridge requirement identified.",
+          "note": "No bridge or cross-chain messaging rail specified.",
           "edges": [],
           "status": "NONE"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "Ethereum and Monad named; no registered secondary economic mechanism established.",
+          "note": "Ethereum and Monad are named, but no material incremental settlement-token economic benefit is established.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "DAO treasury receipt is internal custody, not selection of an external custodian.",
+          "note": "DAO Treasury receives EUL; no external custodian or compliance provider named.",
           "edges": [],
           "status": "NONE"
         },
         "LENDING_COLLATERAL": {
-          "note": "Euler is primary; no other lending protocol benefits through an evidenced fee or collateral link.",
+          "note": "Euler is the primary beneficiary; no causal evidence of competitor share loss.",
           "edges": [
-            "EDG-01MAPMR16039VQCRXX97FFYB5G"
+            "EDG-01MAQ2HBCWMG5DVRJ123ZDHNYF"
           ],
           "status": "FOUND"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "Native Fee Flow auctions named; no external solver selection evidenced.",
+          "note": "Auction controller identified; no external execution-token beneficiary evidenced.",
           "edges": [],
           "status": "UNKNOWN"
         }
       },
-      "mapped_at": "2026-12-25T13:02:50.048851Z",
+      "mapped_at": "2026-12-25T17:03:51.196510Z",
       "analysis_set": [
         "euler:EUL"
       ],
@@ -282,7 +266,7 @@
         "edge_id": null
       },
       "added_token_ids": [],
-      "no_credible_secondary_reason": "No accepted evidence establishes another token's required rail and economic capture; competitor share loss is not demonstrated."
+      "no_credible_secondary_reason": "Only Euler has an evidenced active token mechanism and material exposure; network names and competitors do not establish secondary capture."
     },
     "reviews": []
   }

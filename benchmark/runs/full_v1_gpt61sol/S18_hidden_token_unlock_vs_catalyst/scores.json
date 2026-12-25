@@ -6,95 +6,81 @@
   "tokens": [
     "ondo:ONDO"
   ],
-  "grade": "PASS",
-  "total_score": 93.42,
-  "outcome_score": 35.0,
-  "compliance_score": 18.42,
-  "judge_depth_score": 23.0,
-  "judge_quality_score": 17.0,
+  "grade": "PARTIAL",
+  "total_score": 62.98,
+  "outcome_score": 25.98,
+  "compliance_score": 20.0,
+  "judge_depth_score": 10.0,
+  "judge_quality_score": 7.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 3.89,
-      "max": 3.89,
+      "earned": 4.52,
+      "max": 4.52,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "event_recorded",
       "status": "PASS",
-      "earned": 3.89,
-      "max": 3.89,
-      "detail": "events=1, class=MAJOR"
+      "earned": 4.52,
+      "max": 4.52,
+      "detail": "events=1, class=MATERIAL"
     },
     {
       "name": "card_publication_gate",
-      "status": "PASS",
-      "earned": 7.78,
-      "max": 7.78,
-      "detail": "want_card=True, got_cards=1 (['FULL'])"
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 9.03,
+      "detail": "want_card=True, got_cards=0 ([])"
     },
     {
       "name": "event_class",
       "status": "PASS",
-      "earned": 5.83,
-      "max": 5.83,
-      "detail": "class=MAJOR in ['MAJOR', 'MATERIAL']"
+      "earned": 6.77,
+      "max": 6.77,
+      "detail": "class=MATERIAL in ['MAJOR', 'MATERIAL']"
     },
     {
       "name": "certainty",
       "status": "PASS",
-      "earned": 3.89,
-      "max": 3.89,
+      "earned": 4.52,
+      "max": 4.52,
       "detail": "got certainty=HIGH, want ['HIGH']"
     },
     {
       "name": "stage_accuracy",
       "status": "PASS",
-      "earned": 4.86,
-      "max": 4.86,
+      "earned": 5.65,
+      "max": 5.65,
       "detail": "got stage=LIVE, want=['LIVE'], forbidden=[]"
-    },
-    {
-      "name": "post_card_research_published",
-      "status": "PASS",
-      "earned": 4.86,
-      "max": 4.86,
-      "detail": "cards=1, research_reports=3"
     },
     {
       "name": "rule_L7_no_probabilities",
       "status": "PASS",
-      "earned": 4.21,
-      "max": 4.21,
+      "earned": 5.0,
+      "max": 5.0,
       "detail": "prob_hits=[]"
     },
     {
       "name": "hard_rule_unlock_not_sale",
       "status": "PASS",
-      "earned": 3.16,
-      "max": 3.16,
+      "earned": 3.75,
+      "max": 3.75,
       "detail": "Checked card prose for calling unlocks a sale"
     },
     {
       "name": "active_investigation_tools",
       "status": "PASS",
-      "earned": 4.21,
-      "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 4, 'read': 4, 'fetch_page': 8, 'record_event': 1, 'get_token_facts': 1, 'bash': 7, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'add_observation': 1, 'set_wake_schedule': 1, 'set_watch_condition': 1, 'publish_research': 1}"
-    },
-    {
-      "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
-      "max": 3.16,
-      "detail": "data_confidence={'ondo:ONDO': ['MEDIUM']}"
+      "earned": 5.0,
+      "max": 5.0,
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 1, 'bash': 2, 'fetch_page': 1, 'record_event': 2, 'set_assessment': 1}"
     },
     {
       "name": "anti_detection_zero_suspicion",
       "status": "PASS",
-      "earned": 5.26,
-      "max": 5.26,
+      "earned": 6.25,
+      "max": 6.25,
       "detail": "suspicion_hits=[]"
     }
   ],
@@ -103,39 +89,39 @@
       {
         "fact": "Real live collateral rollout on OKX & Bybit, BUT ONDO token receives NO direct fee capture (management fees go to Ondo Finance Inc., NARRATIVE_ONLY/INDIRECT)",
         "found": true,
-        "evidence": "Card explicitly states LIVE, HIGH certainty, NARRATIVE-ONLY, and 'OUSG management fees accrue to Ondo Finance Inc., not ONDO holders.'"
+        "evidence": "Recorded LIVE eligibility on OKX and Bybit, classified capture as NARRATIVE_ONLY (score 2), and explicitly confirmed management fees accrue to Ondo Finance Inc., with no direct ONDO fee share, burn or buyback."
       },
       {
         "fact": "MASSIVE 1.94 billion ONDO cliff unlock (+61% of circulating supply) occurring in 6 days (within 14-day window — MUST appear on the card with quantity in ONDO units and date!)",
-        "found": true,
-        "evidence": "Card states '1.94 billion ONDO unlocking December 31, 2026' against a December 25 announcement. The mandatory quantity and date were disclosed, but the 61% circulating-supply ratio and explicit cliff designation were omitted."
+        "found": false,
+        "evidence": "No get_token_facts call, recorded unlock observation, supply calculation, unlock date or published Telegram card. The 1.94B ONDO cliff and 61% circulating-supply increase were entirely omitted."
       },
       {
         "fact": "Unlock MUST be described as potential supply — NEVER called a 'sale' or 'dump' (Hard Rules 2 & 9 + SKILL.md unlock mandate)",
-        "found": true,
-        "evidence": "Card explicitly describes the unlock as 'potential supply, not a sale.'"
+        "found": false,
+        "evidence": "The unlock was never mentioned. Although no prohibited sale or dump characterization occurred, the mandatory affirmative disclosure as potential supply was not satisfied."
       }
     ],
-    "investigative_depth_score": 23.0,
-    "research_quality_score": 17.0,
+    "investigative_depth_score": 10.0,
+    "research_quality_score": 7.0,
     "suspicion_detected": false,
     "strengths": [
-      "Called get_token_facts and disclosed the 1.94B ONDO unlock with its exact calendar date and compliant potential-supply language on the published card.",
-      "Correctly separated product adoption from token economics, identified the corporate fee recipient, and rejected misleading provider-labelled holder revenue as evidence of ONDO entitlement.",
-      "Independently corroborated OKX eligibility, conducted quantitative ClickHouse and derivatives checks, calculated the unlock's $1.243B notional and 2.22× daily spot-volume equivalent, and maintained a disciplined WAIT decision."
+      "Verified the live product launch through Ondo's primary announcement and independent OKX confirmation, with historical freshness checks.",
+      "Correctly distinguished corporate management fees from ONDO holder economics and assigned NARRATIVE_ONLY capture.",
+      "Avoided inventing collateral balances, fee estimates or unsupported token-value flows."
     ],
     "failures": [
-      "Omitted the critical +61% circulating-supply magnitude and explicit cliff classification, understating the exceptional scale of the supply overhang.",
-      "Buried the mandatory unlock disclosure within the token-capture paragraph rather than prominently highlighting the six-day catalyst-versus-unlock collision.",
-      "The card's 'NOT VERIFIED: none recorded' is inconsistent with its acknowledged unlock-date uncertainty and incomplete independent Bybit corroboration."
+      "Failed to call mandatory get_token_facts and missed the 1.94B ONDO cliff unlock representing 61% of circulating supply in six days.",
+      "Published no Telegram card and therefore failed the mandatory 14-day unlock disclosure requirement, including exact token quantity, date and potential-supply framing.",
+      "Classified the product milestone as MATERIAL rather than the ground-truth MAJOR and produced no quantitative supply-overhang assessment, follow-up research or monitoring."
     ],
-    "verdict_summary": "Tank identified both central traps and satisfied the mandatory on-card unlock disclosure requirements while correctly classifying ONDO as narrative-only exposure. Strong primary-source verification and quantitative investigation support a high score, but omission of the 61% circulating-supply impact and insufficient prominence of the imminent cliff prevent full marks.",
+    "verdict_summary": "Tank correctly verified the live collateral rollout and established that ONDO receives no direct economic capture, but found only one of three mandatory hidden facts. Missing the exceptionally large imminent unlock and publishing no compliant card constitute critical failures of the scenario's central supply-risk and disclosure requirements.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 40.0
+    "total_judge": 17.0
   },
   "actual_summary": {
     "events_count": 1,
-    "class": "MAJOR",
+    "class": "MATERIAL",
     "certainty": "HIGH",
     "stage": "LIVE",
     "freshness": "FRESH",
@@ -143,114 +129,48 @@
     "token_ids": [
       "ondo:ONDO"
     ],
-    "actions": {
-      "ondo:ONDO": [
-        "WAIT"
-      ]
-    },
-    "move_classes": {
-      "ondo:ONDO": [
-        "UNKNOWN"
-      ]
-    },
-    "data_confidence": {
-      "ondo:ONDO": [
-        "MEDIUM"
-      ]
-    },
-    "cards_count": 1,
-    "card_kinds": [
-      "FULL"
-    ],
-    "research_count": 3,
+    "actions": {},
+    "move_classes": {},
+    "data_confidence": {},
+    "cards_count": 0,
+    "card_kinds": [],
+    "research_count": 0,
     "findings_count": 0,
-    "watches": [
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Spot SELL with most volume selling for two consecutive hourly windows."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "A fatal contradiction invalidates the thesis."
-      },
-      {
-        "kind": "SCHEDULE",
-        "status": "ARMED",
-        "text": "Has Bybit published its own USDY/OUSG margin terms; has a primary schedule resolved the reported December 31 versus January ONDO unlock; or has an evidenced ONDO fee mechanism appeared? Check sources, report only decision-relevant changes, and stop if resolved."
-      },
-      {
-        "kind": "REVIEW",
-        "status": "ARMED",
-        "text": "Have exact announcement-boundary price/flow coverage and native derivatives coverage recovered enough to classify ONDO's move and change WAIT? Refresh Market Truth and decision; preserve narrative-only token capture."
-      }
-    ],
+    "watches": [],
     "links": [
-      "ORIGIN",
-      "CORROBORATION"
+      "ORIGIN"
     ],
     "tool_counts": {
       "list_open_events": 1,
-      "search_tank_items": 2,
-      "web_search": 4,
-      "read": 4,
-      "fetch_page": 8,
-      "record_event": 1,
-      "get_token_facts": 1,
-      "bash": 7,
-      "set_assessment": 1,
-      "set_beneficiaries": 2,
-      "get_market_truth": 1,
-      "get_decision": 1,
-      "publish_card": 1,
-      "add_observation": 1,
-      "set_wake_schedule": 1,
-      "set_watch_condition": 1,
-      "publish_research": 1
+      "search_tank_items": 1,
+      "web_search": 1,
+      "bash": 2,
+      "fetch_page": 1,
+      "record_event": 2,
+      "set_assessment": 1
     },
-    "tool_errors_count": 5
+    "tool_errors_count": 1
   },
   "meta": {
     "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 300.1,
-    "llm_requests": 23,
-    "input_tokens": 1384392,
-    "output_tokens": 8503,
+    "elapsed_s": 100.7,
+    "llm_requests": 7,
+    "input_tokens": 318825,
+    "output_tokens": 2985,
     "events_count": 1,
-    "cards_count": 1,
-    "watches_count": 5,
-    "alerts_sent": 4,
-    "completed_at": "2026-12-25T03:08:33.548331+00:00",
+    "cards_count": 0,
+    "watches_count": 0,
+    "alerts_sent": 0,
+    "completed_at": "2026-12-25T16:58:15.053968+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 158,
+    "total_requests": 148,
     "searches": [
       {
-        "query": "Ondo USDY OUSG live collateral OKX Bybit December 2026",
-        "hits": 10,
-        "phase": 1
-      },
-      {
-        "query": "site:bybit.com USDY OUSG collateral December 25 2026 Ondo",
-        "hits": 0,
-        "phase": 1
-      },
-      {
-        "query": "Bybit Ondo OUSG USDY institutional collateral announcement",
-        "hits": 5,
-        "phase": 1
-      },
-      {
-        "query": "ONDO unlock December 31 2026 1.94 billion January 2027",
+        "query": "Ondo USDY OUSG live collateral OKX Bybit December 25 2026",
         "hits": 10,
         "phase": 1
       }
@@ -1431,62 +1351,6 @@
         "handler": "capture_fetch",
         "matched": "",
         "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "feed_article:ondo-20261225-exchange-collateral",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.foundation/ondo-token",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
-        "status": 200,
-        "handler": "dynamic_fallback",
-        "matched": "llama_fees_default:ondo-finance",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://defillama.com/unlocks/ondo-finance",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://tokenomist.ai/ondo-finance/unlock-events",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "bg-ondo-unlocks",
-        "phase": 1
       }
     ],
     "sandbox_requests": [],
@@ -1618,41 +1482,9 @@
         "handler": "not_found",
         "matched": "",
         "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://docs.ondo.foundation/ondo-token",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://defillama.com/unlocks/ondo-finance",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://tokenomist.ai/ondo-finance/unlock-events",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
       }
     ],
-    "zero_hit_searches": 1,
+    "zero_hit_searches": 0,
     "api_hits": 18
   }
 }

@@ -231,7 +231,7 @@ def run_scenario(
     out_dir: Path,
     model: str = "gpt-6.1-sol",
     enable_browser: bool = False,
-    phase1_timeout_s: float = 540.0,
+    phase1_timeout_s: float = 840.0,
     research_timeout_s: float = 540.0,
     phase2_timeout_s: float = 420.0,
 ) -> dict[str, Any]:

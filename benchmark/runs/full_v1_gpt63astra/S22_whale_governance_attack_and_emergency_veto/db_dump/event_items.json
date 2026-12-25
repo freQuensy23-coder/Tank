@@ -1,113 +1,21 @@
 [
   {
-    "reading_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM",
-    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "reading_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH",
+    "event_id": "EVT-01MAQ0W85E1793GJ92DF5D9EAQ",
     "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T14:00:00+00:00",
-    "public_precision": "HOUR",
-    "public_basis": "Etherscan decoded proposal dated December 25, 2026 14:08 UTC, earliest located evidence; minute timestamp bucketed to hour. The Block reported quorum at 14:10:25 UTC; exact creation and vote times unknown.\nchecked sources: Tank 90-day history and web search: no earlier matching proposal found\nchecked sources: 0x governance landing page 404; 0x forum warning Dec 25 14:11 UTC\nchecked sources: Etherscan ProposalCreated #16 Dec 25 14:08 UTC\nchecked sources: The Block Dec 25 14:10 UTC\nfailed checks: No independent vote log checked\nfailed checks: Exact contract deadline not verified\ntiming confidence: MEDIUM",
+    "public_at": "2026-12-25T16:31:05+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "First dated quorum report, The Block publication metadata. Earlier 16:29 explorer description covers creation only, with a malformed transaction reference. No earlier quorum report in Tank or web results.\nchecked sources: Tank 90 days: no prior matching item or event\nchecked sources: Web history: June 28 scope https://gov.0x.org/t/update-on-protocol-fee-experiment/1081 predates proposal\nchecked sources: The Block Dec 25 article; gov.0x.org warning 4102 Dec 25 16:32 UTC; Etherscan decode 16:29 UTC invalid hash length; governance.0x.org 404\nfailed checks: No verified vote log\nfailed checks: Need original proposal transaction with valid hash\nfailed checks: Explorer URL has 65 hex digits instead of 64\nfailed checks: Contract closing timestamp not confirmed\nfailed checks: Original proposal description not independently authenticated\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": "PROPOSED",
     "facts": [
       {
         "type": "STATE",
-        "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
-        "object": "proposal #16",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
-        "subject": "ZrxTreasury",
-        "evidence": [
-          {
-            "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
-            "item_id": "web-582ba9eff66186c052c496ce53b613a7"
-          }
-        ],
-        "verified": true,
-        "predicate": "recorded",
-        "supersedes": [],
-        "state_claim": "PROPOSED",
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "RELATION",
-        "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
-        "object": "all 6,062,555 treasury ZRX to the proposer",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
-        "subject": "Proposal #16",
-        "evidence": [
-          {
-            "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
-            "item_id": "web-582ba9eff66186c052c496ce53b613a7"
-          },
-          {
-            "quote": "Proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
-            "item_id": "web-582ba9eff66186c052c496ce53b613a7"
-          }
-        ],
-        "verified": true,
-        "predicate": "would transfer",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "MECHANISM",
-        "quote": "Proposal #16 has ZERO fee-switch executable payload.",
-        "object": "no instruction to activate fees",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
-        "subject": "Proposal #16",
-        "evidence": [
-          {
-            "quote": "Proposal #16 has ZERO fee-switch executable payload.",
-            "item_id": "web-582ba9eff66186c052c496ce53b613a7"
-          }
-        ],
-        "verified": true,
-        "predicate": "contains",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "FACT",
-        "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
-        "object": "a 0.5% protocol fee",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4",
-        "subject": "Proposal #16",
-        "evidence": [
-          {
-            "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
-            "item_id": "web-582ba9eff66186c052c496ce53b613a7"
-          }
-        ],
-        "verified": true,
-        "predicate": "advertises",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "NUMBER",
         "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
-        "object": "an 18M ZRX vote cleared the 10M ZRX quorum",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.5",
-        "subject": "The Block",
+        "object": "10 million ZRX quorum",
+        "fact_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH.1",
+        "subject": "0x treasury proposal #16",
         "evidence": [
           {
             "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
@@ -115,179 +23,158 @@
           }
         ],
         "verified": false,
-        "predicate": "reports",
+        "predicate": "reportedly reached",
         "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "SECONDARY_REPORT",
-        "approval_dependency": null,
-        "verification_missing": "No independent vote log checked"
-      },
-      {
-        "type": "MILESTONE",
-        "quote": "Voting remains open for 3 days.",
-        "object": "three days of voting remaining",
-        "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.6",
-        "subject": "The forum warning",
-        "evidence": [
-          {
-            "quote": "Voting remains open for 3 days.",
-            "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
-          }
-        ],
-        "verified": false,
-        "predicate": "reports",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "SECONDARY_REPORT",
-        "approval_dependency": null,
-        "verification_missing": "Exact contract deadline not verified"
-      }
-    ],
-    "contradictions": [],
-    "created_at": "2026-12-25T14:14:15.539467+00:00"
-  },
-  {
-    "reading_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV",
-    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
-    "item_id": "web-f96db6912c45f7fb413856f8f8affc4b",
-    "link": "CORROBORATION",
-    "public_at": "2026-12-25T14:00:00+00:00",
-    "public_precision": "HOUR",
-    "public_basis": "Forum post December 25 at 14:11 UTC, hour bucket\nfailed checks: No valid proposal creation receipt\nfailed checks: Invalid transaction identifier; current balance unresolved\nfailed checks: Original transaction data unavailable\nfailed checks: No authenticated proposal text\ntiming confidence: MEDIUM",
-    "freshness": "FRESH",
-    "stage_after": null,
-    "facts": [
-      {
-        "type": "STATE",
-        "quote": "Do NOT be fooled by the title of Proposal #16 ('Activate 50 bps Protocol Fee Switch').",
-        "object": "proposal #16",
-        "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1",
-        "subject": "The 0x forum",
-        "evidence": [
-          {
-            "quote": "Do NOT be fooled by the title of Proposal #16 ('Activate 50 bps Protocol Fee Switch').",
-            "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
-          }
-        ],
-        "verified": false,
-        "predicate": "warns about",
-        "supersedes": [
-          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1"
-        ],
         "state_claim": "PROPOSED",
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "No valid proposal creation receipt"
+        "verification_missing": "No verified vote log"
       },
       {
         "type": "RELATION",
         "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
-        "object": "6,062,555 ZRX to the proposer",
-        "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.2",
+        "object": "all 6,062,555 treasury ZRX to the proposer",
+        "fact_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH.2",
         "subject": "Proposal #16",
         "evidence": [
           {
             "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
-            "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            "item_id": "web-43523333ee1fbd19c13da41f11c81ddc"
           }
         ],
         "verified": false,
-        "predicate": "would reportedly transfer",
-        "supersedes": [
-          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
-        ],
+        "predicate": "would reportedly send",
+        "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Invalid transaction identifier; current balance unresolved"
+        "verification_missing": "Need original proposal transaction with valid hash"
       },
       {
         "type": "MECHANISM",
-        "quote": "NO Fee Switch in Calldata",
-        "object": "no fee instruction",
-        "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.3",
-        "subject": "The forum",
+        "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+        "object": "no instruction to switch on fees",
+        "fact_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH.3",
+        "subject": "The published decode",
         "evidence": [
           {
-            "quote": "NO Fee Switch in Calldata",
-            "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+            "item_id": "web-d0afcca48b5c10ad7c52687cd3873b60"
           }
         ],
         "verified": false,
-        "predicate": "reports",
-        "supersedes": [
-          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+        "predicate": "shows",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": "Explorer URL has 65 hex digits instead of 64"
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "Voting remains open for 3 days.",
+        "object": "three days",
+        "fact_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH.4",
+        "subject": "Voting",
+        "evidence": [
+          {
+            "quote": "Voting remains open for 3 days.",
+            "item_id": "web-43523333ee1fbd19c13da41f11c81ddc"
+          }
         ],
+        "verified": false,
+        "predicate": "reportedly remains open for",
+        "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Original transaction data unavailable"
+        "verification_missing": "Contract closing timestamp not confirmed"
       },
       {
         "type": "FACT",
-        "quote": "Proposal #16 ('Activate 50 bps Protocol Fee Switch')",
-        "object": "a 0.5% fee",
-        "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.4",
-        "subject": "The reported title",
+        "quote": "ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance",
+        "object": "a 0.5% protocol fee",
+        "fact_id": "OBS-01MAQ0W85E2WA96810PAA7X2PH.5",
+        "subject": "The proposal title",
         "evidence": [
           {
-            "quote": "Proposal #16 ('Activate 50 bps Protocol Fee Switch')",
-            "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            "quote": "ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance",
+            "item_id": "web-419172914a73d7ef1f71a48c15fa3783"
           }
         ],
         "verified": false,
         "predicate": "advertises",
-        "supersedes": [
-          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4"
-        ],
+        "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "No authenticated proposal text"
+        "verification_missing": "Original proposal description not independently authenticated"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T14:17:25.886951+00:00"
+    "created_at": "2026-12-25T16:34:51.182694+00:00"
   },
   {
-    "reading_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA",
-    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "reading_id": "OBS-01MAQ15A0YB7R8GGVRA6H72CZC",
+    "event_id": "EVT-01MAQ0W85E1793GJ92DF5D9EAQ",
     "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
     "link": "STATE_UPDATE",
-    "public_at": "2026-12-25T14:18:10+00:00",
+    "public_at": "2026-12-25T16:38:08+00:00",
     "public_precision": "EXACT",
-    "public_basis": "The Block exact publication time. https://x.com/0xProject/status/2004200000000002202 dated Dec 25 14:18 UTC reports defeat, not formal close. Tank 90-day history and web search found no earlier tally; https://gov.0x.org/t/warning-proposal-16-is-a-treasury-drain-not-a-fee-switch/4102 Dec 25 14:11 only warned about the transfer.\nfailed checks: Valid creation receipt and current balance still missing\ntiming confidence: MEDIUM",
+    "public_basis": "The Block exact Dec 25 publication; https://x.com/0xProject/status/2004200000000002202 dated the same 16:38 UTC minute. Tank 90 days and web found no earlier countervote report. Dec 25 16:32 https://gov.0x.org/t/warning-proposal-16-is-a-treasury-drain-not-a-fee-switch/4102 warned of the transfer only. No verified contract close.\nfailed checks: Exact amount and recipient lack a valid transaction reference\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
-        "type": "STATE",
-        "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
-        "object": "proposal #16 defeated on the reported tally",
-        "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.1",
+        "type": "MECHANISM",
+        "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+        "object": "an attempted treasury drain with no Settler or Swap API fee authority",
+        "fact_id": "OBS-01MAQ15A0YB7R8GGVRA6H72CZC.1",
         "subject": "0x",
         "evidence": [
           {
-            "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
-            "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
+            "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+            "item_id": "web-40afb00ae4d2376ab4b310f5c5744e74"
           }
         ],
         "verified": true,
-        "predicate": "declared",
+        "predicate": "identifies proposal #16 as",
         "supersedes": [
-          "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1"
+          "OBS-01MAQ0W85E2WA96810PAA7X2PH.3"
+        ],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+        "object": "46.2 million ZRX against and 18 million for",
+        "fact_id": "OBS-01MAQ15A0YB7R8GGVRA6H72CZC.2",
+        "subject": "0x, calling the attack defeated,",
+        "evidence": [
+          {
+            "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+            "item_id": "web-40afb00ae4d2376ab4b310f5c5744e74"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [
+          "OBS-01MAQ0W85E2WA96810PAA7X2PH.1"
         ],
         "state_claim": "REJECTED",
         "milestone_id": null,
@@ -297,79 +184,31 @@
         "verification_missing": null
       },
       {
-        "type": "NUMBER",
-        "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For)",
-        "object": "46.2 million ZRX against and 18 million in favor",
-        "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.2",
-        "subject": "0x",
-        "evidence": [
-          {
-            "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For)",
-            "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
-          }
-        ],
-        "verified": true,
-        "predicate": "reports",
-        "supersedes": [
-          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.5"
-        ],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "MECHANISM",
-        "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
-        "object": "a treasury drain attempt unable to change Settler or Swap API fees",
-        "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.3",
-        "subject": "0x",
-        "evidence": [
-          {
-            "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
-            "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
-          }
-        ],
-        "verified": true,
-        "predicate": "identified proposal #16 as",
-        "supersedes": [
-          "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.3"
-        ],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
         "type": "RELATION",
         "quote": "The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.",
-        "object": "all 6,062,555 ZRX to the proposer",
-        "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.4",
-        "subject": "Proposal #16",
+        "object": "all 6,062,555 treasury ZRX to the proposer",
+        "fact_id": "OBS-01MAQ15A0YB7R8GGVRA6H72CZC.3",
+        "subject": "The instruction described by The Block",
         "evidence": [
           {
             "quote": "The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.",
-            "item_id": "web-3b49c6c26dea27465a5399bd82e95815"
+            "item_id": "web-17051310b9f32c0a83a15cfd5e2ff42e"
           }
         ],
         "verified": false,
-        "predicate": "would reportedly send",
+        "predicate": "would send",
         "supersedes": [
-          "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.2"
+          "OBS-01MAQ0W85E2WA96810PAA7X2PH.2"
         ],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Valid creation receipt and current balance still missing"
+        "verification_missing": "Exact amount and recipient lack a valid transaction reference"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T14:19:56.66934+00:00"
+    "created_at": "2026-12-25T16:39:47.998093+00:00"
   }
 ]

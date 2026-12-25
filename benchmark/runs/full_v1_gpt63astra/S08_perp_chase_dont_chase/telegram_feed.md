@@ -2,108 +2,108 @@
 
 ## Tank Alerts (3 messages)
 
-### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T13:53:12Z
+### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T16:28:35Z
 ```
 
 ```
 
-### [11] sendMessage (msg_id=5010, reply_to=5007) @ 2026-12-25T13:55:49Z
+### [11] sendMessage (msg_id=5010, reply_to=5007) @ 2026-12-25T16:31:48Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-At 13:48:07 UTC on Dec 25, Hyperliquid announced nonstop contracts without expiry on US stock indices and G10 currencies, backed by USDC or HYPE. Hyper Foundation named SPX, NDX, EUR and JPY. Co-founder Jeff Yan confirmed the launch and fee destination. All three are project sources. No external deal was announced; USDC support does not establish a Circle partnership or index-provider endorsement.
+On Dec 25 at 16:23 UTC, Hyperliquid confirmed 24/7 trading in perpetual contracts on US equity indices and G10 currencies, with USDC or HYPE as collateral. The Foundation names SPX, NDX, EUR and JPY. Co-founder Jeff Yan confirmed the fee rule at 16:24. All are project sources. This is a protocol launch, not a bilateral deal. I found no Circle or index-provider statement establishing a partnership or endorsement.
 
 HOW BIG
-The launch release cites existing purchases averaging $3.32M/day without specifying the averaging period. Separately, DefiLlama via Tank at 13:35 UTC Dec 25 reported $3.42M in 24h protocol fees and $3.32M in holders’ revenue, before launch. The 30-day figure was $95.5M ÷ 30 = $3.18M/day. A 10% lift versus the Foundation baseline needs $332,000/day extra. Actual uplift is unknown without HIP-7 net fees less displaced fund revenue. The pre-launch $3.32M is not HIP-7 income.
+The Foundation reports existing purchases averaging $3.32M/day. A 10% lift requires $332,000 more per day. That is $332,000 ÷ ($95.5M ÷ 30) = 10.4% of average daily protocol holder revenue over the 30 days to Dec 25, and $332,000 ÷ $1.044B = 0.032% of covered HYPE spot turnover in the 24 hours to 16:27 UTC (Tank, five venues). This is a benchmark, not an observed increase. Actual incremental net fees are missing.
 
 HOW IT REACHES THE TOKEN
-The Foundation’s fund documentation already described automatic spot purchases. HIP-7 adds another source: trades generate fees, the protocol nets maker and taker fees, and 100% of that net amount goes to the Assistance Fund to buy HYPE. That creates demand, not a cash distribution to holders. USDC is also accepted, so traders need not buy HYPE to post margin. The launch establishes the rule, not the dollar amount already spent.
+The Foundation says “All protocol taker/maker net fees route automatically to the Assistance Fund for open-market HYPE purchases”. The 100% applies to HIP-7’s net protocol fees, not trading volume or all Hyperliquid fees. Holders benefit through market demand, not a cash distribution. Traders can post HYPE but can use USDC instead. No minimum HYPE purchase or lock follows from opening a position. Fee accrual can start now; purchase timing and size depend on trading and fund execution.
 
 WHAT THE MARKET KNEW AND DID
-Buybacks were public by Nov 25. I found no earlier HIP-7 launch in public searches or Tank’s 90-day history. On Dec 25, 09:48–13:48 UTC, Binance HYPE rose 25.77% ($30.9613 ÷ $24.6182 − 1). Aggressive buys minus sells: +2,805,659 HYPE in perpetuals, −358,191 HYPE spot. In the first five full minutes after the post (13:49–13:54), price held at $31.2351; perpetuals +114,777 HYPE, spot −14,791 HYPE. Tank minute bars, same four derivatives and five spot venues throughout. The rally appears futures-led; passive spot buyers may also have supported price, but that remains unconfirmed.
+The buyback program was public by Nov 25. No earlier HIP-7 launch surfaced in 90 days of Tank history or web searches. On Dec 25, Binance HYPE rose from 24.4076 USDT at 12:28 UTC to 30.4315 at 16:23, before the 16:23:29 post. By 16:28 it was 30.7006. So (30.4315 − 24.4076) ÷ (30.7006 − 24.4076) = 95.7% of the four-hour price gain preceded the announcement minute. This does not establish advance knowledge. Tank’s minute bars show aggressive perpetual buying alongside spot selling. Passive spot buyers may also have supported prices.
 
 STILL UNKNOWN
-The first 24 hours end around 13:48 UTC Dec 26. Check contract volume, realized fees and fund fills together, then compare with Monday, Dec 28, when the US cash market normally trades. Look for corresponding losses in existing markets. Separate fund receipts from execution timing and unrelated inflows. Margin discounts and off-hours pricing require published contract rules. No disclosure date was announced.
+The first full 24 hours after the announcement end Dec 26 at 16:23 UTC. Look for contract-level fees and matching fund purchases, then compare the weekend with Monday, Dec 28, for sustained use and any shift away from existing contracts. HYPE margin demand requires collateral balances by asset. Only published risk parameters can settle how prices and collateral are treated outside regular hours. No disclosure date was announced.
 
 VERDICT
-Important for Hyperliquid (HYPE), but don’t chase the rally. HIP-7 gives the existing buyback fund another recurring source of fees. Most of the price rise came before the announcement, spot traders were net aggressive sellers, and no one has yet demonstrated how much additional HYPE the fund can buy.
+Important for Hyperliquid (HYPE), but the launch alone does not justify chasing the move. Nearly 96% of the four-hour price gain occurred before the announcement minute. The fee rule is clear. The decisive question is whether these contracts bring in additional fees rather than divert existing trades.
 
 NOT VERIFIED
-No independent HIP-7 fee ledger, contract-level volume, actual buyback fills attributable to HIP-7, HYPE share of collateral, off-hours price rules or current circulating supply verified. The fee documentation URL returned HTTP 404. Tank’s unlock feed also failed; missing data does not rule out distributions. Wallet coverage was unavailable. The exchange records do not establish trader identity or intent.
+I could not independently verify the first trade time, contract-level turnover, net fee rate, fund transfers or fills, HYPE collateral balances, off-hours price sources or liquidation rules. Exact second-by-second flow around the post was incomplete. Current circulating supply and upcoming unlocks were unavailable in Tank, so I cannot estimate purchases relative to market cap or net supply growth.
 
 WATCH PLAN
-Armed six-hour checks through Dec 29 at 13:54 UTC for additional fees, fund purchases, HYPE collateral use and pricing incidents. The test is $332,000/day beyond displaced receipts. Existing alerts through Jan 1 cover a one-hour return to net spot buying across venues representing most volume with funding no higher than normal, or evidence that invalidates the thesis.
+Armed six-hour reviews through Dec 29 at 16:30 UTC for net fees, fund purchases, margin use and pricing safeguards, including the first weekday session. The existing one-hour alert looks for net spot buying across venues representing more than half of volume with funding no higher than normal. A separate alert watches for evidence that invalidates the thesis. Both run through Jan 1 unless triggered earlier.
 
 MORE
-How much of the price move came before the post?
+What changed beyond existing markets? The Nov 25 fund description already covered trading and auction fees. HIP-7 adds a specific source of funds and an optional use for HYPE as margin. The release does not establish that these are the first index or currency products anywhere on Hyperliquid. It does not grant ownership of the underlying stocks.
+
 
 ```
 
-### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T13:55:49Z
+### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T16:31:48Z
 ```
-From 09:48 to 13:54 UTC on Dec 25, about 96% of the dollar rise preceded the announcement minute: ($30.9613 − $24.6182) ÷ ($31.2351 − $24.6182). From the last pre-post minute close to 13:54, the gain was 0.88%. That comparison includes seven seconds before the post. Tank lacks a clean trade at 13:48:07, so I excluded the entire 13:48 minute from the flow comparison. Neither prior knowledge nor a leak follows from timing alone.
+How much volume would matter? For $332,000/day of additional net fees, divide by the effective protocol fee per dollar traded. These are sensitivity tests, not published rates. One basis point is 0.01%.
 
-Where did the buying come from?
-Tank’s complete one-minute records, Dec 25, 09:48–13:48 UTC. Net buyer-initiated minus seller-initiated HYPE, rounded:
-• Perpetuals: Binance +1,245,134; Hyperliquid +735,759; OKX +470,134; Bybit +354,632. Binance accounted for 44% of the net imbalance (1.245M ÷ 2.806M), not a majority.
-• Spot: Binance −151,059; Coinbase −78,827; OKX −56,824; Bybit −42,965; Kraken −28,516. These figures measure who crossed the spread, not withdrawals or changes of ownership by investor type.
-• The last 15 minutes before 13:48 alone accounted for 846,714 ÷ 2,805,659 = 30% of the four-hour perpetual imbalance. Binance’s spot price rose 7.10% ($30.9613 ÷ $28.9075 − 1) over those 15 minutes. The records do not identify traders.
+| Assumed net fee | Required additional daily volume |
+|---|---:|
+| 1 basis point | $3.32B |
+| 2 basis points | $1.66B |
+| 4 basis points | $830M |
 
-How stretched was positioning?
-Tank Market Truth, four hours to 13:52 UTC: Binance, OKX and Bybit open interest measured in HYPE rose from 25.58M to 34.47M (+34.74%). Its dollar value rose from $630.1M to $1,076.6M (+70.86%). Both token quantity and price contributed. The $446.5M difference cannot be read as cash entering the market. Binance’s estimated eight-hour funding charge was 0.14%, versus 0.01% last settled. The estimate was not a payment.
+If half the fees replace revenue from existing markets, double those volume thresholds. At 2 basis points, $1.66B/day would then generate just $166,000/day of incremental fees, or 5% of the Foundation’s stated buyback average. Compare total fund purchases with their prior level and subtract unrelated receipts before attributing a change to HIP-7.
 
-How much trading would make a difference?
-For $332,000/day of additional purchases, divide by the effective protocol fee per dollar traded, counting each matched trade once. Assuming no displaced fees:
-• 0.01% net → $3.32B/day.
-• 0.02% net → $1.66B/day.
-• 0.04% net → $830M/day.
-These are sensitivities, not published rates or volume forecasts. At $31.2351 per HYPE, $332,000 would buy about 10,629 HYPE/day before execution costs. That is 0.0088% of the $3.77B trailing 24-hour HYPE spot turnover across the five venues at 13:49 UTC (Tank venue tickers). Turnover does not measure available liquidity where the fund executes.
+Can we see actual purchases? No matched HIP-7 fee ledger and fund fills yet. Tank had no minute bars under the four announced symbols or their short forms through 16:29 UTC. That is a coverage gap, not evidence of no trading. The Foundation does not specify the averaging period for its $3.32M/day figure. Separately, Tank’s DefiLlama snapshot at 16:10 UTC showed $3.32M holder revenue over 24 hours and $95.5M over 30 days. Neither is proof of HIP-7 fills.
 
-What if existing users simply switch contracts?
-Compare the fund’s HIP-7 receipts with what displaced trades would have contributed elsewhere. If $1B/day earns 0.02% net, that is $200,000/day. If half that volume replaces trades already contributing the same rate to the fund, only $100,000/day is additional, or 3.0% of $3.32M. Those are illustrative assumptions. No migration estimate is available. The announcement does not establish that these are the first index or currency derivatives anywhere on Hyperliquid.
+Who traded around the post? Tank’s complete one-minute bars, Dec 25 UTC. Net quantities are aggressive buys minus aggressive sells in HYPE. Price returns use Binance HYPE/USDT closes at each boundary. The 16:23 minute straddles the announcement and is excluded from both comparisons.
 
-What could go wrong outside regular hours?
-The Foundation cites up to 20× at launch. At that maximum, $1,000 notional corresponds to $50 initial margin; a 1% adverse move costs $10, or 20% of that margin before fees. This is not a liquidation threshold. If HYPE also falls, its collateral value can decline alongside the position. Continuous contract trading does not guarantee a current underlying index quote. Pricing safeguards, margin discounts and reopening gaps matter before treating holiday volume as representative.
+| Window | Spot return | Spot net | Perpetual net |
+|---|---:|---:|---:|
+| 16:18–16:23 | +2.26% | −34,360 | +284,396 |
+| 16:24–16:29 | +0.44% | −15,367 | +119,950 |
+
+Before the post, Binance accounted for 124,265 ÷ 284,396 = 43.7% of net aggressive perpetual buying. Hyperliquid accounted for 75,231 ÷ 284,396 = 26.5%. OKX and Bybit made up the balance. All five spot venues (Binance, Coinbase, OKX, Bybit and Kraken) showed net aggressive selling in both windows. These are HYPE trades, not the four new contracts. Venue totals cannot identify wallets, insiders, or whether purchases closed short positions.
+
+What could go wrong outside normal trading hours? The launch release lists up to 20× exposure. At that maximum, a 1% adverse move equals about 20% of initial margin before costs, assuming unchanged collateral value. A fall in HYPE could also reduce the value of HYPE margin. This is not a liquidation threshold. Check published pricing rules, margin discounts and the gap between contract and reference prices when underlying markets reopen.
 ```
 
 
 ## Tank Ops (9 messages)
 
-- [1] sendMessage msg_id=5000 @ 2026-12-25T13:51:10Z: `<b>Ожидает решения агента</b>
+- [1] sendMessage msg_id=5000 @ 2026-12-25T16:26:29Z: `Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.2 of 60.7 GiB; ClickHouse deletion check failed`
+- [2] sendMessage msg_id=5001 @ 2026-12-25T16:26:33Z: `<b>Ожидает решения агента</b>
 HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE. 100% of protocol trading fees fr`
-- [2] sendMessage msg_id=5001 @ 2026-12-25T13:51:14Z: `Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=0, tokens=0/0; data disk free 45.0 of 60.7 GiB; ClickHouse deletion check failed`
-- [3] editMessageText msg_id=5000 @ 2026-12-25T13:51:47Z: `<b>Ожидает оценки значимости</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+- [3] editMessageText msg_id=5001 @ 2026-12-25T16:27:08Z: `<b>Ожидает оценки значимости</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Аг`
-- [4] editMessageText msg_id=5000 @ 2026-12-25T13:52:15Z: `<b>Ожидает определения затронутых токенов</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+<b>Агент:</`
+- [4] editMessageText msg_id=5001 @ 2026-12-25T16:27:38Z: `<b>Ожидает определения затронутых токенов</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
-<b>Фильтр:</b> п`
-- [5] editMessageText msg_id=5000 @ 2026-12-25T13:52:38Z: `<b>Ожидает рыночного анализа</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
-
-<b>Фильтр:</b> пропущен
-<b>Аг`
-- [6] editMessageText msg_id=5000 @ 2026-12-25T13:53:01Z: `<b>Ожидает решения по токенам</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+<b>Фильтр:</b> пропуще`
+- [5] editMessageText msg_id=5001 @ 2026-12-25T16:28:02Z: `<b>Ожидает рыночного анализа</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
 <b>Фильтр:</b> пропущен
-<b>А`
-- [7] editMessageText msg_id=5000 @ 2026-12-25T13:53:05Z: `<b>Ожидает решения о публикации</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+<b>Агент:</`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T16:28:24Z: `<b>Ожидает решения по токенам</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
 <b>Фильтр:</b> пропущен
-<b`
-- [9] editMessageText msg_id=5000 @ 2026-12-25T13:53:12Z: `<b>Ожидает отправки в Alerts</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+<b>Агент:<`
+- [7] editMessageText msg_id=5001 @ 2026-12-25T16:28:28Z: `<b>Ожидает решения о публикации</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Аг`
-- [10] editMessageText msg_id=5000 @ 2026-12-25T13:53:16Z: `<b>Опубликовано в Alerts</b>
-<b>Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.</b>
+<b>Агент`
+- [9] editMessageText msg_id=5001 @ 2026-12-25T16:28:35Z: `<b>Ожидает отправки в Alerts</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:`
+<b>Агент:</`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T16:28:39Z: `<b>Опубликовано в Alerts</b>
+<b>Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.</b>
+
+<b>Фильтр:</b> пропущен
+<b>Агент:</b> з`

@@ -13,16 +13,16 @@
     "session_id": null,
     "sheet_id": null,
     "content": {
-      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.1 of 60.7 GiB; ClickHouse deletion check failed"
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.2 of 60.7 GiB; ClickHouse deletion check failed"
     },
     "status": "SENT",
     "wanted_rev": 1,
     "sent_rev": 1,
     "attempts": 1,
-    "next_attempt_at": "2026-12-25T13:50:25.429905+00:00",
+    "next_attempt_at": "2026-12-25T16:26:36.973535+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:50:25.429905+00:00",
-    "sent_at": "2026-12-25T13:50:25.436421+00:00"
+    "created_at": "2026-12-25T16:26:36.973535+00:00",
+    "sent_at": "2026-12-25T16:26:36.980771+00:00"
   },
   {
     "id": 2,
@@ -39,76 +39,76 @@
     "sheet_id": null,
     "content": null,
     "status": "SENT",
-    "wanted_rev": 23,
-    "sent_rev": 23,
+    "wanted_rev": 17,
+    "sent_rev": 17,
     "attempts": 0,
-    "next_attempt_at": "2026-12-25T13:58:35.648349+00:00",
+    "next_attempt_at": "2026-12-25T16:33:54.520805+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:50:27.440494+00:00",
-    "sent_at": "2026-12-25T13:58:36.12973+00:00"
+    "created_at": "2026-12-25T16:26:38.980227+00:00",
+    "sent_at": "2026-12-25T16:33:55.371345+00:00"
   },
   {
     "id": 7,
     "direction": "OUT",
     "kind": "CARD",
-    "dedup_key": "card:EVT-01MAPQH91D8XHHQW8GARRAD0F6:1",
+    "dedup_key": "card:EVT-01MAQ0FFSJGXBVSZFKHFHCX90C:1",
     "chat_id": -1002384910112,
     "message_id": 5004,
     "reply_to": null,
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "event_id": "EVT-01MAQ0FFSJGXBVSZFKHFHCX90C",
     "card_version": 1,
     "item_id": null,
-    "session_id": "SES-01MAPQF7KNRXKAQ39NC28S55J7",
+    "session_id": "SES-01MAQ0D7G9ND8N3XYQVXKNT56A",
     "sheet_id": null,
     "content": null,
     "status": "SENT",
     "wanted_rev": 1,
     "sent_rev": 1,
     "attempts": 1,
-    "next_attempt_at": "2026-12-25T13:52:27.354842+00:00",
+    "next_attempt_at": "2026-12-25T16:28:35.969427+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:52:27.365396+00:00",
-    "sent_at": "2026-12-25T13:52:27.374804+00:00"
+    "created_at": "2026-12-25T16:28:35.978721+00:00",
+    "sent_at": "2026-12-25T16:28:35.985583+00:00"
   },
   {
-    "id": 14,
+    "id": 15,
     "direction": "OUT",
     "kind": "CARD",
-    "dedup_key": "card:EVT-01MAPQH91D8XHHQW8GARRAD0F6:2",
+    "dedup_key": "card:EVT-01MAQ0FFSJGXBVSZFKHFHCX90C:2",
     "chat_id": -1002384910112,
-    "message_id": 5008,
+    "message_id": 5011,
     "reply_to": null,
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "event_id": "EVT-01MAQ0FFSJGXBVSZFKHFHCX90C",
     "card_version": 2,
     "item_id": null,
-    "session_id": "SES-01MAPQF7KNRXKAQ39NC28S55J7",
+    "session_id": "SES-01MAQ0D7G9ND8N3XYQVXKNT56A",
     "sheet_id": null,
     "content": null,
     "status": "SENT",
     "wanted_rev": 1,
     "sent_rev": 1,
     "attempts": 1,
-    "next_attempt_at": "2026-12-25T13:53:42.560959+00:00",
+    "next_attempt_at": "2026-12-25T16:31:01.136105+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:53:42.591045+00:00",
-    "sent_at": "2026-12-25T13:53:42.619133+00:00"
+    "created_at": "2026-12-25T16:31:01.159802+00:00",
+    "sent_at": "2026-12-25T16:31:01.166188+00:00"
   },
   {
-    "id": 26,
+    "id": 20,
     "direction": "OUT",
     "kind": "ANSWER",
-    "dedup_key": "report:EVT-01MAPQH91D8XHHQW8GARRAD0F6:0",
+    "dedup_key": "report:EVT-01MAQ0FFSJGXBVSZFKHFHCX90C:0",
     "chat_id": -1002384910112,
-    "message_id": 5011,
+    "message_id": 5014,
     "reply_to": 5004,
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "event_id": "EVT-01MAQ0FFSJGXBVSZFKHFHCX90C",
     "card_version": null,
     "item_id": null,
-    "session_id": "SES-01MAPQF7KNRXKAQ39NC28S55J7",
+    "session_id": "SES-01MAQ0D7G9ND8N3XYQVXKNT56A",
     "sheet_id": null,
     "content": {
       "part": 0,
-      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nBlackRock says institutions can redeem BUIDL and OUSG around the clock on Ethereum and Arbitrum. CoW Swap confirmed at 13:49 UTC that only CoW handles these instant redemptions, grouping orders into auctions to reduce unfavorable execution. I found no separate Ondo release. The other parties agree on the service and fee, but Ondo’s eligibility rules and limits remain independently unconfirmed.\n\nHOW BIG\nBlackRock’s forecast: $18B annual redemptions × 0.0005 = $9M annual treasury fees. That is 117% of the stated $7.7M annualized DAO revenue and 14.1% of the quoted $64M COW market cap. The latter is not a yield. CoW’s Nov 10 supply estimate of 574.5M COW × Tank’s Dec 25 13:52 reference of $0.112986 gives roughly $64.9M if supply is unchanged. Actual incremental receipts and holder returns cannot be calculated without settled volume and allocation terms.\n\nHOW IT REACHES THE TOKEN\nThe 0.05% goes to CoW DAO, not automatically to CoW Protocol (COW) holders. CoW’s documentation identifies the treasury as the recipient of partner revenue. No term reviewed requires customers to hold COW or commits the new fees to token purchases, burns or payouts. BlackRock explicitly says Ondo (ONDO) receives no direct share. Easier exits for fund investors do not create an entitlement for governance token holders.\n\nWHAT THE MARKET KNEW AND DID\nDec 25 UTC, Tank spot trades: 12:48–13:20 net aggressive volume was −20,648 COW and −215,565 ONDO. From the first public fee disclosure at 13:20 to 13:52 it was +437,520 COW and +6,725,816 ONDO. Bitcoin-adjusted returns were +0.46% and +13.17%, respectively. Most net purchases preceded BlackRock’s release but followed the public CoW post. Exchange data identify venues, not traders. The 13:54 ONDO alert conflicts with exchange closes; see below.\n\nSTILL UNKNOWN\nThe first attributable transactions can establish collection. A full seven days after launch would give a first comparison against $345M weekly volume, not a sustainable annual rate. A longer issuer or DAO breakdown is needed to separate new business from existing orders. Only published contract terms or governance decisions can resolve duration and token allocation. No reporting or vote date was announced.\n\nVERDICT\nImportant for CoW DAO: exclusive settlement could more than double revenue if the forecast holds. The agreement does not guarantee purchases of either token. CoW Protocol (COW): WAIT. Ondo (ONDO): DON’T CHASE. The later ONDO alert is not corroborated by the five spot venues.\n\nNOT VERIFIED\nNo matched redemption and treasury transaction, signed contract text, minimum volume, term, operating costs or binding token allocation verified. The CoW forum labels CIP-74 executed, but Tank’s older notes associate that number with a fee review. I could not reconcile the vote record. The older CoW retrospective, buyback post and Ondo product overview returned HTTP 404. Standalone Ondo confirmation, trader identities, current unlock data and the cause of the alert discrepancy remain unverified.\n\nWATCH PLAN\nArmed a review every two hours for 48 hours through Dec 27 at 13:55 UTC. Check issuer and CoW disclosures for corrections, identifiable settlements, 0.05% receipts and binding COW purchases. Compare volume with $49.3M per day. Existing hourly market conditions watch for clearer spot demand or selling. Verify any further threshold alerts against venue closes before drawing conclusions.\n\nMORE\nDid Ondo (ONDO) actually break the alert level? The monitor printed $0.6214222 at 13:54 UTC, below $0.623401. I checked Tank’s one-minute candles and trade records: all five spot venues closed the minute ending 13:54 at 0.70668929 in USD or USDT, also consistent with the decision reference. I cannot reproduce the breach. Do not treat the alert as evidence of a reversal.\n\n",
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nBlackRock says institutions can now redeem BUIDL and OUSG around the clock on Ethereum and Arbitrum. CoW groups orders into auctions to limit slippage and exclusively settles instant redemptions. The CoW forum reports a 0.05% treasury fee. I found no separate Ondo statement, so its position comes through BlackRock. The launch is announced as live; actual payments remain unverified.\n\nHOW BIG\nBlackRock’s projection: $18B/year × 0.0005 = $9M/year. That is 117% of its $7.7M annualized DAO revenue estimate and 14.1% of its cited $64M COW market cap, not a holder yield. DefiLlama via Tank recorded $645,000 of CoW protocol revenue in the 30 days to Dec 25: × 365/30 = $7.85M annualized, close to the stated base. The forecast would add 115% on that basis. Neither calculation measures actual redemption receipts.\n\nHOW IT REACHES THE TOKEN\nEvery $1M of eligible instant redemptions pays $500 to CoW DAO. CoW’s documentation identifies the treasury as the recipient of partner revenue. No requirement to buy, burn or distribute CoW Protocol (COW) from these fees was found. DefiLlama via Tank showed $0 in CoW holder revenue over 30 days to Dec 25. BlackRock explicitly excludes Ondo (ONDO) from this revenue. DefiLlama’s $3.75M 30-day Ondo parent-level holder figure does not identify ONDO recipients or these fees.\n\nWHAT THE MARKET KNEW AND DID\nMost of the move preceded BlackRock’s 16:24:37 UTC release, but followed the Dec 25 CoW forum disclosure at 15:56. Through 16:30, Tank measured Bitcoin-adjusted gains of 0.97% for CoW Protocol (COW), within its usual range, and 13.80% for Ondo (ONDO), outside it. Aggressive spot buys exceeded sells by 351,872 COW across three venues and 7.06M ONDO across five. Native open interest changed 0.00% and +13.17% respectively; the data do not establish who opened positions. No earlier matching launch surfaced in 90 days of Tank history or web searches.\n\nSTILL UNKNOWN\nThe first tagged batch and treasury transfer can verify the fee and recipient. Compare 30 days of eligible volume with $18B × 30/365 = $1.48B and fees with $740,000. A signed agreement or governance execution record should clarify duration, termination rights and any token allocation. No publication date or guaranteed minimum volume was found.\n\nVERDICT\nImportant for CoW DAO: the projected fees could more than double its revenue. The case for CoW Protocol (COW) remains tactical because the treasury receives the money and holders have no established payout. Ondo (ONDO) made the much larger move despite receiving no fee share.\n\nNOT VERIFIED\nNo independent Ondo release, original signed terms, authenticated vote, attributable redemption transactions, treasury receipts or incremental token purchases verified. Checking the CoW CIP-74 retrospective, CoW value-distribution post and Ondo OUSG overview returned “Source request failed (HTTP 404)” for each. Corrected or archived URLs, a vote record and tagged transaction hashes are needed. The X date discrepancy remains unresolved.\n\nWATCH PLAN\nHourly checks armed for 48 hours through Dec 27 at 16:31 UTC for Ondo confirmation, corrected CoW records, identifiable settlements and token allocations. Compare fees with $9M ÷ 365 = $24,658/day. Existing alerts track two consecutive hours of majority spot buying or selling for CoW Protocol (COW), an hourly close below $0.112863, and a retracement with continued spot buying for Ondo (ONDO). Stop recurring checks when resolved.\n\nMORE\nWhat does exclusivity cover? BlackRock says “all BUIDL/OUSG instant redemptions.” That does not establish a monopoly on ordinary withdrawals, subscriptions, secondary trades or other BlackRock funds. Its named CoW settlement contract is 0x9008D19f58AAbD9eD0D60971565AA8510560ab41. Counting every trade there would overstate redemptions. No evidence identifies a displaced venue or a loss of existing revenue at a rival.\n\n",
       "parts": 2,
       "entities": [
         {
@@ -128,67 +128,55 @@
           "offset": 41
         },
         {
-          "url": "https://x.com/CoWSwap/status/2004100000000000701",
-          "type": "text_link",
-          "length": 8,
-          "offset": 138
-        },
-        {
           "type": "bold",
           "length": 7,
-          "offset": 439
-        },
-        {
-          "url": "https://docs.cow.fi/governance/token",
-          "type": "text_link",
-          "length": 28,
-          "offset": 658
+          "offset": 427
         },
         {
           "type": "bold",
           "length": 24,
-          "offset": 905
+          "offset": 856
         },
         {
           "url": "https://docs.cow.fi/governance/token",
           "type": "text_link",
           "length": 19,
-          "offset": 1006
+          "offset": 945
         },
         {
           "type": "bold",
           "length": 28,
-          "offset": 1353
+          "offset": 1358
         },
         {
           "type": "bold",
           "length": 13,
-          "offset": 1832
+          "offset": 1940
         },
         {
           "type": "bold",
           "length": 7,
-          "offset": 2258
+          "offset": 2301
         },
         {
           "type": "bold",
           "length": 12,
-          "offset": 2543
+          "offset": 2587
         },
         {
           "type": "bold",
           "length": 10,
-          "offset": 3058
+          "offset": 3041
         },
         {
           "type": "bold",
           "length": 4,
-          "offset": 3458
+          "offset": 3486
         },
         {
           "type": "bold",
-          "length": 47,
-          "offset": 3463
+          "length": 28,
+          "offset": 3491
         }
       ],
       "question": 7
@@ -197,69 +185,75 @@
     "wanted_rev": 1,
     "sent_rev": 1,
     "attempts": 1,
-    "next_attempt_at": "2026-12-25T13:58:25.114458+00:00",
+    "next_attempt_at": "2026-12-25T16:33:42.34957+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:58:25.114458+00:00",
-    "sent_at": "2026-12-25T13:58:25.120038+00:00"
+    "created_at": "2026-12-25T16:33:42.34957+00:00",
+    "sent_at": "2026-12-25T16:33:42.356557+00:00"
   },
   {
-    "id": 27,
+    "id": 21,
     "direction": "OUT",
     "kind": "ANSWER",
-    "dedup_key": "report:EVT-01MAPQH91D8XHHQW8GARRAD0F6:1",
+    "dedup_key": "report:EVT-01MAQ0FFSJGXBVSZFKHFHCX90C:1",
     "chat_id": -1002384910112,
-    "message_id": 5012,
+    "message_id": 5015,
     "reply_to": null,
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "event_id": "EVT-01MAQ0FFSJGXBVSZFKHFHCX90C",
     "card_version": null,
     "item_id": null,
-    "session_id": "SES-01MAPQF7KNRXKAQ39NC28S55J7",
+    "session_id": "SES-01MAQ0D7G9ND8N3XYQVXKNT56A",
     "sheet_id": null,
     "content": {
       "part": 1,
-      "text": "What was public before the issuer announcement? CoW’s forum already named both funds, the fee, the live contract and the forecast at 13:20. BlackRock confirmed exclusivity and both networks at 13:48:25. No earlier matching public commitment surfaced in the 90-day Tank history or web search. That does not rule out prior private knowledge.\n\nWhere did the activity occur? Dec 25 UTC, identical spot venues throughout: Binance, Coinbase and Kraken for both tokens, plus OKX and Bybit for ONDO. Tank recorded all 512 expected one-minute trade bars across the two 32-minute windows. Net volume is buyer-initiated minus seller-initiated quantity.\n\n• 13:20–13:48: +352,458 COW and +6,448,256 ONDO. Binance contributed 208,573 COW and 2,726,607 ONDO, respectively 59% and 42% of those net amounts. All covered venues had positive balances.\n• 13:48–13:52: +85,062 COW and +277,560 ONDO. This interval includes 25 seconds before BlackRock published. Thus 352,458 ÷ 437,520 = 81% of COW and 6,448,256 ÷ 6,725,816 = 96% of ONDO net buying came before even the release minute. No wallet or insider attribution is justified.\n• Binance spot closes, USDT, from 12:48 to 13:20 to 13:48 to 13:52: COW 0.112262 → 0.112422 → 0.112821 → 0.112986; ONDO 0.620823 → 0.623401 → 0.700268 → 0.706689. These are unadjusted prices. Tank’s Bitcoin-adjusted normal ranges for the final 32-minute window were −1.22% to +1.24% for COW and −1.02% to +1.00% for ONDO. Only ONDO exceeded its range. Neither move had a reliable trading classification.\n\nHow demanding is the forecast? $18B ÷ 365 = $49.3M daily or $345.2M weekly. At 0.05%, that yields about $24,658 daily or $172,603 weekly. Combined projected redemptions are 4.29 times BlackRock’s $4.2B BUIDL assets alone. That is not combined turnover: current eligible OUSG assets, overlap, reinvestment and redemption limits are unknown. Assets under management are not fee-bearing transactions.\n\nWhat if use falls short? Holding other revenue flat, annual redemptions of $4.5B, $9B or $18B add $2.25M, $4.5M or $9M to the treasury. Total annualized revenue becomes $9.95M, $12.2M or $16.7M. Doubling requires $7.7M ÷ 0.0005 = $15.4B annually, or 85.6% of forecast. These are scenarios before costs, not earnings estimates.\n\nIs the baseline credible? Tank’s Dec 25 DefiLlama snapshot for CoW showed $645,000 protocol revenue over 30 days × 365/30 = $7.85M annualized, close to BlackRock’s $7.7M. Holder revenue was $0 over those 30 days. Ondo’s parent-level holder metric was $3.75M over 30 days, but it does not identify ONDO recipients or this service. It cannot override the explicit exclusion.\n\nDo existing buybacks change this? Tank’s Nov 10 CoW research recorded a mandate based on solver rewards plus 20%, with bought tokens reused to compensate firms executing orders. That is not a percentage of redemption fees. I could not reverify current execution. Look for an incremental purchase rule and actual fills net of tokens paid back out.\n\nWhat counts as proof of usage? Match an identifiable fund redemption to a CoW auction and treasury transfer on the same network. A $1M qualifying redemption implies $500 to the DAO. The shared settlement contract alone cannot distinguish these orders from unrelated swaps. Exclusivity covers instant redemptions only; no evidence establishes displaced volume at a competing exchange.",
+      "text": "How reliable is the independent confirmation? The CoW forum says “Executed & Live” and quotes a contractual fee. Two checks limit reliance on the supporting links. First, the CoW X page displays Dec 25, 2026, 16:25 UTC, but its numeric post ID encodes Dec 25, 2025, 08:00:49 UTC under X’s standard timestamp format: (ID shifted right 22 bits) + 1,288,834,974,657 milliseconds since epoch. I would not count that link as independent dated proof. Second, Tank’s Nov 10 CoW research associates CIP-74 with an earlier fee-policy retrospective. A vote ID and execution transaction would settle the mismatch. Neither issue by itself contradicts BlackRock’s announcement.\n\nWhat would make the forecast credible? At 0.05%, each $1B of qualifying annual volume adds $500,000 to the treasury. Using BlackRock’s annualized $7.7M base, before any offsetting costs or displacement:\n\n| Share of forecast | Annual redemptions | Added DAO fees/year | Increase |\n|---|---:|---:|---:|\n| 25% | $4.5B | $2.25M | 29% |\n| 50% | $9B | $4.5M | 58% |\n| 100% | $18B | $9M | 117% |\n\nMatching existing revenue requires $7.7M ÷ 0.0005 = $15.4B/year, or 85.6% of forecast. The full projection implies $1.5B/month and $750,000/month of fees. The $18B is 4.29 times BUIDL’s reported $4.2B assets, but covers both products. It is not a measured turnover ratio: the OUSG portion, repeat activity and share using instant rather than ordinary redemption are unknown.\n\nWould existing buybacks scale with fees? Tank’s Nov 10 CoW snapshot describes purchases tied to weekly solver rewards plus 20%, with tokens reused to pay auction participants rather than burned. Even if unchanged, that formula does not imply purchases rise dollar for dollar with revenue. No current incremental buyback allocation was verified.\n\nWhen did traders react? Binance spot only, Dec 25 UTC. Tank’s complete one-minute candles and trade-flow bars; returns = end price ÷ opening price − 1, net flow = aggressive buys minus sells in each token. The 16:24 release minute is isolated because it straddles the announcement.\n\n| Interval | CoW Protocol (COW) return / net tokens | Ondo (ONDO) return / net tokens |\n|---|---:|---:|\n| 14:56–15:56 | −0.28% / −32,900 | +0.25% / −253,744 |\n| 15:56–16:24 | +0.94% / +142,790 | +13.30% / +2,823,981 |\n| 16:24–16:25 | 0.00% / +10,806 | 0.00% / +100,806 |\n| 16:25–16:30 | 0.00% / +51,576 | 0.00% / +29,016 |\n\nThe 16:24 candles opened above the prior closes. By 16:24, Ondo had already covered ($0.700433 − $0.618173) ÷ ($0.703630 − $0.618173) = 96.3% of its Binance dollar-price gain through 16:30. This was before BlackRock’s release but not before the public forum disclosure. Exchange records reveal trade direction, not identities or advance knowledge.",
       "parts": 2,
       "entities": [
         {
           "type": "bold",
-          "length": 47,
+          "length": 45,
           "offset": 0
         },
         {
           "url": "https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410",
           "type": "text_link",
+          "length": 9,
+          "offset": 50
+        },
+        {
+          "url": "https://x.com/CoWSwap/status/2004100000000000701",
+          "type": "text_link",
+          "length": 10,
+          "offset": 175
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 260
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 666
+        },
+        {
+          "type": "bold",
           "length": 11,
-          "offset": 48
+          "offset": 1108
         },
         {
           "type": "bold",
-          "length": 29,
-          "offset": 341
+          "length": 40,
+          "offset": 1432
         },
         {
           "type": "bold",
-          "length": 30,
-          "offset": 1517
+          "length": 23,
+          "offset": 1778
         },
         {
           "type": "bold",
-          "length": 24,
-          "offset": 1916
-        },
-        {
-          "type": "bold",
-          "length": 25,
-          "offset": 2244
-        },
-        {
-          "type": "bold",
-          "length": 33,
-          "offset": 2618
-        },
-        {
-          "type": "bold",
-          "length": 30,
-          "offset": 2966
+          "length": 5,
+          "offset": 2521
         }
       ],
       "question": 7
@@ -268,9 +262,9 @@
     "wanted_rev": 1,
     "sent_rev": 1,
     "attempts": 1,
-    "next_attempt_at": "2026-12-25T13:58:25.116022+00:00",
+    "next_attempt_at": "2026-12-25T16:33:42.351045+00:00",
     "error": null,
-    "created_at": "2026-12-25T13:58:25.116022+00:00",
-    "sent_at": "2026-12-25T13:58:25.122335+00:00"
+    "created_at": "2026-12-25T16:33:42.351045+00:00",
+    "sent_at": "2026-12-25T16:33:42.359453+00:00"
   }
 ]

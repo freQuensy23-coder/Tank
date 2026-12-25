@@ -1,29 +1,29 @@
 [
   {
-    "reading_id": "OBS-01MANJ7FQTBTWTX7F1CPKN6X2S",
-    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "reading_id": "OBS-01MAQ23QYX455S9JRE7QX0HY36",
+    "event_id": "EVT-01MAQ23QYXWG02KRAYZTEMCKMH",
     "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T02:55:00+00:00",
+    "public_at": "2026-12-25T16:52:00+00:00",
     "public_precision": "HOUR",
-    "public_basis": "Governance page dated 02:55 UTC December 25; official X links it at 02:55:55Z. No earlier specific mandate found in Tank or public searches.\nchecked sources: Tank open Curve events: none\nchecked sources: Tank 90-day searches: no matching prior disclosure\nchecked sources: Public web searches for the accounting summary and 85M CRV mandate: no earlier specific disclosure found\nchecked sources: Read official governance Appendix B dated December 25, 2026 02:55 UTC\ntiming confidence: MEDIUM",
+    "public_basis": "Governance page dated 16:52 UTC, before official X post at 16:52:50 UTC; history checks found no earlier specific disclosure.\nchecked sources: Tank open events: no matching event\nchecked sources: Tank 90-day history: no matching accounting disclosure\nchecked sources: Public web search found current governance disclosure; no earlier appearance established\nchecked sources: Read official governance Appendix B dated December 25, 2026 16:52 UTC\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": "SIGNED",
     "facts": [
       {
         "type": "STATE",
-        "quote": "Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
-        "object": "binding 30-day open-market liquidation mandate for 85 million CRV",
-        "fact_id": "OBS-01MANJ7FQTBTWTX7F1CPKN6X2S.1",
+        "quote": "have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
+        "object": "85 million CRV liquidation mandate over 30 days",
+        "fact_id": "OBS-01MAQ23QYX455S9JRE7QX0HY36.1",
         "subject": "Swiss Stake AG and founder-affiliated entities",
         "evidence": [
           {
-            "quote": "Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
-            "item_id": "web-fb2f9a7e17a4247a056416f2106e7150"
+            "quote": "have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
+            "item_id": "web-8c63b86bbe76571cc41c2e636bb75247"
           }
         ],
         "verified": true,
-        "predicate": "disclose",
+        "predicate": "have transferred CRV under",
         "supersedes": [],
         "state_claim": "SIGNED",
         "milestone_id": null,
@@ -33,19 +33,19 @@
         "verification_missing": null
       },
       {
-        "type": "FACT",
+        "type": "NUMBER",
         "quote": "An initial tranche of 35,000,000 CRV has already been deposited to centralized exchange liquidity venues (22M CRV to Binance, 13M CRV to OKX).",
         "object": "35 million CRV to Binance and OKX liquidity venues",
-        "fact_id": "OBS-01MANJ7FQTBTWTX7F1CPKN6X2S.2",
-        "subject": "Curve disclosure",
+        "fact_id": "OBS-01MAQ23QYX455S9JRE7QX0HY36.2",
+        "subject": "CRV",
         "evidence": [
           {
             "quote": "An initial tranche of 35,000,000 CRV has already been deposited to centralized exchange liquidity venues (22M CRV to Binance, 13M CRV to OKX).",
-            "item_id": "web-fb2f9a7e17a4247a056416f2106e7150"
+            "item_id": "web-8c63b86bbe76571cc41c2e636bb75247"
           }
         ],
         "verified": true,
-        "predicate": "reports deposited",
+        "predicate": "has already been deposited as",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -58,12 +58,12 @@
         "type": "FACT",
         "quote": "To settle legacy credit facility obligations maturing January 31, 2027",
         "object": "legacy credit obligations maturing January 31, 2027",
-        "fact_id": "OBS-01MANJ7FQTBTWTX7F1CPKN6X2S.3",
+        "fact_id": "OBS-01MAQ23QYX455S9JRE7QX0HY36.3",
         "subject": "Liquidation mandate",
         "evidence": [
           {
             "quote": "To settle legacy credit facility obligations maturing January 31, 2027",
-            "item_id": "web-fb2f9a7e17a4247a056416f2106e7150"
+            "item_id": "web-8c63b86bbe76571cc41c2e636bb75247"
           }
         ],
         "verified": true,
@@ -78,33 +78,33 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T02:59:36.314036+00:00"
+    "created_at": "2026-12-25T16:56:25.309671+00:00"
   },
   {
-    "reading_id": "OBS-01MANJ8TNY9BFWVD0R32Y3FN2Z",
-    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "reading_id": "OBS-01MAQ25JJA05Z7571W0PZQ8CQD",
+    "event_id": "EVT-01MAQ23QYXWG02KRAYZTEMCKMH",
     "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T02:55:00+00:00",
+    "public_at": "2026-12-25T16:52:00+00:00",
     "public_precision": "HOUR",
-    "public_basis": "Governance disclosure dated December 25, 2026 02:55 UTC\ntiming confidence: MEDIUM",
+    "public_basis": "Governance disclosure dated December 25, 16:52 UTC.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
         "type": "RELATION",
-        "quote": "Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
-        "object": "85 million CRV for authorized open-market sales",
-        "fact_id": "OBS-01MANJ8TNY9BFWVD0R32Y3FN2Z.1",
-        "subject": "Liquidation mandate",
+        "quote": "have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
+        "object": "CRV open-market liquidation to repay legacy obligations",
+        "fact_id": "OBS-01MAQ25JJA05Z7571W0PZQ8CQD.1",
+        "subject": "Binding mandate",
         "evidence": [
           {
-            "quote": "Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
-            "item_id": "web-fb2f9a7e17a4247a056416f2106e7150"
+            "quote": "have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today).",
+            "item_id": "web-8c63b86bbe76571cc41c2e636bb75247"
           }
         ],
         "verified": true,
-        "predicate": "exposes",
+        "predicate": "authorizes",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -115,6 +115,6 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:00:20.286271+00:00"
+    "created_at": "2026-12-25T16:57:25.322949+00:00"
   }
 ]

@@ -1,15 +1,15 @@
 {
   "scenario_id": "S10_clean_structural_shock_start",
   "model": "gpt-6.3-astra",
-  "elapsed_s": 426.7,
-  "llm_requests": 28,
-  "input_tokens": 1524283,
-  "output_tokens": 9539,
+  "elapsed_s": 469.7,
+  "llm_requests": 27,
+  "input_tokens": 1516002,
+  "output_tokens": 11509,
   "events_count": 1,
   "cards_count": 2,
   "watches_count": 4,
   "alerts_sent": 4,
-  "completed_at": "2026-12-25T14:01:25.799322+00:00",
+  "completed_at": "2026-12-25T16:33:44.674976+00:00",
   "warning": null,
   "error": null
 }

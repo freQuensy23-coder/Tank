@@ -1,15 +1,15 @@
 {
   "scenario_id": "S21_microcap_revival_real_fee_reactivation",
   "model": "gpt-6.1-sol",
-  "elapsed_s": 441.5,
-  "llm_requests": 31,
-  "input_tokens": 2025331,
-  "output_tokens": 11928,
+  "elapsed_s": 509.7,
+  "llm_requests": 35,
+  "input_tokens": 2778726,
+  "output_tokens": 15434,
   "events_count": 1,
   "cards_count": 2,
   "watches_count": 4,
   "alerts_sent": 5,
-  "completed_at": "2026-12-25T13:07:33.016926+00:00",
+  "completed_at": "2026-12-25T17:10:17.093170+00:00",
   "warning": null,
   "error": null
 }

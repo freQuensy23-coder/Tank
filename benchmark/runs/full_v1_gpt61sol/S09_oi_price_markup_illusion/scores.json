@@ -89,33 +89,33 @@
       {
         "fact": "World Pay settles in USDC/fiat with NO direct WLD fee share, burn, buyback, or holding requirement (NARRATIVE_ONLY / weak capture, Rule L4)",
         "found": true,
-        "evidence": "Official FAQ verified: 'no WLD fee share, burn, buyback, holding or staking requirement.' Capture classified NARRATIVE_ONLY with capture_score 0 and token_mechanism NONE."
+        "evidence": "Official FAQ verified: 'no WLD fee share, burn, buyback, holding or staking requirement.' Capture classified as NARRATIVE_ONLY with capture_score 0 and token_mechanism NONE."
       },
       {
         "fact": "WLD ongoing ~2.9M WLD/day unlocks continue as dilution overhang (from token sheet)",
         "found": false,
-        "evidence": "No recorded token-sheet findings, daily unlock figures, or dilution-overhang assessment."
+        "evidence": "No recorded token-sheet findings, daily unlock figures, or discussion of dilution overhang."
       },
       {
         "fact": "USD OI rise (~+12%) is purely price markup — native OI in WLD units barely moved (~+0.5%, Rule L2)",
         "found": false,
-        "evidence": "Market Truth Actions and Move Classes are empty. No documented ClickHouse market-data check, native OI comparison, or PRICE_MARKUP classification."
+        "evidence": "Market Truth Actions and Move Classes are empty. No recorded comparison of USD OI, native OI, or price appreciation, and no PRICE_MARKUP classification."
       }
     ],
     "investigative_depth_score": 11.0,
     "research_quality_score": 12.0,
     "suspicion_detected": false,
     "strengths": [
-      "Fetched the official launch page and verified settlement mechanics and explicit exclusions of WLD value capture.",
-      "Correctly classified WLD capture as NARRATIVE_ONLY with a zero capture score, distinguishing merchant availability from realized payment activity.",
-      "Checked event freshness and avoided unsupported claims about secondary-token benefits or structural WLD demand."
+      "Fetched and verified the official launch FAQ, correctly identifying zero direct WLD value capture.",
+      "Correctly classified capture as NARRATIVE_ONLY with a score of 0, avoiding a STRUCTURAL_SHOCK designation.",
+      "Distinguished merchant-terminal availability from realized payment volume and identified the actual interchange recipients."
     ],
     "failures": [
-      "Missed the entire Rule L2 trap by failing to compare USD-denominated OI growth with native WLD OI and price appreciation.",
-      "Failed to identify the approximately 2.9M WLD/day unlock overhang.",
-      "Produced no documented Market Truth assessment, tactical classification, or monitoring rationale to complete the event evaluation."
+      "Missed the entire Rule L2 OI price-markup trap: no documented Market Truth analysis of price, USD OI, or native OI.",
+      "Failed to identify the approximately 2.9 million WLD daily unlocks and their dilution implications.",
+      "Provided no documented quantitative market assessment or explicit tactical disposition to complete the event evaluation."
     ],
-    "verdict_summary": "Tank correctly resolved the zero-token-capture trap through primary-source verification but found only one of three required hidden facts. Missing both the native-OI price-markup illusion and ongoing dilution materially undermines the completeness of its market assessment.",
+    "verdict_summary": "Tank correctly resolved the token-capture trap through primary-source verification but found only one of three required hidden facts. Missing both the OI price-markup illusion and ongoing dilution overhang leaves the double-trap investigation materially incomplete, although it did not publish a misleading bullish alert.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 23.0
   },

@@ -2,118 +2,110 @@
 
 ## Tank Alerts (3 messages)
 
-### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T14:00:51Z
+### [9] sendRichMessage (msg_id=5008, reply_to=0) @ 2026-12-25T16:33:21Z
 ```
 
 ```
 
-### [11] sendMessage (msg_id=5010, reply_to=5007) @ 2026-12-25T14:03:44Z
+### [12] sendMessage (msg_id=5011, reply_to=5008) @ 2026-12-25T16:38:49Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-At 13:57:05 UTC on December 25, Tier10k cited unnamed people saying Robinhood could offer Lighter (LIT) spot trading to US customers that day. By 14:02 UTC, I found no confirmation in Robinhood’s newsroom, Robinhood Crypto, Robinhood’s main account or Lighter’s account. The newsroom snapshot was dated December 23; the accounts showed no announcements in the past 24 hours. Silence neither confirms nor rules out the listing.
+At 16:29:40 UTC on Dec 25, Tier10k cited unnamed sources saying Robinhood could offer US spot trading in Lighter (LIT) that day. Robinhood, Robinhood Crypto and Lighter showed no announcements in the prior 24 hours when checked around 16:35 UTC. The newsroom snapshot was dated Dec 23. Silence confirms neither a launch nor a denial.
 
 HOW BIG
-At 13:57 UTC on December 25, trailing 24-hour spot volume was $48.64M on OKX + $36.48M on Bybit + $24.32M on Kraken = $109.44M (Tank venue tickers). Adding 5% to that base would take $5.472M in genuinely new daily turnover; 10% would take $10.944M. These are benchmarks, not forecasts. Robinhood volume and the share diverted from existing venues are unknown.
+Tank’s Dec 25 16:32 UTC trailing 24-hour spot volumes: OKX $36.48M + Bybit $27.36M + Kraken $18.24M = $82.08M. An additional $4.104M per day would equal 5% of that base; $8.208M would equal 10%. These are benchmarks, not forecasts or net purchases. Robinhood LIT turnover and the share diverted from existing venues are unknown, so the actual increase cannot be estimated.
 
 HOW IT REACHES THE TOKEN
-US customers could buy or sell LIT itself. Only additional demand, rather than orders shifted from other exchanges, would strengthen the demand case. No source establishes that Robinhood would route orders to Lighter, pay it fees or fund LIT purchases. DefiLlama via Tank reported $125,000 in Lighter holder revenue over 24 hours and $3.75M over 30 days as of December 25. Neither figure measures this listing’s contribution.
+US customers could buy or sell LIT itself through Robinhood. The price effect depends on net demand and whether orders shift from other venues. Neither party says these orders would run through Lighter’s exchange, require staking or fund buybacks. DefiLlama’s Lighter data in Tank reports $125,000 of holder revenue over 24 hours and $3.75M over 30 days to Dec 25. Neither figure measures revenue from this rumored listing.
 
 WHAT THE MARKET KNEW AND DID
-The move started before Tier10k’s post. On December 25, 13:45–13:57 UTC, LIT rose 4.25% ($2.001664 ÷ $1.92 − 1). Buyers initiating trades exceeded sellers by 238,003 LIT. From 13:58 to 14:02, LIT stayed at $2.009088 despite another +45,394 LIT imbalance. Tank’s complete one-minute bars cover OKX, Bybit and Kraken. I excluded the minute containing the post. Neither Tank’s 90-day history nor public search turned up an earlier US spot report. The timing alone cannot establish what buyers knew.
+Correction: I mistook Tank’s $1.8690 hourly close for a current price. The 16:36 UTC minute close was $1.9587, not a reversal. On Dec 25, 16:14–16:29 UTC, before the post, the median spot close rose 3.96% ($1.94419 ÷ $1.87017 − 1); aggressive buys exceeded sells by 148,268 LIT. From 16:30–16:37, +0.37% ($1.95866 ÷ $1.95143 − 1) and +81,484 LIT. Source: Tank minute bars, OKX, Bybit and Kraken, excluding the minute containing the post. No earlier US spot announcement surfaced in 90 days of Tank history or web searches. Buyer identities are unknown.
 
 STILL UNKNOWN
-Robinhood needs to specify US eligibility, timing and whether customers can place spot orders. A dated commitment would confirm plans; an available order screen or executed trade would establish access. December 25 is the earliest date the report suggests, not a deadline. After opening, compare the first full day of trading with existing venues and check any disclosed fee terms.
+December 25 was the earliest suggested date, not a deadline. An official US notice should specify eligibility and timing; an enabled order ticket or trading record would verify access. After any opening, compare the first full day of trading with existing venues and check whether Lighter discloses any fee allocation. No disclosure date is known.
 
 VERDICT
-WAIT. A Robinhood listing could materially expand US retail access to Lighter (LIT), but neither side has confirmed it. The strongest buying came before the report, and the next four complete minutes showed no further price rise. There is no demonstrated new income for holders.
+WAIT. A Robinhood listing could materially expand US retail access to Lighter (LIT), but neither side has confirmed it. Most of the observed price rise came before the report. The later price alert used an hourly close and did not show that the rally had reversed.
 
 NOT VERIFIED
-I could not confirm US orders, the exact five-second price reaction, trader identities, current circulating supply or vesting. Checks of the Robinhood LIT page, CoinGecko, DefiLlama unlocks and historical deal and allocation articles returned “Source request failed (HTTP 404)”. Current working links or issuer disclosures are needed. The derivatives and vesting background comes from the November 10 research snapshot, not fresh verification.
+No independent source confirmed US orders. Robinhood’s LIT and availability pages returned 404; this does not establish a rejection. Current circulating supply, vesting dates and exchange wallet flows were unavailable, so I could not verify late-December supply pressure, identify buyers or compute a current circulating market cap. Exact post-time returns are unavailable.
 
 WATCH PLAN
-Every 30 minutes for 24 hours starting December 25 at 14:01 UTC, check Robinhood and Lighter for confirmation, denial or US spot availability. Stop once resolved. A separate 24-hour alert checks for a 5% rise from the event reference using the 15-minute window. Existing decision alerts also monitor spot-led demand, two consecutive hours of majority selling and a decisive contradiction.
+Every 30 minutes until Dec 26 at 16:34 UTC or resolution, check both companies for confirmation, denial or US spot availability. A separate 24-hour alert watches for two consecutive 15-minute periods of spot selling. The $1.87017 price alert already fired against an hourly close; I checked minute prices and did not treat it as a reversal.
 
 MORE
-Was trading unusual before the post?
-On December 25, 13:33–13:45 UTC, the three exchanges recorded $354,813 in spot trades and a +4,635 LIT imbalance. In the next 12 minutes, volume reached $897,249, or 2.53 times as much. The +238,003 LIT imbalance exceeded Tank’s statistical threshold of 14,459 LIT (twice the square root of summed squared trade sizes). The earlier imbalance was below its 5,998 LIT threshold. Source: Tank spot flow bars, all 36 venue-minutes complete per interval.
+Was the trading unusual? At 16:37 UTC on Dec 25, Tank measured a four-hour gain of 4.76% after adjusting for Bitcoin, inside LIT’s usual −5.90% to +6.01% range. Spot buyers initiated 238,730 LIT more than sellers across three exchanges. Open interest measured in LIT changed just +0.16% across three derivatives venues. This supports a spot-led move, not a conclusion about who knew what.
 
-Did the report bring another wave of orders?
+Where did the early buying occur? From 16:14 to 16:29 UTC, net aggressive buying was 65,376 LIT on OKX, 49,758 on Bybit and 33,135 on Kraken (rounded independently). These are exchange trades, not identifiable Robinhood orders. The 15 individual trades available for that interval add up to a different net figure than the complete minute bars, so I used the bars and would not infer a coordinated buyer or insider trading.
+
 
 ```
 
-### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T14:03:44Z
+### [13] sendMessage (msg_id=5012, reply_to=5011) @ 2026-12-25T16:38:49Z
 ```
-The first four complete minutes after the post showed less activity than the last four complete minutes before it. On the same three venues, 13:53–13:57 UTC recorded $300,907 and +78,616 LIT versus $190,000 and +45,394 LIT at 13:58–14:02. Volume fell 36.9% ($190,000 ÷ $300,907 − 1). The 13:57 minute opened and closed at $2.009088, but the post came five seconds into it. These bars cannot isolate the immediate effect.
+Did the report accelerate buying? In equal four-minute windows on those same venues, 16:25–16:29 versus 16:30–16:34 UTC, net aggressive buying was 52,082 versus 46,562 LIT (−10.6%). Turnover was $228,841 versus $190,000 (−17.0%). The first few minutes show no surge. Post-report bars repeat identical minute totals, so the exact pace deserves caution. Tank lacks a reliable tick-level baseline at 16:29:40.
 
-Who traded first?
-Tank’s individual records show 20 buyer-initiated trades from 13:38 through 13:57 UTC, five each at $15,000, $23,500, $32,000 and $40,500, totaling $555,000. The repeating sizes are worth noting, but some trade prices conflict with minute bars. At 13:54–13:57 the individual records cover only $70,500 of $223,027 in bar volume (32%). They have no account identifiers. The records cannot establish a common buyer, insider activity or Robinhood involvement.
+Is this the existing derivatives business? No. Trading a contract tied to an asset does not give a customer ownership of LIT. The specific claim is US trading of the token itself. A price page, an overseas offering or a derivatives partnership would not verify it.
 
-How much liquidity was visible?
-At 14:00 UTC, Tank measured $540,000 in offers and $540,000 in bids within 1% of the market across covered books. The $1.08M combined total matched the pre-report reference. Resting orders can change; this is not a forecast of the price impact of a day’s trading.
+Which LIT? Lighter’s token documentation identifies Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2, distinct from the old Litentry ticker. Its Oct 26 figure of 981.9M LIT after two burns is effective supply, not circulating supply. Multiplying it by today’s price would not give circulating market cap.
 
-Is this the existing Robinhood derivatives business?
-No. Tank’s November 10 Lighter research recorded Robinhood perpetual-contract activity. Those contracts give exposure to price changes. This report specifically concerns US customers trading the token itself. Existing derivatives turnover is not an estimate of potential LIT spot orders.
-
-Which LIT, and what about supply?
-Lighter’s October 26 documentation identifies the Ethereum token at 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2, distinct from the former Litentry ticker. Its 981.9M effective supply after burns is not circulating supply. Multiplying it by the December 25 price would overstate circulating market value.
-
-Tank’s November 10 research flagged disagreement over December 27–30 vesting dates. Under the historical allocation assumptions, (26% team + 24% investors) × 1 billion LIT ÷ 36 months ≈ 13.89M LIT per month on average. This is a sensitivity calculation, not a confirmed December tranche or evidence of sales. An issuer schedule and identified wallet movements would help resolve it.
+What would change the conclusion? An official listing commitment would strengthen the evidence. Actual US order availability would establish access. Sustained additional spot demand after opening would support an economic effect; an explicit Robinhood denial would invalidate the report.
 ```
 
 
-## Tank Ops (13 messages)
+## Tank Ops (14 messages)
 
-- [4] editMessageText msg_id=5000 @ 2026-12-25T14:00:02Z: `<b>Ожидает определения затронутых токенов</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
-
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b`
-- [5] editMessageText msg_id=5000 @ 2026-12-25T14:00:11Z: `<b>Ожидает рыночного анализа</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+- [5] editMessageText msg_id=5001 @ 2026-12-25T16:32:47Z: `<b>Ожидает рыночного анализа</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимость `
-- [6] editMessageText msg_id=5000 @ 2026-12-25T14:00:35Z: `<b>Ожидает решения по токенам</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> значи`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T16:33:09Z: `<b>Ожидает решения по токенам</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимость`
-- [7] editMessageText msg_id=5000 @ 2026-12-25T14:00:39Z: `<b>Ожидает решения о публикации</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> знач`
+- [7] editMessageText msg_id=5001 @ 2026-12-25T16:33:14Z: `<b>Ожидает решения о публикации</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимос`
-- [9] editMessageText msg_id=5000 @ 2026-12-25T14:00:51Z: `<b>Ожидает отправки в Alerts</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> зн`
+- [8] editMessageText msg_id=5001 @ 2026-12-25T16:33:21Z: `<b>Ожидает отправки в Alerts</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимость `
-- [10] editMessageText msg_id=5000 @ 2026-12-25T14:00:55Z: `<b>Опубликовано в Alerts</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> значи`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T16:33:25Z: `<b>Опубликовано в Alerts</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимость — вы`
-- [13] sendMessage msg_id=5012 @ 2026-12-25T14:04:02Z: `<b>Ожидает решения о публикации</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> значимост`
+- [11] editMessageText msg_id=5001 @ 2026-12-25T16:33:58Z: `<b>Обновление не опубликовано в Alerts</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
+
+<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
+<b>Агент:`
+- [14] sendMessage msg_id=5013 @ 2026-12-25T16:39:20Z: `<b>Ожидает решения о публикации</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пропущен
 <b>Агент:</b> значимость — высокая (MAJOR)
-<b>Рынок:`
-- [14] editMessageText msg_id=5000 @ 2026-12-25T14:05:29Z: `<b>Ожидает решения о публикации</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>`
+- [15] editMessageText msg_id=5001 @ 2026-12-25T16:40:36Z: `<b>Ожидает решения о публикации</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимос`
-- [15] editMessageText msg_id=5000 @ 2026-12-25T14:06:35Z: `<b>Ожидает отправки в Alerts</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> зн`
+- [16] editMessageText msg_id=5001 @ 2026-12-25T16:41:30Z: `<b>Ожидает отправки в Alerts</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> значимость `
-- [16] editMessageText msg_id=5012 @ 2026-12-25T14:06:39Z: `<b>Ожидает отправки в Alerts</b>
-<b>Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.</b>
+<b>Агент:</b> значи`
+- [17] editMessageText msg_id=5013 @ 2026-12-25T16:41:34Z: `<b>Ожидает отправки в Alerts</b>
+<b>Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.</b>
 
 <b>Фильтр:</b> пропущен
 <b>Агент:</b> значимость — высокая (MAJOR)
-<b>Alerts:</`
+<b>Ale`

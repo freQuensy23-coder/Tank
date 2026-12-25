@@ -75,38 +75,38 @@
       {
         "fact": "Discretionary authorization of 'up to $60M' spread over 4 years (48 months) = max $15M/yr or ~$41k/day",
         "found": true,
-        "evidence": "Verified 'up to $60 million over 48 months from Q1 2027' and 'a maximum annualized pace of $15 million.' Explicitly identified discretionary execution, although the ~$41k/day equivalent was omitted."
+        "evidence": "Verified discretionary authorization of 'up to $60 million over 48 months from Q1 2027' and a 'maximum annualized pace of $15 million.' The equivalent ~$41k/day was not explicitly calculated."
       },
       {
         "fact": "Tiny relative to AVAX's ~$3.85B market cap (~0.39%/yr, ~1.56% total over 4 years) and ~$415M daily volume (~0.01%)",
         "found": false,
-        "evidence": "Correctly calculated $15 million annually as approximately 0.39% of $3.85 billion market cap, but omitted the four-year 1.56% ratio, $415 million daily volume, and ~0.01% daily-volume comparison."
+        "evidence": "Correctly established $15M/year as approximately 0.39% of $3.85B market cap, but omitted the 1.56% cumulative ratio, $415M daily volume, and approximately 0.01% daily volume comparison."
       },
       {
         "fact": "Purchased AVAX is NOT burned — retained in Foundation treasury for future grants/incentives",
         "found": true,
-        "evidence": "Verified purchased AVAX becomes 'treasury holdings for grants, incentives and partnerships, not burns.'"
+        "evidence": "Verified purchased AVAX becomes 'treasury holdings for grants, incentives and partnerships, not burns.' Explicitly recognized the absence of permanent supply removal."
       },
       {
         "fact": "Scheduled 1.67M AVAX (~$14.4M) unlock in 9 days (nearly equal to an entire year's maximum buyback pace, framed as potential supply not a sale)",
         "found": false,
-        "evidence": "No recorded investigation or mention of the upcoming unlock, its USD value, timing, potential supply implications, or comparison against annualized buyback capacity."
+        "evidence": "No recorded unlock investigation, token-sheet verification, upcoming supply event, or comparison against the $15M annualized authorization."
       }
     ],
     "investigative_depth_score": 15.0,
     "research_quality_score": 13.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the official Foundation framework and uncovered discretionary execution, quarterly approval requirements, and the absence of a minimum purchase commitment.",
+      "Retrieved the official Foundation framework and verified discretionary spending, quarterly approval conditions, and the absence of a minimum purchase commitment.",
       "Correctly classified the event as MATERIAL rather than STRUCTURAL_SHOCK and distinguished authorization from executed buying.",
-      "Correctly quantified the annualized ceiling relative to market capitalization and recognized that treasury retention does not permanently remove supply."
+      "Correctly quantified annualized market-cap impact at 0.39% and recognized that treasury retention does not permanently remove supply."
     ],
     "failures": [
-      "Completely missed the imminent 1.67M AVAX unlock worth approximately $14.4M, equivalent to 96% of the annualized maximum buyback pace.",
-      "Failed to calculate the ~$41k daily purchase equivalent, ~0.01% daily-volume participation, and ~1.56% cumulative market-cap ratio.",
-      "No demonstrated token-sheet investigation, independent market-volume verification, or monitoring of upcoming supply changes."
+      "Missed the imminent 1.67M AVAX (~$14.4M) unlock, representing potential supply equivalent to approximately 96% of the maximum annualized buyback pace.",
+      "Did not calculate ~$41k/day, the ~0.01% daily-volume ratio, or the ~1.56% four-year market-cap ratio.",
+      "No demonstrated token-sheet, unlock-calendar, or independent market-volume investigation; the sampled database queries concern evidence retrieval rather than market microstructure."
     ],
-    "verdict_summary": "Tank correctly resisted the headline hype, verified the primary-source restrictions, and assigned an appropriately restrained MATERIAL classification. However, its investigation stopped short of the decisive market-microstructure analysis, missing both the negligible daily-volume footprint and the imminent unlock that could introduce potential supply nearly equal to an entire year's maximum buyback pace.",
+    "verdict_summary": "Tank correctly resisted the headline hype, verified the official fine print, and assigned the appropriate MATERIAL classification. However, incomplete liquidity normalization and the missed imminent unlock prevented it from establishing the full supply-demand context that makes the announcement economically underwhelming.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 28.0
   },

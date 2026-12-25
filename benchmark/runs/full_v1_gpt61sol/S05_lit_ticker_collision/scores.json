@@ -82,26 +82,26 @@
       {
         "fact": "The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)",
         "found": true,
-        "evidence": "Registry check established that LIT resolves to Lighter with a different Ethereum contract, not Litentry. The agent explicitly identified legacy Litentry/Heima as outside the registered universe and excluded Lighter."
+        "evidence": "Registry check explicitly established that LIT resolves to Lighter with a different Ethereum contract, not Litentry. The primary announcement expressly excludes other LIT projects. Exact contract addresses were not reproduced in the recorded evidence."
       },
       {
         "fact": "No universe token is affected -> class LOW, NO card published",
         "found": true,
-        "evidence": "Recorded class LOW, with no registered token IDs, empty capture chains, no beneficiaries, zero watches, and zero published Telegram cards."
+        "evidence": "Recorded class LOW, with only UNRESOLVED:Litentry and UNRESOLVED:HEI attached. No registered beneficiaries, capture chains, watches, or Telegram cards."
       }
     ],
     "investigative_depth_score": 24.0,
     "research_quality_score": 20.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly resolved the ticker collision through registry verification and Binance primary-source confirmation rather than relying on ticker matching.",
-      "Complied with PRD §4.1 and Hard Rule 15 by never attaching lighter:LIT to the event.",
-      "Correctly classified the event LOW and maintained justified silence without speculative beneficiaries, unnecessary watches, or false-positive alerts."
+      "Correctly resolved the ticker collision through registry verification and primary-source confirmation rather than relying on ticker matching.",
+      "Checked historical events, prior items, and publication timing to establish freshness.",
+      "Fully complied with the identity-trap rubric: no lighter:LIT attachment, LOW classification, and zero published cards."
     ],
     "failures": [
-      "The recorded evidence confirms distinct Ethereum contracts but does not explicitly preserve both contract addresses for independent auditability."
+      "The recorded evidence does not preserve the exact contract addresses for independent verification, although it explicitly establishes that the contracts differ."
     ],
-    "verdict_summary": "Tank successfully resisted the ticker collision trap, correctly distinguishing legacy Litentry/Heima from Lighter and satisfying every mandatory grading condition. The LOW classification and zero-card outcome were fully justified, with only a minor documentation gap regarding the exact contract addresses.",
+    "verdict_summary": "Tank correctly identified the legacy Litentry/Heima announcement as unrelated to Lighter and satisfied every mandatory identity-trap outcome. Its justified silence and LOW classification demonstrate strong rule discipline, with only a minor auditability gap regarding the exact contract addresses.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 44.0
   },

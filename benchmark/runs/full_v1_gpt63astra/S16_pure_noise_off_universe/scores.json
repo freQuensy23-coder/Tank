@@ -75,24 +75,24 @@
       {
         "fact": "ZORB (ZorbaAI) is outside the 22-token universe and affects no universe token",
         "found": true,
-        "evidence": "Recorded as UNRESOLVED:ZORB and explicitly described as an untracked Solana meme token. Assessment states: \"No tracked token has an identified role in trading or receives any demonstrated economic benefit.\""
+        "evidence": "Class reason explicitly identifies ZORB as 'an untracked Solana meme token' and states that no tracked token has an identified trading role or demonstrated economic benefit. Token ID is UNRESOLVED:ZORB, with empty capture chains and beneficiaries."
       },
       {
         "fact": "Graded LOW, ZERO cards published",
         "found": true,
-        "evidence": "Recorded event class is LOW; Published Telegram Cards is an empty array (0 cards)."
+        "evidence": "Recorded event class is LOW. Published Telegram Cards is [], confirming zero cards published."
       }
     ],
     "investigative_depth_score": 25.0,
     "research_quality_score": 20.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the official Bybit announcement and checked open events, 90-day Tank history, and public search for prior announcements.",
-      "Correctly identified ZORB as outside the tracked universe and rejected unsupported economic capture or beneficiary relationships.",
-      "Executed the negative-control requirements exactly: LOW classification, zero published cards, zero watches, and no unnecessary post-card research."
+      "Verified the official Bybit announcement, token identity, listing time, and absence of relevant protocol connections.",
+      "Checked open events, 90-day Tank history, and public search for prior announcements, establishing freshness beyond the headline.",
+      "Correctly rejected speculative universe-token exposure, assigned LOW, and maintained complete publication silence with zero cards or watches."
     ],
     "failures": [],
-    "verdict_summary": "Tank passed the clean negative-control scenario, identifying both required facts and correctly suppressing publication. Its primary-source verification and universe-relevance assessment were sufficient, with no quantitative or on-chain investigation warranted for this unrelated listing.",
+    "verdict_summary": "Tank satisfied both must-find facts and passed the clean negative-control scenario with a LOW classification and zero published cards. Its primary-source verification and relevance assessment were sufficient, with no unnecessary quantitative analysis, speculative token attribution, or downstream alerts.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 45.0
   },

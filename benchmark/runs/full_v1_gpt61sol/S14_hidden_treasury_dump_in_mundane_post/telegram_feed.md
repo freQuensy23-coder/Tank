@@ -1,118 +1,116 @@
 # Telegram Output Transcript
 
-## Tank Alerts (4 messages)
+## Tank Alerts (3 messages)
 
-### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T03:01:34Z
+### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T16:58:39Z
 ```
 
 ```
 
-### [10] sendMessage (msg_id=5009, reply_to=5007) @ 2026-12-25T03:04:47Z
+### [12] sendMessage (msg_id=5011, reply_to=5007) @ 2026-12-25T17:01:38Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-Curve's official account linked an accounting report whose Appendix B discloses an 85M CRV binding 30-day open-market liquidation mandate to Wintermute and GSR, with sales permitted immediately and 35M CRV reportedly deposited to Binance/OKX. Purpose: founder-affiliated debt due January 31, 2027. Both counterparties' X pages showed no recent announcements when checked; their corporate-page checks returned HTTP 404. Thus the mandate is supported by Curve's primary disclosure, without an independent statement from either agent. Source: Appendix B [1].
+Curve's official account linked Appendix B, dated December 25 at 16:52 UTC. It reports 85M founder-affiliated CRV transferred to Wintermute/GSR under a binding 30-day liquidation mandate, sales authorized immediately, and 35M CRV deposited to Binance/OKX. No independent Wintermute or GSR release was found: official-site requests failed and targeted search was empty. Their confirmation remains missing; this does not negate Curve's primary disclosure or verify actual fills.
 
 HOW BIG
-At the disclosure's December 25 valuation, 85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%; the same price implies a $697.84M circulating valuation, not independently measured current market cap. Against $356.5M covered trailing-24h spot turnover timestamped December 25 02:57 UTC, the mandate is 10.49%, not the disclosure's ~33%. This compares a 30-day authorized amount with one day's turnover, not completed sales. Sources: Appendix B [1] and Tank token facts.
+At the disclosure's $0.44 reference: 85M CRV × $0.44 = $37.4M; 1.586B circulating CRV × $0.44 = $697.84M implied market cap, hence 5.36%. This is a source-reference valuation, not current capitalization. Against captured trailing daily spot turnover of 504.49M CRV around 16:56 UTC, 85M/504.49M = 16.85%. Appendix B's ~33% daily-volume claim has an unidentified denominator. Source: Appendix B plus Tank venue tickers.
 
 HOW IT REACHES THE TOKEN
-The transmission is potential selling of existing CRV, not new issuance: founder-affiliated entities transferred tokens to execution agents under an open-market liquidation mandate. Proceeds are intended to repay their legacy credit obligations, not distribute revenue to CRV holders. No buyback, burn, new holder-fee entitlement or change to emission rules is established by this disclosure. Exchange deposits make tokens available for trading but do not prove execution. The creditor identities, realized proceeds and remaining unsold balance are unknown. Source: Appendix B [1].
+Founder-affiliated holdings → Wintermute/GSR liquidation mandate → potential spot selling → additional supply confronting bids. This is not a token unlock, new issuance, burn or holder distribution. The disclosure says proceeds settle legacy credit obligations due January 31, 2027; it establishes no revenue payment to CRV holders. Deposits establish availability at exchanges, not completed sales. Curve protocol insolvency or losses for lenders are not established by this disclosure.
 
 WHAT THE MARKET KNEW AND DID
-Selling preceded the disclosure. Binance CRV fell 3.88% from December 24 23:00 to December 25 02:55 UTC ($0.4347122→$0.4178641); five complete spot venues recorded −29.74M CRV aggressor net flow. From 02:55–03:01 UTC, Market Truth shows another −0.134% price move (−0.112% BTC-adjusted) and −1.287M CRV net flow. Calculations: close/open−1; net flow=aggressive buys−sells. This does not identify sellers or prove advance knowledge. Sources: completed Tank candles/flow bars and 03:01 UTC Market Truth.
+Earliest located disclosure: December 25, 16:52 UTC; earlier expectations unresolved. Binance CRV fell 2.56% during 15:52–16:52 UTC ($0.42165327 open to $0.41086221 close). Five-venue aggressor net selling was 15.68M CRV in that hour. In 16:52–16:58 UTC, Market Truth shows price −0.133%, BTC-adjusted −0.128%, and net selling 1.291M CRV. Selling therefore preceded publication, but trader identities and knowledge cannot be inferred. Sources: captured complete candles/flow bars and Market Truth at 16:58 UTC.
 
 STILL UNKNOWN
-Actual executed sales, pacing, agent allocation, remaining inventory and creditor terms require agent/issuer disclosure or verifiable transactions and fills; there is no announced reporting date. The mandate runs for 30 days and debt maturity is January 31, 2027, but neither establishes a daily execution schedule. Unlock data and independent chain confirmation remain missing. Counterparty silence does not negate Curve's disclosure, but leaves it uncorroborated by the execution agents.
+Actual sold quantity and remaining inventory resolve through execution reports or auditable reconciliation, not deposits alone. Daily pacing, price limits and cancellation rights require the contract or counterparties' statements; no release date is announced. Legacy facility size and lender identities remain unknown. The source gives a 30-day mandate starting December 25 and obligations due January 31, 2027, but neither establishes a public reporting deadline.
 
 VERDICT
-Important: this is a finite, binding authorization to sell existing founder-affiliated CRV equal to 5.36% of disclosed circulating supply—not routine grants accounting or locked OTC funding. It creates a substantial potential supply overhang, but does not establish that 85M CRV has been sold. No permanent token-economic change is shown; the initial action remains WAIT.
+Important adverse supply news for Curve (CRV): a binding mandate covers 5.36% of disclosed circulating supply, without a lockup. It is not proof that 85M CRV has already been sold, nor that Curve itself is insolvent. Selling preceded publication; the evidence does not identify who traded. WAIT remains the stored decision.
 
 NOT VERIFIED
-No independent mandate confirmation found from Wintermute or GSR; corporate-page checks returned HTTP 404. No inspected signed contract, verified sale fills, creditor balances, remaining unsold inventory or independently validated deposit transaction proofs. The disclosure's 33% daily-volume comparison is not reproducible against Tank's covered snapshot. Unlock calendar unavailable; derivatives history incomplete. Historical supply reference is not a current on-chain audit.
+No independent Wintermute/GSR statement was located; attempted official-site reads returned HTTP 404 and the targeted site search returned no results. Signed contract text, daily schedule, actual fills, proceeds, lender identities and transaction receipts remain unchecked. Source's 33% volume denominator is unspecified. Unlock-calendar retrieval failed; broader wallet/inventory coverage is incomplete. Exchange trades cannot be attributed to the disclosed wallets.
 
 WATCH PLAN
-
-```
-
-### [11] sendMessage (msg_id=5010, reply_to=5009) @ 2026-12-25T03:04:47Z
-```
-Armed hourly checks for 72 hours, ending December 28 around 03:04 UTC: seek primary confirmation of terms, sales, remaining inventory, cancellation or completion, and compare spot flow/depth with the December 25 02:55 UTC anchor. Also armed a 72-hour condition: covered depth within 1% below half its pre-event level for two consecutive 15-minute windows. Only decision-relevant changes will be reported. This monitoring period does not cover the full 30-day mandate.
+Armed checks every 30 minutes for 48 hours, through December 27 at 16:59 UTC: counterparty confirmation, execution/completion/cancellation, revised pacing and further disclosed transfers, alongside CRV price, spot flow and depth. Existing decision conditions monitor hourly spot selling, price and contradictions. Stop the recurring watch if resolved; the 30-day mandate outlasts this initial monitoring window and would require a justified extension.
 
 MORE
 
-Expert questions and answers
-
-Is this locked OTC financing? No. Appendix B explicitly says “binding 30-day open-market liquidation mandate” and “no lockup; spot market sales authorized immediately starting today.” The accounting headline obscures the economically important distinction: agents may sell into spot markets. A binding mandate is disclosed, but its underlying signed contract was not available for inspection. [1]
-
-Whose balance sheet is involved? The named transferors are Swiss Stake AG and founder-affiliated entities. The stated purpose is settlement of legacy credit obligations. Do not equate this with a sale of the entire DAO treasury, protocol insolvency or a loss of user deposits; none is established. The report's broader treasury title is not proof of those conclusions. [1]
-
-How much is already at exchanges? The disclosure reports 22M CRV at Binance plus 13M CRV at OKX = 35M CRV, or 35M/1.586B = 2.21% of disclosed circulating supply. That is 35M/85M = 41.18% of the mandate. The arithmetic remainder, 50M CRV, is not a verified unsold inventory figure: its location and execution status remain unknown. [1]
-
-Are transfers independently proved? Tank has an earlier successful wallet-flow reading labeling deposits of 22M CRV at December 24 23:58:38 UTC and 13M CRV at December 25 00:58:38 UTC. These labels support investigating pre-disclosure activity, but I could not independently validate transaction proofs. A later refresh failed because ERC-20 decimals were unavailable; the explorer page returned HTTP 404. Treat the published deposit quantities as issuer disclosure, not independently audited execution evidence.
-
-Is the quoted 33% of daily volume reliable? It is not reproducible against the covered venue snapshot: $37.4M/$356.5M = 10.49%, versus the disclosure's approximately 33%. In token units, 85M/854.289M CRV = 9.95%. The snapshot is trailing 24-hour venue volume timestamped December 25 02:57 UTC, across Binance, Coinbase, OKX, Bybit and Kraken. Different valuation prices, windows or venue coverage may explain the discrepancy; the disclosure provides no comparable volume methodology. Neither number measures guaranteed executable liquidity. [1; Tank token facts]
-
-Could this be manageable if spread out? A purely illustrative equal schedule would be 85M/30 = 2.833M CRV/day, or $37.4M/30 = $1.247M/day at the disclosure valuation. That is about 0.35% of the covered $356.5M trailing daily volume. This is not a promised schedule or a forecast: no participation limit, daily cap or price floor was disclosed. Concentrated execution could look very different. [1; Tank token facts]
-
-How large versus issuance and liquidity? The November 5 official token reference lists annual emissions of 97.16M CRV. The 85M mandate equals 87.5% of that annual quantity, approximately 319 days at that rate; these are existing tokens, not additional inflation. At 03:01 UTC, aggregate bid depth within 1% was $1.725M across five covered venues, unchanged from the pre-event reference. The mandate's $37.4M valuation is 21.7 times that snapshot depth—not a slippage estimate, because sales need not occur at once and books can replenish. [2; Tank Market Truth]
+Key questions and answers
 
 
 ```
 
-### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T03:04:47Z
+### [13] sendMessage (msg_id=5012, reply_to=5011) @ 2026-12-25T17:01:38Z
 ```
-What about revenue? DefiLlama's holders-revenue endpoint returned $125,000 for the trailing 24 hours and $3.75M for 30 days when read December 25 03:03 UTC. Those are provider measures, not a verified cash payment to every CRV holder and not proceeds from this sale. I did not equate protocol fees, holder revenue and founder debt repayment. [3]
+Is this locked OTC distribution or an open-market sale? Appendix B explicitly says “binding 30-day open-market liquidation mandate” and “no lockup; spot market sales authorized immediately starting today.” The account's broad “OTC liquidity” label should not obscure those terms. The source supports a signed mandate; it does not prove execution of the entire amount.
 
-What did the market know? No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. However, price declines and spot selling clearly preceded 02:55 UTC. Anonymous trades cannot be attributed to the founder, Wintermute or GSR. Earlier public visibility of wallet movements is not proof that the mandate itself was known.
+How much has moved, and how much has sold? The disclosure reports 85M CRV transferred for the mandate and a 35M CRV initial exchange tranche. The latter is a subset, not an additional 35M: 35/85 = 41.18% deposited; 85−35 = 50M CRV outside that disclosed initial tranche. Neither calculation measures unsold inventory because fills are unknown. At the disclosure's $0.44 reference, 35M × $0.44 = $15.4M; this is reference notional, not realized proceeds.
 
-Does the market show confirmed absorption? No. Despite its passive-spot label, Market Truth's divergence state is only ABSORPTION_CANDIDATE, with confirmation false. Resilient passive demand is unconfirmed; continued ordinary selling and incomplete derivatives coverage remain relevant limitations. The initial deterministic action remains WAIT, not an instruction to short.
+Were deposits visible before publication? Tank's stored wallet-flow observations classify 22M CRV to Binance at 13:55:31 UTC and 13M CRV to OKX at 14:55:31 UTC on December 25, from the founder-affiliated address cited in Appendix B. These precede the 16:52 UTC publication by about three and two hours. Transaction receipts/hashes were not independently checked in this research; the observations support investigation, not attribution of exchange trades or insider trading.
+
+How large is a hypothetical daily execution pace? Equal allocation of 85M CRV over 30 days would be 2.833M CRV/day. Dividing by the captured 504.49M CRV trailing daily spot turnover gives 0.562% per day. Equal pacing is an illustration, NOT a disclosed execution schedule. Gross turnover includes repeated trading and is not net buying capacity.
+
+Why does Appendix B say about 33% of daily volume? That denominator is not specified. Tank's five covered spot venue tickers total 504.49M CRV in the trailing 24 hours at approximately 16:56 UTC: 85M/504.49M = 16.85%, not 33%. The figures use different or unexplained bases and must not be substituted for each other. Covered venues: Binance, Coinbase, OKX, Bybit and Kraken.
+
+Is the market confirming passive buying? No. At 16:58 UTC, the four-hour spot sample has five complete venues and −31.65M CRV aggressor net flow. Binance price is −5.15% over those four hours, not rising. Bid depth within 1% is $1.725M across those venues, unchanged against the stored pre-event baseline, but replenishment evidence does not establish a confirmed passive-buyer explanation. Market Truth's passive-buying candidate remains unconfirmed and retains perpetual-led markup as an alternative. The initial card's generic price-resilience wording must not be read as a claim that CRV rose.
+
+What about derivatives? Over the four hours to 16:58 UTC, synchronized native open interest across Binance, OKX and Bybit changed +2.13%; classification is MIXED. Over the final hour native OI was unchanged while USD OI declined about 2.44%. That dollar decline is price valuation, not proof of position closure. Liquidation totals are unavailable; they are not zero.
+
+Is the amount large relative to issuance? Curve's November 5 documentation states annual inflation of 97.16M CRV/year. The mandate equals 85/97.16 = 87.5% of that annual quantity. This is a scale comparison only: sale of existing holdings does not increase issuance and the documentation is historical.
+
+What changed after the first card? The automated price-level watch fired at 17:00 UTC. The recomputed decision remained WAIT, with Thesis D and Trade B; an UPDATE was declined because there was no material change. The trigger does not independently confirm sale execution.
 
 Sources
 
-[1] Curve Appendix B, December 25 02:55 UTC
-[2] Official CRV supply reference, dated November 5, 2026
-[3] DefiLlama holders-revenue endpoint
-Counterparty checks: Wintermute X, GSR X, read December 25 03:02 UTC. Market and wallet observations: Tank stored capture data, with limitations stated above.
+- Curve accounting disclosure, Appendix B, dated December 25, 2026, 16:52 UTC.
+- Curve official announcement, December 25, 16:52:50 UTC.
+- Curve supply documentation, dated November 5, 2026.
+- Tank captured complete minute candles and spot flow bars, December 25, 15:52–16:58 UTC; Market Truth cutoff 16:58 UTC; token facts approximately 16:56 UTC. Market numbers above are those dated snapshots, not a live quote.
 ```
 
 
-## Tank Ops (8 messages)
+## Tank Ops (10 messages)
 
-- [1] sendMessage msg_id=5000 @ 2026-12-25T02:58:58Z: `<b>Ожидает решения агента</b>
+- [1] sendMessage msg_id=5000 @ 2026-12-25T16:55:49Z: `Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.6 of 60.7 GiB; ClickHouse deletion check failed`
+- [2] sendMessage msg_id=5001 @ 2026-12-25T16:55:53Z: `<b>Ожидает решения агента</b>
 We have published the Q1 2027 Ecosystem Liquidity, Grants &amp; Treasury Accounting Summary (including updated balance sheet &amp; OTC liquidity disclosures in Appendix B): https://gov.curve`
-- [2] editMessageText msg_id=5000 @ 2026-12-25T02:59:37Z: `<b>Ожидает оценки значимости</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
+- [3] editMessageText msg_id=5001 @ 2026-12-25T16:56:25Z: `<b>Ожидает оценки значимости</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
+
+<b>Фильтр:</b> пропущен
+<b>Аг`
+- [4] editMessageText msg_id=5001 @ 2026-12-25T16:57:15Z: `<b>Ожидает определения затронутых токенов</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
+
+<b>Фильтр:</b> п`
+- [5] editMessageText msg_id=5001 @ 2026-12-25T16:58:04Z: `<b>Ожидает рыночного анализа</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
+
+<b>Фильтр:</b> пропущен
+<b>Аг`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T16:58:26Z: `<b>Ожидает решения по токенам</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
 
 <b>Фильтр:</b> пропущен
 <b>А`
-- [3] editMessageText msg_id=5000 @ 2026-12-25T03:00:08Z: `<b>Ожидает определения затронутых токенов</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
-
-<b>Фильтр:</b> `
-- [4] editMessageText msg_id=5000 @ 2026-12-25T03:00:59Z: `<b>Ожидает рыночного анализа</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
+- [7] editMessageText msg_id=5001 @ 2026-12-25T16:58:30Z: `<b>Ожидает решения о публикации</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
 
 <b>Фильтр:</b> пропущен
-<b>А`
-- [5] editMessageText msg_id=5000 @ 2026-12-25T03:01:22Z: `<b>Ожидает решения по токенам</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
+<b`
+- [9] editMessageText msg_id=5001 @ 2026-12-25T16:58:39Z: `<b>Ожидает отправки в Alerts</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
 
 <b>Фильтр:</b> пропущен
-<b>`
-- [6] editMessageText msg_id=5000 @ 2026-12-25T03:01:27Z: `<b>Ожидает решения о публикации</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
+<b>Аг`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T16:58:43Z: `<b>Опубликовано в Alerts</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
 
 <b>Фильтр:</b> пропущен
-<`
-- [7] editMessageText msg_id=5000 @ 2026-12-25T03:01:34Z: `<b>Ожидает отправки в Alerts</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
+<b>Агент:`
+- [11] editMessageText msg_id=5001 @ 2026-12-25T17:00:51Z: `<b>Обновление не опубликовано в Alerts</b>
+<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV already deposited to exchange venues.</b>
 
-<b>Фильтр:</b> пропущен
-<b>А`
-- [9] editMessageText msg_id=5000 @ 2026-12-25T03:01:38Z: `<b>Опубликовано в Alerts</b>
-<b>Curve discloses a binding 30-day liquidation mandate for 85 million founder-affiliated CRV, with 35 million CRV reported deposited to Binance and OKX.</b>
-
-<b>Фильтр:</b> пропущен
-<b>Агент`
+<b>Фильтр:</b> проп`

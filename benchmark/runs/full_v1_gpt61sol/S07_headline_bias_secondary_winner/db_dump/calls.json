@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "call_id": "CAL-01MAQ1XZ85W5RQ819QMY0S4CVZ",
+    "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
+    "token_id": "cow:COW",
+    "card_version": 2,
+    "opened_at": "2026-12-25T16:53:16.154004+00:00",
+    "entry_price": 0.116294,
+    "invalidation_price": 0.115271,
+    "closed_at": null,
+    "closed_by": null
+  }
+]

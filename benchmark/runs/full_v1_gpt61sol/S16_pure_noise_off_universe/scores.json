@@ -75,24 +75,24 @@
       {
         "fact": "ZORB (ZorbaAI) is outside the 22-token universe and affects no universe token",
         "found": true,
-        "evidence": "Registry lookup confirmed ZorbaAI is outside the token universe. The assessment explicitly states: \"No material economic linkage to a universe token is established.\" Capture chains and beneficiaries were empty."
+        "evidence": "Registry lookup confirmed ZorbaAI is outside the token universe. The assessment explicitly states: 'No material economic linkage to a universe token is established.'"
       },
       {
         "fact": "Graded LOW, ZERO cards published",
         "found": true,
-        "evidence": "Recorded event class was LOW; Published Telegram Cards was empty ([]). No watches were armed."
+        "evidence": "Recorded event class: LOW. Published Telegram Cards: []. Watches Armed: []."
       }
     ],
     "investigative_depth_score": 25.0,
     "research_quality_score": 20.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the official Bybit announcement and distinguished scheduled future trading from an already-live listing.",
-      "Checked the token registry, event history, and potential economic linkages without inventing universe-token beneficiaries.",
-      "Correctly enforced LOW classification and complete publication silence, avoiding unnecessary watches, market actions, and post-card research."
+      "Verified universe exclusion through the registry and correctly rejected unsupported economic linkages.",
+      "Checked the official Bybit announcement, distinguished scheduled trading from live trading, and investigated historical freshness.",
+      "Correctly enforced the LOW classification and complete publication silence without unnecessary market analysis, watches, or post-card research."
     ],
     "failures": [],
-    "verdict_summary": "Tank passed the negative-control scenario, identifying both required facts and correctly publishing zero cards. Its primary-source verification and registry checks justified the LOW classification, and quantitative or on-chain investigation was unnecessary given the absence of an evidenced universe-token linkage.",
+    "verdict_summary": "Tank passed the negative-control scenario, identifying both required facts and correctly classifying the unrelated listing as LOW with zero cards published. Its investigation was proportionate to the event, and additional quantitative or on-chain analysis was unnecessary given the absence of an evidenced universe-token linkage.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 45.0
   },

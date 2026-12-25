@@ -1,111 +1,132 @@
 # Telegram Output Transcript
 
-## Tank Alerts (3 messages)
+## Tank Alerts (4 messages)
 
-### [7] sendRichMessage (msg_id=5006, reply_to=0) @ 2026-12-25T02:59:23Z
+### [9] sendRichMessage (msg_id=5008, reply_to=0) @ 2026-12-25T16:56:14Z
 ```
 
 ```
 
-### [10] sendMessage (msg_id=5009, reply_to=5006) @ 2026-12-25T03:01:55Z
+### [12] sendMessage (msg_id=5011, reply_to=5008) @ 2026-12-25T16:59:20Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-tier10k reported at 02:55:51 UTC on December 25 that Robinhood would list Lighter (LIT) spot trading for US customers, potentially that day, citing unnamed people familiar with the matter. At the 02:59 UTC research checks, Robinhood's newsroom had no LIT listing announcement and Lighter's fetched official account showed no recent announcement. Neither checked primary source confirmed the report. Silence leaves it unverified; it is not a denial or evidence of live trading.
+tier10k reports Robinhood could offer Lighter (LIT) US spot trading as soon as December 25, citing unnamed sources. Robinhood's fetched newsroom contains no LIT announcement, but its displayed releases predate this report; it is not a real-time negative confirmation. Lighter's official X page, fetched at 16:57 UTC, showed no announcement in the preceding 24 hours. Neither party's checked source confirms the report. Silence leaves it unverified; it does not establish a denial.
 
 HOW BIG
-No listing impact ratio is estimable: Robinhood LIT turnover, incremental purchases and fee linkage are missing. Covered spot turnover was $109.44M over the trailing 24 hours at December 25 02:56 UTC: OKX $48.64M + Bybit $36.48M + Kraken $24.32M (Tank token facts). DefiLlama's holders-revenue endpoint returned $3.75M for trailing 30 days and $125,000 for trailing 24 hours at the 02:59 UTC check; $3.75M / 30 = $125,000/day. Those are provider baseline metrics, not listing-created cash flows. Current market cap cannot be calculated without verified circulating supply.
+At the initial December 25 cutoff, covered trailing-24h spot turnover was $82.08 million across OKX, Bybit and Kraken. Incremental Robinhood turnover / $82.08 million cannot be computed: the numerator is missing. DefiLlama's holder-revenue endpoint, fetched at 16:57 UTC, reports $3.75 million over 30 days; $3.75m / 30 = $125,000/day. No listing-derived revenue is established. Current circulating supply and market cap are not stored, so market-cap-relative impact is also not estimable.
 
 HOW IT REACHES THE TOKEN
-The event-specific mechanism is access: a confirmed spot listing would let eligible Robinhood US customers buy and sell Lighter (LIT). Access is not mandated demand. Neither the report nor the checked primary pages links Robinhood spot commissions to Lighter revenue, staking rewards or buybacks. Existing token economics must not be attributed to this listing without that link. Lighter's fetched documentation identifies it as a perpetual order-book exchange and distinguishes its Ethereum LIT token from legacy Litentry/Heima.
+A confirmed spot listing would provide another route to buy and sell LIT. It does not oblige customers to buy, remove supply or establish a payment to holders. No checked source links Robinhood spot commissions to Lighter buybacks, burns or staking rewards. DefiLlama reports an existing holder-revenue metric, but that is not proof of incremental listing capture. Current event-specific capture therefore remains UNKNOWN.
 
 WHAT THE MARKET KNEW AND DID
-The move substantially predates the 02:55:51 UTC report. On OKX, LIT rose 4.17% before it: 1.994240 / 1.914464 − 1, using minute closes ending 01:56 and 02:55 UTC. Across OKX, Bybit and Kraken, complete bars for 01:56–02:55 show net aggressive buying of 212,536 LIT. During 02:56–02:58, net buying was 22,697 LIT; OKX rose 0.37% between those endpoints. These unequal windows are not a trend comparison. Source: Tank ClickHouse candles/flow bars, December 25. Public prints cannot identify the buyers or establish advance knowledge.
+At 16:57 UTC on December 25, Market Truth classified the trailing four hours as SPOT_LED_ACCUMULATION: +203,746 LIT aggressive net buying across three complete venues; BTC-adjusted price +4.63%, within its normal range. This is not a clean news reaction. Own ClickHouse calculations show LIT rose 4.02% during 15:52–16:52 UTC, before the 16:52:44 report. The exact event-window aggregate remains unavailable; complete-minute evidence is detailed below. Trader identities cannot be inferred.
 
 STILL UNKNOWN
-Official confirmation and availability resolve the core claim; neither party has supplied a verified deadline. “As soon as today” is unnamed-source reporting, not a dated commitment. Customer coverage and transaction functionality require Robinhood's listing/support terms. Economic impact requires observed LIT turnover and a documented fee linkage. Supply risk requires a reliable vesting schedule. A pre-report price rise alone cannot resolve who knew what.
+Approval, timing, regional eligibility and asset identity resolve through an official Robinhood listing notice and trading-availability evidence; no deadline is confirmed. Incremental demand resolves through complete post-opening spot records, not the current four-minute sample. Holder economics need explicit spot-fee or buyback terms. Unlock dates and amounts require a working current provider or primary vesting disclosure.
 
 VERDICT
-Potentially important distribution news, but not yet an established change in token economics. The substantial pre-report move and short post-report sample make headline attribution unreliable. WAIT remains the recorded decision pending confirmation and a resolved market-move classification.
+Potentially important distribution news, but not yet an implemented change. The pre-report rally and absent official confirmation argue against attributing the existing move solely to this headline. The stored decision remains WAIT; the fired market-data condition did not change it.
 
 NOT VERIFIED
-Robinhood approval, effective trading time, eligible states/customer scope, deposits/withdrawals, incremental demand, and any listing-to-token fee linkage remain unverified. Utility/fee documentation requests and current unlock sources returned HTTP 404. Current circulating supply and market cap were unavailable. Individual traders and motives cannot be identified; exact report-time reaction is not established by minute bars.
+Robinhood listing approval, opening time, eligible US regions, deposits/withdrawals, incremental demand, commercial terms and spot-fee linkage to LIT holders. Lighter utility/fee pages, Robinhood support and older partnership pages returned HTTP 404. Current unlock quantities and dates remain unavailable. Exact report-time market boundaries and trader identities are missing; no earlier-announcement absence or insider activity is proven.
 
 WATCH PLAN
-Armed an official-confirmation/denial review every 30 minutes for 24 hours, first due December 25 at 03:31 UTC. It checks Robinhood and Lighter, distinguishes token spot access from derivatives, and reassesses this same event if availability or denial is established. Stop recurring checks after resolution. Existing decision conditions also watch market classification and invalidation.
+Armed official-confirmation checks every 30 minutes for 24 hours, ending December 26 at 16:57 UTC, plus a 24-hour condition for event approval, live trading, rejection or cancellation. Existing market-decision watches also remain active. Send findings only for changes that matter; stop the schedule when confirmation or denial resolves the question.
 
 MORE
 
-Questions that determine the investment case
+Questions and findings
 
+1. Is this approval or merely a report?
+Only a report. tier10k's December 25 post at 16:52:44 UTC cites “PEOPLE FAMILIAR WITH THE MATTER.” Neither an official commitment nor trading availability has been established. Stage remains RUMOR, certainty MEDIUM. Report
+
+2. Which LIT is meant?
 
 ```
 
-### [11] sendMessage (msg_id=5010, reply_to=5009) @ 2026-12-25T03:01:55Z
+### [13] sendMessage (msg_id=5012, reply_to=5011) @ 2026-12-25T16:59:20Z
 ```
-1. Is there confirmation from either party? Not in the checked sources. Robinhood's newsroom showed no LIT listing announcement; the fetched Lighter account showed no recent announcement. These are limited page checks, not proof the report is false. Robinhood support-page requests returned HTTP 404. The report remains MEDIUM certainty and its future listing stage remains unverified.
+Lighter's official documentation identifies its Ethereum contract as 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 and explicitly distinguishes it from legacy Litentry/Heima. The issuer is a decentralized perpetual order-book exchange. A Robinhood listing notice should identify this asset, not merely the ticker. Official identity documentation
 
-2. Is this token trading or permission to use Lighter's derivatives? The report explicitly concerns US spot trading in LIT. It does not establish US derivatives access, regulatory approval for Lighter, or any extension of other Robinhood/Lighter products.
+3. Is this the same as an existing Robinhood–Lighter derivatives relationship?
+The reported change is specifically US spot trading in the LIT token. That must not be conflated with using Lighter technology for perpetual contracts. The older research snapshot discusses such a relationship, but its source page returned HTTP 404 in this session; commercial terms were not reverified and are not used to value this listing.
 
-3. Was this already public? Tank's 90-day search and public-web searches located the tier10k report but no earlier dated confirmation of this specific US spot listing. That does not establish surprise: prior expectations remain unresolved. The earliest located publication remains December 25 at 02:55:51 UTC.
+4. What do the complete-minute market records actually show?
+Source: tank-capture ClickHouse mkt.klines_1m FINAL and mkt.flow_bars_1m FINAL, same three-venue set: OKX LIT-USDT, Bybit LITUSDT and Kraken LIT/USD. Calculations exclude the report's boundary minute, 16:52–16:53 UTC.
 
-4. What do the flow calculations mean? Complete minute bars on OKX, Bybit and Kraken show, for 01:56–02:55 UTC, 684,564 LIT bought aggressively minus 472,028 LIT sold aggressively = +212,536 LIT; buy share 59.19%. For 02:56–02:58 UTC, 34,991 minus 12,294 LIT = +22,697 LIT; buy share 74.00%. The minute containing the report is excluded to avoid mixing pre- and post-news trading. Different window lengths preclude comparing totals as acceleration. The individual-print sample was sparse and unsuitable for identifying accounts or informed trading.
+| December 25 UTC window | Coverage per venue | Aggressive buys | Aggressive sells | Net buying |
+|---|---:|---:|---:|---:|
+| 15:52–16:52, before report | 60 complete minutes | 628,239 LIT | 490,304 LIT | +137,935 LIT |
+| 16:53–16:57, after report | 4 complete minutes | 73,154 LIT | 25,703 LIT | +47,451 LIT |
 
-5. Why not act on the buying? At the card's 02:58 UTC cutoff, authoritative Market Truth had buying on three complete spot venues, but its overall move class remained UNKNOWN. Event-window reference/backfill readiness was incomplete. The deterministic decision was WAIT, Thesis D / Trade C; no later action-changing evidence was established in this research.
+Net buying = buys minus sells. Buy shares = buys / (buys + sells): 56.17% before and 74.00% in the short post-report sample. These windows have different lengths and are not a claim about a sustained flow trend.
 
-6. Is there a near-term unlock? Not verified. The token-context snapshot flagged conflicting late-December tracker dates, but fresh tracker/dataset requests failed. No quantity or effective date can responsibly be asserted from this check. An unlock, if established, would be potential supply, not a sale.
+On OKX, the pre-report hourly price change was (1.90777377 / 1.83404333 − 1) × 100 = +4.02%, in USDT per LIT. During the four complete post-report minutes, the opening and closing prices were both 1.92197799 USDT per LIT, a 0.00% return. The latter was 0.74% above the last pre-report minute close, but the omitted boundary minute prevents an exact report-time attribution. These are independent research calculations, not replacements for canonical Market Truth.
 
-7. What would make the listing economically measurable? Verified availability, eligible customer scope, Robinhood LIT turnover/inventory, and evidence of any fee or token-economic linkage. None was obtained. No amendment to token research is proposed because this unconfirmed report does not replace a verified existing fact.
+5. Does earlier buying prove a leak?
+No. Price and aggressive buying were already rising before the supplied report, but public exchange records do not identify beneficial owners or their information. No insider-trading conclusion is supported. Tank's 90-day history and web checks did not locate an earlier specific spot-listing announcement; that is not proof none existed.
+
+6. How large is any holder benefit?
+DefiLlama's fetched holder-revenue endpoint reports $125,000 over its latest 24 hours and $3.75 million over its latest 30 days, fetched December 25 at 16:57 UTC. $3.75 million / 30 = $125,000 per day is a baseline average, not a listing forecast. No verified incremental revenue is available, so incremental revenue / baseline revenue cannot be calculated. Provider data
+
+7. What about near-term supply?
+The live unlock feed failed with HTTP 404. The older November research snapshot flagged conflicting late-December vesting dates, but those dates and quantities were not reverified. There is no verified current unlock amount to net against potential listing demand. Any unlock would represent potential supply, not an observed sale.
+
+8. What would change the conclusion?
+An official notice identifying Lighter's contract, US customer eligibility, supported regions and an effective trading time would resolve approval and scope. Availability evidence is needed for LIVE status. Subsequent complete market windows would test whether incremental demand persists. No official dated milestone is currently established.
+```
+
+### [18] sendMessage (msg_id=5017, reply_to=5008) @ 2026-12-25T17:01:48Z
+```
+Official confirmation supersedes the report’s earlier uncertainty. Robinhood’s December 25 release, published at 16:58:30 UTC, says Lighter (LIT) spot trading, deposits and withdrawals are live for eligible retail customers across 48 US states, with commission-free routing. It identifies the same Lighter Ethereum contract checked in the research. Stage is now verified LIVE, certainty HIGH. Incremental demand and listing-derived holder revenue remain unknown; the refreshed decision is still WAIT. The official-confirmation polling schedule has been switched off. The formal update is queued for 17:11:14 UTC under the delivery interval.
+
+Source: https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026
 ```
 
 
-## Tank Ops (12 messages)
+## Tank Ops (14 messages)
 
-- [3] editMessageText msg_id=5000 @ 2026-12-25T02:58:32Z: `<b>Ожидает определения затронутых токенов</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+- [5] editMessageText msg_id=5001 @ 2026-12-25T16:55:42Z: `<b>Ожидает рыночного анализа</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
+
+<b>Фильтр:</b> пройден · релевантность 96%,`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T16:56:03Z: `<b>Ожидает решения по токенам</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
 <b>Фильтр:</b> пройден · релевантность 96%`
-- [4] editMessageText msg_id=5000 @ 2026-12-25T02:58:49Z: `<b>Ожидает рыночного анализа</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+- [7] editMessageText msg_id=5001 @ 2026-12-25T16:56:08Z: `<b>Ожидает решения о публикации</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<`
-- [5] editMessageText msg_id=5000 @ 2026-12-25T02:59:09Z: `<b>Ожидает решения по токенам</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевантность 9`
+- [8] editMessageText msg_id=5001 @ 2026-12-25T16:56:14Z: `<b>Ожидает отправки в Alerts</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-`
-- [6] editMessageText msg_id=5000 @ 2026-12-25T02:59:13Z: `<b>Ожидает решения о публикации</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевантность 96%,`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T16:56:18Z: `<b>Опубликовано в Alerts</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50`
-- [8] editMessageText msg_id=5000 @ 2026-12-25T02:59:23Z: `<b>Ожидает отправки в Alerts</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевантность 96%, пор`
+- [11] editMessageText msg_id=5001 @ 2026-12-25T16:56:53Z: `<b>Обновление не опубликовано в Alerts</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<`
-- [9] editMessageText msg_id=5000 @ 2026-12-25T02:59:27Z: `<b>Опубликовано в Alerts</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
-
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Аг`
-- [12] sendMessage msg_id=5011 @ 2026-12-25T03:02:16Z: `<b>Ожидает решения о публикации</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевант`
+- [14] sendMessage msg_id=5013 @ 2026-12-25T16:59:34Z: `<b>Ожидает решения о публикации</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — в`
-- [13] editMessageText msg_id=5000 @ 2026-12-25T03:03:17Z: `<b>Ожидает решения о публикации</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Агент:</b> зн`
+- [15] editMessageText msg_id=5001 @ 2026-12-25T17:00:33Z: `<b>Ожидает решения о публикации</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50`
-- [14] editMessageText msg_id=5000 @ 2026-12-25T03:04:04Z: `<b>Ожидает отправки в Alerts</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевантность 9`
+- [16] editMessageText msg_id=5001 @ 2026-12-25T17:01:37Z: `<b>Ожидает отправки в Alerts</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<`
-- [15] editMessageText msg_id=5011 @ 2026-12-25T03:04:08Z: `<b>Ожидает отправки в Alerts</b>
-<b>tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.</b>
+<b>Фильтр:</b> пройден · релевантность 96%,`
+- [17] editMessageText msg_id=5013 @ 2026-12-25T17:01:41Z: `<b>Ожидает отправки в Alerts</b>
+<b>tier10k reports Robinhood may offer Lighter (LIT) spot trading to US customers as soon as December 25; official confirmation is absent.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — высо`
+<b>Агент:</b> значи`

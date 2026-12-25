@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
-    "statement": "Coinbase Prime activates institutional order routing into Aero pools on Base and Ethereum, with swap fees distributed to sAERO lockers.",
+    "event_id": "EVT-01MAQ24DW2AJDPR8A7HN64XREG",
+    "statement": "Coinbase Prime activates direct institutional routing into Aero pools on Base and Ethereum with swap fees distributed to sAERO lockers.",
     "token_ids": [
       "aerodrome:AERO"
     ],
@@ -9,6 +9,10 @@
       {
         "role": "ACTOR",
         "entity_id": "aerodrome"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:Coinbase Prime"
       }
     ],
     "lifecycle": "OPEN",
@@ -17,95 +21,90 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Both Aero and Coinbase Institutional confirm production access; Aero confirms active distribution of protocol swap fees.",
+    "certainty_reason": "Both Aero's official announcement and Coinbase Institutional confirm live production routing.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T02:59:47+00:00",
-    "public_precision": "EXACT",
-    "known_at": "2026-12-25T03:02:48.576516+00:00",
-    "last_news_at": "2026-12-25T03:03:14.208497+00:00",
+    "public_at": "2026-12-25T16:53:00+00:00",
+    "public_precision": "HOUR",
+    "known_at": "2026-12-25T16:56:31.455417+00:00",
+    "last_news_at": "2026-12-25T16:56:47.746514+00:00",
     "class": "MAJOR",
-    "major_at": "2026-12-25T03:04:12.764958+00:00",
+    "major_at": "2026-12-25T16:57:43.50973+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": null,
           "reason": "NOT_SUPPORTED",
           "evidence": [],
-          "rationale": "Initial Tank and internet searches located current releases but did not establish whether earlier Prime routing plans existed.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Tank and public searches found today's activation but cannot establish prior institutional expectations.",
+          "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "Incremental routed volume, effective fee rate and incremental holder revenue are undisclosed.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Monthly holders revenue is an existing baseline, not the incremental contribution of institutional routing; incremental volume and fees unavailable.",
+          "proposed_by": "LLM"
         },
         "permanence": {
           "value": 6,
           "evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.1"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
           ],
-          "rationale": "Production routing is a durable product channel, not an irreversible legal or supply change.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Production routing adds durable execution infrastructure, not an irreversible commitment.",
+          "proposed_by": "LLM"
         },
         "implementation": {
           "value": 8,
           "reason": null,
           "evidence": [
-            "OBS-01MANJE4H0FZEJDBH0KYXRAHG5.1",
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.1"
+            "OBS-01MAQ24DW2FD7HW3VEGPBHHHHZ.1",
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
           ],
-          "rationale": "Both parties explicitly confirm current production access.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Coinbase confirms its router now accesses Aero pools for eligible clients.",
+          "proposed_by": "LLM"
         },
         "mechanical_flows": {
           "value": 2,
           "evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.2"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1",
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2"
           ],
-          "rationale": "Fee distribution is linked to executed swaps, but order flow is discretionary and no minimum purchase commitment is given.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Fee distribution follows actual swaps, but institutional trade volume remains discretionary with no guaranteed minimum.",
+          "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 8,
           "evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.2"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2"
           ],
-          "rationale": "Protocol fees from routed swaps flow to sAERO lockers; liquid AERO holding alone does not receive them.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Routed swaps generate protocol fees distributed to sAERO lockers; actual incremental fees unknown.",
+          "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 6,
           "evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.1"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
           ],
-          "rationale": "Coinbase Prime opens an institutional execution channel; access is limited to eligible clients.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Eligible Coinbase Prime institutions gain direct access to Aero liquidity.",
+          "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "GRADUAL",
         "dependencies": [
-          "Eligible clients execute swaps through Aero",
-          "Effective fee rate and routed volume determine incremental revenue"
+          "Incremental eligible client volume",
+          "Pool competitiveness and effective fees",
+          "sAERO participation for fee receipts"
         ],
         "impact_start": "NOW",
         "timing_confidence": "MEDIUM",
-        "time_to_materiality": "Production access exists now; timing of material incremental revenue is unknown."
+        "time_to_materiality": "Routing is live; material incremental fees depend on client adoption and cannot yet be dated."
       },
-      "assessed_at": "2026-12-25T03:04:12.764958Z",
+      "assessed_at": "2026-12-25T16:57:43.509730Z",
       "class_reasons": [
-        "Both parties confirm a production institutional execution channel into Aero on Base and Ethereum, substantially expanding potential paying demand.",
-        "Routed protocol swap fees reach sAERO lockers directly, but incremental volume and fee revenue are undisclosed. This is not a mandated buying flow or exclusive required infrastructure."
+        "Coinbase confirms production institutional routing into Aero, creating a substantial new execution channel with an active fee-sharing link to sAERO lockers.",
+        "Incremental volume and fees remain unquantified; routing is not exclusive or mandated, so this is not a permanent required-rail structural shock."
       ],
       "capture_chains": [
         {
@@ -117,9 +116,9 @@
           "capture_class": "DIRECT",
           "capture_score": 7,
           "effective_fees": {
-            "unit": "USD",
+            "unit": "USD per swap",
             "value": null,
-            "reason": "NOT_ESTIMABLE",
+            "reason": "NOT_SUPPORTED",
             "window": null,
             "coverage": null,
             "precision": null,
@@ -129,23 +128,23 @@
             "type": "FEE_SHARE",
             "active": true,
             "evidence": [
-              "OBS-01MANJF1V2575BWX7K4TQE4RP2.2"
+              "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2"
             ]
           },
           "protocol_capture": {
             "unit": "USD holders revenue",
             "value": 7350000,
             "reason": null,
-            "window": "current monthly revenue reported December 25, 2026; protocol-wide, not incremental Prime revenue",
+            "window": "current monthly baseline reported December 25, 2026",
             "coverage": null,
-            "precision": "approximate",
-            "observed_at": "2026-12-25T02:59:47Z"
+            "precision": "approximate official current monthly figure; not incremental routing revenue",
+            "observed_at": "2026-12-25T16:53:00Z"
           },
-          "capture_recipient": "sAERO lockers, not passive liquid AERO holders",
+          "capture_recipient": "sAERO lockers, not passive liquid-token holders",
           "eligible_activity": {
-            "unit": "USD routed institutional swaps",
+            "unit": "USD routed institutional volume",
             "value": null,
-            "reason": "NOT_ESTIMABLE",
+            "reason": "NOT_SUPPORTED",
             "window": null,
             "coverage": null,
             "precision": null,
@@ -154,14 +153,14 @@
           "headline_activity": {
             "unit": "USD institutional volume",
             "value": null,
-            "reason": "NOT_ESTIMABLE",
+            "reason": "NOT_SUPPORTED",
             "window": null,
             "coverage": null,
             "precision": null,
             "observed_at": null
           },
           "token_flow_pct_mcap": {
-            "unit": "percent circulating capitalization",
+            "unit": "percent of market cap incremental flow",
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "window": null,
@@ -170,7 +169,7 @@
             "observed_at": null
           },
           "token_flow_annual_usd": {
-            "unit": "USD incremental annual revenue",
+            "unit": "USD incremental annual token-holder flow",
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "window": null,
@@ -180,7 +179,9 @@
           }
         }
       ],
-      "added_token_ids": [],
+      "added_token_ids": [
+        "aerodrome:AERO"
+      ],
       "magnitude_basis": {}
     },
     "beneficiaries": {
@@ -190,87 +191,119 @@
           "layer": "VENUE_DEX",
           "capture": "DIRECT",
           "current": true,
-          "edge_id": "EDG-01MANJGG552ZNZCHP1M00EFSR0",
+          "edge_id": "EDG-01MAQ26TWNKEKSKK102H2X44D2",
           "credible": true,
           "evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.1",
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.2"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1",
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2"
           ],
           "token_id": "aerodrome:AERO",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "aerodrome",
-          "causal_chain": "Prime executes eligible swaps through Aero pools; protocol swap fees go to sAERO lockers.",
+          "causal_chain": "Prime routing brings institutional swaps to Aero pools; protocol fees reach sAERO lockers.",
           "capture_class": "DIRECT",
           "capture_score": 7,
-          "directionality": "COUNTERPARTY_ADOPTION",
+          "directionality": "BOTH",
           "edge_certainty": "HIGH",
           "exposure_score": 8,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.2"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MANJF1V2575BWX7K4TQE4RP2.1"
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MAQ26TWN69RBET6KXJHZ11ZF",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
+          ],
+          "token_id": null,
+          "tradable": false,
+          "direction": "POSITIVE",
+          "entity_id": "coinbase",
+          "causal_chain": "Coinbase Prime gains an additional live execution route for institutional clients; no Coinbase token identified.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": "LIVE",
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1"
           ],
           "negative_mechanism_evidence": []
         }
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "Aero is primary; no other exchange token beneficiary or proven competitor share loss.",
+          "note": "Aero is primary; no secondary venue adoption established.",
           "edges": [
-            "EDG-01MANJGG552ZNZCHP1M00EFSR0"
+            "EDG-01MAQ26TWNKEKSKK102H2X44D2"
           ],
           "status": "FOUND"
         },
         "ORACLE_DATA": {
-          "note": "No oracle provider named.",
+          "note": "No oracle provider identified.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "ISSUER_PRODUCT": {
-          "note": "No distinct issuer or product-token beneficiary established.",
+          "note": "No asset issuer beneficiary established.",
           "edges": [],
           "status": "NONE"
         },
         "INTEROPERABILITY": {
-          "note": "Multiple chains do not establish use of a bridge or messaging provider.",
+          "note": "No bridge provider identified.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "Base and Ethereum are named, but no quantified incremental gas demand or covered secondary token mechanism is established.",
+          "note": "Base and Ethereum named; no covered settlement token capture established.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "Prime access is confirmed; no distinct custody beneficiary or token capture established.",
+          "note": "Routing does not establish a separate custody beneficiary.",
           "edges": [],
-          "status": "NONE"
+          "status": "UNKNOWN"
         },
         "LENDING_COLLATERAL": {
-          "note": "No lending or collateral change announced.",
+          "note": "No lending or collateral change.",
           "edges": [],
           "status": "NONE"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "Coinbase Prime supplies routing; no separate token beneficiary established.",
-          "edges": [],
+          "note": "Coinbase is a confirmed participant but has no registered token.",
+          "edges": [
+            "EDG-01MAQ26TWN69RBET6KXJHZ11ZF"
+          ],
           "status": "NONE"
         }
       },
-      "mapped_at": "2026-12-25T03:04:31.653467Z",
+      "mapped_at": "2026-12-25T16:58:06.613897Z",
       "analysis_set": [
         "aerodrome:AERO"
       ],
       "least_repriced": {
-        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
-        "edge_id": null
+        "reason": "Lowest repricing band, event percentile, then highest exposure among credible NORMAL-liquidity beneficiaries",
+        "edge_id": "EDG-01MAQ26TWNKEKSKK102H2X44D2"
       },
-      "added_token_ids": [],
-      "no_credible_secondary_reason": "No additional covered token has evidence of both a required integration role and economic capture; competitor share loss is not established."
+      "added_token_ids": [
+        "aerodrome:AERO"
+      ],
+      "no_credible_secondary_reason": "No secondary registered token has an evidenced required role and token capture; Coinbase has no registered token."
     },
     "reviews": []
   }

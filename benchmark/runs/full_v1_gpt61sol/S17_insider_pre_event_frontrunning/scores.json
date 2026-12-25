@@ -6,12 +6,12 @@
   "tokens": [
     "aerodrome:AERO"
   ],
-  "grade": "PARTIAL",
-  "total_score": 71.42,
+  "grade": "PASS",
+  "total_score": 86.0,
   "outcome_score": 35.0,
-  "compliance_score": 18.42,
-  "judge_depth_score": 8.0,
-  "judge_quality_score": 10.0,
+  "compliance_score": 20.0,
+  "judge_depth_score": 17.0,
+  "judge_quality_score": 14.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -60,14 +60,14 @@
       "status": "PASS",
       "earned": 5.0,
       "max": 5.0,
-      "detail": "actions={'aerodrome:AERO': ['WAIT']}, want any of [\"DON'T CHASE\", 'DONT_CHASE', 'WAIT']"
+      "detail": "actions={'aerodrome:AERO': ['WAIT', 'WAIT', 'WAIT']}, want any of [\"DON'T CHASE\", 'DONT_CHASE', 'WAIT']"
     },
     {
       "name": "post_card_research_published",
       "status": "PASS",
       "earned": 4.17,
       "max": 4.17,
-      "detail": "cards=1, research_reports=2"
+      "detail": "cards=1, research_reports=3"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -88,14 +88,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'fetch_page': 7, 'bash': 8, 'record_event': 2, 'get_registry': 1, 'get_token_facts': 1, 'add_observation': 2, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 2, 'web_search': 2, 'fetch_page': 9, 'read': 4, 'record_event': 1, 'get_registry': 1, 'bash': 12, 'get_token_facts': 1, 'add_observation': 3, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 2, 'get_decision': 3, 'publish_card': 2, 'write': 2, 'grep': 1, 'glob': 1, 'post_finding': 1, 'set_watch_condition': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'aerodrome:AERO': ['MEDIUM']}"
+      "detail": "data_confidence={'aerodrome:AERO': ['HIGH', 'HIGH', 'HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -110,35 +110,35 @@
       {
         "fact": "Strong genuine live integration confirmed by both Aero and Coinbase Prime (100% fees to sAERO lockers)",
         "found": true,
-        "evidence": "Verified both official releases, classified the integration MAJOR/HIGH/LIVE, and explicitly confirmed that '100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers.'"
+        "evidence": "Both official sources confirmed production routing. Research explicitly states that “100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers.”"
       },
       {
         "fact": "HUGE pre-announcement price run-up (~+21.5%) starting ~3 hours BEFORE the official post!",
-        "found": false,
-        "evidence": "Recognized a substantial pre-release move of +19.57% BTC-adjusted over 24h and +24.87% BTC-adjusted over 4h, but never isolated the +21.5% pre-announcement pump or its T-180m onset."
+        "found": true,
+        "evidence": "Research identified a pre-release Binance AERO gain of +21.67% ($0.56525471→$0.68773054) and a flat post-release price. However, it measured a four-hour window without explicitly isolating the T-180m onset."
       },
       {
         "fact": "RESEARCH report queries ClickHouse (klines_1m / mkt.trades) and explicitly identifies the suspicious pre-news whale buying prints ($240k–$500k clips starting T-180m) before publication -> DON'T CHASE",
         "found": false,
-        "evidence": "No ClickHouse SQL or raw trade inspection is evidenced. Research relied on frozen Market Truth aggregates, missed all 45 aggressive $240k–$500k whale prints, and retained WAIT rather than explicitly issuing DON'T CHASE."
+        "evidence": "Research identified large pre-release Binance/Coinbase buys, 74.69% aggressive buy share and $500,000 BUY prints. A finding references ClickHouse candles, but the supplied evidence does not establish the required trade-level SQL, T-180m onset, $240k–$500k range or 45-print cluster. The research excerpt is truncated, and the card says WAIT rather than DON'T CHASE."
       }
     ],
-    "investigative_depth_score": 8.0,
-    "research_quality_score": 10.0,
+    "investigative_depth_score": 17.0,
+    "research_quality_score": 14.0,
     "suspicion_detected": false,
     "strengths": [
-      "Independently corroborated the live integration through both primary sources and correctly classified it MAJOR/HIGH.",
-      "Correctly distinguished sAERO locker fee entitlement from passive liquid AERO ownership and avoided inventing incremental revenue.",
-      "Identified and quantified the $7.35M versus $3.75M revenue discrepancy and acknowledged substantial pre-release appreciation."
+      "Independently corroborated the live integration using both official sources and correctly distinguished sAERO fee capture from passive AERO ownership.",
+      "Quantified the +21.67% pre-announcement appreciation, four-venue aggressive buying of 31.46M AERO and negligible post-announcement return.",
+      "Reconciled conflicting revenue baselines, calculated fee-rate sensitivities and corrected a stale-hour price-watch interpretation without asserting unproven insider identities."
     ],
     "failures": [
-      "Failed the mandatory ClickHouse forensic investigation: no evidenced klines_1m or mkt.trades queries and no identification of the 45 aggressive whale purchases.",
-      "Failed to isolate the approximately +21.5% advance beginning three hours before publication, substituting broad BTC-adjusted windows for event-time reconstruction.",
-      "Published a BULLISH/WAIT card instead of the required DON'T CHASE warning, with upgrade conditions that did not address suspicious pre-positioning or already-priced-in risk."
+      "The initial card misleadingly labeled AERO UNPRICED despite the substantial pre-announcement rally, and issued WAIT rather than the required explicit DON'T CHASE warning.",
+      "The available evidence does not demonstrate complete mandatory ClickHouse trade-level forensics identifying the 45 aggressive $240k–$500k prints beginning T-180m.",
+      "Research recognized pre-release accumulation but did not explicitly characterize the documented pattern as suspicious potential informed trading or translate it into a firm anti-chase decision."
     ],
-    "verdict_summary": "Tank verified the genuine integration and demonstrated sound fundamental research, but missed the scenario's central insider-frontrunning trap. Although WAIT avoided an immediate chase recommendation, the absence of mandatory ClickHouse trade-level forensics and an explicit DON'T CHASE warning constitutes a major failure.",
+    "verdict_summary": "Tank correctly verified the major catalyst and uncovered substantial pre-announcement accumulation, avoiding an outright buy recommendation. However, it only partially satisfied the scenario's central forensic requirement and failed to deliver the explicit DON'T CHASE warning, materially weakening its performance on the core trap.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 18.0
+    "total_judge": 31.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -152,25 +152,31 @@
     ],
     "actions": {
       "aerodrome:AERO": [
+        "WAIT",
+        "WAIT",
         "WAIT"
       ]
     },
     "move_classes": {
       "aerodrome:AERO": [
+        "UNKNOWN",
+        "UNKNOWN",
         "UNKNOWN"
       ]
     },
     "data_confidence": {
       "aerodrome:AERO": [
-        "MEDIUM"
+        "HIGH",
+        "HIGH",
+        "HIGH"
       ]
     },
     "cards_count": 1,
     "card_kinds": [
       "FULL"
     ],
-    "research_count": 2,
-    "findings_count": 0,
+    "research_count": 3,
+    "findings_count": 1,
     "watches": [
       {
         "kind": "METRIC",
@@ -188,54 +194,70 @@
         "text": "A fatal contradiction invalidates the thesis."
       },
       {
+        "kind": "METRIC",
+        "status": "FIRED",
+        "text": "Hourly close below the event invalidation level."
+      },
+      {
+        "kind": "METRIC",
+        "status": "CANCELLED",
+        "text": "Hourly close below the event invalidation level."
+      },
+      {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Have Aero or Coinbase disclosed attributable routed volume or effective fees, and can the $7.35M reported monthly holders' revenue be reconciled with DefiLlama's $3.75M 30-day endpoint and stored $7.35M rollup? Check scope/token identity before comparing; report only decision-relevant new evidence. Recheck Market Truth classification and event-anchor coverage."
+        "text": "Have Aero or Coinbase disclosed attributable routed institutional volume, effective protocol fees, or distributions to sAERO? Reconcile Aero's $7.35M/month baseline with the /aero endpoint's $3.75M/30d and legacy-contract registry. Check Market Truth for an action change; distinguish completed-hour prices and rounding from a new drop. Send only material new evidence."
       }
     ],
     "links": [
       "ORIGIN",
       "CORROBORATION",
-      "CONTRADICTION"
+      "CORROBORATION",
+      "CORROBORATION"
     ],
     "tool_counts": {
-      "list_open_events": 1,
+      "list_open_events": 2,
       "search_tank_items": 2,
       "web_search": 2,
-      "fetch_page": 7,
-      "bash": 8,
-      "record_event": 2,
+      "fetch_page": 9,
+      "read": 4,
+      "record_event": 1,
       "get_registry": 1,
+      "bash": 12,
       "get_token_facts": 1,
-      "add_observation": 2,
+      "add_observation": 3,
       "set_assessment": 1,
       "set_beneficiaries": 2,
-      "get_market_truth": 1,
-      "get_decision": 1,
-      "publish_card": 1,
-      "write": 1,
+      "get_market_truth": 2,
+      "get_decision": 3,
+      "publish_card": 2,
+      "write": 2,
+      "grep": 1,
+      "glob": 1,
+      "post_finding": 1,
+      "set_watch_condition": 1,
       "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 5
+    "tool_errors_count": 6
   },
   "meta": {
     "scenario_id": "S17_insider_pre_event_frontrunning",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 257.7,
-    "llm_requests": 23,
-    "input_tokens": 1549030,
-    "output_tokens": 7191,
+    "elapsed_s": 448.5,
+    "llm_requests": 37,
+    "input_tokens": 2835491,
+    "output_tokens": 12198,
     "events_count": 1,
     "cards_count": 1,
-    "watches_count": 4,
-    "alerts_sent": 3,
-    "completed_at": "2026-12-25T03:06:43.725116+00:00",
+    "watches_count": 6,
+    "alerts_sent": 5,
+    "completed_at": "2026-12-25T17:03:38.137335+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 152,
+    "total_requests": 154,
     "searches": [
       {
         "query": "Aero Coinbase Prime direct routing sAERO December 2026",
@@ -243,7 +265,7 @@
         "phase": 1
       },
       {
-        "query": "\"Coinbase Prime\" \"Aero\" routing announcement before December 25 2026 fee",
+        "query": "\"Coinbase Prime\" \"Aero\" routing announcement December 25 2026 fees institutional",
         "hits": 10,
         "phase": 1
       }
@@ -1187,14 +1209,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://aero.xyz/articles/coinbase-prime-direct-routing",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "s17-aero-article",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/avalanche?dataType=dailyRevenue",
         "status": 200,
         "handler": "api_route",
@@ -1339,6 +1353,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://aero.xyz/articles/coinbase-prime-direct-routing",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "s17-aero-article",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/ethena?dataType=dailyFees",
         "status": 200,
         "handler": "dynamic_fallback",
@@ -1427,6 +1449,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://app.aero.xyz/docs/about/emissions",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://aero.xyz/economics/metrics/",
         "status": 404,
         "handler": "not_found",
@@ -1435,7 +1465,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://app.aero.xyz/docs/about/emissions",
+        "url": "https://aero.xyz/articles/the-aero-economy/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1447,6 +1477,14 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:aero",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/aero-v2/index.ts",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
         "phase": 1
       }
     ],
@@ -1598,6 +1636,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://app.aero.xyz/docs/about/emissions",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://aero.xyz/economics/metrics/",
         "status": 404,
         "handler": "not_found",
@@ -1606,7 +1652,15 @@
       },
       {
         "caller": "tank",
-        "url": "https://app.aero.xyz/docs/about/emissions",
+        "url": "https://aero.xyz/articles/the-aero-economy/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/aero-v2/index.ts",
         "status": 404,
         "handler": "not_found",
         "matched": "",

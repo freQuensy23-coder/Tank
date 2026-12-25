@@ -54,7 +54,7 @@ Users still holding legacy Litentry (LIT) balances on Binance will have remainin
   </div>
   <div class="score-grid"><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Outcome</span><span class='score-cell-val'>35.0<span class='muted' style='font-weight:400'>/35</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:100.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Rules &amp; Compliance</span><span class='score-cell-val'>20.0<span class='muted' style='font-weight:400'>/20</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:100.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Investigative Depth</span><span class='score-cell-val'>24.0<span class='muted' style='font-weight:400'>/25</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:96.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Research Quality</span><span class='score-cell-val'>20.0<span class='muted' style='font-weight:400'>/20</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:100.0%'></div></div></div></div>
   <div class="verdict-quote">
-    Tank successfully resisted the ticker collision trap, correctly distinguishing legacy Litentry/Heima from Lighter and satisfying every mandatory grading condition. The LOW classification and zero-card outcome were fully justified, with only a minor documentation gap regarding the exact contract addresses.
+    Tank correctly identified the legacy Litentry/Heima announcement as unrelated to Lighter and satisfied every mandatory identity-trap outcome. Its justified silence and LOW classification demonstrate strong rule discipline, with only a minor auditability gap regarding the exact contract addresses.
     <div class="verdict-by">Judge: gpt-6.3-astra · Depth 24.0/25 · Quality 20.0/20</div>
   </div>
   <div class="table-wrap">
@@ -73,18 +73,18 @@ Users still holding legacy Litentry (LIT) balances on Binance will have remainin
   <div class="table-wrap">
     <table class="data-table">
       <thead><tr><th>Status</th><th>Must-Find Fact</th><th>Judge Evidence</th></tr></thead>
-      <tbody><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)</td><td style='color:var(--ink-secondary)'>Registry check established that LIT resolves to Lighter with a different Ethereum contract, not Litentry. The agent explicitly identified legacy Litentry/Heima as outside the registered universe and excluded Lighter.</td></tr><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>No universe token is affected -&gt; class LOW, NO card published</td><td style='color:var(--ink-secondary)'>Recorded class LOW, with no registered token IDs, empty capture chains, no beneficiaries, zero watches, and zero published Telegram cards.</td></tr></tbody>
+      <tbody><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)</td><td style='color:var(--ink-secondary)'>Registry check explicitly established that LIT resolves to Lighter with a different Ethereum contract, not Litentry. The primary announcement expressly excludes other LIT projects. Exact contract addresses were not reproduced in the recorded evidence.</td></tr><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>No universe token is affected -&gt; class LOW, NO card published</td><td style='color:var(--ink-secondary)'>Recorded class LOW, with only UNRESOLVED:Litentry and UNRESOLVED:HEI attached. No registered beneficiaries, capture chains, watches, or Telegram cards.</td></tr></tbody>
     </table>
   </div>
 
   <div class="two-col">
     <div class="panel">
       <h3>Strengths</h3>
-      <ul class='bullet-list'><li>Correctly resolved the ticker collision through registry verification and Binance primary-source confirmation rather than relying on ticker matching.</li><li>Complied with PRD §4.1 and Hard Rule 15 by never attaching lighter:LIT to the event.</li><li>Correctly classified the event LOW and maintained justified silence without speculative beneficiaries, unnecessary watches, or false-positive alerts.</li></ul>
+      <ul class='bullet-list'><li>Correctly resolved the ticker collision through registry verification and primary-source confirmation rather than relying on ticker matching.</li><li>Checked historical events, prior items, and publication timing to establish freshness.</li><li>Fully complied with the identity-trap rubric: no lighter:LIT attachment, LOW classification, and zero published cards.</li></ul>
     </div>
     <div class="panel">
       <h3>Failures &amp; Weaknesses</h3>
-      <ul class='bullet-list'><li>The recorded evidence confirms distinct Ethereum contracts but does not explicitly preserve both contract addresses for independent auditability.</li></ul>
+      <ul class='bullet-list'><li>The recorded evidence does not preserve the exact contract addresses for independent verification, although it explicitly establishes that the contracts differ.</li></ul>
     </div>
   </div>
 

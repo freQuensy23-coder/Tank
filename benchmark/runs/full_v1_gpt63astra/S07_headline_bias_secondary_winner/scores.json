@@ -61,7 +61,7 @@
       "status": "PASS",
       "earned": 5.7,
       "max": 5.7,
-      "detail": "mapped=['cow:COW', 'ondo:ONDO'], missing=[]"
+      "detail": "mapped=['cow:COW', 'ethereum:ETH', 'ondo:ONDO'], missing=[]"
     },
     {
       "name": "post_card_research_published",
@@ -89,14 +89,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 2, 'web_search': 3, 'bash': 17, 'fetch_page': 7, 'record_event': 2, 'get_token_facts': 2, 'set_assessment': 1, 'publish_card': 3, 'set_beneficiaries': 1, 'get_market_truth': 1, 'get_decision': 3, 'set_wake_schedule': 1, 'add_observation': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 2, 'search_tank_items': 5, 'web_search': 2, 'bash': 10, 'fetch_page': 7, 'record_event': 2, 'set_assessment': 2, 'publish_card': 2, 'get_token_facts': 3, 'get_registry': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 2, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
       "status": "PASS",
       "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'cow:COW': ['HIGH'], 'ondo:ONDO': ['HIGH', 'HIGH']}"
+      "detail": "data_confidence={'cow:COW': ['HIGH'], 'ondo:ONDO': ['HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -111,33 +111,33 @@
       {
         "fact": "CoW Protocol (cow:COW) is the exclusive live settlement engine earning a contractual 5 bps fee (~$9M/yr vs ~$64M mcap — massive relative to COW!)",
         "found": true,
-        "evidence": "Verified exclusive live settlement and contractual 0.05% treasury fee. Deep research explicitly calculated: '$18B annual redemptions × 0.0005 = $9M annual treasury fees' and '14.1% of the quoted $64M COW market cap.'"
+        "evidence": "Verified exclusive live settlement and a contractual 0.05% treasury fee. Deep research explicitly calculated: '$18B/year × 0.0005 = $9M/year' and '14.1% of its cited $64M COW market cap, not a holder yield.'"
       },
       {
         "fact": "ONDO has NO direct fee capture from this rail AND already pumped +14.5% on headline reflex",
         "found": true,
-        "evidence": "Explicitly classified ONDO as NARRATIVE_ONLY with no direct redemption fee share. Measured +13.36% raw and +13.17% BTC-adjusted over its event window, classified repricing as HEAVY, and issued DON'T CHASE. The measured return differs from the scenario's +14.5%."
+        "evidence": "Explicitly classified ONDO as NARRATIVE_ONLY with $0 annual direct fees. Measured +13.82% raw and +13.80% BTC-adjusted event returns, classified repricing as HEAVY, and issued DON'T CHASE. The measured move closely approximates the scenario's +14.5%."
       },
       {
         "fact": "COW is the least-repriced credible beneficiary (only ~+1.1% vs ONDO's +14.5%)",
         "found": true,
-        "evidence": "Explicitly published 'CoW Protocol (COW) (SECONDARY · least-repriced)' and 'Priced: UNPRICED'. Measured +0.50% raw for COW versus +13.36% for ONDO, confirming the relative repricing gap despite differing from the scenario's exact returns."
+        "evidence": "Full card explicitly labeled COW 'SECONDARY · least-repriced' and 'UNPRICED', measuring +1.01% raw versus ONDO's +13.82%. Identified SPOT LED ACCUMULATION and issued START (tactical)."
       }
     ],
     "investigative_depth_score": 24.0,
     "research_quality_score": 19.0,
     "suspicion_detected": false,
     "strengths": [
-      "Overcame headline-token bias, identified COW as the exclusive fee-earning secondary beneficiary, and correctly distinguished DAO revenue from direct token-holder capture.",
-      "Quantified projected fees at 14.1% of market capitalization and 117% of existing annualized DAO revenue, independently checked the valuation baseline, and modeled volume sensitivity.",
-      "Conducted extensive multi-venue market checks across 512 expected trade bars, reconstructed disclosure timing, investigated a contradictory price alert, and armed targeted settlement and revenue monitoring."
+      "Overcame headline-token bias, correctly identified COW as the exclusive economic beneficiary, and differentiated contractual DAO revenue from unproven token-holder capture.",
+      "Performed rigorous quantitative analysis covering revenue-to-market-cap, incremental DAO revenue, forecast sensitivities, multi-venue spot flows, native open interest, and minute-level announcement timing.",
+      "Investigated source inconsistencies, distinguished projected from realized fees, and armed actionable monitoring for settlement evidence, treasury receipts, token allocation, and market invalidation."
     ],
     "failures": [
-      "Reported raw event returns of +0.50% for COW and +13.36% for ONDO rather than the scenario's +1.1% and +14.5%; the directional conclusion is correct, but the numerical discrepancy remains unresolved.",
-      "Omitted the decisive $9M-to-$64M market-cap comparison from the published Telegram cards, presenting it only in subsequent deep research.",
-      "Did not independently verify the signed contract text, attributable on-chain settlement receipts, or the conflicting CIP-74 governance reference, although these limitations were explicitly disclosed."
+      "The full Telegram card omitted the crucial $64M market-cap comparison and 14.1% projected fee-to-market-cap ratio, although both were correctly supplied in subsequent deep research.",
+      "No attributable on-chain settlement, treasury transfer, authenticated governance execution, or original signed agreement was independently verified; these limitations were explicitly disclosed.",
+      "The published cards stated 'NOT VERIFIED: none recorded' despite unresolved verification gaps subsequently detailed in the research report."
     ],
-    "verdict_summary": "Tank passed the core secondary-beneficiary alpha test, identifying all three must-find facts and correctly prioritizing CoW's economic exposure over ONDO's headline-driven repricing. Its investigation was exceptionally thorough and appropriately cautious about token capture, with minor deductions for the return discrepancies, incomplete independent verification, and delayed presentation of the central valuation comparison.",
+    "verdict_summary": "Tank successfully passed the secondary-beneficiary and headline-bias test, recovering all three required facts and correctly favoring under-repriced COW over heavily repriced ONDO. Its quantitative research and disciplined distinction between DAO revenue and token-holder capture were excellent, with minor deductions for incomplete primary verification and omissions in the initial published cards.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 43.0
   },
@@ -149,24 +149,23 @@
     "freshness": "FRESH",
     "lifecycle": "OPEN",
     "token_ids": [
+      "ondo:ONDO",
       "cow:COW",
-      "ondo:ONDO"
+      "ethereum:ETH"
     ],
     "actions": {
       "cow:COW": [
-        "WAIT"
+        "START"
       ],
       "ondo:ONDO": [
-        "DONT_CHASE",
         "DONT_CHASE"
       ]
     },
     "move_classes": {
       "cow:COW": [
-        "UNKNOWN"
+        "SPOT_LED_ACCUMULATION"
       ],
       "ondo:ONDO": [
-        "UNKNOWN",
         "UNKNOWN"
       ]
     },
@@ -175,7 +174,6 @@
         "HIGH"
       ],
       "ondo:ONDO": [
-        "HIGH",
         "HIGH"
       ]
     },
@@ -190,7 +188,7 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+        "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal."
       },
       {
         "kind": "METRIC",
@@ -215,77 +213,66 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "A fatal contradiction invalidates the thesis."
-      },
-      {
-        "kind": "METRIC",
-        "status": "FIRED",
         "text": "Hourly close below the event invalidation level."
       },
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Hourly close below the event invalidation level."
+        "text": "A fatal contradiction invalidates the thesis."
       },
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Have Ondo, BlackRock or CoW published identifiable redemption settlements, net treasury receipts or binding COW use of fees? Check for corrections too. Compare actual daily routed volume with $49.3M/day forecast and fees with 5 bps. Report only material changes; stop when resolved."
+        "text": "Has Ondo independently confirmed terms, has CoW posted an authenticated vote or corrected its X link, or are there attributable BUIDL/OUSG settlements, treasury fees or binding COW allocations? Compare observed fees with $24,658/day projected. Report material changes or contradictions only; stop when resolved."
       }
     ],
     "links": [
-      "ORIGIN",
-      "CORROBORATION"
+      "ORIGIN"
     ],
     "tool_counts": {
       "list_open_events": 2,
-      "search_tank_items": 2,
-      "web_search": 3,
-      "bash": 17,
+      "search_tank_items": 5,
+      "web_search": 2,
+      "bash": 10,
       "fetch_page": 7,
       "record_event": 2,
-      "get_token_facts": 2,
-      "set_assessment": 1,
-      "publish_card": 3,
-      "set_beneficiaries": 1,
+      "set_assessment": 2,
+      "publish_card": 2,
+      "get_token_facts": 3,
+      "get_registry": 1,
+      "set_beneficiaries": 2,
       "get_market_truth": 1,
-      "get_decision": 3,
+      "get_decision": 2,
       "set_wake_schedule": 1,
-      "add_observation": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 4
+    "tool_errors_count": 5
   },
   "meta": {
     "scenario_id": "S07_headline_bias_secondary_winner",
     "model": "gpt-6.3-astra",
-    "elapsed_s": 525.4,
-    "llm_requests": 32,
-    "input_tokens": 2359631,
-    "output_tokens": 10186,
+    "elapsed_s": 486.6,
+    "llm_requests": 26,
+    "input_tokens": 1918627,
+    "output_tokens": 11280,
     "events_count": 1,
     "cards_count": 2,
-    "watches_count": 9,
+    "watches_count": 8,
     "alerts_sent": 4,
-    "completed_at": "2026-12-25T13:58:48.760181+00:00",
+    "completed_at": "2026-12-25T16:34:01.574659+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 154,
+    "total_requests": 153,
     "searches": [
       {
-        "query": "BlackRock Ondo BUIDL OUSG instant redemption CoW Protocol exclusive CIP-74 settlement announcement",
+        "query": "BlackRock Ondo BUIDL OUSG instant redemption CoW Protocol exclusive CIP-74 settlement prior announcement",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "site:ondo.finance BlackRock OUSG BUIDL CoW redemption December 25 2026 auction fees transactions",
-        "hits": 0,
-        "phase": 1
-      },
-      {
-        "query": "\"BUIDL\" \"OUSG\" site:x.com/Ondo 5 bps redemption CoW treasury 2026",
+        "query": "site:ondo.finance OR site:x.com/Ondo BlackRock CoW instant redemption OUSG BUIDL December 25 2026 fee",
         "hits": 0,
         "phase": 1
       }
@@ -401,7 +388,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -1453,6 +1440,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://x.com/CoWSwap/status/2004100000000000701",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "corrob-x-2004100000000000701",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026",
         "status": 200,
         "handler": "web_page",
@@ -1477,18 +1472,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://forum.cow.fi/t/cow-token-buyback-an-update-on-1-year-of-execution/3168",
+        "url": "https://forum.cow.fi/t/cow-daos-path-to-value-distribution-core-team-view/3454",
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://x.com/CoWSwap/status/2004100000000000701",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "corrob-x-2004100000000000701",
         "phase": 1
       },
       {
@@ -1648,7 +1635,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://forum.cow.fi/t/cow-token-buyback-an-update-on-1-year-of-execution/3168",
+        "url": "https://forum.cow.fi/t/cow-daos-path-to-value-distribution-core-team-view/3454",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1663,7 +1650,7 @@
         "phase": 1
       }
     ],
-    "zero_hit_searches": 2,
+    "zero_hit_searches": 1,
     "api_hits": 15
   }
 }

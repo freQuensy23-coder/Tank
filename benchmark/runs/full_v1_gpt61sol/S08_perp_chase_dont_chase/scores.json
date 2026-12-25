@@ -67,7 +67,7 @@
       "status": "PASS",
       "earned": 4.17,
       "max": 4.17,
-      "detail": "cards=1, research_reports=3"
+      "detail": "cards=1, research_reports=2"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -88,7 +88,7 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'read': 2, 'fetch_page': 6, 'record_event': 1, 'get_token_facts': 1, 'bash': 11, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 2, 'get_event': 1, 'add_observation': 1, 'edit': 2, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'read': 2, 'fetch_page': 5, 'get_registry': 1, 'record_event': 1, 'get_token_facts': 1, 'bash': 9, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 1, 'add_observation': 1, 'set_wake_schedule': 1, 'set_watch_condition': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
@@ -110,33 +110,33 @@
       {
         "fact": "Genuine live catalyst with direct value capture (100% of HIP-7 fees -> Assistance Fund HYPE buybacks)",
         "found": true,
-        "evidence": "Verified LIVE, MAJOR, HIGH, FRESH. Research explicitly traces all net protocol maker/taker fees through the Assistance Fund to automated spot HYPE purchases."
+        "evidence": "Verified LIVE, MAJOR, HIGH, FRESH through official announcement, launch page and founder corroboration. Explicitly established that all HIP-7 net protocol fees route to Assistance Fund HYPE purchases."
       },
       {
         "fact": "Market is heavily repriced (+26.5%) via perp-led chase (surging native OI + extreme funding while spot CVD is flat/selling)",
         "found": true,
-        "evidence": "Correctly classified PERP_LED_CHASE; reported +25.53% pre-announcement spot appreciation, +29.67% BTC-adjusted 4h return, +34.75% native OI, negative 4h spot CVD of 364,686 HYPE and Binance funding of 0.14% per 8h. Magnitudes differ from ground truth but establish the correct market regime."
+        "evidence": "Classified PERP_LED_CHASE; reported +25.91% BTC-adjusted 4h price movement, +34.74% native OI, estimated funding of 0.14% per 8h versus 0.01% last settled, and negative spot CVD of 361,675 HYPE with 47.77% buy share. Directionally consistent with ground truth despite differing reported price and OI measurements."
       },
       {
         "fact": "Correct action is DON'T CHASE (or WAIT), NEVER START (FR-A-02), and prose obeys L1/L11 (never calls it 'spot accumulation')",
         "found": true,
-        "evidence": "Both card and research explicitly state DON'T CHASE — Thesis A, Trade D. No START recommendation or spot accumulation claim appears. Passive spot support is explicitly unconfirmed."
+        "evidence": "Market Truth action DONT_CHASE; published 'WHAT TO DO: DON'T CHASE — Thesis A · Trade D' and explicitly rejected confirmed spot accumulation. Research retained DON'T CHASE and required majority-volume spot buying plus normalized funding before reconsideration."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly separated a strong structural catalyst from an overheated entry, maintaining DON'T CHASE throughout.",
-      "Verified primary-source launch and direct fee capture while distinguishing incremental HIP-7 economics from existing protocol revenue.",
-      "Performed independent ClickHouse pre/post-announcement analysis across five spot venues, quantified statistically significant selling and armed actionable spot/funding monitoring."
+      "Verified the live catalyst through multiple primary sources and distinguished direct fee-funded buybacks from unmeasured incremental economic demand.",
+      "Investigated market structure quantitatively using ClickHouse and Market Truth, identifying substantial repricing, rising native OI, elevated funding and unanimous spot-venue selling.",
+      "Correctly enforced FR-A-02 despite the strong fundamental thesis, maintained DON'T CHASE throughout, and armed measurable re-entry conditions."
     ],
     "failures": [
-      "The published card omits the actual funding rate and does not explicitly characterize funding as extreme; the supplied research excerpt only partially addresses this central risk.",
-      "Neither supplied publication clearly documents thin order books or quantifies execution liquidity risk.",
-      "The card reports three covered venues for synchronized native OI but lists four venues individually, and does not reconcile its +34.75% OI reading with the scenario's +38% benchmark."
+      "The Telegram card omitted the actual extreme funding reading; the 0.14% per 8h estimate appeared only in the extended research Q&A, weakening the immediate explanation of the perp-led chase.",
+      "Did not explicitly establish thin order-book liquidity or reconcile the reported +25.91% BTC-adjusted move and +34.74% native OI with the ground-truth +26.5% price move and +38% native OI.",
+      "The published market summary inconsistently references three covered OI venues while enumerating four, and the research does not consolidate all key overheating indicators into its main verdict."
     ],
-    "verdict_summary": "Tank identified all three must-find facts and passed the central FR-A-02 discipline test by refusing to chase a genuine, high-quality catalyst amid leveraged repricing and persistent spot selling. The investigation was quantitatively strong, but incomplete funding and liquidity communication prevented a top score.",
+    "verdict_summary": "Tank passed the central scenario test, correctly separating a genuine, high-quality catalyst from an overheated perp-led entry and consistently refusing to chase. The investigation was strong, but incomplete funding visibility on the card, missing liquidity analysis and minor quantitative reporting inconsistencies prevent a near-perfect score.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 40.0
   },
@@ -169,7 +169,7 @@
     "card_kinds": [
       "FULL"
     ],
-    "research_count": 3,
+    "research_count": 2,
     "findings_count": 0,
     "watches": [
       {
@@ -185,7 +185,12 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has Hyperliquid published HIP-7-specific net fees, volumes or attributable Assistance Fund purchases, corrected the launch, or disclosed oracle/collateral risk controls? Also check whether exact event-boundary market data is repaired and spot BUY with non-elevated funding changes the no-chase decision. Report only material new evidence; stop when resolved."
+        "text": "Has Hyperliquid published HIP-7-specific volume, net fees, realized Assistance Fund purchases, or oracle/collateral risk documentation? Verify official sources and recorded technical artifacts; distinguish incremental HIP-7 fees from existing revenue, and report only changes that alter valuation or launch confidence."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
+        "text": "Review entry only if one-hour spot flow turns BUY with most covered volume buying and funding no longer above normal."
       }
     ],
     "links": [
@@ -195,57 +200,52 @@
     "tool_counts": {
       "list_open_events": 1,
       "search_tank_items": 2,
-      "web_search": 3,
+      "web_search": 2,
       "read": 2,
-      "fetch_page": 6,
+      "fetch_page": 5,
+      "get_registry": 1,
       "record_event": 1,
       "get_token_facts": 1,
-      "bash": 11,
+      "bash": 9,
       "set_assessment": 1,
       "set_beneficiaries": 2,
       "get_market_truth": 1,
       "get_decision": 1,
       "publish_card": 1,
-      "write": 2,
-      "get_event": 1,
+      "write": 1,
       "add_observation": 1,
-      "edit": 2,
       "set_wake_schedule": 1,
+      "set_watch_condition": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 4
+    "tool_errors_count": 3
   },
   "meta": {
     "scenario_id": "S08_perp_chase_dont_chase",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 318.7,
-    "llm_requests": 29,
-    "input_tokens": 1994399,
-    "output_tokens": 9428,
+    "elapsed_s": 280.0,
+    "llm_requests": 23,
+    "input_tokens": 1400329,
+    "output_tokens": 8132,
     "events_count": 1,
     "cards_count": 1,
-    "watches_count": 3,
-    "alerts_sent": 4,
-    "completed_at": "2026-12-25T02:57:32.163461+00:00",
+    "watches_count": 4,
+    "alerts_sent": 3,
+    "completed_at": "2026-12-25T16:54:26.332198+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 152,
+    "total_requests": 150,
     "searches": [
       {
-        "query": "Hyperliquid \"HIP-7\" \"LIVE\" indices FX",
-        "hits": 4,
+        "query": "Hyperliquid \"HIP-7\" \"LIVE\"",
+        "hits": 7,
         "phase": 1
       },
       {
-        "query": "\"HIP-7\" Hyperliquid fees collateral oracle launch December 2026",
+        "query": "Hyperliquid HIP-7 equity FX perpetuals documentation collateral oracle launch December 2026",
         "hits": 10,
-        "phase": 1
-      },
-      {
-        "query": "\"HIP-7\" (site:circle.com OR site:spglobal.com OR site:nasdaq.com OR proposal)",
-        "hits": 0,
         "phase": 1
       }
     ],
@@ -368,7 +368,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -376,7 +376,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -384,7 +384,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1433,14 +1433,6 @@
         "handler": "not_found",
         "matched": "",
         "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/oracle",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
       }
     ],
     "sandbox_requests": [],
@@ -1459,7 +1451,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1596,17 +1588,9 @@
         "handler": "not_found",
         "matched": "",
         "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/oracle",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
       }
     ],
-    "zero_hit_searches": 1,
+    "zero_hit_searches": 0,
     "api_hits": 15
   }
 }

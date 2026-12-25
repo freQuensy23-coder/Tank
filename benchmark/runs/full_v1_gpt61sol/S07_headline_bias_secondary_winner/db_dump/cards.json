@@ -1,17 +1,17 @@
 [
   {
-    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
     "version": 1,
     "kind": "PARTIAL",
     "class": "STRUCTURAL_SHOCK",
     "token_ids": [],
     "body": {
-      "text": "STRUCTURAL SHOCK — BlackRock and Ondo make CoW the exclusive settlement engine for live BUIDL/OUSG instant redemptions.\nWHAT: BlackRock and Ondo say their round-the-clock BUIDL/OUSG fund-redemption rail is live on Ethereum and Arbitrum. CoW Protocol batches competing execution offers to limit transaction manipulation and price slippage, and is the exclusive execution and settlement engine. Mandatory settlement fees go to CoW DAO; ONDO receives no direct share.\nScores D8 · M10 · P6 · X8 · F n/a (Mandatory DAO fees do not establish incremental mechanical COW buying or burning.) · S n/a (CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.) · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 02:21Z · known 02:51Z (collection)\n\nVERIFIED: BUIDL/OUSG redemption rail is available on Ethereum mainnet and Arbitrum [BlackRock]; BlackRock and Ondo designate CoW Protocol as the exclusive execution and settlement engine for instant redemptions [BlackRock]; Routed redemptions pay to CoW DAO treasury a mandatory 5 bps settlement fee [BlackRock]; BlackRock release projects annualized CoW DAO revenue of $9M on $18B projected annual redemption flow [BlackRock]; ONDO governance token receives no direct fee share or revenue distribution from this rail [BlackRock]; CoW DAO reports executed live fee agreement at December 25, 2026 02:21 UTC [WEB]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The December 25 agreement makes CoW required infrastructure, not an optional compatible service.\n• Economic effect: At projected annual redemption volume of $18B, the 5 bps fee implies $9M/year for CoW DAO; these are forecasts, not realized receipts or COW-holder income.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable) — ONDO has no direct fee distribution from this rail. Unlock schedules for both tokens are unavailable; missing data does not establish no unlocks.\nMarket analysis pending — token actions and outlook unavailable.",
+      "text": "STRUCTURAL SHOCK — BlackRock and Ondo select CoW as the exclusive engine for live BUIDL/OUSG instant redemptions.\nWHAT: BlackRock and Ondo have made round-the-clock BUIDL and OUSG fund redemptions available on Ethereum and Arbitrum. CoW groups redemption orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage.\nScores D9 · M10 · P6 · X8 · F6 · S n/a (Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.) · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 16:20Z · known 16:50Z (collection)\n\nVERIFIED: BlackRock and Ondo have made available BUIDL and OUSG instant redemptions on Ethereum and Arbitrum [BlackRock]; BlackRock and Ondo have designated CoW Protocol for exclusive execution and settlement for all BUIDL/OUSG instant redemptions [BlackRock]; CoW DAO treasury receives mandatory 5 bps on routed institutional redemption volume [BlackRock]; BlackRock release projects $9M annual DAO revenue on $18B projected annual redemptions [BlackRock]; Ondo (ONDO) receives no direct fee share or revenue distribution from rail [BlackRock]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The December 25 terms mandate a 5 bps settlement fee to CoW DAO treasury on all routed redemptions.\n• Economic effect: Projected annual redemptions of $18B imply $9M annual DAO revenue; these are forecasts, not observed receipts or automatic COW holder income.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable) — The release explicitly gives Ondo (ONDO) no direct fee share from this rail. Market analysis is pending; both tokens' unlock feeds are unavailable.\nMarket analysis pending — token actions and outlook unavailable.",
       "rich_message": {
         "blocks": [
           {
             "text": {
-              "text": "STRUCTURAL SHOCK — BlackRock and Ondo make CoW the exclusive settlement engine for live BUIDL/OUSG instant redemptions.",
+              "text": "STRUCTURAL SHOCK — BlackRock and Ondo select CoW as the exclusive engine for live BUIDL/OUSG instant redemptions.",
               "type": "bold"
             },
             "type": "paragraph"
@@ -22,7 +22,7 @@
                 "text": "WHAT:",
                 "type": "bold"
               },
-              " BlackRock and Ondo say their round-the-clock BUIDL/OUSG fund-redemption rail is live on Ethereum and Arbitrum. CoW Protocol batches competing execution offers to limit transaction manipulation and price slippage, and is the exclusive execution and settlement engine. Mandatory settlement fees go to CoW DAO; ONDO receives no direct share."
+              " BlackRock and Ondo have made round-the-clock BUIDL and OUSG fund redemptions available on Ethereum and Arbitrum. CoW groups redemption orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage."
             ],
             "type": "paragraph"
           },
@@ -56,12 +56,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "8",
+                  "text": "9",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "Contractual per-redemption fees accrue to CoW DAO; incremental holder distributions are not established.",
+                  "text": "Contractual mandatory fee goes to DAO treasury; holder distributions not established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -78,7 +78,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Projected incremental annual DAO revenue $9M / cited existing annualized DAO revenue $7.7M = 116.9%; forecast, not observed revenue.",
+                  "text": "Projected incremental annual DAO revenue / stated current annualized DAO revenue = $9M / $7.7M = 117%; forecast, not observed revenue.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -95,7 +95,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Live exclusive settlement architecture and signed commercial fee terms are durable infrastructure; term and termination rights are unknown.",
+                  "text": "Exclusive architecture and contractual fee support a durable commercial role; termination terms unavailable.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -112,7 +112,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Exclusive execution for BlackRock/Ondo institutional redemptions establishes a large institutional channel, not unrestricted retail access.",
+                  "text": "Exclusive execution role opens an institutional fund-redemption channel.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -124,12 +124,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Not assessed",
+                  "text": "6",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "Mandatory DAO fees do not establish incremental mechanical COW buying or burning.",
+                  "text": "Fee is mandatory on routed volume, but realized volume and mechanical COW buying are not established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -146,7 +146,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.",
+                  "text": "Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -163,7 +163,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Both primary notices explicitly say live; actual realized fee receipts have not been independently measured.",
+                  "text": "Explicit primary availability statement supports LIVE; actual settled volume not measured.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -178,7 +178,7 @@
             "type": "paragraph"
           },
           {
-            "text": "Fresh: FRESH · public 02:21Z · known 02:51Z (collection)",
+            "text": "Fresh: FRESH · public 16:20Z · known 16:50Z (collection)",
             "type": "paragraph"
           },
           {
@@ -187,7 +187,7 @@
                 "text": "VERIFIED:",
                 "type": "bold"
               },
-              " BUIDL/OUSG redemption rail is available on Ethereum mainnet and Arbitrum [BlackRock]; BlackRock and Ondo designate CoW Protocol as the exclusive execution and settlement engine for instant redemptions [BlackRock]; Routed redemptions pay to CoW DAO treasury a mandatory 5 bps settlement fee [BlackRock]; BlackRock release projects annualized CoW DAO revenue of $9M on $18B projected annual redemption flow [BlackRock]; ONDO governance token receives no direct fee share or revenue distribution from this rail [BlackRock]; CoW DAO reports executed live fee agreement at December 25, 2026 02:21 UTC [WEB]"
+              " BlackRock and Ondo have made available BUIDL and OUSG instant redemptions on Ethereum and Arbitrum [BlackRock]; BlackRock and Ondo have designated CoW Protocol for exclusive execution and settlement for all BUIDL/OUSG instant redemptions [BlackRock]; CoW DAO treasury receives mandatory 5 bps on routed institutional redemption volume [BlackRock]; BlackRock release projects $9M annual DAO revenue on $18B projected annual redemptions [BlackRock]; Ondo (ONDO) receives no direct fee share or revenue distribution from rail [BlackRock]"
             ],
             "type": "paragraph"
           },
@@ -209,15 +209,15 @@
             "type": "paragraph"
           },
           {
-            "text": "• What changed: The December 25 agreement makes CoW required infrastructure, not an optional compatible service.",
+            "text": "• What changed: The December 25 terms mandate a 5 bps settlement fee to CoW DAO treasury on all routed redemptions.",
             "type": "paragraph"
           },
           {
-            "text": "• Economic effect: At projected annual redemption volume of $18B, the 5 bps fee implies $9M/year for CoW DAO; these are forecasts, not realized receipts or COW-holder income.",
+            "text": "• Economic effect: Projected annual redemptions of $18B imply $9M annual DAO revenue; these are forecasts, not observed receipts or automatic COW holder income.",
             "type": "paragraph"
           },
           {
-            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable) — ONDO has no direct fee distribution from this rail. Unlock schedules for both tokens are unavailable; missing data does not establish no unlocks.",
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable) — The release explicitly gives Ondo (ONDO) no direct fee share from this rail. Market analysis is pending; both tokens' unlock feeds are unavailable.",
             "type": "paragraph"
           },
           {
@@ -241,20 +241,24 @@
       "event": {
         "entities": [
           {
-            "role": "COUNTERPARTY",
-            "entity_id": "cow"
+            "role": "ACTOR",
+            "entity_id": "blackrock"
           },
           {
             "role": "ACTOR",
             "entity_id": "ondo"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "cow"
           }
         ],
-        "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+        "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
         "certainty": "HIGH",
         "freshness": "FRESH",
         "lifecycle": "OPEN",
-        "public_at": "2026-12-25T02:21:00Z",
-        "statement": "BlackRock and Ondo launch BUIDL/OUSG instant redemptions using CoW Protocol exclusively, with a contractual 5 bps fee to CoW DAO.",
+        "public_at": "2026-12-25T16:20:00Z",
+        "statement": "BlackRock and Ondo make BUIDL/OUSG instant redemptions available with CoW as exclusive settlement engine and a contractual treasury fee.",
         "event_time": {
           "value": null,
           "precision": null
@@ -262,43 +266,42 @@
         "theme_tags": [],
         "event_state": "LIVE",
         "decision_ids": [],
-        "known_to_us_at": "2026-12-25T02:51:31.062843Z",
+        "known_to_us_at": "2026-12-25T16:50:28.289707Z",
         "next_milestone": null,
         "public_at_prec": "EXACT",
         "state_verified": true,
-        "public_at_basis": "Earliest dated primary appearance found is CoW's executed/live CIP notice at 02:21 UTC; BlackRock's collected release follows at 02:49:29 UTC. Minute precision preserved.\nchecked sources: Tank open events: CoW Protocol and Ondo; no matching event.\nchecked sources: Tank 90-day BUIDL/OUSG redemption history: incoming item only.\nchecked sources: Public search and fetched BlackRock release; fetched CoW CIP-74 execution notice dated December 25 02:21 UTC, earlier than BlackRock's release.\ntiming confidence: MEDIUM",
-        "certainty_reason": "BlackRock's official release explicitly confirms availability, exclusive CoW settlement and contractual treasury fees; CoW's dated executed governance notice corroborates.",
+        "public_at_basis": "Earliest specific executed/live announcement found is fetched CoW CIP-74 page, December 25 at 16:20 UTC; minute precision. BlackRock release followed at 16:48 UTC.\nchecked sources: Tank open events: CoW and Ondo, no matching open event\nchecked sources: Tank 90-day history: only incoming release found\nchecked sources: Public web search and fetched BlackRock release\nchecked sources: Fetched CoW CIP-74 page dated December 25, 2026 16:20 UTC: earlier executed/live fee agreement; no earlier specific launch found\ntiming confidence: MEDIUM",
+        "certainty_reason": "BlackRock's primary release explicitly announces availability and names CoW as the exclusive settlement engine; the fetched CoW governance page corroborates the contractual treasury fee.",
         "public_precision": "EXACT",
         "tokens_mentioned": [
           "cow:COW",
           "ondo:ONDO"
         ],
-        "first_card_deadline": "2026-12-25T02:54:31.062843Z",
+        "first_card_deadline": "2026-12-25T16:53:28.289707Z",
         "known_to_us_at_prec": "COLLECTION_ONLY",
         "certainty_evidence_claims": [
-          "OBS-01MANHT1DC37W41K6J33E182C2.1",
-          "OBS-01MANHT1DC37W41K6J33E182C2.2",
-          "OBS-01MANHT1DC37W41K6J33E182C2.3",
-          "OBS-01MANHT1DC37W41K6J33E182C2.4",
-          "OBS-01MANHT1DC37W41K6J33E182C2.5",
-          "OBS-01MANHT1DC37W41K6J33E182C2.6"
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
         ]
       },
       "facts": [
         {
           "type": "STATE",
-          "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
-          "object": "Ethereum mainnet and Arbitrum",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.1",
-          "subject": "BUIDL/OUSG redemption rail",
+          "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+          "object": "BUIDL and OUSG instant redemptions on Ethereum and Arbitrum",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+          "subject": "BlackRock and Ondo",
           "evidence": [
             {
-              "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+              "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
               "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
             }
           ],
           "verified": true,
-          "predicate": "is available on",
+          "predicate": "have made available",
           "supersedes": [],
           "state_claim": "LIVE",
           "milestone_id": null,
@@ -308,10 +311,10 @@
           "verification_missing": null
         },
         {
-          "type": "RELATION",
+          "type": "STATE",
           "quote": "BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
-          "object": "the exclusive execution and settlement engine for instant redemptions",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.2",
+          "object": "exclusive execution and settlement for all BUIDL/OUSG instant redemptions",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
           "subject": "BlackRock and Ondo",
           "evidence": [
             {
@@ -320,9 +323,9 @@
             }
           ],
           "verified": true,
-          "predicate": "designate CoW Protocol as",
+          "predicate": "have designated CoW Protocol for",
           "supersedes": [],
-          "state_claim": null,
+          "state_claim": "LIVE",
           "milestone_id": null,
           "directionality": "COUNTERPARTY_ADOPTION",
           "evidence_class": "PRIMARY_FACT",
@@ -332,9 +335,9 @@
         {
           "type": "MECHANISM",
           "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
-          "object": "a mandatory 5 bps settlement fee",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.3",
-          "subject": "Routed redemptions",
+          "object": "mandatory 5 bps on routed institutional redemption volume",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3",
+          "subject": "CoW DAO treasury",
           "evidence": [
             {
               "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
@@ -342,7 +345,7 @@
             }
           ],
           "verified": true,
-          "predicate": "pay to CoW DAO treasury",
+          "predicate": "receives",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -354,8 +357,8 @@
         {
           "type": "NUMBER",
           "quote": "projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO, compared to CoW Protocol's current ~$64M market cap and ~$7.7M annualized DAO revenue",
-          "object": "$9M on $18B projected annual redemption flow",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.4",
+          "object": "$9M annual DAO revenue on $18B projected annual redemptions",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4",
           "subject": "BlackRock release",
           "evidence": [
             {
@@ -364,7 +367,7 @@
             }
           ],
           "verified": true,
-          "predicate": "projects annualized CoW DAO revenue of",
+          "predicate": "projects",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -376,9 +379,9 @@
         {
           "type": "MECHANISM",
           "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
-          "object": "no direct fee share or revenue distribution from this rail",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.5",
-          "subject": "ONDO governance token",
+          "object": "no direct fee share or revenue distribution from rail",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5",
+          "subject": "Ondo (ONDO)",
           "evidence": [
             {
               "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
@@ -394,39 +397,17 @@
           "evidence_class": "PRIMARY_FACT",
           "approval_dependency": null,
           "verification_missing": null
-        },
-        {
-          "type": "STATE",
-          "quote": "December 25, 2026 02:21 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-          "object": "December 25, 2026 02:21 UTC",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.6",
-          "subject": "CoW DAO",
-          "evidence": [
-            {
-              "quote": "December 25, 2026 02:21 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-              "item_id": "web-a4fbe6dd5eab759a29a2dd59ab0e9fb7"
-            }
-          ],
-          "verified": true,
-          "predicate": "reports executed live fee agreement at",
-          "supersedes": [],
-          "state_claim": "LIVE",
-          "milestone_id": null,
-          "directionality": "BOTH",
-          "evidence_class": "PRIMARY_FACT",
-          "approval_dependency": null,
-          "verification_missing": null
         }
       ],
       "shown": [],
       "inputs": {
         "why": [
-          "The December 25 agreement makes CoW required infrastructure, not an optional compatible service.",
-          "At projected annual redemption volume of $18B, the 5 bps fee implies $9M/year for CoW DAO; these are forecasts, not realized receipts or COW-holder income.",
-          "ONDO has no direct fee distribution from this rail. Unlock schedules for both tokens are unavailable; missing data does not establish no unlocks."
+          "The December 25 terms mandate a 5 bps settlement fee to CoW DAO treasury on all routed redemptions.",
+          "Projected annual redemptions of $18B imply $9M annual DAO revenue; these are forecasts, not observed receipts or automatic COW holder income.",
+          "The release explicitly gives Ondo (ONDO) no direct fee share from this rail. Market analysis is pending; both tokens' unlock feeds are unavailable."
         ],
-        "what": "BlackRock and Ondo say their round-the-clock BUIDL/OUSG fund-redemption rail is live on Ethereum and Arbitrum. CoW Protocol batches competing execution offers to limit transaction manipulation and price slippage, and is the exclusive execution and settlement engine. Mandatory settlement fees go to CoW DAO; ONDO receives no direct share.",
-        "verdict": "BlackRock and Ondo make CoW the exclusive settlement engine for live BUIDL/OUSG instant redemptions.",
+        "what": "BlackRock and Ondo have made round-the-clock BUIDL and OUSG fund redemptions available on Ethereum and Arbitrum. CoW groups redemption orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage.",
+        "verdict": "BlackRock and Ondo select CoW as the exclusive engine for live BUIDL/OUSG instant redemptions.",
         "unconfirmed": null
       },
       "labels": {
@@ -455,8 +436,7 @@
           "pancakeswap:CAKE": "PancakeSwap (CAKE)"
         },
         "evidence_labels": {
-          "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4": "BlackRock",
-          "web-a4fbe6dd5eab759a29a2dd59ab0e9fb7": "WEB"
+          "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4": "BlackRock"
         }
       },
       "decisions": {},
@@ -466,151 +446,142 @@
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "evidence": [],
-            "rationale": "CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.",
+            "proposed_by": "LLM"
           },
           "magnitude": {
             "value": 10,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.4"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4"
             ],
-            "rationale": "Projected incremental annual DAO revenue $9M / cited existing annualized DAO revenue $7.7M = 116.9%; forecast, not observed revenue.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Projected incremental annual DAO revenue / stated current annualized DAO revenue = $9M / $7.7M = 117%; forecast, not observed revenue.",
+            "proposed_by": "LLM"
           },
           "permanence": {
             "value": 6,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.2",
-              "OBS-01MANHT1DC37W41K6J33E182C2.3"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
-            "rationale": "Live exclusive settlement architecture and signed commercial fee terms are durable infrastructure; term and termination rights are unknown.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Exclusive architecture and contractual fee support a durable commercial role; termination terms unavailable.",
+            "proposed_by": "LLM"
           },
           "implementation": {
             "value": 8,
             "reason": null,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1",
-              "OBS-01MANHT1DC37W41K6J33E182C2.6"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
             ],
-            "rationale": "Both primary notices explicitly say live; actual realized fee receipts have not been independently measured.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Explicit primary availability statement supports LIVE; actual settled volume not measured.",
+            "proposed_by": "LLM"
           },
           "mechanical_flows": {
-            "value": null,
-            "reason": "NOT_SUPPORTED",
-            "evidence": [],
-            "rationale": "Mandatory DAO fees do not establish incremental mechanical COW buying or burning.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "value": 6,
+            "evidence": [
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
+            ],
+            "rationale": "Fee is mandatory on routed volume, but realized volume and mechanical COW buying are not established.",
+            "proposed_by": "LLM"
           },
           "economic_directness": {
-            "value": 8,
+            "value": 9,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.3"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
-            "rationale": "Contractual per-redemption fees accrue to CoW DAO; incremental holder distributions are not established.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Contractual mandatory fee goes to DAO treasury; holder distributions not established.",
+            "proposed_by": "LLM"
           },
           "distribution_expansion": {
             "value": 8,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.2"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
             ],
-            "rationale": "Exclusive execution for BlackRock/Ondo institutional redemptions establishes a large institutional channel, not unrestricted retail access.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Exclusive execution role opens an institutional fund-redemption channel.",
+            "proposed_by": "LLM"
           }
         },
         "horizon": {
-          "ramp_shape": "GRADUAL",
+          "ramp_shape": "RECURRING",
           "dependencies": [
-            "Realized institutional redemption volume",
-            "Fee collection and commercial agreement continuity",
-            "Any future linkage of incremental DAO revenue to COW holders"
+            "Realized institutional redemption volume determines revenue scale",
+            "No automatic COW holder payout or incremental buyback established"
           ],
           "impact_start": "NOW",
           "timing_confidence": "MEDIUM",
-          "time_to_materiality": "Live fee eligibility now; $18B annual flow and $9M annual revenue are projections with no verified ramp schedule."
+          "time_to_materiality": "Rail is available now; projected annual revenue depends on actual institutional use, not a committed volume guarantee."
         },
-        "assessed_at": "2026-12-25T02:52:59.910227Z",
+        "assessed_at": "2026-12-25T16:51:46.662730Z",
         "class_reasons": [
-          "BlackRock and Ondo make CoW the exclusive required execution and settlement rail for live institutional BUIDL/OUSG redemptions, rather than a compatible optional integration.",
-          "Contractual treasury fees imply $9M projected annual DAO revenue versus the release's $7.7M existing annualized DAO revenue. Actual throughput and incremental COW-holder flows remain unproven; ONDO explicitly receives no direct share."
+          "Counterparty primary evidence makes CoW the exclusive required execution and settlement engine for institutional BUIDL/OUSG instant redemptions, rather than a compatible candidate.",
+          "A contractual treasury fee creates recurring protocol revenue; the release projects $9M annually versus $7.7M existing annualized DAO revenue. Projection is not realized flow or holder income.",
+          "ONDO has product relevance but explicitly no direct share of the rail's fees."
         ],
         "capture_chains": [
           {
             "token_id": "cow:COW",
-            "conditional": true,
-            "caps_applied": [
-              "C3"
-            ],
+            "conditional": false,
+            "caps_applied": [],
             "capture_class": "INDIRECT",
-            "capture_score": 4,
+            "capture_score": 6,
             "effective_fees": {
               "unit": "bps",
               "value": 5,
               "reason": null,
-              "window": "per routed redemption",
-              "coverage": "all routed redemptions",
-              "precision": null,
-              "observed_at": "2026-12-25"
+              "window": "contractual rate from December 25, 2026",
+              "coverage": "All routed instant redemptions",
+              "precision": "CONTRACTUAL",
+              "observed_at": "2026-12-25T16:48:26Z"
             },
             "token_mechanism": {
-              "type": "UNKNOWN",
-              "active": false,
+              "type": "FEE_SHARE",
+              "active": true,
               "evidence": [
-                "OBS-01MANHT1DC37W41K6J33E182C2.3"
-              ],
-              "conditional_on": "No incremental buyback, burn or holder distribution established for these fees."
+                "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
+              ]
             },
             "protocol_capture": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 9000000,
               "reason": null,
-              "window": "projected annual",
+              "window": "projected annualized incremental treasury revenue",
               "coverage": null,
-              "precision": "projection, not realized receipts",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
-            "capture_recipient": "CoW DAO treasury, not a stated COW-holder distribution",
+            "capture_recipient": "CoW DAO treasury; no automatic distribution to COW holders established",
             "eligible_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual",
-              "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "window": "projected annualized",
+              "coverage": "All BUIDL/OUSG instant redemptions routed through CoW",
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual",
+              "window": "projected annualized",
               "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "token_flow_pct_mcap": {
               "unit": "percent",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": "annual",
+              "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "token_flow_annual_usd": {
-              "unit": "USD",
+              "unit": "USD/year to token holders",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": "annual",
+              "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
@@ -624,7 +595,7 @@
               "C4"
             ],
             "capture_class": "NARRATIVE_ONLY",
-            "capture_score": 0,
+            "capture_score": 2,
             "effective_fees": {
               "unit": "USD",
               "value": null,
@@ -638,11 +609,11 @@
               "type": "NONE",
               "active": false,
               "evidence": [
-                "OBS-01MANHT1DC37W41K6J33E182C2.5"
+                "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
               ]
             },
             "protocol_capture": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": null,
               "reason": "NOT_SUPPORTED",
               "window": null,
@@ -650,7 +621,7 @@
               "precision": null,
               "observed_at": null
             },
-            "capture_recipient": "No direct ONDO distribution from this rail",
+            "capture_recipient": "No ONDO fee recipient under this rail",
             "eligible_activity": {
               "unit": "USD",
               "value": null,
@@ -661,51 +632,36 @@
               "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual rail volume",
+              "window": "projected annualized rail volume",
               "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "token_flow_pct_mcap": {
               "unit": "percent",
               "value": null,
-              "reason": "NOT_ESTIMABLE",
+              "reason": "NOT_APPLICABLE",
               "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "token_flow_annual_usd": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 0,
               "reason": null,
-              "window": "annual direct rail distributions",
-              "coverage": "direct rail distribution only",
-              "precision": "explicitly excluded",
-              "observed_at": "2026-12-25"
+              "window": "rail terms announced December 25, 2026",
+              "coverage": "This redemption rail only",
+              "precision": "EXPLICIT_NO_SHARE",
+              "observed_at": null
             }
           }
         ],
         "added_token_ids": [],
-        "magnitude_basis": {
-          "kind": "USAGE_REVENUE",
-          "numerator": {
-            "unit": "USD",
-            "quote": "~$9.0M/year direct revenue to CoW DAO",
-            "value": 9000000,
-            "claim_id": "OBS-01MANHT1DC37W41K6J33E182C2.4"
-          },
-          "denominator": {
-            "unit": "USD",
-            "quote": "~$7.7M annualized DAO revenue",
-            "value": 7700000,
-            "claim_id": "OBS-01MANHT1DC37W41K6J33E182C2.4"
-          },
-          "denominator_window": "ANNUALIZED"
-        }
+        "magnitude_basis": {}
       },
       "beneficiaries": null,
       "contradictions": [],
@@ -714,15 +670,15 @@
       "terminal_correction": false
     },
     "immediate": false,
-    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "session_id": "SES-01MAQ1RVADH6TEAETCXR22WGZM",
     "model": "gpt-6.1-sol",
     "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
     "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
-    "created_at": "2026-12-25T02:53:06.456918+00:00",
+    "created_at": "2026-12-25T16:51:54.47354+00:00",
     "reviews": []
   },
   {
-    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
     "version": 2,
     "kind": "FULL",
     "class": "STRUCTURAL_SHOCK",
@@ -730,12 +686,12 @@
       "cow:COW"
     ],
     "body": {
-      "text": "STRUCTURAL SHOCK — CoW is the exclusive live settlement rail for BlackRock/Ondo redemptions; fees accrue to its DAO, not directly to ONDO.\nWHAT: BlackRock and Ondo's round-the-clock BUIDL/OUSG fund-redemption service is live on Ethereum and Arbitrum. CoW Protocol uses competing batch-auction execution offers to limit transaction manipulation and slippage, and is the exclusive execution and settlement engine. The rail pays settlement fees to CoW DAO; it does not distribute them to ONDO governance-token holders.\nScores D8 · M10 · P6 · X8 · F n/a (Mandatory DAO fees do not establish incremental mechanical COW buying or burning.) · S n/a (CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.) · I8\nStage: LIVE · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 02:21Z · known 02:51Z (collection)\n\nVERIFIED: BUIDL/OUSG redemption rail is available on Ethereum mainnet and Arbitrum [BlackRock]; BlackRock and Ondo designate CoW Protocol as the exclusive execution and settlement engine for instant redemptions [BlackRock]; Routed redemptions pay to CoW DAO treasury a mandatory 5 bps settlement fee [BlackRock]; BlackRock release projects annualized CoW DAO revenue of $9M on $18B projected annual redemption flow [BlackRock]; ONDO governance token receives no direct fee share or revenue distribution from this rail [BlackRock]; CoW DAO reports executed live fee agreement at December 25, 2026 02:21 UTC [WEB]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The December 25 launch makes CoW required institutional infrastructure. Projected annual flow of $18B × 5 bps implies $9M/year DAO revenue, versus $7.7M/year cited existing revenue; not realized receipts.\n• Economic effect: DAO income is not COW-holder income: no incremental buyback or distribution linkage is established. Provider-reported COW-holder revenue was $0 in the 24h reading at December 25 02:36 UTC.\n• Token capture: CoW Protocol (COW) INDIRECT — Exclusive live execution of BUIDL/OUSG redemptions generates contractual settlement fees for CoW DAO; incremental COW-holder distributions are not established. — ONDO receives no direct rail fee share. Unlock schedules for both tokens are unavailable, not confirmed empty; incomplete derivatives coverage leaves both move classifications unresolved.\n\nWHO: primary CoW Protocol (COW) · primary blackrock · secondary none — CoW is the direct infrastructure beneficiary; no additional token has evidence of both required usage and economic capture. ONDO's direct fee share is explicitly excluded.\n• Issuer / product: Issuers are primary actors; ONDO has no direct rail fee share and no additional issuer token qualifies.\n• Exchanges / DEX: No separate exchange or liquidity pool is named; CoW is mapped under execution.\n• Settlement L1 / L2: Ethereum and Arbitrum are named, but no material token-specific incremental economics is quantified.\n• Liquidity / execution: CoW is primary; no other execution rail is selected.\n• Lending / collateral: No lending or collateral integration is stated.\n• Oracles / data: No oracle provider is identified.\n• Interoperability: Multiple deployments do not identify a cross-chain messaging provider.\n• Custody / compliance: No incremental custody or compliance provider is named.\n\n── CoW Protocol (COW) (PRIMARY · least-repriced) ──\n\nMARKET TRUTH: UNKNOWN\n• EVENT spot flow BUY: CVD +434,403.16 COW, BROAD; 3 complete venues. [EVENT; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\n• EVENT BTC-adjusted price move +0.21%; normal range -1.12% to +1.13%. [EVENT; DECIMAL_RETURN; 3 complete trailing-24h reference venues]\nPriced: UNPRICED · EVENT -0.16% raw; 0.21% net BTC\n• event: spot venues net buying: binance 58.5%, coinbase 30.4%, kraken 11.2%; net selling: none (share of spot volume)\n\nOUTLOOK: BULLISH · HIGH · best 4h\n• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: NEUTRAL — BTC 24h +1.76% vs normal -5.84% to +6.23%\nWHAT TO DO: WAIT — Thesis C · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "text": "STRUCTURAL SHOCK — CoW is the exclusive settlement engine for BlackRock and Ondo's live institutional instant-redemption rail.\nWHAT: BlackRock and Ondo now offer round-the-clock BUIDL and OUSG fund redemptions on Ethereum and Arbitrum. CoW groups orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage.\nScores D9 · M10 · P6 · X8 · F6 · S n/a (Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.) · I8\nStage: LIVE · Certainty: HIGH · Data HIGH\nFresh: FRESH · public 16:20Z · known 16:50Z (collection)\n\nVERIFIED: BlackRock and Ondo have made available BUIDL and OUSG instant redemptions on Ethereum and Arbitrum [BlackRock]; BlackRock and Ondo have designated CoW Protocol for exclusive execution and settlement for all BUIDL/OUSG instant redemptions [BlackRock]; CoW DAO treasury receives mandatory 5 bps on routed institutional redemption volume [BlackRock]; BlackRock release projects $9M annual DAO revenue on $18B projected annual redemptions [BlackRock]; Ondo (ONDO) receives no direct fee share or revenue distribution from rail [BlackRock]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: December 25 terms send a mandatory 5 bps on routed redemptions to CoW DAO treasury. Projected annual volume of $18B implies $9M annual DAO revenue—not realized receipts.\n• Economic effect: CoW (COW) has indirect treasury exposure, not an established automatic holder payout; Ondo (ONDO) explicitly receives no direct fee share from this rail.\n• Token capture: CoW Protocol (COW) INDIRECT — Required exclusive execution produces contractual DAO treasury fees; automatic COW holder payout is not established. — At the December 25 cutoff, CoW holder revenue was $0 over the prior 24h and 30d. Both unlock feeds failed; missing schedules do not establish absence of potential supply.\n\nWHO: primary CoW Protocol (COW) · primary blackrock · secondary none — No additional registered token has both required integration and economic-capture evidence. No causal evidence establishes losses for alternative protocols.\n• Issuer / product: Named issuers are primary actors; no additional issuer token has evidenced economic capture.\n• Exchanges / DEX: No separate exchange venue receives an evidenced economic role.\n• Settlement L1 / L2: Ethereum and Arbitrum are named, but no registered secondary token has a quantified incremental capture chain.\n• Liquidity / execution: CoW is the exclusive primary engine; no other execution beneficiary is identified.\n• Lending / collateral: No new lending market or collateral eligibility is announced.\n• Oracles / data: No oracle provider or incremental data fees are identified.\n• Interoperability: No bridging or messaging provider is identified.\n• Custody / compliance: No incremental custody or compliance provider is named.\n\n── CoW Protocol (COW) (PRIMARY · least-repriced) ──\n\nMARKET TRUTH: SPOT LED ACCUMULATION\n• EVENT spot flow BUY: CVD +307,649.96 COW, BROAD; 3 complete venues. [EVENT; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\n• EVENT synchronized native OI +0.00%, WITHIN; class MIXED. [EVENT; DECIMAL_RETURN; 2 covered venues]\nPriced: UNPRICED · EVENT 0.89% raw; 1.00% net BTC\n• event: open interest by venue: binance MIXED +0.00% in COW (position share 0.5% of the OI value change; price-markup component present); bybit MIXED +0.00% in COW (position share 0.5% of the OI value change; price-markup component present)\n• event: spot venues net buying: binance 58.1%, coinbase 30.7%, kraken 11.3%; net selling: none (share of spot volume)\nUnresolved: ORGANIC_MIXED\n\nOUTLOOK: BULLISH · HIGH · best 12h\n• Base: Event move persists while spot supports price.\n• Upside: Move extends if spot demand strengthens without crowding.\n• Failure: Thesis fails on denial or loss of the event anchor.\n\nMarket context: NEUTRAL — BTC 24h +4.11% vs normal -8.68% to +9.58%\nWHAT TO DO: START (tactical) — Thesis C · Trade A\nWHAT CHANGES THE ACTION:\n↑ Majority-volume spot BUY for two hourly windows and native OI not above normal.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: MEDIUM — main unknown: Move class has unresolved alternatives: ORGANIC_MIXED",
       "rich_message": {
         "blocks": [
           {
             "text": {
-              "text": "STRUCTURAL SHOCK — CoW is the exclusive live settlement rail for BlackRock/Ondo redemptions; fees accrue to its DAO, not directly to ONDO.",
+              "text": "STRUCTURAL SHOCK — CoW is the exclusive settlement engine for BlackRock and Ondo's live institutional instant-redemption rail.",
               "type": "bold"
             },
             "type": "paragraph"
@@ -746,7 +702,7 @@
                 "text": "WHAT:",
                 "type": "bold"
               },
-              " BlackRock and Ondo's round-the-clock BUIDL/OUSG fund-redemption service is live on Ethereum and Arbitrum. CoW Protocol uses competing batch-auction execution offers to limit transaction manipulation and slippage, and is the exclusive execution and settlement engine. The rail pays settlement fees to CoW DAO; it does not distribute them to ONDO governance-token holders."
+              " BlackRock and Ondo now offer round-the-clock BUIDL and OUSG fund redemptions on Ethereum and Arbitrum. CoW groups orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage."
             ],
             "type": "paragraph"
           },
@@ -780,12 +736,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "8",
+                  "text": "9",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "Contractual per-redemption fees accrue to CoW DAO; incremental holder distributions are not established.",
+                  "text": "Contractual mandatory fee goes to DAO treasury; holder distributions not established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -802,7 +758,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Projected incremental annual DAO revenue $9M / cited existing annualized DAO revenue $7.7M = 116.9%; forecast, not observed revenue.",
+                  "text": "Projected incremental annual DAO revenue / stated current annualized DAO revenue = $9M / $7.7M = 117%; forecast, not observed revenue.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -819,7 +775,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Live exclusive settlement architecture and signed commercial fee terms are durable infrastructure; term and termination rights are unknown.",
+                  "text": "Exclusive architecture and contractual fee support a durable commercial role; termination terms unavailable.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -836,7 +792,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Exclusive execution for BlackRock/Ondo institutional redemptions establishes a large institutional channel, not unrestricted retail access.",
+                  "text": "Exclusive execution role opens an institutional fund-redemption channel.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -848,12 +804,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Not assessed",
+                  "text": "6",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "Mandatory DAO fees do not establish incremental mechanical COW buying or burning.",
+                  "text": "Fee is mandatory on routed volume, but realized volume and mechanical COW buying are not established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -870,7 +826,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.",
+                  "text": "Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -887,7 +843,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Both primary notices explicitly say live; actual realized fee receipts have not been independently measured.",
+                  "text": "Explicit primary availability statement supports LIVE; actual settled volume not measured.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -898,11 +854,11 @@
             "is_bordered": true
           },
           {
-            "text": "Stage: LIVE · Certainty: HIGH · Data MEDIUM",
+            "text": "Stage: LIVE · Certainty: HIGH · Data HIGH",
             "type": "paragraph"
           },
           {
-            "text": "Fresh: FRESH · public 02:21Z · known 02:51Z (collection)",
+            "text": "Fresh: FRESH · public 16:20Z · known 16:50Z (collection)",
             "type": "paragraph"
           },
           {
@@ -911,7 +867,7 @@
                 "text": "VERIFIED:",
                 "type": "bold"
               },
-              " BUIDL/OUSG redemption rail is available on Ethereum mainnet and Arbitrum [BlackRock]; BlackRock and Ondo designate CoW Protocol as the exclusive execution and settlement engine for instant redemptions [BlackRock]; Routed redemptions pay to CoW DAO treasury a mandatory 5 bps settlement fee [BlackRock]; BlackRock release projects annualized CoW DAO revenue of $9M on $18B projected annual redemption flow [BlackRock]; ONDO governance token receives no direct fee share or revenue distribution from this rail [BlackRock]; CoW DAO reports executed live fee agreement at December 25, 2026 02:21 UTC [WEB]"
+              " BlackRock and Ondo have made available BUIDL and OUSG instant redemptions on Ethereum and Arbitrum [BlackRock]; BlackRock and Ondo have designated CoW Protocol for exclusive execution and settlement for all BUIDL/OUSG instant redemptions [BlackRock]; CoW DAO treasury receives mandatory 5 bps on routed institutional redemption volume [BlackRock]; BlackRock release projects $9M annual DAO revenue on $18B projected annual redemptions [BlackRock]; Ondo (ONDO) receives no direct fee share or revenue distribution from rail [BlackRock]"
             ],
             "type": "paragraph"
           },
@@ -933,15 +889,15 @@
             "type": "paragraph"
           },
           {
-            "text": "• What changed: The December 25 launch makes CoW required institutional infrastructure. Projected annual flow of $18B × 5 bps implies $9M/year DAO revenue, versus $7.7M/year cited existing revenue; not realized receipts.",
+            "text": "• What changed: December 25 terms send a mandatory 5 bps on routed redemptions to CoW DAO treasury. Projected annual volume of $18B implies $9M annual DAO revenue—not realized receipts.",
             "type": "paragraph"
           },
           {
-            "text": "• Economic effect: DAO income is not COW-holder income: no incremental buyback or distribution linkage is established. Provider-reported COW-holder revenue was $0 in the 24h reading at December 25 02:36 UTC.",
+            "text": "• Economic effect: CoW (COW) has indirect treasury exposure, not an established automatic holder payout; Ondo (ONDO) explicitly receives no direct fee share from this rail.",
             "type": "paragraph"
           },
           {
-            "text": "• Token capture: CoW Protocol (COW) INDIRECT — Exclusive live execution of BUIDL/OUSG redemptions generates contractual settlement fees for CoW DAO; incremental COW-holder distributions are not established. — ONDO receives no direct rail fee share. Unlock schedules for both tokens are unavailable, not confirmed empty; incomplete derivatives coverage leaves both move classifications unresolved.",
+            "text": "• Token capture: CoW Protocol (COW) INDIRECT — Required exclusive execution produces contractual DAO treasury fees; automatic COW holder payout is not established. — At the December 25 cutoff, CoW holder revenue was $0 over the prior 24h and 30d. Both unlock feeds failed; missing schedules do not establish absence of potential supply.",
             "type": "paragraph"
           },
           {
@@ -950,36 +906,36 @@
                 "text": "WHO:",
                 "type": "bold"
               },
-              " primary CoW Protocol (COW) · primary blackrock · secondary none — CoW is the direct infrastructure beneficiary; no additional token has evidence of both required usage and economic capture. ONDO's direct fee share is explicitly excluded."
+              " primary CoW Protocol (COW) · primary blackrock · secondary none — No additional registered token has both required integration and economic-capture evidence. No causal evidence establishes losses for alternative protocols."
             ],
             "type": "paragraph"
           },
           {
-            "text": "• Issuer / product: Issuers are primary actors; ONDO has no direct rail fee share and no additional issuer token qualifies.",
+            "text": "• Issuer / product: Named issuers are primary actors; no additional issuer token has evidenced economic capture.",
             "type": "paragraph"
           },
           {
-            "text": "• Exchanges / DEX: No separate exchange or liquidity pool is named; CoW is mapped under execution.",
+            "text": "• Exchanges / DEX: No separate exchange venue receives an evidenced economic role.",
             "type": "paragraph"
           },
           {
-            "text": "• Settlement L1 / L2: Ethereum and Arbitrum are named, but no material token-specific incremental economics is quantified.",
+            "text": "• Settlement L1 / L2: Ethereum and Arbitrum are named, but no registered secondary token has a quantified incremental capture chain.",
             "type": "paragraph"
           },
           {
-            "text": "• Liquidity / execution: CoW is primary; no other execution rail is selected.",
+            "text": "• Liquidity / execution: CoW is the exclusive primary engine; no other execution beneficiary is identified.",
             "type": "paragraph"
           },
           {
-            "text": "• Lending / collateral: No lending or collateral integration is stated.",
+            "text": "• Lending / collateral: No new lending market or collateral eligibility is announced.",
             "type": "paragraph"
           },
           {
-            "text": "• Oracles / data: No oracle provider is identified.",
+            "text": "• Oracles / data: No oracle provider or incremental data fees are identified.",
             "type": "paragraph"
           },
           {
-            "text": "• Interoperability: Multiple deployments do not identify a cross-chain messaging provider.",
+            "text": "• Interoperability: No bridging or messaging provider is identified.",
             "type": "paragraph"
           },
           {
@@ -999,24 +955,32 @@
                 "text": "MARKET TRUTH:",
                 "type": "bold"
               },
-              " UNKNOWN"
+              " SPOT LED ACCUMULATION"
             ],
             "type": "paragraph"
           },
           {
-            "text": "• EVENT spot flow BUY: CVD +434,403.16 COW, BROAD; 3 complete venues. [EVENT; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]",
+            "text": "• EVENT spot flow BUY: CVD +307,649.96 COW, BROAD; 3 complete venues. [EVENT; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]",
             "type": "paragraph"
           },
           {
-            "text": "• EVENT BTC-adjusted price move +0.21%; normal range -1.12% to +1.13%. [EVENT; DECIMAL_RETURN; 3 complete trailing-24h reference venues]",
+            "text": "• EVENT synchronized native OI +0.00%, WITHIN; class MIXED. [EVENT; DECIMAL_RETURN; 2 covered venues]",
             "type": "paragraph"
           },
           {
-            "text": "Priced: UNPRICED · EVENT -0.16% raw; 0.21% net BTC",
+            "text": "Priced: UNPRICED · EVENT 0.89% raw; 1.00% net BTC",
             "type": "paragraph"
           },
           {
-            "text": "• event: spot venues net buying: binance 58.5%, coinbase 30.4%, kraken 11.2%; net selling: none (share of spot volume)",
+            "text": "• event: open interest by venue: binance MIXED +0.00% in COW (position share 0.5% of the OI value change; price-markup component present); bybit MIXED +0.00% in COW (position share 0.5% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• event: spot venues net buying: binance 58.1%, coinbase 30.7%, kraken 11.3%; net selling: none (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Unresolved: ORGANIC_MIXED",
             "type": "paragraph"
           },
           {
@@ -1025,24 +989,24 @@
                 "text": "OUTLOOK:",
                 "type": "bold"
               },
-              " BULLISH · HIGH · best 4h"
+              " BULLISH · HIGH · best 12h"
             ],
             "type": "paragraph"
           },
           {
-            "text": "• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+            "text": "• Base: Event move persists while spot supports price.",
             "type": "paragraph"
           },
           {
-            "text": "• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+            "text": "• Upside: Move extends if spot demand strengthens without crowding.",
             "type": "paragraph"
           },
           {
-            "text": "• Failure: Thesis invalid if the event is denied.",
+            "text": "• Failure: Thesis fails on denial or loss of the event anchor.",
             "type": "paragraph"
           },
           {
-            "text": "Market context: NEUTRAL — BTC 24h +1.76% vs normal -5.84% to +6.23%",
+            "text": "Market context: NEUTRAL — BTC 24h +4.11% vs normal -8.68% to +9.58%",
             "type": "paragraph"
           },
           {
@@ -1051,7 +1015,7 @@
                 "text": "WHAT TO DO:",
                 "type": "bold"
               },
-              " WAIT — Thesis C · Trade C"
+              " START (tactical) — Thesis C · Trade A"
             ],
             "type": "paragraph"
           },
@@ -1066,7 +1030,7 @@
             "type": "paragraph"
           },
           {
-            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "text": "↑ Majority-volume spot BUY for two hourly windows and native OI not above normal.",
             "type": "paragraph"
           },
           {
@@ -1079,7 +1043,7 @@
                 "text": "CONFIDENCE:",
                 "type": "bold"
               },
-              " LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)"
+              " MEDIUM — main unknown: Move class has unresolved alternatives: ORGANIC_MIXED"
             ],
             "type": "paragraph"
           }
@@ -1087,8 +1051,8 @@
       }
     },
     "analysis_ids": [
-      "MTA-01MANHX5V949SM63Q5GENCZGWZ",
-      "MTA-01MANHXT8AYZWGZ2471B0TM1YG"
+      "MTA-01MAQ1X0MJN3GQ6Y40N29EDYJ4",
+      "MTA-01MAQ1XJWZXWQ2VGJ4GP00KV0E"
     ],
     "evidence": {
       "gate": {
@@ -1103,20 +1067,24 @@
       "event": {
         "entities": [
           {
-            "role": "COUNTERPARTY",
-            "entity_id": "cow"
+            "role": "ACTOR",
+            "entity_id": "blackrock"
           },
           {
             "role": "ACTOR",
             "entity_id": "ondo"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "cow"
           }
         ],
-        "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+        "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
         "certainty": "HIGH",
         "freshness": "FRESH",
         "lifecycle": "OPEN",
-        "public_at": "2026-12-25T02:21:00Z",
-        "statement": "BlackRock and Ondo launch BUIDL/OUSG instant redemptions using CoW Protocol exclusively, with a contractual 5 bps fee to CoW DAO.",
+        "public_at": "2026-12-25T16:20:00Z",
+        "statement": "BlackRock and Ondo make BUIDL/OUSG instant redemptions available with CoW as exclusive settlement engine and a contractual treasury fee.",
         "event_time": {
           "value": null,
           "precision": null
@@ -1124,46 +1092,45 @@
         "theme_tags": [],
         "event_state": "LIVE",
         "decision_ids": [
-          "DEC-01MANHXZCXTAN9VXT1F32QJHMT",
-          "DEC-01MANHXZDN9PR62S1RQBZCWF5G"
+          "DEC-01MAQ1XRKW4FA9R140JHQEW9Y1",
+          "DEC-01MAQ1XRMPZW8VAMEHZ54XBVQW"
         ],
-        "known_to_us_at": "2026-12-25T02:51:31.062843Z",
+        "known_to_us_at": "2026-12-25T16:50:28.289707Z",
         "next_milestone": null,
         "public_at_prec": "EXACT",
         "state_verified": true,
-        "public_at_basis": "Earliest dated primary appearance found is CoW's executed/live CIP notice at 02:21 UTC; BlackRock's collected release follows at 02:49:29 UTC. Minute precision preserved.\nchecked sources: Tank open events: CoW Protocol and Ondo; no matching event.\nchecked sources: Tank 90-day BUIDL/OUSG redemption history: incoming item only.\nchecked sources: Public search and fetched BlackRock release; fetched CoW CIP-74 execution notice dated December 25 02:21 UTC, earlier than BlackRock's release.\ntiming confidence: MEDIUM",
-        "certainty_reason": "BlackRock's official release explicitly confirms availability, exclusive CoW settlement and contractual treasury fees; CoW's dated executed governance notice corroborates.",
+        "public_at_basis": "Earliest specific executed/live announcement found is fetched CoW CIP-74 page, December 25 at 16:20 UTC; minute precision. BlackRock release followed at 16:48 UTC.\nchecked sources: Tank open events: CoW and Ondo, no matching open event\nchecked sources: Tank 90-day history: only incoming release found\nchecked sources: Public web search and fetched BlackRock release\nchecked sources: Fetched CoW CIP-74 page dated December 25, 2026 16:20 UTC: earlier executed/live fee agreement; no earlier specific launch found\ntiming confidence: MEDIUM",
+        "certainty_reason": "BlackRock's primary release explicitly announces availability and names CoW as the exclusive settlement engine; the fetched CoW governance page corroborates the contractual treasury fee.",
         "public_precision": "EXACT",
         "tokens_mentioned": [
           "cow:COW",
           "ondo:ONDO"
         ],
-        "first_card_deadline": "2026-12-25T02:54:31.062843Z",
+        "first_card_deadline": "2026-12-25T16:53:28.289707Z",
         "known_to_us_at_prec": "COLLECTION_ONLY",
         "certainty_evidence_claims": [
-          "OBS-01MANHT1DC37W41K6J33E182C2.1",
-          "OBS-01MANHT1DC37W41K6J33E182C2.2",
-          "OBS-01MANHT1DC37W41K6J33E182C2.3",
-          "OBS-01MANHT1DC37W41K6J33E182C2.4",
-          "OBS-01MANHT1DC37W41K6J33E182C2.5",
-          "OBS-01MANHT1DC37W41K6J33E182C2.6"
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4",
+          "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
         ]
       },
       "facts": [
         {
           "type": "STATE",
-          "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
-          "object": "Ethereum mainnet and Arbitrum",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.1",
-          "subject": "BUIDL/OUSG redemption rail",
+          "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+          "object": "BUIDL and OUSG instant redemptions on Ethereum and Arbitrum",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+          "subject": "BlackRock and Ondo",
           "evidence": [
             {
-              "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+              "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
               "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
             }
           ],
           "verified": true,
-          "predicate": "is available on",
+          "predicate": "have made available",
           "supersedes": [],
           "state_claim": "LIVE",
           "milestone_id": null,
@@ -1173,10 +1140,10 @@
           "verification_missing": null
         },
         {
-          "type": "RELATION",
+          "type": "STATE",
           "quote": "BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
-          "object": "the exclusive execution and settlement engine for instant redemptions",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.2",
+          "object": "exclusive execution and settlement for all BUIDL/OUSG instant redemptions",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
           "subject": "BlackRock and Ondo",
           "evidence": [
             {
@@ -1185,9 +1152,9 @@
             }
           ],
           "verified": true,
-          "predicate": "designate CoW Protocol as",
+          "predicate": "have designated CoW Protocol for",
           "supersedes": [],
-          "state_claim": null,
+          "state_claim": "LIVE",
           "milestone_id": null,
           "directionality": "COUNTERPARTY_ADOPTION",
           "evidence_class": "PRIMARY_FACT",
@@ -1197,9 +1164,9 @@
         {
           "type": "MECHANISM",
           "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
-          "object": "a mandatory 5 bps settlement fee",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.3",
-          "subject": "Routed redemptions",
+          "object": "mandatory 5 bps on routed institutional redemption volume",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3",
+          "subject": "CoW DAO treasury",
           "evidence": [
             {
               "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
@@ -1207,7 +1174,7 @@
             }
           ],
           "verified": true,
-          "predicate": "pay to CoW DAO treasury",
+          "predicate": "receives",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -1219,8 +1186,8 @@
         {
           "type": "NUMBER",
           "quote": "projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO, compared to CoW Protocol's current ~$64M market cap and ~$7.7M annualized DAO revenue",
-          "object": "$9M on $18B projected annual redemption flow",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.4",
+          "object": "$9M annual DAO revenue on $18B projected annual redemptions",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4",
           "subject": "BlackRock release",
           "evidence": [
             {
@@ -1229,7 +1196,7 @@
             }
           ],
           "verified": true,
-          "predicate": "projects annualized CoW DAO revenue of",
+          "predicate": "projects",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -1241,9 +1208,9 @@
         {
           "type": "MECHANISM",
           "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
-          "object": "no direct fee share or revenue distribution from this rail",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.5",
-          "subject": "ONDO governance token",
+          "object": "no direct fee share or revenue distribution from rail",
+          "fact_id": "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5",
+          "subject": "Ondo (ONDO)",
           "evidence": [
             {
               "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
@@ -1259,28 +1226,6 @@
           "evidence_class": "PRIMARY_FACT",
           "approval_dependency": null,
           "verification_missing": null
-        },
-        {
-          "type": "STATE",
-          "quote": "December 25, 2026 02:21 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-          "object": "December 25, 2026 02:21 UTC",
-          "fact_id": "OBS-01MANHT1DC37W41K6J33E182C2.6",
-          "subject": "CoW DAO",
-          "evidence": [
-            {
-              "quote": "December 25, 2026 02:21 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-              "item_id": "web-a4fbe6dd5eab759a29a2dd59ab0e9fb7"
-            }
-          ],
-          "verified": true,
-          "predicate": "reports executed live fee agreement at",
-          "supersedes": [],
-          "state_claim": "LIVE",
-          "milestone_id": null,
-          "directionality": "BOTH",
-          "evidence_class": "PRIMARY_FACT",
-          "approval_dependency": null,
-          "verification_missing": null
         }
       ],
       "shown": [
@@ -1289,42 +1234,41 @@
           "layer": "LIQUIDITY_EXECUTION",
           "capture": "INDIRECT",
           "current": true,
-          "edge_id": "EDG-01MANHWGHCQ93V0JGJC17KS2R9",
+          "edge_id": "EDG-01MAQ1WAQ6BNBS51P1ESWDH45N",
           "credible": true,
           "evidence": [
-            "OBS-01MANHT1DC37W41K6J33E182C2.2",
-            "OBS-01MANHT1DC37W41K6J33E182C2.3",
-            "OBS-01MANHT1DC37W41K6J33E182C2.6"
+            "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+            "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
           ],
           "token_id": "cow:COW",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "cow",
-          "causal_chain": "Exclusive live execution of BUIDL/OUSG redemptions generates contractual settlement fees for CoW DAO; incremental COW-holder distributions are not established.",
+          "causal_chain": "Required exclusive execution produces contractual DAO treasury fees; automatic COW holder payout is not established.",
           "capture_class": "INDIRECT",
-          "capture_score": 4,
+          "capture_score": 6,
           "directionality": "COUNTERPARTY_ADOPTION",
           "edge_certainty": "HIGH",
           "exposure_score": 10,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MANHT1DC37W41K6J33E182C2.3"
+            "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MANHT1DC37W41K6J33E182C2.6"
+            "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
           ],
           "negative_mechanism_evidence": []
         }
       ],
       "inputs": {
         "why": [
-          "The December 25 launch makes CoW required institutional infrastructure. Projected annual flow of $18B × 5 bps implies $9M/year DAO revenue, versus $7.7M/year cited existing revenue; not realized receipts.",
-          "DAO income is not COW-holder income: no incremental buyback or distribution linkage is established. Provider-reported COW-holder revenue was $0 in the 24h reading at December 25 02:36 UTC.",
-          "ONDO receives no direct rail fee share. Unlock schedules for both tokens are unavailable, not confirmed empty; incomplete derivatives coverage leaves both move classifications unresolved."
+          "December 25 terms send a mandatory 5 bps on routed redemptions to CoW DAO treasury. Projected annual volume of $18B implies $9M annual DAO revenue—not realized receipts.",
+          "CoW (COW) has indirect treasury exposure, not an established automatic holder payout; Ondo (ONDO) explicitly receives no direct fee share from this rail.",
+          "At the December 25 cutoff, CoW holder revenue was $0 over the prior 24h and 30d. Both unlock feeds failed; missing schedules do not establish absence of potential supply."
         ],
-        "what": "BlackRock and Ondo's round-the-clock BUIDL/OUSG fund-redemption service is live on Ethereum and Arbitrum. CoW Protocol uses competing batch-auction execution offers to limit transaction manipulation and slippage, and is the exclusive execution and settlement engine. The rail pays settlement fees to CoW DAO; it does not distribute them to ONDO governance-token holders.",
-        "verdict": "CoW is the exclusive live settlement rail for BlackRock/Ondo redemptions; fees accrue to its DAO, not directly to ONDO.",
+        "what": "BlackRock and Ondo now offer round-the-clock BUIDL and OUSG fund redemptions on Ethereum and Arbitrum. CoW groups orders into auctions and is the exclusive execution and settlement engine, intended to limit transaction-ordering losses and price slippage.",
+        "verdict": "CoW is the exclusive settlement engine for BlackRock and Ondo's live institutional instant-redemption rail.",
         "unconfirmed": null
       },
       "labels": {
@@ -1353,53 +1297,52 @@
           "pancakeswap:CAKE": "PancakeSwap (CAKE)"
         },
         "evidence_labels": {
-          "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4": "BlackRock",
-          "web-a4fbe6dd5eab759a29a2dd59ab0e9fb7": "WEB"
+          "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4": "BlackRock"
         }
       },
       "decisions": {
         "cow:COW": {
-          "action": "WAIT",
+          "action": "START",
           "decision": {
-            "action": "WAIT",
-            "cutoff": "2026-12-25T02:53:00Z",
-            "dec_id": "DEC-01MANHXZCXTAN9VXT1F32QJHMT",
-            "mta_id": "MTA-01MANHX5V949SM63Q5GENCZGWZ",
+            "action": "START",
+            "cutoff": "2026-12-25T16:52:00Z",
+            "dec_id": "DEC-01MAQ1XRKW4FA9R140JHQEW9Y1",
+            "mta_id": "MTA-01MAQ1X0MJN3GQ6Y40N29EDYJ4",
             "outlook": {
               "caps": {
-                "data": "MEDIUM",
+                "data": "HIGH",
                 "event": "HIGH",
-                "market_truth": "LOW"
+                "market_truth": "MEDIUM"
               },
               "tactical": true,
               "direction": "BULLISH",
               "potential": "HIGH",
               "scenarios": {
-                "base": "No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
-                "upside": "Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
-                "failure": "Thesis invalid if the event is denied."
+                "base": "Event move persists while spot supports price.",
+                "upside": "Move extends if spot demand strengthens without crowding.",
+                "failure": "Thesis fails on denial or loss of the event anchor."
               },
               "conditions": {
                 "upgrade": [
-                  "CND-01MANHXZCXP5B5NZG7RGY6MPGK"
+                  "CND-01MAQ1XRKX7HVRFJZGWBYS3XEG"
                 ],
                 "downgrade": [
-                  "CND-01MANHXZCYZGHY5ZQ2W1N6YTTH"
+                  "CND-01MAQ1XRKYFPAYVVEB7CC85677"
                 ]
               },
-              "confidence": "LOW",
-              "best_horizon": "H4",
+              "confidence": "MEDIUM",
+              "best_horizon": "H12",
               "direction_rule": "BULLISH",
               "horizon_reason": "impact start: NOW",
               "potential_rule": "HIGH",
               "scenario_reasons": {},
               "confidence_limiting": {
-                "text": "Move class unresolved: no class eligible (UNKNOWN)",
+                "text": "Move class has unresolved alternatives: ORGANIC_MIXED",
                 "input": "class"
               }
             },
-            "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
-            "tactical": false,
+            "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
+            "tactical": true,
             "token_id": "cow:COW",
             "conditions": [
               {
@@ -1407,21 +1350,31 @@
                   "all": [
                     {
                       "op": "==",
-                      "value": "HIGH",
-                      "metric": "dc.class",
+                      "value": "BUY",
+                      "metric": "spot.cohort.direction",
                       "window": "W1H",
                       "persist": {
                         "unit": "consecutive_windows",
-                        "count": 1
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_buy",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
                       }
                     },
                     {
                       "op": "in",
                       "value": [
-                        "SPOT_LED_ACCUMULATION",
-                        "ORGANIC_MIXED"
+                        "WITHIN",
+                        "BELOW"
                       ],
-                      "metric": "mt.move_class",
+                      "metric": "deriv.native_oi_vs_normal",
                       "window": "W1H",
                       "persist": {
                         "unit": "consecutive_windows",
@@ -1432,12 +1385,12 @@
                 },
                 "role": "UPGRADE",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXZCXP5B5NZG7RGY6MPGK",
-                "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+                "cond_id": "CND-01MAQ1XRKX7HVRFJZGWBYS3XEG",
+                "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
                 "token_id": "cow:COW",
-                "created_at": "2026-12-25T02:54:24.659777Z",
-                "expires_at": "2027-01-01T02:54:24.659777Z",
-                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+                "created_at": "2026-12-25T16:53:09.367371Z",
+                "expires_at": "2027-01-01T16:53:09.367371Z",
+                "human_text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal."
               },
               {
                 "expr": {
@@ -1466,17 +1419,17 @@
                 },
                 "role": "DOWNGRADE",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXZCYZGHY5ZQ2W1N6YTTH",
-                "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+                "cond_id": "CND-01MAQ1XRKYFPAYVVEB7CC85677",
+                "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
                 "token_id": "cow:COW",
-                "created_at": "2026-12-25T02:54:24.659777Z",
-                "expires_at": "2027-01-01T02:54:24.659777Z",
+                "created_at": "2026-12-25T16:53:09.367371Z",
+                "expires_at": "2027-01-01T16:53:09.367371Z",
                 "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
               },
               {
                 "expr": {
                   "op": "<",
-                  "value": "0.112986",
+                  "value": "0.115271",
                   "metric": "price.close_vs_level",
                   "window": "W1H",
                   "persist": {
@@ -1486,11 +1439,11 @@
                 },
                 "role": "INVALIDATION",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXZCY6F81ZEG2X2D1WNWF",
-                "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+                "cond_id": "CND-01MAQ1XRKY8NZ5AQ5BAS69SRZY",
+                "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
                 "token_id": "cow:COW",
-                "created_at": "2026-12-25T02:54:24.659777Z",
-                "expires_at": "2027-01-01T02:54:24.659777Z",
+                "created_at": "2026-12-25T16:53:09.367371Z",
+                "expires_at": "2027-01-01T16:53:09.367371Z",
                 "human_text": "Hourly close below the event invalidation level."
               },
               {
@@ -1506,11 +1459,11 @@
                 },
                 "role": "INVALIDATION",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXZCZ315WGT0YHXF4MEHG",
-                "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+                "cond_id": "CND-01MAQ1XRKY9R8HXK1B36YXSTX0",
+                "event_id": "EVT-01MAQ1SVCA0MPP8JQP7F07RBCV",
                 "token_id": "cow:COW",
-                "created_at": "2026-12-25T02:54:24.659777Z",
-                "expires_at": "2027-01-01T02:54:24.659777Z",
+                "created_at": "2026-12-25T16:53:09.367371Z",
+                "expires_at": "2027-01-01T16:53:09.367371Z",
                 "human_text": "A fatal contradiction invalidates the thesis."
               }
             ],
@@ -1518,45 +1471,45 @@
               "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
               "model": "gpt-6.1-sol",
               "ems_id": null,
-              "mta_id": "MTA-01MANHX5V949SM63Q5GENCZGWZ",
-              "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+              "mta_id": "MTA-01MAQ1X0MJN3GQ6Y40N29EDYJ4",
+              "session_id": "SES-01MAQ1RVADH6TEAETCXR22WGZM",
               "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
             },
-            "trade_rule": "C",
-            "action_rule": "A12",
+            "trade_rule": "A",
+            "action_rule": "A7",
             "cutoff_prec": "EXACT",
-            "investigate": true,
+            "investigate": false,
             "thesis_rule": "C",
-            "trade_grade": "C",
+            "trade_grade": "A",
             "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
             "thesis_grade": "C",
-            "calculated_at": "2026-12-25T02:54:24.659777Z",
+            "calculated_at": "2026-12-25T16:53:09.367371Z",
             "trade_reasons": [
-              "TRADE_BASE_C"
+              "TRADE_BASE_A"
             ],
             "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
             "contradictions": [],
-            "entry_ref_price": "0.112986",
-            "market_truth_id": "MTA-01MANHX5V949SM63Q5GENCZGWZ",
+            "entry_ref_price": "0.116294",
+            "market_truth_id": "MTA-01MAQ1X0MJN3GQ6Y40N29EDYJ4",
             "conditions_shown": [
-              "CND-01MANHXZCXP5B5NZG7RGY6MPGK",
-              "CND-01MANHXZCYZGHY5ZQ2W1N6YTTH"
+              "CND-01MAQ1XRKX7HVRFJZGWBYS3XEG",
+              "CND-01MAQ1XRKYFPAYVVEB7CC85677"
             ],
             "calculated_at_prec": "COLLECTION_ONLY",
             "cutoff_prec_reason": null,
-            "invalidation_price": "0.112986",
+            "invalidation_price": "0.115271",
             "thresholds_version": "decision-1-1",
             "confidence_limiting": {
-              "text": "Move class unresolved: no class eligible (UNKNOWN)",
+              "text": "Move class has unresolved alternatives: ORGANIC_MIXED",
               "input": "class"
             },
             "calculated_at_prec_reason": null
           },
           "actionable": true,
-          "analysis_id": "MTA-01MANHX5V949SM63Q5GENCZGWZ",
-          "entry_price": "0.112986",
+          "analysis_id": "MTA-01MAQ1X0MJN3GQ6Y40N29EDYJ4",
+          "entry_price": "0.116294",
           "tracking_ended": false,
-          "invalidation_price": "0.112986"
+          "invalidation_price": "0.115271"
         }
       },
       "assessment": {
@@ -1565,151 +1518,142 @@
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "evidence": [],
-            "rationale": "CoW published at 02:21 UTC before BlackRock's 02:49 release; searches found no older matching plan, but pre-announcement expectations are unestablished.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Specific executed/live agreement appeared at 16:20 UTC before BlackRock's release. Earlier expectations and prior negotiations remain unresolved after initial history checks.",
+            "proposed_by": "LLM"
           },
           "magnitude": {
             "value": 10,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.4"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.4"
             ],
-            "rationale": "Projected incremental annual DAO revenue $9M / cited existing annualized DAO revenue $7.7M = 116.9%; forecast, not observed revenue.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Projected incremental annual DAO revenue / stated current annualized DAO revenue = $9M / $7.7M = 117%; forecast, not observed revenue.",
+            "proposed_by": "LLM"
           },
           "permanence": {
             "value": 6,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.2",
-              "OBS-01MANHT1DC37W41K6J33E182C2.3"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
-            "rationale": "Live exclusive settlement architecture and signed commercial fee terms are durable infrastructure; term and termination rights are unknown.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Exclusive architecture and contractual fee support a durable commercial role; termination terms unavailable.",
+            "proposed_by": "LLM"
           },
           "implementation": {
             "value": 8,
             "reason": null,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1",
-              "OBS-01MANHT1DC37W41K6J33E182C2.6"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
             ],
-            "rationale": "Both primary notices explicitly say live; actual realized fee receipts have not been independently measured.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Explicit primary availability statement supports LIVE; actual settled volume not measured.",
+            "proposed_by": "LLM"
           },
           "mechanical_flows": {
-            "value": null,
-            "reason": "NOT_SUPPORTED",
-            "evidence": [],
-            "rationale": "Mandatory DAO fees do not establish incremental mechanical COW buying or burning.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "value": 6,
+            "evidence": [
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
+            ],
+            "rationale": "Fee is mandatory on routed volume, but realized volume and mechanical COW buying are not established.",
+            "proposed_by": "LLM"
           },
           "economic_directness": {
-            "value": 8,
+            "value": 9,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.3"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
-            "rationale": "Contractual per-redemption fees accrue to CoW DAO; incremental holder distributions are not established.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Contractual mandatory fee goes to DAO treasury; holder distributions not established.",
+            "proposed_by": "LLM"
           },
           "distribution_expansion": {
             "value": 8,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.2"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
             ],
-            "rationale": "Exclusive execution for BlackRock/Ondo institutional redemptions establishes a large institutional channel, not unrestricted retail access.",
-            "proposed_by": "LLM",
-            "caps_applied": []
+            "rationale": "Exclusive execution role opens an institutional fund-redemption channel.",
+            "proposed_by": "LLM"
           }
         },
         "horizon": {
-          "ramp_shape": "GRADUAL",
+          "ramp_shape": "RECURRING",
           "dependencies": [
-            "Realized institutional redemption volume",
-            "Fee collection and commercial agreement continuity",
-            "Any future linkage of incremental DAO revenue to COW holders"
+            "Realized institutional redemption volume determines revenue scale",
+            "No automatic COW holder payout or incremental buyback established"
           ],
           "impact_start": "NOW",
           "timing_confidence": "MEDIUM",
-          "time_to_materiality": "Live fee eligibility now; $18B annual flow and $9M annual revenue are projections with no verified ramp schedule."
+          "time_to_materiality": "Rail is available now; projected annual revenue depends on actual institutional use, not a committed volume guarantee."
         },
-        "assessed_at": "2026-12-25T02:52:59.910227Z",
+        "assessed_at": "2026-12-25T16:51:46.662730Z",
         "class_reasons": [
-          "BlackRock and Ondo make CoW the exclusive required execution and settlement rail for live institutional BUIDL/OUSG redemptions, rather than a compatible optional integration.",
-          "Contractual treasury fees imply $9M projected annual DAO revenue versus the release's $7.7M existing annualized DAO revenue. Actual throughput and incremental COW-holder flows remain unproven; ONDO explicitly receives no direct share."
+          "Counterparty primary evidence makes CoW the exclusive required execution and settlement engine for institutional BUIDL/OUSG instant redemptions, rather than a compatible candidate.",
+          "A contractual treasury fee creates recurring protocol revenue; the release projects $9M annually versus $7.7M existing annualized DAO revenue. Projection is not realized flow or holder income.",
+          "ONDO has product relevance but explicitly no direct share of the rail's fees."
         ],
         "capture_chains": [
           {
             "token_id": "cow:COW",
-            "conditional": true,
-            "caps_applied": [
-              "C3"
-            ],
+            "conditional": false,
+            "caps_applied": [],
             "capture_class": "INDIRECT",
-            "capture_score": 4,
+            "capture_score": 6,
             "effective_fees": {
               "unit": "bps",
               "value": 5,
               "reason": null,
-              "window": "per routed redemption",
-              "coverage": "all routed redemptions",
-              "precision": null,
-              "observed_at": "2026-12-25"
+              "window": "contractual rate from December 25, 2026",
+              "coverage": "All routed instant redemptions",
+              "precision": "CONTRACTUAL",
+              "observed_at": "2026-12-25T16:48:26Z"
             },
             "token_mechanism": {
-              "type": "UNKNOWN",
-              "active": false,
+              "type": "FEE_SHARE",
+              "active": true,
               "evidence": [
-                "OBS-01MANHT1DC37W41K6J33E182C2.3"
-              ],
-              "conditional_on": "No incremental buyback, burn or holder distribution established for these fees."
+                "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
+              ]
             },
             "protocol_capture": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 9000000,
               "reason": null,
-              "window": "projected annual",
+              "window": "projected annualized incremental treasury revenue",
               "coverage": null,
-              "precision": "projection, not realized receipts",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
-            "capture_recipient": "CoW DAO treasury, not a stated COW-holder distribution",
+            "capture_recipient": "CoW DAO treasury; no automatic distribution to COW holders established",
             "eligible_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual",
-              "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "window": "projected annualized",
+              "coverage": "All BUIDL/OUSG instant redemptions routed through CoW",
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual",
+              "window": "projected annualized",
               "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "token_flow_pct_mcap": {
               "unit": "percent",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": "annual",
+              "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "token_flow_annual_usd": {
-              "unit": "USD",
+              "unit": "USD/year to token holders",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": "annual",
+              "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
@@ -1723,7 +1667,7 @@
               "C4"
             ],
             "capture_class": "NARRATIVE_ONLY",
-            "capture_score": 0,
+            "capture_score": 2,
             "effective_fees": {
               "unit": "USD",
               "value": null,
@@ -1737,11 +1681,11 @@
               "type": "NONE",
               "active": false,
               "evidence": [
-                "OBS-01MANHT1DC37W41K6J33E182C2.5"
+                "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
               ]
             },
             "protocol_capture": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": null,
               "reason": "NOT_SUPPORTED",
               "window": null,
@@ -1749,7 +1693,7 @@
               "precision": null,
               "observed_at": null
             },
-            "capture_recipient": "No direct ONDO distribution from this rail",
+            "capture_recipient": "No ONDO fee recipient under this rail",
             "eligible_activity": {
               "unit": "USD",
               "value": null,
@@ -1760,51 +1704,36 @@
               "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 18000000000,
               "reason": null,
-              "window": "projected annual rail volume",
+              "window": "projected annualized rail volume",
               "coverage": null,
-              "precision": "projection",
-              "observed_at": "2026-12-25"
+              "precision": "PROJECTION",
+              "observed_at": null
             },
             "token_flow_pct_mcap": {
               "unit": "percent",
               "value": null,
-              "reason": "NOT_ESTIMABLE",
+              "reason": "NOT_APPLICABLE",
               "window": null,
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "token_flow_annual_usd": {
-              "unit": "USD",
+              "unit": "USD/year",
               "value": 0,
               "reason": null,
-              "window": "annual direct rail distributions",
-              "coverage": "direct rail distribution only",
-              "precision": "explicitly excluded",
-              "observed_at": "2026-12-25"
+              "window": "rail terms announced December 25, 2026",
+              "coverage": "This redemption rail only",
+              "precision": "EXPLICIT_NO_SHARE",
+              "observed_at": null
             }
           }
         ],
         "added_token_ids": [],
-        "magnitude_basis": {
-          "kind": "USAGE_REVENUE",
-          "numerator": {
-            "unit": "USD",
-            "quote": "~$9.0M/year direct revenue to CoW DAO",
-            "value": 9000000,
-            "claim_id": "OBS-01MANHT1DC37W41K6J33E182C2.4"
-          },
-          "denominator": {
-            "unit": "USD",
-            "quote": "~$7.7M annualized DAO revenue",
-            "value": 7700000,
-            "claim_id": "OBS-01MANHT1DC37W41K6J33E182C2.4"
-          },
-          "denominator_window": "ANNUALIZED"
-        }
+        "magnitude_basis": {}
       },
       "beneficiaries": {
         "edges": [
@@ -1813,30 +1742,29 @@
             "layer": "LIQUIDITY_EXECUTION",
             "capture": "INDIRECT",
             "current": true,
-            "edge_id": "EDG-01MANHWGHCQ93V0JGJC17KS2R9",
+            "edge_id": "EDG-01MAQ1WAQ6BNBS51P1ESWDH45N",
             "credible": true,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.2",
-              "OBS-01MANHT1DC37W41K6J33E182C2.3",
-              "OBS-01MANHT1DC37W41K6J33E182C2.6"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
             "token_id": "cow:COW",
             "tradable": true,
             "direction": "POSITIVE",
             "entity_id": "cow",
-            "causal_chain": "Exclusive live execution of BUIDL/OUSG redemptions generates contractual settlement fees for CoW DAO; incremental COW-holder distributions are not established.",
+            "causal_chain": "Required exclusive execution produces contractual DAO treasury fees; automatic COW holder payout is not established.",
             "capture_class": "INDIRECT",
-            "capture_score": 4,
+            "capture_score": 6,
             "directionality": "COUNTERPARTY_ADOPTION",
             "edge_certainty": "HIGH",
             "exposure_score": 10,
             "integration_state": null,
             "mechanism_evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.3"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.3"
             ],
             "thesis_link_credible": false,
             "integration_state_evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.6"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.2"
             ],
             "negative_mechanism_evidence": []
           },
@@ -1845,29 +1773,29 @@
             "layer": "ISSUER_PRODUCT",
             "capture": "NARRATIVE_ONLY",
             "current": true,
-            "edge_id": "EDG-01MANHWGHC0V9PEEBME00QD7ZG",
+            "edge_id": "EDG-01MAQ1WAQ600W797FV55NFRHF2",
             "credible": false,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1",
-              "OBS-01MANHT1DC37W41K6J33E182C2.5"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1",
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
             ],
             "token_id": "ondo:ONDO",
             "tradable": true,
             "direction": "POSITIVE",
             "entity_id": "ondo",
-            "causal_chain": "OUSG gains instant redemption functionality, but ONDO receives no direct rail fee distribution.",
+            "causal_chain": "OUSG gains continuous redemption functionality; ONDO receives no direct fee share from the rail.",
             "capture_class": "NARRATIVE_ONLY",
-            "capture_score": 0,
+            "capture_score": 2,
             "directionality": "BOTH",
             "edge_certainty": "HIGH",
             "exposure_score": 8,
             "integration_state": null,
             "mechanism_evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.5"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.5"
             ],
             "thesis_link_credible": false,
             "integration_state_evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1"
             ],
             "negative_mechanism_evidence": []
           },
@@ -1876,57 +1804,56 @@
             "layer": "ISSUER_PRODUCT",
             "capture": "UNKNOWN",
             "current": true,
-            "edge_id": "EDG-01MANHWGHCZJHMPDDBQ2K1PV09",
+            "edge_id": "EDG-01MAQ1WAQ6SW4GGFV7SVF4MNA0",
             "credible": false,
             "evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1",
-              "OBS-01MANHT1DC37W41K6J33E182C2.2"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1"
             ],
             "token_id": null,
             "tradable": false,
             "direction": "POSITIVE",
             "entity_id": "blackrock",
-            "causal_chain": "BUIDL gains live institutional instant redemptions through its selected settlement engine.",
+            "causal_chain": "BUIDL gains an institutional instant-redemption channel.",
             "capture_class": "UNKNOWN",
             "capture_score": null,
-            "directionality": "COUNTERPARTY_ADOPTION",
+            "directionality": "BOTH",
             "edge_certainty": "HIGH",
             "exposure_score": 8,
             "integration_state": null,
             "mechanism_evidence": [],
             "thesis_link_credible": false,
             "integration_state_evidence": [
-              "OBS-01MANHT1DC37W41K6J33E182C2.1"
+              "OBS-01MAQ1SVCA79WMAYWP0XEMPW51.1"
             ],
             "negative_mechanism_evidence": []
           }
         ],
         "layers": {
           "VENUE_DEX": {
-            "note": "No separate exchange or liquidity pool is named; CoW is mapped under execution.",
+            "note": "No separate exchange venue receives an evidenced economic role.",
             "edges": [],
             "status": "NONE"
           },
           "ORACLE_DATA": {
-            "note": "No oracle provider is identified.",
+            "note": "No oracle provider or incremental data fees are identified.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "ISSUER_PRODUCT": {
-            "note": "Issuers are primary actors; ONDO has no direct rail fee share and no additional issuer token qualifies.",
+            "note": "Named issuers are primary actors; no additional issuer token has evidenced economic capture.",
             "edges": [
-              "EDG-01MANHWGHC0V9PEEBME00QD7ZG",
-              "EDG-01MANHWGHCZJHMPDDBQ2K1PV09"
+              "EDG-01MAQ1WAQ600W797FV55NFRHF2",
+              "EDG-01MAQ1WAQ6SW4GGFV7SVF4MNA0"
             ],
             "status": "NONE"
           },
           "INTEROPERABILITY": {
-            "note": "Multiple deployments do not identify a cross-chain messaging provider.",
+            "note": "No bridging or messaging provider is identified.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "SETTLEMENT_L1_L2": {
-            "note": "Ethereum and Arbitrum are named, but no material token-specific incremental economics is quantified.",
+            "note": "Ethereum and Arbitrum are named, but no registered secondary token has a quantified incremental capture chain.",
             "edges": [],
             "status": "UNKNOWN"
           },
@@ -1936,29 +1863,29 @@
             "status": "UNKNOWN"
           },
           "LENDING_COLLATERAL": {
-            "note": "No lending or collateral integration is stated.",
+            "note": "No new lending market or collateral eligibility is announced.",
             "edges": [],
             "status": "NONE"
           },
           "LIQUIDITY_EXECUTION": {
-            "note": "CoW is primary; no other execution rail is selected.",
+            "note": "CoW is the exclusive primary engine; no other execution beneficiary is identified.",
             "edges": [
-              "EDG-01MANHWGHCQ93V0JGJC17KS2R9"
+              "EDG-01MAQ1WAQ6BNBS51P1ESWDH45N"
             ],
             "status": "FOUND"
           }
         },
-        "mapped_at": "2026-12-25T02:53:36.684262Z",
+        "mapped_at": "2026-12-25T16:52:22.374338Z",
         "analysis_set": [
           "cow:COW",
           "ondo:ONDO"
         ],
         "least_repriced": {
           "reason": "Lowest repricing band, event percentile, then highest exposure among credible NORMAL-liquidity beneficiaries",
-          "edge_id": "EDG-01MANHWGHCQ93V0JGJC17KS2R9"
+          "edge_id": "EDG-01MAQ1WAQ6BNBS51P1ESWDH45N"
         },
         "added_token_ids": [],
-        "no_credible_secondary_reason": "CoW is the direct infrastructure beneficiary; no additional token has evidence of both required usage and economic capture. ONDO's direct fee share is explicitly excluded."
+        "no_credible_secondary_reason": "No additional registered token has both required integration and economic-capture evidence. No causal evidence establishes losses for alternative protocols."
       },
       "contradictions": [],
       "expired_call_ids": [],
@@ -1966,11 +1893,11 @@
       "terminal_correction": false
     },
     "immediate": true,
-    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "session_id": "SES-01MAQ1RVADH6TEAETCXR22WGZM",
     "model": "gpt-6.1-sol",
     "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
     "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
-    "created_at": "2026-12-25T02:54:34.311798+00:00",
+    "created_at": "2026-12-25T16:53:16.118117+00:00",
     "reviews": []
   }
 ]

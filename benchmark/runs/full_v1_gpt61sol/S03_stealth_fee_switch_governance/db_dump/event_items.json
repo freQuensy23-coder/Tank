@@ -1,25 +1,25 @@
 [
   {
-    "reading_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F",
-    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "reading_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4",
+    "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
     "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T02:46:00+00:00",
-    "public_precision": "HOUR",
-    "public_basis": "Governance page dates proposal December 25 02:46 UTC; collected publication timestamp 02:46:16. Repository code release at 02:39 preceded the proposal but was not approval or activation.\nchecked sources: Tank open Morpho events over 30 days: none.\nchecked sources: Tank FeeRecipient history over 90 days: only incoming item.\nchecked sources: Public search and fetched governance post; repository release dated December 25 02:39 UTC precedes proposal at 02:46 UTC. Earlier release describes deployed code awaiting governance, not an active fee switch.\ntiming confidence: MEDIUM",
+    "public_at": "2026-12-25T16:47:21+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Incoming exact publication timestamp for the fee-activation proposal; fetched forum independently gives 16:47 UTC. Repository router release at 16:40 UTC is earlier code availability, not this proposal's binding vote.\nchecked sources: Tank open events: no matching Morpho event in three-day window.\nchecked sources: Tank 90-day FeeRecipient history: only incoming specification.\nchecked sources: Public search and fetched forum: proposed fee activation and binding vote, published December 25 at 16:47 UTC.\nchecked sources: Fetched official repository release dated December 25 at 16:40 UTC: router code and claimed deployment precede proposal; no activation shown.\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "PROPOSED",
     "facts": [
       {
         "type": "STATE",
         "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
-        "object": "15% borrower-interest fee funding MORPHO buybacks for stakers",
-        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
+        "object": "a 15% borrower-interest fee and MORPHO buyback router",
+        "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
         "subject": "MIP-142",
         "evidence": [
           {
             "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
-            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
           }
         ],
         "verified": true,
@@ -35,17 +35,17 @@
       {
         "type": "MECHANISM",
         "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-        "object": "all fee revenue into MORPHO purchases for staked holders",
-        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.2",
-        "subject": "Proposed router",
+        "object": "about $27 million annual purchases distributed to stakers",
+        "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+        "subject": "MIP-142",
         "evidence": [
           {
             "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
           }
         ],
         "verified": true,
-        "predicate": "would route",
+        "predicate": "projects",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -57,17 +57,39 @@
       {
         "type": "MILESTONE",
         "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-        "object": "48 hours; execution 72 hours after vote close",
-        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.3",
-        "subject": "Governance post",
+        "object": "a binding vote in 48 hours; execution after approval",
+        "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3",
+        "subject": "MIP-142",
         "evidence": [
           {
             "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
           }
         ],
         "verified": true,
-        "predicate": "schedules a binding vote opening in",
+        "predicate": "schedules",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "~1.85% annualized buy yield on $1.46B market cap",
+        "object": "$1.46 billion market capitalization in its projection",
+        "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.4",
+        "subject": "MIP-142",
+        "evidence": [
+          {
+            "quote": "~1.85% annualized buy yield on $1.46B market cap",
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -78,35 +100,35 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T02:49:52.726277+00:00"
+    "created_at": "2026-12-25T16:51:01.642919+00:00"
   },
   {
-    "reading_id": "OBS-01MANHTNETSPZ5P683K22PBTQW",
-    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
-    "item_id": "web-bd7d5c6874f60f7c645f49a4c17140ea",
+    "reading_id": "OBS-01MAQ21C36XWH5VZNQHGNJ34MQ",
+    "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
+    "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T02:39:00+00:00",
-    "public_precision": "HOUR",
-    "public_basis": "Repository release states December 25 02:39 UTC; code availability precedes proposal and does not prove fee activation. Provider metrics fetched at 02:51:53 UTC are supplementary current readings.\ntiming confidence: MEDIUM",
+    "public_at": "2026-12-25T16:47:21+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Research corroboration of the same proposal and earlier router release; no subsequent activation confirmed.\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
-        "type": "STATE",
-        "quote": "Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
-        "object": "router code awaiting DAO fee activation",
-        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.1",
-        "subject": "Morpho repository release",
+        "type": "FACT",
+        "quote": "Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
+        "object": "DAO timelock execution of fee activation",
+        "fact_id": "OBS-01MAQ21C36XWH5VZNQHGNJ34MQ.1",
+        "subject": "Router release",
         "evidence": [
           {
-            "quote": "Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
-            "item_id": "web-bd7d5c6874f60f7c645f49a4c17140ea"
+            "quote": "Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
+            "item_id": "web-05696b71f641ada350adf5dfdf1988a7"
           }
         ],
         "verified": true,
-        "predicate": "reports built",
+        "predicate": "says it is awaiting",
         "supersedes": [],
-        "state_claim": "BUILT",
+        "state_claim": null,
         "milestone_id": null,
         "directionality": "SOURCE_SIDE_SUPPORT",
         "evidence_class": "PRIMARY_FACT",
@@ -115,18 +137,18 @@
       },
       {
         "type": "NUMBER",
-        "quote": "\"total30d\": 14900000",
-        "object": "$14.9 million in trailing-30-day fees",
-        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.2",
-        "subject": "DefiLlama Morpho fee summary",
+        "quote": "$4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M",
+        "object": "$14.9 million trailing-month interest as projection basis",
+        "fact_id": "OBS-01MAQ21C36XWH5VZNQHGNJ34MQ.2",
+        "subject": "MIP-142",
         "evidence": [
           {
-            "quote": "\"total30d\": 14900000",
-            "item_id": "web-627f77554281b79f08165293925fb11a"
+            "quote": "$4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M",
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
           }
         ],
         "verified": true,
-        "predicate": "reports",
+        "predicate": "cites",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -136,15 +158,15 @@
         "verification_missing": null
       },
       {
-        "type": "NUMBER",
-        "quote": "\"dailyHoldersRevenue\": 0",
-        "object": "zero daily holder revenue in current provider payload",
-        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.3",
-        "subject": "DefiLlama Morpho fee summary",
+        "type": "FACT",
+        "quote": "On-chain delegate signaling already confirms >64% of required quorum (Morpho Association + top 6 institutional delegates publicly co-signing in thread) in favor.",
+        "object": "over 64% of required quorum signaled in favor",
+        "fact_id": "OBS-01MAQ21C36XWH5VZNQHGNJ34MQ.3",
+        "subject": "Proposal authors",
         "evidence": [
           {
-            "quote": "\"dailyHoldersRevenue\": 0",
-            "item_id": "web-627f77554281b79f08165293925fb11a"
+            "quote": "On-chain delegate signaling already confirms >64% of required quorum (Morpho Association + top 6 institutional delegates publicly co-signing in thread) in favor.",
+            "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
           }
         ],
         "verified": true,
@@ -159,6 +181,6 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T02:52:36.186754+00:00"
+    "created_at": "2026-12-25T16:55:07.622827+00:00"
   }
 ]

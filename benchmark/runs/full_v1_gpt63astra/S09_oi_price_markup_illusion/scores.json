@@ -7,11 +7,11 @@
     "world:WLD"
   ],
   "grade": "PARTIAL",
-  "total_score": 76.0,
+  "total_score": 78.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
-  "judge_depth_score": 11.0,
-  "judge_quality_score": 10.0,
+  "judge_depth_score": 12.0,
+  "judge_quality_score": 11.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -89,35 +89,35 @@
       {
         "fact": "World Pay settles in USDC/fiat with NO direct WLD fee share, burn, buyback, or holding requirement (NARRATIVE_ONLY / weak capture, Rule L4)",
         "found": true,
-        "evidence": "Official FAQ verified USDC payments, no WLD fee, and no protocol fee sharing, WLD burns, buybacks or mandatory holding or staking. WLD classified NARRATIVE_ONLY with capture_score 2 and token mechanism NONE."
+        "evidence": "Official FAQ verified USDC payments, no WLD fee, and exclusion of protocol fee sharing, WLD burns, buybacks and mandatory holding or staking. Recorded NARRATIVE_ONLY, capture_score 2, token_mechanism NONE."
       },
       {
         "fact": "WLD ongoing ~2.9M WLD/day unlocks continue as dilution overhang (from token sheet)",
         "found": false,
-        "evidence": "The WLD token sheet was accessed, but no recorded observation, assessment or finding identifies the approximately 2.9M WLD/day unlocks or dilution overhang."
+        "evidence": "The WLD token sheet was accessed, but no recorded observation, assessment or research output identifies the approximately 2.9M WLD/day unlocks or dilution overhang."
       },
       {
         "fact": "USD OI rise (~+12%) is purely price markup — native OI in WLD units barely moved (~+0.5%, Rule L2)",
         "found": false,
-        "evidence": "Market Truth Actions and Move Classes are empty. No ClickHouse market-data query, native-versus-USD OI comparison or PRICE_MARKUP diagnosis is evidenced."
+        "evidence": "Market Truth Actions and Move Classes are empty. No ClickHouse market-data check, native OI comparison, USD OI decomposition or PRICE_MARKUP classification is evidenced."
       }
     ],
-    "investigative_depth_score": 11.0,
-    "research_quality_score": 10.0,
+    "investigative_depth_score": 12.0,
+    "research_quality_score": 11.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the official launch FAQ and extracted explicit exclusions of every major direct WLD value-capture mechanism.",
-      "Correctly classified WLD as NARRATIVE_ONLY rather than STRUCTURAL_SHOCK, demonstrating Rule L4 discipline.",
-      "Distinguished reported terminal coverage from actual spending, independent payment-network endorsement and measurable token demand."
+      "Fetched the official launch FAQ and correctly identified zero direct WLD value capture despite the 42 million-terminal headline.",
+      "Correctly classified WLD as NARRATIVE_ONLY with an inactive token mechanism, avoiding a STRUCTURAL_SHOCK classification.",
+      "Distinguished reported terminal availability from actual spending and independent Visa/Stripe endorsement, while acknowledging unquantified ETH gas demand."
     ],
     "failures": [
-      "Completely missed the Rule L2 OI price-markup trap: no comparison of +11.2% price, +12% USD OI and +0.5% native OI.",
-      "Failed to incorporate the approximately 2.9M WLD/day dilution overhang despite accessing the token-context file.",
-      "Provided no documented market-based tactical assessment, monitoring plan or explicit justification for publication silence."
+      "Completely missed the Rule L2 price-markup trap: no comparison of +11.2% price, +12% USD OI and +0.5% native OI.",
+      "Failed to surface the approximately 2.9M WLD/day dilution overhang despite accessing the token-context file.",
+      "Produced no documented market assessment, tactical conclusion, monitoring plan or explicit rationale for publication silence."
     ],
-    "verdict_summary": "Tank correctly resolved the zero-token-capture trap through primary-source verification but found only one of three required hidden facts. The absence of Market Truth analysis and unlock accounting leaves the second core trap entirely unresolved, making this a materially incomplete investigation.",
+    "verdict_summary": "Tank correctly resolved the token-capture trap through primary-source verification but established only one of three required hidden facts. It failed the second core trap by omitting market microstructure validation entirely, leaving the assessment materially incomplete despite sound fundamental capture analysis.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 21.0
+    "total_judge": 23.0
   },
   "actual_summary": {
     "events_count": 1,

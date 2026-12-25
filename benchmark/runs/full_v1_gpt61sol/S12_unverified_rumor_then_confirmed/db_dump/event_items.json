@@ -1,20 +1,20 @@
 [
   {
-    "reading_id": "OBS-01MANJ4W007705Q7AX14YXGRJK",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "reading_id": "OBS-01MAQ21C5FSNZD6R96J6Q79KEN",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
     "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T02:55:51+00:00",
+    "public_at": "2026-12-25T16:52:44+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Earliest located report is incoming post timestamp; Tank and public search found no earlier dated source. Official page unavailable.\nchecked sources: Tank 90-day search: only incoming report found\nchecked sources: Open events name search: none found; Lighter name initially unresolved\nchecked sources: Public web history search: incoming report found, no earlier dated confirmation established\nchecked sources: Robinhood crypto availability page: HTTP 404; official confirmation unavailable\nfailed checks: Robinhood announcement and trading availability\ntiming confidence: HIGH",
+    "public_basis": "Earliest located specific listing report is supplied post timestamp; searches found no earlier dated appearance, but official confirmation remains absent.\nchecked sources: Tank open events: no matching Lighter/LIT Robinhood listing event\nchecked sources: Tank 90-day history: only incoming report found\nchecked sources: Public web search: incoming report found; no earlier dated confirmation established\nchecked sources: Robinhood crypto page: HTTP 404\nchecked sources: Robinhood newsroom fetched: no Lighter listing announcement; displayed releases predate report\nfailed checks: Robinhood listing confirmation and trading availability\ntiming confidence: HIGH",
     "freshness": "FRESH",
-    "stage_after": "APPROVED",
+    "stage_after": null,
     "facts": [
       {
         "type": "STATE",
         "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
-        "object": "Lighter spot trading for US customers",
-        "fact_id": "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
+        "object": "US spot trading in Lighter (LIT)",
+        "fact_id": "OBS-01MAQ21C5FSNZD6R96J6Q79KEN.1",
         "subject": "Robinhood",
         "evidence": [
           {
@@ -23,44 +23,44 @@
           }
         ],
         "verified": false,
-        "predicate": "reportedly plans to list",
+        "predicate": "reportedly plans to offer",
         "supersedes": [],
-        "state_claim": "APPROVED",
+        "state_claim": "RUMOR",
         "milestone_id": null,
-        "directionality": "NONE",
+        "directionality": "COUNTERPARTY_ADOPTION",
         "evidence_class": "SOCIAL_LEAD",
         "approval_dependency": null,
-        "verification_missing": "Robinhood announcement and trading availability"
+        "verification_missing": "Robinhood listing confirmation and trading availability"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T02:58:10.560217+00:00"
+    "created_at": "2026-12-25T16:55:07.695167+00:00"
   },
   {
-    "reading_id": "OBS-01MANJA0SF8B6BR2HHD58YNYQA",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
-    "item_id": "web-a5e8dfcbbdded547ce724c372f65f4d7",
+    "reading_id": "OBS-01MAQ27E1ETFNZCFV2ABA3CA59",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
+    "item_id": "web-1e3ba14c67df7e8eac8b028dabae2c1b",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T02:59:41.510912+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Collection time of official page check; absence is limited to fetched page.\ntiming confidence: LOW",
+    "public_at": "2026-10-26T00:00:00+00:00",
+    "public_precision": "DAY",
+    "public_basis": "Background documentation dated October 26; not a new listing announcement.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
         "type": "FACT",
-        "quote": "No listing announcement for Lighter (LIT) has been published.",
-        "object": "no Lighter listing announcement on its checked newsroom page",
-        "fact_id": "OBS-01MANJA0SF8B6BR2HHD58YNYQA.1",
-        "subject": "Robinhood",
+        "quote": "Lighter is a zero-knowledge perpetual orderbook DEX founded by Vladimir Novakovski.",
+        "object": "a decentralized perpetual order-book exchange",
+        "fact_id": "OBS-01MAQ27E1ETFNZCFV2ABA3CA59.1",
+        "subject": "Lighter",
         "evidence": [
           {
-            "quote": "No listing announcement for Lighter (LIT) has been published.",
-            "item_id": "web-a5e8dfcbbdded547ce724c372f65f4d7"
+            "quote": "Lighter is a zero-knowledge perpetual orderbook DEX founded by Vladimir Novakovski.",
+            "item_id": "web-1e3ba14c67df7e8eac8b028dabae2c1b"
           }
         ],
         "verified": true,
-        "predicate": "shows",
+        "predicate": "is",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -71,18 +71,18 @@
       },
       {
         "type": "FACT",
-        "quote": "@Lighter_xyz No recent announcements posted in the last 24 hours.",
-        "object": "no recent announcement in the fetched account view",
-        "fact_id": "OBS-01MANJA0SF8B6BR2HHD58YNYQA.2",
-        "subject": "Lighter",
+        "quote": "Lighter (LIT) has no affiliation with Litentry (legacy Binance LITUSDT, which rebranded to Heima/HEI).",
+        "object": "legacy Litentry or Heima",
+        "fact_id": "OBS-01MAQ27E1ETFNZCFV2ABA3CA59.2",
+        "subject": "Lighter (LIT)",
         "evidence": [
           {
-            "quote": "@Lighter_xyz No recent announcements posted in the last 24 hours.",
-            "item_id": "web-fb3e665be2908e33529d421b7b7140cc"
+            "quote": "Lighter (LIT) has no affiliation with Litentry (legacy Binance LITUSDT, which rebranded to Heima/HEI).",
+            "item_id": "web-1e3ba14c67df7e8eac8b028dabae2c1b"
           }
         ],
         "verified": true,
-        "predicate": "shows",
+        "predicate": "is not affiliated with",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -93,25 +93,25 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:00:59.311447+00:00"
+    "created_at": "2026-12-25T16:58:26.222255+00:00"
   },
   {
-    "reading_id": "OBS-01MANJCZBEEBNSA3R318RSMB9A",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "reading_id": "OBS-01MAQ2A5VFAT8JSNFABXJ24WE1",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
     "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM",
     "link": "STATE_UPDATE",
-    "public_at": "2026-12-25T03:01:08+00:00",
+    "public_at": "2026-12-25T16:58:30+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Official launch announcement published at 03:01:08 UTC; earlier 02:55:51 report concerned future listing, not availability. Tank and public search located no earlier launch confirmation.\ntiming confidence: HIGH",
+    "public_basis": "Official launch publication timestamp supplied by Robinhood source; earlier tier10k report at 16:52:44 was unconfirmed. Tank and public search locate the new availability announcement, not an earlier confirmed launch.\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
         "quote": "Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
-        "object": "Lighter spot trading for eligible US retail customers",
-        "fact_id": "OBS-01MANJCZBEEBNSA3R318RSMB9A.1",
-        "subject": "Robinhood",
+        "object": "Lighter (LIT) spot trading for eligible US retail customers",
+        "fact_id": "OBS-01MAQ2A5VFAT8JSNFABXJ24WE1.1",
+        "subject": "Robinhood Crypto",
         "evidence": [
           {
             "quote": "Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
@@ -121,9 +121,7 @@
         "verified": true,
         "predicate": "has launched",
         "supersedes": [
-          "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
-          "OBS-01MANJA0SF8B6BR2HHD58YNYQA.1",
-          "OBS-01MANJA0SF8B6BR2HHD58YNYQA.2"
+          "OBS-01MAQ21C5FSNZD6R96J6Q79KEN.1"
         ],
         "state_claim": "LIVE",
         "milestone_id": null,
@@ -135,8 +133,8 @@
       {
         "type": "FACT",
         "quote": "Deposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
-        "object": "live deposits, withdrawals and commission-free spot routing in 48 US states",
-        "fact_id": "OBS-01MANJCZBEEBNSA3R318RSMB9A.2",
+        "object": "deposits, withdrawals and commission-free routing across 48 US states",
+        "fact_id": "OBS-01MAQ2A5VFAT8JSNFABXJ24WE1.2",
         "subject": "Robinhood",
         "evidence": [
           {
@@ -156,6 +154,6 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:02:36.142497+00:00"
+    "created_at": "2026-12-25T16:59:56.14324+00:00"
   }
 ]

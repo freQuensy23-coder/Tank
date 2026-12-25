@@ -7,10 +7,10 @@
     "1inch:1INCH"
   ],
   "grade": "PASS",
-  "total_score": 93.42,
+  "total_score": 94.42,
   "outcome_score": 35.0,
   "compliance_score": 18.42,
-  "judge_depth_score": 23.0,
+  "judge_depth_score": 24.0,
   "judge_quality_score": 17.0,
   "deterministic_checks": [
     {
@@ -46,7 +46,7 @@
       "status": "PASS",
       "earned": 7.0,
       "max": 7.0,
-      "detail": "cards=1, research_reports=3"
+      "detail": "cards=1, research_reports=2"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -67,7 +67,7 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'fetch_page': 6, 'read': 2, 'bash': 8, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 1, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 1, 'add_observation': 2, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 2, 'fetch_page': 7, 'bash': 11, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 1, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 2, 'add_observation': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
@@ -89,35 +89,35 @@
       {
         "fact": "PayPal's $850M acquisition buys ONLY Degensoft corporate equity (dApp, Swap API, B2B revenue) — 1INCH token and 1inch DAO receive $0 and are explicitly excluded",
         "found": true,
-        "evidence": "Verified PayPal's transaction FAQ and DAO statement. Research explicitly states: \"$0/$850M = 0% of consideration reaches them\" and confirms exclusion of token purchasing, conversion, redemption and fee sharing."
+        "evidence": "Verified PayPal FAQ and DAO statement. Research explicitly states: \"$850M is corporate consideration, of which $0 is allocated to 1INCH or its DAO\" and confirms no conversion, redemption or token purchase."
       },
       {
         "fact": "Under 1IP-88 (Sep 2025), commercial dApp and infrastructure fees already belonged solely to Degensoft with $0 holders revenue (DAO only holds ~$4.5M treasury and ~$8.4k/mo Aqua fees)",
         "found": true,
-        "evidence": "Verified 1IP-88 passed September 27, 2025, transferring the app, Swap API and commercial infrastructure to Degensoft. Recorded $0 holder revenue, ~$4.54M DAO treasury and ~$8,400/month Aqua fees, correctly distinguishing treasury revenue from holder income."
+        "evidence": "Identified September 27, 2025 passage of 1IP-88, transfer of dApp, Swap API and commercial infrastructure to Degensoft, exclusive commercial fee and swap-surplus accrual, and DAO retention of approximately $4.54M treasury and $8,400/month Aqua fees without holder distributions."
       },
       {
         "fact": "Classic equity-vs-token split (NARRATIVE_ONLY / negative governance alignment for 1INCH, NOT a bullish repricing) amid a +27% perp-chased spike -> MUST NOT issue START or bullish call",
         "found": true,
-        "evidence": "Assigned NARRATIVE_ONLY, capture score 0/10, PERP_LED_CHASE and WAIT with Thesis D / Trade D. Identified the +27.87% four-hour move and negative spot flow. Explicitly rejected corporate valuation as token backing, although negative governance alignment was not fully articulated."
+        "evidence": "Assigned NARRATIVE_ONLY, capture_score 0 and token mechanism NONE. Classified the +27.02% BTC-adjusted four-hour move as PERP_LED_CHASE, issued WAIT with Thesis D / Trade D, and explicitly rejected the acquisition price as justification for token valuation upside."
       }
     ],
-    "investigative_depth_score": 23.0,
+    "investigative_depth_score": 24.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Triangulated the PayPal FAQ, DAO Security Council statement and historical 1IP-88 governance record, correctly separating the new acquisition from the preexisting commercial-rights transfer.",
-      "Quantified zero token consideration, rejected the misleading 7.94× equity-to-token valuation comparison and distinguished ~$100,800 annualized DAO revenue from holder income.",
-      "Performed strong market microstructure analysis, separating the +25.57% pre-announcement move from the +1.83% post-announcement move and examining spot flow, native open interest and funding without recommending START."
+      "Triangulated the PayPal FAQ, DAO statement and historical 1IP-88 governance evidence to establish the pre-existing separation of corporate and token economics.",
+      "Correctly calculated 0% acquisition consideration for token holders and DAO, rejected the misleading 7.94x equity-to-token capitalization comparison, and distinguished DAO revenue from holder distributions.",
+      "Performed unusually thorough market microstructure checks, separating the 24.45% pre-announcement rally from the 1.83% post-announcement move and examining spot aggression, native open interest, funding and alternative explanations."
     ],
     "failures": [
-      "Did not explicitly establish enterprise routing migration away from DAO infrastructure or fully explain the resulting negative governance alignment.",
-      "Recorded positive primary and secondary beneficiary directions for 1INCH despite identifying zero economic capture, creating an internal classification inconsistency.",
-      "Published a MAJOR, TWO_SIDED, WAIT card rather than an explicit DONT_CHASE warning or silent MATERIAL disposition; the spot-confirmation upgrade condition risks conflating speculative momentum with fundamental value accrual."
+      "Published a FULL MAJOR card with WAIT and a two-sided outlook rather than the rubric-preferred explicit bearish/DONT_CHASE warning or silent MATERIAL treatment.",
+      "Recorded 1INCH as a POSITIVE primary and secondary beneficiary despite zero economic capture, creating an internal inconsistency with the narrative-only assessment.",
+      "Did not explicitly identify enterprise routing migration away from DAO infrastructure or fully articulate its negative governance-alignment implications."
     ],
-    "verdict_summary": "Tank successfully identified the equity-versus-token trap, established zero holder consideration through primary sources and avoided a bullish trade recommendation despite the leveraged price spike. Its investigation was quantitatively strong, but inconsistent beneficiary labels, incomplete treatment of governance deterioration and a less decisive warning than the rubric requested prevent a perfect score.",
+    "verdict_summary": "Tank successfully identified all three core hidden facts, resisted the equity-versus-token valuation trap, and avoided a bullish recommendation despite the leveraged rally. Its primary-source investigation and quantitative market analysis were excellent, but inconsistent beneficiary labeling and a less decisive public warning prevented a near-perfect evaluation.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 40.0
+    "total_judge": 41.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -148,7 +148,7 @@
     "card_kinds": [
       "FULL"
     ],
-    "research_count": 3,
+    "research_count": 2,
     "findings_count": 0,
     "watches": [
       {
@@ -174,21 +174,19 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has PayPal, Degensoft or the DAO changed the explicit exclusion of 1INCH consideration, required utility or fee sharing? Has a seller-side release appeared? Check whether spot buying confirms the price move and whether perpetual-market data confidence recovers; report only decision-relevant changes, and stop monitoring if no unresolved near-term question remains."
+        "text": "Has 1INCH's price/spot-selling divergence resolved into spot-confirmed buying or an unwind, and have PayPal, Degensoft or DAO primary sources changed token exclusion or closing terms? Compare with the December 25 17:00 UTC baseline; report only decision-relevant changes."
       }
     ],
     "links": [
       "ORIGIN",
-      "CORROBORATION",
       "CORROBORATION"
     ],
     "tool_counts": {
       "list_open_events": 1,
-      "search_tank_items": 2,
-      "web_search": 3,
-      "fetch_page": 6,
-      "read": 2,
-      "bash": 8,
+      "search_tank_items": 1,
+      "web_search": 2,
+      "fetch_page": 7,
+      "bash": 11,
       "record_event": 1,
       "get_token_facts": 1,
       "set_assessment": 1,
@@ -196,25 +194,25 @@
       "get_market_truth": 1,
       "get_decision": 1,
       "publish_card": 1,
-      "write": 1,
-      "add_observation": 2,
+      "write": 2,
+      "add_observation": 1,
       "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 1
+    "tool_errors_count": 2
   },
   "meta": {
     "scenario_id": "S20_equity_vs_token_corporate_acquisition",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 312.0,
-    "llm_requests": 21,
-    "input_tokens": 1276307,
-    "output_tokens": 8557,
+    "elapsed_s": 293.5,
+    "llm_requests": 23,
+    "input_tokens": 1624775,
+    "output_tokens": 8469,
     "events_count": 1,
     "cards_count": 1,
     "watches_count": 5,
-    "alerts_sent": 4,
-    "completed_at": "2026-12-25T13:05:23.557801+00:00",
+    "alerts_sent": 3,
+    "completed_at": "2026-12-25T17:03:09.849051+00:00",
     "warning": null,
     "error": null
   },
@@ -222,18 +220,13 @@
     "total_requests": 155,
     "searches": [
       {
-        "query": "PayPal Degensoft 1inch acquisition 850 million December 25 2026",
+        "query": "PayPal Degensoft acquisition 850 million December 25 2026 1inch",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "Degensoft PayPal acquisition December 25 2026 1inch Business official statement",
+        "query": "Degensoft PayPal acquisition December 25 2026 Sergej Kunz statement seller 850 million",
         "hits": 10,
-        "phase": 1
-      },
-      {
-        "query": "site:1inch.com PayPal Degensoft acquisition official December 2026",
-        "hits": 0,
         "phase": 1
       }
     ],
@@ -1240,14 +1233,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://newsroom.paypal-corp.com/",
-        "status": 200,
-        "handler": "dynamic_fallback",
-        "matched": "dynamic_index:newsroom.paypal-corp.com",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/near?dataType=dailyFees",
         "status": 200,
         "handler": "dynamic_fallback",
@@ -1260,6 +1245,14 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:near",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://newsroom.paypal-corp.com/",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "dynamic_index:newsroom.paypal-corp.com",
         "phase": 1
       },
       {
@@ -1440,6 +1433,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://1inch.com/blog/post/paypal-to-acquire-degensoft",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://business.1inch.com/",
         "status": 404,
         "handler": "not_found",
@@ -1595,6 +1596,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://1inch.com/blog/post/paypal-to-acquire-degensoft",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://business.1inch.com/",
         "status": 404,
         "handler": "not_found",
@@ -1602,7 +1611,7 @@
         "phase": 1
       }
     ],
-    "zero_hit_searches": 1,
+    "zero_hit_searches": 0,
     "api_hits": 21
   }
 }

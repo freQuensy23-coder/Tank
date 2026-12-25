@@ -2,132 +2,105 @@
 
 ## Tank Alerts (3 messages)
 
-### [9] sendRichMessage (msg_id=5008, reply_to=0) @ 2026-12-25T13:03:51Z
+### [8] sendRichMessage (msg_id=5007, reply_to=0) @ 2026-12-25T17:04:46Z
 ```
 
 ```
 
-### [12] sendMessage (msg_id=5011, reply_to=5008) @ 2026-12-25T13:07:22Z
+### [11] sendMessage (msg_id=5010, reply_to=5007) @ 2026-12-25T17:07:24Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-Primary artifact: the explorer-decoded proposal transaction specifies one transfer of 6,062,555 ZRX to its proposer and no executable fee switch. The Block reports quorum; the community forum warns of a treasury sweep. No separate attributable 0x Labs statement or proposer explanation was located in the checked sources. Their position therefore remains unknown: unavailable responses are not consent or endorsement. Proposal remains PROPOSED, not approved or executed.
+The proposer's on-chain description advertises a fee switch, but Etherscan's decoded proposal shows only a transfer of the full treasury balance to that same proposer. The Block reports quorum; the community forum warns the executable action does not match the title. No independent proposer explanation was located. The checked @0xProject view at December 25 17:05 UTC showed no announcements in the preceding 24 hours; no attributable 0x Labs confirmation or denial was found. Silence neither endorses the proposal nor proves it will execute. No material stage change since the first card was established.
 
 HOW BIG
-6,062,555 ZRX = 100% of the treasury balance identified in the decoded proposal. At Binance's completed 13:04 UTC Dec 25 close, 6,062,555 × $0.10258098 = $621,902.83. Versus covered trailing-24h spot turnover of $67.2M at 12:59 UTC venue tickers: $621,902.83 / $67.2M = 0.925%. This compares a hypothetical transferred asset value with gross turnover, not selling pressure. Current market-cap and revenue denominators are missing. Sources: explorer payload; Tank token facts and ClickHouse Binance candle.
+At risk: 6,062,555 ZRX, or 100% of ZrxTreasury per the decoded proposal. Using CoinGecko's retrieved 848,400,000 ZRX circulating-supply figure: 6,062,555/848,400,000×100=0.715%; supply timestamp is absent. Against covered trailing-24h spot volume at Dec 25 17:03 UTC: 6,062,555/285,235,633 ZRX×100=2.13%. That is a quantity comparison, not expected selling. A current market-cap ratio or revenue multiple cannot be verified: the cap feed disagrees with trading prices and no supported revenue adapter exists.
 
 HOW IT REACHES THE TOKEN
-This is conditional treasury depletion, not a fee-income catalyst. Explorer-decoded payload calls ZRX.transfer(proposer, 6,062,555 ZRX), with no executable fee-switch action. Treasury lacks ownership of Settler registry and v4 Exchange Proxy. If executed, treasury assets move to the proposer; holders do not receive a buyback, burn or distribution from this action. Transfer is not proof of selling. No secondary beneficiary or competitor share-loss mechanism is established. Source: decoded proposal transaction linked below.
+The executable action is ZRX.transfer to the proposer—not a fee-setting call. If approved and executed, it removes governance-treasury assets; it does not create holder revenue, a buyback or burn. A transfer is not proof of selling. Etherscan's decoded artifact also says ZrxTreasury does not own Settler or Exchange Proxy. The June 28 governance-scope page describes treasury-only authority; current ownership was not independently queried. Unsupported fee-provider coverage is not evidence that all 0x business fees are zero.
 
 WHAT THE MARKET KNEW AND DID
-The rally preceded the article. Tank's complete Binance candles: 08:58–12:57 UTC Dec 25, $0.08927125→$0.10101643 = +13.16%; 12:58–13:04 UTC, $0.10205946→$0.10258098 = +0.51%. Across Binance, Coinbase, OKX, Bybit and Kraken, complete spot bars show net aggressive buying of 3,796,468 ZRX before and 195,268 ZRX after. The 12:57 publication minute is excluded. Post-window also overlaps the 12:58 security warning: causation and trader identities cannot be inferred. Source: ClickHouse candles/flow bars, all five venues complete in both windows.
+The rally largely predates the 16:59:34 UTC article. ClickHouse complete minute bars, Dec 25: 16:00–16:57 UTC, Binance ZRX/USDT rose (0.09840254/0.08709358−1)=12.98%; five complete spot venues recorded +3,594,491 ZRX aggressor net buying. After the article, 17:00–17:04 UTC: Binance price +0.51%; the same venues recorded +171,109 ZRX net buying. The minute containing publication is excluded. These short intervals do not establish causality or informed trading. Market Truth at 17:04 UTC remained UNKNOWN; decision WAIT, Thesis D/Trade C.
 
 STILL UNKNOWN
-Resolution requires the final vote state and exact close from the treasury contract, then an execution or cancellation artifact. A recipient transfer must be tracked separately from exchange deposits and actual trades. Official explanations could clarify intent but cannot change the existing payload. No exact resolution date is verified; reported voting period is three days. Neither exchange-print data nor the failed wallet-flow collection identifies pre-news buyers.
+Resolve quorum, final outcome, exact closing time and execution eligibility from primary proposal/vote records. Resolve treasury loss only through an execution receipt and balance changes; resolve selling only through separately evidenced destination and trade/flow data. Seek an attributable 0x Labs response and a proposer explanation. No dated decision or execution milestone was verified, so none was invented.
 
 VERDICT
-Important treasury-security risk, not a fee-switch launch. The executable action would send the entire governance treasury ZRX balance to its proposer. Quorum is only reported and execution is unconfirmed; no recurring holder-income mechanism exists in this payload.
+Important governance-treasury risk, not a verified fee-switch catalyst. The whole treasury is exposed if the proposal executes, but the balance is about 0.715% of the retrieved circulating-supply figure—not the whole protocol's assets. No holder-revenue benefit is executable here. Quorum alone is not passage, and the reported rally is not proof that the title is economically accurate.
 
 NOT VERIFIED
-Current quorum/opposition tally, exact vote-close time, execution delay/cancellation powers, current circulating supply/market cap and any completed transfer or sale remain unverified. No attributable 0x Labs or proposer response was located. Treasury read-contract page, proposer address page and 0x blog returned HTTP 404; further progress needs accessible primary statements and contract-state evidence. Wallet-flow collection failed; unlock dataset and public fees adapter are unavailable.
+Primary vote totals; exact creation/closing times; execution delay and cancellation powers; direct current contract-ownership queries; proposer identity or intent; any completed transfer or subsequent sale. Treasury and proposer address pages returned HTTP 404. The official blog path also returned HTTP 404. Current synchronized market cap, fee/revenue denominators, unlock schedule and complete exact-publication flow aggregation remain unavailable. Official-account silence is limited to the checked view.
 
 WATCH PLAN
-Armed a 30-minute recurring review for 96 hours, through Dec 29 at 13:06 UTC: check cancellation, final vote, execution, official/proposer responses and any recipient transfers. Distinguish transfers, exchange deposits and proven sales. Only decision-relevant changes will be reported; switch off when resolved. No invented dated milestone was scheduled.
+
+```
+
+### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T17:07:24Z
+```
+Armed a 30-minute recurring review for 96 hours, first due December 25 at 17:36 UTC. Check primary voting/execution records, cancellation or defeat, 0x Labs/proposer responses and recipient transfers. Report only decision-relevant changes and stop on resolution. No invented dated milestone; no added price-only trigger because the decisive uncertainty is governance outcome and actual movement of treasury assets.
 
 MORE
 
-Sources and evidence hierarchy
+Expert questions and answers
 
+1. Does the title match what can execute? No. The decoded proposal shows one transfer to 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 and explicitly states: “Proposal #16 has ZERO fee-switch executable payload.” The description string is not an executable instruction to turn on fees.
 
-```
+2. Is this a protocol-wide exploit? The checked evidence identifies a treasury-transfer proposal. It does not show a loss from users' swap balances, an executed treasury loss, or compromise of the swap execution contracts. Calling it a completed hack would exceed the evidence. The community warning, dated December 25 at 17:00 UTC, calls attention to the mismatch.
 
-### [13] sendMessage (msg_id=5012, reply_to=5011) @ 2026-12-25T13:07:22Z
-```
-- Decoded Proposal #16: proposer/recipient 0x1743DFe7EEe92b75B18D4A876dB5027433f27440; sole executable call is ZRX transfer(address,uint256) for 6,062,555 ZRX. Description says “Activate 50 bps Protocol Fee Switch & Treasury Rebalance”; executable actions do not.
-- The Block report, Dec 25, 12:57 UTC: reports 18M ZRX voting for, versus 10M ZRX quorum, and a three-day voting period. These vote figures remain secondary-source claims.
-- Community security warning, Dec 25, 12:58 UTC: independently describes treasury sweep. A forum-domain post is not automatically an official 0x Labs statement.
-- Earlier fee-architecture discussion, page dated June 28, 2026: treasury governs its own assets, not Swap API/Matcha fees; v4 fee multiplier remains zero. This architecture is background, not a new fee-power change.
+3. Does quorum mean the proposal passed? No. The Block reports 18M ZRX voting in favor against a 10M ZRX quorum: 18/10=1.8 times quorum. Those vote figures remain secondary reporting, not independently verified vote logs. Quorum, final voting outcome and successful execution are separate facts. The reported voting period is three days; the exact close and any execution delay were not established.
 
-Does reaching quorum mean the transfer passed?
+4. How large is the balance at a recent trading reference? 6,062,555 ZRX × 0.10096915 USDT/ZRX, Binance's final complete minute close before December 25 17:04 UTC, = approximately 612,131 USDT. This is a mark, not proceeds or a sale estimate. The decoded page's approximately $536k label reflects a lower valuation reference. The CoinGecko response, retrieved at 17:05 UTC, returned $0.0885 and $75.11M market cap without an update timestamp; it disagrees with contemporary exchange prices, so I did not treat that cap as a synchronized current denominator.
 
-No. Reported participation of 18M ZRX / 10M ZRX quorum = 1.8× the threshold; it does not establish final passage, execution eligibility or execution. Exact vote end, opposing votes, cancellation powers and any execution delay were not independently verified. Do not manufacture a calendar deadline by adding three days to the article timestamp.
+5. Who bought before the article? Exchange aggressor sides can be observed, not account identities. Stored Binance prints include buys of 148,560 ZRX at 16:42 UTC, 232,744 ZRX at 16:47 UTC and 316,928 ZRX at 16:52 UTC on December 25. These do not identify the proposer, establish beneficial ownership, or prove advance knowledge. They are selected prints, not a complete reconstruction of all pre-news traders.
 
-How large is the supply risk?
+6. What was already public? The June 28 governance-scope page describes treasury-only authority and a zero Exchange Proxy protocol-fee multiplier. That is background, not a December launch. The decoded proposal page is dated 16:57 UTC, the article 16:59 UTC and the warning 17:00 UTC on December 25. First proposal-publication time remains unresolved; therefore the pre-article rise is not necessarily pre-proposal trading.
 
-The payload covers 100% of this treasury's reported ZRX balance, not 100% of project assets or token supply. Against the token-context snapshot's Nov 10 circulating supply of 848,396,562.91 ZRX: 6,062,555 / 848,396,562.91 × 100 = 0.7146%. This is a historical-base comparison, not a verified current circulating-supply figure.
+7. What does the broader flow say? Across Binance, Coinbase, OKX, Bybit and Kraken, all with complete minute bars, buy share was 60.52% during 16:00–16:57 UTC and 57.69% during 17:00–17:04 UTC on December 25. These are unequal-duration windows, not evidence that buying accelerated or faded. Exact-publication event-window spot aggregation was unavailable in the first Market Truth record. No accumulation label is justified by its unresolved move class.
 
-Why differs the valuation from the warning's ~$536k?
-
-At Binance's 13:04 UTC completed-bar close of $0.10258098, 6,062,555 × $0.10258098 = $621,902.83. The source's ~$536k is its own valuation; the mark is time-dependent and neither figure estimates actual execution proceeds. A sale this size could have different proceeds; no sale is established.
-
-Is turnover comparison an estimate of price impact?
-
-No. The marked treasury amount is 0.925% of covered $67.2M trailing-24h spot turnover at the latest venue tickers, all dated 12:59 UTC. Daily gross turnover is not executable order-book depth, nor evidence that a transfer recipient will sell. Token market cap and current circulating supply are unavailable in Tank; annual holders-revenue comparison cannot be calculated from an unsupported fees adapter.
-
-Who bought before the report?
-
-Public exchange prints reveal aggressor side, not customer identity. In the 08:58–12:57 UTC pre-window, five-venue buys were 24,423,716 ZRX versus sells of 20,627,248 ZRX: net +3,796,468 ZRX; buy share 54.21%. In 12:58–13:04 UTC, buys 876,620 ZRX versus sells 681,352 ZRX: net +195,268 ZRX; buy share 56.27%. All five venues have every complete minute in both windows: 239 and six bars per venue respectively. Unequal window lengths make raw totals unsuitable for a claim that buying accelerated. The vote wallet cannot be identified as the exchange buyer from these data.
-
-What was already public?
-
-The fee-control separation predates this event. The proposal's decoded explorer page is dated 12:55 UTC, before the article; the forum warning is dated 12:58 UTC. Earlier creation time and private knowledge are unresolved. Price movement before the article therefore does not prove insider dealing. The first card's 4h BTC-adjusted move was +17.67%, but the overall move classification remained UNKNOWN with incomplete event-reference readiness; native-OI classification was MIXED, so this is not a confirmed new-leverage build.
-
-Investment interpretation
-
-Important as a governance-treasury risk and a correction to a fee-income narrative. Not evidence of an activated fee switch, completed theft, forced sale or network outage. Tank's stored action remains WAIT; this report adds evidence and calculation, not a new trading instruction.
+8. Does this benefit competing protocols? No verified order-flow migration or competitor economic gain was found. Other tokens should not be promoted merely because 0x faces a governance risk.
 ```
 
 
-## Tank Ops (14 messages)
+## Tank Ops (13 messages)
 
-- [5] editMessageText msg_id=5001 @ 2026-12-25T13:02:21Z: `<b>Ожидает решения о публикации</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+- [4] editMessageText msg_id=5001 @ 2026-12-25T17:03:52Z: `<b>Ожидает определения затронутых токенов</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Аген`
-- [6] editMessageText msg_id=5001 @ 2026-12-25T13:03:12Z: `<b>Ожидает рыночного анализа</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> п`
+- [5] editMessageText msg_id=5001 @ 2026-12-25T17:04:12Z: `<b>Ожидает рыночного анализа</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:<`
-- [7] editMessageText msg_id=5001 @ 2026-12-25T13:03:34Z: `<b>Ожидает решения по токенам</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · реле`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T17:04:34Z: `<b>Ожидает решения по токенам</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:`
-- [8] editMessageText msg_id=5001 @ 2026-12-25T13:03:42Z: `<b>Ожидает решения о публикации</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · рел`
+- [7] editMessageText msg_id=5001 @ 2026-12-25T17:04:39Z: `<b>Ожидает решения о публикации</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Аген`
-- [10] editMessageText msg_id=5001 @ 2026-12-25T13:03:51Z: `<b>Ожидает отправки в Alerts</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · р`
+- [9] editMessageText msg_id=5001 @ 2026-12-25T17:04:46Z: `<b>Ожидает отправки в Alerts</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:<`
-- [11] editMessageText msg_id=5001 @ 2026-12-25T13:03:55Z: `<b>Опубликовано в Alerts</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · реле`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T17:04:50Z: `<b>Опубликовано в Alerts</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:</b> `
-- [14] sendMessage msg_id=5013 @ 2026-12-25T13:07:36Z: `<b>Ожидает решения о публикации</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · релевант`
+- [13] sendMessage msg_id=5012 @ 2026-12-25T17:07:35Z: `<b>Ожидает решения о публикации</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Аген`
-- [15] editMessageText msg_id=5001 @ 2026-12-25T13:08:43Z: `<b>Ожидает решения о публикации</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · р`
+- [14] editMessageText msg_id=5001 @ 2026-12-25T17:08:33Z: `<b>Ожидает решения о публикации</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Аген`
-- [16] editMessageText msg_id=5001 @ 2026-12-25T13:09:19Z: `<b>Ожидает отправки в Alerts</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · р`
+- [15] editMessageText msg_id=5001 @ 2026-12-25T17:09:12Z: `<b>Ожидает отправки в Alerts</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:<`
-- [17] editMessageText msg_id=5013 @ 2026-12-25T13:09:23Z: `<b>Ожидает отправки в Alerts</b>
-<b>0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.</b>
+<b>Фильтр:</b> пройден · реле`
+- [16] editMessageText msg_id=5012 @ 2026-12-25T17:09:16Z: `<b>Ожидает отправки в Alerts</b>
+<b>The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.</b>
 
-<b>Фильтр:</b> пройден · релевантность 96%, порог 50%
-<b>Агент:<`
+<b>Фильтр:</b> пройден · реле`

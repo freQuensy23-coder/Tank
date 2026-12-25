@@ -1,6 +1,6 @@
 [
   {
-    "event_id": "EVT-01MANHV6PYGTJEAC0HMZXMNB37",
+    "event_id": "EVT-01MAQ1SAN738H2YPMSC2TQFVMC",
     "version": 1,
     "kind": "FULL",
     "class": "MAJOR",
@@ -8,12 +8,12 @@
       "hyperliquid:HYPE"
     ],
     "body": {
-      "text": "MAJOR — Hyperliquid launches HIP-7 equity-index and FX perpetuals with protocol fees funding HYPE buybacks.\nWHAT: Hyperliquid's HIP-7 markets are live, allowing round-the-clock trading of contracts tracking US equity indices and G10 currencies without expiry. Traders can post USDC or HYPE as collateral. HYPE is Hyperliquid's token; HIP-7 protocol trading fees are routed to automated purchases of it.\nScores D8 · M n/a (Incremental HIP-7 volume, effective fees and buybacks are not yet reported; total-protocol revenue is not the incremental numerator.) · P6 · X3 · F4 · S n/a (Tank and public search found this launch but do not establish the history of earlier HIP-7 proposals or market expectations.) · I8\nStage: LIVE · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 02:49Z · known 02:52Z (collection)\n\nVERIFIED: Hyperliquid has launched equity-index and G10 FX perpetual markets on mainnet [X]; HIP-7 supports USDC and HYPE collateral for HIP-7 markets [X]; Hyperliquid allocates all HIP-7 protocol trading fees for programmatic HYPE buybacks [X]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The live product expands beyond crypto underlying assets and explicitly links its protocol trading fees to HYPE purchases; incremental fees and buyback amounts remain unknown.\n• Economic effect: Market Truth flags a pre-announcement run-up and a derivatives-led move; spot selling persists across five covered venues. Passive spot support remains an unconfirmed alternative.\n• Token capture: Hyperliquid (HYPE) DIRECT — HIP-7 expands Hyperliquid trading; protocol fees finance HYPE purchases and HYPE is supported collateral. — Unlock data is unavailable because the provider returned HTTP 404; potential supply within 14 days of December 25, 2026 cannot be assessed.\n\nWHO: primary Hyperliquid (HYPE) · secondary none — Only Hyperliquid has evidenced product, settlement and token-mechanism exposure; no external token beneficiary or share-loss claim is supported.\n• Issuer / product: No third-party asset issuer is named; derivatives do not represent ownership of shares.\n• Exchanges / DEX: Hyperliquid is the primary venue; no secondary venue is named.\n• Settlement L1 / L2: Hyperliquid is the primary network; no secondary settlement network is named.\n• Liquidity / execution: No external liquidity provider or execution token is identified.\n• Lending / collateral: Native HYPE collateral is established, but no external lending protocol is named.\n• Oracles / data: No oracle supplier or data-token economics are named.\n• Interoperability: No bridge or interoperability service is named.\n• Custody / compliance: No custodian, clearing provider or regulatory authorization is identified.\n\n── Hyperliquid (HYPE) (PRIMARY) ──\n\nMARKET TRUTH: PERP LED CHASE\n• W4H synchronized native OI +34.75%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\n• W4H BTC-adjusted price move +29.67%; normal range -4.27% to +4.57%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\n• 4h: open interest by venue: binance MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); okx MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); bybit MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); hyperliquid MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: none; net selling: binance 42.1%, coinbase 22.0%, okx 15.9%, bybit 12.0%, kraken 8.1% (share of spot volume)\nUnresolved: ABSORPTION_CANDIDATE\n\nOUTLOOK: TWO_SIDED · LOW · best 4h\n• Base: Chase risk persists while spot does not confirm.\n• Upside: Move gains support if spot turns BUY and funding normalizes.\n• Failure: Move unwinds if price loses the event anchor.\n\nMarket context: NEUTRAL — BTC 24h +1.78% vs normal -5.86% to +6.21%\nWHAT TO DO: DON'T CHASE — Thesis A · Trade D\nWHAT CHANGES THE ACTION:\n↑ Majority-volume spot BUY while funding is not above normal.\n↓ n/a (condition unavailable)\n\nCONFIDENCE: MEDIUM — main unknown: Some inputs are outside their observation cadence",
+      "text": "MAJOR — Hyperliquid launches equity-index and FX perpetuals with protocol fees funding HYPE buybacks.\nWHAT: Hyperliquid says HIP-7 is available on mainnet, letting users trade perpetual derivatives tracking US equity indices and G10 currencies around the clock. Traders can post USDC or HYPE as collateral; protocol trading fees fund programmatic purchases of Hyperliquid's HYPE token. Incremental fees and purchases have not yet been measured.\nScores D8 · M n/a (No HIP-7 realized fee series, incremental buyback amount or usable current market-cap denominator is established.) · P6 · X4 · F4 · S n/a (Initial searches found the launch announcement but do not establish the history of earlier HIP-7 plans or market expectations.) · I8\nStage: LIVE · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 16:47Z · known 16:50Z (collection)\n\nVERIFIED: Hyperliquid has launched equity-index and G10 FX perpetuals on mainnet [X]; HIP-7 markets accept USDC and HYPE collateral [X]; HIP-7 markets route all protocol trading fees to Assistance Fund programmatic HYPE buybacks [X]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The official launch expands the exchange beyond crypto exposure; HYPE gains collateral utility in these markets and a stated fee-funded purchase channel.\n• Economic effect: All HIP-7 protocol trading fees route to buybacks, but incremental dollar demand is unknown. Existing protocol holders' revenue was $3.32M in the latest reported 24h to December 25, 2026.\n• Token capture: Hyperliquid (HYPE) DIRECT — HIP-7 protocol fees fund HYPE purchases; HYPE is also accepted collateral. — The market signal is chase risk, not confirmed spot accumulation; passive buying remains unconfirmed. Near-term unlock data is unavailable because the supply provider returned HTTP 404.\n\nWHO: primary Hyperliquid (HYPE) · secondary none — No secondary protocol is named with verified integration and token-capture evidence; no explicit causal loss thesis is established.\n• Issuer / product: No separate issuer beneficiary or issuer-token mechanism established.\n• Exchanges / DEX: Hyperliquid is the primary venue; no secondary venue integration disclosed.\n• Settlement L1 / L2: Hyperliquid mainnet is the stated host; no independent secondary settlement beneficiary.\n• Liquidity / execution: No external execution or liquidity provider named.\n• Lending / collateral: Native HYPE collateral is a primary-token use, not evidence for a lending protocol.\n• Oracles / data: No oracle vendor or associated token economics disclosed.\n• Interoperability: No bridge or interoperability provider identified.\n• Custody / compliance: No custodian or compliance partner disclosed.\n\n── Hyperliquid (HYPE) (PRIMARY) ──\n\nMARKET TRUTH: PERP LED CHASE\n• W4H synchronized native OI +34.74%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\n• W4H BTC-adjusted price move +25.91%; normal range -5.73% to +6.36%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\n• 4h: open interest by venue: binance MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); okx MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); bybit MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); hyperliquid MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: none; net selling: binance 41.9%, coinbase 22.1%, okx 16.0%, bybit 12.0%, kraken 7.9% (share of spot volume)\nUnresolved: ABSORPTION_CANDIDATE\n\nOUTLOOK: TWO_SIDED · LOW · best 4h\n• Base: Chase risk persists while spot does not confirm.\n• Upside: Move gains support if spot turns BUY and funding normalizes.\n• Failure: Move unwinds if price loses the event anchor.\n\nMarket context: NEUTRAL — BTC 24h +4.15% vs normal -8.68% to +9.58%\nWHAT TO DO: DON'T CHASE — Thesis A · Trade D\nWHAT CHANGES THE ACTION:\n↑ Majority-volume spot BUY while funding is not above normal.\n↓ n/a (condition unavailable)\n\nCONFIDENCE: MEDIUM — main unknown: Some inputs are outside their observation cadence",
       "rich_message": {
         "blocks": [
           {
             "text": {
-              "text": "MAJOR — Hyperliquid launches HIP-7 equity-index and FX perpetuals with protocol fees funding HYPE buybacks.",
+              "text": "MAJOR — Hyperliquid launches equity-index and FX perpetuals with protocol fees funding HYPE buybacks.",
               "type": "bold"
             },
             "type": "paragraph"
@@ -24,7 +24,7 @@
                 "text": "WHAT:",
                 "type": "bold"
               },
-              " Hyperliquid's HIP-7 markets are live, allowing round-the-clock trading of contracts tracking US equity indices and G10 currencies without expiry. Traders can post USDC or HYPE as collateral. HYPE is Hyperliquid's token; HIP-7 protocol trading fees are routed to automated purchases of it."
+              " Hyperliquid says HIP-7 is available on mainnet, letting users trade perpetual derivatives tracking US equity indices and G10 currencies around the clock. Traders can post USDC or HYPE as collateral; protocol trading fees fund programmatic purchases of Hyperliquid's HYPE token. Incremental fees and purchases have not yet been measured."
             ],
             "type": "paragraph"
           },
@@ -63,7 +63,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Trading fees explicitly fund programmatic HYPE purchases; HYPE also becomes supported collateral.",
+                  "text": "Protocol trading fees buy HYPE and the token is accepted as collateral; actual incremental dollar demand remains unknown.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -80,7 +80,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Incremental HIP-7 volume, effective fees and buybacks are not yet reported; total-protocol revenue is not the incremental numerator.",
+                  "text": "No HIP-7 realized fee series, incremental buyback amount or usable current market-cap denominator is established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -97,7 +97,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Mainnet product and ongoing fee routing are durable architecture, not a time-limited incentive.",
+                  "text": "Mainnet product expansion is durable infrastructure, not an irreversible legal or supply commitment.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -109,12 +109,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "3",
+                  "text": "4",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "New underlying asset classes and continuous access, but no named institutional distributor or newly permitted investor class.",
+                  "text": "Permissionless equity-index and FX trading expands product access, but no institutional distribution agreement or previously barred investor class is established.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -131,7 +131,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Automatic fee-funded purchases are specified, but no fixed purchase amount or minimum flow is established.",
+                  "text": "Programmatic purchases are linked to fees, but their materiality relative to daily volume is unknown.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -148,7 +148,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Tank and public search found this launch but do not establish the history of earlier HIP-7 proposals or market expectations.",
+                  "text": "Initial searches found the launch announcement but do not establish the history of earlier HIP-7 plans or market expectations.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -165,7 +165,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Official source explicitly states mainnet markets are live.",
+                  "text": "Official account explicitly states mainnet availability.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -180,7 +180,7 @@
             "type": "paragraph"
           },
           {
-            "text": "Fresh: FRESH · public 02:49Z · known 02:52Z (collection)",
+            "text": "Fresh: FRESH · public 16:47Z · known 16:50Z (collection)",
             "type": "paragraph"
           },
           {
@@ -189,7 +189,7 @@
                 "text": "VERIFIED:",
                 "type": "bold"
               },
-              " Hyperliquid has launched equity-index and G10 FX perpetual markets on mainnet [X]; HIP-7 supports USDC and HYPE collateral for HIP-7 markets [X]; Hyperliquid allocates all HIP-7 protocol trading fees for programmatic HYPE buybacks [X]"
+              " Hyperliquid has launched equity-index and G10 FX perpetuals on mainnet [X]; HIP-7 markets accept USDC and HYPE collateral [X]; HIP-7 markets route all protocol trading fees to Assistance Fund programmatic HYPE buybacks [X]"
             ],
             "type": "paragraph"
           },
@@ -211,15 +211,15 @@
             "type": "paragraph"
           },
           {
-            "text": "• What changed: The live product expands beyond crypto underlying assets and explicitly links its protocol trading fees to HYPE purchases; incremental fees and buyback amounts remain unknown.",
+            "text": "• What changed: The official launch expands the exchange beyond crypto exposure; HYPE gains collateral utility in these markets and a stated fee-funded purchase channel.",
             "type": "paragraph"
           },
           {
-            "text": "• Economic effect: Market Truth flags a pre-announcement run-up and a derivatives-led move; spot selling persists across five covered venues. Passive spot support remains an unconfirmed alternative.",
+            "text": "• Economic effect: All HIP-7 protocol trading fees route to buybacks, but incremental dollar demand is unknown. Existing protocol holders' revenue was $3.32M in the latest reported 24h to December 25, 2026.",
             "type": "paragraph"
           },
           {
-            "text": "• Token capture: Hyperliquid (HYPE) DIRECT — HIP-7 expands Hyperliquid trading; protocol fees finance HYPE purchases and HYPE is supported collateral. — Unlock data is unavailable because the provider returned HTTP 404; potential supply within 14 days of December 25, 2026 cannot be assessed.",
+            "text": "• Token capture: Hyperliquid (HYPE) DIRECT — HIP-7 protocol fees fund HYPE purchases; HYPE is also accepted collateral. — The market signal is chase risk, not confirmed spot accumulation; passive buying remains unconfirmed. Near-term unlock data is unavailable because the supply provider returned HTTP 404.",
             "type": "paragraph"
           },
           {
@@ -228,40 +228,40 @@
                 "text": "WHO:",
                 "type": "bold"
               },
-              " primary Hyperliquid (HYPE) · secondary none — Only Hyperliquid has evidenced product, settlement and token-mechanism exposure; no external token beneficiary or share-loss claim is supported."
+              " primary Hyperliquid (HYPE) · secondary none — No secondary protocol is named with verified integration and token-capture evidence; no explicit causal loss thesis is established."
             ],
             "type": "paragraph"
           },
           {
-            "text": "• Issuer / product: No third-party asset issuer is named; derivatives do not represent ownership of shares.",
+            "text": "• Issuer / product: No separate issuer beneficiary or issuer-token mechanism established.",
             "type": "paragraph"
           },
           {
-            "text": "• Exchanges / DEX: Hyperliquid is the primary venue; no secondary venue is named.",
+            "text": "• Exchanges / DEX: Hyperliquid is the primary venue; no secondary venue integration disclosed.",
             "type": "paragraph"
           },
           {
-            "text": "• Settlement L1 / L2: Hyperliquid is the primary network; no secondary settlement network is named.",
+            "text": "• Settlement L1 / L2: Hyperliquid mainnet is the stated host; no independent secondary settlement beneficiary.",
             "type": "paragraph"
           },
           {
-            "text": "• Liquidity / execution: No external liquidity provider or execution token is identified.",
+            "text": "• Liquidity / execution: No external execution or liquidity provider named.",
             "type": "paragraph"
           },
           {
-            "text": "• Lending / collateral: Native HYPE collateral is established, but no external lending protocol is named.",
+            "text": "• Lending / collateral: Native HYPE collateral is a primary-token use, not evidence for a lending protocol.",
             "type": "paragraph"
           },
           {
-            "text": "• Oracles / data: No oracle supplier or data-token economics are named.",
+            "text": "• Oracles / data: No oracle vendor or associated token economics disclosed.",
             "type": "paragraph"
           },
           {
-            "text": "• Interoperability: No bridge or interoperability service is named.",
+            "text": "• Interoperability: No bridge or interoperability provider identified.",
             "type": "paragraph"
           },
           {
-            "text": "• Custody / compliance: No custodian, clearing provider or regulatory authorization is identified.",
+            "text": "• Custody / compliance: No custodian or compliance partner disclosed.",
             "type": "paragraph"
           },
           {
@@ -282,19 +282,19 @@
             "type": "paragraph"
           },
           {
-            "text": "• W4H synchronized native OI +34.75%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]",
+            "text": "• W4H synchronized native OI +34.74%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]",
             "type": "paragraph"
           },
           {
-            "text": "• W4H BTC-adjusted price move +29.67%; normal range -4.27% to +4.57%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]",
+            "text": "• W4H BTC-adjusted price move +25.91%; normal range -5.73% to +6.36%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]",
             "type": "paragraph"
           },
           {
-            "text": "• 4h: open interest by venue: binance MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); okx MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); bybit MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present); hyperliquid MIXED +34.75% in HYPE (position share 46.5% of the OI value change; price-markup component present)",
+            "text": "• 4h: open interest by venue: binance MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); okx MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); bybit MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present); hyperliquid MIXED +34.74% in HYPE (position share 49.9% of the OI value change; price-markup component present)",
             "type": "paragraph"
           },
           {
-            "text": "• 4h: spot venues net buying: none; net selling: binance 42.1%, coinbase 22.0%, okx 15.9%, bybit 12.0%, kraken 8.1% (share of spot volume)",
+            "text": "• 4h: spot venues net buying: none; net selling: binance 41.9%, coinbase 22.1%, okx 16.0%, bybit 12.0%, kraken 7.9% (share of spot volume)",
             "type": "paragraph"
           },
           {
@@ -324,7 +324,7 @@
             "type": "paragraph"
           },
           {
-            "text": "Market context: NEUTRAL — BTC 24h +1.78% vs normal -5.86% to +6.21%",
+            "text": "Market context: NEUTRAL — BTC 24h +4.15% vs normal -8.68% to +9.58%",
             "type": "paragraph"
           },
           {
@@ -369,7 +369,7 @@
       }
     },
     "analysis_ids": [
-      "MTA-01MANHXQ13VPH01VPD90FHVAPH"
+      "MTA-01MAQ1VGKP1BK5NQTVPFVY6KFZ"
     ],
     "evidence": {
       "gate": {
@@ -388,44 +388,44 @@
             "entity_id": "hyperliquid"
           }
         ],
-        "event_id": "EVT-01MANHV6PYGTJEAC0HMZXMNB37",
+        "event_id": "EVT-01MAQ1SAN738H2YPMSC2TQFVMC",
         "certainty": "HIGH",
         "freshness": "FRESH",
         "lifecycle": "OPEN",
-        "public_at": "2026-12-25T02:49:31Z",
-        "statement": "Hyperliquid launches HIP-7 equity-index and FX perpetuals with USDC/HYPE collateral and all protocol trading fees allocated to HYPE buybacks.",
+        "public_at": "2026-12-25T16:47:20Z",
+        "statement": "Hyperliquid launches HIP-7 equity-index and FX perpetuals with USDC/HYPE collateral and protocol fees routed to HYPE buybacks.",
         "event_time": {
-          "value": "2026-12-25T02:49:31Z",
-          "precision": "EXACT"
+          "value": null,
+          "precision": null
         },
         "theme_tags": [],
         "event_state": "LIVE",
         "decision_ids": [
-          "DEC-01MANHXTJKH1Q7NNJEB1NRY6VN"
+          "DEC-01MAQ1VNMR6P29KTQ9MDBM7ZQG"
         ],
-        "known_to_us_at": "2026-12-25T02:52:33.165022Z",
+        "known_to_us_at": "2026-12-25T16:50:22.022042Z",
         "next_milestone": null,
         "public_at_prec": "EXACT",
         "state_verified": true,
-        "public_at_basis": "Official post exact published_at; foundation launch page dates launch 02:49 UTC. Tank and public-history checks found no earlier launch.\nchecked sources: Tank open events: no matching event in three-day window.\nchecked sources: Tank 90-day HIP-7 history: incoming announcement only.\nchecked sources: Public web search: launch post and foundation announcement found; no earlier launch found.\nchecked sources: Read foundation launch page dated December 25, 2026 02:49 UTC.\ntiming confidence: HIGH",
-        "certainty_reason": "Hyperliquid's monitored official account announces its own launch and fee allocation; the foundation launch page independently states live mainnet availability.",
+        "public_at_basis": "Official post exact publication timestamp; dated launch page corroborates the same minute. Initial Tank and public-history checks found no earlier specific launch.\nchecked sources: Tank open events: no matching event in three-day window.\nchecked sources: Tank 90-day HIP-7 search: only incoming announcement found.\nchecked sources: Public web search found same-day official launch page; fetched page dates launch December 25, 2026 16:47 UTC. No earlier specific launch found.\ntiming confidence: HIGH",
+        "certainty_reason": "Hyperliquid's registered official account explicitly announces mainnet availability and the fee-to-buyback mechanism.",
         "public_precision": "EXACT",
         "tokens_mentioned": [
           "hyperliquid:HYPE"
         ],
         "known_to_us_at_prec": "COLLECTION_ONLY",
         "certainty_evidence_claims": [
-          "OBS-01MANHV6PY6VS734G08AZY59MS.1",
-          "OBS-01MANHV6PY6VS734G08AZY59MS.2",
-          "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+          "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1",
+          "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.2",
+          "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
         ]
       },
       "facts": [
         {
           "type": "STATE",
           "quote": "HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs, collateralized natively in USDC and HYPE.",
-          "object": "equity-index and G10 FX perpetual markets on mainnet",
-          "fact_id": "OBS-01MANHV6PY6VS734G08AZY59MS.1",
+          "object": "equity-index and G10 FX perpetuals on mainnet",
+          "fact_id": "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1",
           "subject": "Hyperliquid",
           "evidence": [
             {
@@ -446,9 +446,9 @@
         {
           "type": "MECHANISM",
           "quote": "collateralized natively in USDC and HYPE.",
-          "object": "USDC and HYPE collateral for HIP-7 markets",
-          "fact_id": "OBS-01MANHV6PY6VS734G08AZY59MS.2",
-          "subject": "HIP-7",
+          "object": "USDC and HYPE collateral",
+          "fact_id": "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.2",
+          "subject": "HIP-7 markets",
           "evidence": [
             {
               "quote": "collateralized natively in USDC and HYPE.",
@@ -456,7 +456,7 @@
             }
           ],
           "verified": true,
-          "predicate": "supports",
+          "predicate": "accept",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -468,9 +468,9 @@
         {
           "type": "MECHANISM",
           "quote": "100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
-          "object": "all HIP-7 protocol trading fees for programmatic HYPE buybacks",
-          "fact_id": "OBS-01MANHV6PY6VS734G08AZY59MS.3",
-          "subject": "Hyperliquid",
+          "object": "Assistance Fund programmatic HYPE buybacks",
+          "fact_id": "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3",
+          "subject": "HIP-7 markets",
           "evidence": [
             {
               "quote": "100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
@@ -478,7 +478,7 @@
             }
           ],
           "verified": true,
-          "predicate": "allocates",
+          "predicate": "route all protocol trading fees to",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -494,18 +494,18 @@
           "layer": "VENUE_DEX",
           "capture": "DIRECT",
           "current": true,
-          "edge_id": "EDG-01MANHX0VSQ2DBRWQME0DZFZRK",
+          "edge_id": "EDG-01MAQ1TTT6AFEM17X4ZTT93XWE",
           "credible": true,
           "evidence": [
-            "OBS-01MANHV6PY6VS734G08AZY59MS.1",
-            "OBS-01MANHV6PY6VS734G08AZY59MS.2",
-            "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+            "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1",
+            "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.2",
+            "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
           ],
           "token_id": "hyperliquid:HYPE",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "hyperliquid",
-          "causal_chain": "HIP-7 expands Hyperliquid trading; protocol fees finance HYPE purchases and HYPE is supported collateral.",
+          "causal_chain": "HIP-7 protocol fees fund HYPE purchases; HYPE is also accepted collateral.",
           "capture_class": "DIRECT",
           "capture_score": 7,
           "directionality": "NONE",
@@ -513,23 +513,23 @@
           "exposure_score": 8,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+            "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MANHV6PY6VS734G08AZY59MS.1"
+            "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1"
           ],
           "negative_mechanism_evidence": []
         }
       ],
       "inputs": {
         "why": [
-          "The live product expands beyond crypto underlying assets and explicitly links its protocol trading fees to HYPE purchases; incremental fees and buyback amounts remain unknown.",
-          "Market Truth flags a pre-announcement run-up and a derivatives-led move; spot selling persists across five covered venues. Passive spot support remains an unconfirmed alternative.",
-          "Unlock data is unavailable because the provider returned HTTP 404; potential supply within 14 days of December 25, 2026 cannot be assessed."
+          "The official launch expands the exchange beyond crypto exposure; HYPE gains collateral utility in these markets and a stated fee-funded purchase channel.",
+          "All HIP-7 protocol trading fees route to buybacks, but incremental dollar demand is unknown. Existing protocol holders' revenue was $3.32M in the latest reported 24h to December 25, 2026.",
+          "The market signal is chase risk, not confirmed spot accumulation; passive buying remains unconfirmed. Near-term unlock data is unavailable because the supply provider returned HTTP 404."
         ],
-        "what": "Hyperliquid's HIP-7 markets are live, allowing round-the-clock trading of contracts tracking US equity indices and G10 currencies without expiry. Traders can post USDC or HYPE as collateral. HYPE is Hyperliquid's token; HIP-7 protocol trading fees are routed to automated purchases of it.",
-        "verdict": "Hyperliquid launches HIP-7 equity-index and FX perpetuals with protocol fees funding HYPE buybacks.",
+        "what": "Hyperliquid says HIP-7 is available on mainnet, letting users trade perpetual derivatives tracking US equity indices and G10 currencies around the clock. Traders can post USDC or HYPE as collateral; protocol trading fees fund programmatic purchases of Hyperliquid's HYPE token. Incremental fees and purchases have not yet been measured.",
+        "verdict": "Hyperliquid launches equity-index and FX perpetuals with protocol fees funding HYPE buybacks.",
         "unconfirmed": null
       },
       "labels": {
@@ -566,9 +566,9 @@
           "action": "DONT_CHASE",
           "decision": {
             "action": "DONT_CHASE",
-            "cutoff": "2026-12-25T02:53:00Z",
-            "dec_id": "DEC-01MANHXTJKH1Q7NNJEB1NRY6VN",
-            "mta_id": "MTA-01MANHXQ13VPH01VPD90FHVAPH",
+            "cutoff": "2026-12-25T16:51:00Z",
+            "dec_id": "DEC-01MAQ1VNMR6P29KTQ9MDBM7ZQG",
+            "mta_id": "MTA-01MAQ1VGKP1BK5NQTVPFVY6KFZ",
             "outlook": {
               "caps": {
                 "data": "MEDIUM",
@@ -585,7 +585,7 @@
               },
               "conditions": {
                 "upgrade": [
-                  "CND-01MANHXTJKDQWS660GN4B1TXXS"
+                  "CND-01MAQ1VNMR5TE9HVJA5XB92TT4"
                 ],
                 "downgrade": []
               },
@@ -600,7 +600,7 @@
                 "input": "data"
               }
             },
-            "event_id": "EVT-01MANHV6PYGTJEAC0HMZXMNB37",
+            "event_id": "EVT-01MAQ1SAN738H2YPMSC2TQFVMC",
             "tactical": false,
             "token_id": "hyperliquid:HYPE",
             "conditions": [
@@ -641,11 +641,11 @@
                 },
                 "role": "UPGRADE",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXTJKDQWS660GN4B1TXXS",
-                "event_id": "EVT-01MANHV6PYGTJEAC0HMZXMNB37",
+                "cond_id": "CND-01MAQ1VNMR5TE9HVJA5XB92TT4",
+                "event_id": "EVT-01MAQ1SAN738H2YPMSC2TQFVMC",
                 "token_id": "hyperliquid:HYPE",
-                "created_at": "2026-12-25T02:54:19.724172Z",
-                "expires_at": "2027-01-01T02:54:19.724172Z",
+                "created_at": "2026-12-25T16:52:00.786232Z",
+                "expires_at": "2027-01-01T16:52:00.786232Z",
                 "human_text": "Spot BUY with most volume buying while funding is not above normal."
               },
               {
@@ -661,11 +661,11 @@
                 },
                 "role": "INVALIDATION",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHXTJNSA5QV64MNA83C28Y",
-                "event_id": "EVT-01MANHV6PYGTJEAC0HMZXMNB37",
+                "cond_id": "CND-01MAQ1VNMSAZ6F6N37DXD1RNJD",
+                "event_id": "EVT-01MAQ1SAN738H2YPMSC2TQFVMC",
                 "token_id": "hyperliquid:HYPE",
-                "created_at": "2026-12-25T02:54:19.724172Z",
-                "expires_at": "2027-01-01T02:54:19.724172Z",
+                "created_at": "2026-12-25T16:52:00.786232Z",
+                "expires_at": "2027-01-01T16:52:00.786232Z",
                 "human_text": "A fatal contradiction invalidates the thesis."
               }
             ],
@@ -673,8 +673,8 @@
               "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
               "model": "gpt-6.1-sol",
               "ems_id": null,
-              "mta_id": "MTA-01MANHXQ13VPH01VPD90FHVAPH",
-              "session_id": "SES-01MANHTJGSFPMDKHJJH2S1X155",
+              "mta_id": "MTA-01MAQ1VGKP1BK5NQTVPFVY6KFZ",
+              "session_id": "SES-01MAQ1RN6C4Y6E3S5JBGVB008Y",
               "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
             },
             "trade_rule": "D",
@@ -685,16 +685,16 @@
             "trade_grade": "D",
             "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
             "thesis_grade": "A",
-            "calculated_at": "2026-12-25T02:54:19.724172Z",
+            "calculated_at": "2026-12-25T16:52:00.786232Z",
             "trade_reasons": [
               "TRADE_BASE_D"
             ],
             "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
             "contradictions": [],
-            "market_truth_id": "MTA-01MANHXQ13VPH01VPD90FHVAPH",
+            "market_truth_id": "MTA-01MAQ1VGKP1BK5NQTVPFVY6KFZ",
             "conditions_shown": [
-              "CND-01MANHXTJKDQWS660GN4B1TXXS",
-              "CND-01MANHXTJNSA5QV64MNA83C28Y"
+              "CND-01MAQ1VNMR5TE9HVJA5XB92TT4",
+              "CND-01MAQ1VNMSAZ6F6N37DXD1RNJD"
             ],
             "calculated_at_prec": "COLLECTION_ONLY",
             "cutoff_prec_reason": null,
@@ -706,7 +706,7 @@
             "calculated_at_prec_reason": null
           },
           "actionable": true,
-          "analysis_id": "MTA-01MANHXQ13VPH01VPD90FHVAPH",
+          "analysis_id": "MTA-01MAQ1VGKP1BK5NQTVPFVY6KFZ",
           "entry_price": null,
           "tracking_ended": false,
           "invalidation_price": null
@@ -716,75 +716,74 @@
         "dims": {
           "surprise": {
             "value": null,
-            "reason": "NOT_SUPPORTED",
+            "reason": "INCOMPLETE",
             "evidence": [],
-            "rationale": "Tank and public search found this launch but do not establish the history of earlier HIP-7 proposals or market expectations.",
+            "rationale": "Initial searches found the launch announcement but do not establish the history of earlier HIP-7 plans or market expectations.",
             "proposed_by": "LLM"
           },
           "magnitude": {
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "evidence": [],
-            "rationale": "Incremental HIP-7 volume, effective fees and buybacks are not yet reported; total-protocol revenue is not the incremental numerator.",
+            "rationale": "No HIP-7 realized fee series, incremental buyback amount or usable current market-cap denominator is established.",
             "proposed_by": "LLM"
           },
           "permanence": {
             "value": 6,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1",
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1"
             ],
-            "rationale": "Mainnet product and ongoing fee routing are durable architecture, not a time-limited incentive.",
+            "rationale": "Mainnet product expansion is durable infrastructure, not an irreversible legal or supply commitment.",
             "proposed_by": "LLM"
           },
           "implementation": {
             "value": 8,
             "reason": null,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1"
             ],
-            "rationale": "Official source explicitly states mainnet markets are live.",
+            "rationale": "Official account explicitly states mainnet availability.",
             "proposed_by": "LLM"
           },
           "mechanical_flows": {
             "value": 4,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
             ],
-            "rationale": "Automatic fee-funded purchases are specified, but no fixed purchase amount or minimum flow is established.",
+            "rationale": "Programmatic purchases are linked to fees, but their materiality relative to daily volume is unknown.",
             "proposed_by": "LLM"
           },
           "economic_directness": {
             "value": 8,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.2",
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.2",
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
             ],
-            "rationale": "Trading fees explicitly fund programmatic HYPE purchases; HYPE also becomes supported collateral.",
+            "rationale": "Protocol trading fees buy HYPE and the token is accepted as collateral; actual incremental dollar demand remains unknown.",
             "proposed_by": "LLM"
           },
           "distribution_expansion": {
-            "value": 3,
+            "value": 4,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1"
             ],
-            "rationale": "New underlying asset classes and continuous access, but no named institutional distributor or newly permitted investor class.",
+            "rationale": "Permissionless equity-index and FX trading expands product access, but no institutional distribution agreement or previously barred investor class is established.",
             "proposed_by": "LLM"
           }
         },
         "horizon": {
           "ramp_shape": "GRADUAL",
           "dependencies": [
-            "Sustained HIP-7 trading activity and net fee generation determine incremental purchase size."
+            "Incremental economic scale depends on HIP-7 volume, net fees and realized purchases."
           ],
           "impact_start": "NOW",
           "timing_confidence": "MEDIUM",
-          "time_to_materiality": "Markets and fee routing are announced live; material incremental buybacks depend on usage and cannot yet be dated."
+          "time_to_materiality": "Markets are available now; material incremental buybacks require sustained fee-generating usage. No ramp date is established."
         },
-        "assessed_at": "2026-12-25T02:53:27.157823Z",
+        "assessed_at": "2026-12-25T16:51:14.176996Z",
         "class_reasons": [
-          "Live expansion into equity-index and FX derivatives adds a distinct product set with HYPE collateral and an explicit programmatic buyback linkage.",
-          "The incremental fee stream is not quantified; this extends an existing buyback system rather than establishing a first-ever structural buying obligation."
+          "Live expansion into equity-index and FX derivatives adds a distinct source of trading activity with explicit HYPE buyback linkage and native HYPE collateral.",
+          "Incremental fee generation is unquantified; this expands an existing buyback framework rather than proving a permanent supply change or large mandated purchases."
         ],
         "capture_chains": [
           {
@@ -796,10 +795,10 @@
             "capture_class": "DIRECT",
             "capture_score": 7,
             "effective_fees": {
-              "unit": "USD/day",
+              "unit": "USD",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "HIP-7 since launch",
               "coverage": null,
               "precision": null,
               "observed_at": null
@@ -808,42 +807,42 @@
               "type": "BUYBACK",
               "active": true,
               "evidence": [
-                "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+                "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
               ]
             },
             "protocol_capture": {
-              "unit": "USD/day incremental HIP-7 fees",
+              "unit": "USD",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "HIP-7 since launch",
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
-            "capture_recipient": "Assistance Fund purchases of HYPE",
+            "capture_recipient": "HYPE market purchases by the Assistance Fund",
             "eligible_activity": {
-              "unit": "USD trading volume/day",
+              "unit": "USD trading volume",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "HIP-7 since launch",
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD trading volume/day",
+              "unit": "USD trading volume",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "HIP-7 since launch",
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "token_flow_pct_mcap": {
-              "unit": "percent market cap/year",
+              "unit": "percent",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "annualized incremental HIP-7",
               "coverage": null,
               "precision": null,
               "observed_at": null
@@ -852,7 +851,7 @@
               "unit": "USD/year",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "annualized incremental HIP-7",
               "coverage": null,
               "precision": null,
               "observed_at": null
@@ -869,18 +868,18 @@
             "layer": "VENUE_DEX",
             "capture": "DIRECT",
             "current": true,
-            "edge_id": "EDG-01MANHX0VSQ2DBRWQME0DZFZRK",
+            "edge_id": "EDG-01MAQ1TTT6AFEM17X4ZTT93XWE",
             "credible": true,
             "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1",
-              "OBS-01MANHV6PY6VS734G08AZY59MS.2",
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1",
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.2",
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
             ],
             "token_id": "hyperliquid:HYPE",
             "tradable": true,
             "direction": "POSITIVE",
             "entity_id": "hyperliquid",
-            "causal_chain": "HIP-7 expands Hyperliquid trading; protocol fees finance HYPE purchases and HYPE is supported collateral.",
+            "causal_chain": "HIP-7 protocol fees fund HYPE purchases; HYPE is also accepted collateral.",
             "capture_class": "DIRECT",
             "capture_score": 7,
             "directionality": "NONE",
@@ -888,92 +887,84 @@
             "exposure_score": 8,
             "integration_state": null,
             "mechanism_evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.3"
             ],
             "thesis_link_credible": false,
             "integration_state_evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1"
+              "OBS-01MAQ1SAN7NDG5V8W3CJ6YRYM1.1"
             ],
             "negative_mechanism_evidence": []
           },
           {
-            "role": "PRIMARY",
+            "role": "SECONDARY",
             "layer": "SETTLEMENT_L1_L2",
-            "capture": "DIRECT",
             "current": true,
-            "edge_id": "EDG-01MANHX0VSYE8SS6YCFQAYHDP4",
-            "credible": true,
-            "evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1"
-            ],
+            "edge_id": "EDG-01MAQ1TTT6278TFNVP8BG5H3NM",
+            "credible": false,
+            "evidence": [],
             "token_id": "hyperliquid:HYPE",
             "tradable": true,
             "direction": "POSITIVE",
             "entity_id": "hyperliquid",
-            "causal_chain": "HIP-7 settles on Hyperliquid mainnet; no separate secondary token is identified.",
-            "capture_class": "DIRECT",
-            "capture_score": 7,
-            "directionality": "NONE",
-            "edge_certainty": "HIGH",
-            "exposure_score": 8,
-            "integration_state": null,
-            "mechanism_evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.3"
-            ],
-            "thesis_link_credible": false,
-            "integration_state_evidence": [
-              "OBS-01MANHV6PY6VS734G08AZY59MS.1"
-            ],
-            "negative_mechanism_evidence": []
+            "causal_chain": "VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
           }
         ],
         "layers": {
           "VENUE_DEX": {
-            "note": "Hyperliquid is the primary venue; no secondary venue is named.",
+            "note": "Hyperliquid is the primary venue; no secondary venue integration disclosed.",
             "edges": [
-              "EDG-01MANHX0VSQ2DBRWQME0DZFZRK"
+              "EDG-01MAQ1TTT6AFEM17X4ZTT93XWE"
             ],
             "status": "FOUND"
           },
           "ORACLE_DATA": {
-            "note": "No oracle supplier or data-token economics are named.",
+            "note": "No oracle vendor or associated token economics disclosed.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "ISSUER_PRODUCT": {
-            "note": "No third-party asset issuer is named; derivatives do not represent ownership of shares.",
+            "note": "No separate issuer beneficiary or issuer-token mechanism established.",
             "edges": [],
-            "status": "NONE"
+            "status": "UNKNOWN"
           },
           "INTEROPERABILITY": {
-            "note": "No bridge or interoperability service is named.",
+            "note": "No bridge or interoperability provider identified.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "SETTLEMENT_L1_L2": {
-            "note": "Hyperliquid is the primary network; no secondary settlement network is named.",
+            "note": "Hyperliquid mainnet is the stated host; no independent secondary settlement beneficiary.",
             "edges": [
-              "EDG-01MANHX0VSYE8SS6YCFQAYHDP4"
+              "EDG-01MAQ1TTT6278TFNVP8BG5H3NM"
             ],
-            "status": "FOUND"
+            "status": "NONE"
           },
           "CUSTODY_COMPLIANCE": {
-            "note": "No custodian, clearing provider or regulatory authorization is identified.",
+            "note": "No custodian or compliance partner disclosed.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "LENDING_COLLATERAL": {
-            "note": "Native HYPE collateral is established, but no external lending protocol is named.",
+            "note": "Native HYPE collateral is a primary-token use, not evidence for a lending protocol.",
             "edges": [],
             "status": "NONE"
           },
           "LIQUIDITY_EXECUTION": {
-            "note": "No external liquidity provider or execution token is identified.",
+            "note": "No external execution or liquidity provider named.",
             "edges": [],
             "status": "UNKNOWN"
           }
         },
-        "mapped_at": "2026-12-25T02:53:53.401311Z",
+        "mapped_at": "2026-12-25T16:51:33.318201Z",
         "analysis_set": [
           "hyperliquid:HYPE"
         ],
@@ -982,7 +973,7 @@
           "edge_id": null
         },
         "added_token_ids": [],
-        "no_credible_secondary_reason": "Only Hyperliquid has evidenced product, settlement and token-mechanism exposure; no external token beneficiary or share-loss claim is supported."
+        "no_credible_secondary_reason": "No secondary protocol is named with verified integration and token-capture evidence; no explicit causal loss thesis is established."
       },
       "contradictions": [],
       "expired_call_ids": [],
@@ -990,11 +981,11 @@
       "terminal_correction": false
     },
     "immediate": false,
-    "session_id": "SES-01MANHTJGSFPMDKHJJH2S1X155",
+    "session_id": "SES-01MAQ1RN6C4Y6E3S5JBGVB008Y",
     "model": "gpt-6.1-sol",
     "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
     "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
-    "created_at": "2026-12-25T02:54:31.112185+00:00",
+    "created_at": "2026-12-25T16:52:06.863914+00:00",
     "reviews": []
   }
 ]

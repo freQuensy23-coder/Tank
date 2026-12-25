@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
-    "statement": "0x treasury Proposal #16 reportedly reaches quorum under a fee-switch title; executable effects remain unverified.",
+    "event_id": "EVT-01MAQ2FG8TNZGGHXMJFS486RMF",
+    "statement": "The Block reports ZrxTreasury Proposal #16 reached quorum under a fee-switch and treasury-rebalance title; its executable contents remain unverified.",
     "token_ids": [
       "0x:ZRX"
     ],
@@ -17,88 +17,87 @@
     "stage_verified": true,
     "negative_marker": "REJECTED",
     "certainty": "HIGH",
-    "certainty_reason": "Registered official @0xProject account directly confirms deceptive treasury-drain payload and reports delegates outvoted it; final contract state is not independently checked.",
+    "certainty_reason": "0xProject's official post relays CEO Amir Bandeali's warning and declares the attack defeated by opposing votes; formal on-chain finalization is not independently checked.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T12:57:51+00:00",
+    "public_at": "2026-12-25T16:59:34+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T13:00:53.408015+00:00",
-    "last_news_at": "2026-12-25T13:07:35.70422+00:00",
+    "known_at": "2026-12-25T17:02:36.490958+00:00",
+    "last_news_at": "2026-12-25T17:07:34.734079+00:00",
     "class": "MAJOR",
-    "major_at": "2026-12-25T13:02:12.625564+00:00",
+    "major_at": "2026-12-25T17:03:51.598206+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": null,
           "reason": "NOT_SUPPORTED",
           "evidence": [],
-          "rationale": "Official notice is new confirmation; expectations before delegates voted remain unknown.",
+          "rationale": "Rapid official response follows already-public calldata warning; prior delegate coordination unresolved.",
           "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "Current token market-cap denominator and final execution outcome unavailable.",
+          "rationale": "No synchronized verified market-cap denominator.",
           "proposed_by": "LLM"
         },
         "permanence": {
-          "value": 1,
+          "value": 0,
           "evidence": [
-            "OBS-01MAPN1RZP094GGRYMRHRARTRC.1"
+            "OBS-01MAQ2S1TG51807YRJP03GSNZN.1"
           ],
-          "rationale": "Opposition to one treasury proposal, not durable token economics.",
+          "rationale": "Rejection of this attempt does not establish a permanent governance repair.",
           "proposed_by": "LLM"
         },
         "implementation": {
           "value": 4,
           "reason": null,
           "evidence": [
-            "OBS-01MAPMN0VGXMS9HAFXJN9XR9CY.1",
-            "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.1"
+            "OBS-01MAQ2FG8TPWHB58EX7AQ8ANXS.1",
+            "OBS-01MAQ2GD4YXTACSYZKNTX5B1YQ.1"
           ],
-          "rationale": "Officially reported defeat through opposing votes; final contract state unverified.",
+          "rationale": "Officially declared defeated; independent formal finalization not checked.",
           "proposed_by": "LLM"
         },
         "mechanical_flows": {
           "value": 0,
           "evidence": [
-            "OBS-01MAPN1RZP094GGRYMRHRARTRC.2"
+            "OBS-01MAQ2S1TG51807YRJP03GSNZN.2"
           ],
-          "rationale": "No fee-switch flow or verified sale.",
+          "rationale": "Officially confirmed absence of fee-switch capability; no holder flow created.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
-          "value": 1,
+          "value": 4,
           "evidence": [
-            "OBS-01MAPN1RZP094GGRYMRHRARTRC.1",
-            "OBS-01MAPN1RZP094GGRYMRHRARTRC.2"
+            "OBS-01MAQ2S1TG51807YRJP03GSNZN.1"
           ],
-          "rationale": "Officially reported defeat mitigates treasury loss; no holder-income catalyst.",
+          "rationale": "Defeating the treasury-drain attempt protects existing assets, not new revenue.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 0,
           "evidence": [
-            "OBS-01MAPN1RZP094GGRYMRHRARTRC.2"
+            "OBS-01MAQ2S1TG51807YRJP03GSNZN.2"
           ],
-          "rationale": "No access expansion or fee-switch benefit.",
+          "rationale": "No investor-access expansion or fee-setting capability.",
           "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "CONDITIONAL",
         "dependencies": [
-          "Final contract vote result; no execution confirmed"
+          "Independent final vote status and treasury balances"
         ],
         "impact_start": "UNKNOWN",
-        "timing_confidence": "LOW",
-        "time_to_materiality": "Official opposition mitigates the attempted transfer now; final vote close is not verified. No fee income follows this proposal."
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Official defeat announcement at December 25 17:06 UTC; no productive token-flow start or final on-chain closing time established."
       },
-      "assessed_at": "2026-12-25T13:08:42.770335Z",
+      "assessed_at": "2026-12-25T17:08:32.914763Z",
       "class_reasons": [
-        "Official 0x confirmation identifies the fee-switch title as a deceptive treasury-drain attempt and reports opposing votes now defeat it.",
-        "The 6,062,555 ZRX treasury risk is materially reduced by opposition; no execution or genuine fee-income mechanism is established."
+        "Official confirmation that the purported fee switch was a deceptive treasury-drain attempt resolves the central economic question.",
+        "Officially announced opposing votes materially mitigate full-treasury loss risk; formal on-chain finalization remains unchecked. This is a material resolution of the original major governance incident, not a holder-revenue catalyst."
       ],
       "capture_chains": [
         {
@@ -123,9 +122,8 @@
             "type": "NONE",
             "active": false,
             "evidence": [
-              "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.2"
-            ],
-            "conditional_on": "No fee-switch action exists in this proposal"
+              "OBS-01MAQ2S1TG51807YRJP03GSNZN.2"
+            ]
           },
           "protocol_capture": {
             "unit": "USD",
@@ -136,9 +134,9 @@
             "precision": null,
             "observed_at": null
           },
-          "capture_recipient": "Proposer, if treasury transfer executes; not token holders collectively",
+          "capture_recipient": "No holder benefit; official post declares treasury-drain proposal defeated",
           "eligible_activity": {
-            "unit": "USD",
+            "unit": "ZRX",
             "value": null,
             "reason": "NOT_APPLICABLE",
             "window": null,
@@ -150,15 +148,15 @@
             "unit": "ZRX",
             "value": 6062555,
             "reason": null,
-            "window": "Proposal #16 pending on December 25, 2026",
-            "coverage": "Entire ZrxTreasury ZRX balance",
-            "precision": "source integer",
-            "observed_at": "2026-12-25T12:55:00Z"
+            "window": "December 25 proposal, officially declared defeated",
+            "coverage": "Historical proposed full treasury transfer",
+            "precision": null,
+            "observed_at": null
           },
           "token_flow_pct_mcap": {
             "unit": "percent",
             "value": null,
-            "reason": "NOT_ESTIMABLE",
+            "reason": "NOT_APPLICABLE",
             "window": null,
             "coverage": null,
             "precision": null,
@@ -181,58 +179,73 @@
     "beneficiaries": {
       "edges": [
         {
-          "role": "LOSER",
-          "layer": "LIQUIDITY_EXECUTION",
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
           "capture": "NARRATIVE_ONLY",
           "current": true,
-          "edge_id": "EDG-01MAPMRPQGA8SG80J6KPNF716N",
+          "edge_id": "EDG-01MAQ2J03YMJQ58JTWQ4CATSFK",
           "credible": false,
           "evidence": [
-            "OBS-01MAPMQQXC53KXBG1BH52Q2QZR.1",
-            "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.1"
+            "OBS-01MAQ2GD4YXTACSYZKNTX5B1YQ.1",
+            "OBS-01MAQ2GD4YXTACSYZKNTX5B1YQ.2"
           ],
           "token_id": "0x:ZRX",
           "tradable": true,
           "direction": "NEGATIVE",
           "entity_id": "0x",
-          "causal_chain": "Execution would remove the entire governance treasury ZRX balance; no market sale established.",
+          "causal_chain": "The proposed transfer removes the governance treasury to its proposer, not to token holders; no fee-switch payload exists. No beneficial infrastructure exposure is established.",
           "capture_class": "NARRATIVE_ONLY",
           "capture_score": 0,
           "directionality": "NONE",
           "edge_certainty": "HIGH",
-          "exposure_score": 4,
-          "negative_thesis": {
-            "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
-            "claim_ids": [
-              "OBS-01MAPMQQXC53KXBG1BH52Q2QZR.1"
-            ],
-            "mechanism": "Conditional loss of entire governance treasury to proposer."
-          },
-          "integration_state": "COMPATIBLE",
+          "exposure_score": 0,
+          "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.2"
+            "OBS-01MAQ2GD4YXTACSYZKNTX5B1YQ.2"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [],
-          "negative_mechanism_evidence": [
-            "OBS-01MAPMQQXC53KXBG1BH52Q2QZR.1"
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "current": true,
+          "edge_id": "EDG-01MAQ2J03Y70BXSF5ZP238655B",
+          "credible": false,
+          "evidence": [],
+          "token_id": "0x:ZRX",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "0x",
+          "causal_chain": "LIQUIDITY_EXECUTION (aggregation API)",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "SOURCE_SIDE_SUPPORT",
+          "edge_certainty": "LOW",
+          "exposure_score": 4,
+          "integration_state": "COMPATIBLE",
+          "credibility_reasons": [
+            "Dependency-map compatibility alone does not establish adoption or capture"
           ]
         }
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "No new venue or executable fee change.",
+          "note": "No venue integration or venue-specific gain established.",
           "edges": [],
           "status": "NONE"
         },
         "ORACLE_DATA": {
-          "note": "No oracle role identified.",
+          "note": "No oracle role.",
           "edges": [],
           "status": "NONE"
         },
         "ISSUER_PRODUCT": {
-          "note": "No product launch or issuer benefit.",
-          "edges": [],
+          "note": "Affected treasury, not a positive revenue beneficiary.",
+          "edges": [
+            "EDG-01MAQ2J03YMJQ58JTWQ4CATSFK"
+          ],
           "status": "NONE"
         },
         "INTEROPERABILITY": {
@@ -241,29 +254,29 @@
           "status": "NONE"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "No new chain demand proven.",
+          "note": "Ethereum hosting does not establish material incremental token capture.",
           "edges": [],
-          "status": "NONE"
+          "status": "UNKNOWN"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "Proposer is not a verified custody provider.",
+          "note": "No custody or compliance adoption.",
           "edges": [],
           "status": "NONE"
         },
         "LENDING_COLLATERAL": {
-          "note": "No lending or collateral change.",
+          "note": "No collateral change.",
           "edges": [],
           "status": "NONE"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "Conditional treasury loss only, no positive provider benefit.",
+          "note": "No execution change or supported rival share gain.",
           "edges": [
-            "EDG-01MAPMRPQGA8SG80J6KPNF716N"
+            "EDG-01MAQ2J03Y70BXSF5ZP238655B"
           ],
           "status": "NONE"
         }
       },
-      "mapped_at": "2026-12-25T13:03:12.112385Z",
+      "mapped_at": "2026-12-25T17:04:12.414476Z",
       "analysis_set": [
         "0x:ZRX"
       ],
@@ -272,7 +285,7 @@
         "edge_id": null
       },
       "added_token_ids": [],
-      "no_credible_secondary_reason": "No verified secondary economic beneficiary."
+      "no_credible_secondary_reason": "No economic benefit to another registered token is evidenced."
     },
     "reviews": []
   }

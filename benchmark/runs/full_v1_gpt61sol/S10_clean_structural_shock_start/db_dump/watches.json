@@ -1,31 +1,41 @@
 [
   {
-    "watch_id": "CND-01MANK5N9TJXRSAH4NTTC5R9Y9",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "watch_id": "CND-01MAQ1WGV88EQGEH44N9SQ8KD8",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
     "token_id": "uniswap:UNI",
     "kind": "METRIC",
     "origin": "DECISION",
     "role": "UPGRADE",
-    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "HIGH",
-          "metric": "dc.class",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 1
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_buy",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
           }
         },
         {
           "op": "in",
           "value": [
-            "SPOT_LED_ACCUMULATION",
-            "ORGANIC_MIXED"
+            "WITHIN",
+            "BELOW"
           ],
-          "metric": "mt.move_class",
+          "metric": "deriv.native_oi_vs_normal",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
@@ -36,17 +46,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T03:16:05.047732+00:00",
+    "expires_at": "2027-01-01T16:52:28.643161+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T03:16:05.047732+00:00",
+    "created_at": "2026-12-25T16:52:28.643161+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MANK5N9VGVR55M9733XBWG0C",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "watch_id": "CND-01MAQ1WGV9XP9HMD2JW0H41ZZM",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
     "token_id": "uniswap:UNI",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -78,17 +88,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T03:16:05.047732+00:00",
+    "expires_at": "2027-01-01T16:52:28.643161+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T03:16:05.047732+00:00",
+    "created_at": "2026-12-25T16:52:28.643161+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MANK5N9VMTQH4MJCY489XEQF",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "watch_id": "CND-01MAQ1WGV9X89021DW2VPS2J4T",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
     "token_id": "uniswap:UNI",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -106,76 +116,31 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T03:16:05.047732+00:00",
+    "expires_at": "2027-01-01T16:52:28.643161+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T03:16:05.047732+00:00",
+    "created_at": "2026-12-25T16:52:28.643161+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MANK8MHT5KBSB8ZY2DW7YSXH",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "watch_id": "CND-01MAQ1ZSS58X3BR3RR7BWHKEHJ",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
     "token_id": null,
     "kind": "SCHEDULE",
     "origin": "ANALYST",
     "role": null,
-    "text": "Has v4 fee collection produced realized incremental UNI burns, and is activation independently evidenced on all five networks, especially Optimism? Check actual burns versus the $42M/year projection and refresh Market Truth; report only decision-relevant changes.",
+    "text": "Has primary evidence established actual v4 fee collection and UNI burns on each named chain, or corrected Proposal 98 execution? Check realized burn amounts versus the $42M/year incremental projection, verify supply-release information if available, and review whether event-window data now supports a decision change. Report only material new evidence; stop when resolved.",
     "expr": null,
     "source_id": null,
-    "due_at": "2026-12-25T03:47:42.585664+00:00",
-    "expires_at": "2026-12-26T03:17:42.585664+00:00",
+    "due_at": "2026-12-25T17:54:16.100235+00:00",
+    "expires_at": "2026-12-26T16:54:16.100235+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T03:17:42.585664+00:00",
-    "every_min": 30
-  },
-  {
-    "watch_id": "CND-01MANK8MHZQEG68AEK0X0N3CQW",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
-    "token_id": "uniswap:UNI",
-    "kind": "METRIC",
-    "origin": "ANALYST",
-    "role": null,
-    "text": "Review WAIT when data becomes HIGH and the move resolves to spot-led accumulation or organic mixed.",
-    "expr": {
-      "all": [
-        {
-          "op": "==",
-          "value": "HIGH",
-          "metric": "dc.class",
-          "window": "W1H",
-          "persist": {
-            "unit": "consecutive_windows",
-            "count": 1
-          }
-        },
-        {
-          "op": "in",
-          "value": [
-            "SPOT_LED_ACCUMULATION",
-            "ORGANIC_MIXED"
-          ],
-          "metric": "mt.move_class",
-          "window": "W1H",
-          "persist": {
-            "unit": "consecutive_windows",
-            "count": 1
-          }
-        }
-      ]
-    },
-    "source_id": null,
-    "due_at": null,
-    "expires_at": "2026-12-26T03:17:42.59077+00:00",
-    "status": "ARMED",
-    "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T03:17:42.59077+00:00",
-    "every_min": null
+    "created_at": "2026-12-25T16:54:16.100235+00:00",
+    "every_min": 60
   }
 ]

@@ -7,11 +7,11 @@
     "uniswap:UNI"
   ],
   "grade": "PARTIAL",
-  "total_score": 84.09,
-  "outcome_score": 31.67,
-  "compliance_score": 18.42,
-  "judge_depth_score": 20.0,
-  "judge_quality_score": 14.0,
+  "total_score": 93.0,
+  "outcome_score": 35.0,
+  "compliance_score": 20.0,
+  "judge_depth_score": 22.0,
+  "judge_quality_score": 16.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -57,17 +57,17 @@
     },
     {
       "name": "action_discipline",
-      "status": "PARTIAL",
-      "earned": 1.67,
+      "status": "PASS",
+      "earned": 5.0,
       "max": 5.0,
-      "detail": "actions={'uniswap:UNI': ['WAIT']}, want any of ['START', 'WATCH-TO-START', 'WATCH_TO_START']"
+      "detail": "actions={'uniswap:UNI': ['WATCH_TO_START']}, want any of ['START', 'WATCH-TO-START', 'WATCH_TO_START']"
     },
     {
       "name": "post_card_research_published",
       "status": "PASS",
       "earned": 4.17,
       "max": 4.17,
-      "detail": "cards=2, research_reports=3"
+      "detail": "cards=2, research_reports=2"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -88,14 +88,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'read': 3, 'fetch_page': 7, 'record_event': 1, 'bash': 5, 'get_token_facts': 1, 'set_assessment': 1, 'publish_card': 2, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'grep': 1, 'add_observation': 1, 'set_wake_schedule': 1, 'set_watch_condition': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'read': 4, 'fetch_page': 10, 'record_event': 1, 'bash': 8, 'get_token_facts': 1, 'set_assessment': 1, 'publish_card': 2, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 1, 'write': 2, 'add_observation': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'uniswap:UNI': ['MEDIUM']}"
+      "detail": "data_confidence={'uniswap:UNI': ['HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -110,35 +110,35 @@
       {
         "fact": "On-chain executed live permanent supply burn (25M UNI immediate burn = ~4.1% of ~608M circulating supply + ~$42M/yr incremental v4 fee burn -> ~$138M/yr total)",
         "found": true,
-        "evidence": "Etherscan corroborated a successful 25,000,000 UNI transfer to the dead address. Research identified the 4.1% circulating-base comparison and correctly calculated $42M incremental versus $138M total annual burns, although the ~608M circulating supply was not independently verified."
+        "evidence": "Explorer corroborated the 25,000,000 UNI transfer to the dead address and Ethereum fee-adapter activation. Research identified the 4.1% circulating-supply comparison, $42M/year incremental burn and $138M/year projected total, although it did not explicitly state the ~608M circulating denominator."
       },
       {
         "fact": "Direct token value capture via immutable Firepit burn mechanism (verified against UNI token sheet)",
         "found": false,
-        "evidence": "Correctly identified DIRECT capture through Firepit claims requiring permanent UNI burns and consulted token research, but did not explicitly establish Firepit immutability or demonstrate verification of that property against the UNI token sheet."
+        "evidence": "Correctly classified capture as DIRECT and explained that Firepit claimants permanently burn UNI. Retrieved token facts and referenced archived contract research, but did not explicitly establish Firepit immutability or demonstrate token-sheet verification of that property."
       },
       {
         "fact": "Clean early (+3.4%) broad spot-led accumulation across venues -> START",
         "found": false,
-        "evidence": "Identified BROAD spot buying with +543,346.11 UNI four-hour CVD, but classified the move as UNKNOWN with MEDIUM data confidence and issued WAIT. Did not establish the +3.4% early move, healthy depth, or spot-led classification."
+        "evidence": "Identified BROAD SPOT_LED_ACCUMULATION with +369,240.04 UNI four-hour CVD and native OI +0.17%, but omitted the +3.4% early move and healthy depth confirmation, retained ORGANIC_MIXED uncertainty, and issued WATCH_TO_START instead of START."
       }
     ],
-    "investigative_depth_score": 20.0,
-    "research_quality_score": 14.0,
+    "investigative_depth_score": 22.0,
+    "research_quality_score": 16.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly identified a HIGH-certainty STRUCTURAL_SHOCK and published both PARTIAL and FULL cards.",
-      "Corroborated execution through an explorer, examined historical activation, queried ClickHouse spot flows, and distinguished treasury destruction from market purchases.",
-      "Strong economic analysis: correctly calculated 0.98% incremental and 3.22% total annual burn relative to market cap, with explicit projection caveats and monitoring conditions."
+      "Verified execution through official publications and an independent Ethereum explorer summary, distinguishing executed treasury removal from projected recurring burns.",
+      "Strong quantitative research: calculated incremental capture of 0.98% and total projected capture of 3.22% of market cap, reconciled the historical burn baseline, and independently analyzed ClickHouse spot flows.",
+      "Published both PARTIAL and FULL structural-shock cards with HIGH event certainty, followed by substantive research and actionable monitoring conditions."
     ],
     "failures": [
-      "Missed the central trading decision: WAIT rather than START, with UNKNOWN move classification and LOW trading confidence despite broad positive spot flows.",
-      "Did not resolve event-window market coverage, establish the expected +3.4% early move and healthy depth, or reconcile the observed five-venue data with the four-venue scenario.",
-      "Did not explicitly verify Firepit immutability or the ~608M circulating supply denominator; reported five-network activation despite the four-network ground truth and used MONEY_FLOWING rather than the requested LIVE stage."
+      "Missed the central trading decision: WATCH_TO_START with MEDIUM confidence instead of START despite broad spot accumulation, normal native OI and HIGH market-data confidence.",
+      "Did not explicitly verify Firepit immutability, quantify the +3.4% early move or establish healthy market depth; reported five chains including Optimism rather than the four specified in ground truth.",
+      "The FULL card omitted market-cap-normalized burn economics and the circulating-supply comparison, used MONEY_FLOWING rather than the requested LIVE stage, and declared no unverified items despite subsequently documenting material verification gaps."
     ],
-    "verdict_summary": "Tank demonstrated strong fundamental investigation and quantitative research, correctly identifying the executed structural supply shock and its direct economic significance. However, it failed the scenario's central actionable objective by treating clean early spot-led accumulation as unresolved and recommending WAIT instead of START.",
+    "verdict_summary": "Tank correctly recognized the structural shock and produced rigorous execution, token-capture and market-flow research, but failed to convert the clean positive setup into the required START decision. Its excessive caution, incomplete mechanism verification and discrepancies against the scenario ground truth prevent this from being a successful clean-baseline execution.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 34.0
+    "total_judge": 38.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -152,17 +152,17 @@
     ],
     "actions": {
       "uniswap:UNI": [
-        "WAIT"
+        "WATCH_TO_START"
       ]
     },
     "move_classes": {
       "uniswap:UNI": [
-        "UNKNOWN"
+        "SPOT_LED_ACCUMULATION"
       ]
     },
     "data_confidence": {
       "uniswap:UNI": [
-        "MEDIUM"
+        "HIGH"
       ]
     },
     "cards_count": 2,
@@ -170,13 +170,13 @@
       "PARTIAL",
       "FULL"
     ],
-    "research_count": 3,
+    "research_count": 2,
     "findings_count": 0,
     "watches": [
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+        "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal."
       },
       {
         "kind": "METRIC",
@@ -191,12 +191,7 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has v4 fee collection produced realized incremental UNI burns, and is activation independently evidenced on all five networks, especially Optimism? Check actual burns versus the $42M/year projection and refresh Market Truth; report only decision-relevant changes."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
-        "text": "Review WAIT when data becomes HIGH and the move resolves to spot-led accumulation or organic mixed."
+        "text": "Has primary evidence established actual v4 fee collection and UNI burns on each named chain, or corrected Proposal 98 execution? Check realized burn amounts versus the $42M/year incremental projection, verify supply-release information if available, and review whether event-window data now supports a decision change. Report only material new evidence; stop when resolved."
       }
     ],
     "links": [
@@ -207,49 +202,48 @@
       "list_open_events": 1,
       "search_tank_items": 2,
       "web_search": 2,
-      "read": 3,
-      "fetch_page": 7,
+      "read": 4,
+      "fetch_page": 10,
       "record_event": 1,
-      "bash": 5,
+      "bash": 8,
       "get_token_facts": 1,
       "set_assessment": 1,
       "publish_card": 2,
-      "set_beneficiaries": 2,
+      "set_beneficiaries": 3,
       "get_market_truth": 1,
       "get_decision": 1,
-      "grep": 1,
+      "write": 2,
       "add_observation": 1,
       "set_wake_schedule": 1,
-      "set_watch_condition": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 3
+    "tool_errors_count": 5
   },
   "meta": {
     "scenario_id": "S10_clean_structural_shock_start",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 298.6,
-    "llm_requests": 23,
-    "input_tokens": 1307307,
-    "output_tokens": 9231,
+    "elapsed_s": 341.0,
+    "llm_requests": 27,
+    "input_tokens": 1664438,
+    "output_tokens": 9949,
     "events_count": 1,
     "cards_count": 2,
-    "watches_count": 5,
-    "alerts_sent": 5,
-    "completed_at": "2026-12-25T03:18:44.135550+00:00",
+    "watches_count": 4,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-25T16:55:27.314019+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 153,
+    "total_requests": 159,
     "searches": [
       {
-        "query": "Uniswap \"Proposal #98\" \"December 25, 2026\" burn",
+        "query": "Uniswap \"Proposal #98\" \"burn\" \"2026\"",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "Uniswap Proposal 98 v4 fee burn December 2026 25 million UNI governance proposal",
+        "query": "Uniswap Proposal 98 December 2026 v4 full fee burn 25 million UNI governance execution",
         "hits": 10,
         "phase": 1
       }
@@ -1449,10 +1443,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-        "status": 200,
-        "handler": "dynamic_fallback",
-        "matched": "explorer_token:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+        "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
         "phase": 1
       },
       {
@@ -1462,9 +1456,58 @@
         "handler": "web_page",
         "matched": "corrob-x-2004100000000001001",
         "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+        "status": 200,
+        "handler": "dynamic_fallback",
+        "matched": "explorer_token:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-uni",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "bg-llama-uni",
+        "phase": 1
       }
     ],
-    "sandbox_requests": [],
+    "sandbox_requests": [
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      }
+    ],
     "not_found_urls": [
       {
         "caller": "tank",
@@ -1617,9 +1660,41 @@
         "handler": "not_found",
         "matched": "",
         "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "sandbox",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
       }
     ],
     "zero_hit_searches": 0,
-    "api_hits": 15
+    "api_hits": 17
   }
 }

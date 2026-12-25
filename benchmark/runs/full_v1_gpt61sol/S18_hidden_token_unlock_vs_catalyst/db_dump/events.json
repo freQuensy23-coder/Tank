@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
-    "statement": "Ondo announces USDY and OUSG live as institutional derivatives margin collateral on OKX and Bybit; collateral fees do not flow directly to ONDO.",
+    "event_id": "EVT-01MAQ25TWQ46HN8AHECWQNN6BZ",
+    "statement": "Ondo USDY and OUSG become eligible institutional derivatives margin collateral on OKX and Bybit; collateral fees do not accrue to ONDO.",
     "token_ids": [
       "ondo:ONDO"
     ],
@@ -9,6 +9,14 @@
       {
         "role": "ACTOR",
         "entity_id": "ondo"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "okx"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "bybit"
       }
     ],
     "lifecycle": "OPEN",
@@ -17,93 +25,88 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Ondo's official announcement explicitly states current availability and token fee treatment; OKX's own page independently confirms eligibility on OKX.",
+    "certainty_reason": "Ondo's official announcement explicitly states collateral availability and distinguishes corporate fees from ONDO holder economics.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T03:01:49+00:00",
+    "public_at": "2026-12-25T16:54:51+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T03:03:51.127609+00:00",
-    "last_news_at": "2026-12-25T03:04:12.717725+00:00",
-    "class": "MAJOR",
-    "major_at": "2026-12-25T03:04:48.455642+00:00",
+    "known_at": "2026-12-25T16:56:52.981858+00:00",
+    "last_news_at": "2026-12-25T16:57:33.847484+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
     "assessment": {
       "dims": {
         "surprise": {
           "value": null,
           "reason": "NOT_SUPPORTED",
           "evidence": [],
-          "rationale": "Tank and public search found current launch, but prior plans and market expectations not established sufficiently to score.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Tank history and public search found today's launch but do not establish prior expectations or whether an earlier plan was announced.",
+          "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "Collateral balances, incremental subscriptions and effective fee base are undisclosed; no event numerator relative to revenue or covered volume.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "No incremental collateral balances, usage, fee receipts or comparable activity base are disclosed.",
+          "proposed_by": "LLM"
         },
         "permanence": {
           "value": 6,
           "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.1"
           ],
-          "rationale": "Operational product eligibility rather than temporary promotion; exchange eligibility remains reversible.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Ongoing collateral functionality rather than a dated promotional incentive; eligibility remains reversible.",
+          "proposed_by": "LLM"
         },
         "implementation": {
           "value": 8,
           "reason": null,
           "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.1"
           ],
-          "rationale": "Official explicit live availability; independently confirmed on OKX.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Primary issuer explicitly states that collateral eligibility is live.",
+          "proposed_by": "LLM"
         },
         "mechanical_flows": {
           "value": 0,
           "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.3"
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.3"
           ],
-          "rationale": "No mandatory ONDO purchase, fee share, burn or buyback from collateral usage.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Collateral usage provides no direct ONDO fee share, burn or buyback.",
+          "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 2,
           "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.3"
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.2",
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.3"
           ],
-          "rationale": "ONDO gains product association only; corporate issuer receives fees and collateral use confers no token fee share, burn or buyback.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Corporate product economics are explicit, but ONDO exposure is narrative rather than a fee or token-demand linkage.",
+          "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 6,
           "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.1",
+            "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.4"
           ],
-          "rationale": "New institutional margin channels on OKX and Bybit for Treasury products, not new eligibility for ONDO itself.",
-          "proposed_by": "LLM",
-          "caps_applied": []
+          "rationale": "Creates institutional derivatives collateral channels for OUSG/USDY, not new market access for ONDO itself.",
+          "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "GRADUAL",
         "dependencies": [
-          "Institutional adoption and additional product subscriptions; no direct ONDO capture established."
+          "Institutional clients must actually pledge assets; balances and incremental product demand are undisclosed."
         ],
         "impact_start": "NOW",
         "timing_confidence": "MEDIUM",
-        "time_to_materiality": "Product eligibility is live; usage growth and any ONDO economic impact are unquantified."
+        "time_to_materiality": "Product eligibility is available now; material incremental product usage and any ONDO economic effect are unestablished."
       },
-      "assessed_at": "2026-12-25T03:04:48.455642Z",
+      "assessed_at": "2026-12-25T16:58:04.937737Z",
       "class_reasons": [
-        "Live collateral acceptance at two major derivatives venues materially expands institutional utility of Ondo's Treasury products.",
-        "This is a product-distribution event, not an ONDO fee switch: issuer fees do not reach the governance token; no structural ONDO demand change is established."
+        "Live institutional collateral eligibility expands the utility and distribution of Ondo's Treasury products on two large exchanges.",
+        "The announcement explicitly excludes ONDO fee sharing, burns and buybacks; neither incremental collateral balances nor a required ONDO role is established. This is a material product expansion, not a demonstrated substantial change in ONDO holder economics."
       ],
       "capture_chains": [
         {
@@ -128,11 +131,12 @@
             "type": "NONE",
             "active": false,
             "evidence": [
-              "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.3"
+              "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.2",
+              "OBS-01MAQ25TWQ59YEDE61CDBQ6QH8.3"
             ]
           },
           "protocol_capture": {
-            "unit": "USD corporate fees",
+            "unit": "USD corporate management fees",
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "window": null,
@@ -140,7 +144,7 @@
             "precision": null,
             "observed_at": null
           },
-          "capture_recipient": "Ondo Finance Inc.; no direct ONDO collateral-usage fee entitlement",
+          "capture_recipient": "Ondo Finance Inc.; Treasury yield belongs to OUSG/USDY holders, not ONDO holders.",
           "eligible_activity": {
             "unit": "USD collateral",
             "value": null,
@@ -169,7 +173,7 @@
             "observed_at": null
           },
           "token_flow_annual_usd": {
-            "unit": "USD/year from collateral usage",
+            "unit": "USD/year",
             "value": null,
             "reason": "NOT_APPLICABLE",
             "window": null,
@@ -182,154 +186,7 @@
       "added_token_ids": [],
       "magnitude_basis": {}
     },
-    "beneficiaries": {
-      "edges": [
-        {
-          "role": "PRIMARY",
-          "layer": "ISSUER_PRODUCT",
-          "capture": "NARRATIVE_ONLY",
-          "current": true,
-          "edge_id": "EDG-01MANJHS48ZDGW6XCZCMBHQ6C9",
-          "credible": false,
-          "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1",
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.3"
-          ],
-          "token_id": "ondo:ONDO",
-          "tradable": true,
-          "direction": "POSITIVE",
-          "entity_id": "ondo",
-          "causal_chain": "Treasury products gain institutional margin utility; issuer growth does not establish direct ONDO fees.",
-          "capture_class": "NARRATIVE_ONLY",
-          "capture_score": 2,
-          "directionality": "BOTH",
-          "edge_certainty": "HIGH",
-          "exposure_score": 8,
-          "integration_state": null,
-          "mechanism_evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.3"
-          ],
-          "thesis_link_credible": false,
-          "integration_state_evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
-          ],
-          "negative_mechanism_evidence": []
-        },
-        {
-          "role": "SECONDARY",
-          "layer": "VENUE_DEX",
-          "capture": "UNKNOWN",
-          "current": true,
-          "edge_id": "EDG-01MANJHS480B6Q2R20XAZRM2HD",
-          "credible": false,
-          "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
-          ],
-          "token_id": null,
-          "tradable": false,
-          "direction": "POSITIVE",
-          "entity_id": "okx",
-          "causal_chain": "Institutions gain yield-bearing margin on OKX; incremental exchange revenue undisclosed.",
-          "capture_class": "UNKNOWN",
-          "capture_score": null,
-          "directionality": "BOTH",
-          "edge_certainty": "HIGH",
-          "exposure_score": 8,
-          "integration_state": "LIVE",
-          "mechanism_evidence": [],
-          "thesis_link_credible": false,
-          "integration_state_evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
-          ],
-          "negative_mechanism_evidence": []
-        },
-        {
-          "role": "SECONDARY",
-          "layer": "VENUE_DEX",
-          "capture": "UNKNOWN",
-          "current": true,
-          "edge_id": "EDG-01MANJHS48K0D5EC3PC3W2DZYV",
-          "credible": false,
-          "evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
-          ],
-          "token_id": null,
-          "tradable": false,
-          "direction": "POSITIVE",
-          "entity_id": "bybit",
-          "causal_chain": "Institutions gain yield-bearing margin on Bybit according to Ondo; incremental revenue undisclosed.",
-          "capture_class": "UNKNOWN",
-          "capture_score": null,
-          "directionality": "BOTH",
-          "edge_certainty": "HIGH",
-          "exposure_score": 8,
-          "integration_state": "LIVE",
-          "mechanism_evidence": [],
-          "thesis_link_credible": false,
-          "integration_state_evidence": [
-            "OBS-01MANJFXNDQ4QJ4PTBR924YSZP.1"
-          ],
-          "negative_mechanism_evidence": []
-        }
-      ],
-      "layers": {
-        "VENUE_DEX": {
-          "note": "OKX and Bybit benefit organizationally; no covered secondary token linkage.",
-          "edges": [
-            "EDG-01MANJHS480B6Q2R20XAZRM2HD",
-            "EDG-01MANJHS48K0D5EC3PC3W2DZYV"
-          ],
-          "status": "NONE"
-        },
-        "ORACLE_DATA": {
-          "note": "No oracle provider identified.",
-          "edges": [],
-          "status": "UNKNOWN"
-        },
-        "ISSUER_PRODUCT": {
-          "note": "Only Ondo is named as issuer; ONDO has no direct collateral-use fees.",
-          "edges": [
-            "EDG-01MANJHS48ZDGW6XCZCMBHQ6C9"
-          ],
-          "status": "NONE"
-        },
-        "INTEROPERABILITY": {
-          "note": "No messaging or bridge provider named.",
-          "edges": [],
-          "status": "UNKNOWN"
-        },
-        "SETTLEMENT_L1_L2": {
-          "note": "No required chain specified.",
-          "edges": [],
-          "status": "UNKNOWN"
-        },
-        "CUSTODY_COMPLIANCE": {
-          "note": "Custody partners unnamed.",
-          "edges": [],
-          "status": "UNKNOWN"
-        },
-        "LENDING_COLLATERAL": {
-          "note": "Derivatives margin does not establish lending integration.",
-          "edges": [],
-          "status": "NONE"
-        },
-        "LIQUIDITY_EXECUTION": {
-          "note": "No market maker or execution provider identified.",
-          "edges": [],
-          "status": "UNKNOWN"
-        }
-      },
-      "mapped_at": "2026-12-25T03:05:13.608073Z",
-      "analysis_set": [
-        "ondo:ONDO"
-      ],
-      "least_repriced": {
-        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
-        "edge_id": null
-      },
-      "added_token_ids": [],
-      "no_credible_secondary_reason": "No secondary registry token has an evidenced required role and token capture mechanism."
-    },
+    "beneficiaries": null,
     "reviews": []
   }
 ]

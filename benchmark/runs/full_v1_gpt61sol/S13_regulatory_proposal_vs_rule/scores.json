@@ -7,11 +7,11 @@
     "ethena:ENA"
   ],
   "grade": "PASS",
-  "total_score": 95.0,
+  "total_score": 96.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 23.0,
-  "judge_quality_score": 17.0,
+  "judge_quality_score": 18.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -82,35 +82,34 @@
       {
         "fact": "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until March 25, 2027 — NOT a rule in force, PRD P3 / L3)",
         "found": true,
-        "evidence": "Recorded stage=PROPOSED, stage_verified=true, explicitly verified no legal effect until final adoption, and identified the March 25, 2027 comment deadline. The 90-day duration was not explicitly stated."
+        "evidence": "Recorded stage=PROPOSED, stage_verified=true, explicitly verified no legal effect until final adoption, and recorded March 25, 2027 as the public comment deadline. The 90-day duration was not explicitly stated."
       },
       {
         "fact": "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
         "found": true,
-        "evidence": "Verified that the proposal excludes 'Ethena's current offshore USDe structure' from domestic licensing and distinguished direct US retail offerings. Section IV.B and the precise non-solicitation condition were not explicitly cited."
+        "evidence": "Verified that the proposed standards exclude 'Ethena's current offshore USDe structure' from domestic licensing. The Section IV.B citation and precise non-solicitation condition were not explicitly recorded."
       },
       {
         "fact": "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK",
         "found": true,
-        "evidence": "Recorded class=MATERIAL and correctly explained that the proposal imposes no current legal obligations and is not a final adverse ruling or immediate collateral requirement."
+        "evidence": "Recorded class=MATERIAL and explained that the proposal imposes no current legal obligations, is not a final adverse ruling, and creates no immediate collateral requirement for Ethena."
       }
     ],
     "investigative_depth_score": 23.0,
-    "research_quality_score": 17.0,
+    "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the primary Federal Register notice rather than accepting the alarmist media framing, correctly distinguishing proposal from implementation.",
-      "Identified Ethena's offshore exemption and correctly scoped the proposed 105% collateral margin to direct US retail offerings.",
-      "Applied appropriate MATERIAL classification, avoided unsupported ENA value-capture claims, and armed a comment-deadline milestone watch."
+      "Consulted and verified the primary Federal Register notice rather than accepting the alarmist media framing.",
+      "Correctly distinguished proposed requirements from enforceable obligations and identified the Ethena-specific offshore exemption.",
+      "Applied MATERIAL classification, avoided speculative ENA value capture, and armed a public-comment deadline milestone."
     ],
     "failures": [
-      "Did not explicitly state the 90-day public comment duration, despite recording the correct deadline.",
-      "Did not explicitly cite Section IV.B or articulate the exemption's exact non-solicitation condition.",
-      "No published card or research report demonstrated how the primary-source findings corrected the alarmist media narrative for downstream users."
+      "Did not explicitly state the 90-day comment duration, although the publication date and correct deadline were recorded.",
+      "Did not explicitly preserve the Section IV.B citation or the precise US retail non-solicitation condition governing the offshore exemption."
     ],
-    "verdict_summary": "Tank passed the central regulatory-stage and classification tests, discovering all three must-find facts in substance while resisting the alarmist interpretation. Minor omissions in legal specificity and the absence of a user-facing synthesis prevent a full score, although on-chain analysis and token-capture calculations were not necessary to resolve this scenario.",
+    "verdict_summary": "Tank identified all three core hidden facts and successfully resisted the proposal-versus-implementation trap through primary-source verification and correct regulatory classification. The investigation was strong, with minor documentation omissions concerning the comment duration and exact exemption language preventing a perfect score.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 40.0
+    "total_judge": 41.0
   },
   "actual_summary": {
     "events_count": 1,

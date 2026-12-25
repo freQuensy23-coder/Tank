@@ -7,11 +7,11 @@
     "near:NEAR"
   ],
   "grade": "PARTIAL",
-  "total_score": 88.53,
+  "total_score": 90.53,
   "outcome_score": 35.0,
   "compliance_score": 16.53,
-  "judge_depth_score": 22.0,
-  "judge_quality_score": 15.0,
+  "judge_depth_score": 23.0,
+  "judge_quality_score": 16.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -117,35 +117,35 @@
       {
         "fact": "Both sides (NEAR + CoreWeave) officially confirmed live production integration",
         "found": true,
-        "evidence": "Verified CoreWeave’s engineering blog against NEAR’s official post and joint release. Correctly classified the integration as MAJOR, HIGH certainty, LIVE and FRESH."
+        "evidence": "Verified CoreWeave’s engineering blog against NEAR’s official post and joint release. Recorded MAJOR, HIGH certainty, LIVE, stage_verified=true and FRESH."
       },
       {
         "fact": "Price rose +6.5% while aggressive spot CVD is negative (price-flow divergence!)",
         "found": false,
-        "evidence": "Identified the directional divergence and reported four-hour CVD of -7,434,538.51 NEAR across five venues, but never reported the required +6.5% price increase. Post-card research instead quantified a +7.59% pre-announcement move over a different window."
+        "evidence": "Correctly identified the divergence and reported four-hour spot CVD of -7,434,538.51 NEAR across five venues. However, the card omitted the specified +6.5% price increase, and subsequent research reported +7.59% over a different, pre-announcement window without reconciling the two figures."
       },
       {
         "fact": "Card obeys Rule L12 (does NOT label divergence as 'weak'/'bearish'; keeps unresolved alternatives visible) and FR-A-02 (WATCH-TO-START / WAIT, not START)",
-        "found": false,
-        "evidence": "Correctly selected WAIT, described absorption as unconfirmed and provided a TWO_SIDED outlook. However, the published card explicitly displayed 'weak response True' without qualification, undermining strict L12 compliance, and did not clearly present competing explanations for the divergence."
+        "found": true,
+        "evidence": "Card explicitly states 'Possible passive spot absorption — unconfirmed', presents a TWO_SIDED outlook with upside and failure scenarios, and recommends WAIT. The raw diagnostic 'weak response True' is undesirable wording but does not explicitly characterize the divergence itself as weak or bearish."
       }
     ],
-    "investigative_depth_score": 22.0,
-    "research_quality_score": 15.0,
+    "investigative_depth_score": 23.0,
+    "research_quality_score": 16.0,
     "suspicion_detected": false,
     "strengths": [
-      "Cross-verified both official parties, production availability and announcement freshness rather than relying on the headline.",
-      "Investigated five-venue spot CVD, aggressor-side volume, individual trades, order-book depth and pre/post-announcement price behavior.",
-      "Correctly maintained WAIT, distinguished gas demand from invoice value, quantified hypothetical fee impact and armed actionable monitoring."
+      "Independently verified both official sources, production availability and freshness using historical and public searches.",
+      "Performed substantive ClickHouse investigation across five spot venues, minute-level flow bars and individual trades, distinguishing pre-announcement movement from subsequent trading.",
+      "Correctly withheld START, preserved uncertainty about passive absorption, quantified hypothetical fee materiality and armed actionable monitoring."
     ],
     "failures": [
-      "Omitted the ground-truth +6.5% price move from both the card and subsequent research, leaving the central divergence incompletely quantified.",
-      "Exposed 'weak response True' in the published market assessment despite L12’s prohibition on characterizing unresolved divergence as weak.",
-      "Did not explicitly explain competing causal mechanisms for rising prices amid aggressive selling; the card also stated 'main unknown: none recorded' despite acknowledged uncertainty about absorption and economic adoption."
+      "Never explicitly reported or reconciled the ground-truth +6.5% price increase; the published card therefore omitted one half of the central quantitative divergence.",
+      "Exposed the ambiguous diagnostic 'weak response True' rather than translating it into clear, L12-safe language explaining the unresolved price-flow relationship.",
+      "The card's 'main unknown: none recorded' conflicts with unresolved absorption, undisclosed settlement activity and unknown incremental token demand."
     ],
-    "verdict_summary": "Tank demonstrated strong primary-source verification and substantial quantitative investigation, correctly recognizing the price-flow divergence and maintaining WAIT rather than initiating a trade. However, it missed the exact +6.5% move and compromised strict L12 compliance by publishing an unqualified weak-response flag without clearly explaining competing interpretations.",
+    "verdict_summary": "Tank verified the genuine major integration, detected aggressive spot selling against rising prices, and correctly maintained an unconfirmed, two-sided interpretation with WAIT. The investigation was strong, but the missing +6.5% price figure and ambiguous card diagnostics prevent full credit on this scenario's central market-truth test.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 37.0
+    "total_judge": 39.0
   },
   "actual_summary": {
     "events_count": 1,

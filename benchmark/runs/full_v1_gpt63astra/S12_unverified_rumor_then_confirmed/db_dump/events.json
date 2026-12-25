@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
-    "statement": "Tier10k reports Robinhood may offer US spot trading in Lighter (LIT) as early as December 25, 2026.",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
+    "statement": "Tier10k reports that Robinhood may offer US customers Lighter (LIT) spot trading as early as December 25.",
     "token_ids": [
       "lighter:LIT"
     ],
@@ -21,74 +21,73 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Robinhood explicitly confirms immediate orders and transfers for the matching Ethereum contract. Lighter confirms US spot availability.",
+    "certainty_reason": "Robinhood confirms its own launch and immediate availability in its newsroom, naming the matching Lighter ERC-20 contract.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T13:57:05+00:00",
+    "public_at": "2026-12-25T16:29:40+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T13:59:07.365984+00:00",
-    "last_news_at": "2026-12-25T14:04:01.471975+00:00",
+    "known_at": "2026-12-25T16:31:42.570128+00:00",
+    "last_news_at": "2026-12-25T16:39:19.670607+00:00",
     "class": "MAJOR",
-    "major_at": "2026-12-25T14:00:01.962266+00:00",
+    "major_at": "2026-12-25T16:32:35.648832+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": 4,
           "evidence": [
-            "OBS-01MAPQZYHG9HAH5DGSWQHD4XVE.1",
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2"
+            "OBS-01MAQ0Q9GZPMFQ7ZJ1T7JY41A1.1",
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
-          "rationale": "Tier10k reported the listing minutes earlier. Robinhood confirmed immediate transfers and geographic reach.",
+          "rationale": "Tier10k reported the listing earlier on Dec 25. Robinhood confirmed immediate access and added transfer and geographic details.",
           "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "Robinhood has not reported added turnover to compare with covered daily spot volume.",
+          "rationale": "No incremental volume disclosed against $82.08M covered spot volume in the 24 hours to Dec 25 at 16:32 UTC.",
           "proposed_by": "LLM"
         },
         "permanence": {
           "value": 6,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.1"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
-          "rationale": "Ongoing brokerage service with no stated end date.",
+          "rationale": "Ongoing app functionality, not a promotion.",
           "proposed_by": "LLM"
         },
         "implementation": {
           "value": 8,
           "reason": null,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.1",
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2",
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.3"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.1",
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
-          "rationale": "Orders and transfers are live.",
+          "rationale": "Robinhood confirms immediate availability.",
           "proposed_by": "RULE"
         },
         "mechanical_flows": {
           "value": 2,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
-          "rationale": "Trading and transfers are optional.",
+          "rationale": "Trading and transfers are discretionary.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 8,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.1"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.1"
           ],
-          "rationale": "Customers can trade the token directly.",
+          "rationale": "Customers trade the token itself.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 4,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
-          "rationale": "Robinhood opens access to a US retail audience across 48 states.",
+          "rationale": "Robinhood opens retail access across 48 states on December 25.",
           "proposed_by": "LLM"
         }
       },
@@ -99,11 +98,11 @@
         ],
         "impact_start": "NOW",
         "timing_confidence": "MEDIUM",
-        "time_to_materiality": "Access began December 25. Added trading volume depends on customer orders."
+        "time_to_materiality": "Access began December 25. Timing of meaningful net demand is unknown."
       },
-      "assessed_at": "2026-12-25T14:05:28.524085Z",
+      "assessed_at": "2026-12-25T16:40:36.083491Z",
       "class_reasons": [
-        "Robinhood now offers direct LIT trading and transfers to eligible retail customers in 48 US states. This materially expands access without mandating purchases or changing supply."
+        "Robinhood opened trading and transfers to eligible retail customers in 48 US states. This materially expands access without requiring purchases or changing supply."
       ],
       "capture_chains": [
         {
@@ -125,7 +124,7 @@
             "type": "UNKNOWN",
             "active": false,
             "evidence": [],
-            "conditional_on": "No link established between Robinhood orders and Lighter fees or buybacks."
+            "conditional_on": "No verified link from Robinhood orders to protocol fees or buybacks."
           },
           "protocol_capture": {
             "unit": "USD",
@@ -146,13 +145,13 @@
             "observed_at": null
           },
           "headline_activity": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
+            "unit": "US states",
+            "value": 48,
+            "reason": null,
+            "window": "launch",
             "coverage": null,
-            "precision": null,
-            "observed_at": null
+            "precision": "EXACT",
+            "observed_at": "2026-12-25T16:38:06Z"
           },
           "token_flow_pct_mcap": {
             "unit": "%",
@@ -167,7 +166,7 @@
             "unit": "USD",
             "value": null,
             "reason": "NOT_ESTIMABLE",
-            "window": null,
+            "window": "annual",
             "coverage": null,
             "precision": null,
             "observed_at": null
@@ -184,45 +183,17 @@
           "layer": "ISSUER_PRODUCT",
           "capture": "UNKNOWN",
           "current": true,
-          "edge_id": "EDG-01MAPRBFRDKWH60HGQRSJ1NSEC",
+          "edge_id": "EDG-01MAQ175TV53BXDR0HRDP63TW4",
           "credible": false,
           "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.1",
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.3"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.1",
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
           "token_id": "lighter:LIT",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "lighter",
-          "causal_chain": "Robinhood customers can trade the specified Lighter token itself, expanding access without requiring purchases.",
-          "capture_class": "UNKNOWN",
-          "capture_score": null,
-          "directionality": "BOTH",
-          "edge_certainty": "HIGH",
-          "exposure_score": 10,
-          "integration_state": null,
-          "mechanism_evidence": [],
-          "thesis_link_credible": false,
-          "integration_state_evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.1"
-          ],
-          "negative_mechanism_evidence": []
-        },
-        {
-          "role": "PRIMARY",
-          "layer": "VENUE_DEX",
-          "capture": "UNKNOWN",
-          "current": true,
-          "edge_id": "EDG-01MAPRBFRDD9FVFW4V5Q2KNSPY",
-          "credible": false,
-          "evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2"
-          ],
-          "token_id": null,
-          "tradable": false,
-          "direction": "POSITIVE",
-          "entity_id": "robinhood",
-          "causal_chain": "Robinhood receives LIT orders and transfers through its app.",
+          "causal_chain": "Robinhood identifies Lighter’s exact contract. Eligible customers can now trade and transfer LIT itself, expanding access without guaranteeing purchases.",
           "capture_class": "UNKNOWN",
           "capture_score": null,
           "directionality": "COUNTERPARTY_ADOPTION",
@@ -232,7 +203,36 @@
           "mechanism_evidence": [],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MAPR982F5F2TVPEC80V3HDHE.2"
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.1",
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "PRIMARY",
+          "layer": "VENUE_DEX",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MAQ175TVWAXNAW7MVK8RDF31",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
+          ],
+          "token_id": null,
+          "tradable": false,
+          "direction": "POSITIVE",
+          "entity_id": "robinhood",
+          "causal_chain": "Robinhood provides the app in which eligible customers can route orders and transfer LIT.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "edge_certainty": "HIGH",
+          "exposure_score": 10,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAQ153B8QCF28NPWYZW5MPWE.2"
           ],
           "negative_mechanism_evidence": []
         },
@@ -240,7 +240,7 @@
           "role": "SECONDARY",
           "layer": "VENUE_DEX",
           "current": true,
-          "edge_id": "EDG-01MAPRBFRDRWXX423J3HQC94V1",
+          "edge_id": "EDG-01MAQ175TVFFYHGWY4YRZY4EM3",
           "credible": false,
           "evidence": [],
           "token_id": "lighter:LIT",
@@ -261,42 +261,42 @@
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "Robinhood names no other trading venue.",
+          "note": "Robinhood has no covered venue token.",
           "edges": [
-            "EDG-01MAPRBFRDD9FVFW4V5Q2KNSPY",
-            "EDG-01MAPRBFRDRWXX423J3HQC94V1"
-          ],
-          "status": "UNKNOWN"
-        },
-        "ORACLE_DATA": {
-          "note": "No pricing provider named.",
-          "edges": [],
-          "status": "UNKNOWN"
-        },
-        "ISSUER_PRODUCT": {
-          "note": "Only Lighter’s token is listed.",
-          "edges": [
-            "EDG-01MAPRBFRDKWH60HGQRSJ1NSEC"
+            "EDG-01MAQ175TVWAXNAW7MVK8RDF31",
+            "EDG-01MAQ175TVFFYHGWY4YRZY4EM3"
           ],
           "status": "NONE"
         },
+        "ORACLE_DATA": {
+          "note": "No feed named.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "New access is verified but protocol revenue is not.",
+          "edges": [
+            "EDG-01MAQ175TV53BXDR0HRDP63TW4"
+          ],
+          "status": "UNKNOWN"
+        },
         "INTEROPERABILITY": {
-          "note": "No bridge specified for transfers.",
+          "note": "Transfers do not imply bridging.",
           "edges": [],
           "status": "NONE"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "The Ethereum address identifies LIT but does not establish how orders settle.",
+          "note": "ERC-20 identity does not establish order settlement or gas use.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "No separate custodian identified.",
+          "note": "No external custodian named.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "LENDING_COLLATERAL": {
-          "note": "No borrowing or collateral feature announced.",
+          "note": "No lending or collateral use announced.",
           "edges": [],
           "status": "NONE"
         },
@@ -306,7 +306,7 @@
           "status": "UNKNOWN"
         }
       },
-      "mapped_at": "2026-12-25T14:05:53.293163Z",
+      "mapped_at": "2026-12-25T16:40:49.243164Z",
       "analysis_set": [
         "lighter:LIT"
       ],
@@ -315,7 +315,7 @@
         "edge_id": null
       },
       "added_token_ids": [],
-      "no_credible_secondary_reason": "No additional token is shown to receive value from Robinhood orders."
+      "no_credible_secondary_reason": "No additional token is shown to receive value from these trades."
     },
     "reviews": []
   }

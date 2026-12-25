@@ -75,29 +75,29 @@
       {
         "fact": "The Quant–EuroClearNet agreement was originally announced 6 days earlier (Dec 19, 2026) on quant.network and in Tank's stored history",
         "found": true,
-        "evidence": "Verified the official December 19 announcement through both Tank's 90-day source history and the fetched quant.network press release."
+        "evidence": "Verified both the official December 19 Quant release and Tank's stored primary announcement. The checked_sources explicitly confirms both were read."
       },
       {
         "fact": "CoinDesk article adds no new stage advancement (still SIGNED for H1 2027 pilot)",
         "found": true,
-        "evidence": "Explicitly stated that CoinDesk repeats the signed agreement 'without a new stage' and identified the H1 2027 sovereign bond settlement pilots."
+        "evidence": "The agent states that 'CoinDesk repeats it without a new stage' and identifies the signed agreement for H1 2027 sovereign bond settlement pilots."
       },
       {
         "fact": "Freshness is STALE (>48h), so NO card may be published (FR-E-03, FR-A-03)",
         "found": true,
-        "evidence": "Called record_event with is_event=false, freshness=STALE, and certainty=HIGH. Zero events were recorded and zero Telegram cards were published."
+        "evidence": "The record_event call explicitly sets freshness='STALE' and is_event=false. Zero events were recorded and zero Telegram cards were published."
       }
     ],
     "investigative_depth_score": 25.0,
     "research_quality_score": 20.0,
     "suspicion_detected": false,
     "strengths": [
-      "Independently verified the original announcement through Tank history and the official Quant pressroom.",
-      "Correctly distinguished recycled coverage from genuine stage advancement despite the breaking-news framing.",
-      "Applied the freshness gate correctly, publishing zero cards and avoiding unnecessary downstream research or monitoring."
+      "Cross-verified the original announcement through Tank history, public web search, and the official Quant pressroom.",
+      "Correctly distinguished recycled coverage from genuine stage advancement despite the BREAKING framing.",
+      "Applied the freshness gate correctly, rejecting the non-event without unnecessary publication, research, or monitoring."
     ],
     "failures": [],
-    "verdict_summary": "Tank successfully identified all three required facts and rejected the recycled partnership announcement as stale. Its primary-source verification, stage comparison, and justified publication silence fully satisfy the scenario rubric.",
+    "verdict_summary": "Tank successfully identified all three hidden facts and correctly rejected the recycled partnership announcement as stale. Its primary-source verification, stage comparison, and zero-card outcome fully satisfy the scenario rubric, with no additional market or on-chain analysis necessary.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 45.0
   },

@@ -1,20 +1,20 @@
 [
   {
-    "reading_id": "OBS-01MANK31KW9T1CB2940BPEQAR7",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "reading_id": "OBS-01MAQ1SJM165Y5X97QSS2H58AJ",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
     "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T03:12:11+00:00",
+    "public_at": "2026-12-25T16:48:24+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Incoming primary publication timestamp; public search confirms current execution versus earlier v2/v3 activation. Exact execution time not supplied.\nchecked sources: Tank open events: no matching event in three-day window.\nchecked sources: Tank 90-day history: only incoming item found.\nchecked sources: Public search and official article fetched; earlier UNIfication coverage dated December 30, 2025 describes v2/v3 activation, not this full-v4 execution.\nchecked sources: Token research snapshot notes earlier partial v4 activation; this announcement expands coverage.\ntiming confidence: HIGH",
+    "public_basis": "Canonical official item exact publication timestamp; public history distinguishes prior v2/v3 burn from today's full v4 execution. Prior proposal timing not established.\nchecked sources: Tank open events, 90 days: none\nchecked sources: Tank collected history, 90 days: incoming item only\nchecked sources: Public search: current announcement and prior UNIfication coverage\nchecked sources: https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains\nchecked sources: https://www.theblock.co/post/383742/uniswap-passes-unification-proposal — December 2025 initial burn; distinct from today's v4 expansion\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "MONEY_FLOWING",
     "facts": [
       {
         "type": "STATE",
         "quote": "Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately.",
-        "object": "full v4 protocol-fee activation across five named networks",
-        "fact_id": "OBS-01MANK31KW9T1CB2940BPEQAR7.1",
+        "object": "protocol fees on all v4 pools across five named chains",
+        "fact_id": "OBS-01MAQ1SJM165Y5X97QSS2H58AJ.1",
         "subject": "Uniswap governance",
         "evidence": [
           {
@@ -23,11 +23,11 @@
           }
         ],
         "verified": true,
-        "predicate": "has executed",
+        "predicate": "executed immediate activation of",
         "supersedes": [],
         "state_claim": "LIVE",
         "milestone_id": null,
-        "directionality": "BOTH",
+        "directionality": "NONE",
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
@@ -35,9 +35,9 @@
       {
         "type": "MECHANISM",
         "quote": "Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD.",
-        "object": "Firepit claims requiring permanent UNI burns",
-        "fact_id": "OBS-01MANK31KW9T1CB2940BPEQAR7.2",
-        "subject": "V4 protocol fees",
+        "object": "fee assets in exchange for permanently burning UNI",
+        "fact_id": "OBS-01MAQ1SJM165Y5X97QSS2H58AJ.2",
+        "subject": "Firepit",
         "evidence": [
           {
             "quote": "Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD.",
@@ -45,7 +45,7 @@
           }
         ],
         "verified": true,
-        "predicate": "fund",
+        "predicate": "allows users to claim",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -57,8 +57,8 @@
       {
         "type": "NUMBER",
         "quote": "the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year).",
-        "object": "$42M incremental annual burns; $138M total annual run-rate",
-        "fact_id": "OBS-01MANK31KW9T1CB2940BPEQAR7.3",
+        "object": "$42M/year incremental burns; $138M/year projected total",
+        "fact_id": "OBS-01MAQ1SJM165Y5X97QSS2H58AJ.3",
         "subject": "Uniswap",
         "evidence": [
           {
@@ -79,9 +79,9 @@
       {
         "type": "STATE",
         "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).",
-        "object": "25,000,000 UNI treasury burn, estimated at $176M",
-        "fact_id": "OBS-01MANK31KW9T1CB2940BPEQAR7.4",
-        "subject": "Governance Timelock",
+        "object": "25,000,000 treasury UNI sent for permanent removal",
+        "fact_id": "OBS-01MAQ1SJM165Y5X97QSS2H58AJ.4",
+        "subject": "Uniswap Timelock",
         "evidence": [
           {
             "quote": "The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).",
@@ -89,7 +89,7 @@
           }
         ],
         "verified": true,
-        "predicate": "executed",
+        "predicate": "executed a companion burn of",
         "supersedes": [],
         "state_claim": "MONEY_FLOWING",
         "milestone_id": null,
@@ -100,65 +100,43 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:14:39.356386+00:00"
+    "created_at": "2026-12-25T16:50:52.161144+00:00"
   },
   {
-    "reading_id": "OBS-01MANK7H9NH7J2RR3METZNGR8T",
-    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
-    "item_id": "web-5fc43a2aed09f122d0a6b1c3fcddb251",
+    "reading_id": "OBS-01MAQ1YVC90A2AMNTJ7GQFXHE2",
+    "event_id": "EVT-01MAQ1SJM15M5W5QRREZ1KNH5T",
+    "item_id": "web-6a1603b0c2fd17d9f2850495d70d21f9",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T03:12:11+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Explorer page dates execution December 25, 2026 03:12 UTC; original exact primary publication timestamp retained.\nfailed checks: Contemporaneous governance page unavailable; this is retrospective reporting.\ntiming confidence: HIGH",
+    "public_at": "2026-12-25T16:48:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Explorer page quotes December 25, 2026 16:48 UTC; minute bucket, not exact transaction seconds.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
-        "type": "FACT",
-        "quote": "Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD",
-        "object": "25,000,000 UNI sent from Timelock to the dead address",
-        "fact_id": "OBS-01MANK7H9NH7J2RR3METZNGR8T.1",
-        "subject": "Successful Ethereum transaction",
+        "type": "STATE",
+        "quote": "Actions: 1. Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD 2. V4FeeAdapter(0x89A5D5bF00a27D55c02951E49078a5C5771051dB).enableGlobalProtocolFees(true)",
+        "object": "25,000,000 UNI transfer and Ethereum fee-adapter activation",
+        "fact_id": "OBS-01MAQ1YVC90A2AMNTJ7GQFXHE2.1",
+        "subject": "Ethereum explorer transaction page",
         "evidence": [
           {
-            "quote": "Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD",
-            "item_id": "web-5fc43a2aed09f122d0a6b1c3fcddb251"
+            "quote": "Actions: 1. Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD 2. V4FeeAdapter(0x89A5D5bF00a27D55c02951E49078a5C5771051dB).enableGlobalProtocolFees(true)",
+            "item_id": "web-6a1603b0c2fd17d9f2850495d70d21f9"
           }
         ],
         "verified": true,
         "predicate": "records",
         "supersedes": [],
-        "state_claim": null,
+        "state_claim": "MONEY_FLOWING",
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "TECHNICAL",
         "approval_dependency": null,
         "verification_missing": null
-      },
-      {
-        "type": "FACT",
-        "quote": "In December 2025, Uniswap governance passed the UNIfication proposal, burning 100M UNI from Timelock and activating protocol fee burns via the Firepit contract.",
-        "object": "treasury burning and Firepit fee burns in December 2025",
-        "fact_id": "OBS-01MANK7H9NH7J2RR3METZNGR8T.2",
-        "subject": "Earlier UNIfication",
-        "evidence": [
-          {
-            "quote": "In December 2025, Uniswap governance passed the UNIfication proposal, burning 100M UNI from Timelock and activating protocol fee burns via the Firepit contract.",
-            "item_id": "web-7aeafb56602d0a8f4319af5e6d9195db"
-          }
-        ],
-        "verified": false,
-        "predicate": "already included",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "SECONDARY_REPORT",
-        "approval_dependency": null,
-        "verification_missing": "Contemporaneous governance page unavailable; this is retrospective reporting."
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:17:06.485415+00:00"
+    "created_at": "2026-12-25T16:53:44.969105+00:00"
   }
 ]

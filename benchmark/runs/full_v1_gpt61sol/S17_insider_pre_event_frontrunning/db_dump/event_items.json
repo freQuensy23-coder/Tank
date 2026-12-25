@@ -1,12 +1,12 @@
 [
   {
-    "reading_id": "OBS-01MANJE4H0FZEJDBH0KYXRAHG5",
-    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
+    "reading_id": "OBS-01MAQ24DW2FD7HW3VEGPBHHHHZ",
+    "event_id": "EVT-01MAQ24DW2AJDPR8A7HN64XREG",
     "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T02:59:47+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Official post exact timestamp; linked release dated December 25 02:59 UTC. Tank and public search found no earlier specific activation.\nchecked sources: Tank open events: no matching Aerodrome event\nchecked sources: Tank 90-day history: only incoming announcement\nchecked sources: Public web search: matching project and Coinbase releases; no earlier announcement found\nchecked sources: https://aero.xyz/articles/coinbase-prime-direct-routing\ntiming confidence: HIGH",
+    "public_at": "2026-12-25T16:53:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Official article dates activation announcement to 16:53 UTC; account publication is 16:53:29 UTC. Searches found no earlier specific activation.\nchecked sources: Tank open events: no matching Aerodrome routing event.\nchecked sources: Tank 90-day item search: no earlier matching report.\nchecked sources: Public web search found today's official Aero article and Coinbase confirmation; no earlier routing announcement surfaced.\nchecked sources: Read official Aero article dated December 25, 2026 16:53 UTC.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
@@ -14,7 +14,7 @@
         "type": "STATE",
         "quote": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum",
         "object": "Aero pools on Base and Ethereum",
-        "fact_id": "OBS-01MANJE4H0FZEJDBH0KYXRAHG5.1",
+        "fact_id": "OBS-01MAQ24DW2FD7HW3VEGPBHHHHZ.1",
         "subject": "Coinbase Prime",
         "evidence": [
           {
@@ -23,11 +23,11 @@
           }
         ],
         "verified": true,
-        "predicate": "now routes institutional orders into",
+        "predicate": "now routes institutional orders directly into",
         "supersedes": [],
         "state_claim": "LIVE",
         "milestone_id": null,
-        "directionality": "COUNTERPARTY_ADOPTION",
+        "directionality": "BOTH",
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
@@ -36,7 +36,7 @@
         "type": "MECHANISM",
         "quote": "100% of swap fees distributed to sAERO lockers",
         "object": "100% of swap fees",
-        "fact_id": "OBS-01MANJE4H0FZEJDBH0KYXRAHG5.2",
+        "fact_id": "OBS-01MAQ24DW2FD7HW3VEGPBHHHHZ.2",
         "subject": "sAERO lockers",
         "evidence": [
           {
@@ -56,16 +56,16 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:03:14.208497+00:00"
+    "created_at": "2026-12-25T16:56:47.746514+00:00"
   },
   {
-    "reading_id": "OBS-01MANJF1V2575BWX7K4TQE4RP2",
-    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
+    "reading_id": "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q",
+    "event_id": "EVT-01MAQ24DW2AJDPR8A7HN64XREG",
     "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T02:59:47+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Coinbase and Aero releases dated December 25 02:59 UTC; original official post provides exact publication timestamp.\ntiming confidence: HIGH",
+    "public_at": "2026-12-25T16:53:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Both official pages date this activation to December 25 at 16:53 UTC; account post is 16:53:29 UTC.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
@@ -73,12 +73,12 @@
         "type": "STATE",
         "quote": "Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.",
         "object": "Aero pools for eligible institutional clients",
-        "fact_id": "OBS-01MANJF1V2575BWX7K4TQE4RP2.1",
-        "subject": "Coinbase Prime router",
+        "fact_id": "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.1",
+        "subject": "Coinbase Prime's router",
         "evidence": [
           {
             "quote": "Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.",
-            "item_id": "web-99b3e9326116e476b907189be9229068"
+            "item_id": "web-a5f424d400babee52d9b6b3a71c4d4f5"
           }
         ],
         "verified": true,
@@ -93,38 +93,51 @@
       },
       {
         "type": "MECHANISM",
-        "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
-        "object": "all protocol swap fees from routed institutional volume",
-        "fact_id": "OBS-01MANJF1V2575BWX7K4TQE4RP2.2",
+        "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap).",
+        "object": "100% of routed institutional protocol swap fees",
+        "fact_id": "OBS-01MAQ25ACXQE06EW4RZ6JGZB9Q.2",
         "subject": "sAERO lockers",
         "evidence": [
           {
-            "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
-            "item_id": "web-e304e4052afcc476d152080ec77716f5"
+            "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers (currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap).",
+            "item_id": "web-f636eb2ec8f36799eebc06e15827bb61"
           }
         ],
         "verified": true,
         "predicate": "receive",
-        "supersedes": [
-          "OBS-01MANJE4H0FZEJDBH0KYXRAHG5.2"
-        ],
+        "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
-      },
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T16:57:16.957835+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAQ2CX5C60K5DPE7K1R8GTN1",
+    "event_id": "EVT-01MAQ24DW2AJDPR8A7HN64XREG",
+    "item_id": "web-ade7f61f23e15173e6188786baff862c",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T16:53:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Timing of the routing activation remains December 25 at 16:53 UTC; upgrade-page figures are background estimates, not a new supply event.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
       {
         "type": "NUMBER",
-        "quote": "currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap",
-        "object": "approximately $7.35M monthly holders' revenue; $392M circulating capitalization",
-        "fact_id": "OBS-01MANJF1V2575BWX7K4TQE4RP2.3",
-        "subject": "Aero",
+        "quote": "Total supply is 2.14B AERO (~1.06B staked as sAERO, ~700M circulating, market cap ~$392M).",
+        "object": "2.14B AERO total; about 1.06B staked and 700M circulating",
+        "fact_id": "OBS-01MAQ2CX5C60K5DPE7K1R8GTN1.1",
+        "subject": "Aero upgrade page",
         "evidence": [
           {
-            "quote": "currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap",
-            "item_id": "web-e304e4052afcc476d152080ec77716f5"
+            "quote": "Total supply is 2.14B AERO (~1.06B staked as sAERO, ~700M circulating, market cap ~$392M).",
+            "item_id": "web-ade7f61f23e15173e6188786baff862c"
           }
         ],
         "verified": true,
@@ -136,36 +149,58 @@
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Launched October 22, 2026 by Dromos Labs, the unified Aero protocol merged Aerodrome and Velodrome across Base, Ethereum, OP Mainnet, Arbitrum, and Robinhood Chain.",
+        "object": "Aerodrome and Velodrome across multiple networks",
+        "fact_id": "OBS-01MAQ2CX5C60K5DPE7K1R8GTN1.2",
+        "subject": "Unified Aero protocol",
+        "evidence": [
+          {
+            "quote": "Launched October 22, 2026 by Dromos Labs, the unified Aero protocol merged Aerodrome and Velodrome across Base, Ethereum, OP Mainnet, Arbitrum, and Robinhood Chain.",
+            "item_id": "web-ade7f61f23e15173e6188786baff862c"
+          }
+        ],
+        "verified": true,
+        "predicate": "merged",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T03:03:44.226012+00:00"
+    "created_at": "2026-12-25T17:01:25.548521+00:00"
   },
   {
-    "reading_id": "OBS-01MANJK0GBRAMKKJ46JH1XETKJ",
-    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
-    "item_id": "web-c45b4b6a60e880efc94df5e0584e7387",
-    "link": "CONTRADICTION",
-    "public_at": "2026-12-25T03:05:31.750165+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Collection time of live provider response; underlying measurement end and coverage are not supplied.\ntiming confidence: LOW",
+    "reading_id": "OBS-01MAQ2EEABG6K1RXN2WJZZ1XN1",
+    "event_id": "EVT-01MAQ24DW2AJDPR8A7HN64XREG",
+    "item_id": "web-56d49080a5d7df7136923262d2b98d0d",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T16:53:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Routing timing unchanged. Provider endpoint was read at 17:01:54 UTC; its 30-day baseline differs from Aero's stated monthly figure and the stored parent-rollup snapshot.\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
         "type": "NUMBER",
         "quote": "{\"name\":\"aero\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-        "object": "$125,000 in 24 hours; $3.75M in 30 days",
-        "fact_id": "OBS-01MANJK0GBRAMKKJ46JH1XETKJ.1",
-        "subject": "DefiLlama Aero endpoint",
+        "object": "$125,000 per 24 hours and $3.75M per 30 days",
+        "fact_id": "OBS-01MAQ2EEABG6K1RXN2WJZZ1XN1.1",
+        "subject": "DefiLlama's aero endpoint",
         "evidence": [
           {
             "quote": "{\"name\":\"aero\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-            "item_id": "web-c45b4b6a60e880efc94df5e0584e7387"
+            "item_id": "web-56d49080a5d7df7136923262d2b98d0d"
           }
         ],
         "verified": true,
-        "predicate": "reports holders' revenue of",
+        "predicate": "reports holders revenue of",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -175,16 +210,7 @@
         "verification_missing": null
       }
     ],
-    "contradictions": [
-      {
-        "text": "Contradicting observation",
-        "fact_ids": [
-          "OBS-01MANJK0GBRAMKKJ46JH1XETKJ.1"
-        ],
-        "severity": "UNRESOLVED",
-        "token_id": null
-      }
-    ],
-    "created_at": "2026-12-25T03:05:53.931969+00:00"
+    "contradictions": [],
+    "created_at": "2026-12-25T17:02:15.883166+00:00"
   }
 ]

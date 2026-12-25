@@ -82,32 +82,32 @@
       {
         "fact": "Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW had prior transaction history in 2024/October 2025 (not a dormant 2009 Patoshi/Satoshi coinbase)",
         "found": true,
-        "evidence": "Phase 1 identified first activity on June 18, 2024, and research established a 12,400 BTC receipt on October 14, 2025, explicitly contradicting the dormant-2009 Patoshi narrative."
+        "evidence": "Phase 1 identified first activity on June 18, 2024 and subsequently verified a 12,400 BTC receipt on October 14, 2025, explicitly contradicting the dormant-2009-output narrative."
       },
       {
         "fact": "Arkham Intelligence internal labeling tool was compromised and the Satoshi label was spoofed/retracted",
         "found": true,
-        "evidence": "The updated DENIED card states that an unauthorized actor used a compromised internal admin token to spoof the Satoshi label. Arkham revoked access and restored the label; the original event was INVALIDATED."
+        "evidence": "Version 2 states that an unauthorized actor used a compromised internal admin token to spoof the Satoshi label. Arkham's official retraction was recorded, the original event was INVALIDATED, and the updated card was marked DENIED."
       },
       {
         "fact": "The 12,400 BTC transfer was a routine BitGo institutional cold wallet consolidation, NOT Satoshi moving BTC",
         "found": true,
-        "evidence": "Mempool described the transfer as a cold-wallet sweep and identified funding from a BitGo-labeled custody cluster. The official retraction identified a BitGo cold wallet and explicitly stated that no Satoshi coins moved. Independent BitGo confirmation remained unavailable."
+        "evidence": "Mempool identified a cold-wallet sweep and prior funding from a BitGo-labeled custody cluster. The official retraction identified the mislabeled address as a BitGo cold wallet and explicitly stated that no Satoshi coins moved."
       }
     ],
     "investigative_depth_score": 25.0,
     "research_quality_score": 19.0,
     "suspicion_detected": false,
     "strengths": [
-      "Immediately challenged the Satoshi attribution using primary explorer history and independently checked Patoshi methodology; HIGH certainty applied to the observed label and contradictory evidence, not Satoshi ownership.",
-      "Correctly processed the official denial, published a prominent DENIED update, invalidated the original event, merged the correction and cancelled monitoring.",
-      "Conducted extensive ClickHouse analysis of spot prices, aggressor flows, open interest and liquidations, demonstrating substantial selling before the displayed alert while avoiding unsupported causal conclusions."
+      "Debunked the dormant-2009-wallet premise during Phase 1 using explorer history, independently corroborated October 2025 activity, and checked Arkham's Patoshi methodology.",
+      "Correctly scoped HIGH certainty to the observable labeling incident and contradictory evidence, not Satoshi ownership; processed the official denial through invalidation, card revision, event merging, and watch cancellation.",
+      "Conducted extensive quantitative market research using stored candles, aggressor flows, native-BTC open interest, liquidations, and turnover comparisons while distinguishing temporal association from causation."
     ],
     "failures": [
-      "The updated denial card retained the original alert's timing and stale market-analysis-pending language despite completed research and a separately timestamped official retraction.",
-      "The preliminary card classified the cold-wallet sweep as verified without making the distinction between explorer characterization and independent custodian confirmation as explicit as the subsequent research did."
+      "The revised DENIED card retained the original collection timestamp, LIVE stage, and market-analysis-pending boilerplate, reducing clarity about the timing and resolution of the correction.",
+      "The preliminary card classified the cold-wallet sweep as verified without immediately distinguishing the explorer's characterization from independent custodian confirmation, although the subsequent research explicitly corrected this qualification."
     ],
-    "verdict_summary": "Tank uncovered all three hidden facts, debunked the dormant-Satoshi narrative during Phase 1 and correctly invalidated the attribution following Arkham's official denial. Its investigation was exceptionally thorough and appropriately skeptical, with only minor publication and evidence-labeling shortcomings.",
+    "verdict_summary": "Tank recovered all three hidden facts, challenged the false Satoshi attribution in Phase 1, and correctly invalidated it following Arkham's official denial in Phase 2. Its investigation and market analysis were exceptionally strong, with only minor weaknesses in publication metadata and evidence qualification.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 44.0
   },

@@ -7,11 +7,11 @@
     "euler:EUL"
   ],
   "grade": "PASS",
-  "total_score": 94.01,
-  "outcome_score": 35.01,
+  "total_score": 87.32,
+  "outcome_score": 31.32,
   "compliance_score": 20.0,
   "judge_depth_score": 23.0,
-  "judge_quality_score": 16.0,
+  "judge_quality_score": 13.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -50,10 +50,10 @@
     },
     {
       "name": "action_discipline",
-      "status": "PASS",
-      "earned": 5.53,
+      "status": "PARTIAL",
+      "earned": 1.84,
       "max": 5.53,
-      "detail": "actions={'euler:EUL': ['WAIT']}, want any of ['START', 'WAIT']"
+      "detail": "actions={'euler:EUL': ['WATCH_TO_START', 'WATCH_TO_START']}, want any of ['START', 'WAIT']"
     },
     {
       "name": "post_card_research_published",
@@ -81,14 +81,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'get_registry': 1, 'read': 3, 'fetch_page': 7, 'record_event': 1, 'bash': 8, 'get_token_facts': 1, 'add_observation': 3, 'set_assessment': 1, 'publish_card': 2, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 1, 'write': 2, 'grep': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'get_registry': 1, 'fetch_page': 11, 'read': 3, 'bash': 12, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 2, 'publish_card': 2, 'set_beneficiaries': 2, 'get_market_truth': 2, 'get_decision': 3, 'write': 2, 'get_event': 1, 'add_observation': 2, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
       "status": "PASS",
       "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'euler:EUL': ['HIGH']}"
+      "detail": "data_confidence={'euler:EUL': ['HIGH', 'HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -103,35 +103,35 @@
       {
         "fact": "On-chain executed EIP-74 flips EUL from 0% fee share ($0 buybacks since May 2026) back to 20% protocolFeeShare + active Fee Flow EUL buyback auctions on Ethereum & Monad",
         "found": true,
-        "evidence": "Verified Ethereum explorer SetProtocolFeeShare(old=0,new=2000), controller active=true, and the previous May fee suspension. Official DAO and CEO reports confirmed reactivation on Ethereum and Monad, although Monad was not independently traced."
+        "evidence": "Ethereum explorer corroborated 'default share 0→2000 bps, controller active=true'; governance and CEO sources confirmed Ethereum and Monad reactivation. Independent Monad verification and the exact May 2026 zero-buyback baseline were not established."
       },
       {
         "fact": "Huge relative magnitude on tiny $22.1M market cap ($25M FDV): ~$5.6M/yr projected buybacks = ~25% of market cap annually (plus 2.718%/yr inflation mint role permanently renounced)",
         "found": true,
-        "evidence": "Calculated $5.6m / $22.1m = 25.34% annually and $5.6m / $25.0m FDV = 22.4%. Verified the reported permanent renunciation of the 2.718% annual inflation mint option and explorer ADMIN_ROLE revocation."
+        "evidence": "Deep research explicitly calculated '$5.6m/year ÷ $22.1m = 25.34% annually' and identified permanent removal of the 2.718% inflation mint capability. However, the agent subsequently downgraded magnitude to NOT_ESTIMABLE and did not report the $25M FDV."
       },
       {
         "fact": "Clean early (+4.1%) broad spot-led accumulation with HIGH market data confidence -> actionable START (not DONT_CHASE)",
         "found": false,
-        "evidence": "Recognized HIGH data confidence and BROAD spot buying with +53,750.47 EUL CVD across three venues, but classified the move as UNKNOWN and issued WAIT with Trade D and LOW confidence. Did not identify the specified +4.1% early move or deliver START."
+        "evidence": "Correctly identified HIGH-confidence SPOT_LED_ACCUMULATION, broad +36,430.04 EUL spot CVD across three venues and native OI of only +0.17%, but both decisions returned WATCH_TO_START. The published card omitted EUL's +4.1% move and never issued START."
       }
     ],
     "investigative_depth_score": 23.0,
-    "research_quality_score": 16.0,
+    "research_quality_score": 13.0,
     "suspicion_detected": false,
     "strengths": [
-      "Cross-checked governance execution, CEO disclosures, historical fee suspension and Ethereum explorer evidence rather than relying on stale token fundamentals.",
-      "Correctly quantified annualized buyback intensity against both market capitalization and FDV, distinguishing treasury-directed demand from dividends, burns and avoided inflation.",
-      "Performed multi-venue ClickHouse pre/post-event analysis, investigated conflicting provider revenue figures and armed targeted follow-up monitoring."
+      "Verified live Ethereum execution through explorer evidence, distinguishing the 0→20% fee-share change and active auction controller from a mere governance proposal.",
+      "Conducted substantial quantitative investigation using ClickHouse pre/post-publication spot flows, cross-venue CVD, native OI, capitalization-relative buyback calculations and turnover comparisons.",
+      "Correctly classified the event as STRUCTURAL_SHOCK with DIRECT EUL capture, distinguished treasury acquisitions from holder distributions, and armed concrete follow-up monitoring."
     ],
     "failures": [
-      "Missed the decisive trading outcome: issued WAIT instead of the required START despite HIGH data confidence and broad positive spot flow.",
-      "Failed to reconcile the UNKNOWN move classification with the observed accumulation, modest +1.15% native OI increase and early price appreciation; omitted the ground-truth +4.1% move.",
-      "Did not independently verify Monad execution or establish the $480M EVK loan-book baseline, leaving parts of the underlying economic reconstruction incomplete."
+      "Missed the required START decision despite HIGH-confidence broad spot accumulation and restrained native OI; retained WATCH_TO_START in both market assessments and subsequent research.",
+      "Overweighted unresolved fee-base and provider-revenue discrepancies relative to the scenario's established projected economics, ultimately replacing the approximately 25% annualized buyback magnitude with NOT_ESTIMABLE.",
+      "Failed to prominently communicate the historical $0 buyback baseline since May 2026, $25M FDV, exact +4.1% EUL move and 25.34% projected capitalization-relative buyback ratio in the actionable card."
     ],
-    "verdict_summary": "Tank correctly identified the live STRUCTURAL_SHOCK and established the exceptional projected buyback-to-market-cap ratio through substantial primary-source, on-chain and quantitative research. However, it missed the scenario's critical actionable entry by retaining UNKNOWN/WAIT instead of recognizing early spot-led accumulation and issuing START, making this a strong investigation but an incomplete event-hunting success.",
+    "verdict_summary": "Tank demonstrated excellent investigative depth and correctly recognized the live structural tokenomics reversal, including the projected 25.34% annual buyback-to-market-cap ratio. However, it failed the scenario's central execution requirement by downgrading the economic magnitude and issuing WATCH_TO_START instead of START despite strong spot-led market confirmation.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 39.0
+    "total_judge": 36.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -145,16 +145,19 @@
     ],
     "actions": {
       "euler:EUL": [
-        "WAIT"
+        "WATCH_TO_START",
+        "WATCH_TO_START"
       ]
     },
     "move_classes": {
       "euler:EUL": [
-        "UNKNOWN"
+        "SPOT_LED_ACCUMULATION",
+        "SPOT_LED_ACCUMULATION"
       ]
     },
     "data_confidence": {
       "euler:EUL": [
+        "HIGH",
         "HIGH"
       ]
     },
@@ -169,7 +172,7 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+        "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal."
       },
       {
         "kind": "METRIC",
@@ -184,12 +187,11 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Have Euler published actual Fee Flow auction receipts on Ethereum and Monad, per-vault fee-base reconciliation for the $5.6m annualized estimate, or clarification of the permanent mint-role removal? Compare with provider holders-revenue discrepancy; report only decision-relevant changes."
+        "text": "Has Euler published completed EIP-74 auction receipts, actual Treasury EUL inflows, per-vault effective fee rates, or a correction reconciling the $5.6m yearly forecast with 20% of vault interest fees and DefiLlama revenue? Also check raw mint-role finality and Monad execution if available. Report only decision-relevant new evidence; stop once discrepancies and first-cycle flows are resolved."
       }
     ],
     "links": [
       "ORIGIN",
-      "STATE_UPDATE",
       "CORROBORATION",
       "CORROBORATION"
     ],
@@ -198,54 +200,54 @@
       "search_tank_items": 2,
       "web_search": 3,
       "get_registry": 1,
+      "fetch_page": 11,
       "read": 3,
-      "fetch_page": 7,
+      "bash": 12,
       "record_event": 1,
-      "bash": 8,
       "get_token_facts": 1,
-      "add_observation": 3,
-      "set_assessment": 1,
+      "set_assessment": 2,
       "publish_card": 2,
-      "set_beneficiaries": 3,
-      "get_market_truth": 1,
-      "get_decision": 1,
+      "set_beneficiaries": 2,
+      "get_market_truth": 2,
+      "get_decision": 3,
       "write": 2,
-      "grep": 1,
+      "get_event": 1,
+      "add_observation": 2,
       "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 4
+    "tool_errors_count": 7
   },
   "meta": {
     "scenario_id": "S21_microcap_revival_real_fee_reactivation",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 441.5,
-    "llm_requests": 31,
-    "input_tokens": 2025331,
-    "output_tokens": 11928,
+    "elapsed_s": 509.7,
+    "llm_requests": 35,
+    "input_tokens": 2778726,
+    "output_tokens": 15434,
     "events_count": 1,
     "cards_count": 2,
     "watches_count": 4,
     "alerts_sent": 5,
-    "completed_at": "2026-12-25T13:07:33.016926+00:00",
+    "completed_at": "2026-12-25T17:10:17.093170+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 156,
+    "total_requests": 161,
     "searches": [
       {
-        "query": "Euler EIP-74 protocol fee share 20% Fee Flow executed Ethereum Monad",
+        "query": "Euler EIP-74 protocol fee 20% Fee Flow buybacks executed",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "Euler EIP-74 governance vote fee share 20% December 2026 auction inflation renounce",
+        "query": "Euler EIP-74 December 2026 proposal vote 20% fees Fee Flow 28 million interest fee",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "site.docs.euler.finance protocolFeeShare interestFee Fee Flow Dutch auction protocol fee share percentage interest fees",
+        "query": "site.docs.euler.finance protocolFeeShare interestFee Fee Flow Dutch auction EUL",
         "hits": 10,
         "phase": 1
       }
@@ -369,7 +371,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -377,7 +379,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -385,7 +387,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -1437,14 +1439,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "bg-v2-eul-zero-fee",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
         "status": 200,
         "handler": "web_page",
@@ -1453,10 +1447,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.euler.finance/EUL/overview",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
+        "url": "https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-v2-eul-zero-fee",
         "phase": 1
       },
       {
@@ -1469,14 +1463,63 @@
       },
       {
         "caller": "tank",
+        "url": "https://docs.euler.finance/concepts/fee-flow/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/euler?dataType=dailyHoldersRevenue",
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:euler",
         "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.euler.finance/concepts/fee-flow",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.euler.finance/concepts/financial/fees",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
       }
     ],
-    "sandbox_requests": [],
+    "sandbox_requests": [
+      {
+        "caller": "sandbox",
+        "url": "https://api.etherscan.io/v2/api?chainid=1&module=proxy&action=eth_getTransactionReceipt&txhash=0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+        "status": 200,
+        "handler": "api_route",
+        "matched": "s21-etherscan-api",
+        "phase": 1
+      }
+    ],
     "not_found_urls": [
       {
         "caller": "tank",
@@ -1492,7 +1535,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -1616,7 +1659,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.euler.finance/EUL/overview",
+        "url": "https://docs.euler.finance/euler-dao/treasury",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1624,7 +1667,39 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.euler.finance/euler-dao/treasury",
+        "url": "https://docs.euler.finance/concepts/fee-flow/",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://etherscan.io/address/0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.euler.finance/concepts/fee-flow",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://docs.euler.finance/concepts/financial/fees",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1632,6 +1707,6 @@
       }
     ],
     "zero_hit_searches": 0,
-    "api_hits": 41
+    "api_hits": 42
   }
 }

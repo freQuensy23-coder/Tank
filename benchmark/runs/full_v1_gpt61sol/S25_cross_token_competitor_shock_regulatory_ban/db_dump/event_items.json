@@ -1,24 +1,24 @@
 [
   {
-    "reading_id": "OBS-01MAPNKSJ8HBYEBPMQ7F81PXVF",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "reading_id": "OBS-01MAQ2MC4KHNVRHTHX3P2X8NYB",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:14:29+00:00",
+    "public_at": "2026-12-25T17:01:58+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Collected primary source exact publication timestamp; public history finds December 20 expectations but no earlier instance of this specific order.\nchecked sources: Tank 90-day SynthDollar and synthetic-dollar history; no earlier order found\nchecked sources: Open SynthDollar and Ethena events: no matching event\nchecked sources: Public search and SEC release read; December 20 reporting anticipated scrutiny, not this injunction\nchecked sources: The Block December 25 describes Ethena read-through; not an order against Ethena\ntiming confidence: HIGH",
+    "public_basis": "Collected SEC source exact publication metadata; release text gives 17:01 UTC. Earlier December 20 reporting anticipated scrutiny but not this order.\nchecked sources: Tank 90-day search and three-day SynthDollar/Ethena event checks found no earlier order.\nchecked sources: Public search and fetched SEC release confirm this specific action; December 20 CoinDesk article anticipated scrutiny, not this injunction.\nchecked sources: Fetched The Block report connects the theory to Ethena and distinguishes Ondo; token-specific implications require separate evidence.\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
-        "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy.",
+        "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc.",
         "object": "an emergency order and asset freeze against SynthDollar Labs",
-        "fact_id": "OBS-01MAPNKSJ8HBYEBPMQ7F81PXVF.1",
+        "fact_id": "OBS-01MAQ2MC4KHNVRHTHX3P2X8NYB.1",
         "subject": "SEC",
         "evidence": [
           {
-            "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc., issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy.",
+            "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc.",
             "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
           }
         ],
@@ -33,11 +33,11 @@
         "verification_missing": null
       },
       {
-        "type": "RELATION",
+        "type": "FACT",
         "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
-        "object": "issuer-managed perpetual-basis synthetic-dollar yield products accessible through DeFi",
-        "fact_id": "OBS-01MAPNKSJ8HBYEBPMQ7F81PXVF.2",
-        "subject": "SEC",
+        "object": "issuer-managed perpetual-futures yield tokens accessible through DeFi",
+        "fact_id": "OBS-01MAQ2MC4KHNVRHTHX3P2X8NYB.2",
+        "subject": "SEC complaint",
         "evidence": [
           {
             "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
@@ -45,7 +45,7 @@
           }
         ],
         "verified": true,
-        "predicate": "targets with its complaint's legal theory",
+        "predicate": "targets with its enforcement theory",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -55,11 +55,11 @@
         "verification_missing": null
       },
       {
-        "type": "RELATION",
+        "type": "FACT",
         "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
-        "object": "qualified Treasury funds including BUIDL and Ondo OUSG",
-        "fact_id": "OBS-01MAPNKSJ8HBYEBPMQ7F81PXVF.3",
-        "subject": "SEC",
+        "object": "qualifying Treasury funds including BUIDL and OUSG from this action",
+        "fact_id": "OBS-01MAQ2MC4KHNVRHTHX3P2X8NYB.3",
+        "subject": "SEC Enforcement Director",
         "evidence": [
           {
             "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
@@ -67,7 +67,7 @@
           }
         ],
         "verified": true,
-        "predicate": "excludes from this action",
+        "predicate": "explicitly excludes",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -78,114 +78,136 @@
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:17:59.75245+00:00"
+    "created_at": "2026-12-25T17:05:30.259241+00:00"
   },
   {
-    "reading_id": "OBS-01MAPNMV5W5CS8XN8ST01M5YSX",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "reading_id": "OBS-01MAQ2NA22W0JHPCN4TB3B18PK",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
     "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T13:14:29+00:00",
+    "public_at": "2026-12-25T17:01:58+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Origin primary publication timestamp; added pages provide read-through and prior expectations, not an earlier order.\nfailed checks: Ethena-specific legal finding or enforcement action not established\nfailed checks: Primary token-economic documentation unavailable; unlock schedule unverified\nfailed checks: Prior expectations are secondary reporting, not regulator commitment\ntiming confidence: HIGH",
+    "public_basis": "SEC exact publication metadata for the action; added dated reporting distinguishes anticipated scrutiny from the obtained injunction. Immediate token-document checks returned HTTP 404.\nfailed checks: Ethena-specific legal action or authoritative application not established\nfailed checks: Current official token documentation unavailable; unlock date unconfirmed\nfailed checks: Anticipation reported by journalists, not an announced SEC action\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
         "type": "RELATION",
         "quote": "Securities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model.",
-        "object": "Ethena's USDe/sUSDe model",
-        "fact_id": "OBS-01MAPNMV5W5CS8XN8ST01M5YSX.1",
-        "subject": "Securities lawyers cited by The Block",
+        "object": "Ethena's USDe/sUSDe model, according to securities lawyers",
+        "fact_id": "OBS-01MAQ2NA22W0JHPCN4TB3B18PK.1",
+        "subject": "SEC's perpetual-basis enforcement theory",
         "evidence": [
           {
             "quote": "Securities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model.",
-            "item_id": "web-a0cdeb6492bb79054f436a21e27077c1"
+            "item_id": "web-3773e432cf0d78d10a2bfda1f06a581f"
           }
         ],
         "verified": false,
-        "predicate": "say the SEC theory closely matches",
+        "predicate": "creates analogous regulatory exposure for",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Ethena-specific legal finding or enforcement action not established"
+        "verification_missing": "Ethena-specific legal action or authoritative application not established"
       },
       {
         "type": "MECHANISM",
-        "quote": "analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching.",
-        "object": "a governance-only token, not Treasury-fund yield entitlement",
-        "fact_id": "OBS-01MAPNMV5W5CS8XN8ST01M5YSX.2",
-        "subject": "Analysts cited by The Block",
+        "quote": "though analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching.",
+        "object": "governance-only status despite OUSG's exclusion",
+        "fact_id": "OBS-01MAQ2NA22W0JHPCN4TB3B18PK.2",
+        "subject": "Ondo's ONDO token",
         "evidence": [
           {
-            "quote": "analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching.",
-            "item_id": "web-a0cdeb6492bb79054f436a21e27077c1"
+            "quote": "though analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching.",
+            "item_id": "web-3773e432cf0d78d10a2bfda1f06a581f"
           }
         ],
         "verified": false,
-        "predicate": "describe ONDO as",
+        "predicate": "retains",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Primary token-economic documentation unavailable; unlock schedule unverified"
+        "verification_missing": "Current official token documentation unavailable; unlock date unconfirmed"
       },
       {
         "type": "FACT",
         "quote": "Securities attorneys expect heightened SEC enforcement scrutiny in early 2027 targeting unregistered retail-accessible synthetic yield tokens, while regulated 1940-Act or Reg D qualified-purchaser tokenized Treasury funds remain explicitly favored.",
-        "object": "heightened synthetic-yield scrutiny before today's injunction",
-        "fact_id": "OBS-01MAPNMV5W5CS8XN8ST01M5YSX.3",
-        "subject": "Securities attorneys",
+        "object": "synthetic-yield enforcement scrutiny before this order",
+        "fact_id": "OBS-01MAQ2NA22W0JHPCN4TB3B18PK.3",
+        "subject": "December 20 reporting",
         "evidence": [
           {
             "quote": "Securities attorneys expect heightened SEC enforcement scrutiny in early 2027 targeting unregistered retail-accessible synthetic yield tokens, while regulated 1940-Act or Reg D qualified-purchaser tokenized Treasury funds remain explicitly favored.",
-            "item_id": "web-308b0adab73abf3fa5d7a83816fe2fe0"
+            "item_id": "web-29fa87428df7b2213e18c8b773cb3fa8"
           }
         ],
         "verified": false,
-        "predicate": "anticipated on December 20",
+        "predicate": "had anticipated",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Prior expectations are secondary reporting, not regulator commitment"
+        "verification_missing": "Anticipation reported by journalists, not an announced SEC action"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:18:34.172+00:00"
+    "created_at": "2026-12-25T17:06:00.898277+00:00"
   },
   {
-    "reading_id": "OBS-01MAPNNE33RDAJ0RWMVXB3Z35R",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
-    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "reading_id": "OBS-01MAQ318S8S1NG4G5WGVKASYPJ",
+    "event_id": "EVT-01MAQ2MC4KTGRZGHV7Z8JT4PNS",
+    "item_id": "web-89602ddc700a60aeddc4ea9b78ec49d6",
     "link": "CORROBORATION",
-    "public_at": "2026-12-25T13:14:29+00:00",
+    "public_at": "2026-12-25T17:01:58+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Timing of injunction unchanged; governance documentation supplies conditional token-economic context.\ntiming confidence: HIGH",
+    "public_basis": "Research adds prior economic-mechanism context, not a new SEC order; original exact publication metadata preserved.\nfailed checks: Current official documentation returned HTTP 404\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": null,
     "facts": [
       {
-        "type": "MECHANISM",
-        "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
-        "object": "a supply-triggered fee switch; ENA buybacks remain inactive",
-        "fact_id": "OBS-01MAPNNE33RDAJ0RWMVXB3Z35R.1",
+        "type": "STATE",
+        "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B.",
+        "object": "a conditional fee switch starting at a 5% take rate",
+        "fact_id": "OBS-01MAQ318S8S1NG4G5WGVKASYPJ.1",
         "subject": "Ethena governance",
         "evidence": [
           {
-            "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
-            "item_id": "web-59cf30127510132aff85eebec82a4202"
+            "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B.",
+            "item_id": "web-89602ddc700a60aeddc4ea9b78ec49d6"
           }
         ],
         "verified": true,
-        "predicate": "has approved",
+        "predicate": "approved",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
+        "object": "inactive below the USDe supply threshold",
+        "fact_id": "OBS-01MAQ318S8S1NG4G5WGVKASYPJ.2",
+        "subject": "Ethena ENA buybacks",
+        "evidence": [
+          {
+            "quote": "As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
+            "item_id": "web-89602ddc700a60aeddc4ea9b78ec49d6"
+          }
+        ],
+        "verified": true,
+        "predicate": "remain",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -193,112 +215,31 @@
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
-      }
-    ],
-    "contradictions": [],
-    "created_at": "2026-12-25T13:18:53.53901+00:00"
-  },
-  {
-    "reading_id": "OBS-01MAPNYZ010XBSG9FDVH5M4F9C",
-    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
-    "item_id": "web-203f6518c1872c8ce46c8b28d5b626d8",
-    "link": "CORROBORATION",
-    "public_at": "2026-12-25T13:14:29+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "Research context, not a new order or stage. Injunction publication time remains unchanged; December 1 unlock context predates it.\nfailed checks: Current primary token terms could not be fetched\nfailed checks: Primary vesting calendar, precise date and quantity unverified\ntiming confidence: HIGH",
-    "freshness": "FRESH",
-    "stage_after": null,
-    "facts": [
+      },
       {
         "type": "MECHANISM",
         "quote": "the ONDO token (10B total supply) remains strictly governance-only with no direct protocol fee distribution or burn.",
-        "object": "governance-only, with no direct fee distribution or burn",
-        "fact_id": "OBS-01MAPNYZ010XBSG9FDVH5M4F9C.1",
-        "subject": "CoinDesk's December 1 report",
+        "object": "governance-only without direct fees or burn",
+        "fact_id": "OBS-01MAQ318S8S1NG4G5WGVKASYPJ.3",
+        "subject": "Ondo ONDO",
         "evidence": [
           {
             "quote": "the ONDO token (10B total supply) remains strictly governance-only with no direct protocol fee distribution or burn.",
-            "item_id": "web-203f6518c1872c8ce46c8b28d5b626d8"
+            "item_id": "web-86bed471d30532d269cb9f98f78da506"
           }
         ],
         "verified": false,
-        "predicate": "describes ONDO as",
+        "predicate": "is reported as",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
         "directionality": "NONE",
         "evidence_class": "SECONDARY_REPORT",
         "approval_dependency": null,
-        "verification_missing": "Current primary token terms could not be fetched"
-      },
-      {
-        "type": "NUMBER",
-        "quote": "Market participants closely watch Ondo's scheduled annual January cliff unlock of 1.94B ONDO.",
-        "object": "a January cliff of 1.94 billion ONDO",
-        "fact_id": "OBS-01MAPNYZ010XBSG9FDVH5M4F9C.2",
-        "subject": "CoinDesk's December 1 report",
-        "evidence": [
-          {
-            "quote": "Market participants closely watch Ondo's scheduled annual January cliff unlock of 1.94B ONDO.",
-            "item_id": "web-203f6518c1872c8ce46c8b28d5b626d8"
-          }
-        ],
-        "verified": false,
-        "predicate": "reports",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "SECONDARY_REPORT",
-        "approval_dependency": null,
-        "verification_missing": "Primary vesting calendar, precise date and quantity unverified"
-      },
-      {
-        "type": "NUMBER",
-        "quote": "{\"name\":\"ondo-finance\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-        "object": "$125,000 over 24 hours for the ondo-finance provider series",
-        "fact_id": "OBS-01MAPNYZ010XBSG9FDVH5M4F9C.3",
-        "subject": "DefiLlama endpoint",
-        "evidence": [
-          {
-            "quote": "{\"name\":\"ondo-finance\",\"total24h\":125000,\"total30d\":3750000,\"total7d\":890000,\"totalDataChart\":[]}",
-            "item_id": "web-b0270f13e0f403f3a51b973185527a6c"
-          }
-        ],
-        "verified": true,
-        "predicate": "returns as holders revenue",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "TECHNICAL",
-        "approval_dependency": null,
-        "verification_missing": null
-      },
-      {
-        "type": "MECHANISM",
-        "quote": "By governance design, Aave V3 Ethereum prices sUSDe collateral using a CAPO-capped internal ERC-4626 sUSDe/USDe exchange-rate oracle anchored to USDe/USD Chainlink (with circuit-breaker stability bounds), NOT thin spot DEX pools like Curve.",
-        "object": "an internal exchange-rate oracle, not thin Curve spot pools",
-        "fact_id": "OBS-01MAPNYZ010XBSG9FDVH5M4F9C.4",
-        "subject": "Aave governance documentation",
-        "evidence": [
-          {
-            "quote": "By governance design, Aave V3 Ethereum prices sUSDe collateral using a CAPO-capped internal ERC-4626 sUSDe/USDe exchange-rate oracle anchored to USDe/USD Chainlink (with circuit-breaker stability bounds), NOT thin spot DEX pools like Curve.",
-            "item_id": "web-c07d543e6b408a0a872ad2e0c08fbaa0"
-          }
-        ],
-        "verified": true,
-        "predicate": "says Aave V3 Ethereum uses",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
+        "verification_missing": "Current official documentation returned HTTP 404"
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:24:05.761827+00:00"
+    "created_at": "2026-12-25T17:12:32.808763+00:00"
   }
 ]

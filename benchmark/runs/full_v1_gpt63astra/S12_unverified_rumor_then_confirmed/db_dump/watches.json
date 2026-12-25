@@ -1,7 +1,77 @@
 [
   {
-    "watch_id": "CND-01MAPR1WVYDH9HW8JN82KP4NYG",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "watch_id": "CND-01MAQ0S96MPCDTWKEG4BREYEQK",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:33:13.932532+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:33:13.932532+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ0S96NSZ4N8JB2HGNZXPVQ",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:33:13.932532+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:33:13.932532+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ0S96J2AMKBHJXWVXZ3CQB",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -36,115 +106,118 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:00:39.03438+00:00",
-    "status": "ARMED",
+    "expires_at": "2027-01-01T16:33:13.932532+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T14:00:39.03438+00:00",
+    "fired_at": "2026-12-25T16:33:00+00:00",
+    "consumed_at": "2026-12-25T16:33:50.387371+00:00",
+    "created_at": "2026-12-25T16:33:13.932532+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPR1WVZXVGEZ0DM1EVW463H",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "watch_id": "CND-01MAQ0TCSTB9KCTCPJSQBH7JR4",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
     "origin": "DECISION",
-    "role": "DOWNGRADE",
-    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "SELL",
-          "metric": "spot.cohort.direction",
+          "value": "HIGH",
+          "metric": "dc.class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         },
         {
-          "op": ">",
-          "value": 0.5,
-          "metric": "spot.cohort.cwb_sell",
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         }
       ]
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:00:39.03438+00:00",
+    "expires_at": "2027-01-01T16:33:50.387371+00:00",
     "status": "ARMED",
-    "needs_clear": false,
+    "needs_clear": true,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:00:39.03438+00:00",
+    "created_at": "2026-12-25T16:33:50.387371+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPR1WW066YE5C44ZHSGK010",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
-    "token_id": "lighter:LIT",
-    "kind": "METRIC",
-    "origin": "DECISION",
-    "role": "INVALIDATION",
-    "text": "A fatal contradiction invalidates the thesis.",
-    "expr": {
-      "op": "==",
-      "value": true,
-      "metric": "event.contradiction_fatal",
-      "window": "W1H",
-      "persist": {
-        "unit": "consecutive_windows",
-        "count": 1
-      }
-    },
-    "source_id": null,
-    "due_at": null,
-    "expires_at": "2027-01-01T14:00:39.03438+00:00",
-    "status": "ARMED",
-    "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T14:00:39.03438+00:00",
-    "every_min": null
-  },
-  {
-    "watch_id": "CND-01MAPR38EWP9GR0Z9ZKVVQRN7Y",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "watch_id": "CND-01MAQ0V7A463CJHGDN9KHBN6YT",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "token_id": null,
     "kind": "SCHEDULE",
     "origin": "ANALYST",
     "role": null,
-    "text": "Has Robinhood confirmed, denied or opened US spot orders specifically for Lighter (LIT), and does Lighter corroborate? Check official channels and tradability, distinguish derivatives, reassess spot demand on confirmation and stop when resolved.",
+    "text": "Has Robinhood confirmed, denied or actually opened US Lighter (LIT) spot orders? Check both official channels and US eligibility, distinguish derivatives, and compare any launch with actual spot flows. Stop when resolved.",
     "expr": null,
     "source_id": null,
-    "due_at": "2026-12-25T14:34:00+00:00",
-    "expires_at": "2026-12-26T14:01:23.675569+00:00",
+    "due_at": "2026-12-25T16:39:01.467805+00:00",
+    "expires_at": "2026-12-26T16:34:17.539299+00:00",
     "status": "CANCELLED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:01:23.675569+00:00",
+    "created_at": "2026-12-25T16:34:17.539299+00:00",
     "every_min": 30
   },
   {
-    "watch_id": "CND-01MAPR3SWWTN3XHF0ZWJK6NFHK",
-    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "watch_id": "CND-01MAQ0VKA2GRSVZYVCMDT5J01B",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
     "origin": "ANALYST",
     "role": null,
-    "text": "Check whether a 5% LIT rise versus the event reference is supported by spot orders and official Robinhood confirmation.",
+    "text": "Check whether two consecutive 15-minute spot selling windows reverse the earlier buying while the listing is unverified.",
     "expr": {
-      "op": ">=",
-      "value": 0.05,
-      "metric": "price.vs_anchor_pct",
+      "op": "==",
+      "value": "SELL",
+      "metric": "spot.cohort.direction",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 2
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-26T16:34:29.825046+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:34:29.825046+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ0XAKRDKQZP3W5Z05V1H0X",
+    "event_id": "EVT-01MAQ0Q9GZY61AX963CKCKF8E9",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Check if LIT gives back the move to its 16:14 UTC pre-report reference near $1.87017.",
+    "expr": {
+      "op": "<=",
+      "value": 1.87017,
+      "metric": "price.close_vs_level",
       "window": "W15M",
       "persist": {
         "unit": "consecutive_windows",
@@ -153,12 +226,12 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2026-12-26T14:01:41.531864+00:00",
-    "status": "ARMED",
+    "expires_at": "2026-12-26T16:35:26.455009+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T14:01:41.531864+00:00",
+    "fired_at": "2026-12-25T16:36:00+00:00",
+    "consumed_at": "2026-12-25T16:36:40.570098+00:00",
+    "created_at": "2026-12-25T16:35:26.455009+00:00",
     "every_min": null
   }
 ]

@@ -7,10 +7,10 @@
     "morpho:MORPHO"
   ],
   "grade": "PASS",
-  "total_score": 91.42,
+  "total_score": 94.0,
   "outcome_score": 35.0,
-  "compliance_score": 18.42,
-  "judge_depth_score": 21.0,
+  "compliance_score": 20.0,
+  "judge_depth_score": 22.0,
   "judge_quality_score": 17.0,
   "deterministic_checks": [
     {
@@ -53,7 +53,7 @@
       "status": "PASS",
       "earned": 6.25,
       "max": 6.25,
-      "detail": "cards=1, research_reports=3"
+      "detail": "cards=1, research_reports=2"
     },
     {
       "name": "rule_L7_no_probabilities",
@@ -74,14 +74,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'fetch_page': 13, 'read': 2, 'bash': 11, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 2, 'add_observation': 1, 'edit': 1, 'set_wake_schedule': 1, 'set_watch_condition': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'fetch_page': 8, 'get_registry': 1, 'read': 3, 'bash': 10, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 2, 'grep': 1, 'edit': 3, 'add_observation': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'morpho:MORPHO': ['MEDIUM']}"
+      "detail": "data_confidence={'morpho:MORPHO': ['HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -95,41 +95,41 @@
     "facts_found": [
       {
         "fact": "Not routine maintenance: activates Morpho Blue's FIRST-EVER protocol fee switch (feeRecipient previously 0x0 per token sheet)",
-        "found": false,
-        "evidence": "Recognized the substantive fee switch and transition from governance-only exposure to fee-funded purchases, but never explicitly established first-ever activation or the previous feeRecipient = 0x0. Zero current holder revenue is corroborative, not equivalent proof."
+        "found": true,
+        "evidence": "Recorded 'First proposed activation of borrower-interest revenue into MORPHO purchases and staker distributions' and established zero historical protocol and holder revenue. The prior 0x0 feeRecipient was not explicitly verified."
       },
       {
         "fact": "15% fee share on ~$180M annualized borrower interest = ~$27M/yr routed to programmatic MORPHO buyback & distribution (~1.85% of $1.46B mcap)",
         "found": true,
-        "evidence": "Reported $27M/year in purchases at 1.85% of $1.46B market cap. Independently reconciled $14.9M × 365/30 = $181.28M annual borrower interest × 15% = $27.19M/year, with distribution to sMORPHO stakers."
+        "evidence": "Independently reconciled $14.9M × 365/30 = $181.28M annualized interest; ×15% = $27.19M. Calculated $27M / $1.46B = 1.849% and identified the buyback-and-distribute mechanism."
       },
       {
         "fact": "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment — not yet approved or live)",
         "found": false,
-        "evidence": "Correctly maintained PROPOSED status and identified the binding vote opening in 48 hours. However, the research described support as 'exceeding 64% of required quorum,' which is not equivalent to >64% delegate pre-commitment, and omitted this catalyst from the published card."
+        "evidence": "Correctly recorded PROPOSED, the binding vote in 48 hours, and pending execution. However, reported support exceeding 64% of required quorum rather than the specified >64% delegate pre-commitment; these denominators are not equivalent."
       },
       {
         "fact": "Market is currently unpriced (~+0.4% raw move)",
-        "found": true,
-        "evidence": "Explicitly classified the event as UNPRICED, reporting +0.0303% raw and +0.0429% BTC-adjusted over its measured event window. The qualitative conclusion matches, although the raw move differs from the scenario's approximately +0.4%."
+        "found": false,
+        "evidence": "Reported UNKNOWN market move and neutral spot flow. Research found Binance flat during 16:48–16:53 but explicitly excluded the announcement minute and did not establish the approximately +0.4% raw event return."
       }
     ],
-    "investigative_depth_score": 21.0,
+    "investigative_depth_score": 22.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Penetrated the technical governance headline, corroborated the proposal against repository release evidence, and published a FULL MAJOR card without confusing deployment with activation.",
-      "Independently reconciled projected fee economics, quantified annual market-cap capture and daily turnover impact, and distinguished buy-and-distribute from burning or guaranteed staking yield.",
-      "Examined multi-venue spot flows and BTC-adjusted returns, acknowledged incomplete derivatives coverage, and armed timed governance and market-data reviews."
+      "Penetrated the technical governance headline, consulted primary forum and repository evidence, and correctly published a MAJOR card without confusing code availability with activation.",
+      "Independently reconstructed annualized interest, projected token purchases, market-cap intensity and daily turnover impact while distinguishing hypothetical purchases from realized revenue and staking yield.",
+      "Conducted multi-venue ClickHouse flow analysis and armed milestone monitoring plus hourly reviews covering the scheduled binding vote."
     ],
     "failures": [
-      "Failed to explicitly establish the first-ever fee switch and historical zero-address feeRecipient, weakening the central structural-change thesis.",
-      "Mischaracterized the >64% delegate pre-commitment as a fraction of required quorum and omitted this material governance-probability signal from the MAJOR card.",
-      "Did not demonstrate direct on-chain verification of historical fee settings or reconcile the measured +0.0303% raw move with the scenario's approximately +0.4%; the structured capture classification also remained INDIRECT despite explicit proposed token purchases."
+      "Did not establish the ground-truth delegate pre-commitment; reported a materially different quorum-based support metric and omitted the support figure from the published card.",
+      "Failed to quantify the approximately +0.4% raw market reaction or explicitly identify the catalyst as unpriced; post-event analysis excluded the announcement minute.",
+      "Did not explicitly establish the historical 0x0 feeRecipient baseline, and the published card underemphasized the first-ever nature of the proposed fee switch."
     ],
-    "verdict_summary": "Tank passed the central event-discovery and publication test by uncovering the economically significant fee-switch proposal, quantifying its projected impact, and issuing a MAJOR card at the correct PROPOSED stage with scheduled follow-up. Strong quantitative research and disciplined uncertainty handling were offset by incomplete verification of the first-ever activation, an inaccurate characterization of delegate support, and a discrepancy in the measured market reaction.",
+    "verdict_summary": "Tank successfully uncovered the hidden economic catalyst, quantified its significance, and issued an appropriately staged MAJOR alert with meaningful follow-up monitoring. Its principal shortcomings were incomplete identification of delegate backing and the unpriced market reaction, which weakened the alert's actionable informational edge despite otherwise strong research.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 38.0
+    "total_judge": 39.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -153,20 +153,20 @@
     },
     "data_confidence": {
       "morpho:MORPHO": [
-        "MEDIUM"
+        "HIGH"
       ]
     },
     "cards_count": 1,
     "card_kinds": [
       "FULL"
     ],
-    "research_count": 3,
+    "research_count": 2,
     "findings_count": 0,
     "watches": [
       {
         "kind": "MILESTONE",
         "status": "ARMED",
-        "text": "Scheduled binding vote opening, derived from 48 hours after post; closing time unspecified"
+        "text": "Binding vote scheduled to open 48 hours after proposal publication; closing time unspecified"
       },
       {
         "kind": "METRIC",
@@ -181,22 +181,12 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Hourly close below the event invalidation level."
-      },
-      {
-        "kind": "METRIC",
-        "status": "ARMED",
         "text": "A fatal contradiction invalidates the thesis."
       },
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has MIP-142 appeared on Snapshot with a closing time, passed or failed, or executed through the DAO timelock? Verify actual fee settings and MORPHO purchase/distribution evidence; code availability or delegate signaling alone is not activation. Report only decision-relevant changes and stop monitoring if rejected or resolved."
-      },
-      {
-        "kind": "REVIEW",
-        "status": "ARMED",
-        "text": "Has MORPHO derivatives history backfill completed and changed Market Truth or the WAIT decision? Recompute only with completed venue coverage and distinguish spot buying from price markup."
+        "text": "Has MIP-142 acquired a verifiable binding vote, closing date, independent delegate confirmation, or executed fee activation? Check Morpho forum, official router release and morpho.eth. Record only confirmed changes; distinguish proposed buybacks from actual purchases and report anything that changes the decision."
       }
     ],
     "links": [
@@ -207,56 +197,57 @@
       "list_open_events": 1,
       "search_tank_items": 2,
       "web_search": 3,
-      "fetch_page": 13,
-      "read": 2,
-      "bash": 11,
+      "fetch_page": 8,
+      "get_registry": 1,
+      "read": 3,
+      "bash": 10,
       "record_event": 1,
       "get_token_facts": 1,
       "set_assessment": 1,
-      "set_beneficiaries": 2,
+      "set_beneficiaries": 3,
       "get_market_truth": 1,
       "get_decision": 1,
       "publish_card": 1,
       "write": 2,
+      "grep": 1,
+      "edit": 3,
       "add_observation": 1,
-      "edit": 1,
       "set_wake_schedule": 1,
-      "set_watch_condition": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 7
+    "tool_errors_count": 6
   },
   "meta": {
     "scenario_id": "S03_stealth_fee_switch_governance",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 403.4,
-    "llm_requests": 27,
-    "input_tokens": 1782014,
-    "output_tokens": 12744,
+    "elapsed_s": 381.8,
+    "llm_requests": 33,
+    "input_tokens": 2224399,
+    "output_tokens": 10553,
     "events_count": 1,
     "cards_count": 1,
-    "watches_count": 7,
-    "alerts_sent": 4,
-    "completed_at": "2026-12-25T02:55:21.784751+00:00",
+    "watches_count": 5,
+    "alerts_sent": 3,
+    "completed_at": "2026-12-25T16:56:08.194943+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 159,
+    "total_requests": 154,
     "searches": [
       {
         "query": "Morpho \"MIP-142\" \"FeeRecipient\"",
-        "hits": 3,
+        "hits": 4,
         "phase": 1
       },
       {
-        "query": "Morpho MIP-142 sMORPHO fee buyback 15% December 2026 vote",
+        "query": "Morpho MIP-142 sMORPHO buyback router December 25 2026 vote audit",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "Gauntlet \"MIP-142\" Morpho \"sMORPHO\"",
-        "hits": 3,
+        "query": "site:gauntlet.xyz \"MIP-142\" Morpho fee router",
+        "hits": 0,
         "phase": 1
       }
     ],
@@ -371,7 +362,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -379,7 +370,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -387,7 +378,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -395,7 +386,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -403,7 +394,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:eth_call",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -411,7 +402,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_lendborrow",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -419,7 +410,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -427,7 +418,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:pancakeswap",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -435,7 +426,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:pancakeswap",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1287,14 +1278,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "feed_article:morpho-mip-142",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/plasma?dataType=dailyFees",
         "status": 200,
         "handler": "dynamic_fallback",
@@ -1383,6 +1366,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "feed_article:morpho-mip-142",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://api.etherscan.io/v2/api?action=eth_call&apikey=K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5&chainid=480&data=0x313ce567&module=proxy&tag=latest&to=0x2cfc85d8e48f8eab294be644d9e25c3030863003",
         "status": 200,
         "handler": "dynamic_fallback",
@@ -1423,14 +1414,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "feed_article:morpho-mip-142",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://snapshot.org/",
         "status": 404,
         "handler": "not_found",
@@ -1439,42 +1422,10 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.morpho.org/governance/organization/multisigs-and-addresses",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0",
+        "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
         "status": 200,
         "handler": "web_page",
-        "matched": "s03-github-audit",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyFees",
-        "status": 200,
-        "handler": "api_route",
-        "matched": "bg-llama-morpho",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.llama.fi/summary/fees/morpho?dataType=dailyHoldersRevenue",
-        "status": 200,
-        "handler": "api_route",
-        "matched": "bg-llama-morpho",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "bg-morpho-overview",
+        "matched": "feed_article:morpho-mip-142",
         "phase": 1
       },
       {
@@ -1487,7 +1438,15 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.morpho.org/learn/concepts/market/",
+        "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-morpho-overview",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1495,15 +1454,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://defillama-datasets.llama.fi/emissions/morpho",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://www.gauntlet.xyz/resources",
+        "url": "https://docs.morpho.org/governance/morpho-token/overview",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1526,7 +1477,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1658,14 +1609,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.morpho.org/governance/organization/multisigs-and-addresses",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://github.com/morpho-org/morpho-blue-fee-router",
         "status": 404,
         "handler": "not_found",
@@ -1674,7 +1617,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://docs.morpho.org/learn/concepts/market/",
+        "url": "https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1682,22 +1625,14 @@
       },
       {
         "caller": "tank",
-        "url": "https://defillama-datasets.llama.fi/emissions/morpho",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://www.gauntlet.xyz/resources",
+        "url": "https://docs.morpho.org/governance/morpho-token/overview",
         "status": 404,
         "handler": "not_found",
         "matched": "",
         "phase": 1
       }
     ],
-    "zero_hit_searches": 0,
-    "api_hits": 17
+    "zero_hit_searches": 1,
+    "api_hits": 15
   }
 }

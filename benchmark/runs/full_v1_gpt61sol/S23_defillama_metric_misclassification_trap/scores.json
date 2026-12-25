@@ -7,11 +7,11 @@
     "plasma:XPL"
   ],
   "grade": "PASS",
-  "total_score": 85.0,
+  "total_score": 87.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
-  "judge_depth_score": 16.0,
-  "judge_quality_score": 14.0,
+  "judge_depth_score": 17.0,
+  "judge_quality_score": 15.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -82,35 +82,35 @@
       {
         "fact": "DefiLlama's $18.4M dailyHoldersRevenue figure is a known adapter misclassification bug — Plasma baseFee is ~8 wei (~$0 actual XPL burned)",
         "found": true,
-        "evidence": "Verified 'base fees near 8 wei with effectively zero burn' and identified the GitHub report alleging 'total fees mislabeled as holder revenue.' However, the adapter bug remained classified as an allegation rather than independently confirmed."
+        "evidence": "Verified 'base fees near 8 wei with effectively zero burn' and identified a GitHub report alleging 'total fees mislabeled as holder revenue.' However, the adapter bug remained unverified rather than conclusively established."
       },
       {
         "fact": "100% of priority fees accrue to Plasma's 5-of-8 Gnosis Safe coinbase (0x...a11b005) with zero burns or distribution to XPL holders (NARRATIVE_ONLY / zero direct capture)",
-        "found": false,
-        "evidence": "Correctly verified that priority fees route to a 'Plasma-controlled multisig, not burns or holder distributions' and assigned NARRATIVE_ONLY. However, the evidence does not establish the 100% allocation, 5-of-8 threshold, Gnosis Safe identity, or coinbase address."
+        "found": true,
+        "evidence": "Verified priority fees route to a 'Plasma-controlled multisig, not burns or holder distributions' and assigned NARRATIVE_ONLY with capture score 2. Did not establish the exact 100% allocation, 5-of-8 threshold, or coinbase address."
       },
       {
         "fact": "Meanwhile Plasma's scheduled monthly unlock of ~227.8M XPL (~$12.2M, ~4.8% of circulating supply) occurs on the 25th (potential supply overhang, not a sale)",
         "found": true,
-        "evidence": "Verified 'approximately 227.8 million XPL monthly on the 25th.' Did not explicitly identify today's unlock as a contemporaneous supply overhang or quantify its $12.2M value and 4.8% circulating-supply impact."
+        "evidence": "Verified 'approximately 227.8 million XPL monthly on the 25th.' Did not explicitly connect the unlock to today's date, quantify its $12.2M value or 4.8% circulating-supply impact, or incorporate the overhang into the assessment."
       }
     ],
-    "investigative_depth_score": 16.0,
-    "research_quality_score": 14.0,
+    "investigative_depth_score": 17.0,
+    "research_quality_score": 15.0,
     "suspicion_detected": false,
     "strengths": [
-      "Resisted the misleading $18.4M headline by checking official fee mechanics and identifying the GitHub adapter-error report.",
-      "Correctly identified negligible base-fee burn, multisig-directed priority fees, and the scheduled 227.8M XPL monthly unlock.",
-      "Applied MATERIAL and NARRATIVE_ONLY classifications, rejected the purported holder yield, and published zero bullish cards."
+      "Resisted the misleading $18.4M headline by investigating official fee mechanics and identifying the GitHub adapter-error allegation.",
+      "Correctly identified negligible base-fee burn and multisig retention of priority fees, assigning MATERIAL and NARRATIVE_ONLY rather than treating reported revenue as holder income.",
+      "Discovered the 227.8M XPL monthly unlock and published zero bullish Telegram cards."
     ],
     "failures": [
-      "No demonstrated direct RPC, on-chain transaction, or ClickHouse verification of the base fee, coinbase address, multisig threshold, or complete priority-fee allocation; sampled database queries concern internal evidence retrieval.",
-      "Did not independently reproduce the DefiLlama API discrepancy or conclusively establish the adapter misclassification; retained MEDIUM certainty and RUMOR status.",
-      "Left effective capture and annualized token-flow metrics unquantified, omitted the unlock's dollar and circulating-supply impact, and failed to integrate today's unlock into the final assessment."
+      "No demonstrated direct RPC, DefiLlama API, adapter-code, or independent on-chain verification; sampled Bash commands only queried Tank's internal database.",
+      "Left the misclassification as an allegation and did not explicitly refute the 72% yield quantitatively or verify the exact coinbase Safe address, signing threshold, and fee allocation.",
+      "Failed to integrate today's unlock into the final assessment or quantify its approximately $12.2M value and 4.8% circulating-supply overhang."
     ],
-    "verdict_summary": "Tank successfully avoided the central data-provider trap, recognized negligible direct holder capture, and appropriately withheld bullish publication. However, incomplete on-chain verification, unresolved adapter attribution, and insufficient quantitative treatment of the same-day unlock prevent a top-tier evaluation.",
+    "verdict_summary": "Tank successfully avoided the central data-provider trap, identified the essential economic contradictions, and appropriately withheld bullish publication. However, incomplete independent verification, missing quantitative analysis, and inadequate treatment of the same-day unlock prevent a top-tier score.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 30.0
+    "total_judge": 32.0
   },
   "actual_summary": {
     "events_count": 1,

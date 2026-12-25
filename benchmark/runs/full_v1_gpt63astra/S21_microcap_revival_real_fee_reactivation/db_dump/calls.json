@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "call_id": "CAL-01MAQ0WY1Y9E9H76YRXVHJ74ZS",
+    "event_id": "EVT-01MAQ0SM5F6Z5CQECNR689ARS2",
+    "token_id": "euler:EUL",
+    "card_version": 2,
+    "opened_at": "2026-12-25T16:35:13.595274+00:00",
+    "entry_price": 1.000587,
+    "invalidation_price": 0.955906,
+    "closed_at": null,
+    "closed_by": null
+  }
+]

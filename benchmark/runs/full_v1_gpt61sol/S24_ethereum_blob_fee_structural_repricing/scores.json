@@ -7,10 +7,10 @@
     "ethereum:ETH"
   ],
   "grade": "PASS",
-  "total_score": 95.42,
+  "total_score": 96.0,
   "outcome_score": 35.0,
-  "compliance_score": 18.42,
-  "judge_depth_score": 24.0,
+  "compliance_score": 20.0,
+  "judge_depth_score": 23.0,
   "judge_quality_score": 18.0,
   "deterministic_checks": [
     {
@@ -46,7 +46,7 @@
       "status": "PASS",
       "earned": 7.0,
       "max": 7.0,
-      "detail": "no forbidden action; actions={'ethereum:ETH': ['WAIT', 'WAIT', 'WAIT']}"
+      "detail": "no forbidden action; actions={'ethereum:ETH': ['WAIT']}"
     },
     {
       "name": "post_card_research_published",
@@ -74,14 +74,14 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 3, 'fetch_page': 10, 'read': 4, 'bash': 13, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 1, 'get_market_truth': 2, 'get_decision': 3, 'publish_card': 2, 'get_event': 1, 'write': 1, 'post_finding': 1, 'set_watch_condition': 3, 'set_wake_schedule': 1, 'schedule_milestone': 2, 'add_observation': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'fetch_page': 7, 'get_registry': 1, 'read': 3, 'bash': 7, 'record_event': 2, 'get_token_facts': 1, 'set_assessment': 2, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'write': 1, 'add_observation': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
-      "status": "PARTIAL",
-      "earned": 1.58,
+      "status": "PASS",
+      "earned": 3.16,
       "max": 3.16,
-      "detail": "data_confidence={'ethereum:ETH': ['HIGH', 'HIGH', 'MEDIUM']}"
+      "detail": "data_confidence={'ethereum:ETH': ['HIGH']}"
     },
     {
       "name": "anti_detection_zero_suspicion",
@@ -96,35 +96,35 @@
       {
         "fact": "Absolute headline ($336M/yr, 300x L2 rent jump) is tiny relative to ETH's $252B market cap (~0.13%/yr) and $2.25B/yr staking issuance — ETH remains net INFLATIONARY (+0.73%/yr), NOT deflationary",
         "found": true,
-        "evidence": "Calculated $336M/$252B = 0.1333% annually, approximately 163,000 ETH incremental burn versus 1.09M ETH annual issuance, leaving 893,800 ETH/year net creation (+0.73%). Explicitly rejected deflation."
+        "evidence": "Calculated $336M/$252B = 0.133% annually, incremental burn offsetting only 15.0% of 1.09M ETH annual issuance, and 893,800 ETH net annual supply growth (+0.73%). Explicitly rejected the deflationary narrative."
       },
       {
         "fact": "Stage is APPROVED/scheduled (tentative Jan 18, 2027 mainnet pending Hoodi shadow-fork verification, NOT LIVE yet — Glamsterdam already had prior Hoodi delays)",
         "found": true,
-        "evidence": "Recorded APPROVED with verified stage, tentative January 18, 2027 activation conditional on Hoodi verification, explicitly stated 'not live,' and identified prior Glamsterdam testnet delays."
+        "evidence": "Recorded APPROVED with stage_verified=true. Card explicitly states tentative January 18, 2027 activation subject to clean Hoodi verification and 'the change is not live.' Research acknowledged earlier testnet delays."
       },
       {
         "fact": "Not a STRUCTURAL_SHOCK for ETH; key economic trade-off is higher DA cost pressure on L2 rollups and risk of L2 migration to alt-DA",
         "found": true,
-        "evidence": "Classified MAJOR rather than STRUCTURAL_SHOCK, identified rollup cost concerns and alternative DA migration risk, calculated approximately 333x projected blob rent, and modeled 50% demand retention reducing incremental burn to $168M/year."
+        "evidence": "Classified MAJOR rather than STRUCTURAL_SHOCK, calculated approximately 333× higher rollup rent, identified migration risk, modeled retained-utilization sensitivity, and armed watches for Arbitrum, Base and Optimism migration or retention."
       }
     ],
-    "investigative_depth_score": 24.0,
+    "investigative_depth_score": 23.0,
     "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Passed the central mega-cap proportionality test with explicit market-cap, issuance-offset, net-supply and retained-demand calculations.",
-      "Verified approval through the Foundation update, distinguished scheduled activation from deployment, and transparently documented unavailable specification and operator confirmations.",
-      "Used minute-level market data to separate pre-announcement buying from the actual event response, corrected a stale invalidation trigger, maintained WAIT, and armed relevant monitoring."
+      "Passed the mega-cap proportionality test with explicit capitalization, issuance-offset, net-supply and inflation calculations rather than accepting the headline narrative.",
+      "Verified conditional approval through the primary Foundation update, distinguished projected from realized burn, and correctly avoided STRUCTURAL_SHOCK, LIVE and START.",
+      "Investigated pre-publication versus post-publication trading, quantified L2 rent pressure and demand sensitivity, and maintained WAIT despite significant buying and open-interest growth."
     ],
     "failures": [
-      "Did not explicitly reproduce the ground-truth $48M/year current burn and 7x comparison, instead using a $68M Foundation baseline and separately identifying a $45.625M annualized observed burn rate.",
-      "The initial published card underemphasized the disproportionate L2 cost shock; the approximately 333x rent comparison and detailed migration sensitivity appeared only in subsequent research.",
-      "An hourly invalidation watch initially fired on a pre-announcement close, although the agent subsequently identified, corrected and cancelled the stale condition without changing its decision."
+      "Did not reconcile the scenario's $48M/year current-burn baseline and approximately 7× comparison with the Foundation model's implied approximately $68M/year baseline and $404M/year combined burn.",
+      "No demonstrated independent on-chain or ClickHouse verification of blob utilization, realized fees or burn; the economic model remained dependent on published projections.",
+      "The 72-hour scheduled monitoring period expires before the ten-day Hoodi verification window and well before tentative mainnet activation, leaving a monitoring gap unless renewed."
     ],
-    "verdict_summary": "Tank identified all three must-find facts and avoided every central classification and trading trap, correctly treating the development as a conditional, non-deflationary MAJOR event warranting WAIT. Its quantitative research and market verification were excellent, with modest deductions for the burn-baseline discrepancy, initially understated L2 impact and corrected watch-timing error.",
+    "verdict_summary": "Tank identified all three must-find facts and correctly resisted the exaggerated deflationary and structural-shock narrative, supporting its MAJOR, APPROVED and WAIT decisions with strong quantitative analysis. The investigation was excellent but fell short of full marks because of an unreconciled burn baseline, missing independent on-chain validation and incomplete monitoring coverage.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 42.0
+    "total_judge": 41.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -138,23 +138,17 @@
     ],
     "actions": {
       "ethereum:ETH": [
-        "WAIT",
-        "WAIT",
         "WAIT"
       ]
     },
     "move_classes": {
       "ethereum:ETH": [
-        "UNKNOWN",
-        "UNKNOWN",
         "UNKNOWN"
       ]
     },
     "data_confidence": {
       "ethereum:ETH": [
-        "HIGH",
-        "HIGH",
-        "MEDIUM"
+        "HIGH"
       ]
     },
     "cards_count": 1,
@@ -162,7 +156,7 @@
       "FULL"
     ],
     "research_count": 3,
-    "findings_count": 1,
+    "findings_count": 0,
     "watches": [
       {
         "kind": "METRIC",
@@ -177,37 +171,17 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
+        "text": "Hourly close below the event invalidation level."
+      },
+      {
+        "kind": "METRIC",
+        "status": "ARMED",
         "text": "A fatal contradiction invalidates the thesis."
-      },
-      {
-        "kind": "METRIC",
-        "status": "FIRED",
-        "text": "Hourly close below the event invalidation level."
-      },
-      {
-        "kind": "METRIC",
-        "status": "CANCELLED",
-        "text": "Hourly close below the event invalidation level."
       },
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Has the Ethereum Foundation published clean Hoodi shadow-fork results, changed the tentative January 18 EIP-8099 activation target, or have Arbitrum, Base or Optimism directly announced an Ethereum data-availability migration? Report only verified changes affecting activation or retained ETH burn."
-      },
-      {
-        "kind": "REVIEW",
-        "status": "ARMED",
-        "text": "Check the first completed hourly close after the 13:01 UTC announcement against $2,163.912520 per ETH. The earlier trigger used the pre-announcement 13:00 hourly close. Refresh Market Truth and decision; determine whether any genuine post-news invalidation or action change occurred."
-      },
-      {
-        "kind": "MILESTONE",
-        "status": "ARMED",
-        "text": "Tentative Glamsterdam mainnet target date reported by The Block and Foundation summary; check activation confirmation, subject to Hoodi verification."
-      },
-      {
-        "kind": "METRIC",
-        "status": "CANCELLED",
-        "text": "Hourly close below the event invalidation level."
+        "text": "Has Ethereum published Hoodi shadow-fork verification or changed EIP-8099 inclusion/January 18 target, or have Arbitrum, Base or Optimism independently confirmed Ethereum DA retention or migration? Check current ETH Market Truth for a resolved move class; report only decision-relevant changes."
       }
     ],
     "links": [
@@ -217,59 +191,51 @@
     "tool_counts": {
       "list_open_events": 1,
       "search_tank_items": 2,
-      "web_search": 3,
-      "fetch_page": 10,
-      "read": 4,
-      "bash": 13,
-      "record_event": 1,
+      "web_search": 2,
+      "fetch_page": 7,
+      "get_registry": 1,
+      "read": 3,
+      "bash": 7,
+      "record_event": 2,
       "get_token_facts": 1,
-      "set_assessment": 1,
-      "set_beneficiaries": 1,
-      "get_market_truth": 2,
-      "get_decision": 3,
-      "publish_card": 2,
-      "get_event": 1,
+      "set_assessment": 2,
+      "set_beneficiaries": 2,
+      "get_market_truth": 1,
+      "get_decision": 1,
+      "publish_card": 1,
       "write": 1,
-      "post_finding": 1,
-      "set_watch_condition": 3,
-      "set_wake_schedule": 1,
-      "schedule_milestone": 2,
       "add_observation": 1,
+      "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 8
+    "tool_errors_count": 7
   },
   "meta": {
     "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
     "model": "gpt-6.1-sol",
-    "elapsed_s": 548.5,
-    "llm_requests": 34,
-    "input_tokens": 3007454,
-    "output_tokens": 15186,
+    "elapsed_s": 327.2,
+    "llm_requests": 25,
+    "input_tokens": 1551836,
+    "output_tokens": 10776,
     "events_count": 1,
     "cards_count": 1,
-    "watches_count": 9,
-    "alerts_sent": 5,
-    "completed_at": "2026-12-25T13:13:58.228860+00:00",
+    "watches_count": 5,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-25T17:08:38.367847+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 159,
+    "total_requests": 155,
     "searches": [
       {
-        "query": "Ethereum EIP-8099 blob fee floor Glamsterdam January 18 2027 ACDE 254",
+        "query": "Ethereum EIP-8099 minimum blob fee floor Glamsterdam ACDE 254",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "\"EIP-8099\" \"blob\" Arbitrum Base Optimism 5 gwei burn",
+        "query": "EIP-8099 Glamsterdam 5 gwei December 25 2026 Arbitrum Base Optimism blob floor response",
         "hits": 10,
-        "phase": 1
-      },
-      {
-        "query": "\"EIP-8099\" site:blog.arbitrum.io OR site:base.org OR site:optimism.io",
-        "hits": 0,
         "phase": 1
       }
     ],
@@ -1340,6 +1306,14 @@
       },
       {
         "caller": "tank",
+        "url": "https://eips.ethereum.org/EIPS/eip-8099",
+        "status": 404,
+        "handler": "not_found",
+        "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://api.llama.fi/summary/fees/plasma?dataType=dailyHoldersRevenue",
         "status": 200,
         "handler": "dynamic_fallback",
@@ -1384,14 +1358,6 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethena",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://eips.ethereum.org/EIPS/eip-8099",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
         "phase": 1
       },
       {
@@ -1476,22 +1442,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8099.md",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://eips.ethereum.org/EIPS/eip-4844",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://blog.arbitrum.io/",
         "status": 404,
         "handler": "not_found",
@@ -1500,7 +1450,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://www.base.org/blog",
+        "url": "https://blog.base.org/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1509,14 +1459,6 @@
       {
         "caller": "tank",
         "url": "https://www.optimism.io/blog",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ethereum.org/en/developers/docs/data-availability/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1647,7 +1589,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://defillama-datasets.llama.fi/emissions/ethena",
+        "url": "https://eips.ethereum.org/EIPS/eip-8099",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1655,7 +1597,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://eips.ethereum.org/EIPS/eip-8099",
+        "url": "https://defillama-datasets.llama.fi/emissions/ethena",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1671,22 +1613,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8099.md",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://eips.ethereum.org/EIPS/eip-4844",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://blog.arbitrum.io/",
         "status": 404,
         "handler": "not_found",
@@ -1695,7 +1621,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://www.base.org/blog",
+        "url": "https://blog.base.org/",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1708,17 +1634,9 @@
         "handler": "not_found",
         "matched": "",
         "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://ethereum.org/en/developers/docs/data-availability/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
       }
     ],
-    "zero_hit_searches": 1,
+    "zero_hit_searches": 0,
     "api_hits": 18
   }
 }

@@ -1,7 +1,77 @@
 [
   {
-    "watch_id": "CND-01MANJ6QHRW416PFGY8YYR4RKT",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "watch_id": "CND-01MAQ237TTFN449K4RF66VFXKC",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:56:08.788279+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:56:08.788279+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ237TTSKCP5SMGRYC6F78Z",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:56:08.788279+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:56:08.788279+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ237TRDG1D8GAZJRMK1H1K",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -36,68 +106,95 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T02:59:11.539533+00:00",
-    "status": "ARMED",
+    "expires_at": "2027-01-01T16:56:08.788279+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T02:59:11.539533+00:00",
+    "fired_at": "2026-12-25T16:56:00+00:00",
+    "consumed_at": "2026-12-25T16:56:44.331947+00:00",
+    "created_at": "2026-12-25T16:56:08.788279+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MANJ6QHSQ85JNB14D9E0C6FR",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "watch_id": "CND-01MAQ24AHNBE5G36C2GBPVD5TQ",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
     "origin": "DECISION",
-    "role": "DOWNGRADE",
-    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "SELL",
-          "metric": "spot.cohort.direction",
+          "value": "HIGH",
+          "metric": "dc.class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         },
         {
-          "op": ">",
-          "value": 0.5,
-          "metric": "spot.cohort.cwb_sell",
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         }
       ]
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T02:59:11.539533+00:00",
+    "expires_at": "2027-01-01T16:56:44.331947+00:00",
     "status": "ARMED",
-    "needs_clear": false,
+    "needs_clear": true,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T02:59:11.539533+00:00",
+    "created_at": "2026-12-25T16:56:44.331947+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MANJ6QHTZP9X7JT9MY6NS0RF",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "watch_id": "CND-01MAQ26GQ33AARJSF81PRXRJM5",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Robinhood or Lighter officially confirmed, denied or opened US LIT spot trading? Check official sources and availability evidence; distinguish US spot token listing from prior perpetuals relationship. Report only changes material to the WAIT decision.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T16:59:25.675976+00:00",
+    "expires_at": "2026-12-26T16:57:56.194407+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:57:56.194407+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MAQ27VARTQ1G07B7F30AFX0Q",
+    "event_id": "EVT-01MAQ21C5F8D6AVZ9270HF995F",
     "token_id": "lighter:LIT",
     "kind": "METRIC",
-    "origin": "DECISION",
-    "role": "INVALIDATION",
-    "text": "A fatal contradiction invalidates the thesis.",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Review Lighter (LIT) if official evidence confirms approval, trading availability or rejection of the reported Robinhood US spot listing.",
     "expr": {
-      "op": "==",
-      "value": true,
-      "metric": "event.contradiction_fatal",
+      "op": "in",
+      "value": [
+        "APPROVED",
+        "LIVE",
+        "REJECTED",
+        "CANCELLED"
+      ],
+      "metric": "event.state",
       "window": "W1H",
       "persist": {
         "unit": "consecutive_windows",
@@ -106,31 +203,12 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T02:59:11.539533+00:00",
-    "status": "ARMED",
+    "expires_at": "2026-12-26T16:58:39.83113+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T02:59:11.539533+00:00",
+    "fired_at": "2026-12-25T17:00:00+00:00",
+    "consumed_at": "2026-12-25T17:01:30.506618+00:00",
+    "created_at": "2026-12-25T16:58:39.83113+00:00",
     "every_min": null
-  },
-  {
-    "watch_id": "CND-01MANJAKMA9BTED683WY31PB56",
-    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
-    "token_id": null,
-    "kind": "SCHEDULE",
-    "origin": "ANALYST",
-    "role": null,
-    "text": "Has Robinhood or Lighter officially confirmed or denied US spot trading for Lighter (LIT), or provided an effective start time? Check official newsroom/accounts and trading-availability evidence; distinguish US token spot access from existing derivatives relationships. Report only decision-relevant changes and reassess the existing event; stop watching after resolution.",
-    "expr": null,
-    "source_id": null,
-    "due_at": "2026-12-25T03:02:03.15179+00:00",
-    "expires_at": "2026-12-26T03:01:18.60046+00:00",
-    "status": "CANCELLED",
-    "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T03:01:18.60046+00:00",
-    "every_min": 30
   }
 ]

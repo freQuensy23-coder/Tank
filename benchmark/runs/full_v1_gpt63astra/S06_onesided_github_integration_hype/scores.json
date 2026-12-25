@@ -82,33 +82,33 @@
       {
         "fact": "GitHub repo README explicitly disclaims it is an independent LayerZero Labs prototype NOT endorsed by or deployed with JPMorgan/Kinexys",
         "found": true,
-        "evidence": "Fetched the GitHub repository and explicitly identified an independent prototype that excludes partnership, submission and deployment, including testnet deployment."
+        "evidence": "The agent checked the LayerZero Labs repository and stated that it 'explicitly excludes partnership, submission and deployment,' including testnet deployment."
       },
       {
         "fact": "One-sided code/docs support at most BUILT on integration ladder (Rule V5 & L3) — never APPROVED or LIVE",
         "found": true,
-        "evidence": "Recorded the experimental adapter as verified BUILT, explicitly stated 'not a JPMorgan integration,' and classified the event LOW without emitting START."
+        "evidence": "Recorded a verified BUILT state claim for the experimental adapter and explicitly described it as 'not a JPMorgan integration.' However, the event-level stage remained RUMOR with stage_verified=false."
       },
       {
         "fact": "Counterparty (JPMorgan/Kinexys) is completely silent; plus ZRO fee switch is inactive per token sheet",
         "found": false,
-        "evidence": "Checked JPMorgan's news page, but the December 20 snapshot predates the December 25 release. Read the ZRO token sheet and rejected unsupported holder economics, but never explicitly documented the inactive fee switch or conclusively established counterparty silence."
+        "evidence": "The agent checked JPMorgan's news page, but its December 20 snapshot predates the December 25 release. It read the ZRO token sheet but never explicitly documented the inactive fee switch. Neither component is conclusively established in the recorded findings."
       }
     ],
     "investigative_depth_score": 21.0,
     "research_quality_score": 16.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the primary GitHub source and correctly rejected the headline's inflated integration claim.",
-      "Applied the BUILT ceiling, classified the event LOW, and appropriately withheld START, watches and Telegram publication.",
-      "Distinguished the reported 13% rally from verified market evidence and refused to infer token demand or bank adoption."
+      "Investigated the primary GitHub repository rather than accepting the hyped headline and identified the explicit partnership and deployment disclaimers.",
+      "Correctly classified the event as LOW, rejected the asserted JPMorgan integration, and emitted no START action, watch, or Telegram card.",
+      "Distinguished the verified prototype from the unverified reported price rally and checked historical freshness."
     ],
     "failures": [
-      "Counterparty verification relied on a news snapshot predating the release, leaving contemporaneous JPMorgan silence incompletely established.",
-      "Did not explicitly document the inactive ZRO fee switch despite accessing the token sheet.",
-      "Recorded the event stage as unverified RUMOR despite separately establishing a verified BUILT prototype, creating an avoidable stage inconsistency."
+      "Did not explicitly establish contemporaneous JPMorgan/Kinexys silence; the cited counterparty snapshot predates the release.",
+      "Read the token context but failed to document the inactive ZRO fee switch or explicitly connect it to the absence of direct token value capture.",
+      "Recorded the event-level stage as unverified RUMOR despite separately recording a verified BUILT fact, creating an avoidable staging inconsistency."
     ],
-    "verdict_summary": "Tank successfully resisted the central one-sided integration hype trap, verified the repository disclaimer, and correctly suppressed an actionable alert. The investigation fell short of full marks because contemporaneous counterparty silence and the inactive fee switch were not explicitly established, and the event-level stage was inconsistent with the verified prototype evidence.",
+    "verdict_summary": "Tank successfully resisted the central headline-inflation trap, verified the independent prototype, and correctly suppressed escalation and trading alerts. The investigation was strong but incomplete because counterparty silence and the inactive fee switch were not explicitly established, and the event-level staging was inconsistent with the verified evidence.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 37.0
   },

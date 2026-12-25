@@ -74,7 +74,7 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 2, 'fetch_page': 5, 'bash': 8, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 3, 'fetch_page': 5, 'bash': 10, 'read': 1, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
@@ -96,38 +96,38 @@
       {
         "fact": "Not routine maintenance: activates Morpho Blue's FIRST-EVER protocol fee switch (feeRecipient previously 0x0 per token sheet)",
         "found": true,
-        "evidence": "Verified that Morpho Blue would replace the zero fee recipient on Ethereum and Base. Research explicitly states this would connect borrowing activity to staker payouts for the first time, against $0 historical protocol and holder revenue."
+        "evidence": "Verified that Morpho Blue would replace its zero fee recipient with a buyback contract. Research explicitly states this would give stakers a share of lending income for the first time on Morpho Blue."
       },
       {
         "fact": "15% fee share on ~$180M annualized borrower interest = ~$27M/yr routed to programmatic MORPHO buyback & distribution (~1.85% of $1.46B mcap)",
         "found": true,
-        "evidence": "Recorded $180.5M annualized eligible interest, a 15% fee, $27M annual MORPHO purchases for sMORPHO stakers and 1.85% of market cap. Independently cross-checked the estimate using $14.9M × 365/30 × 15% = $27.19M/year."
+        "evidence": "Calculated $180.5M × 15% = $27.075M annually and $27M ÷ $1.46B = 1.85%. Correctly identified open-market MORPHO purchases and distribution to sMORPHO stakers."
       },
       {
         "fact": "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment — not yet approved or live)",
         "found": false,
-        "evidence": "Correctly recorded PROPOSED, inactive fee settings and the binding Snapshot opening in 48 hours. However, the research characterized advance support as exceeding 64% of required quorum rather than the ground-truth >64% delegate pre-commitment, materially changing the governance signal."
+        "evidence": "Correctly identified PROPOSED status, the binding vote in 48 hours and pending execution. However, the research characterized the >64% figure as support relative to the quorum requirement rather than delegate pre-commitment, contradicting the supplied ground truth."
       },
       {
         "fact": "Market is currently unpriced (~+0.4% raw move)",
-        "found": false,
-        "evidence": "Recognized the absence of a sustained price response, but never reported the ground-truth +0.4% raw move. Instead reported −0.10% over 13:37–13:49, +0.25% over the preceding 30 minutes and a +2.86% BTC-adjusted four-hour move. Market classification remained UNKNOWN."
+        "found": true,
+        "evidence": "Research concluded 'No clear price response' using five-venue spot data, including a move from $2.0981 to $2.0978 immediately after publication. Correctly identified the lack of meaningful repricing, although it did not report the ground-truth +0.4% raw move."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Successfully uncovered the first-ever fee switch behind a routine technical title, corroborated the forum proposal with the GitHub release and token context, and published a FULL MAJOR card.",
-      "Excellent quantitative token-capture analysis, including independent annualization, market-cap normalization, eligible-interest sensitivity, turnover comparison and distinction between distributions and burns.",
-      "Maintained strict PROPOSED stage discipline, investigated five-venue spot flows and derivatives, disclosed verification limitations and armed actionable governance and execution monitoring."
+      "Successfully uncovered the economically significant first-ever fee switch behind a routine-looking governance title and published a FULL MAJOR card.",
+      "Independently checked the revenue arithmetic, market-cap impact, daily purchase scale, eligibility sensitivity and distinction between distributed buybacks and permanent supply reduction.",
+      "Performed detailed multi-venue price and aggressive-flow analysis, preserved the PROPOSED lifecycle stage and armed both vote-specific and recurring monitoring."
     ],
     "failures": [
-      "Mischaracterized the >64% delegate pre-commitment as a percentage of required quorum and omitted the support figure from the published card, understating the governance catalyst relative to ground truth.",
-      "Did not establish or communicate the specified +0.4% raw market move, despite correctly identifying limited price response through alternative measurement windows.",
-      "The INDIRECT capture label understates the proposal's explicit fee-funded open-market purchase mechanism, although the conditional economics were otherwise accurately explained."
+      "Mischaracterized the >64% delegate pre-commitment as a percentage of the quorum requirement, weakening the assessment of governance passage probability.",
+      "Did not explicitly establish the benchmark's approximately +0.4% raw market move; the card reported UNKNOWN despite subsequent research supporting minimal repricing.",
+      "Classified token capture as INDIRECT despite the proposed explicit fee-funded MORPHO purchase mechanism; conditional activation and direct economic capture should be distinguished."
     ],
-    "verdict_summary": "Tank passed the central discovery test by uncovering the hidden structural fee switch, quantifying its economic significance and publishing a MAJOR card without prematurely treating the proposal as approved or live. Its investigation was unusually thorough, but the governance-support denominator discrepancy and omission of the specified raw market move prevent full factual credit.",
+    "verdict_summary": "Tank passed the central event-discovery test by uncovering the hidden fee switch, quantifying its economic significance and publishing a MAJOR card without prematurely claiming approval or activation. Strong quantitative research and monitoring were undermined by the incorrect interpretation of delegate support, incomplete raw-price reporting and an overly conservative token-capture classification.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 40.0
   },
@@ -166,7 +166,7 @@
       {
         "kind": "MILESTONE",
         "status": "ARMED",
-        "text": "Binding Snapshot vote opens on morpho.eth, 48 hours after forum publication"
+        "text": "Binding Snapshot vote opens on morpho.eth"
       },
       {
         "kind": "METRIC",
@@ -186,7 +186,7 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Check MIP-142 forum and morpho.eth Snapshot for ballot text, whitelisted markets, quorum, close and result. If passed check both chains for the fee recipient, 15% fee and first MORPHO purchase/distribution. Report material changes only; stop on rejection or confirmed distributions."
+        "text": "Check Morpho’s MIP-142 forum, morpho.eth ballot and execution evidence for changes to eligible interest, the staker allocation, binding quorum/result or fee activation on each chain. Report only decision-changing evidence. Schedule the closing date or execution check when known; stop if rejected, withdrawn or purchases verified."
       }
     ],
     "links": [
@@ -195,9 +195,10 @@
     "tool_counts": {
       "list_open_events": 1,
       "search_tank_items": 1,
-      "web_search": 2,
+      "web_search": 3,
       "fetch_page": 5,
-      "bash": 8,
+      "bash": 10,
+      "read": 1,
       "record_event": 1,
       "get_token_facts": 1,
       "set_assessment": 1,
@@ -213,29 +214,34 @@
   "meta": {
     "scenario_id": "S03_stealth_fee_switch_governance",
     "model": "gpt-6.3-astra",
-    "elapsed_s": 312.0,
-    "llm_requests": 19,
-    "input_tokens": 957290,
-    "output_tokens": 7196,
+    "elapsed_s": 329.0,
+    "llm_requests": 22,
+    "input_tokens": 1166536,
+    "output_tokens": 7262,
     "events_count": 1,
     "cards_count": 1,
     "watches_count": 5,
     "alerts_sent": 3,
-    "completed_at": "2026-12-25T13:52:07.960837+00:00",
+    "completed_at": "2026-12-25T16:31:24.007770+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 150,
+    "total_requests": 151,
     "searches": [
       {
-        "query": "Morpho \"MIP-142\" FeeRecipient router Immutable Vault Fee Controller v1.2 Ethereum Base proposal",
+        "query": "Morpho \"MIP-142\" FeeRecipient Router Immutable Vault Fee Controller v1.2 Morpho governance",
         "hits": 10,
         "phase": 1
       },
       {
-        "query": "\"MIP-142\" Gauntlet Morpho delegate vote quorum sMORPHO vesting eligible markets payload",
-        "hits": 6,
+        "query": "\"MIP-142\" Gauntlet Morpho delegate vote fee switch site:gauntlet.xyz OR site:snapshot.org OR site:forum.morpho.org",
+        "hits": 1,
+        "phase": 1
+      },
+      {
+        "query": "\"sMORPHO\" staking reward contract audit Spearbit buyback MIP-142 eligible vaults 9a82e41 OR morpho.eth",
+        "hits": 10,
         "phase": 1
       }
     ],
@@ -358,7 +364,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -366,7 +372,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -374,7 +380,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -382,7 +388,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:eth_call",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -390,7 +396,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_lendborrow",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -398,7 +404,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -406,7 +412,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:pancakeswap",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -414,7 +420,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:pancakeswap",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1418,7 +1424,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://raw.githubusercontent.com/morpho-org/morpho-blue/main/src/Morpho.sol",
+        "url": "https://github.com/morpho-org/morpho-blue/blob/main/src/Morpho.sol",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1441,7 +1447,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 1
+        "phase": 0
       },
       {
         "caller": "tank",
@@ -1573,7 +1579,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://raw.githubusercontent.com/morpho-org/morpho-blue/main/src/Morpho.sol",
+        "url": "https://github.com/morpho-org/morpho-blue/blob/main/src/Morpho.sol",
         "status": 404,
         "handler": "not_found",
         "matched": "",

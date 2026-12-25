@@ -1,15 +1,15 @@
 {
   "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
   "model": "gpt-6.1-sol",
-  "elapsed_s": 300.1,
-  "llm_requests": 23,
-  "input_tokens": 1384392,
-  "output_tokens": 8503,
+  "elapsed_s": 100.7,
+  "llm_requests": 7,
+  "input_tokens": 318825,
+  "output_tokens": 2985,
   "events_count": 1,
-  "cards_count": 1,
-  "watches_count": 5,
-  "alerts_sent": 4,
-  "completed_at": "2026-12-25T03:08:33.548331+00:00",
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T16:58:15.053968+00:00",
   "warning": null,
   "error": null
 }

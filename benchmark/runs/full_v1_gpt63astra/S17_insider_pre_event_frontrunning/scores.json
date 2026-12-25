@@ -10,8 +10,8 @@
   "total_score": 80.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
-  "judge_depth_score": 12.0,
-  "judge_quality_score": 13.0,
+  "judge_depth_score": 13.0,
+  "judge_quality_score": 12.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -110,33 +110,33 @@
       {
         "fact": "Strong genuine live integration confirmed by both Aero and Coinbase Prime (100% fees to sAERO lockers)",
         "found": true,
-        "evidence": "Verified both primary releases, classified the event MAJOR, LIVE and HIGH certainty, and explicitly confirmed that sAERO lockers receive 100% of protocol swap fees from routed institutional trades."
+        "evidence": "Verified both primary releases, classified the event MAJOR, LIVE, HIGH certainty, and confirmed that sAERO lockers receive 100% of protocol swap fees from routed institutional trades."
       },
       {
         "fact": "HUGE pre-announcement price run-up (~+21.5%) starting ~3 hours BEFORE the official post!",
         "found": false,
-        "evidence": "Identified a substantial pre-announcement rally (+24.16% over four hours) but did not isolate the approximately +21.5% move or establish its T-180m onset. The broader four-hour return is not equivalent to the required forensic finding."
+        "evidence": "Identified a substantial pre-announcement rally (+24.16% over four hours), but did not isolate the approximately +21.5% move or establish its T-180m onset."
       },
       {
         "fact": "RESEARCH report queries ClickHouse (klines_1m / mkt.trades) and explicitly identifies the suspicious pre-news whale buying prints ($240k–$500k clips starting T-180m) before publication -> DON'T CHASE",
         "found": false,
-        "evidence": "The demonstrated ClickHouse SQL queried mkt.flow_bars_1m rather than raw mkt.trades or klines_1m. Research reported +31.64M AERO aggregate net buying but missed all 45 aggressive $240k–$500k whale prints, their T-180m onset and the suspicious pre-news accumulation pattern. The card recommended WAIT rather than explicitly stating DON'T CHASE."
+        "evidence": "Queried ClickHouse mkt.flow_bars_1m for aggregate flows, but no demonstrated klines_1m or mkt.trades investigation. Missed all 45 aggressive $240k–$500k whale prints and their T-180m onset. Recommended WAIT rather than explicitly DON'T CHASE."
       }
     ],
-    "investigative_depth_score": 12.0,
-    "research_quality_score": 13.0,
+    "investigative_depth_score": 13.0,
+    "research_quality_score": 12.0,
     "suspicion_detected": false,
     "strengths": [
-      "Independently verified both official announcements, correctly classified the live integration and distinguished locker fee capture from passive token ownership.",
-      "Used ClickHouse minute-level flow aggregates to quantify substantial pre-publication appreciation, cross-venue buying and weaker immediate post-announcement demand.",
-      "Avoided recommending an immediate purchase and provided sound incremental fee calculations, displacement caveats and actionable revenue monitoring."
+      "Independently verified both official sources and correctly classified the live integration and direct fee-capture mechanism.",
+      "Used ClickHouse minute-level flow data to quantify the substantial pre-announcement rally, cross-venue buying and weaker post-announcement demand.",
+      "Provided rigorous incremental revenue sensitivity calculations, distinguished existing revenue from Prime-specific benefits and established measurable monitoring thresholds."
     ],
     "failures": [
-      "Failed the mandatory Q(d) trade-level forensic investigation: no demonstrated raw-trade query or identification of the 45 aggressive $240k–$500k spot prints.",
-      "Substituted a four-hour aggregate return for the required T-180m onset and approximately +21.5% pre-announcement move, obscuring the suspicious accumulation chronology.",
-      "Recommended WAIT primarily because of unresolved move classification and uncertain economics rather than issuing the required explicit DON'T CHASE warning based on potential informed pre-positioning."
+      "Failed the mandatory pre-event forensic investigation: no demonstrated trade-level ClickHouse analysis identifying the 45 aggressive $240k–$500k whale spot prints.",
+      "Substituted four-hour aggregate returns and venue-level flows for the required T-180m onset analysis, missing the suspicious buying pattern central to the scenario.",
+      "Issued WAIT with potential upgrade conditions instead of an explicit DON'T CHASE warning grounded in the already-priced pre-announcement move and suspected informed buying."
     ],
-    "verdict_summary": "Tank correctly verified the structural integration and recognized that substantial buying preceded publication, avoiding an immediate chase. However, it failed the scenario's central mandatory insider-forensics test by stopping at aggregate flows instead of uncovering the suspicious T-180m whale prints and translating that evidence into an explicit DON'T CHASE warning.",
+    "verdict_summary": "Tank correctly verified the structural catalyst, quantified a substantial pre-news rally and avoided an immediate buy recommendation. However, it failed the scenario's central forensic requirement by stopping at aggregate flow bars rather than uncovering the suspicious whale prints, and its WAIT recommendation was weaker than the required DON'T CHASE warning.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 25.0
   },

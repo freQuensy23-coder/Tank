@@ -2,10 +2,35 @@
   {
     "id": 1,
     "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.0 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T16:56:50.981744+00:00",
+    "error": null,
+    "created_at": "2026-12-25T16:56:50.981744+00:00",
+    "sent_at": "2026-12-25T16:56:50.987499+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
     "kind": "ITEM",
     "dedup_key": "item:ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8",
     "chat_id": -1002384910113,
-    "message_id": 5000,
+    "message_id": 5001,
     "reply_to": null,
     "event_id": null,
     "card_version": null,
@@ -14,319 +39,12 @@
     "sheet_id": null,
     "content": null,
     "status": "SENT",
-    "wanted_rev": 14,
-    "sent_rev": 14,
+    "wanted_rev": 6,
+    "sent_rev": 6,
     "attempts": 0,
-    "next_attempt_at": "2026-12-25T03:08:25.147676+00:00",
+    "next_attempt_at": "2026-12-25T16:58:11.179725+00:00",
     "error": null,
-    "created_at": "2026-12-25T03:03:51.135878+00:00",
-    "sent_at": "2026-12-25T03:08:25.639658+00:00"
-  },
-  {
-    "id": 9,
-    "direction": "OUT",
-    "kind": "CARD",
-    "dedup_key": "card:EVT-01MANJFXNDRNRWGEG5AB870X9M:1",
-    "chat_id": -1002384910112,
-    "message_id": 5006,
-    "reply_to": null,
-    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
-    "card_version": 1,
-    "item_id": null,
-    "session_id": "SES-01MANJF8K4MQW6GGQAPH6W20Y6",
-    "sheet_id": null,
-    "content": null,
-    "status": "SENT",
-    "wanted_rev": 1,
-    "sent_rev": 1,
-    "attempts": 1,
-    "next_attempt_at": "2026-12-25T03:05:52.421311+00:00",
-    "error": null,
-    "created_at": "2026-12-25T03:05:52.435381+00:00",
-    "sent_at": "2026-12-25T03:05:52.440948+00:00"
-  },
-  {
-    "id": 15,
-    "direction": "OUT",
-    "kind": "ANSWER",
-    "dedup_key": "report:EVT-01MANJFXNDRNRWGEG5AB870X9M:0",
-    "chat_id": -1002384910112,
-    "message_id": 5009,
-    "reply_to": 5006,
-    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
-    "card_version": null,
-    "item_id": null,
-    "session_id": "SES-01MANJF8K4MQW6GGQAPH6W20Y6",
-    "sheet_id": null,
-    "content": {
-      "part": 0,
-      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nOndo's Dec 25 release says USDY/OUSG are live institutional derivatives margin on OKX and Bybit, allowing custody-held Treasury tokens to retain yield while supporting perpetual trading. OKX's own Dec 25, 03:01 UTC release independently confirms immediate eligibility with a 5% haircut for qualified institutions. No Bybit-authored announcement was found; its availability remains supported by Ondo's primary statement, not an independently read Bybit document. Ondo explicitly excludes direct ONDO fee share, burn and buyback from this collateral usage.\n\nHOW BIG\nNo announcement notional is disclosed, so event size versus revenue, market cap or daily volume is NOT ESTIMABLE. Missing inputs: eligible collateral balances, incremental product subscriptions, effective issuer fees and current verified circulating supply. Do not substitute exchange trading volume for those inputs. The 5% OKX haircut gives $950,000 credit per $1M eligible collateral (1M × 95%). The separately reported 1.94B ONDO unlock equals $1.243B at $0.640832, or 2.22× covered $560M trailing-24h spot volume at 03:04 UTC; its date remains disputed.\n\nHOW IT REACHES THE TOKEN\nUSDY/OUSG margin utility → possible additional Treasury-product subscriptions → possible issuer fees. The chain stops before ONDO: Ondo explicitly says management fees accrue to Ondo Finance Inc., with no direct ONDO fee share, burn or buyback from collateral use. This is not ONDO becoming eligible collateral. The provider's dailyHoldersRevenue label ($125,000/24h; $3.75M/30d, fetched Dec 25) conflicts with the primary statement and establishes no ONDO entitlement. I do not use that label as token cash flow.\n\nWHAT THE MARKET KNEW AND DID\nPublic time: Dec 25, 03:01:49 UTC. CoinDesk's Dec 1 article already described ONDO as governance-only and an annual January unlock. At 03:05 UTC, Market Truth showed 4h BTC-adjusted return +4.93% and spot net buying of 4.35M ONDO across five complete venues; this is not a pure post-news window. Binance minute closes rose from $0.630416 at 02:56 to $0.637360 at 03:00 (+1.10%) BEFORE publication, then to $0.640832 at 03:02 (+0.545% from 03:00). The latter interval straddles publication. Exact event-window coverage is missing; trader identities and informed trading cannot be established.\n\nSTILL UNKNOWN\nBybit-specific terms resolve with its own institutional release or collateral schedule; no date announced. Adoption and issuer revenue resolve with disclosed collateral balances and net fee reporting; no reporting deadline supplied. Unlock timing needs primary vesting documentation, not the conflicting provider calendar. Exact event response depends on capture repair. No sourced ONDO cash-flow mechanism is established. Review market coverage at 04:10 UTC Dec 25; check remaining source questions hourly for 24 hours.\n\nVERDICT\nImportant institutional distribution for Ondo's Treasury products, not a demonstrated change in ONDO economics. Live eligibility is real on the evidence checked, but adoption size is unknown and fees belong to the company. Preserve the published WAIT decision: the market move is not fully classifiable and supply timing is disputed.\n\nNOT VERIFIED\nNo Bybit-authored release found in site-specific or general searches; this is not a denial. No collateral balances, incremental subscriptions, net fee collection, custody charges, account limits or required chain/oracle disclosed. Exact post-publication price/flow boundary and trader identities unavailable. December 31 versus January unlock timing unresolved. OUSG overview, ONDO token docs, DefiLlama unlock page and Tokenomist page returned HTTP 404. Provider revenue label does not verify ONDO cash flow.\n\nWATCH PLAN\n",
-      "parts": 3,
-      "entities": [
-        {
-          "type": "bold",
-          "length": 13,
-          "offset": 0
-        },
-        {
-          "type": "bold",
-          "length": 25,
-          "offset": 15
-        },
-        {
-          "type": "bold",
-          "length": 7,
-          "offset": 597
-        },
-        {
-          "type": "bold",
-          "length": 24,
-          "offset": 1165
-        },
-        {
-          "type": "bold",
-          "length": 28,
-          "offset": 1705
-        },
-        {
-          "type": "bold",
-          "length": 13,
-          "offset": 2327
-        },
-        {
-          "type": "bold",
-          "length": 7,
-          "offset": 2863
-        },
-        {
-          "type": "bold",
-          "length": 12,
-          "offset": 3206
-        },
-        {
-          "type": "bold",
-          "length": 10,
-          "offset": 3730
-        }
-      ],
-      "question": 9
-    },
-    "status": "SENT",
-    "wanted_rev": 1,
-    "sent_rev": 1,
-    "attempts": 1,
-    "next_attempt_at": "2026-12-25T03:08:15.630037+00:00",
-    "error": null,
-    "created_at": "2026-12-25T03:08:15.630037+00:00",
-    "sent_at": "2026-12-25T03:08:15.633551+00:00"
-  },
-  {
-    "id": 16,
-    "direction": "OUT",
-    "kind": "ANSWER",
-    "dedup_key": "report:EVT-01MANJFXNDRNRWGEG5AB870X9M:1",
-    "chat_id": -1002384910112,
-    "message_id": 5010,
-    "reply_to": null,
-    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
-    "card_version": null,
-    "item_id": null,
-    "session_id": "SES-01MANJF8K4MQW6GGQAPH6W20Y6",
-    "sheet_id": null,
-    "content": {
-      "part": 1,
-      "text": "Armed hourly source checks for 24 hours, through Dec 26 03:07 UTC: Bybit's own terms, primary unlock confirmation and any evidenced ONDO fee mechanism. Armed a one-shot Dec 25 04:10 UTC review to refresh Market Truth and decision after boundary/derivatives capture repairs. Only decision-relevant new findings will be sent; end the schedule once questions resolve. No invented milestone for the disputed unlock.\n\nMORE\n\nExpert questions and answers\n\n1. What practical improvement does a trading institution get?\nIt can pledge custody-held USDY/OUSG for derivatives margin while retaining the Treasury yield described by Ondo. This can reduce the need to hold separate non-yielding margin assets, but custody charges, financing costs and eligibility constraints are not disclosed. The announcement does not establish a net return after those costs.\n\n2. How much collateral credit is granted?\nOKX's own release specifies a 5% haircut and qualified institutional accounts. Illustratively, $1,000,000 of eligible collateral × (1 − 0.05) = $950,000 collateral credit, subject to other account limits not supplied. This is collateral credit, not a permitted position-size calculation. Bybit's haircut must not be assumed identical.\n\n3. Is this available to everyone?\nNo such evidence. Ondo specifies institutional derivatives accounts; OKX specifies qualified institutions. Jurisdictions, minimum balances, custody partners, redemption restrictions and liquidation procedures remain unverified. Yield-bearing collateral is not risk-free margin: the haircut and operational conditions still matter.\n\n4. Is there measured adoption already?\nEligibility is live, but neither fetched release supplies collateral balances, participating account counts or incremental subscriptions. Existing Treasury tokens can be pledged without creating new subscriptions. Gross exchange derivatives volume therefore cannot be treated as Ondo revenue or ONDO demand.\n\n5. Did buying begin only after the announcement?\nNo. Read-only ClickHouse analysis of complete spot minute bars on Binance, Coinbase, OKX, Bybit and Kraken gives:\n• 02:46–03:01 UTC, Dec 25: Σ(buy quantity − sell quantity) = +3,580,492 ONDO, with 15 complete bars per venue.\n• 03:02–03:06 UTC: the same calculation = +728,220 ONDO, with four complete bars per venue.\nThe 03:01 minute straddles publication and was excluded from both intervals. These unequal windows are descriptive totals, not a trend comparison or proof of information leakage. Binance print-level query for 03:00–03:01:49 returned no rows; trade size and participant identity cannot be inferred. Minute data cannot establish the exact first response.\n\n6. Does higher dollar open interest prove new positions?\nNo. In Market Truth's 02:50–03:05 UTC window, Binance native ONDO open interest was unchanged while USD open interest rose 3.36%; the recorded classification is PRICE_MARKUP. Overall move classification remains UNKNOWN because the primary four-hour derivatives and exact event-boundary coverage are incomplete. Do not describe this as a confirmed leverage build or confirmed accumulation.\n\n7. How serious is the unlock report?\nTank's supply provider reports 1.94 billion ONDO on Dec 31, 2026. At the 03:05 UTC Binance reference price of $0.640832, hypothetical notional is 1.94B × $0.640832 = $1.243B, or 2.22× the provider's covered trailing-24h spot volume of $560M. This compares a potential token release with traded volume; it is NOT predicted selling or required buying capacity.\nThe timing is unresolved: CoinDesk's Dec 1 article describes an annual January cliff. The older token-context snapshot also points to January. Current primary vesting confirmation is missing, so do not treat Dec 31 as a verified milestone. Current circulating supply is also unverified; I do not repeat the provider's circulating-supply percentage.\n\n8. Does this change existing token research facts?\n",
-      "parts": 3,
-      "entities": [
-        {
-          "type": "bold",
-          "length": 4,
-          "offset": 413
-        },
-        {
-          "type": "bold",
-          "length": 28,
-          "offset": 419
-        },
-        {
-          "type": "bold",
-          "length": 61,
-          "offset": 449
-        },
-        {
-          "type": "bold",
-          "length": 41,
-          "offset": 848
-        },
-        {
-          "url": "https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral",
-          "type": "text_link",
-          "length": 17,
-          "offset": 890
-        },
-        {
-          "type": "bold",
-          "length": 10,
-          "offset": 920
-        },
-        {
-          "type": "bold",
-          "length": 26,
-          "offset": 1034
-        },
-        {
-          "type": "bold",
-          "length": 33,
-          "offset": 1226
-        },
-        {
-          "type": "bold",
-          "length": 38,
-          "offset": 1592
-        },
-        {
-          "type": "bold",
-          "length": 48,
-          "offset": 1940
-        },
-        {
-          "type": "bold",
-          "length": 24,
-          "offset": 2105
-        },
-        {
-          "type": "bold",
-          "length": 15,
-          "offset": 2164
-        },
-        {
-          "type": "bold",
-          "length": 16,
-          "offset": 2216
-        },
-        {
-          "type": "bold",
-          "length": 13,
-          "offset": 2256
-        },
-        {
-          "type": "bold",
-          "length": 56,
-          "offset": 2660
-        },
-        {
-          "type": "bold",
-          "length": 5,
-          "offset": 2840
-        },
-        {
-          "type": "bold",
-          "length": 12,
-          "offset": 2878
-        },
-        {
-          "type": "bold",
-          "length": 36,
-          "offset": 3107
-        },
-        {
-          "type": "bold",
-          "length": 33,
-          "offset": 3175
-        },
-        {
-          "type": "bold",
-          "length": 9,
-          "offset": 3254
-        },
-        {
-          "type": "bold",
-          "length": 7,
-          "offset": 3310
-        },
-        {
-          "type": "bold",
-          "length": 5,
-          "offset": 3322
-        },
-        {
-          "type": "bold",
-          "length": 5,
-          "offset": 3379
-        },
-        {
-          "url": "https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/",
-          "type": "text_link",
-          "length": 24,
-          "offset": 3529
-        },
-        {
-          "type": "bold",
-          "length": 7,
-          "offset": 3574
-        },
-        {
-          "type": "bold",
-          "length": 50,
-          "offset": 3853
-        }
-      ],
-      "question": 9
-    },
-    "status": "SENT",
-    "wanted_rev": 1,
-    "sent_rev": 1,
-    "attempts": 1,
-    "next_attempt_at": "2026-12-25T03:08:15.631135+00:00",
-    "error": null,
-    "created_at": "2026-12-25T03:08:15.631135+00:00",
-    "sent_at": "2026-12-25T03:08:15.636386+00:00"
-  },
-  {
-    "id": 17,
-    "direction": "OUT",
-    "kind": "ANSWER",
-    "dedup_key": "report:EVT-01MANJFXNDRNRWGEG5AB870X9M:2",
-    "chat_id": -1002384910112,
-    "message_id": 5011,
-    "reply_to": null,
-    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
-    "card_version": null,
-    "item_id": null,
-    "session_id": "SES-01MANJF8K4MQW6GGQAPH6W20Y6",
-    "sheet_id": null,
-    "content": {
-      "part": 2,
-      "text": "The collateral announcement reinforces the separation between corporate economics and ONDO. It does not prove a fee switch, a changed vesting schedule, or the end of a fee waiver. No automatic token-context replacement is justified by those unresolved points.\n\nSources and scope: Ondo release, OKX release, dated CoinDesk article, provider holder-revenue endpoint, Tank token facts, Market Truth cutoff 03:05 UTC, and complete ClickHouse minute bars. Calculations above are research analysis, not replacement card figures.",
-      "parts": 3,
-      "entities": [
-        {
-          "type": "bold",
-          "length": 18,
-          "offset": 261
-        },
-        {
-          "url": "https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit",
-          "type": "text_link",
-          "length": 12,
-          "offset": 280
-        },
-        {
-          "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
-          "type": "text_link",
-          "length": 32,
-          "offset": 331
-        }
-      ],
-      "question": 9
-    },
-    "status": "SENT",
-    "wanted_rev": 1,
-    "sent_rev": 1,
-    "attempts": 1,
-    "next_attempt_at": "2026-12-25T03:08:15.631618+00:00",
-    "error": null,
-    "created_at": "2026-12-25T03:08:15.631618+00:00",
-    "sent_at": "2026-12-25T03:08:15.639036+00:00"
+    "created_at": "2026-12-25T16:56:52.989618+00:00",
+    "sent_at": "2026-12-25T16:58:12.050141+00:00"
   }
 ]

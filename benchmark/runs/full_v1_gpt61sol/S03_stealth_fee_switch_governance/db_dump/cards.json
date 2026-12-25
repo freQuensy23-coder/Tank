@@ -1,6 +1,6 @@
 [
   {
-    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
     "version": 1,
     "kind": "FULL",
     "class": "MAJOR",
@@ -8,12 +8,12 @@
       "morpho:MORPHO"
     ],
     "body": {
-      "text": "MAJOR — Morpho proposes borrower-interest-funded MORPHO buybacks for stakers, with a binding vote scheduled.\nWHAT: Morpho is a lending protocol; MORPHO governs it. MIP-142 proposes taking 15% of borrower interest from selected vaults on Ethereum and Base to buy MORPHO on the market and distribute it to staked holders. This would connect lending income to token holders, but approval and activation remain outstanding.\nScores D8 · M4 · P6 · X n/a (No new investor access or distribution channel is established.) · F4 · S n/a (Search found repository release seven minutes before proposal; broader prior delegate expectations are not established.) · I4\nStage: PROPOSED · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 02:46Z–03:46Z (BUCKET(1h), end exclusive) · known 02:49Z (collection)\n\nVERIFIED: MIP-142 proposes 15% borrower-interest fee funding MORPHO buybacks for stakers [WEB]; Proposed router would route all fee revenue into MORPHO purchases for staked holders [WEB]; Governance post schedules a binding vote opening in 48 hours; execution 72 hours after vote close [WEB]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The December 25 proposal projects $27M/year in purchases, about 1.85% of its cited $1.46B market cap; these are conditional estimates, not realized income.\n• Economic effect: The binding vote is scheduled to open December 27, 2026; execution is stated as 72 hours after vote close, whose date is unspecified.\n• Token capture: Morpho (MORPHO) INDIRECT — Proposed fee routing explicitly targets MORPHO purchases for stakers; activation is not approved or operating. — As of December 25, 2026, derivatives history is incomplete and the market move is unresolved. Unlock data is unavailable; no inference of zero upcoming supply is warranted.\n\nWHO: primary Morpho (MORPHO) · secondary none — No secondary provider has both event-specific adoption evidence and an established token-capture mechanism.\n• Issuer / product: No separate asset issuer is named as a beneficiary.\n• Exchanges / DEX: Purchase venue is not specified.\n• Settlement L1 / L2: Ethereum and Base are named, but no material incremental gas demand is quantified.\n• Liquidity / execution: No execution provider or routing allocation is established.\n• Lending / collateral: Morpho is the primary; no other lending beneficiary or evidenced share-loss thesis.\n• Oracles / data: No oracle change or incremental paid data requirement.\n• Interoperability: No cross-chain messaging provider identified.\n• Custody / compliance: No custodian or compliance provider identified.\n\n── Morpho (MORPHO) (PRIMARY) ──\n\nMARKET TRUTH: UNKNOWN\n• W4H spot flow NEUTRAL: CVD +13,241.34 MORPHO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\n• W4H BTC-adjusted price move -1.07%; normal range -4.69% to +4.93%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]\nPriced: UNPRICED · EVENT 0.03% raw; 0.04% net BTC\n• 4h: spot venues net buying: none; net selling: none (share of spot volume)\n\nOUTLOOK: NEUTRAL · MEDIUM · best 3d\n• Base: No classifiable move yet: spot flow NEUTRAL and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: NEUTRAL — BTC 24h +1.76% vs normal -5.79% to +6.29%\nWHAT TO DO: WAIT — Thesis D · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "text": "MAJOR — Morpho proposes a borrower-interest fee to fund MORPHO buybacks and distributions to stakers.\nWHAT: Morpho, a lending protocol, proposes taking 15% of borrower interest from eligible vaults on Ethereum and Base to buy MORPHO tokens for stakers. This would link the token to lending revenue; it is not active. A binding vote is scheduled to open December 27, 2026; execution would follow a successful vote and timelock.\nScores D8 · M4 · P6 · X0 · F4 · S n/a (Search found router code preceding proposal by minutes; earlier fee-switch expectations and delegate discussions remain unresolved.) · I4\nStage: PROPOSED · Certainty: HIGH · Data HIGH\nFresh: FRESH · public 16:47Z · known 16:50Z (collection)\n\nVERIFIED: MIP-142 proposes a 15% borrower-interest fee and MORPHO buyback router [WEB]; MIP-142 projects about $27 million annual purchases distributed to stakers [WEB]; MIP-142 schedules a binding vote in 48 hours; execution after approval [WEB]; MIP-142 uses $1.46 billion market capitalization in its projection [WEB]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The December 25 proposal projects $27 million per year in purchases at current rates—about 1.85% of its stated $1.46 billion capitalization, not a guaranteed staking yield.\n• Economic effect: Approval, eligible interest, execution and actual distributions remain outstanding. The vote closing date is unspecified.\n• Token capture: Morpho (MORPHO) INDIRECT — Proposed borrower-interest fees fund MORPHO purchases for stakers, conditional on vote and execution. — As of December 25, 2026, nearby unlock quantities are unavailable: the supply provider returned an error. Missing unlock data does not establish that no tokens will unlock.\n\nWHO: primary Morpho (MORPHO) · secondary none — No selected secondary service provider or supported token-capture chain is identified; competitor share losses are not established.\n• Issuer / product: No separate issuer or asset product is identified.\n• Exchanges / DEX: No trading venue is selected for proposed purchases.\n• Settlement L1 / L2: Ethereum and Base are named, but no covered settlement token beneficiary is established.\n• Liquidity / execution: Execution provider and fee distribution to it are unspecified.\n• Lending / collateral: Morpho is primary; no other lending beneficiary or collateral integration is specified.\n• Oracles / data: No oracle-related economic change is specified.\n• Interoperability: No cross-chain messaging provider is named.\n• Custody / compliance: No custodian or compliance provider is named.\n\n── Morpho (MORPHO) (PRIMARY) ──\n\nMARKET TRUTH: UNKNOWN\n• W4H spot flow NEUTRAL: CVD +15,861.67 MORPHO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\n• W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\n• 4h: open interest by venue: binance MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); okx MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); bybit MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); hyperliquid MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: none; net selling: none (share of spot volume)\n\nOUTLOOK: NEUTRAL · MEDIUM · best 3d\n• Base: No classifiable move yet: spot flow NEUTRAL and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: NEUTRAL — BTC 24h +4.11% vs normal -8.68% to +9.58%\nWHAT TO DO: WAIT — Thesis D · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
       "rich_message": {
         "blocks": [
           {
             "text": {
-              "text": "MAJOR — Morpho proposes borrower-interest-funded MORPHO buybacks for stakers, with a binding vote scheduled.",
+              "text": "MAJOR — Morpho proposes a borrower-interest fee to fund MORPHO buybacks and distributions to stakers.",
               "type": "bold"
             },
             "type": "paragraph"
@@ -24,7 +24,7 @@
                 "text": "WHAT:",
                 "type": "bold"
               },
-              " Morpho is a lending protocol; MORPHO governs it. MIP-142 proposes taking 15% of borrower interest from selected vaults on Ethereum and Base to buy MORPHO on the market and distribute it to staked holders. This would connect lending income to token holders, but approval and activation remain outstanding."
+              " Morpho, a lending protocol, proposes taking 15% of borrower interest from eligible vaults on Ethereum and Base to buy MORPHO tokens for stakers. This would link the token to lending revenue; it is not active. A binding vote is scheduled to open December 27, 2026; execution would follow a successful vote and timelock."
             ],
             "type": "paragraph"
           },
@@ -63,7 +63,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Explicit fee-to-buyback-to-staker linkage, but proposed rather than operating.",
+                  "text": "Explicit proposed conversion of protocol fees into token purchases and staker distributions, contingent on approval.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -80,7 +80,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Author projection: $27M/year divided by $1.46B market cap = 1.85% annually; not independently validated or realized.",
+                  "text": "Projected $27M annual purchases / $1.46B proposal capitalization = 1.85%; conditional estimate, not realized flow.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -97,7 +97,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Proposed durable fee-routing architecture, not proof of irreversible supply change.",
+                  "text": "Recurring fee architecture rather than a temporary incentive, but governance approval is pending.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -109,12 +109,12 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Not assessed",
+                  "text": "0",
                   "align": "center",
                   "valign": "top"
                 },
                 {
-                  "text": "No new investor access or distribution channel is established.",
+                  "text": "Fee allocation across existing Ethereum and Base vaults does not establish a new investor access channel.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -131,7 +131,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Programmatic purchases specified, but no active mandate until vote and execution.",
+                  "text": "Programmatic recurring purchases are specified but cannot begin before vote and execution; no current mandatory flow.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -148,7 +148,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Search found repository release seven minutes before proposal; broader prior delegate expectations are not established.",
+                  "text": "Search found router code preceding proposal by minutes; earlier fee-switch expectations and delegate discussions remain unresolved.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -165,7 +165,7 @@
                   "valign": "top"
                 },
                 {
-                  "text": "Fee activation remains PROPOSED; code deployment is not approval.",
+                  "text": "Proposal and scheduled binding vote; no approved fee activation or observed purchases.",
                   "align": "left",
                   "valign": "top"
                 }
@@ -176,11 +176,11 @@
             "is_bordered": true
           },
           {
-            "text": "Stage: PROPOSED · Certainty: HIGH · Data MEDIUM",
+            "text": "Stage: PROPOSED · Certainty: HIGH · Data HIGH",
             "type": "paragraph"
           },
           {
-            "text": "Fresh: FRESH · public 02:46Z–03:46Z (BUCKET(1h), end exclusive) · known 02:49Z (collection)",
+            "text": "Fresh: FRESH · public 16:47Z · known 16:50Z (collection)",
             "type": "paragraph"
           },
           {
@@ -189,7 +189,7 @@
                 "text": "VERIFIED:",
                 "type": "bold"
               },
-              " MIP-142 proposes 15% borrower-interest fee funding MORPHO buybacks for stakers [WEB]; Proposed router would route all fee revenue into MORPHO purchases for staked holders [WEB]; Governance post schedules a binding vote opening in 48 hours; execution 72 hours after vote close [WEB]"
+              " MIP-142 proposes a 15% borrower-interest fee and MORPHO buyback router [WEB]; MIP-142 projects about $27 million annual purchases distributed to stakers [WEB]; MIP-142 schedules a binding vote in 48 hours; execution after approval [WEB]; MIP-142 uses $1.46 billion market capitalization in its projection [WEB]"
             ],
             "type": "paragraph"
           },
@@ -211,15 +211,15 @@
             "type": "paragraph"
           },
           {
-            "text": "• What changed: The December 25 proposal projects $27M/year in purchases, about 1.85% of its cited $1.46B market cap; these are conditional estimates, not realized income.",
+            "text": "• What changed: The December 25 proposal projects $27 million per year in purchases at current rates—about 1.85% of its stated $1.46 billion capitalization, not a guaranteed staking yield.",
             "type": "paragraph"
           },
           {
-            "text": "• Economic effect: The binding vote is scheduled to open December 27, 2026; execution is stated as 72 hours after vote close, whose date is unspecified.",
+            "text": "• Economic effect: Approval, eligible interest, execution and actual distributions remain outstanding. The vote closing date is unspecified.",
             "type": "paragraph"
           },
           {
-            "text": "• Token capture: Morpho (MORPHO) INDIRECT — Proposed fee routing explicitly targets MORPHO purchases for stakers; activation is not approved or operating. — As of December 25, 2026, derivatives history is incomplete and the market move is unresolved. Unlock data is unavailable; no inference of zero upcoming supply is warranted.",
+            "text": "• Token capture: Morpho (MORPHO) INDIRECT — Proposed borrower-interest fees fund MORPHO purchases for stakers, conditional on vote and execution. — As of December 25, 2026, nearby unlock quantities are unavailable: the supply provider returned an error. Missing unlock data does not establish that no tokens will unlock.",
             "type": "paragraph"
           },
           {
@@ -228,40 +228,40 @@
                 "text": "WHO:",
                 "type": "bold"
               },
-              " primary Morpho (MORPHO) · secondary none — No secondary provider has both event-specific adoption evidence and an established token-capture mechanism."
+              " primary Morpho (MORPHO) · secondary none — No selected secondary service provider or supported token-capture chain is identified; competitor share losses are not established."
             ],
             "type": "paragraph"
           },
           {
-            "text": "• Issuer / product: No separate asset issuer is named as a beneficiary.",
+            "text": "• Issuer / product: No separate issuer or asset product is identified.",
             "type": "paragraph"
           },
           {
-            "text": "• Exchanges / DEX: Purchase venue is not specified.",
+            "text": "• Exchanges / DEX: No trading venue is selected for proposed purchases.",
             "type": "paragraph"
           },
           {
-            "text": "• Settlement L1 / L2: Ethereum and Base are named, but no material incremental gas demand is quantified.",
+            "text": "• Settlement L1 / L2: Ethereum and Base are named, but no covered settlement token beneficiary is established.",
             "type": "paragraph"
           },
           {
-            "text": "• Liquidity / execution: No execution provider or routing allocation is established.",
+            "text": "• Liquidity / execution: Execution provider and fee distribution to it are unspecified.",
             "type": "paragraph"
           },
           {
-            "text": "• Lending / collateral: Morpho is the primary; no other lending beneficiary or evidenced share-loss thesis.",
+            "text": "• Lending / collateral: Morpho is primary; no other lending beneficiary or collateral integration is specified.",
             "type": "paragraph"
           },
           {
-            "text": "• Oracles / data: No oracle change or incremental paid data requirement.",
+            "text": "• Oracles / data: No oracle-related economic change is specified.",
             "type": "paragraph"
           },
           {
-            "text": "• Interoperability: No cross-chain messaging provider identified.",
+            "text": "• Interoperability: No cross-chain messaging provider is named.",
             "type": "paragraph"
           },
           {
-            "text": "• Custody / compliance: No custodian or compliance provider identified.",
+            "text": "• Custody / compliance: No custodian or compliance provider is named.",
             "type": "paragraph"
           },
           {
@@ -282,15 +282,15 @@
             "type": "paragraph"
           },
           {
-            "text": "• W4H spot flow NEUTRAL: CVD +13,241.34 MORPHO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]",
+            "text": "• W4H spot flow NEUTRAL: CVD +15,861.67 MORPHO, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]",
             "type": "paragraph"
           },
           {
-            "text": "• W4H BTC-adjusted price move -1.07%; normal range -4.69% to +4.93%. [W4H; DECIMAL_RETURN; 5 complete trailing-24h reference venues]",
+            "text": "• W4H synchronized native OI +0.17%, WITHIN; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]",
             "type": "paragraph"
           },
           {
-            "text": "Priced: UNPRICED · EVENT 0.03% raw; 0.04% net BTC",
+            "text": "• 4h: open interest by venue: binance MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); okx MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); bybit MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present); hyperliquid MIXED +0.17% in MORPHO (position share 47.7% of the OI value change; price-markup component present)",
             "type": "paragraph"
           },
           {
@@ -320,7 +320,7 @@
             "type": "paragraph"
           },
           {
-            "text": "Market context: NEUTRAL — BTC 24h +1.76% vs normal -5.79% to +6.29%",
+            "text": "Market context: NEUTRAL — BTC 24h +4.11% vs normal -8.68% to +9.58%",
             "type": "paragraph"
           },
           {
@@ -365,7 +365,7 @@
       }
     },
     "analysis_ids": [
-      "MTA-01MANHR1AC7XJAB47MJJ3W4Y4D"
+      "MTA-01MAQ1WP1P63W5JTH01X8G22NN"
     ],
     "evidence": {
       "gate": {
@@ -384,12 +384,12 @@
             "entity_id": "morpho"
           }
         ],
-        "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+        "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
         "certainty": "HIGH",
         "freshness": "FRESH",
         "lifecycle": "OPEN",
-        "public_at": "2026-12-25T02:46:00Z",
-        "statement": "Morpho MIP-142 proposes a 15% borrower-interest fee on selected vaults, with all proceeds buying MORPHO for stakers; binding vote scheduled in 48 hours.",
+        "public_at": "2026-12-25T16:47:21Z",
+        "statement": "Morpho MIP-142 proposes activating a 15% borrower-interest fee for MORPHO buybacks distributed to stakers, with a binding vote scheduled in 48 hours.",
         "event_time": {
           "value": null,
           "precision": null
@@ -397,40 +397,41 @@
         "theme_tags": [],
         "event_state": "PROPOSED",
         "decision_ids": [
-          "DEC-01MANHR67187BN1NS16F4ZWM4R"
+          "DEC-01MAQ1WX4H3PF126HP2G9TDZTB"
         ],
-        "known_to_us_at": "2026-12-25T02:49:17.921196Z",
+        "known_to_us_at": "2026-12-25T16:50:22.789789Z",
         "next_milestone": {
-          "kind": "Scheduled binding vote opening, derived from 48 hours after post; closing time unspecified",
-          "due_at": "2026-12-27T02:46:00Z",
+          "kind": "Binding vote scheduled to open 48 hours after proposal publication; closing time unspecified",
+          "due_at": "2026-12-27T16:47:21Z",
           "source_id": "S23"
         },
-        "public_at_prec": "BUCKET(1h)",
+        "public_at_prec": "EXACT",
         "state_verified": true,
-        "public_at_basis": "Governance page dates proposal December 25 02:46 UTC; collected publication timestamp 02:46:16. Repository code release at 02:39 preceded the proposal but was not approval or activation.\nchecked sources: Tank open Morpho events over 30 days: none.\nchecked sources: Tank FeeRecipient history over 90 days: only incoming item.\nchecked sources: Public search and fetched governance post; repository release dated December 25 02:39 UTC precedes proposal at 02:46 UTC. Earlier release describes deployed code awaiting governance, not an active fee switch.\ntiming confidence: MEDIUM",
-        "certainty_reason": "Morpho governance post attributed to its co-founder and Association, describing its own proposal. Reported economics are conditional projections, not observed revenue or completed execution.",
-        "public_precision": "HOUR",
+        "public_at_basis": "Incoming exact publication timestamp for the fee-activation proposal; fetched forum independently gives 16:47 UTC. Repository router release at 16:40 UTC is earlier code availability, not this proposal's binding vote.\nchecked sources: Tank open events: no matching Morpho event in three-day window.\nchecked sources: Tank 90-day FeeRecipient history: only incoming specification.\nchecked sources: Public search and fetched forum: proposed fee activation and binding vote, published December 25 at 16:47 UTC.\nchecked sources: Fetched official repository release dated December 25 at 16:40 UTC: router code and claimed deployment precede proposal; no activation shown.\ntiming confidence: HIGH",
+        "certainty_reason": "Morpho governance forum specification attributed to Paul Frambot and delegates is primary evidence of a proposed fee switch; execution and projected economics are not independently observed.",
+        "public_precision": "EXACT",
         "tokens_mentioned": [
           "morpho:MORPHO"
         ],
         "known_to_us_at_prec": "COLLECTION_ONLY",
         "certainty_evidence_claims": [
-          "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-          "OBS-01MANHNNTRMGT8FA211SBMCN2F.2",
-          "OBS-01MANHNNTRMGT8FA211SBMCN2F.3"
+          "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+          "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+          "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3",
+          "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.4"
         ]
       },
       "facts": [
         {
           "type": "STATE",
           "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
-          "object": "15% borrower-interest fee funding MORPHO buybacks for stakers",
-          "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
+          "object": "a 15% borrower-interest fee and MORPHO buyback router",
+          "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
           "subject": "MIP-142",
           "evidence": [
             {
               "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
-              "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+              "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
             }
           ],
           "verified": true,
@@ -446,17 +447,17 @@
         {
           "type": "MECHANISM",
           "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-          "object": "all fee revenue into MORPHO purchases for staked holders",
-          "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.2",
-          "subject": "Proposed router",
+          "object": "about $27 million annual purchases distributed to stakers",
+          "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+          "subject": "MIP-142",
           "evidence": [
             {
               "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-              "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+              "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
             }
           ],
           "verified": true,
-          "predicate": "would route",
+          "predicate": "projects",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -468,17 +469,39 @@
         {
           "type": "MILESTONE",
           "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-          "object": "48 hours; execution 72 hours after vote close",
-          "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.3",
-          "subject": "Governance post",
+          "object": "a binding vote in 48 hours; execution after approval",
+          "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3",
+          "subject": "MIP-142",
           "evidence": [
             {
               "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-              "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+              "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
             }
           ],
           "verified": true,
-          "predicate": "schedules a binding vote opening in",
+          "predicate": "schedules",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "~1.85% annualized buy yield on $1.46B market cap",
+          "object": "$1.46 billion market capitalization in its projection",
+          "fact_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.4",
+          "subject": "MIP-142",
+          "evidence": [
+            {
+              "quote": "~1.85% annualized buy yield on $1.46B market cap",
+              "item_id": "web-ca6a0ec0918a92c7ce77d19ba477fea7"
+            }
+          ],
+          "verified": true,
+          "predicate": "uses",
           "supersedes": [],
           "state_claim": null,
           "milestone_id": null,
@@ -494,17 +517,17 @@
           "layer": "LENDING_COLLATERAL",
           "capture": "INDIRECT",
           "current": true,
-          "edge_id": "EDG-01MANHQAJ0SZPAYWFS7JMAZQRZ",
+          "edge_id": "EDG-01MAQ1W0ZQZV6ZVKMT81AA1WZE",
           "credible": false,
           "evidence": [
-            "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-            "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+            "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+            "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2"
           ],
           "token_id": "morpho:MORPHO",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "morpho",
-          "causal_chain": "Proposed fee routing explicitly targets MORPHO purchases for stakers; activation is not approved or operating.",
+          "causal_chain": "Proposed borrower-interest fees fund MORPHO purchases for stakers, conditional on vote and execution.",
           "capture_class": "INDIRECT",
           "capture_score": 5,
           "directionality": "NONE",
@@ -512,8 +535,9 @@
           "exposure_score": 2,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-            "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+            "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+            "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+            "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [],
@@ -522,12 +546,12 @@
       ],
       "inputs": {
         "why": [
-          "The December 25 proposal projects $27M/year in purchases, about 1.85% of its cited $1.46B market cap; these are conditional estimates, not realized income.",
-          "The binding vote is scheduled to open December 27, 2026; execution is stated as 72 hours after vote close, whose date is unspecified.",
-          "As of December 25, 2026, derivatives history is incomplete and the market move is unresolved. Unlock data is unavailable; no inference of zero upcoming supply is warranted."
+          "The December 25 proposal projects $27 million per year in purchases at current rates—about 1.85% of its stated $1.46 billion capitalization, not a guaranteed staking yield.",
+          "Approval, eligible interest, execution and actual distributions remain outstanding. The vote closing date is unspecified.",
+          "As of December 25, 2026, nearby unlock quantities are unavailable: the supply provider returned an error. Missing unlock data does not establish that no tokens will unlock."
         ],
-        "what": "Morpho is a lending protocol; MORPHO governs it. MIP-142 proposes taking 15% of borrower interest from selected vaults on Ethereum and Base to buy MORPHO on the market and distribute it to staked holders. This would connect lending income to token holders, but approval and activation remain outstanding.",
-        "verdict": "Morpho proposes borrower-interest-funded MORPHO buybacks for stakers, with a binding vote scheduled.",
+        "what": "Morpho, a lending protocol, proposes taking 15% of borrower interest from eligible vaults on Ethereum and Base to buy MORPHO tokens for stakers. This would link the token to lending revenue; it is not active. A binding vote is scheduled to open December 27, 2026; execution would follow a successful vote and timelock.",
+        "verdict": "Morpho proposes a borrower-interest fee to fund MORPHO buybacks and distributions to stakers.",
         "unconfirmed": null
       },
       "labels": {
@@ -556,7 +580,7 @@
           "pancakeswap:CAKE": "PancakeSwap (CAKE)"
         },
         "evidence_labels": {
-          "web-78e5d539378204aff7c70c779aeb9e06": "WEB"
+          "web-ca6a0ec0918a92c7ce77d19ba477fea7": "WEB"
         }
       },
       "decisions": {
@@ -564,12 +588,12 @@
           "action": "WAIT",
           "decision": {
             "action": "WAIT",
-            "cutoff": "2026-12-25T02:50:00Z",
-            "dec_id": "DEC-01MANHR67187BN1NS16F4ZWM4R",
-            "mta_id": "MTA-01MANHR1AC7XJAB47MJJ3W4Y4D",
+            "cutoff": "2026-12-25T16:52:00Z",
+            "dec_id": "DEC-01MAQ1WX4H3PF126HP2G9TDZTB",
+            "mta_id": "MTA-01MAQ1WP1P63W5JTH01X8G22NN",
             "outlook": {
               "caps": {
-                "data": "MEDIUM",
+                "data": "HIGH",
                 "event": "HIGH",
                 "market_truth": "LOW"
               },
@@ -583,10 +607,10 @@
               },
               "conditions": {
                 "upgrade": [
-                  "CND-01MANHR6717N9KBPVXAFHEK81E"
+                  "CND-01MAQ1WX4HDBMSQPXFXNTN9TDB"
                 ],
                 "downgrade": [
-                  "CND-01MANHR6727C3D99ADYNHV9CWC"
+                  "CND-01MAQ1WX4Y9DXPNEHEF3P98YJE"
                 ]
               },
               "confidence": "LOW",
@@ -600,7 +624,7 @@
                 "input": "class"
               }
             },
-            "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+            "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
             "tactical": false,
             "token_id": "morpho:MORPHO",
             "conditions": [
@@ -634,11 +658,11 @@
                 },
                 "role": "UPGRADE",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHR6717N9KBPVXAFHEK81E",
-                "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+                "cond_id": "CND-01MAQ1WX4HDBMSQPXFXNTN9TDB",
+                "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
                 "token_id": "morpho:MORPHO",
-                "created_at": "2026-12-25T02:51:15.033402Z",
-                "expires_at": "2027-01-01T02:51:15.033402Z",
+                "created_at": "2026-12-25T16:52:41.210239Z",
+                "expires_at": "2027-01-01T16:52:41.210239Z",
                 "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
               },
               {
@@ -668,32 +692,12 @@
                 },
                 "role": "DOWNGRADE",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHR6727C3D99ADYNHV9CWC",
-                "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+                "cond_id": "CND-01MAQ1WX4Y9DXPNEHEF3P98YJE",
+                "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
                 "token_id": "morpho:MORPHO",
-                "created_at": "2026-12-25T02:51:15.033402Z",
-                "expires_at": "2027-01-01T02:51:15.033402Z",
+                "created_at": "2026-12-25T16:52:41.210239Z",
+                "expires_at": "2027-01-01T16:52:41.210239Z",
                 "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
-              },
-              {
-                "expr": {
-                  "op": "<",
-                  "value": "2.038825",
-                  "metric": "price.close_vs_level",
-                  "window": "W1H",
-                  "persist": {
-                    "unit": "consecutive_windows",
-                    "count": 1
-                  }
-                },
-                "role": "INVALIDATION",
-                "status": "ARMED",
-                "cond_id": "CND-01MANHR673Z8GKCY3AKPGC1RG0",
-                "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
-                "token_id": "morpho:MORPHO",
-                "created_at": "2026-12-25T02:51:15.033402Z",
-                "expires_at": "2027-01-01T02:51:15.033402Z",
-                "human_text": "Hourly close below the event invalidation level."
               },
               {
                 "expr": {
@@ -708,11 +712,11 @@
                 },
                 "role": "INVALIDATION",
                 "status": "ARMED",
-                "cond_id": "CND-01MANHR674AD520EE1PK01NYBF",
-                "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+                "cond_id": "CND-01MAQ1WX4YYHZKAWFTDB79NPT6",
+                "event_id": "EVT-01MAQ1SVWAGDD6DKZN0WA2FN3N",
                 "token_id": "morpho:MORPHO",
-                "created_at": "2026-12-25T02:51:15.033402Z",
-                "expires_at": "2027-01-01T02:51:15.033402Z",
+                "created_at": "2026-12-25T16:52:41.210239Z",
+                "expires_at": "2027-01-01T16:52:41.210239Z",
                 "human_text": "A fatal contradiction invalidates the thesis."
               }
             ],
@@ -720,8 +724,8 @@
               "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
               "model": "gpt-6.1-sol",
               "ems_id": null,
-              "mta_id": "MTA-01MANHR1AC7XJAB47MJJ3W4Y4D",
-              "session_id": "SES-01MANHMKVF4X73F4B77NZV04WH",
+              "mta_id": "MTA-01MAQ1WP1P63W5JTH01X8G22NN",
+              "session_id": "SES-01MAQ1RNYAAWYCDN6VYJ1MC626",
               "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
             },
             "trade_rule": "C",
@@ -732,21 +736,19 @@
             "trade_grade": "C",
             "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
             "thesis_grade": "D",
-            "calculated_at": "2026-12-25T02:51:15.033402Z",
+            "calculated_at": "2026-12-25T16:52:41.210239Z",
             "trade_reasons": [
               "TRADE_BASE_C"
             ],
             "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
             "contradictions": [],
-            "entry_ref_price": "2.039442",
-            "market_truth_id": "MTA-01MANHR1AC7XJAB47MJJ3W4Y4D",
+            "market_truth_id": "MTA-01MAQ1WP1P63W5JTH01X8G22NN",
             "conditions_shown": [
-              "CND-01MANHR6717N9KBPVXAFHEK81E",
-              "CND-01MANHR6727C3D99ADYNHV9CWC"
+              "CND-01MAQ1WX4HDBMSQPXFXNTN9TDB",
+              "CND-01MAQ1WX4Y9DXPNEHEF3P98YJE"
             ],
             "calculated_at_prec": "COLLECTION_ONLY",
             "cutoff_prec_reason": null,
-            "invalidation_price": "2.038825",
             "thresholds_version": "decision-1-1",
             "confidence_limiting": {
               "text": "Move class unresolved: no class eligible (UNKNOWN)",
@@ -755,10 +757,10 @@
             "calculated_at_prec_reason": null
           },
           "actionable": true,
-          "analysis_id": "MTA-01MANHR1AC7XJAB47MJJ3W4Y4D",
-          "entry_price": "2.039442",
+          "analysis_id": "MTA-01MAQ1WP1P63W5JTH01X8G22NN",
+          "entry_price": null,
           "tracking_ended": false,
-          "invalidation_price": "2.038825"
+          "invalidation_price": null
         }
       },
       "assessment": {
@@ -767,130 +769,135 @@
             "value": null,
             "reason": "NOT_ESTIMABLE",
             "evidence": [],
-            "rationale": "Search found repository release seven minutes before proposal; broader prior delegate expectations are not established.",
+            "rationale": "Search found router code preceding proposal by minutes; earlier fee-switch expectations and delegate discussions remain unresolved.",
             "proposed_by": "LLM"
           },
           "magnitude": {
             "value": 4,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.4"
             ],
-            "rationale": "Author projection: $27M/year divided by $1.46B market cap = 1.85% annually; not independently validated or realized.",
+            "rationale": "Projected $27M annual purchases / $1.46B proposal capitalization = 1.85%; conditional estimate, not realized flow.",
             "proposed_by": "LLM"
           },
           "permanence": {
             "value": 6,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.1"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2"
             ],
-            "rationale": "Proposed durable fee-routing architecture, not proof of irreversible supply change.",
+            "rationale": "Recurring fee architecture rather than a temporary incentive, but governance approval is pending.",
             "proposed_by": "LLM"
           },
           "implementation": {
             "value": 4,
             "reason": null,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.1"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1"
             ],
-            "rationale": "Fee activation remains PROPOSED; code deployment is not approval.",
+            "rationale": "Proposal and scheduled binding vote; no approved fee activation or observed purchases.",
             "proposed_by": "LLM"
           },
           "mechanical_flows": {
             "value": 4,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.2",
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.3"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3"
             ],
-            "rationale": "Programmatic purchases specified, but no active mandate until vote and execution.",
+            "rationale": "Programmatic recurring purchases are specified but cannot begin before vote and execution; no current mandatory flow.",
             "proposed_by": "LLM"
           },
           "economic_directness": {
             "value": 8,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2"
             ],
-            "rationale": "Explicit fee-to-buyback-to-staker linkage, but proposed rather than operating.",
+            "rationale": "Explicit proposed conversion of protocol fees into token purchases and staker distributions, contingent on approval.",
             "proposed_by": "LLM"
           },
           "distribution_expansion": {
-            "value": null,
-            "reason": "NOT_SUPPORTED",
-            "evidence": [],
-            "rationale": "No new investor access or distribution channel is established.",
+            "value": 0,
+            "evidence": [
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1"
+            ],
+            "rationale": "Fee allocation across existing Ethereum and Base vaults does not establish a new investor access channel.",
             "proposed_by": "LLM"
           }
         },
         "horizon": {
           "ramp_shape": "CONDITIONAL",
           "dependencies": [
-            "Binding vote approval",
-            "Timelock execution after vote close",
-            "Eligible borrower interest and functioning purchase/distribution contracts"
+            "Binding vote must pass",
+            "Timelock execution after vote closes",
+            "Borrower activity and fee eligibility must sustain projected revenue"
           ],
           "impact_start": "DAYS",
           "timing_evidence": [
             {
               "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
               "due_at": "2026-12-27",
-              "claim_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.3"
+              "claim_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3"
             }
           ],
           "timing_confidence": "MEDIUM",
-          "time_to_materiality": "Vote opening scheduled for December 27; execution 72 hours after an unspecified vote close. No confirmed activation date."
+          "time_to_materiality": "Vote opens December 27; execution is stated as 72 hours after vote close, whose date is unspecified. Economic flow has not started."
         },
-        "assessed_at": "2026-12-25T02:50:27.658332Z",
+        "assessed_at": "2026-12-25T16:51:42.749781Z",
         "class_reasons": [
-          "A concrete scheduled binding vote would change MORPHO from governance-only exposure to borrower-interest-funded purchases distributed to stakers.",
-          "Proposal estimates $27 million annual purchases, 1.85% of its cited $1.46 billion market cap; these are projections, not active flows. Approval and execution remain outstanding."
+          "First proposed activation of borrower-interest revenue into MORPHO purchases and staker distributions changes the token's economic outlook, with a binding vote scheduled rather than a generic parameter update.",
+          "The proposal estimates $27 million annual purchases, about 1.85% of its stated capitalization. It is not a structural shock yet: voting and execution remain outstanding."
         ],
         "capture_chains": [
           {
             "token_id": "morpho:MORPHO",
             "conditional": true,
             "caps_applied": [
-              "C3"
+              "C3",
+              "C4"
             ],
             "capture_class": "INDIRECT",
             "capture_score": 5,
             "effective_fees": {
-              "unit": "percent of eligible borrower interest",
-              "value": 15,
-              "reason": null,
-              "window": "After activation, if approved",
+              "unit": "USD/year",
+              "value": null,
+              "reason": "PENDING",
+              "window": "after activation",
               "coverage": null,
-              "precision": "Proposed rate",
+              "precision": null,
               "observed_at": null
             },
             "token_mechanism": {
               "type": "BUYBACK",
               "active": false,
               "evidence": [
-                "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-                "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+                "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+                "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+                "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3"
               ],
-              "conditional_on": "Binding vote passes; timelock executes; eligible fees collected"
+              "conditional_on": "Binding vote passes; timelock executes; fees and staking distributions become operational."
             },
             "protocol_capture": {
               "unit": "USD/year",
               "value": 27000000,
               "reason": null,
-              "window": "Annualized at proposal rates on December 25, 2026",
-              "coverage": null,
-              "precision": "Author projection, not realized revenue",
-              "observed_at": null
+              "window": "annualized at proposal rates after activation",
+              "coverage": "proposal estimate, not realized revenue",
+              "precision": "approximate",
+              "observed_at": "2026-12-25T16:47:21Z"
             },
-            "capture_recipient": "Staked sMORPHO holders, conditional on approval and execution",
+            "capture_recipient": "MORPHO stakers through proposed buyback-and-distribute router",
             "eligible_activity": {
-              "unit": "USD borrower interest",
+              "unit": "USD borrower interest/year",
               "value": null,
               "reason": "NOT_ESTIMABLE",
-              "window": null,
+              "window": "whitelisted vaults after activation",
               "coverage": null,
               "precision": null,
               "observed_at": null
             },
             "headline_activity": {
-              "unit": "USD eligible interest",
+              "unit": "USD/year",
               "value": null,
               "reason": "NOT_SUPPORTED",
               "window": null,
@@ -902,19 +909,19 @@
               "unit": "percent",
               "value": 1.85,
               "reason": null,
-              "window": "Annualized at December 25, 2026 proposal market cap",
-              "coverage": null,
-              "precision": "Conditional author projection",
-              "observed_at": null
+              "window": "annualized projected purchases / proposal spot capitalization",
+              "coverage": "proposal market cap, not independently verified",
+              "precision": "approximate",
+              "observed_at": "2026-12-25T16:47:21Z"
             },
             "token_flow_annual_usd": {
-              "unit": "USD/year MORPHO purchases",
+              "unit": "USD/year",
               "value": 27000000,
               "reason": null,
-              "window": "Annualized at proposal rates on December 25, 2026",
-              "coverage": null,
-              "precision": "Conditional author projection",
-              "observed_at": null
+              "window": "annualized at proposal rates after activation",
+              "coverage": "proposal estimate, not active purchases",
+              "precision": "approximate",
+              "observed_at": "2026-12-25T16:47:21Z"
             }
           }
         ],
@@ -922,16 +929,16 @@
         "magnitude_basis": {
           "kind": "TOKEN_MECHANICAL",
           "numerator": {
-            "unit": "USD",
-            "quote": "~$27.0M/year",
+            "unit": "USD/year",
+            "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
             "value": 27000000,
-            "claim_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+            "claim_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2"
           },
           "denominator": {
             "unit": "USD",
-            "quote": "$1.46B market cap",
+            "quote": "~1.85% annualized buy yield on $1.46B market cap",
             "value": 1460000000,
-            "claim_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+            "claim_id": "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.4"
           },
           "denominator_window": "SPOT"
         }
@@ -943,17 +950,17 @@
             "layer": "LENDING_COLLATERAL",
             "capture": "INDIRECT",
             "current": true,
-            "edge_id": "EDG-01MANHQAJ0SZPAYWFS7JMAZQRZ",
+            "edge_id": "EDG-01MAQ1W0ZQZV6ZVKMT81AA1WZE",
             "credible": false,
             "evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2"
             ],
             "token_id": "morpho:MORPHO",
             "tradable": true,
             "direction": "POSITIVE",
             "entity_id": "morpho",
-            "causal_chain": "Proposed fee routing explicitly targets MORPHO purchases for stakers; activation is not approved or operating.",
+            "causal_chain": "Proposed borrower-interest fees fund MORPHO purchases for stakers, conditional on vote and execution.",
             "capture_class": "INDIRECT",
             "capture_score": 5,
             "directionality": "NONE",
@@ -961,8 +968,9 @@
             "exposure_score": 2,
             "integration_state": null,
             "mechanism_evidence": [
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
-              "OBS-01MANHNNTRMGT8FA211SBMCN2F.2"
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.1",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.2",
+              "OBS-01MAQ1SVWASBFCD1RZ65XSHHF4.3"
             ],
             "thesis_link_credible": false,
             "integration_state_evidence": [],
@@ -971,49 +979,49 @@
         ],
         "layers": {
           "VENUE_DEX": {
-            "note": "Purchase venue is not specified.",
+            "note": "No trading venue is selected for proposed purchases.",
             "edges": [],
             "status": "UNKNOWN"
           },
           "ORACLE_DATA": {
-            "note": "No oracle change or incremental paid data requirement.",
+            "note": "No oracle-related economic change is specified.",
             "edges": [],
             "status": "NONE"
           },
           "ISSUER_PRODUCT": {
-            "note": "No separate asset issuer is named as a beneficiary.",
+            "note": "No separate issuer or asset product is identified.",
             "edges": [],
             "status": "NONE"
           },
           "INTEROPERABILITY": {
-            "note": "No cross-chain messaging provider identified.",
+            "note": "No cross-chain messaging provider is named.",
             "edges": [],
             "status": "NONE"
           },
           "SETTLEMENT_L1_L2": {
-            "note": "Ethereum and Base are named, but no material incremental gas demand is quantified.",
+            "note": "Ethereum and Base are named, but no covered settlement token beneficiary is established.",
             "edges": [],
-            "status": "UNKNOWN"
+            "status": "NONE"
           },
           "CUSTODY_COMPLIANCE": {
-            "note": "No custodian or compliance provider identified.",
+            "note": "No custodian or compliance provider is named.",
             "edges": [],
             "status": "NONE"
           },
           "LENDING_COLLATERAL": {
-            "note": "Morpho is the primary; no other lending beneficiary or evidenced share-loss thesis.",
+            "note": "Morpho is primary; no other lending beneficiary or collateral integration is specified.",
             "edges": [
-              "EDG-01MANHQAJ0SZPAYWFS7JMAZQRZ"
+              "EDG-01MAQ1W0ZQZV6ZVKMT81AA1WZE"
             ],
-            "status": "UNKNOWN"
+            "status": "NONE"
           },
           "LIQUIDITY_EXECUTION": {
-            "note": "No execution provider or routing allocation is established.",
+            "note": "Execution provider and fee distribution to it are unspecified.",
             "edges": [],
             "status": "UNKNOWN"
           }
         },
-        "mapped_at": "2026-12-25T02:50:46.720590Z",
+        "mapped_at": "2026-12-25T16:52:12.407677Z",
         "analysis_set": [
           "morpho:MORPHO"
         ],
@@ -1022,7 +1030,7 @@
           "edge_id": null
         },
         "added_token_ids": [],
-        "no_credible_secondary_reason": "No secondary provider has both event-specific adoption evidence and an established token-capture mechanism."
+        "no_credible_secondary_reason": "No selected secondary service provider or supported token-capture chain is identified; competitor share losses are not established."
       },
       "contradictions": [],
       "expired_call_ids": [],
@@ -1030,11 +1038,11 @@
       "terminal_correction": false
     },
     "immediate": false,
-    "session_id": "SES-01MANHMKVF4X73F4B77NZV04WH",
+    "session_id": "SES-01MAQ1RNYAAWYCDN6VYJ1MC626",
     "model": "gpt-6.1-sol",
     "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
     "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
-    "created_at": "2026-12-25T02:51:20.664891+00:00",
+    "created_at": "2026-12-25T16:52:47.042082+00:00",
     "reviews": []
   }
 ]
