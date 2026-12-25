@@ -119,6 +119,13 @@ def union_steps(before: list[Json], after: list[Json]) -> list[Json]:
 
 
 def plain(description: Json) -> Json:
+    for name, items in [("source", description["sources"]), ("zone", description["zones"])] + [
+        ("step", zone["steps"]) for zone in description["zones"]
+    ]:
+        for item in items:
+            if "id" not in item:
+                raise SystemExit(f"a {name} needs an id: {item.get('title', '')}")
+
     def shown(part: Json) -> Json:
         copy = dict(part)
         copy["titles"] = [(line, "") for line in titles(part)]
@@ -310,6 +317,7 @@ def render(description: Json) -> str:
         entry.append((at, MIDDLE + (number - (len(sources) - 1) / 2) * 18, source["state"]))
     source_bottom = centre + tall / 2
     y = bend + 10
+    drawn: list[tuple[float, float, Json]] = []
     place: dict[str, tuple[float, float, Json]] = {}
     previous: Json | None = None
     messages: list[tuple[float, float]] = []
@@ -333,7 +341,7 @@ def render(description: Json) -> str:
                 for at, end, state in entry:
                     d.arrow([(at, source_bottom), (at, bend), (end, bend), (end, upper)], state)
             elif not step.get("detached"):
-                before_y, before_height, _ = place[previous["id"]]
+                before_y, before_height, _ = drawn[-1]
                 lower = before_y + before_height / 2
                 d.arrow([(MIDDLE, lower), (MIDDLE, upper)])
                 label = previous.get("next", [])
@@ -350,7 +358,9 @@ def render(description: Json) -> str:
                 d.box(RIGHT, centre, SIDE_WIDTH, height_of(aside), aside, "step")
                 d.arrow([(side, centre), (edge, centre)], aside["state"])
                 d.label((side + edge) / 2, centre, aside.get("label", []))
-            place[step["id"]] = (centre, height, step)
+            drawn.append((centre, height, step))
+            if step["id"] not in place or step["state"] != "gone":
+                place[step["id"]] = drawn[-1]
             if "send" in step:
                 half = height_of(step["send"]) / 2
                 messages.append((centre - half, centre + half))
@@ -370,7 +380,7 @@ def render(description: Json) -> str:
             f'height="{messages[-1][1] + 10 - inbox_top:g}" rx="16" class="inbox"/>'
         )
         d.text(RIGHT, inbox_top + 23, "Ты в Telegram", "zone-title")
-    for at_y, _, step in place.values():
+    for at_y, _, step in drawn:
         half = shape_width(step) / 2
         for part, side in (("skip", 1), ("back", -1)):
             if part not in step:

@@ -124,3 +124,18 @@ def test_an_aside_without_a_next_step_is_refused(description: dict[str, Any]) ->
     description["zones"] = description["zones"][:1]
     with pytest.raises(SystemExit, match="needs a next step"):
         render(plain(description))
+
+
+def test_a_step_moved_up_keeps_its_own_arrow(description: dict[str, Any]) -> None:
+    after = copy.deepcopy(description)
+    steps = after["zones"][0]["steps"]
+    steps.insert(1, steps.pop(2))
+    svg = render(difference(description, after))
+    assert texts(svg, "gone").count("нет") == texts(svg, "new").count("нет") >= 1
+
+
+@pytest.mark.parametrize("kind", ["sources", "zones"])
+def test_an_item_without_an_id_is_refused(description: dict[str, Any], kind: str) -> None:
+    del description[kind][0]["id"]
+    with pytest.raises(SystemExit, match="needs an id"):
+        render(plain(description))

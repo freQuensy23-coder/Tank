@@ -99,7 +99,7 @@
 <text x="775" y="527.5" text-anchor="start" class="">· документ SEC не про крипто</text>
 <polygon points="520,586 680,638 520,690 360,638" class="step"/>
 <text x="520" y="633.5" text-anchor="middle" class="who code">КОД</text>
-<text x="520" y="650.5" text-anchor="middle" class="b">Источник — организация?</text>
+<text x="520" y="650.5" text-anchor="middle" class="b">Нужен фильтр?</text>
 <text x="775" y="616.5" text-anchor="start" class="b">Список в настройках.</text>
 <text x="775" y="633.5" text-anchor="start" class="">Через фильтр идут СМИ, коммиты GitHub,</text>
 <text x="775" y="650.5" text-anchor="start" class="">X-аккаунты людей и наблюдателей.</text>
@@ -153,7 +153,7 @@
 <text x="150" y="1548.5" text-anchor="middle" class="">в канал ничего не идёт,</text>
 <text x="150" y="1565.5" text-anchor="middle" class="">агент может проверить позже</text>
 <text x="775" y="1523" text-anchor="start" class="b">По уровню события</text>
-<text x="775" y="1540" text-anchor="start" class="">Шок, крупное: да, если факт достоверный.</text>
+<text x="775" y="1540" text-anchor="start" class="">Шок, крупное: да, если факт хотя бы вероятен.</text>
 <text x="775" y="1557" text-anchor="start" class="">Заметное: если агент видит зацепку.</text>
 <text x="775" y="1574" text-anchor="start" class="">Мелкое или старое: нет.</text>
 <rect x="305" y="1647" width="430" height="109" rx="10" class="step by-agent"/>
@@ -174,7 +174,7 @@
 <text x="1000" y="1865" text-anchor="middle" class="">частичная, полная,</text>
 <text x="1000" y="1882" text-anchor="middle" class="">предварительная, обновление</text>
 <polygon points="520,1966 680,2018 520,2070 360,2018" class="step by-agent"/>
-<text x="520" y="2013.5" text-anchor="middle" class="who agent">АГЕНТ</text>
+<text x="520" y="2013.5" text-anchor="middle" class="who agent">АГЕНТ + КОД</text>
 <text x="520" y="2030.5" text-anchor="middle" class="b">Вернуться позже?</text>
 <rect x="40" y="1980.5" width="220" height="75" rx="10" class="stop"/>
 <text x="150" y="2005" text-anchor="middle" class="b">Событие ждёт</text>
@@ -209,7 +209,7 @@
 <text x="310" y="485" text-anchor="middle" class="label">нет</text>
 <text x="538.72" y="558.2" text-anchor="middle" class="label">да</text>
 <text x="310" y="788" text-anchor="middle" class="label">нет</text>
-<text x="542.08" y="710.8" text-anchor="middle" class="label">нет</text>
+<text x="538.72" y="710.8" text-anchor="middle" class="label">да</text>
 <text x="538.72" y="856.8" text-anchor="middle" class="label">да</text>
 <text x="797.5" y="1079" text-anchor="middle" class="label">да</text>
 <text x="40" y="1192" text-anchor="start" class="zone-title">3 · Агент</text>
@@ -223,6 +223,6 @@
 <text x="805" y="2292.5" text-anchor="middle" class="label">есть существенное</text>
 <text x="805" y="2435.5" text-anchor="middle" class="label">ответ</text>
 <text x="805" y="2407.5" text-anchor="middle" class="label">вопрос</text>
-<text x="759" y="757.5" text-anchor="middle" class="label">да</text>
+<text x="759" y="757.5" text-anchor="middle" class="label">нет</text>
 <text x="263" y="2192.25" text-anchor="middle" class="label">решает заново</text>
 </svg>
