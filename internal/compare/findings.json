@@ -1,5 +1,0 @@
-[
-  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.proposal_id", "kind": "MISSING", "reason": "The id of a governance vote is not a public field of an item; it is in the external id"},
-  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.published_at_basis", "kind": "MISSING", "reason": "Not a public field of an item in delta-sources-routing 2.15"},
-  {"id": "P6", "verdict": "PROPOSED", "path": "parsed.publisher_cms_*", "kind": "MISSING", "reason": "Not a public field of an item in delta-sources-routing 2.15"}
-]

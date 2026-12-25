@@ -167,14 +167,3 @@ func Fingerprint(v any) (string, error) {
 	}
 	return record.SHA256Bytes(text), nil
 }
-
-func Missing(reason string) record.Object {
-	if reason == "" {
-		reason = Incomplete
-	}
-	object := record.Object{}
-	for _, name := range [...]string{"value", "unit", "window", "observed_at", "precision", "coverage"} {
-		object = append(object, record.Field{Key: name})
-	}
-	return append(object, record.Field{Key: "reason", Value: reason})
-}

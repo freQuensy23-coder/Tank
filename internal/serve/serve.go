@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/freQuensy23-coder/Tank/internal/app"
-	"github.com/freQuensy23-coder/Tank/internal/cutover"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/marketdb"
 	"github.com/freQuensy23-coder/Tank/internal/redact"
@@ -20,7 +19,7 @@ var (
 	errDied = fault.Runtime("Tank generation stopped unexpectedly")
 )
 
-func Run(ctx context.Context, a *app.App, hold bool) (err error) {
+func Run(ctx context.Context, a *app.App) (err error) {
 	if err := Validate(a.Gen); err != nil {
 		return err
 	}
@@ -53,29 +52,20 @@ func Run(ctx context.Context, a *app.App, hold bool) (err error) {
 	if err := services.Gateway.Preflight(ctx); err != nil {
 		return err
 	}
-	if !hold {
-		if err := cutover.Release(a.Gen.Settings().DataDir, a.Clock.Now()); err != nil {
-			return err
-		}
-	}
-	return perform(ctx, a, services, lock.Lost(), hold)
+	return perform(ctx, a, services, lock.Lost())
 }
 
-func perform(ctx context.Context, a *app.App, s *app.Services, lost <-chan struct{}, hold bool) error {
+func perform(ctx context.Context, a *app.App, s *app.Services, lost <-chan struct{}) error {
 	all, cancel := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancel()
 	log := a.Log.With(redact.LoggerKey, "tank.serve")
 	died := make(chan string, 1)
-	work := []member{{"pipeline", s.Pipeline.Run}, {"telegram questions", s.Handler.Run}}
-	intake := []member{{"sources", s.Sources.Run}, {"timer", s.Timer.Run}}
-	if !hold {
-		work = append(work, member{"sessions", s.Sessions.Run}, member{"telegram sender", s.Sender.Run})
-		intake = append(intake, member{"telegram updates", s.Receiver.Run})
-	}
-	log.Info("Tank is starting", "build", a.Gen.CodeVersion(), "config", a.Gen.ConfigVersion(), "hold", hold)
+	log.Info("Tank is starting", "build", a.Gen.CodeVersion(), "config", a.Gen.ConfigVersion())
 	supporting := start(all, a.Log, died, member{"model gateway", s.Gateway.Run}, member{"supply", s.Supply.Run})
-	working := start(all, a.Log, died, work...)
-	taking := start(all, a.Log, died, intake...)
+	working := start(all, a.Log, died, member{"pipeline", s.Pipeline.Run}, member{"telegram questions", s.Handler.Run},
+		member{"sessions", s.Sessions.Run}, member{"telegram sender", s.Sender.Run})
+	taking := start(all, a.Log, died, member{"sources", s.Sources.Run}, member{"timer", s.Timer.Run},
+		member{"telegram updates", s.Receiver.Run})
 	var result error
 	select {
 	case <-ctx.Done():

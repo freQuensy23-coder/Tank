@@ -1,6 +1,6 @@
 # What the model sees, and record IDs
 
-The agent reads text and writes record IDs. An earlier design let it cite records by their description, which broke when a description changed. A description is not an identity, so the model names records by ID and Tank checks every ID. The code is `internal/agent/modelctx` and `internal/toolargs`.
+The agent reads text and writes record IDs. A description can change and is not an identity, so the model names records by ID and Tank checks every ID. The code is `internal/agent/modelctx` and `internal/toolargs`.
 
 1. **What Tank sends is text.** Messages and tool results carry no record IDs, hashes, versions or storage paths, with one exception: open events are listed with their `event_key` (`EVT-…`), in the brief of a new item and in `list_open_events`, because `same_as` and `merge_into` need it and the sandbox starts too slowly for a first card. An object of the registry is shown as `Name · key`: `World (WLD) · world:WLD`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. A Market Truth record is too large for this; `get_market_truth` writes it to `/workspace/market_truth/` and answers with the path and the headline fields.
 2. **An argument that points at a stored record takes its ID:** `event_id`, `same_as`, `item_id`, `cond_id`; `cond_id` is a `watch_id`. The sources of `report_event` are named by URL and quote. An object of the registry takes its key: `token_id`, `token_ids`, `entity_id`, `instrument_id`, `source_id`.

@@ -11,12 +11,12 @@ on:
       - deploy/clickhouse/**
       - deploy/grafana/**
       - deploy/postgres/**
+      - deploy/browser/**
       - deploy/sandbox.Dockerfile
-      - internal/cutover/**
+      - deploy/schema-version
       - internal/store/migrations/**
       - scripts/deploy/**
       - tools/ci/rehearsal/**
-      - tools/openma_export/**
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  cutover:
+  deployment:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
@@ -43,7 +43,7 @@ jobs:
           load: true
           tags: tank-sandbox:test
           cache-from: type=gha,scope=tank-sandbox
-      - name: From the Python release to the Go release and back
+      - name: Deploy the next release over a released one, fail, repeat and go back
         env:
           BUILDX_BUILDER: default
         run: python3 tools/ci/rehearsal/rehearse.py --work "$RUNNER_TEMP/rehearsal" --sandbox-image tank-sandbox:test

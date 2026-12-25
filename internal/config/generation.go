@@ -24,14 +24,12 @@ type Generation struct {
 }
 
 type AgentSettings struct {
-	ModelID           string
-	ReasoningEffort   string
-	ResearchEffort    string
-	PromptVersion     string
-	MaxRunning        int
-	CompactionTokens  int
-	SandboxImageLabel string
-	Raw               record.Record
+	ModelID          string
+	ReasoningEffort  string
+	ResearchEffort   string
+	PromptVersion    string
+	MaxRunning       int
+	CompactionTokens int
 }
 
 func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
@@ -255,23 +253,17 @@ func integerOr(values record.Record, name string, fallback int) int {
 }
 
 func (g *Generation) Agent() (AgentSettings, error) {
-	name := "openma.yaml"
-	if g.Has("agent.yaml") {
-		name = "agent.yaml"
-	}
-	raw, err := g.YAML(name)
+	raw, err := g.YAML("agent")
 	if err != nil {
 		return AgentSettings{}, err
 	}
 	const contextWindow, maxOutput, reserve = 256000, 32768, 4096
 	agent := AgentSettings{
-		ModelID:           record.Str(raw, "model_id"),
-		ReasoningEffort:   "medium",
-		PromptVersion:     record.Str(raw, "prompt_version"),
-		MaxRunning:        integerOr(raw, "max_running_sessions", 2),
-		CompactionTokens:  integerOr(raw, "context_window", contextWindow) - integerOr(raw, "max_output_tokens", maxOutput) - reserve,
-		SandboxImageLabel: record.Str(raw, "sandbox_image_label"),
-		Raw:               raw,
+		ModelID:          record.Str(raw, "model_id"),
+		ReasoningEffort:  "medium",
+		PromptVersion:    record.Str(raw, "prompt_version"),
+		MaxRunning:       integerOr(raw, "max_running_sessions", 2),
+		CompactionTokens: integerOr(raw, "context_window", contextWindow) - integerOr(raw, "max_output_tokens", maxOutput) - reserve,
 	}
 	if effort, ok := raw["reasoning_effort"]; ok {
 		agent.ReasoningEffort = record.PyStr(effort)
@@ -285,7 +277,7 @@ func (g *Generation) Agent() (AgentSettings, error) {
 	}
 	if limit, ok := raw["max_running_sessions"]; ok {
 		if whole, _ := limit.(json.Number); whole == "" || agent.MaxRunning < 1 {
-			return AgentSettings{}, fault.Config("%s max_running_sessions must be a positive integer", name)
+			return AgentSettings{}, fault.Config("agent.yaml max_running_sessions must be a positive integer")
 		}
 	}
 	return agent, nil

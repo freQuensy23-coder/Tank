@@ -168,7 +168,7 @@ func TestTokenEstimate(t *testing.T) {
 	}
 }
 
-func TestSummaryPromptOfOpenMA(t *testing.T) {
+func TestSummaryPromptIsFrozen(t *testing.T) {
 	sum := sha256.Sum256([]byte(summaryPrompt))
 	if got := hex.EncodeToString(sum[:]); got != "697dd35dbb0a76f8f3669480b006e52709af562c9db98fb4b668ad792d3537ad" {
 		t.Error(got)

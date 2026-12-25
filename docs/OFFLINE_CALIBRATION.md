@@ -1,6 +1,6 @@
 # Decision-1 calibration (`tank calibrate`)
 
-The existing cutoffs remain the user-selected uncalibrated 0.5 midpoint. Calibrate Decision-1 independently on labeled data and record approved results in `config/thresholds.yaml` at a checkpoint (01 D6). Evidence about the earlier model does not validate Decision-1. One command does the whole pass:
+The existing cutoffs remain the user-selected uncalibrated 0.5 midpoint. Calibrate Decision-1 independently on labeled data and record approved results in `config/thresholds.yaml` at a checkpoint (01 D6). One command does the whole pass:
 
 ```sh
 tank calibrate packet.json --output-dir runs/<name>
@@ -56,5 +56,6 @@ The output directory gets `calibration-report.json`, `scored-items.json`, `thres
 First-known times, freshness grades and stages (the rest of V0-B) are the agent's outputs and are checked in
 the session acceptance, not here.
 
-The packet of the earlier model and how it was rebuilt from the reviewed 1403-item set are in
-`docs/verification/v0b-calibration-2026-10-20/`.
+`docs/verification/v0b-calibration-2026-10-20/` keeps a packet made from 1403 reviewed items and the scripts
+that made it. It is a record: the scripts need inputs that are not in the repository, and the packet was made
+for another model, so it does not validate Decision-1.

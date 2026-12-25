@@ -120,7 +120,7 @@ func TestCrossingChangesOfOpsCardsDoNotDeadlock(t *testing.T) {
 	group.Wait()
 	equal(t, attempts.Load(), 20)
 	for _, item := range []string{"I1", "I2", "I3"} {
-		row, err := telegramdb.ByKey(testkit.Context(t), s, rows.TelegramKeyItem(item))
+		row, err := telegramdb.ByKey(testkit.Context(t), s, "item:"+item)
 		must(t, err)
 		equal(t, row.WantedRev, 21)
 	}
@@ -175,7 +175,7 @@ func TestABurstOfChangesIsOneOpsCard(t *testing.T) {
 	for i := range 3 {
 		touch(t, s, now.Add(time.Duration(i)*time.Second), "I1")
 	}
-	row, err := telegramdb.ByKey(testkit.Context(t), s, rows.TelegramKeyItem("I1"))
+	row, err := telegramdb.ByKey(testkit.Context(t), s, "item:I1")
 	must(t, err)
 	if row.WantedRev != 4 || row.SentRev != 0 || !row.NextAttemptAt.Equal(now.Add(delay)) || !row.CreatedAt.Equal(now) ||
 		row.ChatID != ops || *row.ItemID != "I1" || row.Kind != rows.TelegramItem {

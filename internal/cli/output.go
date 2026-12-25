@@ -7,7 +7,6 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/freQuensy23-coder/Tank/internal/cutover/pg"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
@@ -67,10 +66,6 @@ func ordered(value any) any {
 }
 
 func failure(err error) string {
-	var refusal *pg.Refusal
-	if errors.As(err, &refusal) {
-		return refusal.Error()
-	}
 	kind := fault.KindOf(err)
 	if text, ok := fault.SafeText(err); ok && kind != string(fault.KeyError) {
 		return text

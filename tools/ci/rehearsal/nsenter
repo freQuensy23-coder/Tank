@@ -1,8 +1,0 @@
-#!/bin/bash
-# deploy.sh asks the capture of a Python release from its network namespace, which needs root on the host.
-set -euo pipefail
-id=$("$REAL_DOCKER" ps -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" | while read -r one; do
-  if [ "$("$REAL_DOCKER" inspect -f '{{.State.Pid}}' "$one")" = "$2" ]; then echo "$one"; fi
-done)
-exec "$REAL_DOCKER" run --rm --network "container:$id" --entrypoint python "$STORE/world" -c \
-  'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8791/readyz", timeout=3)'

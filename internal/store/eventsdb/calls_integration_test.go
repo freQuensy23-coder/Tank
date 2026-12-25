@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -48,21 +47,19 @@ VALUES ('SES-1', 'EVT-1', 'OPEN', $1, $1, '{}', 'm', 'p')`, at)
 	refusedBy(t, s.InTx(ctx, func(ctx context.Context, tx store.Tx) error { return eventsdb.AddCard(ctx, tx, want) }), "cards_pkey")
 }
 
-func TestAnOldCallIsImportedOnce(t *testing.T) {
+func TestAnEventHasOneOpenCallOfAToken(t *testing.T) {
 	t.Parallel()
 	s := testkit.Postgres(t)
 	addEvents(t, s, "EVT-1")
 	addCard(t, s, card("EVT-1", 1, rows.CardFull, at), "SENT")
 	first := call("CAL-1", "EVT-1", "AAVE", 1, at)
-	first.EntryPrice, first.InvalidationPrice = ptr(pydec.MustParse("300.50")), ptr(pydec.MustParse("1E-7"))
 	expect(t, "opened", startCall(t, s, first), true)
 	expect(t, "second open call", startCall(t, s, call("CAL-2", "EVT-1", "AAVE", 1, at)), false)
 	expect(t, "same call again", startCall(t, s, first), false)
-	expect(t, "other token without prices", startCall(t, s, call("CAL-3", "EVT-1", "UNI", 1, at.Add(time.Second))), true)
-	expect(t, "open calls", text(t, s, "SELECT concat_ws(' ', call_id, entry_price, invalidation_price) FROM tank.calls ORDER BY call_id"),
-		"CAL-1 300.50 0.0000001, CAL-3")
+	expect(t, "other token", startCall(t, s, call("CAL-3", "EVT-1", "UNI", 1, at.Add(time.Second))), true)
+	expect(t, "open calls", text(t, s, "SELECT call_id FROM tank.calls ORDER BY call_id"), "CAL-1, CAL-3")
 	exec(t, s, "UPDATE tank.calls SET closed_at = $1::timestamptz, closed_by = 'EXIT' WHERE call_id = 'CAL-1'", at.Add(time.Hour))
-	expect(t, "settled twice after the end", startCall(t, s, first), false)
+	expect(t, "opened twice after the end", startCall(t, s, first), false)
 	expect(t, "started again after EXIT", startCall(t, s, call("CAL-4", "EVT-1", "AAVE", 1, at.Add(time.Hour))), true)
 	expect(t, "calls", text(t, s, "SELECT concat_ws(' ', call_id, closed_by) FROM tank.calls ORDER BY call_id"), "CAL-1 EXIT, CAL-3, CAL-4")
 }

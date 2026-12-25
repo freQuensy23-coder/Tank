@@ -1,0 +1,40 @@
+x-trust: &trust
+  SSL_CERT_FILE: /world/ca.pem
+x-world: &world
+  image: ${STORE:?}/world
+  init: true
+  restart: unless-stopped
+  volumes: ['${WORLD:?}:/world']
+services:
+  world:
+    <<: *world
+    command: [python3, /world/world.py]
+    networks:
+      tank-net:
+        aliases: &hosts
+        - api.telegram.org
+        - chatgpt.com
+        - auth.openai.com
+        - api.binance.com
+        - fapi.binance.com
+        - www.okx.com
+        - api.hyperliquid.xyz
+        - data-stream.binance.vision
+        - fstream.binance.com
+        - stream.bybit.com
+        - ws-feed.exchange.coinbase.com
+        - ws.kraken.com
+        - ws.okx.com
+  tank:
+    environment: *trust
+    volumes: ['${WORLD:?}/ca.pem:/world/ca.pem:ro']
+  tank-capture:
+    environment: *trust
+    volumes: ['${WORLD:?}/ca.pem:/world/ca.pem:ro']
+  grafana:
+    networks:
+      tank-net: {}
+      browser: {}
+networks:
+  tank-net: {internal: true}
+  browser: {}

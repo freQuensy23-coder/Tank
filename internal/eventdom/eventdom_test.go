@@ -55,30 +55,6 @@ func TestWithTokensKeepsMentionedAndAddedApart(t *testing.T) {
 	same(t, eventdom.Mentioned(later), []string{"a", "b"})
 }
 
-func TestRetainKeepsReferencedEntriesAsNotCurrent(t *testing.T) {
-	old := rows.Beneficiaries{Edges: edges("call", "watch", "card", "gone", "again")}
-	next := rows.Beneficiaries{Edges: edges("again", "new"), LeastRepriced: &rows.LeastRepriced{Reason: "r"}}
-	refs := eventdom.References{
-		OpenCallTokens:  map[string]bool{"call": true, "again": true},
-		LiveWatchTokens: map[string]bool{"watch": true},
-		CardTokens:      map[string]bool{"card": true},
-	}
-	got := eventdom.Retain(old, next, refs)
-	var shown []string
-	for _, edge := range got.Edges {
-		shown = append(shown, record.Str(edge, "token_id")+":"+record.PyStr(edge["current"]))
-	}
-	same(t, shown, []string{"again:True", "new:True", "call:False", "watch:False", "card:False"})
-	same(t, got.LeastRepriced, next.LeastRepriced)
-	if _, changed := next.Edges[0]["current"]; changed {
-		t.Error("the given entries changed")
-	}
-	third := eventdom.Retain(got, rows.Beneficiaries{}, eventdom.References{CardTokens: refs.CardTokens})
-	if len(third.Edges) != 1 || third.Edges[0]["current"] != false {
-		t.Errorf("an entry that is not current must stay while a card names it: %v", third.Edges)
-	}
-}
-
 func timeline() eventsdb.Snapshot {
 	hour := func(n int) time.Time { return now().Add(time.Duration(n) * time.Hour) }
 	return eventsdb.Snapshot{

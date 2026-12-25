@@ -21,10 +21,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-const (
-	bundleID = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-	commitID = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-)
+const bundleID = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 
 func must(t *testing.T, err error) {
 	t.Helper()
@@ -201,10 +198,10 @@ func TestPort_reject_contaminated_or_unpinned(t *testing.T) {
 			"Original replay messages are not chronological",
 		},
 		"fixture outside the manifest": {
-			record.Record{"fixture": record.Record{"fixture_id": "F-07", "bundle_id": bundleID}}, notVerified,
+			record.Record{"fixture": record.Record{"fixture_id": "F-07"}}, notVerified,
 		},
 		"fixture without a name": {
-			record.Record{"fixture": record.Record{"fixture_id": "X", "bundle_id": bundleID}}, "invalid fixture identifier",
+			record.Record{"fixture": record.Record{"fixture_id": "X"}}, "invalid fixture identifier",
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -220,19 +217,28 @@ func TestTheShippedManifestAdmitsNoFixture(t *testing.T) {
 	if len(packets) != 0 {
 		t.Fatalf("the manifest has %d packets", len(packets))
 	}
-	raw, err := json.Marshal(with(record.Record{"fixture": record.Record{"fixture_id": "F-07", "bundle_id": bundleID}}))
+	raw, err := json.Marshal(with(record.Record{"fixture": record.Record{"fixture_id": "F-07"}}))
 	must(t, err)
 	_, err = Load(raw)
 	refused(t, err, notVerified)
 }
 
-func verifiedFixture() Verified {
-	return Verified{BundleID: bundleID, FixtureID: "F-07", PythonCommit: commitID}
+func verified7(t *testing.T, packet record.Record) Verified {
+	t.Helper()
+	raw, err := json.Marshal(packet)
+	must(t, err)
+	return Verified{BundleID: record.SHA256Bytes(raw), FixtureID: "F-07"}
+}
+
+func readyFixture(t *testing.T, changes record.Record) *Case {
+	t.Helper()
+	packet := fixtureCase(changes)
+	return ready(t, packet, verified7(t, packet))
 }
 
 func fixtureCase(changes record.Record) record.Record {
 	row := record.Record{
-		"fixture_id": "F-07", "bundle_id": bundleID, "known_at": record.Record{"i1": "2020-03-01T12:10:00Z"},
+		"fixture_id": "F-07", "known_at": record.Record{"i1": "2020-03-01T12:10:00Z"},
 	}
 	for key, value := range changes {
 		row[key] = value
@@ -241,7 +247,7 @@ func fixtureCase(changes record.Record) record.Record {
 }
 
 func TestAVerifiedFixtureRunsOnItsSealedClock(t *testing.T) {
-	c := ready(t, fixtureCase(nil), verifiedFixture())
+	c := readyFixture(t, nil)
 	same(t, c.EvidenceMode(), ModeFixture)
 	if n := len(c.VisibleItems(at(t, "2020-03-01T12:09:59Z"))); n != 0 {
 		t.Fatalf("%d items are visible early", n)
@@ -249,27 +255,35 @@ func TestAVerifiedFixtureRunsOnItsSealedClock(t *testing.T) {
 	if n := len(c.VisibleItems(at(t, "2020-03-01T12:10:00Z"))); n != 1 {
 		t.Fatalf("%d items are visible", n)
 	}
-	wrong := verifiedFixture()
+	wrong := verified7(t, fixtureCase(nil))
 	wrong.FixtureID = "F-08"
 	_, err := read(t, fixtureCase(nil), wrong)
 	refused(t, err, notVerified)
-	_, err = read(t, fixtureCase(record.Record{"known_at": record.Record{}}), verifiedFixture())
-	refused(t, err, "insufficient_fixture: the item i1 has no simulated availability")
-	_, err = read(t, fixtureCase(record.Record{"known_at": record.Record{"i1": "2020-03-01T12:30:01Z"}}), verifiedFixture())
-	refused(t, err, "packet contains post-cutoff observation")
+	changed := fixtureCase(nil)
+	changed["case_id"] = "C-2"
+	_, err = read(t, changed, verified7(t, fixtureCase(nil)))
+	refused(t, err, notVerified)
+	for text, known := range map[string]record.Record{
+		"insufficient_fixture: the item i1 has no simulated availability": {},
+		"packet contains post-cutoff observation":                         {"i1": "2020-03-01T12:30:01Z"},
+	} {
+		packet := fixtureCase(record.Record{"known_at": known})
+		_, err = read(t, packet, verified7(t, packet))
+		refused(t, err, text)
+	}
 }
 
 func TestAnExclusiveBoundaryHidesItsOwnMinute(t *testing.T) {
-	c := ready(t, fixtureCase(record.Record{
+	c := readyFixture(t, record.Record{
 		"cutoff_policy": exclusiveMinuteEnd, "known_at": record.Record{"i1": "2020-03-01T12:30:00Z"},
-	}), verifiedFixture())
+	})
 	if n := len(c.VisibleItems(c.Cutoff())); n != 0 {
 		t.Fatalf("%d items are visible at the boundary", n)
 	}
 }
 
 func TestPort_trusted_reference_clock_binds_body_and_preserves_physical_observation(t *testing.T) {
-	c := ready(t, fixtureCase(nil), verifiedFixture())
+	c := readyFixture(t, nil)
 	item := c.items[0]
 	known, err := c.fixture.clock.KnownAt(item)
 	must(t, err)
@@ -289,8 +303,7 @@ func TestPort_trusted_reference_clock_binds_body_and_preserves_physical_observat
 
 func TestTheManifestIsCheckedStrictly(t *testing.T) {
 	packet := func(bundle string) string {
-		return `{"bundle_id":"` + bundle + `","fixture_id":"F-07","python_commit":"` + commitID +
-			`","verified_at":"2026-01-01T00:00:00Z"}`
+		return `{"bundle_id":"` + bundle + `","fixture_id":"F-07","verified_at":"2026-01-01T00:00:00Z"}`
 	}
 	found, err := ParseManifest([]byte(`{"version":1,"packets":[` + packet(bundleID) + `]}`))
 	must(t, err)
@@ -654,7 +667,7 @@ func TestPort_transcript_web_reads_use_only_captured_results(t *testing.T) {
 func TestPort_ambiguous_reference_capture_still_aborts(t *testing.T) {
 	value := fixtureCase(record.Record{"phases": []any{record.Record{"phase_id": "initial"}}})
 	value["web"] = []any{page("2020-03-01T12:10:00Z", "a", "2020-03-01T12:20:00Z"), page("2020-03-01T12:15:00Z", "b", nil)}
-	c := ready(t, value, verifiedFixture())
+	c := ready(t, value, verified7(t, value))
 	asked, args := fetchCall()
 	for now, want := range map[string]string{
 		"2020-03-01T12:09:00Z": noEvidence, "2020-03-01T12:12:00Z": "a", "2020-03-01T12:16:00Z": manyPages, "2020-03-01T12:20:00Z": "b",

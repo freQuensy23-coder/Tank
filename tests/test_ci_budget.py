@@ -1,84 +1,10 @@
-import importlib
-import json
 import runpy
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
 
 CI_ROOT = Path(__file__).resolve().parents[1] / "scripts/ci"
 BUDGET = runpy.run_path(str(CI_ROOT / "ci_budget.py"))
-
-
-@pytest.fixture
-def integration_checks(monkeypatch):
-    monkeypatch.syspath_prepend(str(CI_ROOT))
-    return importlib.import_module("integration_shard"), importlib.import_module("check_integration_results")
-
-
-def test_shards_preserve_every_file_and_are_stable(integration_checks):
-    shard, _ = integration_checks
-    paths = [f"tests/test_integration_{index}.py" for index in range(500)]
-    partitions = [{path for path in paths if shard.shard_for(path, 3) == index} for index in range(3)]
-    assert set.union(*partitions) == set(paths)
-    assert sum(map(len, partitions)) == len(paths)
-    assert all(partitions)
-    assert [shard.shard_for(path, 3) for path in paths] == [
-        shard.shard_for(path, 3) for path in reversed(list(reversed(paths)))
-    ]
-
-
-@pytest.mark.parametrize("value", ["-1/3", "3/3", "0/0", "0", "a/3", "0/1/2"])
-def test_invalid_shard_is_rejected(integration_checks, value):
-    shard, _ = integration_checks
-    with pytest.raises(ValueError):
-        shard.parse_shard(value)
-
-
-def reports(tmp_path):
-    expected = [
-        {"classname": "tests.test_a", "name": "first", "file": "tests/test_a.py"},
-        {"classname": "tests.test_b", "name": "second", "file": "tests/test_b.py"},
-    ]
-    manifest = tmp_path / "collection.json"
-    manifest.write_text(json.dumps(expected))
-    paths = []
-    for index, case in enumerate(expected):
-        root = ET.Element("testsuite")
-        ET.SubElement(root, "testcase", classname=case["classname"], name=case["name"])
-        path = tmp_path / f"shard-{index}.xml"
-        ET.ElementTree(root).write(path)
-        paths.append(path)
-    return manifest, paths
-
-
-def test_full_union_requires_every_case_once(integration_checks, tmp_path):
-    _, check = integration_checks
-    manifest, paths = reports(tmp_path)
-    assert check.verify(paths, [manifest]) == {"cases": 2, "passed": 2, "skipped": 0}
-    for invalid in (paths[:1], paths + paths[:1]):
-        with pytest.raises(ValueError, match="full collected"):
-            check.verify(invalid, [manifest])
-
-
-@pytest.mark.parametrize("outcome", ["failure", "error", "skipped"])
-def test_union_rejects_unsuccessful_tests(integration_checks, tmp_path, outcome):
-    _, check = integration_checks
-    manifest, paths = reports(tmp_path)
-    root = ET.parse(paths[0])
-    ET.SubElement(root.getroot().find("testcase"), outcome)
-    root.write(paths[0])
-    with pytest.raises(ValueError, match="zero failures"):
-        check.verify(paths, [manifest])
-
-
-def test_union_rejects_different_collections(integration_checks, tmp_path):
-    _, check = integration_checks
-    manifest, paths = reports(tmp_path)
-    other = tmp_path / "other.json"
-    other.write_text("[]")
-    with pytest.raises(ValueError, match="different full"):
-        check.verify(paths, [manifest, other])
 
 
 def passed_jobs(completed="2026-10-23T12:03:20Z"):

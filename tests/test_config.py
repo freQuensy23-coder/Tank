@@ -74,7 +74,7 @@ def test_wallet_artifacts_and_skills():
     for row in load("exchange_addresses")["wallet_lists"]:
         assert row["status"] == "VERIFIED"
         assert len(row["addresses"]) == row["expected_evm_addresses"]
-    for name in ["tank-event-analyst", "tank-data", "tank-scout-reviewer"]:
+    for name in sorted(p.parent.name for p in (C / "skills").glob("*/SKILL.md")):
         manifest = yaml.safe_load((C / "skills" / name / "SKILL.md").read_text().split("---", 2)[1])
         assert manifest["name"] == name
         assert manifest["version"].startswith("baseline-")
@@ -142,20 +142,6 @@ def test_every_semantic_has_authoritative_canonical_contract_without_runtime_ver
     oi = [r for r in rows if r["metric_family"] == "oi"]
     assert all(r["aggregation_class"] == "oi_native_single_sided" for r in oi if r["venue"] != "hyperliquid")
     assert next(r for r in oi if r["venue"] == "hyperliquid")["sidedness"] == "UNKNOWN"
-
-
-def test_nested_mutation_schemas_are_closed():
-    def visit(schema):
-        if schema.get("type") == "object":
-            assert schema.get("additionalProperties") is False
-            assert schema.get("properties")
-        for value in schema.get("properties", {}).values():
-            visit(value)
-        if "items" in schema:
-            visit(schema["items"])
-
-    for name in ["set_assessment", "set_beneficiaries"]:
-        visit(json.loads((C / "skills" / "tank-event-analyst" / (name + ".schema.json")).read_text()))
 
 
 def test_fundamentals_provider_identity_and_metric_evidence():

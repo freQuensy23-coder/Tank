@@ -1,10 +1,9 @@
 import calendar
-import json
 import re
 import time
 
-PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
-RELEASED = "0001_baseline 0002_deep_research"
+BASE, NEXT = "a" * 40, "c" * 40
+LEFT = {"new-schema": "e" * 40 + "\n", "cutover.sh": "exit 1\n"}
 READ_BOTH = """import os, urllib.parse, httpx, psycopg
 url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:
@@ -23,32 +22,7 @@ def deployed(r, sha):
     assert image == f"ghcr.io/frequensy23-coder/tank/tank:{sha} true", image
 
 
-def tables(r, database):
-    return set(r.market(f"SELECT name FROM system.tables WHERE database = '{database}'").split())
-
-
-def cutover_state(r):
-    return r.docker(
-        "run",
-        "--rm",
-        "-v",
-        f"{r.project}_tank-data:/data:ro",
-        "--entrypoint",
-        "sh",
-        f"{r.store}/world",
-        "-c",
-        "cat /data/cutover.json 2>/dev/null || true",
-    )
-
-
-def waiting(r):
-    return r.sql(
-        "SELECT type, idem_key, status FROM ops.jobs WHERE type IN ('DELIVER', 'TELEGRAM_ANSWER') "
-        "AND run_after > now() + interval '1 hour' ORDER BY 1, 2"
-    )
-
-
-def grafana(r, view, works=True):
+def grafana(r, view):
     result = r.run(
         r.docker_path,
         "exec",
@@ -68,38 +42,30 @@ def grafana(r, view, works=True):
         f"SELECT count(*) FROM tank_metrics.{view}",
         check=False,
     )
-    assert (result.returncode == 0) == works, (view, result.stdout, result.stderr)
+    assert result.returncode == 0, (view, result.stdout, result.stderr)
 
 
-def checks_of_the_old_release(r, before):
-    deployed(r, PYTHON)
-    assert not (r.host / "new-schema").exists()
-    assert "released_at" not in cutover_state(r)
-    assert {"oi_obs", "funding_obs", "tickers_24h"} <= tables(r, "mkt")
-    assert "readings" not in tables(r, "mkt")
-    assert not tables(r, "mkt_old")
-    assert r.container("openma")
-    grafana(r, "queue_now")
-    r.until("the old service asks for updates", lambda: r.polled(time.time() - 10))
+def migrations(r, table, database="tank"):
+    return r.sql(f'SELECT version FROM tank.{table} ORDER BY version COLLATE "C"', database).split()
+
+
+def checks_of_a_release(r, sha, ahead):
+    """`ahead` tells whether the migrations of the next release are in the database of a release without them."""
+    deployed(r, sha)
+    assert migrations(r, "schema_migrations") == r.versions[sha]
+    if ahead is not None:
+        added = [one for one in r.versions[NEXT] if one not in r.versions[BASE]]
+        assert migrations(r, "schema_migrations_ahead") == (added if ahead else [])
+        assert r.sql("SELECT to_regclass('tank.rehearsal_marks') IS NOT NULL") == "t"
+    owner = r.sql("SELECT string_agg(DISTINCT tableowner, ',') FROM pg_tables WHERE schemaname = 'tank'")
+    assert owner == "tank_owner", owner
+    assert r.sql("SELECT count(*) FROM tank.items WHERE item_id LIKE 'rehearsal%'") == "20"
+    for view in ("work_now", "feed_health"):
+        grafana(r, view)
+    r.until("the service asks for updates", lambda: r.polled(time.time() - 10))
     r.once()
-    now = waiting(r)
-    assert now and (before is None or now == before), (before, now)
-    r.say(f"the Python release works with its own queue: {len(now.splitlines())} messages wait")
-    return now
-
-
-def silent_in_hold(r, output, end):
-    day = time.strftime("%Y-%m-%d ", time.gmtime())
-    first, last = (
-        calendar.timegm(
-            time.strptime(day + re.search(mark + r" ([0-9:]{8})", output)[1], "%Y-%m-%d %H:%M:%S")
-        )
-        for mark in ("tank recreate in hold", end)
-    )
-    log = [json.loads(line) for line in (r.world / "log.jsonl").read_text().splitlines()]
-    heard = [line for line in log if line["host"] == "telegram" and first + 1 < line["at"] < last]
-    assert last - first > 10 and not heard, (first, last, heard[:5])
-    r.say(f"the Go release said nothing to Telegram in {last - first} s of hold")
+    for name, text in LEFT.items():
+        assert (r.host / name).read_text() == text, name
 
 
 def one_capture_takes_over(r, output):
@@ -150,30 +116,7 @@ def session_box(r, network, database, *command):
     )
 
 
-def checks_after_release(r):
-    deployed(r, GO)
-    assert (r.host / "new-schema").read_text().split() == [GO]
-    assert "released_at" in cutover_state(r)
-    assert not r.container("openma")
-    assert {"readings", "klines_1m", "trades"} <= tables(r, "mkt") and "oi_obs" not in tables(r, "mkt")
-    assert "oi_obs" in tables(r, "mkt_old")
-    aside = r.market("SELECT name FROM system.databases WHERE startsWith(name, 'mkt_new_')").split()
-    assert aside == [], aside
-    owner = r.sql("SELECT string_agg(DISTINCT tableowner, ',') FROM pg_tables WHERE schemaname = 'tank'")
-    assert owner == "tank_owner", owner
-    grafana(r, "work_now")
-    r.until("the new service asks for updates", lambda: r.polled(time.time() - 10))
-    pending = "SELECT count(*) FROM tank.telegram_messages WHERE direction = 'OUT' AND status = 'PENDING' AND next_attempt_at > now() + interval '1 hour'"
-    r.say(f"{r.sql(pending)} converted messages wait")
-    before = len(r.sent())
-    r.sql(
-        "UPDATE tank.telegram_messages SET next_attempt_at = now() WHERE id IN (SELECT id FROM tank.telegram_messages "
-        "WHERE direction = 'OUT' AND status = 'PENDING' AND kind IN ('CARD', 'ANSWER', 'NOTICE') AND next_attempt_at > now() ORDER BY id LIMIT 12)"
-    )
-    r.until("the new service sends", lambda: len(r.sent()) > before)
-    time.sleep(10)
-    r.once()
-    r.say(f"the Go release sent {len(r.sent()) - before} messages, none twice")
+def checks_of_the_sessions(r):
     agent = f"postgresql://tank_agent:{r.secrets['TANK_AGENT_DB_PASSWORD']}@postgres:5432/tank{OPTIONS}"
     box = session_box(r, "sandbox-net", agent, "python3", "-c", READ_BOTH)
     assert box.stdout.split("\n")[:2] == ["tank_agent tank True", "200 1"], (box.stdout, box.stderr)
@@ -203,18 +146,16 @@ def checks_after_release(r):
 
 
 def checks_of_the_replay_step(r):
+    env = r.environment()
+    env.pop("TANK_VERSION")
+    r.run("bash", r.host / "replay.sh", cwd=r.host, env=env)
     r.sql(
         "INSERT INTO tank.feeds (feed, source_id, cursor) VALUES ('https://example.org/', 'S01', '{}')",
         "tank_replay",
     )
-    env = r.environment()
-    env.pop("TANK_VERSION")
     r.run("bash", r.host / "replay.sh", cwd=r.host, env=env)
     assert r.sql("SELECT count(*) FROM tank.feeds", "tank_replay") == "0"
-    versions = r.sql(
-        "SELECT string_agg(version, ' ' ORDER BY version) FROM tank.schema_migrations", "tank_replay"
-    )
-    assert versions == RELEASED, versions
+    assert migrations(r, "schema_migrations", "tank_replay") == r.versions[NEXT]
     password = r.secrets["TANK_REPLAY_AGENT_DB_PASSWORD"]
     replay = f"postgresql://tank_replay_agent:{password}@postgres:5432/tank_replay{OPTIONS}"
     read = 'psql "$TANK_DB_URL" -Atc "SELECT current_database(), count(*) FROM items"'
@@ -233,49 +174,3 @@ def checks_of_the_replay_step(r):
     )
     assert session_box(r, "replay-net", replay, "bash", "-c", closed).stdout.strip() == "closed"
     r.say("a replay container reaches tank_replay and nothing else")
-
-
-def checks_of_the_next_release(r, applied):
-    deployed(r, NEXT if applied else GO)
-    versions = r.sql("SELECT string_agg(version, ' ' ORDER BY version) FROM tank.schema_migrations")
-    assert versions == (f"{RELEASED} 0003_rehearsal" if applied else RELEASED), versions
-    ahead = r.sql("SELECT string_agg(version, ' ') FROM tank.schema_migrations_ahead")
-    assert ahead == ("" if applied else "0003_rehearsal"), ahead
-    assert r.sql("SELECT to_regclass('tank.rehearsal_marks') IS NOT NULL") == "t"
-    r.until("the service asks for updates", lambda: r.polled(time.time() - 10))
-    r.once()
-
-
-def checks_of_the_way_back(r):
-    deployed(r, PYTHON)
-    assert not (r.host / "new-schema").exists()
-    state = json.loads(cutover_state(r))
-    assert "returned" in state and "released_at" not in state, state
-    assert "oi_obs" in tables(r, "mkt") and "readings" not in tables(r, "mkt")
-    assert r.container("openma")
-    left = json.loads(
-        r.sql(
-            "SELECT coalesce(json_agg(idem_key), '[]') FROM ops.jobs WHERE type IN ('DELIVER', 'TELEGRAM_ANSWER') AND status = 'QUEUED'"
-        )
-    )
-    before = len(r.sent())
-    r.sql(
-        "UPDATE ops.jobs SET run_after = now() WHERE type IN ('DELIVER', 'TELEGRAM_ANSWER') AND status = 'QUEUED'"
-    )
-    r.until("the old service sends what is left", lambda: len(r.sent()) > before)
-    time.sleep(30)
-    r.once()
-    r.say(
-        f"the Python release sent {len(r.sent()) - before} of {len(left)} messages that were left, none twice"
-    )
-
-
-def checks_of_the_second_change(r):
-    deployed(r, GO)
-    assert (r.host / "new-schema").read_text().split() == [GO]
-    state = json.loads(cutover_state(r))
-    assert "released_at" in state and "returned" not in state, state
-    r.until("the new service asks for updates", lambda: r.polled(time.time() - 10))
-    time.sleep(10)
-    r.once()
-    r.say("the Go release works again after the way back, nothing was sent twice")

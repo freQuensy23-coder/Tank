@@ -62,6 +62,7 @@ jobs:
         run: |
           sha=$(git rev-parse --verify "${INPUT_SHA:-HEAD}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "$sha is not a commit of main"; exit 1; }
+          git cat-file -e "$sha:deploy/schema-version" 2>/dev/null || { echo "$sha is not a Go release of Tank; only commits with deploy/schema-version can be deployed"; exit 1; }
           mkdir -p "$RUNNER_TEMP/tank-orchestrator"
           cp scripts/deploy/*.sh scripts/deploy/*.py "$RUNNER_TEMP/tank-orchestrator/"
           git checkout -q "$sha"
@@ -104,30 +105,26 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           ssh_opts=(-i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
           release="/srv/tank-deploy/releases/$SHA"
-          files=(compose.yaml)
+          git show "$SHA:deploy/schema-version" | cmp -s - <(printf '1\n') || { echo 'Unsupported schema version'; exit 1; }
+          files=(compose.yaml deploy/schema-version)
           if git cat-file -e "$SHA:deploy/grafana/production-version" 2>/dev/null; then
             git show "$SHA:deploy/grafana/production-version" | cmp -s - <(printf '1\n') || { echo 'Unsupported Grafana production version'; exit 1; }
             files+=(deploy/grafana/production-version compose.grafana.yaml deploy/grafana/bootstrap.sql deploy/grafana/install-views.sql
               deploy/grafana/queue-views.sql deploy/grafana/pipeline-views.sql deploy/grafana/dashboards deploy/grafana/provisioning)
           fi
-          if git cat-file -e "$SHA:deploy/grafana/https/compose.yaml" 2>/dev/null; then
-            files+=(deploy/grafana/https/compose.yaml deploy/grafana/https/Caddyfile)
-          fi
           if git cat-file -e "$SHA:deploy/grafana/nginx/compose.yaml" 2>/dev/null; then files+=(deploy/grafana/nginx/compose.yaml); fi
           if git cat-file -e "$SHA:apify/x-reader" 2>/dev/null; then files+=(apify/x-reader); fi
           if git cat-file -e "$SHA:deploy/host" 2>/dev/null; then files+=(deploy/host); fi
-          if git cat-file -e "$SHA:deploy/schema-version" 2>/dev/null; then
-            git show "$SHA:deploy/schema-version" | cmp -s - <(printf '1\n') || { echo 'Unsupported schema version'; exit 1; }
-            files+=(deploy/schema-version tools/openma_export/export.py)
-            if git cat-file -e "$SHA:deploy/cutover-chats" 2>/dev/null; then files+=(deploy/cutover-chats); fi
-          fi
+          for file in deploy/grafana/https/compose.yaml deploy/grafana/https/Caddyfile tools/openma_export/export.py; do
+            if git cat-file -e "$SHA:$file" 2>/dev/null; then files+=("$file"); fi
+          done
           git archive "$SHA" "${files[@]}" | ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n bash -eu -c '
             install -d -m 700 $release
             stage=\$(mktemp -d $release/.stage.XXXXXXXX)
             trap \"rm -rf \$stage\" EXIT
             tar -x -C \$stage -p --no-same-owner
             if [ -d $release/stack ]; then diff -qr \$stage $release/stack; else mv -T \$stage $release/stack; fi'"
-          tar -C "$RUNNER_TEMP/tank-orchestrator" -cf - deploy.sh schema.sh cutover.sh replay.sh apify_worker.py grafana.py |
+          tar -C "$RUNNER_TEMP/tank-orchestrator" -cf - deploy.sh schema.sh replay.sh apify_worker.py grafana.py |
             ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "sudo -n tar -C /srv/tank-deploy --no-same-owner -xf -"
           ssh "${ssh_opts[@]}" -o ServerAliveInterval=30 -o ServerAliveCountMax=20 "$SSH_USER@$SSH_HOST" \
             "sudo -n bash -o pipefail -c '/srv/tank-deploy/deploy.sh $SHA 2>&1 | tee -ip /srv/tank-deploy/deploy.log'"

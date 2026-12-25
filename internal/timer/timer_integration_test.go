@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -120,13 +119,8 @@ func (f *fixture) card(eventID string, version int, created time.Time, status st
 
 func (f *fixture) call(id, eventID, tokenID string, opened time.Time) {
 	f.Helper()
-	price := pydec.MustParse("270.50")
-	watchtest.Must(f, f.env.Store.InTx(testkit.Context(f), func(ctx context.Context, tx store.Tx) error {
-		_, err := eventsdb.OpenCall(ctx, tx, rows.Call{
-			CallID: id, EventID: eventID, TokenID: tokenID, CardVersion: 1, OpenedAt: opened, EntryPrice: &price,
-		})
-		return err
-	}))
+	watchtest.Exec(f, f.env.Store, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at, entry_price)
+VALUES ($1, $2, $3, 1, $4, 270.50)`, id, eventID, tokenID, opened)
 }
 
 func strict(t *testing.T, raw json.RawMessage, into any) {

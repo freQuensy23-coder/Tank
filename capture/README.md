@@ -129,7 +129,6 @@ at the venue limit closes the host for a minute.
 | Package | |
 |---|---|
 | `cmd/tank-capture` | the service: settings, writer lock, servers, shutdown |
-| `cmd/capture-parity` | prints what the Go code makes of one recorded fixture |
 | `internal/httpapi` | `/fetch`, `/repair`, `/streams`, health and status |
 | `internal/capture` | orders, stream groups, the flow sealer, repairs, polls, stream state |
 | `internal/config` | configuration, settings and versions |
@@ -142,7 +141,6 @@ at the venue limit closes the host for a minute.
 ## Tests
 
 ```
-export GOFLAGS=-mod=readonly
 go vet ./capture/...
 go test ./capture/...
 go test -tags integration ./capture/...
@@ -152,7 +150,7 @@ Integration tests need `TANK_TEST_DATABASE_URL` (PostgreSQL 16) and `CLICKHOUSE_
 (ClickHouse 25.8); each test makes its own databases and drops them.
 
 `testdata/frames` and `testdata/rest` are recorded exchange traffic. `testdata/golden`
-directories and `testdata/parity` hold what the Python capture made of it; the tests of
+directories and `testdata/parity` hold the rows that belong to it; the tests of
 `internal/parity`, `internal/restparity` and the packages they use require the same rows.
 
 ## Not in tank-capture

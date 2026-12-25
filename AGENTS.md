@@ -11,11 +11,10 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 
 ## Code
 
-- Tank is written in Go: `cmd/`, `internal/` and `capture/`. The Python in `src/` is the first implementation; it is removed after the cutover and gets no new features.
-- Set `GOFLAGS=-mod=readonly` for every Go command while `vendor/` holds OpenMA.
-- Add no comments to active Go or Python source, tests, scripts, deployment helpers or capture code, doc comments of Go included. Python docstrings are allowed. Keep executable shebangs, Go compiler/build/line directives, cgo preambles and required literal integration patch data.
+- Tank is written in Go: `cmd/`, `internal/` and `capture/`. Python is used only in the X actor, the browser worker of the session container, and scripts of CI, deployment, Grafana and diagrams.
+- Add no comments to active Go or Python source, tests, scripts, deployment helpers or capture code, doc comments of Go included. Python docstrings are allowed. Keep executable shebangs, Go compiler/build/line directives and cgo preambles.
 - Take the time, sleeps and random values only from `internal/clock`; a replay depends on it.
-- Preserve upstream and vendored third-party source, LICENSE/copyright notices, immutable history, retained fixture payloads and verification evidence.
+- Preserve LICENSE/copyright notices, recorded vectors, retained fixture payloads and verification evidence.
 - In Python scripts use modern syntax and absolute imports. Do not restore retired code or compatibility paths.
 - Preserve Go error strings and texts of the agent's tools that are covered by recorded vectors (`testdata/golden`).
 - Run gofmt, go vet and golangci-lint for Go; Ruff check, Ruff format and mypy for Python.
@@ -46,7 +45,7 @@ Specifications live in `01_Tank_V0_PRD.md`, `02_Tank_V0_HLD.md`, `03_Tank_V0_Tec
 
 ### Code style
 
-- Check changed code against the Code rules above, including the ordinary-comment prohibition and its exceptions, `internal/clock` as the only source of time and random values, modern Python syntax, preserved Go error strings, and protection of upstream/vendor source and retained evidence. Use the configured Go, Ruff, formatting and mypy CI results for mechanical checks; flag policy violations that those checks miss. Do not demand style-only rewrites of untouched code or protected third-party and evidence trees.
+- Check changed code against the Code rules above, including the ordinary-comment prohibition and its exceptions, `internal/clock` as the only source of time and random values, modern Python syntax, preserved Go error strings, and protection of retained evidence. Use the configured Go, Ruff, formatting and mypy CI results for mechanical checks; flag policy violations that those checks miss. Do not demand style-only rewrites of untouched code or protected evidence trees.
 
 ### One MR, one feature
 

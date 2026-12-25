@@ -115,7 +115,6 @@ func KeyWatch(watchID string) string         { return "watch:" + watchID }
 func KeyWatchMissed(watchID string) string   { return "watch:" + watchID + ":missed" }
 func KeyMerge(absorbedEventID string) string { return "merge:" + absorbedEventID }
 func KeyQuestion(telegramID int64) string    { return "telegram:" + strconv.FormatInt(telegramID, 10) }
-func KeyCallExpired(callID string) string    { return "call-expired:" + callID }
 func KeyReminder(n int) string               { return "reminder:" + strconv.Itoa(n) }
 func KeyResearch(eventID string) string      { return "research:" + eventID }
 func KeyResearchResumed(eventID string, endedInput int64) string {

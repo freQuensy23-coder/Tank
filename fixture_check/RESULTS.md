@@ -46,6 +46,7 @@ The STRESS rule needs a §0 convention: "Record — a new extreme of the token's
 
 ## Files
 
+- `captures.tar.gz` — the captured files that `data/` held for this check, with the open interest that REST no longer returns; `captures.json` lists the size and SHA-256 of each. Unpack them with `tar -xzf fixture_check/captures.tar.gz -C fixture_check data`; `fetch.py` then downloads only what is missing.
 - `scripts/fetch.py` — downloads klines, archive OI, Bybit OI and funding into `data/`.
 - `scripts/compute.py` → `results.json` — the table above.
 - `scripts/alternatives.py` → `alternatives.json` — the F-16 rule alternative, plus the F-11 REST snapshot check.

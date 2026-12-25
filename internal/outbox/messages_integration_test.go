@@ -170,7 +170,7 @@ func touch(w *world, items ...string) {
 
 func (w *world) itemRow(item string) int64 {
 	w.t.Helper()
-	row, err := telegramdb.ByKey(testkit.Context(w.t), w.store, rows.TelegramKeyItem(item))
+	row, err := telegramdb.ByKey(testkit.Context(w.t), w.store, "item:"+item)
 	must(w.t, err)
 	return row.ID
 }

@@ -8,18 +8,14 @@ GitHub-hosted runners do not guarantee scheduling latency. If the budget job its
 
 ## Removing the measured delays
 
-In MR #22, run [39973960566](https://github.com/freQuensy23-coder/Tank/actions/runs/39973960566), `playwright install --with-deps chromium` took 758 seconds. Its log shows slow package transfers and retries from `azure.archive.ubuntu.com`. The 352 integration tests themselves took 132.77 seconds. The workflow had a 20-minute integration timeout and no wall-clock MR gate.
+In MR #22, run [39973960566](https://github.com/freQuensy23-coder/Tank/actions/runs/39973960566), `playwright install --with-deps chromium` took 758 seconds. Its log shows slow package transfers and retries from `azure.archive.ubuntu.com`. The workflow had a 20-minute integration timeout and no wall-clock MR gate.
 
-S19 is now read through the Franklin Templeton JSON endpoint, so Playwright and Chromium are not installed in the test jobs. The browser exists only in the image of the session containers.
+Playwright and Chromium are not installed in the test jobs. The browser exists only in the image of the session containers.
 
 MR image builds read the existing GitHub Actions layer caches but do not export them. The main push workflow populates the shared caches. Uploading large cached layers is not part of MR feedback: in run 39996451323, one image finished building before the deadline but its cache export was still uploading when the budget expired. All five images must pass; the image of the session containers is taken from GHCR while its source is unchanged ([DOCKER_BUILDS.md](DOCKER_BUILDS.md#session-container)).
 
-The Python integration tests, as long as they exist, run as six independent shards, each with its own PostgreSQL and ClickHouse services. A stable hash of the repository-relative test file selects its shard. Existing `-n auto --dist loadfile` behavior is preserved inside each shard, so tests that reset shared tables in one file remain together. Production 20-second timeout tests retain their real duration and all four parameter combinations.
-
-Every shard records the entire integration collection before execution and checks its assigned report with zero skips. The final `Python integration complete` job requires all six shards, identical full manifests, and exactly one passing JUnit entry for every collected integration case across the union. A missing shard, omitted case, duplicate case, collection drift, failure, error or skip fails CI. No test is moved out of the MR gate.
-
 ## Validation
 
-Regression tests cover the partition, missing/duplicate/failed/skipped cases, divergent manifests, the MR creation timestamp, later commits, missing CI lanes, late success and expired queue budgets. Full CI supplies the final runtime measurement; a fast cancellation is not evidence of a successful test run.
+Regression tests cover the MR creation timestamp, later commits, missing CI lanes, late success and expired queue budgets. Full CI supplies the final runtime measurement; a fast cancellation is not evidence of a successful test run.
 
 The real PostgreSQL lock tests use a one-second heartbeat deadline and a 100 ms acquisition polling interval; the 10 ms fake-connection clock remains limited to in-memory lock tests. The real tests retain the 2.5-second exclusion assertion and explicit backend termination/reacquisition checks, and release acquired locks on assertion failure. This removes a race-detector failure caused by applying a 10 ms simulated-network budget to an actual PostgreSQL connection.

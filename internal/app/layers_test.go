@@ -33,7 +33,6 @@ var layers = [][]string{
 	{"contracts", "eventdom"},
 	{},
 	{"app", "cli", "serve"},
-	{"compare"},
 }
 
 type source struct {
@@ -80,10 +79,7 @@ func imports(file *ast.File) []string {
 func layerOf(folder string) int {
 	name, inside := strings.CutPrefix(folder, "internal/")
 	if !inside {
-		if folder == "cmd/tank-compare" {
-			return len(layers) - 1
-		}
-		return len(layers) - 2
+		return len(layers) - 1
 	}
 	for i, names := range layers {
 		if slices.Contains(names, name) {
@@ -131,7 +127,7 @@ func TestPackagesImportOnlyLowerLayers(t *testing.T) {
 			}
 		}
 	}
-	for _, names := range layers[:len(layers)-1] {
+	for _, names := range layers {
 		for _, name := range names {
 			if !seen["internal/"+name] {
 				t.Errorf("internal/%s does not exist", name)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the metric views and both dashboards on the new schema with a real PostgreSQL and Grafana.
+# Checks the metric views and both dashboards with a real PostgreSQL and Grafana.
 # Everything it starts carries one random project name and goes away at the end.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -43,6 +43,4 @@ grep '^GRAFANA_ADMIN_PASSWORD=' "$tmp/.env" | cut -d= -f2- | python3 "$root/test
 [[ $("${pg[@]}" -c "SELECT has_table_privilege('tank_grafana_reader','tank_metrics.work_now','INSERT, UPDATE, DELETE')
   OR has_schema_privilege('tank_grafana_reader','tank_metrics','CREATE') OR has_schema_privilege('tank_grafana_reader','tank','USAGE')
   OR has_database_privilege('tank_grafana_reader','tank','TEMP')") == f ]]
-docker run --rm --network none --entrypoint caddy -v "$tmp/stack/deploy/grafana/https/Caddyfile:/etc/caddy/Caddyfile:ro" \
-  caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 validate --config /etc/caddy/Caddyfile 2>/dev/null
 echo 'PASS the views, both dashboards and the rights of the reader'

@@ -79,7 +79,7 @@ func clickhouse(t *testing.T, network string) string {
 	docker(t, "exec", name, "bash", "/tank-agent.sh")
 	subnet := docker(t, "network", "inspect", "-f", "{{(index .IPAM.Config 0).Subnet}}", network)
 	for _, arguments := range [][]string{
-		{"--query", "ALTER USER tank_agent HOST IP '172.30.60.10', IP '" + subnet + "'"},
+		{"--query", "ALTER USER tank_agent HOST IP '" + subnet + "'"},
 		{"--queries-file", "/clickhouse.sql"},
 	} {
 		if output, err := query(arguments...).CombinedOutput(); err != nil {

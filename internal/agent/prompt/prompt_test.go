@@ -60,7 +60,7 @@ func frozenFiles(t *testing.T) map[string][]byte {
 	t.Helper()
 	found := map[string][]byte{}
 	for folder, names := range map[string][]string{
-		"testdata/config": {"openma.yaml", analystSkill, "skills/tank-data/SKILL.md", dataGuide},
+		"testdata/config": {"agent.yaml", analystSkill, "skills/tank-data/SKILL.md", dataGuide},
 		"../../toolargs/testdata/config": {
 			"registry.yaml", "sources.yaml", "skills/tank-event-analyst/tools.json",
 		},
@@ -280,10 +280,10 @@ func TestTheVersionNamesTheWholePrompt(t *testing.T) {
 	for name, version := range map[string]string{
 		"skill text": bundle(t, with(files, analystSkill, string(files[analystSkill])+"\nMore."), tools).Version,
 		"reference":  bundle(t, with(files, dataGuide, "Other guide"), tools).Version,
-		"model":      bundle(t, with(files, "openma.yaml", "model_id: other"), tools).Version,
-		"effort":     bundle(t, with(files, "openma.yaml", "model_id: gpt-6.1-sol\nreasoning_effort: high"), tools).Version,
-		"research effort": bundle(t, with(files, "openma.yaml",
-			string(files["openma.yaml"])+"\nresearch_reasoning_effort: high"), tools).Version,
+		"model":      bundle(t, with(files, "agent.yaml", "model_id: other"), tools).Version,
+		"effort":     bundle(t, with(files, "agent.yaml", "model_id: gpt-6.1-sol\nreasoning_effort: high"), tools).Version,
+		"research effort": bundle(t, with(files, "agent.yaml",
+			string(files["agent.yaml"])+"\nresearch_reasoning_effort: high"), tools).Version,
 		"tool text": bundle(t, files, otherTool).Version,
 		"tool set":  bundle(t, files, tools[1:]).Version,
 	} {

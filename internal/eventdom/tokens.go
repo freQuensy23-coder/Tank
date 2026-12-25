@@ -57,25 +57,3 @@ func appendMissing(tokens, more []string) []string {
 	}
 	return tokens
 }
-
-func Retain(old, next rows.Beneficiaries, refs References) rows.Beneficiaries {
-	edges := make([]record.Record, 0, len(next.Edges))
-	listed := map[string]bool{}
-	for _, edge := range next.Edges {
-		kept := record.CloneRecord(edge)
-		kept["current"] = true
-		edges = append(edges, kept)
-		listed[record.Str(edge, "token_id")] = true
-	}
-	for _, edge := range old.Edges {
-		token := record.Str(edge, "token_id")
-		if token == "" || listed[token] || !refs.names(token) {
-			continue
-		}
-		kept := record.CloneRecord(edge)
-		kept["current"] = false
-		edges = append(edges, kept)
-	}
-	next.Edges = edges
-	return next
-}

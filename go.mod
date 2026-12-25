@@ -5,9 +5,7 @@ go 1.25.7
 ignore (
 	./apify
 	./deploy
-	./src
 	./tests
-	./vendor
 )
 
 require (

@@ -166,8 +166,6 @@ func List(v any) []any {
 	return l
 }
 
-func Get(m map[string]any, key string) any { return m[key] }
-
 func GetOr(m map[string]any, key string, fallback any) any {
 	if v, ok := m[key]; ok {
 		return v

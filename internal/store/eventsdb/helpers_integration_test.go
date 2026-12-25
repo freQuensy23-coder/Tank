@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -190,11 +191,19 @@ func call(id, eventID, tokenID string, version int32, opened time.Time) rows.Cal
 	return rows.Call{CallID: id, EventID: eventID, TokenID: tokenID, CardVersion: version, OpenedAt: opened}
 }
 
+func openCall(ctx context.Context, tx store.Tx, c rows.Call) (opened bool, err error) {
+	added, err := store.Affected(ctx, tx, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at)
+VALUES (@id, @event, @token, @version, @opened::timestamptz) ON CONFLICT DO NOTHING`, pgx.NamedArgs{
+		"id": c.CallID, "event": c.EventID, "token": c.TokenID, "version": c.CardVersion, "opened": c.OpenedAt,
+	})
+	return added == 1, err
+}
+
 func startCall(t *testing.T, s *store.Store, c rows.Call) bool {
 	t.Helper()
 	var opened bool
 	inTx(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-		opened, err = eventsdb.OpenCall(ctx, tx, c)
+		opened, err = openCall(ctx, tx, c)
 		return err
 	})
 	return opened
