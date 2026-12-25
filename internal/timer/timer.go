@@ -116,17 +116,17 @@ func (t *Timer) Run(ctx context.Context) error {
 
 func (t *Timer) cancelOldConditions(ctx context.Context) error {
 	for {
-		cancelled, err := eventsdb.CancelDecisionWatches(ctx, t.upkeep.store)
+		cancelled, err := eventsdb.CancelObsoleteWatches(ctx, t.upkeep.store)
 		if err == nil {
 			if cancelled > 0 {
-				t.log.Info("Conditions of the former decisions were cancelled", "count", cancelled)
+				t.log.Info("Conditions that can never be met again were cancelled", "count", cancelled)
 			}
 			return nil
 		}
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		t.log.Error("The conditions of the former decisions could not be cancelled", "error", fault.KindOf(err))
+		t.log.Error("The conditions that can never be met again could not be cancelled", "error", fault.KindOf(err))
 		if err := t.clock.Sleep(ctx, cancelPause); err != nil {
 			return err
 		}

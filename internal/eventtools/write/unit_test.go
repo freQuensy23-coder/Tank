@@ -65,6 +65,26 @@ func TestFreshnessIsTheAgeOfTheNews(t *testing.T) {
 	same(t, freshness(publicTime{}, seen, false), "FRESH")
 }
 
+func TestOnlyATextThatItsLimitStoppedIsCut(t *testing.T) {
+	s := newSet(t)
+	same(t, []int{s.caps["more"], s.caps["size"], s.caps["class"]}, []int{6000, 700, 0})
+	s.caps = map[string]int{"size": 40}
+	for given, want := range map[string]string{
+		"Short and without an end":                  "Short and without an end",
+		"One sentence of forty characters, whole.":  "One sentence of forty characters, whole.",
+		"The first sentence here is whole. The se":  "The first sentence here is whole.",
+		"A table row of the text [1]\n| a | b | c|": "A table row of the text [1]",
+		"It is the whole first point.\n2. Does it ": "It is the whole first point.",
+		"No sentence ends anywhere in this long t":  "No sentence ends anywhere in this long t…",
+	} {
+		report := record.Record{"size": given}
+		cut := s.withoutBrokenEnds(report)
+		if report["size"] != want || (len(cut) > 0) != (given != want) {
+			t.Errorf("%q became %q, cut %v", given, report["size"], cut)
+		}
+	}
+}
+
 func TestAQuoteIsComparedWithoutTheShapeOfItsSpaces(t *testing.T) {
 	title, body := "The bank\u00a0 selects", "a  service.\n\nIt starts in May."
 	item := rows.Item{Title: &title, Body: &body, Meta: record.Record{

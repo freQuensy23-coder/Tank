@@ -286,7 +286,7 @@ func TestEverySQLExampleRunsAsTheAgent(t *testing.T) {
 	}
 	for part, wanted := range map[string]string{
 		"AS claim_id, f ->> 'type'": "claim_id:OBS-1.1", "AS basis_bps": "basis_bps:100", "AS rate_8h": "rate_8h:0.0001",
-		"AS direction\nFROM mkt": "direction:BUY", "AS impact_100k_bps": "impact_100k_bps:12.5", "AS hour": "volume_native:6000",
+		"AS direction\nFROM mkt": "direction:BUY", "AS impact_100k_bps": "impact_100k_bps:12.5", "AS hour": "total_native:6000",
 		"AS spot_4h": "spot_4h:BUY", "phraseto_tsquery": "item_id:ITM-1",
 	} {
 		index := slices.IndexFunc(examples(t), func(e example) bool { return strings.Contains(e.statement, part) })

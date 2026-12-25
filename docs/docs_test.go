@@ -184,3 +184,14 @@ func TestTheGuideKeepsTheHeadingsOfRefusals(t *testing.T) {
 		t.Errorf("only %d SQL examples found", len(found))
 	}
 }
+
+func TestNoExampleNamesAnAggregateLikeItsColumn(t *testing.T) {
+	aggregate := regexp.MustCompile(`\((\w+)\) AS (\w+)`)
+	for _, one := range examples(t) {
+		for _, found := range aggregate.FindAllStringSubmatch(one.statement, -1) {
+			if found[1] == found[2] {
+				t.Errorf("%s: %s", one.file, found[0])
+			}
+		}
+	}
+}

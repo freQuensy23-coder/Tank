@@ -138,7 +138,7 @@ func TestPort_test_unconvertible_markdown_is_sent_as_plain_chunks(t *testing.T) 
 		"blank":   func(string) ([]uint16, []Entity, bool) { return []uint16{' ', '\n'}, nil, true },
 		"panic":   func(string) ([]uint16, []Entity, bool) { panic("parser failure") },
 	} {
-		if got := markdownChunks(markdown, MessageLimit, convert); !reflect.DeepEqual(got, want) {
+		if got := markdownChunks(markdown, MessageLimit, convert, headingPoint); !reflect.DeepEqual(got, want) {
 			t.Errorf("%s: %+v", name, got)
 		}
 	}
@@ -148,5 +148,25 @@ func TestBrokenUTF8IsSentAsPlainText(t *testing.T) {
 	const markdown = "**a\xff**"
 	if got := texts(MarkdownChunks(markdown, MessageLimit)); !reflect.DeepEqual(got, []string{markdown}) {
 		t.Errorf("%q", got)
+	}
+}
+
+func TestAHeadingStaysWithItsText(t *testing.T) {
+	filler := strings.TrimSuffix(strings.Repeat("Line of text.\n", 10), "\n")
+	for name, c := range map[string]struct{ markdown, second string }{
+		"a heading":         {filler + "\n\n**VERDICT**\nImportant, because the text goes on.", "VERDICT\nImportant, because the text goes on."},
+		"two headings":      {filler + "\n\n**MORE**\n\n**1. Who?**\nNobody at all, says the text.", "MORE\n\n1. Who?\nNobody at all, says the text."},
+		"a long paragraph":  {"**MORE**\n" + strings.TrimSpace(strings.Repeat("слово ", 30)), strings.TrimSpace(strings.Repeat("слово ", 5))},
+		"bold inside":       {filler + "\nIt is **bold**\nImportant, because the text goes on.", "Important, because the text goes on."},
+		"nothing but heads": {strings.TrimSuffix(strings.Repeat("**Head**\n", 20), "\n"), strings.TrimSuffix(strings.Repeat("Head\n", 2), "\n")},
+	} {
+		limit := UTF16Len(filler) + 20
+		if name == "nothing but heads" {
+			limit = 90
+		}
+		parts := MarkdownChunks(c.markdown, limit)
+		if len(parts) != 2 || parts[1].Text != c.second || joined(parts) != strings.ReplaceAll(c.markdown, "**", "") {
+			t.Errorf("%s: %q", name, texts(parts))
+		}
 	}
 }

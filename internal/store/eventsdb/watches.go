@@ -47,7 +47,8 @@ ORDER BY created_at, watch_id COLLATE "C"`
 	nextTick = `UPDATE tank.watches SET due_at = @due_at::timestamptz
 WHERE watch_id = @id AND kind = 'SCHEDULE' AND status = 'ARMED'`
 
-	cancelDecisions = `UPDATE tank.watches SET status = 'CANCELLED' WHERE origin = 'DECISION' AND status = 'ARMED'`
+	cancelObsolete = `UPDATE tank.watches SET status = 'CANCELLED'
+WHERE status = 'ARMED' AND (origin = 'DECISION' OR kind = 'METRIC' AND strpos(expr::text, '"price.repricing_band"') > 0)`
 
 	fastSources = `SELECT source_id FROM tank.watches
 WHERE (status = 'ARMED' OR (status = 'FIRED' AND kind = 'MILESTONE')) AND kind = 'MILESTONE' AND source_id IS NOT NULL
@@ -100,8 +101,8 @@ func ConsumeWatches(ctx context.Context, tx store.Tx, watchIDs []string, now tim
 	return err
 }
 
-func CancelDecisionWatches(ctx context.Context, q store.Querier) (cancelled int64, err error) {
-	return store.Affected(ctx, q, cancelDecisions, nil)
+func CancelObsoleteWatches(ctx context.Context, q store.Querier) (cancelled int64, err error) {
+	return store.Affected(ctx, q, cancelObsolete, nil)
 }
 
 func UntoldMilestones(ctx context.Context, q store.Querier, eventID string) ([]rows.Watch, error) {

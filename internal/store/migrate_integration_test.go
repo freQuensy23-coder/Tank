@@ -84,13 +84,14 @@ VALUES ('EVT-1', 's', '{}', '[]', 'OPEN', 'RUMOR', false, 'LOW', now(), now(), '
 SELECT 'EVT-1', row_number() OVER (), kind, 'MAJOR', '{}', '{}', '{}', '{}', false, 'b', now() FROM unnest(ARRAY['PRELIMINARY','PARTIAL','FULL','UPDATE']) kind`)
 	exec(t, s, `INSERT INTO tank.watches (watch_id, event_id, kind, token_id, origin, text, expr, expires_at, status, fired_at, needs_clear, created_at)
 VALUES ('armed', 'EVT-1', 'METRIC', 'T', 'DECISION', 't', '{"a": 1}', now(), 'ARMED', NULL, false, now()), ('fired', 'EVT-1', 'METRIC', 'T', 'DECISION', 't', '{"a": 1}', now(), 'FIRED', now(), false, now()),
-  ('own', 'EVT-1', 'METRIC', 'T', 'ANALYST', 't', '{"a": 1}', now(), 'ARMED', NULL, false, now())`)
+  ('own', 'EVT-1', 'METRIC', 'T', 'ANALYST', 't', '{"a": 1}', now(), 'ARMED', NULL, false, now()),
+  ('repriced', 'EVT-1', 'METRIC', 'T', 'ANALYST', 't', '{"all": [{"metric": "mt.move_class"}, {"metric": "price.repricing_band"}]}', now(), 'ARMED', NULL, false, now())`)
 	exec(t, s, wrap+second+"COMMIT")
 	exec(t, s, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
 VALUES ('EVT-1', 5, 'FIRST', 'MATERIAL', '{}', '{}', '{}', '{}', false, 'b', now())`)
 	const state = `SELECT (SELECT string_agg(watch_id || ' ' || status, ', ' ORDER BY watch_id) FROM tank.watches) || ' | ' ||
   (SELECT string_agg(kind, ' ' ORDER BY version) FROM tank.cards) || ' | ' || (SELECT assessment::text FROM tank.events)`
-	if got := one[string](t, s, state, nil); got != `armed CANCELLED, fired FIRED, own ARMED | PRELIMINARY PARTIAL FULL UPDATE FIRST | {"dims": {}}` {
+	if got := one[string](t, s, state, nil); got != `armed CANCELLED, fired FIRED, own ARMED, repriced CANCELLED | PRELIMINARY PARTIAL FULL UPDATE FIRST | {"dims": {}}` {
 		t.Fatal(got)
 	}
 }

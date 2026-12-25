@@ -45,9 +45,13 @@ const (
 		"would ask about this specific event. Then answer them, and answer each mandatory question below, " +
 		"with numbers, the calculation and the sources:"
 
+	researchPages = "When fetch_page fails or returns only navigation, go on another way: web_fetch, then the browser, " +
+		"then the site's own public API or another primary source; an exchange is read only with fetch_page. " +
+		"A failed page is no reason to publish early while time remains."
+
 	researchDelivery = "Publish the report with publish_research: one short answer per mandatory question, " +
 		"the verdict, what is not verified, the watch plan, and your own questions with their answers in the " +
-		"free-form field. It reaches the reader once, as one reply to the card. Publish it no later than " +
+		"free-form field. It reaches the reader once, as a reply to the card. Publish it no later than " +
 		"{report} minutes after this turn started, by turn.publish_by, even if the work is not complete, and name in " +
 		"not_verified what you could not check: Tank ends this turn {limit} minutes after it started, at turn.ends_at, " +
 		"and a report that was not published reaches nobody. What you establish after the report goes to the reader " +
@@ -111,7 +115,7 @@ func researchText(limit, report float64, resumed, final bool) string {
 		lines = []string{researchResumed, researchOpening, researchOwn}
 	}
 	lines = append(lines, researchQuestions...)
-	return filled.Replace(strings.Join(append(lines, researchLevel, researchDelivery, researchClock, researchWatch), "\n"))
+	return filled.Replace(strings.Join(append(lines, researchPages, researchLevel, researchDelivery, researchClock, researchWatch), "\n"))
 }
 
 func wakeText(limit float64) string {

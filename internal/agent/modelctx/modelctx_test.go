@@ -94,7 +94,7 @@ func TestAnEventWithoutAClassIsRemindedOfTheReport(t *testing.T) {
 func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 	text := researchText(30, 25, false, false)
 	lines := strings.Split(text, "\n")
-	if len(lines) != 13 ||
+	if len(lines) != 14 ||
 		!strings.HasPrefix(lines[0], "RESEARCH. The first card of this event was delivered to the reader at message.card_sent_at") {
 		t.Fatalf("%d lines: %s", len(lines), text)
 	}
@@ -111,6 +111,8 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 		"market cap, revenue, volume or supply? Show the calculation", "say exactly which input is missing",
 		"By what mechanism does it reach the token and its holders", "Who else wins or loses?", "competitors, execution venues", "who traded before the news",
 		"What is still unknown, and how and when will it be resolved", "A plain verdict: is this important or not, and why",
+		"When fetch_page fails or returns only navigation, go on another way: web_fetch, then the browser",
+		"A failed page is no reason to publish early while time remains",
 		"Publish the report with publish_research",
 		"no later than 25 minutes after this turn started, by turn.publish_by, even if the work is not complete",
 		"name in not_verified what you could not check", "Tank ends this turn 30 minutes after it started, at turn.ends_at",

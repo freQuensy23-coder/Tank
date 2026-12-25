@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -185,6 +186,31 @@ func TestAFetchedPageIsStoredOncePerSession(t *testing.T) {
 	})
 	if direct.Status != rows.ToolOK || len(pages) != 4 || !unredirected {
 		t.Fatalf("%s: %d rows, one of them without a redirect: %v", direct.Status, len(pages), unredirected)
+	}
+}
+
+func TestAnUnchangedPageSaysThatItWasReadAgain(t *testing.T) {
+	s := database(t, "SES-1")
+	page := evidence{
+		kind: fetchedPage, feed: "web:page", url: "https://e.org/", title: "Fetched page", text: "text",
+		original: []byte("text"), mediaType: "text/plain", observedAt: testkit.Now().Add(300 * time.Nanosecond),
+	}
+	read := func(after time.Duration) string {
+		t.Helper()
+		var shown record.Record
+		again := page
+		again.observedAt = page.observedAt.Add(after)
+		must(t, s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) (err error) {
+			shown, err = again.store(ctx, tx, "SES-1")
+			return err
+		}))
+		return fmt.Sprint(shown["observed_at"], " ", shown["checked_at"], " ", shown["unchanged_since"])
+	}
+	if got := read(0); got != "2026-12-24T00:00:00Z <nil> <nil>" {
+		t.Fatal(got)
+	}
+	if got := read(20 * time.Minute); got != "2026-12-24T00:00:00Z 2026-12-24T00:20:00Z 2026-12-24T00:00:00Z" {
+		t.Fatal(got)
 	}
 }
 

@@ -26,26 +26,16 @@ Two read-only databases hold everything Tank recorded: PostgreSQL, schema `tank`
 
 Never print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.
 
+The helpers `q` (PostgreSQL) and `ch` (ClickHouse) are a file next to this guide. Import them in every script; do not write your own copy, which would hide the error text of ClickHouse:
+
 ```python
-import json, os, urllib.parse
-import httpx, psycopg
-from psycopg.rows import dict_row
+import sys
 
-def q(sql, **params):
-    with psycopg.connect(os.environ["TANK_DB_URL"], row_factory=dict_row) as connection:
-        return connection.execute(sql, params).fetchall()
-
-def ch(sql, **params):
-    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ["TANK_DB_URL"]).password)
-    answer = httpx.post(
-        "http://clickhouse:8123/", content=sql, timeout=130,
-        params={"default_format": "JSONEachRow", **{f"param_{name}": value for name, value in params.items()}},
-        headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": password},
-    )
-    if answer.is_error:
-        raise RuntimeError(answer.text)
-    return [json.loads(line) for line in answer.text.splitlines()]
+sys.path.insert(0, "/home/user/.skills/tank-data")
+from tank_data import ch, q
 ```
+
+**Aliases in ClickHouse.** Never name an alias like a column of the table: write `sum(volume_usd) AS total_usd`, not `AS volume_usd`. ClickHouse puts the alias in place of the column everywhere else in the query, and the next aggregate fails with `ILLEGAL_AGGREGATION`.
 
 A `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id="EVT-…")`, `ch(sql, instrument="binance:spot:BTCUSDT", start="2026-12-24 00:00:00", end="2026-12-24 01:00:00")`. In `q` a literal percent sign is written `%%`. `pandas.DataFrame(q(sql))` gives a data frame. `ch` returns decimals as Python floats and times as text; for exact decimals use `json.loads(line, parse_float=Decimal)`.
 
@@ -487,7 +477,7 @@ Hourly candles:
 
 ```sql
 SELECT toStartOfHour(open_time) AS hour, argMin(o, open_time) AS open, max(h) AS high, min(l) AS low,
-       argMax(c, open_time) AS close, sum(volume_native) AS volume_native, sum(volume_usd) AS volume_usd
+       argMax(c, open_time) AS close, sum(volume_native) AS total_native, sum(volume_usd) AS total_usd
 FROM mkt.klines_1m FINAL
 WHERE instrument_id = {instrument:String} AND complete
   AND open_time >= {start:DateTime64(6, 'UTC')} AND open_time < {end:DateTime64(6, 'UTC')}
@@ -607,8 +597,8 @@ One liquidation. Kept for good.
 | `recorded_at` | |
 
 ```sql
-SELECT venue, side, count() AS n, sum(qty_native) AS qty_native, sum(notional_usd) AS known_usd,
-       countIf(notional_usd IS NULL) AS without_usd, min(complete_feed) AS complete_feed
+SELECT venue, side, count() AS n, sum(qty_native) AS total_native, sum(notional_usd) AS known_usd,
+       countIf(notional_usd IS NULL) AS without_usd, min(complete_feed) AS all_complete
 FROM mkt.liq_obs FINAL
 WHERE instrument_id IN {instruments:Array(String)}
   AND ts >= {start:DateTime64(6, 'UTC')} AND ts < {end:DateTime64(6, 'UTC')}

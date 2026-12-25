@@ -9,7 +9,10 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-const staleGrade = "STALE"
+const (
+	staleGrade = "STALE"
+	oldGrade   = "OLD"
+)
 
 type publicTime struct {
 	at        *time.Time
@@ -59,5 +62,5 @@ func freshness(public publicTime, seen time.Time, knownBefore bool) string {
 	case age <= 24*time.Hour:
 		return "POOR"
 	}
-	return "OLD"
+	return oldGrade
 }

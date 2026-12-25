@@ -46,6 +46,7 @@ type Deps struct {
 type Set struct {
 	Deps
 	registry registry
+	caps     map[string]int
 }
 
 var _ contracts.ToolSet = (*Set)(nil)
@@ -55,7 +56,11 @@ func New(d Deps) (*Set, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Set{Deps: d, registry: known}, nil
+	caps, err := reportCaps(d.Gen)
+	if err != nil {
+		return nil, err
+	}
+	return &Set{Deps: d, registry: known, caps: caps}, nil
 }
 
 func (s *Set) Tools() []contracts.Tool {

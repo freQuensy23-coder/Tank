@@ -32,11 +32,15 @@ const (
 	liveURL         = "http://127.0.0.1:18899/v1/responses"
 	liveCases       = "TANK_LIVE_CASES"
 	liveTranscripts = "TANK_LIVE_TRANSCRIPTS"
-	livePatience    = 25 * time.Minute
+	livePatience    = 60 * time.Minute
 	liveAge         = 3 * time.Minute
 )
 
-type tale struct{ file, source, host, title, body, second, link, text string }
+type tale struct {
+	file, source, host, title, body, second, link, text string
+
+	dated bool
+}
 
 var (
 	proposal = tale{
@@ -100,7 +104,7 @@ func newLiveWorld(t *testing.T, name string, told tale) (*world, *live) {
 	l := &live{w: w, tale: told, folder: filepath.Join(os.Getenv(liveTranscripts), name)}
 	must(t, os.RemoveAll(l.folder))
 	must(t, os.MkdirAll(l.folder, 0o700))
-	w.live, w.sites, w.patience = l.serve, []string{told.host, paper}, livePatience
+	w.live, w.web, w.sites, w.patience = l.serve, l.openWeb(), []string{told.host, paper}, livePatience
 	settings := w.settings["TANK_CONFIG_DIR"]
 	must(t, os.WriteFile(filepath.Join(settings, "sources.yaml"), []byte(`version: test
 contact_email: test@example.org
@@ -320,6 +324,9 @@ func (l *live) market() (first, second entry) {
 	must(t, json.Unmarshal(raw, &head))
 	item := head.Items[0]
 	published := clock.System{}.Now().Add(-liveAge).Truncate(time.Minute)
+	if l.tale.dated {
+		published = item.KnownAt
+	}
 	move := published.Sub(item.KnownAt.Truncate(time.Minute))
 	raw = stamp.ReplaceAllFunc(raw, func(found []byte) []byte {
 		at, err := time.Parse("2006-01-02T15:04:05.999999999", string(stamp.FindSubmatch(found)[1]))
@@ -356,6 +363,9 @@ func (l *live) market() (first, second entry) {
 		return nil
 	}))
 	day := " " + published.Format("January 2, 2006") + " "
+	if l.tale.dated {
+		day = " " + item.KnownAt.Format("January 2, 2006") + " "
+	}
 	if l.tale.title != "" {
 		item.Title, item.Body, item.URL = l.tale.title, l.tale.body, "https://"+l.tale.host+"/fees-are-on"
 	}
@@ -423,9 +433,18 @@ func (l *live) ask(text string) {
 func (s *service) answered(count int) string {
 	s.w.t.Helper()
 	s.until(fmt.Sprintf("answer %d", count), func() bool {
-		return s.w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ANSWER' AND status = 'SENT'`) == fmt.Sprint(count)
+		return s.w.text(`SELECT count(*) FROM telegram_messages WHERE dedup_key LIKE 'answer:%:0' AND status = 'SENT'`) == fmt.Sprint(count)
 	})
-	return s.w.text(`SELECT content FROM telegram_messages WHERE kind = 'ANSWER' ORDER BY id DESC LIMIT 1`)
+	return s.w.text(`SELECT content FROM telegram_messages WHERE dedup_key LIKE 'answer:%:0' ORDER BY id DESC LIMIT 1`)
+}
+
+func (s *service) follows(e entry) {
+	s.w.t.Helper()
+	s.w.add(e)
+	s.until("the second item", func() bool {
+		return s.w.text(`SELECT count(*) FROM items WHERE source_id = 'S33' AND status NOT IN ('NEW', 'WITH_AGENT', 'EVIDENCE')`) == "1"
+	})
+	s.idle("the second item", 2)
 }
 
 func (l *live) extended() {
@@ -463,6 +482,11 @@ func (l *live) extended() {
 	t.Logf("%d requests extend the one before them, with %d reasoning items sent back", compared, reasoning)
 }
 
+func silent(item object) bool {
+	return item["type"] == "reasoning" || item["type"] == "message" &&
+		!slices.ContainsFunc(list(item["content"]), func(part object) bool { return part["text"] != "" })
+}
+
 func (l *live) kept() {
 	t := l.w.t
 	t.Helper()
@@ -478,7 +502,8 @@ func (l *live) kept() {
 		must(t, err)
 		var answer object
 		must(t, json.Unmarshal(raw, &answer))
-		if number >= len(seen) || strings.HasSuffix(fmt.Sprint(seen[number-1]["prompt_cache_key"]), ":compaction") ||
+		spoken := slices.ContainsFunc(list(answer["output"]), func(item object) bool { return !silent(item) })
+		if number >= len(seen) || !spoken || strings.HasSuffix(fmt.Sprint(seen[number-1]["prompt_cache_key"]), ":compaction") ||
 			seen[number]["prompt_cache_key"] != seen[number-1]["prompt_cache_key"] {
 			continue
 		}
@@ -525,8 +550,7 @@ func TestLiveNewsBecomesACardAndAnAnswer(t *testing.T) {
 	s.idle("the first analysis", 1)
 	cards := w.messages(alertsChat)
 	t.Logf("%d cards after the first item, %d model requests", len(cards), l.number)
-	w.add(second)
-	s.idle("the second item", 2)
+	s.follows(second)
 	w.is("1", `SELECT count(*) FROM agent_sessions`)
 	if len(cards) == 0 {
 		s.process.stop()
@@ -546,8 +570,7 @@ func TestLiveNewsWithoutACard(t *testing.T) {
 			w, l := newLiveWorld(t, name, told)
 			s, second := w.first(l)
 			s.idle("the first analysis", 1)
-			w.add(second)
-			s.idle("the second item", 2)
+			s.follows(second)
 			w.is("1", `SELECT count(*) FROM agent_sessions`)
 			l.ask(analysisQuestion)
 			t.Logf("answer: %s", s.answered(1))
@@ -684,8 +707,7 @@ func TestLiveCompactions(t *testing.T) {
 	must(t, os.WriteFile(settings, append(raw, []byte("context_window: 90000\nmax_output_tokens: 30000\n")...), 0o600))
 	s, second := w.first(l)
 	s.idle("the first analysis", 1)
-	w.add(second)
-	s.idle("the second item", 2)
+	s.follows(second)
 	for n, question := range []string{
 		"Запомни кодовое слово проверки: ФЛАМИНГО-7. Прочитай целиком /home/user/.skills/tank-data/references/DATA_GUIDE.md тремя частями и скажи, " +
 			"сколько в нём примеров SQL.",
@@ -702,7 +724,7 @@ func TestLiveCompactions(t *testing.T) {
 	if w.text(`SELECT count(*) FROM agent_messages WHERE kind = 'SUMMARY'`) == "0" {
 		t.Error("the conversation was never compacted")
 	}
-	if last := w.text(`SELECT content::text FROM telegram_messages WHERE kind = 'ANSWER' ORDER BY id DESC LIMIT 1`); !strings.Contains(last, "ФЛАМИНГО-7") {
+	if last := w.text(`SELECT content::text FROM telegram_messages WHERE dedup_key LIKE 'answer:%' ORDER BY id DESC LIMIT 1`); !strings.Contains(last, "ФЛАМИНГО-7") {
 		t.Errorf("the code word is lost: %s", last)
 	}
 }

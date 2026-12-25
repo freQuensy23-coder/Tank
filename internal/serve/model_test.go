@@ -20,15 +20,12 @@ const (
 	interrupted     = "was interrupted; its effect is unknown"
 	watchDelay      = 75 * time.Second
 	script          = `sleep 3; python3 - <<'PY'
-import os, urllib.parse, httpx, psycopg
-url = os.environ["TANK_DB_URL"]
-with psycopg.connect(url) as c:
-    print("news", c.execute("SELECT count(*) FROM items WHERE status <> 'EVIDENCE'").fetchone()[0])
-    print("fact", c.execute("SELECT facts->0->>'fact_id' FROM event_items WHERE link = 'ORIGIN'").fetchone()[0])
-password = urllib.parse.unquote(urllib.parse.urlsplit(url).password)
-answer = httpx.post("http://clickhouse:8123", content="SELECT count() FROM mkt.klines_1m",
-                    headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": password})
-print("klines", answer.status_code, answer.text.strip())
+import sys
+sys.path.insert(0, "/home/user/.skills/tank-data")
+from tank_data import ch, q
+print("news", q("SELECT count(*) AS n FROM items WHERE status <> 'EVIDENCE'")[0]["n"])
+print("fact", q("SELECT facts->0->>'fact_id' AS id FROM event_items WHERE link = 'ORIGIN'")[0]["id"])
+print("klines", ch("SELECT count() AS n FROM mkt.klines_1m WHERE venue = {venue:String}", venue="none")[0]["n"])
 PY`
 )
 

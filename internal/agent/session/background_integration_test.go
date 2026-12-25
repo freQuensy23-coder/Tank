@@ -320,7 +320,7 @@ func TestAnUrgentInputEndsARunningBackgroundTurn(t *testing.T) {
 			}
 			same(t, w.waiting(id), "")
 			same(t, w.list(`SELECT priority::text || ' ' || (content->'payload'->>'resumed')
-FROM tank.agent_messages WHERE dedup_key = 'research:E:1'`, nil), c.resumed)
+FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%' ORDER BY id LIMIT 1`, nil), c.resumed)
 			w.mu.Lock()
 			defer w.mu.Unlock()
 			same(t, len(w.notices)+len(w.answers)+len(w.findings), 0)

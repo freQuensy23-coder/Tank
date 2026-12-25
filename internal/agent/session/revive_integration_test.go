@@ -22,7 +22,7 @@ SELECT 'OUT', 'CARD', 'card:' || $1::text || ':1', -100, count(*) + 1, $1::text,
 func (w *world) reviveNow(s *Service) string {
 	w.t.Helper()
 	must(w.t, s.reviveStep(w.ctx(), w.clock.Now()))
-	return w.list(`SELECT dedup_key || ' ' || (content->'payload')::text FROM tank.agent_messages
+	return w.list(`SELECT `+keyBySeq+` || ' ' || (content->'payload')::text FROM tank.agent_messages
 WHERE seq IS NULL AND dedup_key LIKE 'research:%' ORDER BY id`, nil)
 }
 
@@ -130,4 +130,35 @@ func TestAFailedResearchThatOwesNoReportFailsTheSession(t *testing.T) {
 	w.failTwice(s)
 	same(t, w.session(id).Status, "FAILED")
 	same(t, w.waiting(id), "")
+}
+
+func TestAResearchHandedToANewSessionStillGetsItsFinalTurn(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.event("E")
+	w.firstCard("E", testkit.Now())
+	id := w.mustPost(s, research("E"))
+	overloaded := &contracts.TurnFailure{Type: "overloaded", Reason: "x"}
+	w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
+		if turn.Kind == contracts.Research {
+			return holdResearch(ctx, turn)
+		}
+		return "", overloaded
+	})
+	stop := w.start(s)
+	w.heldTurn(s, id, "research:E")
+	w.mustPost(s, fired("E", "1"))
+	testkit.Eventually(t, patience, func() bool { return w.session(id).TurnAttempts == 1 })
+	stop()
+	w.onRun(func(_ context.Context, turn contracts.Turn) (string, error) {
+		if turn.Kind == contracts.Research {
+			return "", nil
+		}
+		return "", overloaded
+	})
+	w.clock.Advance(pauseAfterFailure)
+	w.settle(s)
+	same(t, w.session(id).Status, "FAILED")
+	same(t, w.list(`SELECT m.seq || ' ' || coalesce(m.content->'payload'->>'final', '-') FROM tank.agent_messages m
+JOIN tank.agent_sessions s USING (session_id) WHERE s.status = 'OPEN' AND m.kind = 'INPUT' ORDER BY m.seq`, nil), "1 - | 2 true")
 }

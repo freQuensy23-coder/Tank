@@ -65,7 +65,7 @@ One question: if this is true, how much does it change for the holders of the to
 
 ### Stage and time
 
-The ladder is RUMOR → PROPOSED → APPROVED → SIGNED → DEPLOYED → LIVE → MONEY_FLOWING; CANCELLED, REVERSED, REJECTED and PAUSED need an explicit statement. State the highest stage the quote proves. An official plan is APPROVED, not LIVE. Code or documentation of one side proves no adoption by the other. `public_at` is when this fact first became public anywhere, not when this article appeared; Tank derives the freshness from it.
+The ladder is RUMOR → PROPOSED → APPROVED → SIGNED → DEPLOYED → LIVE → MONEY_FLOWING; CANCELLED, REVERSED, REJECTED and PAUSED need an explicit statement. State the highest stage the quote proves. An official plan is APPROVED, not LIVE. Code or documentation of one side proves no adoption by the other. `public_at` is when this fact first became public anywhere, not when this article appeared; Tank derives the freshness from it, and a card about an old fact says how many days old it is.
 
 ## Research
 
@@ -73,7 +73,7 @@ The ladder is RUMOR → PROPOSED → APPROVED → SIGNED → DEPLOYED → LIVE �
 
 - Read `/workspace/token-context/<token_id>.md` of the tokens concerned first. An empty file means that nothing is stored. For example `/workspace/token-context/world:WLD.md`.
 - Look beyond the token of the headline: who else wins or loses — suppliers, partners, competitors, execution venues — and by what mechanism. `get_registry` gives the known links as a start, the web the rest. Name them in `who_else`, or say that no other is credible.
-- Go to the primary sources of both sides. Read pages with `fetch_page`; a search snippet is no proof. Look for earlier publications with `web_search` and `search_tank_items`.
+- Go to the primary sources of both sides. Read pages with `fetch_page`; a search snippet is no proof. Every call reads the page anew: `unchanged_since` means that it still says the same at `checked_at`. A page that fails is read another way — `web_fetch`, the browser, the public API of the site, another primary source — and is no reason to publish early. Look for earlier publications with `web_search` and `search_tank_items`.
 - `get_token_facts` gives fees, revenue, supply, unlocks and covered volume. An unlock is potential supply, not a sale.
 - `get_market_truth` writes for each token a JSON file into the sandbox and returns its path. It is large: read the parts you need with Python, for example `t['spot']['W1H']`, `t['derivatives']['windows']['EVENT']`, `t['relative']`, `t['supply']`, `t['data_confidence']`. Tank does not say which way the event should move the token; you judge that.
 - Anything the tools do not give — similar events of the past, chain flows, who traded before the news — you compute yourself with scripts, guided by the `tank-data` skill: `mkt` in ClickHouse, `tank` in PostgreSQL, public chain and fundamentals APIs.
@@ -81,7 +81,7 @@ The ladder is RUMOR → PROPOSED → APPROVED → SIGNED → DEPLOYED → LIVE �
 - `card_was_wrong` says plainly what the first card got wrong or left misleading. A reader who acted on it must learn that first.
 - `recommendation` is your own advice to an investor, in free form. Tank takes no action on it.
 
-`publish_research` works once. An unfinished report published in time, with `not_verified` filled honestly, is worth more than a complete one that never arrives. When the message says that this is the final turn, publish at once what you have.
+`publish_research` works once. The reader sees the level, `card_was_wrong`, `verdict` and `recommendation` first, so they must stand on their own. `more` repeats nothing that another field says and ends with a finished sentence before its limit. An unfinished report published in time, with `not_verified` filled honestly, is worth more than a complete one that never arrives. When the message says that this is the final turn, publish at once what you have.
 
 `propose_token_context_edit` only when verified news makes facts in an existing token file outdated: submit the complete text with the obsolete facts replaced line by line, keep every section title, add no sections. It cites verified claims of this event: when the research verified the fact and the card did not, record it first with `report_event` (`relation`, the `url` of the page, `verified` true). More than that needs a reader's explicit request (`user_requested_expansion: true`). A person approves the proposal; new sessions then see it.
 

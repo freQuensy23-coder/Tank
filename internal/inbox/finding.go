@@ -32,14 +32,14 @@ type reportSection struct {
 
 var reportSections = []reportSection{
 	{"card_was_wrong", "WHAT THE FIRST CARD GOT WRONG", false},
+	{"verdict", "VERDICT", true},
+	{"recommendation", "WHAT I WOULD DO", true},
 	{"what_happened", "WHAT HAPPENED, BOTH SIDES", true},
 	{"size", "HOW BIG", true},
 	{"mechanism", "HOW IT REACHES THE TOKEN", true},
 	{"who_else", "WHO ELSE WINS OR LOSES", true},
 	{"market", "WHAT THE MARKET KNEW AND DID", true},
 	{"unknown", "STILL UNKNOWN", true},
-	{"verdict", "VERDICT", true},
-	{"recommendation", "WHAT I WOULD DO", true},
 	{"not_verified", "NOT VERIFIED", true},
 	{"watch_plan", "WATCH PLAN", true},
 	{"more", "MORE", false},

@@ -137,11 +137,11 @@ func TestTheResearchReportIsOneReadableReplyPublishedOnce(t *testing.T) {
 	same(t, parts, 1)
 	same(t, w.list(outParts), "report:E1:0 0 1 100 S1 E1 - -1001 PENDING")
 	same(t, w.list(`SELECT content->>'text' FROM tank.telegram_messages WHERE kind = 'ANSWER'`), strings.Join([]string{
-		"DEEP RESEARCH", "LEVEL: MATERIAL\nOne percent of revenue.", "WHAT HAPPENED, BOTH SIDES\nIssuer A signed with B; B has published nothing.",
+		"DEEP RESEARCH", "LEVEL: MATERIAL\nOne percent of revenue.",
+		"VERDICT\nNot important: 1% of revenue.", "WHAT I WOULD DO\nDo nothing.", "WHAT HAPPENED, BOTH SIDES\nIssuer A signed with B; B has published nothing.",
 		"HOW BIG\nUSD 5M of 500M revenue = 1%.", "HOW IT REACHES THE TOKEN\nFees to stakers.",
 		"WHO ELSE WINS OR LOSES\nONDO wins the flow.",
-		"WHAT THE MARKET KNEW AND DID\nPrice +3% one hour before.", "STILL UNKNOWN\nThe start date.",
-		"VERDICT\nNot important: 1% of revenue.", "WHAT I WOULD DO\nDo nothing.", "NOT VERIFIED\nThe contract text.",
+		"WHAT THE MARKET KNEW AND DID\nPrice +3% one hour before.", "STILL UNKNOWN\nThe start date.", "NOT VERIFIED\nThe contract text.",
 		"WATCH PLAN\nEvery 30 minutes for 48 h.", "MORE\nQ1. Who pays? A: B.",
 	}, "\n\n"))
 	same(t, w.list(`SELECT content->>'class' FROM tank.telegram_messages WHERE kind = 'ANSWER'`), "MATERIAL")
@@ -161,7 +161,7 @@ func TestAReportWithoutTheFreeFormIsSplitAtTheTelegramLimit(t *testing.T) {
 	})
 	must(t, err)
 	if !strings.HasPrefix(text, "**DEEP RESEARCH**\n\n**LEVEL: was MAJOR, now MATERIAL**\nThe sum is small.\n\n"+
-		"**WHAT THE FIRST CARD GOT WRONG**\nThe deal is not signed.\n\n**WHAT HAPPENED") {
+		"**WHAT THE FIRST CARD GOT WRONG**\nThe deal is not signed.\n\n**VERDICT**\nf\n\n**WHAT I WOULD DO**\nr\n\n**WHAT HAPPENED") {
 		t.Fatal(text)
 	}
 	if strings.Contains(text, "MORE") || !strings.HasSuffix(text, "**WATCH PLAN**\nh") {

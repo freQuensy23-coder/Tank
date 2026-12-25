@@ -27,7 +27,13 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const patience = 20 * time.Second
+const (
+	patience = 20 * time.Second
+
+	keyBySeq = `CASE WHEN agent_messages.dedup_key ~ '^research:[^:]+:[0-9]+$' THEN regexp_replace(agent_messages.dedup_key, '[0-9]+$',
+  (SELECT ended.seq::text FROM tank.agent_messages ended WHERE ended.id = substring(agent_messages.dedup_key FROM '[0-9]+$')::bigint))
+  ELSE agent_messages.dedup_key END`
+)
 
 func must(t *testing.T, err error) {
 	t.Helper()
@@ -459,13 +465,13 @@ func (w *world) session(id string) rows.Session {
 
 func (w *world) waiting(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT dedup_key FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
+	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
 		pgx.NamedArgs{"id": id})
 }
 
 func (w *world) read(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT dedup_key FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
+	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
 		pgx.NamedArgs{"id": id})
 }
 

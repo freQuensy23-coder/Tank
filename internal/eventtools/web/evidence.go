@@ -10,6 +10,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const (
@@ -83,5 +84,9 @@ func (e evidence) store(ctx context.Context, tx store.Tx, sessionID string) (rec
 	if stored == nil {
 		return nil, fault.Runtime("Web evidence %s was not stored", item.ItemID)
 	}
-	return items.View(*stored), nil
+	view := items.View(*stored)
+	if checked := e.observedAt.Truncate(time.Microsecond); stored.ObservedAt.Before(checked) {
+		view["checked_at"], view["unchanged_since"] = timeprec.ISO(checked), view["observed_at"]
+	}
+	return view, nil
 }

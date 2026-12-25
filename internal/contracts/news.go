@@ -19,6 +19,7 @@ type CardNews struct {
 	Source                        CardSource
 	At                            time.Time
 	Precision                     rows.Precision
+	OldSince                      *time.Time
 }
 
 type CardVerdict struct {

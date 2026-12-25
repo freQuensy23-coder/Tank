@@ -174,6 +174,19 @@ func TestACardWithoutAnOfficialSourceSaysSo(t *testing.T) {
 	}
 }
 
+func TestACardAboutAnOldFactSaysHowOldItIs(t *testing.T) {
+	for age, shown := range map[time.Duration]string{
+		30 * time.Hour: " · 1 day old\n", 16*24*time.Hour + 16*time.Hour: " · 16 days old\n",
+	} {
+		w := scenario.New(t)
+		since := testkit.Now().Add(-age)
+		w.Announce(news(func(n *contracts.CardNews) { n.At, n.OldSince = since, &since }), record.Record{"class": "MAJOR", "certainty": "HIGH"})
+		if text := w.Stored()[0].Body.Text; !strings.HasPrefix(text, "MAJOR · official source"+shown) {
+			t.Error(text)
+		}
+	}
+}
+
 func TestACardNamesTheAuthorOfAPost(t *testing.T) {
 	w := scenario.New(t)
 	w.Announce(news(func(n *contracts.CardNews) {

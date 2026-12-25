@@ -6,7 +6,7 @@ description: Read-only Tank data and public API guide.
 
 The data guide is `references/DATA_GUIDE.md`, mounted at `/home/user/.skills/tank-data/references/DATA_GUIDE.md`; the registry files are next to it in `/home/user/.skills/tank-data/registry/`. Read the guide before queries. It gives:
 
-- the connection helpers `q` and `ch` («Executable sandbox access»);
+- the connection helpers `q` and `ch`, ready to import from `/home/user/.skills/tank-data/tank_data.py` («Executable sandbox access»);
 - the read-only queries that find the record IDs tool arguments take («Finding record IDs for tool arguments»); registry keys are shown next to names as `Name · key`;
 - every table you can read, with the meaning and units of its columns: news, events, claims, analyses, cards, watches and supply in PostgreSQL, schema `tank`; market data in ClickHouse, database `mkt`;
 - the Market Truth document (§2.6), metric meanings (§2.10) and the registry (§2.11, §2.12);

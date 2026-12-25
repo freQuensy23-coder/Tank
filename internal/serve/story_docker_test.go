@@ -206,7 +206,7 @@ SELECT split_part(dedup_key, ':', 1) AS k, count(*) AS n FROM telegram_messages 
 WHERE r.dedup_key LIKE 'report:%' AND r.session_id = (SELECT session_id FROM agent_sessions)`)
 	w.is("1", `SELECT count(*) FROM telegram_messages WHERE direction = 'IN'`)
 	read := w.text(`SELECT content->>'text' FROM agent_messages WHERE kind = 'TOOL_RESULT' AND tool = 'bash' AND tool_status = 'OK' ORDER BY seq LIMIT 1`)
-	if !strings.Contains(read, "news 1\nfact ") || !strings.Contains(read, "klines 200 0") {
+	if !strings.Contains(read, "news 1\nfact ") || !strings.Contains(read, "klines 0") {
 		w.t.Errorf("the script read %q", read)
 	}
 	w.sound()

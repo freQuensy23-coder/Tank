@@ -432,14 +432,20 @@ func TestClosingChecksTheEventAgainUnderItsLock(t *testing.T) {
 	f.events("e OPEN")
 }
 
-func TestTheConditionsOfFormerDecisionsAreCancelledAtTheStart(t *testing.T) {
+func TestConditionsThatCanNeverBeMetAreCancelledAtTheStart(t *testing.T) {
 	f := newFixture(t)
 	f.timer.steps = nil
 	watchtest.AddEvent(t, f.env.Store, "e", noon)
 	old, own, fired := metric("old", "e", "T", noon.Add(day)), metric("own", "e", "T", noon.Add(day)), metric("fired", "e", "T", noon.Add(day))
 	old.Origin, own.Origin, fired.Origin = eventdom.OriginDecision, eventdom.OriginAnalyst, eventdom.OriginDecision
 	fired.Status, fired.FiredAt = rows.WatchFired, &noon
-	watchtest.AddWatches(t, f.env.Store, old, own, fired)
+	band := metric("band", "e", "T", noon.Add(day))
+	band.Origin = eventdom.OriginAnalyst
+	band.Expr = record.Record{"all": []any{
+		record.Record{"metric": "mt.move_class", "op": "==", "value": "UNKNOWN"},
+		record.Record{"metric": "price.repricing_band", "op": "==", "value": "NOT_REPRICED"},
+	}}
+	watchtest.AddWatches(t, f.env.Store, band, old, own, fired)
 	stop := start(t, f.timer)
 	testkit.Eventually(t, time.Minute, func() bool {
 		return watchtest.Text(t, f.env.Store, `SELECT status FROM tank.watches WHERE watch_id = 'old'`) == "CANCELLED"
@@ -447,5 +453,5 @@ func TestTheConditionsOfFormerDecisionsAreCancelledAtTheStart(t *testing.T) {
 	if err := stop(); !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
 	}
-	f.watches("fired FIRED, old CANCELLED, own ARMED")
+	f.watches("band CANCELLED, fired FIRED, old CANCELLED, own ARMED")
 }

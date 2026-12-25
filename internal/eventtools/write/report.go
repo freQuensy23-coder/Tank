@@ -336,6 +336,9 @@ func (s *Set) news(g reported, o outcome) contracts.CardNews {
 	if g.public.at != nil && *g.public.precision != rows.PrecisionUnknown {
 		news.At, news.Precision = *g.public.at, *g.public.precision
 	}
+	if g.freshness == oldGrade {
+		news.OldSince = g.public.at
+	}
 	shown := g.sources[max(0, slices.IndexFunc(g.sources, func(one source) bool { return one.verified }))]
 	news.Source = contracts.CardSource{
 		ItemID: shown.itemID, SourceID: shown.sourceID, Class: shown.class, URL: shown.address, Author: shown.author,

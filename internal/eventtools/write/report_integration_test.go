@@ -3,6 +3,7 @@
 package write_test
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -91,6 +92,25 @@ func TestTheClassAndTheLeadDecideAboutTheFirstCard(t *testing.T) {
 			t.Errorf("the card does not say that it is unconfirmed: %s", text)
 		}
 		same(t, w.list(itemStates, "id", item), "DONE -")
+	}
+}
+
+func TestTheCardOfAnOldFactSaysHowOldItIs(t *testing.T) {
+	w := newWorld(t)
+	for i, c := range []struct {
+		passed time.Duration
+		header string
+	}{{20 * time.Hour, " · official source"}, {30 * time.Hour, " · official source · 1 day old"}, {79 * time.Hour, " · official source · 3 days old"}} {
+		id := fmt.Sprint("S", i)
+		item := w.item(i, "S01")
+		w.env.Clock.Advance(time.Minute)
+		w.session(id, item)
+		since := w.env.Clock.Now().Add(-c.passed).UTC().Format(time.RFC3339)
+		w.ok(id, item, "report_event", report(fmt.Sprintf(`"public_at": {"value": %q, "precision": "EXACT", "basis": "Company post"}`, since)))
+		header, _, _ := strings.Cut(w.list(`SELECT body ->> 'text' FROM tank.cards WHERE event_id = @id`, "id", w.eventOf(id)), "\n")
+		if !strings.HasSuffix(header, c.header) {
+			t.Errorf("%s: %s", c.passed, header)
+		}
 	}
 }
 
@@ -510,9 +530,32 @@ func TestTheReportSavesTheClassOfTheResearch(t *testing.T) {
 			t.Fatalf("no %q in %s", part, text)
 		}
 	}
+	if strings.Contains(result.Text, "cut_fields") {
+		t.Fatal(result.Text)
+	}
 	bad := w.call("A", "", "publish_research", strings.Replace(research, `"class_reason": "The flow is USD 90M a year.", `, "", 1))
 	bad.Trigger = contracts.Research
 	result, err = w.dispatch(bad)
 	must(t, err)
 	same(t, result.Status, rows.ToolRefused)
+}
+
+func TestAReportTextStoppedByItsLimitLosesOnlyItsUnfinishedEnd(t *testing.T) {
+	w := newWorld(t)
+	w.record("A", w.item(1, "S01"), `"class": "MAJOR"`)
+	w.sent()
+	const tail = "\n[13] Source.\nMarket calculations: Tank's stored mkt.kl"
+	more, err := json.Marshal(strings.Repeat("x", 6000-len(tail)) + tail)
+	must(t, err)
+	call := w.call("A", "", "publish_research", strings.Replace(research, `"verdict"`, `"more": `+string(more)+`, "verdict"`, 1))
+	call.Trigger = contracts.Research
+	result, err := w.dispatch(call)
+	must(t, err)
+	if result.Status != rows.ToolOK || !strings.Contains(result.Text, `"cut_fields":["more"]`) {
+		t.Fatal(result.Text)
+	}
+	text := w.list(`SELECT string_agg(content->>'text', '' ORDER BY id) FROM tank.telegram_messages WHERE kind <> 'CARD'`)
+	if !strings.HasSuffix(text, "[13] Source.") {
+		t.Fatal(text[len(text)-80:])
+	}
 }

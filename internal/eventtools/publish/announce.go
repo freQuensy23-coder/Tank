@@ -81,7 +81,7 @@ func (c *Cards) card(
 	event, now := snapshot.Event, c.Clock.Now()
 	short := shortCard{
 		kind: found.kind, event: event, news: news, carried: unsent(past.waiting),
-		minutes: c.Gen.ThresholdInt("research_turn_limit_min", defaultMinutes),
+		minutes: c.Gen.ThresholdInt("research_turn_limit_min", defaultMinutes), now: now,
 	}
 	if news.Link == rows.LinkDenial {
 		short.carried = nil

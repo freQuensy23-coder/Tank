@@ -85,12 +85,21 @@ func shownTime(at time.Time, precision rows.Precision) string {
 	return at.Format("2 Jan 15:04") + " UTC"
 }
 
+func age(passed time.Duration) string {
+	days := max(1, int(passed/(24*time.Hour)))
+	if days == 1 {
+		return "1 day old"
+	}
+	return strconv.Itoa(days) + " days old"
+}
+
 type shortCard struct {
 	kind    rows.CardKind
 	event   rows.Event
 	news    contracts.CardNews
 	carried []string
 	minutes int
+	now     time.Time
 }
 
 func (c shortCard) missing() string {
@@ -125,6 +134,9 @@ func (l labels) compose(c shortCard) (text string, link *rows.CardLink) {
 		header = append(header, tokens)
 	}
 	header = append(header, sourceType(c.news.Source.Class))
+	if c.news.OldSince != nil {
+		header = append(header, age(c.now.Sub(*c.news.OldSince)))
+	}
 	lines := append([]string{strings.Join(header, separator)}, c.carried...)
 	lines = append(lines, c.news.What, "Why it matters: "+c.news.Why)
 	if missing := c.missing(); missing != "" {

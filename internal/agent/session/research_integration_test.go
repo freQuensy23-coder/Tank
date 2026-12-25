@@ -8,13 +8,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const researchTurns = `SELECT dedup_key || ' ' || coalesce(content->'payload'->>'turn_minutes', '-') || ' ' ||
+const researchTurns = `SELECT ` + keyBySeq + ` || ' ' || coalesce(content->'payload'->>'turn_minutes', '-') || ' ' ||
   coalesce(content->'payload'->>'interruptions', '0') || CASE WHEN content->'payload'->>'final' = 'true' THEN ' final' ELSE '' END ||
   CASE WHEN content->'payload'->>'undisturbed' = 'true' THEN ' undisturbed' ELSE '' END
 FROM tank.agent_messages WHERE dedup_key LIKE 'research:%' ORDER BY id`
@@ -27,7 +29,8 @@ func (w *world) heldTurn(s *Service, id, key string) {
 			return false
 		}
 		last := turns[len(turns)-1]
-		return last.Session.SessionID == id && *last.Input.DedupKey == key && w.session(id).TurnStartedAt != nil
+		return last.Session.SessionID == id && w.session(id).TurnStartedAt != nil &&
+			w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE id = @id`, pgx.NamedArgs{"id": last.Input.ID}) == key
 	})
 }
 

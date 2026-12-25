@@ -115,7 +115,11 @@ func (s *Service) keepResearch(
 func (s *Service) addResearch(
 	ctx context.Context, tx store.Tx, session rows.Session, after input, next rows.ResearchPayload,
 ) error {
-	_, err := s.add(ctx, tx, session, contracts.KeyResearchResumed(next.EventID, *after.row.Seq), contracts.ResearchPriority, next)
+	key := contracts.KeyResearchResumed(next.EventID, after.row.ID)
+	added, err := s.add(ctx, tx, session, key, contracts.ResearchPriority, next)
+	if err == nil && !added {
+		s.Log.Warn("The continuation of a research was not added", "session_id", session.SessionID, "key", key)
+	}
 	return err
 }
 

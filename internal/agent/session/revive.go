@@ -86,15 +86,20 @@ func (s *Service) revive(ctx context.Context, tx store.Tx, eventID string, now t
 		if err := json.Unmarshal(readInput(last).raw, &done); err != nil {
 			return err
 		}
-		next, key = *s.research.next(done, 0, true, true), contracts.KeyResearchResumed(eventID, *last.Seq)
+		next, key = *s.research.next(done, 0, true, true), contracts.KeyResearchResumed(eventID, last.ID)
 	}
 	target, err := s.openFor(ctx, tx, eventID)
 	if err != nil {
 		return err
 	}
 	added, err := s.add(ctx, tx, target, key, contracts.ResearchPriority, next)
-	if added {
-		s.Log.Warn("The research that a first card promised was lost and is asked for again", "event_id", eventID)
+	if err != nil {
+		return err
 	}
-	return err
+	if !added {
+		s.Log.Warn("A lost research was not asked for again", "event_id", eventID, "session_id", target.SessionID, "key", key)
+		return nil
+	}
+	s.Log.Warn("The research that a first card promised was lost and is asked for again", "event_id", eventID)
+	return nil
 }
