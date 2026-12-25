@@ -1,0 +1,234 @@
+{
+ "statements": [
+  {
+   "words": "Euler reports live fee-funded token buybacks at a 20% protocol fee share and permanent removal of its inflation-minting option.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official forum reported both changes before the first card. Permanence was an issuer claim."
+  },
+  {
+   "words": "Euler's DAO forum reports a 20% default protocol share on Ethereum and Monad, resumed weekly fee auctions, and removal of the inflation-mint role.",
+   "status": "backed",
+   "pieces": [
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The execution report specifies a change from zero to 2,000 basis points and weekly Dutch auctions."
+  },
+  {
+   "words": "CEO Jonathan Han confirms this on Euler's blog.",
+   "status": "backed",
+   "pieces": [
+    39,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Han confirms activation, the 20% share and permanent renunciation of the 2.718% mint role. His announcement does not specify auction frequency."
+  },
+  {
+   "words": "The Ethereum explorer reports successful fee-share, activation and role-revocation calls.",
+   "status": "backed",
+   "pieces": [
+    12,
+    47
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The transaction summary lists all three calls and reports success."
+  },
+  {
+   "words": "The Ethereum explorer reports an active controller with an initial price of 25,000 Euler tokens.",
+   "status": "backed",
+   "pieces": [
+    12,
+    47
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer explicitly gives active=true and initPrice=25000 EUL."
+  },
+  {
+   "words": "The 20% share applies to vault interest fees, not necessarily gross borrower interest.",
+   "status": "backed",
+   "pieces": [
+    4,
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The forum specifies the vault interest fee as the base. The fact sheet explains the two successive fee calculations."
+  },
+  {
+   "words": "Auction participants pay Euler tokens to acquire protocol fee inventory. The forum says token receipts now go to the DAO Treasury.",
+   "status": "backed",
+   "pieces": [
+    4,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fact sheet describes payment in EUL for fee inventory. The execution report identifies the new treasury destination."
+  },
+  {
+   "words": "Under a 20% protocol share, 80% of that fee pool remains for the other receiver, absent overrides.",
+   "status": "backed",
+   "pieces": [
+    4,
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The fee is split between the protocol and curator receiver. The remainder is 100% minus 20%."
+  },
+  {
+   "words": "Euler reports $310M borrowed on Monad plus $170M on Ethereum = $480M. Its $28M annual gross interest implies 5.83% annual borrower interest.",
+   "status": "backed",
+   "pieces": [
+    4,
+    39
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The reported balances sum to $480M. Dividing $28M by $480M gives 5.8333%."
+  },
+  {
+   "words": "At 18:50 UTC Dec 25, indicative market cap ≈$22.83M = 24.03M circulating tokens × 0.950176 USDT. Claimed $5.6M/year divided by that cap equals 24.53%.",
+   "status": "backed",
+   "pieces": [
+    39,
+    59,
+    67,
+    69
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Assuming USDT parity, the calculation gives $22,832,729.28 and 24.5262%."
+  },
+  {
+   "words": "The forum's $5.6M annual estimate applies 20% directly to $28M gross borrower interest, omitting the vault-level interest-fee fraction.",
+   "status": "backed",
+   "pieces": [
+    4,
+    6,
+    39
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "$28M multiplied by 20% equals $5.6M. The documented fee structure requires an additional vault-fee factor under the default split."
+  },
+  {
+   "words": "At illustrative vault fees of 10% and 15%, funding is $0.56M and $0.84M per year, or 2.45% and 3.68% of market cap.",
+   "status": "backed",
+   "pieces": [
+    4,
+    6,
+    39,
+    59,
+    67
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Multiplying $28M by each illustrative fee and then by 20% reproduces both amounts and ratios."
+  },
+  {
+   "words": "The November 10 supply of 27,182,818.28 tokens multiplied by 2.718% gives approximately 738,829 tokens for one optional annual mint.",
+   "status": "backed",
+   "pieces": [
+    6,
+    59
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The product is 738,829.0008504 EUL. The dated fact sheet describes discretionary minting."
+  },
+  {
+   "words": "The May fee-zero proposal establishes a reversal of prior policy. December 22 reporting still described fees as paused.",
+   "status": "backed",
+   "pieces": [
+    40,
+    42
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The May page documents the reduction from 50% to zero and auction suspension. December 22 coverage reports fee capture at zero."
+  },
+  {
+   "words": "The forum says execution occurred at 02:30 UTC. The explorer page carries an 18:39 UTC heading.",
+   "status": "backed",
+   "pieces": [
+    4,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both displayed times match the report. The explorer heading does not establish the raw block timestamp."
+  },
+  {
+   "words": "The move began before the forum's 18:40:22 UTC publication on Dec 25. Binance rose 2.45% in 18:30–18:40.",
+   "status": "backed",
+   "pieces": [
+    1,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The price rose from 0.92251467 to 0.94514667 before publication, a return of 2.4533%."
+  },
+  {
+   "words": "In the first complete post-publication minutes, 18:41–18:50, price stayed at 0.950176 USDT despite net aggressive buying on Binance, Coinbase and Kraken.",
+   "status": "not_found",
+   "pieces": [
+    48,
+    67,
+    69
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Positive net buying and identical opening and closing prices are supported. Individual minute prices are shown only through 18:45. The nine-minute aggregate lacks highs, lows and intermediate prices, so continuous flatness is unproven."
+  },
+  {
+   "words": "Three-venue spot buys, sells and net flow were 58,786.53, 18,564.17 and +40,222.37 EUL before publication and 33,754.17, 11,656.26 and +22,097.91 EUL afterward.",
+   "status": "backed",
+   "pieces": [
+    48,
+    59,
+    69
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Summing the full-precision venue quantities reproduces both rows. All three venues report ten complete bars before publication and nine afterward. The latter query's time filter is truncated."
+  },
+  {
+   "words": "Binance and Bybit synchronized perpetual open interest rose from 3,112,868 to 3,143,739 EUL between 17:50 and 18:49:54 UTC, up 0.99% in tokens and 6.02% in dollars, mostly reflecting price. Funding was 0.01% per eight hours on both venues, within normal ranges.",
+   "status": "backed",
+   "pieces": [
+    67,
+    68
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Native open interest rose 0.9917% and dollar open interest rose 6.0161%. The decomposition attributes most of the dollar increase to price. Both eight-hour rates were 0.0001 and marked WITHIN."
+  },
+  {
+   "words": "DefiLlama's fees, protocol-revenue and holder-revenue endpoints each returned $125,000 over 24 hours and $3.75M over 30 days, with empty historical charts. Annualizing the daily amount gives $45.625M.",
+   "status": "backed",
+   "pieces": [
+    31,
+    36,
+    37
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three responses contain identical totals and empty chart arrays. $125,000 multiplied by 365 equals $45,625,000."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

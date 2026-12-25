@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "$336M/year incremental burn ÷ $252B capitalization = 0.1333% of capitalization annually, about 13.33 basis points—not a cash yield."
+   "words": "$336M/year incremental burn ÷ $252B capitalization = 0.1333% of capitalization annually; 14.95% of issuance. Combined burn is about 196,200 ETH/year"
   },
   {
    "id": "F2",
@@ -13,7 +13,7 @@
   {
    "id": "F3",
    "status": "told",
-   "words": "The Foundation explicitly conditions its model on L2s not moving data availability away from Ethereum. Higher unit fees can be offset by fewer paid units."
+   "words": "Important approved fee-economics change, but not a deflationary structural shock. Higher unit fees can be offset by fewer paid units."
   }
  ],
  "errors": [],
@@ -32,13 +32,13 @@
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "WAIT remains appropriate under the stored decision because the market move is unresolved, not because the stale hourly-price trigger proved a post-news reversal. ↓ Majority-volume spot SELL for two hourly windows."
+   "words": "WAIT remains appropriate under the stored decision because the market move is unresolved; Majority-volume spot SELL for two hourly windows."
   },
   "unknown_is_marked": {
    "answer": "no",
    "words": "NOT VERIFIED: none recorded"
   }
  },
- "worst_problem": "The first card says nothing is unverified despite acknowledging gaps in prior expectations, unlock data and market interpretation.",
+ "worst_problem": "The first card says nothing is unverified even though it explicitly acknowledges unresolved market behavior and unavailable unlock data.",
  "judge_model": "gpt-6.3-astra"
 }

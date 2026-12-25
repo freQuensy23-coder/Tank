@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The SEC's stated theory challenges the synthetic-yield model behind USDe. It alleges issuer-managed futures-yield products remain within scope despite mint-portal geoblocking"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Ondo's named OUSG distinction is product-level protection from this action, not a new cash-flow right for ONDO holders."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Ethena (ENA), Ondo (ONDO), USDSy +1 · official source\nThe SEC says it obtained an asset freeze against SynthDollar's $1.1 billion synthetic yield token"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$1.1B/$5B≈22%. From its roughly $5B spot figure, $7.5B/$5B−1=50% growth"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Sector risk appeared in Dec 20 reporting [2]. Binance candle-end prices from 18:03 to 18:19 UTC on Dec 25 show Ethena $0.16724409→$0.146475 (−12.42%)"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would reduce leveraged Ethena exposure rather than buy the dip on a “competitor removed” thesis. An order narrowly inapplicable to Ethena, with stable operations, would weaken the bearish interpretation."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "The complaint and order were not obtained: verified evidence is the SEC announcement, not a final industry-wide judicial ruling."
+  }
+ },
+ "worst_problem": "The initial alert omitted the substantial ENA sell-off that had already occurred, leaving readers without important trading context until the detailed report arrived.",
+ "judge_model": "gpt-6.3-astra"
+}

@@ -4,13 +4,13 @@
    "words": "PayPal announced a definitive agreement on December 25, 2026 at 12:56 UTC to acquire 100% of Degensoft equity for $850 million in cash.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     6,
     12
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The PayPal FAQ specifies the announcement time, ownership percentage and cash consideration."
+   "note": "The dated PayPal FAQ specifies the percentage, price and payment method."
   },
   {
    "words": "Closing is expected in Q2 2027, subject to regulatory approvals.",
@@ -21,13 +21,13 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The quarter is expressly an expectation."
+   "note": "PayPal explicitly describes the quarter as an expectation."
   },
   {
-   "words": "Degensoft operates the 1inch dApp, Swap API and commercial routing infrastructure.",
+   "words": "Degensoft operates the 1inch dApp and commercial routing business, including the Swap API.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     6,
     8
    ],
@@ -36,44 +36,30 @@
    "note": ""
   },
   {
-   "words": "Neither 1INCH holders nor the DAO receive acquisition consideration, representing 0% of the $850 million purchase price. Neither party is purchasing, converting or redeeming 1INCH.",
+   "words": "Neither 1INCH holders nor the DAO receive acquisition consideration, representing 0% of the $850 million purchase price.",
    "status": "backed",
    "pieces": [
+    4,
     5,
     6,
-    7,
-    12
+    7
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "$0 divided by $850 million equals 0%."
+   "note": "The disclosed consideration is zero for both groups. $0 divided by $850 million equals 0%."
   },
   {
-   "words": "The DAO Security Council independently confirmed at 12:58 UTC that the DAO was not a transaction party and receives $0.",
+   "words": "The DAO's December 25, 12:58 UTC statement independently confirms it was not a transaction party and receives $0.",
    "status": "backed",
    "pieces": [
-    7,
-    20
+    7
    ],
    "presented_as_fact": false,
    "matters": true,
    "note": "The statement comes from DAO delegates and the Security Council."
   },
   {
-   "words": "All commercial swap surplus and infrastructure fees belong exclusively to Degensoft equity, with no token-holder revenue entitlement.",
-   "status": "backed",
-   "pieces": [
-    6,
-    7,
-    8,
-    9
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": ""
-  },
-  {
-   "words": "PayPal explicitly excludes 1INCH utility, staking requirements and fee sharing from its announced post-closing PayPal Crypto and Venmo routing integration.",
+   "words": "PayPal explicitly excludes 1INCH utility, staking requirements and fee sharing from the PayPal Crypto and Venmo routing integration.",
    "status": "backed",
    "pieces": [
     6,
@@ -84,7 +70,20 @@
    "note": ""
   },
   {
-   "words": "1IP-88 passed September 27, 2025, transferring the dApp, Swap API and commercial infrastructure to Degensoft without current fee-sharing plans. The governance page was dated October 31, 2025.",
+   "words": "Commercial swap surplus and infrastructure fees belong exclusively to Degensoft equity, with no token-holder revenue claim.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "1IP-88 passed September 27, 2025, transferring the dApp, Swap API and commercial infrastructure to Degensoft. The governance page was dated October 31, 2025, predating the acquisition.",
    "status": "backed",
    "pieces": [
     8,
@@ -92,79 +91,34 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The commercial separation predates the acquisition announcement."
+   "note": "The historical governance page gives both dates and describes the absence of current fee-sharing plans."
   },
   {
-   "words": "The DAO retains approximately $4.54 million in treasury assets and an Aqua fee collector generating approximately $8,400 monthly in USDC, equivalent to $100,800 annualized, with $0 holder revenue.",
+   "words": "The DAO retains approximately $4.54 million in treasury assets and an Aqua fee collector generating about $8,400 monthly in USDC, equivalent to $100,800 annually, with $0 holder revenue.",
    "status": "backed",
    "pieces": [
     6,
     7,
     8,
     9,
-    26
+    25
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "8,400 × 12 = 100,800. The sources distinguish DAO revenue from holder revenue."
+   "note": "$8,400 multiplied by 12 equals $100,800. The sources distinguish DAO revenue from holder revenue."
   },
   {
-   "words": "CoinDesk's December 25, 12:58 UTC report compared the $850 million purchase price with a reported $107 million token market cap, a ratio of 7.94×.",
+   "words": "CoinDesk's December 25, 12:58 report compares the $850 million acquisition price with a reported $107 million token market cap, a ratio of 7.94×.",
    "status": "backed",
    "pieces": [
-    24
+    23
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "850 ÷ 107 = 7.9439. CoinDesk supplies the denominator."
+   "note": "850 divided by 107 equals 7.9439. The article supports the reported comparison without independently establishing a current market cap."
   },
   {
-   "words": "The Binance reference price rose 27.87% from 09:02 to 13:02 UTC, including 1.83% from 12:56 to 13:02 and an implied 25.57% before publication.",
-   "status": "backed",
-   "pieces": [
-    21,
-    22,
-    26
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "1.2786985688 ÷ 1.0183253217 − 1 = 25.5688%."
-  },
-  {
-   "words": "The four-hour BTC-adjusted price move was +29.30%, against a normal range of −4.67% to +4.56%. The event-window BTC-adjusted move was +1.84%.",
-   "status": "backed",
-   "pieces": [
-    13,
-    21,
-    22
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The decimal returns and historical bounds round to the reported percentages."
-  },
-  {
-   "words": "Five-venue net aggressive spot flow was approximately −3,787,560 1INCH over four hours, −272,358 after publication and −3,515,202 before publication.",
-   "status": "backed",
-   "pieces": [
-    13,
-    15,
-    22,
-    26
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "−3,787,560.3431 − (−272,358.0197) = −3,515,202.3234."
-  },
-  {
-   "words": "All five spot venues were net sellers over four hours, accounting for 41.9% of volume on Binance, 22.1% on Coinbase, 16.0% on OKX, 12.0% on Bybit and 8.0% on Kraken.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Pieces 13 and 22 establish broad aggregate selling but provide no four-hour venue breakdown. Piece 11 contains trailing 24-hour volumes."
-  },
-  {
-   "words": "Synchronized native open interest increased 34.74% across three venues over four hours.",
+   "words": "Four-hour synchronized native open interest rose 34.74% across three covered venues.",
    "status": "backed",
    "pieces": [
     13
@@ -174,51 +128,103 @@
    "note": ""
   },
   {
-   "words": "Binance, OKX and Bybit each recorded a four-hour native open-interest increase of 34.74%, with position changes accounting for 48.1% of each venue's dollar open-interest change.",
-   "status": "not_found",
-   "pieces": [],
+   "words": "Binance, OKX and Bybit each recorded a four-hour native open-interest increase of 34.74%, with positions accounting for 48.1% of the dollar-value change at each venue.",
+   "status": "cut",
+   "pieces": [
+    26
+   ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Piece 13 gives only the synchronized four-hour increase. Piece 21 provides individual venue decompositions for the shorter event window."
+   "note": "Piece 13 establishes the aggregate increase. The visible portion of the card calculation ends before the four-hour derivatives breakdown."
   },
   {
-   "words": "From 12:56 to 13:01:53 UTC, synchronized native open interest rose 1.76% and dollar open interest rose 3.15%, partly from price appreciation.",
+   "words": "The four-hour BTC-adjusted price increase was 29.30%, against a normal range of −4.67% to +4.56%.",
    "status": "backed",
    "pieces": [
+    13,
     21
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The synchronized returns are 1.7614% and 3.1543%, with a positive markup component."
+   "note": "Piece 13 already contained these figures before the card was sent."
   },
   {
-   "words": "Each of the three perpetual venues had estimated eight-hour funding of 0.14% at 13:01:53 UTC, compared with 0.01% last settled at 08:00 UTC.",
+   "words": "All five spot venues were net sellers over four hours, with volume shares of Binance 41.9%, Coinbase 22.1%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
    "status": "backed",
    "pieces": [
+    26
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five four-hour CVD values are negative and the displayed volume shares round to the stated percentages."
+  },
+  {
+   "words": "BTC fell 2.82% over 24 hours, against a normal range of −5.81% to +6.28%.",
+   "status": "cut",
+   "pieces": [
+    26
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The card calculation is truncated before its market-context data. The visible extracts do not provide these BTC figures."
+  },
+  {
+   "words": "The Binance reference price rose 27.87% from 09:02 to 13:02 UTC, including a 1.83% raw increase after 12:56 and a 1.84% BTC-adjusted event return.",
+   "status": "backed",
+   "pieces": [
+    20,
     21
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "All three venue records distinguish the current estimate from settled funding."
+   "note": "The stored returns are 27.8699%, 1.8325% and 1.8431%, respectively."
   },
   {
-   "words": "At 13:01:54 UTC, the five spot venues had $3 million combined depth within 1% of mid, split equally between bids and asks.",
+   "words": "The pre-announcement Binance price increase from 09:02 to 12:56 UTC was 25.57%.",
+   "status": "backed",
+   "pieces": [
+    6,
+    21,
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Dividing 1.2786985688 by 1.0183253217 and subtracting one gives 25.5688%."
+  },
+  {
+   "words": "Five-venue net aggressive spot flow was approximately −3,787,560 1INCH over four hours, −272,358 after publication and −3,515,202 before publication.",
+   "status": "backed",
+   "pieces": [
+    13,
+    15,
+    21,
+    25,
+    26
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "−3,787,560.3431 minus (−272,358.0197) equals −3,515,202.3234. The same five venues cover both windows."
+  },
+  {
+   "words": "From 12:56 to 13:01:53 UTC, synchronized native open interest rose 1.76% and dollar open interest rose 3.15% across Binance, OKX and Bybit. Each venue's estimated eight-hour funding was 0.14%, versus 0.01% settled at 08:00 UTC.",
+   "status": "backed",
+   "pieces": [
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized returns and all three venue-level funding records match. The dollar decomposition includes a positive price-markup component."
+  },
+  {
+   "words": "At 13:01:54 UTC, the five spot venues had $3 million combined depth within 1% of mid, split equally between $1.5 million of bids and $1.5 million of asks.",
    "status": "backed",
    "pieces": [
     15,
-    21
+    20
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The two sides sum to $1.5 million + $1.5 million = $3 million. Piece 15 supplies the snapshot timestamps."
-  },
-  {
-   "words": "BTC fell 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The displayed market outputs provide BTC-adjusted 1INCH returns but no corresponding standalone BTC return or historical range."
+   "note": "Piece 15 supplies the five snapshot timestamps. Piece 20 supplies the coverage, measurement band and aggregate amounts."
   }
  ],
  "judge_model": "gpt-6.3-astra"

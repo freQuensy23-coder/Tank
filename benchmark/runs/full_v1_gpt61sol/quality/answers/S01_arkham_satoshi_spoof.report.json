@@ -13,7 +13,7 @@
   {
    "id": "F3",
    "status": "told",
-   "words": "It describes today's transfer as a cold-wallet sweep. / a BitGo cold wallet / no Satoshi coins moved in this incident."
+   "words": "a BitGo cold wallet as “Satoshi Nakamoto.” Its December 25 security statement explicitly says no Satoshi coins moved in this incident."
   }
  ],
  "errors": [],
@@ -24,7 +24,7 @@
   },
   "calculations_right": {
    "answer": "yes",
-   "words": "12,400 BTC ÷ 1,396,429.96 BTC × 100 = 0.888% of covered spot volume. / (72,864.38 ÷ 76,400 − 1) × 100 = −4.63%"
+   "words": "12,400 BTC ÷ 1,396,429.96 BTC × 100 = 0.888% of covered spot volume."
   },
   "priced_in": {
    "answer": "no",
@@ -36,9 +36,9 @@
   },
   "unknown_is_marked": {
    "answer": "yes",
-   "words": "These are explorer descriptions; BitGo has not confirmed the beneficial owner or purpose in the checked material."
+   "words": "Much of the measured fall precedes the page's displayed timestamp, but the actual first alert or label-edit time is not pinned down."
   }
  },
- "worst_problem": "The final alert confirms the spoof but omits Bitcoin’s rapid recovery and gives readers no actionable trading guidance.",
+ "worst_problem": "The reader gets no actionable trading guidance even after Arkham retracts the false label, and the final alert omits Bitcoin's rapid recovery.",
  "judge_model": "gpt-6.3-astra"
 }

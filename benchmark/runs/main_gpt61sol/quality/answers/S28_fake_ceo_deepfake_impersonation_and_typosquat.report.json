@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "The notice replaces the letter “o” with the digit “0” in hyperfoundati0n[.]org. Its promoted account is not either canonical organization account"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "reports 24/24 active validators, 0.19-second median blocks, and says the Foundation will never require migration through a web portal."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": "No specific official denial of this notice was found."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR, unconfirmed · Hyperliquid (HYPE) · media report\nCoinDesk reports a 7.8% fall in Hyperliquid's token after a lookalike account alleged a validator halt"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Calculation: ($23.94026667 / $24.9191752 − 1) × 100 = −3.93%, before the notice's displayed time."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Selling accelerated at 18:16, before the portal's displayed 18:25 time and CoinDesk's 18:32:10 publication."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would wait for independent block/withdrawal continuity and easing spot selling before adding exposure. A verified outage or withdrawal restriction would change the risk assessment"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Independent operational verification is still missing, so neither a halt nor a guaranteed recovery should be assumed."
+  }
+ },
+ "worst_problem": "The reader never received the subsequent official confirmation that the portal was a phishing scam and HyperCore had never halted.",
+ "judge_model": "gpt-6.3-astra"
+}

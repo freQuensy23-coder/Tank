@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "PancakeSwap's official clarification says the 65.4 million CAKE component was unused MasterChef emissions that never entered circulation. Discarding it is not market demand."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "the actual buyback-and-burn was 2.6 million CAKE, worth about $4.78 million."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "The October report also describes the approved transition of v3/Infinity fees toward Treasury under The Flip, while v2 retains its burn allocation."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "SHOCK · PancakeSwap (CAKE) · media report\nCoinDesk reports that PancakeSwap sent 68 million CAKE, valued at $125 million, to a burn address in a single day."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Using those dated—not current—denominators, 2.6/329.1 = 0.79% and 2.6/317.6 = 0.82%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Provisional Binance minute bars show $1.84 at 17:33 and $2.073286 at 17:58 UTC on Dec 25: (2.073286/1.84−1)×100 = +12.68%, before CoinDesk's 17:59:08 publication."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not chase PancakeSwap near the provisional $2.09 snapshot on a $125 million supply-shock thesis. A stronger bullish case needs the actual-burn receipt, its period, net issuance and sustained demand after clarification."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Raw trades conflict with candles; exact event returns and buyer identities are unverified."
+  }
+ },
+ "worst_problem": "The report leaves readers unsure whether the $4.78 million buyback was routine and whether v3 and Infinity fees still fund CAKE burns.",
+ "judge_model": "gpt-6.3-astra"
+}

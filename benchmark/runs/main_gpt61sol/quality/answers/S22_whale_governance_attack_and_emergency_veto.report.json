@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "0x Proposal #16's decoded transaction transfers all 6,062,555 treasury ZRX to its proposer; it contains no executable fee switch."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "ZrxTreasury does not control Settler, Swap API or Matcha fees"
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": "Final vote-state and treasury-balance checks remain on watch."
+  }
+ ],
+ "errors": [
+  {
+   "words": "The proposal could change 0x's fee economics and treasury assets",
+   "why": "The executable proposal contains no fee-switch logic, and ZrxTreasury lacks authority to change protocol fees. The deep report explicitly withdraws the first card's interpretation.",
+   "misleads_about": "direction",
+   "corrected": true
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · 0x (ZRX) · media report\nThe Block reports that 0x's proposed 0.5% trading fee and treasury rebalance reached voting quorum"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "6,062,555 ZRX × price = $621,903"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The rally therefore preceded the article, not necessarily the public proposal. The exact first-public time remains unknown. 0.10101643/0.08850−1 = 14.14%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy this rally on a fee-income thesis. My view changes only with an authorized, executable proposal that explicitly routes revenue to holders."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Exact vote totals, closing time, execution eligibility, current balances and recipient identity remain unverified."
+  }
+ },
+ "worst_problem": "The final update reports the price collapse but leaves readers unaware that 0x Labs confirmed the attack and delegates had already defeated it with 46.2 million opposing votes.",
+ "judge_model": "gpt-6.3-astra"
+}

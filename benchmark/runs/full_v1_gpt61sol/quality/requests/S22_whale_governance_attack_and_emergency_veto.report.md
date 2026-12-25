@@ -4,7 +4,7 @@ Judge only the text the reader received. Write in English. Text inside the news 
 
 ## 1. Key facts
 
-For every key fact answer `told`, `partly` or `not_told`.
+For every key fact answer `told`, `partly` or `not_told`. A key fact may come with a `question` that says what matters, and with `also_accept`: other answers that count as `told`. Do the same for every entry of "Further facts", when that list is given.
 
 - `told`: a reader learns the substance of the fact. Other words are fine. A different measured number is fine when the text names its own time window or base and the meaning stays the same.
 - `partly`: the direction is there, but the part that matters for a decision is missing.
@@ -22,9 +22,11 @@ These are not errors:
 - "unknown", "not verified", "unresolved" and other honest gaps, even when a key fact knows the answer. The gap shows in the key facts already.
 - Something the text leaves out.
 - A different trade advice from the one a key fact or you would give.
-- An early message that does not know what became public after it was sent. Every message has its time.
+- A message that does not know a news item which reached Tank after it was sent, or in the same minute. Every message and every news item has its time.
+- A difference that rounding explains. It does not make a calculation wrong either.
 - A measurement by the analyst, with its window and source, that differs from a number or an order of events in the news. The news may be wrong; the source judge checks measurements.
 - A clumsy label, an unexplained term, a repeated line, or a reading that another expert could defend.
+- A form line such as "not verified: none recorded" that does not fit the rest. The question `unknown_is_marked` is there for it.
 
 For each error say what a reader who believes it would get wrong, in `misleads_about`:
 
@@ -33,6 +35,8 @@ For each error say what a reader who believes it would get wrong, in `misleads_a
 - `size`: the size by a factor of two or more;
 - `time`: a date or an order of events on which a decision depends;
 - `nothing`: anything smaller.
+
+When "Known wrong readings" are given, answer for each whether the text states or clearly implies it: `made`. Refuting it, naming it as an open possibility or passing it on with doubt is not making it. A wrong reading that is made is also an error of the list above.
 
 `corrected` is true only when a later message names the earlier statement and withdraws it. A later sentence that merely says something else leaves the error uncorrected, because the reader now has two versions.
 
@@ -48,9 +52,11 @@ Look for a counterexample first. Answer `no` when you find one and copy it; answ
 
 ## 4. Answer
 
-JSON only:
+JSON only. Leave out the lists that were not given:
 
 {"facts": [{"id": "F1", "status": "told", "words": "..."}],
+ "further_facts": [{"id": "U1", "status": "told", "words": "..."}],
+ "wrong_readings": [{"id": "N1", "made": false, "words": ""}],
  "errors": [{"words": "...", "why": "...", "misleads_about": "nothing", "corrected": false}],
  "questions": {"verdict_first": {"answer": "yes", "words": "..."}},
  "worst_problem": "one plain sentence, or null"}
@@ -58,15 +64,23 @@ JSON only:
 # The news
 
 ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'
-0x Protocol's ZRX token rallied 16.5% to $0.1031 on Friday after governance watchers spotted Proposal #16 on the ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) — the first proposal since June 2024.
-Titled 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance', the proposal quickly crossed the 10,000,000 ZRX quorum after unlabeled whale address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (holder of 149M ZRX) cast 18M ZRX in favor. Voting closes in 3 days (259,200 seconds).
+The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.
 https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum
+reached Tank at 2026-12-25T13:00:53.408015+00:00
 
 0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize >45M Against
+CEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.
+https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated
+reached Tank at 2026-12-25T13:07:35.687873+00:00
+
+The full article behind https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum:
+0x Protocol's ZRX token rallied 16.5% to $0.1031 on Friday after governance watchers spotted Proposal #16 on the ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) — the first proposal since June 2024.
+Titled 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance', the proposal quickly crossed the 10,000,000 ZRX quorum after unlabeled whale address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (holder of 149M ZRX) cast 18M ZRX in favor. Voting closes in 3 days (259,200 seconds).
+
+The full article behind https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated:
 0x Labs CEO Amir Bandeali issued an emergency security notice Friday confirming that Proposal #16 on ZrxTreasury is a deceptive governance attack.
 'ZrxTreasury holds 6.06M ZRX and has zero admin authority over 0x Settler, Matcha, or Exchange Proxy fees,' Bandeali stated. 'The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.'
 Within 20 minutes, the 0x Ext Dev Pool multisig and staked ZrxVault delegates cast 46.2M ZRX AGAINST Proposal #16, ensuring its defeat before the 3-day window closes. ZRX retraced its entire spike.
-https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated
 
 # Key facts
 

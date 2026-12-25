@@ -1,34 +1,71 @@
 {
  "statements": [
   {
-   "words": "Uniswap's December 25 blog reports Proposal #98 executed, activating protocol fees across all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain.",
+   "words": "Uniswap reports that Proposal #98 executed on December 25, 2026, activating protocol fees across all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain.",
    "status": "backed",
    "pieces": [
+    1,
     3,
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official announcement explicitly names all five networks and 100% of v4 pools."
+  },
+  {
+   "words": "The announcement was published at 03:12:11Z and collected at 03:14Z.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recorded collection timestamp is 03:14:12.979759Z."
+  },
+  {
+   "words": "One-sixth of LP fees and all v4 hook protocol fees go to Firepit, where claiming assets requires permanently burning UNI.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement specifies both fee shares and the permanent burn requirement."
+  },
+  {
+   "words": "Governance burned 25 million UNI worth approximately $176 million from unallocated treasury reserves, without demonstrating market purchases.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    5,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement identifies treasury reserves as the source. Etherscan subsequently corroborates the transfer to the dead address."
+  },
+  {
+   "words": "Uniswap projects $42 million in additional annual burns above a $96 million baseline, bringing the projected total to $138 million annually.",
+   "status": "backed",
+   "pieces": [
+    1,
     5,
     9
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The announcement explicitly names all five networks and 100% of v4 pools."
+   "note": "The issuer explicitly distinguishes incremental and existing burns. 42 + 96 = 138."
   },
   {
-   "words": "The announcement was published on December 25, 2026 at 03:12:11Z and collected at 03:14Z.",
-   "status": "backed",
-   "pieces": [
-    3,
-    25
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The recorded publication and collection timestamps match."
-  },
-  {
-   "words": "Uniswap's official X post corroborates execution but names four networks, omitting Optimism.",
+   "words": "Uniswap's official X post confirms execution and the treasury burn but names only four networks, omitting Optimism.",
    "status": "backed",
    "pieces": [
     4,
-    8,
+    23,
     24
    ],
    "presented_as_fact": false,
@@ -36,173 +73,135 @@
    "note": "The fetched post lists Ethereum, Base, Arbitrum and Unichain."
   },
   {
-   "words": "Etherscan reports Success at block 26,912,400, a 25,000,000 UNI transfer to the dead address and enableGlobalProtocolFees(true).",
+   "words": "Etherscan reports a successful transaction at block 26,912,400 transferring 25 million UNI to the dead address and calling enableGlobalProtocolFees(true).",
    "status": "backed",
    "pieces": [
-    15
+    14
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fetched transaction page contains all three details."
+   "note": "The fetched transaction page confirms the exact function call and transfer before the research report was sent."
   },
   {
-   "words": "The Governance Timelock burned 25 million UNI from unallocated treasury reserves, worth approximately $176M, in the same transaction.",
+   "words": "At the announced $4.28 billion market cap, incremental annual burns represent 0.98%, total projected annual burns 3.22%, and the one-off treasury burn 4.11%.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     5,
-    9,
-    15
+    21
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Uniswap identifies the reserve source. Etherscan reports a transfer valued at $176.25M."
+   "note": "Dividing 42, 138 and 176 by 4,280 and multiplying by 100 gives 0.9813%, 3.2243% and 4.1121%, respectively."
   },
   {
-   "words": "One-sixth of LP fees plus all v4 hook protocol fees goes to Firepit, where claiming assets requires permanently burning UNI.",
+   "words": "The incremental burn projection represents a 43.75% increase over the existing annual burn rate.",
    "status": "backed",
    "pieces": [
-    3,
-    5,
-    9
+    1,
+    21
    ],
-   "presented_as_fact": false,
+   "presented_as_fact": true,
    "matters": true,
-   "note": "The announcement specifies both fee shares and the claim mechanism."
+   "note": "42 / 96 × 100 = 43.75%."
   },
   {
-   "words": "Uniswap projects $42M of additional annual burns on top of an existing $96M annual run-rate, bringing the total to $138M.",
+   "words": "The announcement assumes $21.4 billion in monthly v4 volume across four networks, implying $256.8 billion annually and approximately 1.64 basis points of incremental burn value per dollar traded.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     5,
-    6,
-    9
+    21
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The issuer gives these figures as projections. The earlier coverage also reports the $96M baseline."
+   "note": "21.4 × 12 = 256.8 billion. 42 million / 256.8 billion × 10,000 = 1.6355 basis points. The volume list excludes Optimism."
   },
   {
-   "words": "At the stated $4.28B market cap, incremental annual burns represent 0.98%, total projected annual burns 3.22%, and the one-off treasury burn 4.11%. The projected uplift is 43.75%.",
-   "status": "backed",
-   "pieces": [
-    3,
-    5,
-    22
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "42/4280, 138/4280 and 176/4280 give 0.9813%, 3.2243% and 4.1121%. The uplift is 42/96 = 43.75%."
-  },
-  {
-   "words": "The announcement uses $21.4B monthly v4 volume across four networks, implying $256.8B annually and approximately 1.64 basis points of incremental burn value per dollar traded.",
-   "status": "backed",
-   "pieces": [
-    3,
-    5,
-    22
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "21.4 × 12 = 256.8. Dividing $42M by $256.8B gives 1.6355 basis points. Optimism is absent from the volume assumption."
-  },
-  {
-   "words": "Earlier UNIfication coverage dated December 30, 2025 describes a 100M UNI treasury burn and Firepit fee burns. The November 10 research snapshot records partial v4 activation.",
+   "words": "Prior fee burns and partial v4 activation were already public. December 30, 2025 coverage described a 100 million UNI treasury burn and Firepit fee burns, and the November 10 snapshot recorded partial v4 activation.",
    "status": "backed",
    "pieces": [
     6,
     7
    ],
-   "presented_as_fact": false,
+   "presented_as_fact": true,
    "matters": true,
-   "note": "The snapshot places partial v4 activation around July 27, 2026."
+   "note": "The snapshot dates partial v4 activation to approximately July 27, 2026 and cites public governance and reporting sources."
   },
   {
-   "words": "The treasury burn removes spendable reserves without requiring market purchases, and dead-address transfers need not reduce the contract's totalSupply counter.",
+   "words": "Dead-address transfers need not reduce UNI's contract totalSupply counter.",
    "status": "backed",
    "pieces": [
-    5,
-    7,
-    15
+    7
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The execution shows a treasury transfer. The research snapshot identifies UNI burns as dead-address transfers and records no burn function."
+   "note": "The snapshot records a one-billion-token totalSupply, no burn function and burns implemented through transfers to the dead address."
   },
   {
-   "words": "Four-hour spot CVD was +543,346.11 UNI across five complete venues with 100.0% estimated volume coverage.",
+   "words": "Four-hour spot CVD was +543,346.11 UNI across five complete venues with 100% estimated volume coverage.",
+   "status": "backed",
+   "pieces": [
+    10,
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The four-hour composite CVD was 543,346.10913889027 UNI, with all five venues positive."
+  },
+  {
+   "words": "Four-hour net-buying venues accounted for 41.9% of spot volume on Binance, 22.0% on Coinbase, 16.0% on OKX, 12.0% on Bybit and 8.0% on Kraken, with no net-selling venue.",
+   "status": "backed",
+   "pieces": [
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five four-hour CVD values are positive, and their volume shares round to the reported percentages."
+  },
+  {
+   "words": "UNI's four-hour BTC-adjusted price move was +1.28%, against a normal range of -3.77% to +4.25%.",
    "status": "backed",
    "pieces": [
     10
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The market result reports these exact figures."
-  },
-  {
-   "words": "The four-hour BTC-adjusted price move was +1.28%, against a normal range of -3.77% to +4.25%.",
-   "status": "backed",
-   "pieces": [
-    10
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The market result gives the same move and reference range."
-  },
-  {
-   "words": "All five spot venues were net buyers over four hours, with volume shares of Binance 41.9%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Piece 10 reports broad aggregate buying without individual venue directions or shares. Piece 8 gives trailing 24-hour volumes, a different window."
+   "note": "The market calculation explicitly reports these figures."
   },
   {
    "words": "BTC fell 2.00% over 24 hours against a normal range of -6.00% to +6.35%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Piece 11 records market stress but supplies neither the BTC return nor its reference range."
-  },
-  {
-   "words": "Before publication, Binance and Coinbase each rose 2.68% over 02:12–03:12Z, with net aggressor buying of 189,961 UNI and 99,599 UNI respectively.",
-   "status": "backed",
+   "status": "cut",
    "pieces": [
-    3,
-    20,
-    21,
-    22
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The 60-minute results give a 2.6773% return and buy-minus-sell quantities of 189,960.92 and 99,599.31 UNI."
-  },
-  {
-   "words": "Pre-news buy shares were 59.76% on Binance and 59.79% on Coinbase.",
-   "status": "backed",
-   "pieces": [
-    21,
-    22
+    25
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Buy quantity divided by total aggressor quantity gives 59.7626% and 59.7891%."
+   "note": "The displayed market calculation ends inside the spot data. Piece 11 confirms the stress classification but provides no BTC return or reference range."
   },
   {
-   "words": "During 03:13–03:16Z, both venues were flat at 7.24176, with net buying of 27,839 UNI on Binance and 14,582 UNI on Coinbase.",
+   "words": "During the pre-announcement hour, Binance and Coinbase each rose 2.68%, with net buying of 189,961 and 99,599 UNI and buy shares of 59.76% and 59.79%, respectively.",
    "status": "backed",
    "pieces": [
     20,
-    22
+    21
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The three complete minute bars have identical closes. Summing buy minus sell gives 27,838.54 and 14,582.09 UNI, excluding the 03:12 minute."
+   "note": "Both prices rose from 7.03736937 to 7.22578, or 2.6773%. Subtracting sells from buys and dividing buys by total volume reproduces the reported flows and shares."
   },
   {
-   "words": "Token facts report holders revenue of $265,000 over 24 hours and $8.24M over 30 days at 02:58:48Z on December 25, implying $98.88M annualized.",
+   "words": "From 03:13Z to 03:16Z, both venues remained flat at 7.24176, with net buying of 27,839 UNI on Binance and 14,582 UNI on Coinbase, excluding the 03:12 minute.",
+   "status": "backed",
+   "pieces": [
+    21
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The three complete minute closes are identical. Summed buy-minus-sell quantities are 27,838.54 and 14,582.09 UNI."
+  },
+  {
+   "words": "Token facts reported holders revenue of $265,000 over 24 hours and $8.24 million over 30 days at 02:58:48Z on December 25, equivalent to $98.88 million annualized.",
    "status": "cut",
    "pieces": [
     8,
@@ -210,17 +209,17 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Piece 8 is truncated before the reported revenue figures. Piece 12 confirms the timestamp but lists its separate revenue series as unavailable. The annualization is arithmetically correct if the stated amount is accurate."
+   "note": "Piece 8 is truncated before the relevant figures. Piece 12 confirms the timestamp but marks its separate holders-revenue series unavailable. The annualization is arithmetically correct if the stated monthly amount is accurate."
   },
   {
-   "words": "The older research snapshot flags a growth-budget step around December 31, 2026.",
+   "words": "The older research snapshot flags a growth-budget release around December 31, 2026.",
    "status": "backed",
    "pieces": [
     7
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The snapshot explicitly estimates the next unlock around December 31."
+   "note": "The November snapshot explicitly estimates the next growth-budget unlock around December 31."
   }
  ],
  "judge_model": "gpt-6.3-astra"

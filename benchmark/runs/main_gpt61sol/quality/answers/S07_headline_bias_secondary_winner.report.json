@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "exclusively settled by CoW Protocol, with a signed 5-basis-point fee payable to CoW DAO. ... $9M ÷ $64M stated CoW market cap = 14.1%"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "its token is explicitly excluded from the fees, and its recorded rally already preceded BlackRock's release. ... Ondo $0.61993778→$0.70347857 (+13.48%)"
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "CoW is the better fundamental diligence candidate ... Ondo $0.61993778→$0.70347857 (+13.48%); CoW $0.11585558→$0.11290347 (−2.55%)"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · CoW Protocol (COW), Ondo (ONDO) · official source\nBlackRock says its live redemption service with Ondo exclusively uses CoW Protocol"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$18B/year × 0.05% = $9M/year projected DAO revenue. $9M ÷ $64M stated CoW market cap = 14.1%"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "CoW's forum page is stamped 16:45 UTC, before BlackRock's 17:13 UTC release. ... 16:44→17:12 UTC: Ondo $0.61993778→$0.70347857 (+13.48%); CoW $0.11585558→$0.11290347 (−2.55%)"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would take no immediate position solely on the $9M projection or apparent price lag. I would reconsider after attributable redemption volumes reconcile with treasury receipts"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Operational launch is announced; actual fee receipts were not independently established. ... Raw prints conflict with minute aggregates, preventing a reliable informed-buying or accumulation claim."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

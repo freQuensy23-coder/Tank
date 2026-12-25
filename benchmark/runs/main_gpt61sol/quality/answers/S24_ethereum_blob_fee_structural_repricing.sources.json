@@ -1,0 +1,220 @@
+{
+ "statements": [
+  {
+   "words": "The Block reports Ethereum developers approved a minimum fee for rollup data in Glamsterdam, projecting $336 million in annual fees.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The incoming headline and body support the attribution and projection before the first card was sent."
+  },
+  {
+   "words": "The Ethereum Foundation’s Dec 25 statement says client teams agreed to include EIP-8099, a 5-gwei minimum blob base fee, in Glamsterdam.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation update explicitly describes the agreement and fee floor."
+  },
+  {
+   "words": "The change is not live. January 18, 2027 is tentative and depends on clean Hoodi shadow-fork verification over the next 10 days.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The update states both the tentative date and the verification condition."
+  },
+  {
+   "words": "EF attributes cost concerns to Arbitrum, Base and Optimism.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation names all three operators and describes their expected cost increases."
+  },
+  {
+   "words": "The Foundation projects $336 million in incremental annual burn and $404 million in combined annual burn, conditional on continued rollup demand.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The model assumes current blob utilization and no migration away from Ethereum data availability."
+  },
+  {
+   "words": "Additional burn represents 0.133% of the $252 billion reference market cap, combined burn 0.160%, and additional burn offsets 14.9% of gross issuance.",
+   "status": "backed",
+   "pieces": [
+    13,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Recalculation gives 0.13333%, 0.16032% and 14.93333%, respectively."
+  },
+  {
+   "words": "At $2,061 per ETH, $336 million corresponds to approximately 163,028 ETH per year.",
+   "status": "backed",
+   "pieces": [
+    13,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "336,000,000 divided by 2,061 gives 163,027.66 ETH."
+  },
+  {
+   "words": "The Foundation’s model leaves annual net supply growth at approximately +0.73%, versus about +0.86% before.",
+   "status": "backed",
+   "pieces": [
+    13,
+    40,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Using 122.2 million ETH supply, the respective growth rates are 0.73159% and 0.86481%."
+  },
+  {
+   "words": "Rollups pay blob base fees in ETH, which are burned rather than distributed as dividends or additional validator income.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The fact sheet describes ETH-denominated rollup fees, blob base-fee burning and separate validator rewards."
+  },
+  {
+   "words": "A minimum fee adds burn only when it binds below otherwise prevailing demand-based fees and rollups keep posting data.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "No piece supports the stated direction. A minimum fee below the otherwise prevailing fee would not raise that fee."
+  },
+  {
+   "words": "Using 131,072 blob-gas units per blob, 12-second slots and a 5-gwei fee per blob-gas gives 1,722.29 ETH annually per average blob per block.",
+   "status": "backed",
+   "pieces": [
+    6,
+    13,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The conditional calculation gives 0.00065536 ETH per blob multiplied by 2,628,000 annual slots, or 1,722.28608 ETH."
+  },
+  {
+   "words": "At the modeled price, the floor produces approximately $49.7 million annually at 14 blobs per block or $74.5 million at 21. Reaching $336 million would require 94.66 average blobs per block.",
+   "status": "backed",
+   "pieces": [
+    6,
+    13,
+    40,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Recalculation gives $49,694,842.55, $74,542,263.83 and 94.6577 blobs. The older update specifies a target of 14 and maximum of 21."
+  },
+  {
+   "words": "The Block’s rent estimate rises from roughly $84,000 to $28 million monthly, or 333.3 times. The Block describes $336 million of annual rent, while EF describes incremental burn.",
+   "status": "backed",
+   "pieces": [
+    7,
+    13,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "28,000,000 divided by 84,000 gives 333.33. The two sources use different descriptions of the annual amount."
+  },
+  {
+   "words": "DefiLlama shows $3.75 million in trailing 30-day Ethereum revenue, equivalent to $45.625 million annualized, versus EF’s $68 million reference.",
+   "status": "backed",
+   "pieces": [
+    13,
+    33
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "3,750,000 multiplied by 365 and divided by 30 gives 45,625,000."
+  },
+  {
+   "words": "The stored DefiLlama observation was collected Dec 25 at 18:18 UTC.",
+   "status": "cut",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The token-facts response is truncated. The separately visible revenue endpoint was fetched at 18:20:38 UTC."
+  },
+  {
+   "words": "Binance minute closes rose from $2,002.36 at 17:30 to $2,163.91 at 18:13, up 8.07% before the EF blog’s displayed 18:14 time. From 18:14 to 18:18 they rose from $2,168.18 to $2,176.72, up 0.39%.",
+   "status": "backed",
+   "pieces": [
+    13,
+    43,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The precise closes give returns of 8.06833% and 0.39389%. The Foundation page displays 18:14 UTC."
+  },
+  {
+   "words": "Five venues had complete minute aggregates. Aggressive buys and sells were 295,915.59 and 175,121.40 ETH during 17:30–18:14, then 36,240.23 and 21,660.37 ETH during 18:14–18:19, giving net flows of approximately +120,794 and +14,580 ETH.",
+   "status": "backed",
+   "pieces": [
+    43,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five venues show 44 and five minutes respectively with zero incomplete bars. Unrounded net totals are 120,794.1983 and 14,579.8511 ETH."
+  },
+  {
+   "words": "Low rollup rent and positive net issuance were already documented in the older Foundation update.",
+   "status": "backed",
+   "pieces": [
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The October update reports approximately $83,600 monthly rent and +0.86% annual net inflation."
+  },
+  {
+   "words": "Synchronized open interest on Binance, OKX and Bybit rose from 2,109,254.87 to 2,390,961.61 ETH between 14:19 and 18:18:52.94 UTC, up 13.36% in ETH and 23.82% in dollars.",
+   "status": "cut",
+   "pieces": [
+    17,
+    22,
+    65
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 17 confirms the four-hour 13.36% native increase across three venues. The detailed derivatives output is truncated, so the exact endpoints, venue identities and dollar increase cannot all be checked."
+  },
+  {
+   "words": "Coinbase recorded a $2,176.72 trade at 18:13 UTC above the corresponding candle high of $2,164.78, with similar conflicts on other venues.",
+   "status": "backed",
+   "pieces": [
+    49
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The matched trade and candle output confirms the Coinbase discrepancy and comparable discrepancies on Binance, Kraken, Bybit and OKX."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

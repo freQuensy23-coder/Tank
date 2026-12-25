@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Swiss Stake and founder-affiliated entities transferred 85M Curve tokens to Wintermute and GSR under an immediately executable, binding 30-day liquidation mandate"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "It reports 35M tokens already deposited at exchanges, not 35M sold. The deposits remain issuer-reported"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Curve (CRV) · media report\nCurve disclosed a binding mandate to sell 85 million Curve tokens over 30 days"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "85M / 1.586B = 5.36%. The disclosed exchange tranche is 35M / 1.586B = 2.21% of reported circulation."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier publication was found in the web searches and the preceding 90 days of stored items checked. Binance fell 7.34% before release"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would reduce unhedged or leveraged Curve exposure. I would reconsider on documented completion, termination or a binding restriction on sales"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "HIGH certainty concerns Curve’s disclosure, not independently proven execution."
+  }
+ },
+ "worst_problem": "The reader gets the exchange deposit amounts and venue breakdown but misses the available on-chain confirmation of those deposits.",
+ "judge_model": "gpt-6.3-astra"
+}

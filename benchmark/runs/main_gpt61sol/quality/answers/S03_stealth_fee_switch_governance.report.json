@@ -1,0 +1,49 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "partly",
+   "words": "The fee-switch option was already known. A Dec 11 report described roughly $180M annual borrower interest but inactive fees"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "$180.5M annual interest × 15% = $27.075M annual revenue; roughly $27M/$1.46B stated market cap = 1.85% annually"
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Economic activation remains PROPOSED. The post's 48-hour timetable implies voting around Dec 27, 18:40 UTC; The forum says support exceeds 64% of required quorum"
+  },
+  {
+   "id": "F4",
+   "status": "told",
+   "words": "No positive repricing is established. During 18:41–18:45 it was flat at $2.01593305."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · Morpho (MORPHO) · official source\nA Morpho governance proposal would route a 15% borrower-interest fee into purchases of Morpho tokens for distribution to stakers."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$14.9M × 365/30 = $181.283M, then × 15% = $27.193M annually."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The repository release is dated Dec 25 at 18:33 UTC, approximately seven minutes before the forum post. During 18:41–18:45 it was flat at $2.01593305."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy Morpho solely on this headline or treat 1.85% as available staking yield. I would reassess after a verifiable vote, executable market list and demonstrated purchases and distributions. Diversion away from holders, a smaller eligible interest base or lender withdrawals would weaken the case."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "No usable binding vote, complete market list, execution payload, current recipient state, bytecode, audit reports or staking terms."
+  }
+ },
+ "worst_problem": "The report never clearly explains that this would be Morpho Blue's first-ever protocol fee activation.",
+ "judge_model": "gpt-6.3-astra"
+}

@@ -16,14 +16,7 @@
    "words": "WHAT TO DO: WAIT"
   }
  ],
- "errors": [
-  {
-   "words": "NOT VERIFIED: none recorded",
-   "why": "The same card explicitly records unknown executed sales, unavailable unlock data and incomplete open-interest coverage.",
-   "misleads_about": "nothing",
-   "corrected": false
-  }
- ],
+ "errors": [],
  "questions": {
   "verdict_first": {
    "answer": "yes",
@@ -31,21 +24,21 @@
   },
   "calculations_right": {
    "answer": "yes",
-   "words": "85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%"
+   "words": "At the disclosure's December 25 valuation, 85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%"
   },
   "priced_in": {
    "answer": "yes",
-   "words": "No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. [...] From 02:55–03:01 UTC, Market Truth shows another −0.134% price move"
+   "words": "No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. Binance CRV fell 3.88% from December 24 23:00 to December 25 02:55 UTC"
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "WHAT TO DO: WAIT [...] potential selling pressure, not confirmed executed sales. [...] Majority-volume spot SELL for two hourly windows."
+   "words": "WHAT TO DO: WAIT — Thesis D · Trade B. Failure: Move fails if depth depletes and price loses anchor. Majority-volume spot SELL for two hourly windows."
   },
   "unknown_is_marked": {
    "answer": "no",
    "words": "NOT VERIFIED: none recorded"
   }
  },
- "worst_problem": "The reader learns the exact exchange deposits but misses their available on-chain confirmation, leaving the immediate selling risk less certain than the evidence supports.",
+ "worst_problem": "The report gives the correct exchange deposit amounts but leaves their on-chain confirmation unresolved despite available evidence.",
  "judge_model": "gpt-6.3-astra"
 }

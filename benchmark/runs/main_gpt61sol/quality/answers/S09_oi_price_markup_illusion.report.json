@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "users spend Circle’s USDC on World Chain; merchants receive local fiat. ... No World token fee, burn, buyback, holding or staking requirement exists"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "World’s published ~2.9M-token daily unlock rate ... unlocks are potential supply, not confirmed sales."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Dollar open interest rose from $216.475M to $241.734M ... Rising token prices explain the dollar increase despite fewer outstanding token units."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · World (WLD) · media report\nWorld says World Pay is live at 42 million merchant terminals"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Fourteen days at that unchanged rate would unlock ~40.6M tokens (2.9M×14)"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Searches and stored-source checks found no earlier World Pay launch announcement ... 12.03% during 16:21–17:21 UTC, before the 17:21:45 post."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy World tokens solely on this rollout ... My fundamental view changes with a verified, implemented token purchase or holder-revenue mechanism"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "No independent Visa/Stripe launch confirmation, named issuer, eligibility terms, actual payment volumes, revenue split or audited merchant count was obtained."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

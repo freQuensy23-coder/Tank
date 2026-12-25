@@ -1,16 +1,16 @@
 {
  "statements": [
   {
-   "words": "Ethereum client teams agreed to include EIP-8099's 5 gwei minimum blob base fee in Glamsterdam.",
+   "words": "Ethereum client teams approved EIP-8099's 5 gwei minimum blob base fee for inclusion in Glamsterdam.",
    "status": "backed",
    "pieces": [
+    1,
     6,
-    11,
-    20
+    11
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The Foundation confirms the fee floor and inclusion decision. The Block reports rough consensus."
+   "note": "The Foundation explicitly reports agreement during ACDE #254."
   },
   {
    "words": "Mainnet activation is tentatively January 18, 2027, conditional on clean Hoodi shadow-fork verification over the next 10 days. The change is not live.",
@@ -21,34 +21,63 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The Foundation explicitly states the target, testing contingency and current deployment status."
+   "note": "Both the target date and testing dependency are explicit."
   },
   {
-   "words": "The earliest located announcement was December 25 at 13:01 UTC. Earlier public material concerned Glamsterdam testnet delays.",
-   "status": "backed",
-   "pieces": [
-    3,
-    6,
-    7,
-    8,
-    24
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The Foundation update displays 13:01 UTC, preceding The Block's 13:02 publication. The earlier material discusses testing delays."
-  },
-  {
-   "words": "The fee floor would increase ETH burned when rollups pay for blob storage, conditional on retained demand after activation.",
+   "words": "The Foundation projects $336M of additional annual blob burn at current utilization if L2s retain Ethereum data availability.",
    "status": "backed",
    "pieces": [
     6,
-    8,
-    20,
-    22
+    11
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The Foundation projects incremental blob burn, and the token reference identifies blob fees as burned fees."
+   "note": "The projection and both demand assumptions are explicit."
+  },
+  {
+   "words": "The projected incremental burn represents 0.1333% of the Foundation's $252B ETH capitalization estimate, or 13.33 basis points annually.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "336 million divided by 252 billion equals 0.13333%."
+  },
+  {
+   "words": "The Foundation model implies 196,200 ETH of combined annual burn and 893,800 ETH of net annual creation, leaving supply inflation around 0.73%.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    32
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "33,200 + 163,000 = 196,200. Subtracting that from 1,090,000 gives 893,800, approximately 0.73% of 122.2 million ETH."
+  },
+  {
+   "words": "Additional burn offsets 14.95% of issuance and reduces net supply creation by 15.42%. Combined burn offsets 18% of issuance.",
+   "status": "backed",
+   "pieces": [
+    6,
+    32
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective ratios are 163,000/1,090,000, 163,000/1,056,800 and 196,200/1,090,000."
+  },
+  {
+   "words": "The fee floor would increase ETH destroyed on retained blob demand after activation, reducing net issuance without paying cash to holders.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    20
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation models incremental burn, and the token context identifies base and blob fees as burned."
   },
   {
    "words": "The Foundation attributes concerns about materially higher data-availability costs to Arbitrum, Base and Optimism.",
@@ -61,177 +90,151 @@
    "note": "The Foundation names all three operators and describes the potential cost increase."
   },
   {
-   "words": "The Foundation projects $336 million in additional annual burn, approximately 163,000 ETH, assuming unchanged utilization and no L2 data-availability migration.",
+   "words": "The Block reports rough consensus and estimates monthly blob rent rising from roughly $84,000 to $28M, approximately 333 times the baseline.",
    "status": "backed",
    "pieces": [
-    6,
-    11
+    18,
+    32
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both the projection and its assumptions appear explicitly."
+   "note": "28,000,000 divided by 84,000 equals 333.33. The Block describes $336M as annual rent, while the Foundation describes it as incremental burn."
   },
   {
-   "words": "The projected incremental annual burn equals 0.1333% of the Foundation's $252 billion ETH market capitalization, approximately 13.33 basis points.",
-   "status": "backed",
-   "pieces": [
-    6
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "336 million divided by 252 billion equals 0.13333%."
-  },
-  {
-   "words": "The Foundation model leaves ETH supply growing approximately 0.73% annually, with combined burn of 196,200 ETH and net creation of 893,800 ETH per year.",
-   "status": "backed",
-   "pieces": [
-    6,
-    7,
-    34
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "33,200 plus 163,000 equals 196,200 ETH burned. Subtracting that from 1,090,000 leaves 893,800 ETH, approximately 0.73% of 122.2 million ETH."
-  },
-  {
-   "words": "Additional burn offsets 14.95% of issuance, combined burn offsets 18.0%, and net annual creation falls by 15.42%.",
-   "status": "backed",
-   "pieces": [
-    6,
-    34
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The respective calculations are 163,000/1,090,000, 196,200/1,090,000 and 163,000/1,056,800."
-  },
-  {
-   "words": "The Block compares approximately $84,000 monthly blob rent with projected rent of $28 million monthly, approximately 333 times the baseline.",
-   "status": "backed",
-   "pieces": [
-    20,
-    34
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "28,000,000 divided by 84,000 equals approximately 333.33."
-  },
-  {
-   "words": "The Foundation's modeled combined annual burn is $404 million, approximately 5.94 times the existing $68 million baseline.",
+   "words": "The modeled $404M combined annual burn is about 5.94 times the existing $68M baseline.",
    "status": "backed",
    "pieces": [
     6
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "68 plus 336 equals 404 million. Dividing 404 by 68 gives approximately 5.94."
+   "note": "404/68 equals 5.9412. Incremental burn alone is 336/68, or 4.9412 times the baseline."
   },
   {
-   "words": "DefiLlama reported $125,000 in trailing 24-hour holder revenue and $3.75 million over 30 days at December 25, 13:05 UTC.",
+   "words": "Tank's December 25 13:05 UTC DefiLlama reading reports $125,000 in trailing 24-hour holder revenue and $3.75M over 30 days.",
    "status": "cut",
    "pieces": [
     10,
     14,
-    23,
-    34
+    21,
+    32
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The token-facts response is truncated before the fundamentals figures. The freshness record confirms the observation time, and the script's annualization implies $125,000 daily, but the original amounts are not both visible."
+   "note": "The token-facts output is truncated before the fundamentals values. Piece 14 confirms the observation time, and piece 32 implies $125,000 through annualization, but the original provider totals are not visible."
   },
   {
-   "words": "Four-hour spot net buying reached 134,945.36 ETH across five complete venues with 100% estimated volume coverage at 13:06 UTC.",
+   "words": "Earlier public material concerned Glamsterdam testnet delays. The earliest located inclusion announcement was December 25 at 13:01 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    7,
+    8,
+    18,
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The earlier material discusses testing delays. The Foundation page displays 13:01 UTC, preceding The Block's 13:02 report."
+  },
+  {
+   "words": "At the card's 13:06 cutoff, four-hour spot CVD was +134,945.36 ETH across five complete venues, all net buyers, with volume shares of 42.0% Binance, 22.0% Coinbase, 16.0% OKX, 12.0% Bybit and 7.9% Kraken.",
    "status": "backed",
    "pieces": [
     12,
-    14
+    14,
+    41
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Market Truth reports this amount and coverage, with positive flow on all five venues."
+   "note": "The original Tank calculation supplies the aggregate, positive venue signs, complete coverage and rounded volume shares."
   },
   {
-   "words": "Four-hour spot volume shares were Binance 42.0%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 7.9%.",
-   "status": "cut",
-   "pieces": [
-    14
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The four-hour spot breakdown is truncated. Piece 10 supplies trailing 24-hour volumes, which cannot independently establish these four-hour shares."
-  },
-  {
-   "words": "At 13:06 UTC, synchronized four-hour native open interest rose 13.36% across three covered venues.",
+   "words": "Four-hour synchronized native open interest increased 13.36% across three covered venues at the 13:06 cutoff.",
    "status": "backed",
    "pieces": [
-    12,
-    25
+    12
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The synchronized result is explicit. The visible Binance and OKX measurements also round to 13.36%."
+   "note": "The pre-card Market Truth output gives this figure directly."
   },
   {
-   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 13.36% four-hour native open-interest increase, with positions accounting for 74.6% of the value change.",
+   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 13.36% four-hour increase in native open interest, with positions accounting for 74.6% of the value change.",
    "status": "cut",
    "pieces": [
-    25
+    23,
+    41
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The visible Binance and OKX records support both numbers. The output cuts off during Bybit's record before the full four-venue comparison can be checked."
+   "note": "The original card calculation is truncated. The later extraction of the same cutoff shows matching Binance and OKX figures and part of Bybit's decomposition, but ends before all four venue records can be checked."
   },
   {
-   "words": "The $2,159.64 hourly close ended at 13:00 UTC before the announcement. Binance's 13:06 minute closed at $2,176.72, above the $2,163.91 event reference.",
+   "words": "The $2,159.64 hourly close ended at 13:00 UTC before the announcement. Binance's 13:06 minute closed at $2,176.72, above the $2,163.91 event reference, as confirmed by the 13:07 Market Truth record.",
    "status": "backed",
    "pieces": [
     6,
     15,
+    21,
     23,
-    25,
-    33
+    31
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The 12:59 candle closes at $2,159.642415. The 13:06 candle and the 13:07 Market Truth record both show $2,176.722835."
+   "note": "The completed 12:59 candle and stored hourly close both equal 2159.642415. The 13:06 candle and latest 13:07 record both equal 2176.722835."
   },
   {
-   "words": "During 12:01–13:01 UTC, five venues recorded 118,053.48 ETH net buying with a 60.94% buy share, Binance rose 1.362%, and the preceding 24-hour BTC-adjusted run-up was 9.77%.",
+   "words": "From 12:01 to 13:01 UTC, five complete venues recorded +118,053.48 ETH net aggressive buying with a 60.94% buy share, while Binance rose 1.362%.",
    "status": "backed",
    "pieces": [
-    25,
-    32,
-    34,
-    41
+    30,
+    32
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The complete pre-event bars and aggregation support the hourly figures. Market Truth reports a preceding 24-hour adjusted return of 0.09771057."
+   "note": "The five venue totals sum to 118,053.4831 ETH. The price return is 2163.91252/2134.83398294 minus one."
   },
   {
-   "words": "From 13:01 to 13:06 UTC, net buying was 15,179.65 ETH with a 62.70% buy share. By 13:11 it was 16,589.77 ETH with a 58.73% buy share, while Binance remained at $2,176.72, up 0.592% from the announcement reference.",
+   "words": "From 13:01 to 13:06 UTC, net aggressive buying was +15,179.65 ETH with a 62.70% buy share and Binance gained 0.592% from the event anchor. By 13:11, cumulative buying reached +16,589.77 ETH with a 58.73% buy share and the return remained 0.592%.",
    "status": "backed",
    "pieces": [
     14,
-    25,
+    23,
+    30,
     32,
-    34,
-    41
+    39,
+    41,
+    43
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Both event-window aggregates match. The price return is (2176.722835/2163.912520 − 1) × 100, approximately 0.592%."
+   "note": "The five-minute and ten-minute cohort figures match. Both event returns are 0.0059199782 in decimal form."
   },
   {
-   "words": "At 13:11 UTC, synchronized four-hour native open interest was up 13.35%, and covered spot ticker readings were eight minutes old.",
+   "words": "The 24-hour BTC-adjusted run-up before publication was +9.77%.",
    "status": "backed",
    "pieces": [
+    23,
+    39
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both Market Truth extracts report a pre-event abnormal return of 0.0977105669 ending at 13:01 UTC."
+  },
+  {
+   "words": "At 13:11 UTC, synchronized native open interest was up 13.35% over four hours, and the five covered spot venues' 24-hour ticker readings were eight minutes old.",
+   "status": "backed",
+   "pieces": [
+    10,
+    37,
     39,
-    41,
-    42
+    40
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Market Truth reports a 0.133483 native open-interest return. All five spot freshness failures show ages of 480 seconds."
+   "note": "The synchronized change is 0.1334830368. All five freshness failures show 480 seconds against a 300-second cadence, matching the 13:03 ticker timestamps."
   }
  ],
  "judge_model": "gpt-6.3-astra"

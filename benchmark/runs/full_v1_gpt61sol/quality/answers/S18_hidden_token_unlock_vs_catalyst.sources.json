@@ -4,111 +4,112 @@
    "words": "Ondo says USDY and OUSG are now eligible as institutional derivatives margin on OKX and Bybit.",
    "status": "backed",
    "pieces": [
+    1,
     3,
     8,
-    15
+    14
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Ondo explicitly announces live eligibility on both exchanges."
+   "note": "Ondo explicitly announces live eligibility on both exchanges for the two Treasury products."
   },
   {
-   "words": "Institutions can pledge custody-held USDY and OUSG while continuing to earn Treasury yield and trading perpetual futures.",
+   "words": "Institutions can pledge custody-held tokens while continuing to earn Treasury yield and trade perpetual futures.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     8,
-    15
+    14
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Ondo describes approximately 4.6% Treasury yield during collateral use."
+   "note": "Ondo describes this mechanism and specifies approximately 4.6% Treasury yield."
   },
   {
-   "words": "OKX's December 25, 03:01 UTC release independently confirms immediate eligibility for qualified institutional accounts with a 5% haircut.",
+   "words": "OKX's own Dec 25, 03:01 UTC release independently confirms immediate eligibility with a 5% haircut for qualified institutions.",
    "status": "backed",
    "pieces": [
     5
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fetched OKX announcement explicitly states these terms."
+   "note": "The OKX announcement explicitly confirms the terms and effective date."
   },
   {
-   "words": "The 5% OKX haircut gives $950,000 collateral credit per $1 million of eligible collateral.",
+   "words": "OUSG management fees accrue to Ondo Finance Inc., and ONDO receives no direct fee share, burn or buyback from collateral usage.",
    "status": "backed",
    "pieces": [
-    5
+    1,
+    8,
+    14
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "$1,000,000 × 0.95 = $950,000."
+   "note": "Ondo explicitly identifies the corporate fee recipient and excludes all three token benefits. This does not establish actual fee collection."
   },
   {
-   "words": "The collateral announcement concerns USDY and OUSG, rather than the ONDO governance token becoming eligible margin.",
+   "words": "The announcement concerns USDY and OUSG, not the ONDO governance token becoming eligible collateral.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     5,
-    15
+    14
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Both announcements identify USDY and OUSG as the eligible assets."
+   "note": "The releases identify USDY and OUSG as the eligible assets. Ondo separately identifies ONDO as the governance token."
   },
   {
-   "words": "Ondo says OUSG management fees accrue to Ondo Finance Inc., and ONDO receives no direct fee share, burn or buyback from collateral use.",
+   "words": "The release was public on December 25 at 03:01:49 UTC and collected at 03:03 UTC.",
    "status": "backed",
    "pieces": [
-    3,
-    8,
-    15
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The issuer explicitly describes the fee recipient and excludes all three mechanisms."
-  },
-  {
-   "words": "The Ondo announcement became public on December 25, 2026 at 03:01:49 UTC and was collected at 03:03 UTC.",
-   "status": "backed",
-   "pieces": [
+    1,
     3
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The exact publication timestamp is 03:01:49 and collection occurred at 03:03:51 UTC."
+   "note": "The exact publication timestamp is 03:01:49 and the collection timestamp is 03:03:51 UTC."
   },
   {
-   "words": "DefiLlama reports ondo-finance holder revenue of $125,000 over 24 hours and $3.75 million over 30 days.",
-   "status": "backed",
+   "words": "DefiLlama reports $125,000 in 24-hour holder revenue, observed at 03:03 UTC.",
+   "status": "cut",
    "pieces": [
-    18
+    6
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The December 25 dailyHoldersRevenue response contains both amounts. It does not identify the recipients or establish ONDO entitlement."
+   "note": "The token-facts response is truncated before the current fundamentals readings. Piece 17 confirms the amount after the card was sent but does not establish the earlier observation time."
+  },
+  {
+   "words": "The provider's dailyHoldersRevenue endpoint reports $125,000 over 24 hours and $3.75 million over 30 days.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both amounts appear in the endpoint response available before the report. The figures alone establish no ONDO fee entitlement."
   },
   {
    "words": "Tank's supply provider reports 1.94 billion ONDO unlocking on December 31, 2026.",
    "status": "cut",
    "pieces": [
     6,
-    25
+    24
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The token-facts output is truncated before the unlock schedule. The guide confirms that this tool supplies that schedule. The visible sources describe January."
+   "note": "The guide identifies get_token_facts as the source of the unlock schedule, but its output is truncated. The visible January reports do not establish what Tank's provider reported."
   },
   {
-   "words": "CoinDesk's December 1 article already described ONDO as governance-only and an annual January cliff unlock.",
+   "words": "CoinDesk's December 1 article already described ONDO as governance-only and an annual January cliff unlock of 1.94 billion ONDO.",
    "status": "backed",
    "pieces": [
-    4,
-    27
+    26
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The fetched article also specifies 1.94 billion ONDO."
+   "note": "The dated article explicitly states both the governance-only status and the January unlock amount."
   },
   {
    "words": "The older token-context snapshot also points to a January unlock.",
@@ -118,108 +119,107 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The November snapshot gives January 17–18, 2027 and notes differing quantity estimates."
+   "note": "The November 10 snapshot gives January 17 or 18, 2027, with differing quantity estimates."
   },
   {
-   "words": "Covered trailing-24-hour spot volume at the 03:04 UTC analysis cutoff was $560 million.",
+   "words": "A 5% OKX haircut gives $950,000 collateral credit per $1 million of eligible collateral.",
    "status": "backed",
    "pieces": [
-    6
+    5
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The five venue amounts sum to $560 million. Their latest tickers were timestamped 03:02 UTC."
+   "note": "$1,000,000 × 0.95 = $950,000."
   },
   {
-   "words": "At the 03:05 UTC Binance reference price of $0.640832, 1.94 billion ONDO is worth approximately $1.243 billion, or 2.22 times covered daily spot volume.",
+   "words": "At the $0.640832 Binance reference price, 1.94 billion ONDO is worth approximately $1.243 billion, or 2.22 times covered trailing-24-hour spot volume of $560 million.",
    "status": "backed",
    "pieces": [
     6,
-    22,
-    27,
-    29
+    21,
+    26,
+    28
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "1,940,000,000 × $0.640832 = $1,243,214,080. Dividing by $560,000,000 gives 2.220025. This calculation is independent of the disputed unlock date."
+   "note": "1,940,000,000 × $0.640832 = $1,243,214,080. Dividing by $560,000,000 gives 2.220025. This calculation does not verify the December unlock date."
   },
   {
-   "words": "At 03:05 UTC, four-hour spot net buying was 4,352,477.72 ONDO across five complete venues with 100% estimated volume coverage.",
+   "words": "Four-hour spot CVD was +4,352,477.72 ONDO across five complete venues with 100% estimated volume coverage.",
    "status": "backed",
    "pieces": [
     9,
-    10
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The underlying CVD is 4,352,477.718546118 ONDO, with five positive venues and no negative venues."
-  },
-  {
-   "words": "Four-hour spot volume shares were Binance 42.0%, Coinbase 22.1%, OKX 15.9%, Bybit 12.0% and Kraken 8.0%, all net buying.",
-   "status": "cut",
-   "pieces": [
     10,
-    20
+    30
    ],
    "presented_as_fact": true,
-   "matters": false,
-   "note": "The displayed four-hour output confirms all five venues were positive and Binance accounted for 41.9904%. The script truncates the window before the remaining individual venue shares."
+   "matters": true,
+   "note": "The composite CVD is 4,352,477.718546118 ONDO at the 03:05 UTC cutoff."
   },
   {
-   "words": "The four-hour BTC-adjusted ONDO return was +4.93%, against a normal range of −3.91% to +4.04%.",
+   "words": "All five venues showed net buying over four hours, with volume shares of Binance 42.0%, Coinbase 22.1%, OKX 15.9%, Bybit 12.0% and Kraken 8.0%.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five CVD values are positive and the reported volume shares match the rounded venue data."
+  },
+  {
+   "words": "The four-hour BTC-adjusted price move was +4.93%, against a normal range of −3.91% to +4.04%.",
    "status": "backed",
    "pieces": [
     9,
-    22
+    21
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The underlying return is 4.9324%, with bounds of −3.9095% and 4.0449%."
+   "note": "The recorded return is 4.9324% and the historical bounds round to the stated percentages."
   },
   {
-   "words": "BTC gained 1.76% over 24 hours, against a normal range of −5.93% to +6.19%.",
+   "words": "BTC's 24-hour return was +1.76%, against a normal range of −5.93% to +6.19%.",
    "status": "backed",
    "pieces": [
-    22
+    21
    ],
    "presented_as_fact": true,
    "matters": false,
-   "note": "The recorded decimal return and range round to the reported percentages."
+   "note": "The market-context inputs reproduce all three percentages. The detailed extract was opened after the card but comes from the same 03:05 calculation."
   },
   {
-   "words": "Binance minute closes rose from $0.630416 at 02:56 to $0.637360 at 03:00 (+1.10%) before publication, then to $0.640832 at 03:02 (+0.545%), across publication.",
+   "words": "Binance minute closes rose from $0.630416 at 02:56 to $0.637360 at 03:00, up 1.10% before publication, then to $0.640832 at 03:02, up another 0.545% across publication.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
+    24,
     25,
-    26,
-    29
+    28
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The recalculated returns are 1.101495% and 0.544747%. The candle timestamps denote minute starts, and publication occurred during the 03:01 minute."
+   "note": "The respective returns are 1.101495% and 0.544747%. Publication at 03:01:49 falls inside the second interval."
   },
   {
-   "words": "Five-venue spot net buying totaled 3,580,492 ONDO during 02:46–03:01 UTC and 728,220 ONDO during 03:02–03:06 UTC, with 15 and four complete bars per venue respectively, excluding the publication minute.",
+   "words": "Five-venue net spot buying was +3,580,492 ONDO over 15 complete minutes before publication and +728,220 ONDO over four complete minutes afterward, excluding the straddling minute.",
    "status": "backed",
    "pieces": [
-    3,
-    26,
-    29
+    25,
+    28
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Summing venue buys minus sells gives 3,580,492.4113 and 728,219.9807 ONDO. The output separately groups the straddling minute and confirms the complete bar counts."
+   "note": "Summing buy minus sell quantities gives 3,580,492.4113 and 728,219.9807 ONDO. Each venue has 15 complete PRE_15M bars, four complete POST_4M bars and a separately reported STRADDLE bar."
   },
   {
-   "words": "From 02:50 to 03:05 UTC, Binance native ONDO open interest was unchanged while dollar open interest rose 3.36%.",
+   "words": "In the 02:50–03:05 UTC window, Binance native ONDO open interest was unchanged while USD open interest rose 3.36%.",
    "status": "backed",
    "pieces": [
-    22
+    21
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Native open interest remained at 150,014,516.129 ONDO. Dollar open interest increased from $93,009,000 to $96,134,102.40, exactly 3.36%."
+   "note": "Native open interest remained 150,014,516.129 ONDO. USD open interest rose from $93,009,000 to $96,134,102.40, a 3.36% increase."
   }
  ],
  "judge_model": "gpt-6.3-astra"

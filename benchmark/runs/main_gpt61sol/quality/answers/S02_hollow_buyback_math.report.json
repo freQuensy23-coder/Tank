@@ -1,0 +1,56 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "a discretionary authorization of up to $60 million over 48 months starting Q1 2027."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "0.39% a year on an even-spending basis. The illustrative $41,096 daily pace / $507.764 million = 0.0081% of that covered turnover."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Tokens stay in treasury for grants, validator incentives and partnerships; they can subsequently return to circulation."
+  },
+  {
+   "id": "F4",
+   "status": "told",
+   "words": "Tank's stored tracker lists a 1.67 million-token unlock on January 3, 2027. At the 17:07 reference price, 1.67 million × $9.6342 = approximately $16.09 million."
+  }
+ ],
+ "errors": [
+  {
+   "words": "the ceiling is only $15 million a year",
+   "why": "The card presents an even-spending average as a binding annual limit. The subsequent report explicitly withdraws that claim and explains that purchases could be uneven.",
+   "misleads_about": "nothing",
+   "corrected": true
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · Avalanche (AVAX) · media report\nAvalanche Foundation authorized up to $60 million of discretionary token purchases over four years"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$60 million / $3.85 billion = 1.56% across four years; ($60 million / 4) / $3.85 billion = 0.39% a year on an even-spending basis."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier disclosure was found in the checked searches; Binance minute closes rose from $8.65 at 16:38 to $9.4884 just before publication"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy or add near the observed $9.63 solely for this headline. The authorization is small on an even-spending basis, optional"
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "the ceiling is only $15 million a year"
+  }
+ },
+ "worst_problem": "The first card incorrectly presented the annual spending average as a hard cap, although the subsequent report explicitly corrected it.",
+ "judge_model": "gpt-6.3-astra"
+}

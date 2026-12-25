@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Two major exchanges add utility for Ondo's products, but collateral usage brings no direct fee share, burn or buyback to the Ondo governance token."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Tank's stored provider observation reports 1.94 billion governance tokens on December 31, 2026."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "An unlock is potential availability, not evidence of a sale"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Ondo (ONDO) · official source\nOndo Finance says its Treasury-backed USDY and OUSG products are live as institutional derivatives margin collateral on OKX and Bybit."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$100 million of incremental OUSG assets × the release's 0.15%–0.35% management-fee range = $150,000–$350,000 annual company fees"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier primary announcement was found in the searches or stored history checked. … Minute-end price, 17:39 to 17:50 … +3.02%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy or increase … product-adoption enthusiasm can still move the token. … I would reconsider on a binding, executable token distribution or buyback mechanism"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "I cannot certify the next date, amount or circulating-supply percentage."
+  }
+ },
+ "worst_problem": "The initial card omits the 1.94 billion ONDO unlock due in six days, and the later report leaves its date unresolved without explaining that it represents 61% of circulating supply.",
+ "judge_model": "gpt-6.3-astra"
+}

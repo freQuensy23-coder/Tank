@@ -1,52 +1,19 @@
 {
  "statements": [
   {
-   "words": "Curve's official account linked the accounting report containing Appendix B, dated December 25, 2026 at 02:55 UTC.",
+   "words": "Curve's official account linked the accounting report containing Appendix B on December 25, 2026, at 02:55 UTC.",
    "status": "backed",
    "pieces": [
-    4,
+    1,
     5,
     6
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The registry identifies CurveFinance as the official account. The linked governance page gives the publication time."
+   "note": "The registry identifies CurveFinance as official. Its post was published at 02:55:55 UTC."
   },
   {
-   "words": "Swiss Stake AG and founder-affiliated entities transferred 85 million existing CRV to Wintermute and GSR under a binding 30-day open-market liquidation mandate.",
-   "status": "backed",
-   "pieces": [
-    5,
-    12
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Appendix B explicitly describes the transfer and mandate."
-  },
-  {
-   "words": "Spot sales were authorized immediately from December 25, 2026 without a lockup.",
-   "status": "backed",
-   "pieces": [
-    5,
-    12
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The dated disclosure explicitly authorizes immediate spot sales."
-  },
-  {
-   "words": "The mandate is intended to repay legacy credit obligations maturing January 31, 2027.",
-   "status": "backed",
-   "pieces": [
-    5,
-    12
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": ""
-  },
-  {
-   "words": "Curve reported deposits of 22 million CRV to Binance and 13 million CRV to OKX, totaling 35 million CRV.",
+   "words": "Swiss Stake AG and founder-affiliated entities transferred 85 million CRV to Wintermute and GSR under a binding 30-day open-market liquidation mandate.",
    "status": "backed",
    "pieces": [
     5,
@@ -54,174 +21,211 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The disclosure gives both amounts and their total."
+   "note": "Appendix B explicitly reports the transfer, counterparties and mandate."
   },
   {
-   "words": "Both execution agents' X pages showed no recent announcements.",
-   "status": "backed",
-   "pieces": [
-    27,
-    28
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Both pages explicitly report no announcements in the preceding 24 hours."
-  },
-  {
-   "words": "At $0.44 per CRV, the mandate was worth $37.4 million, representing 5.36% of 1.586 billion circulating CRV and implying a circulating valuation of $697.84 million.",
+   "words": "Spot sales were authorized immediately from December 25, 2026, without a lockup.",
    "status": "backed",
    "pieces": [
     5,
-    22,
-    34
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "85M × $0.44 = $37.4M, 85/1586 = 5.3594%, and 1.586B × $0.44 = $697.84M."
-  },
-  {
-   "words": "The reported deposits represent 2.21% of circulating supply and 41.18% of the mandate, leaving an arithmetic remainder of 50 million CRV.",
-   "status": "backed",
-   "pieces": [
-    5,
-    34
+    12
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "35/1586 = 2.2068%, 35/85 = 41.1765%, and 85 − 35 = 50 million."
+   "note": "Appendix B expressly permits immediate spot sales."
   },
   {
-   "words": "The mandate equals 10.49% of covered trailing-24-hour dollar turnover and 9.95% of token turnover, compared with the disclosure's approximately 33%.",
+   "words": "The proceeds are intended to settle legacy credit obligations maturing January 31, 2027.",
+   "status": "backed",
+   "pieces": [
+    5,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The disclosure states this purpose and maturity date."
+  },
+  {
+   "words": "Curve reports 35 million CRV deposited to exchanges, comprising 22 million at Binance and 13 million at OKX.",
+   "status": "backed",
+   "pieces": [
+    5,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both amounts and their sum appear in Appendix B."
+  },
+  {
+   "words": "The mandate concerns existing CRV rather than new issuance and does not establish a buyback, burn or change to emission rules.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The disclosure describes transfers of existing tokens for debt settlement and announces none of those changes."
+  },
+  {
+   "words": "At $0.44 per CRV, the mandate is worth $37.4 million, represents 5.36% of 1.586 billion circulating CRV and implies a circulating valuation of $697.84 million.",
+   "status": "backed",
+   "pieces": [
+    5,
+    33
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "85M × $0.44 = $37.4M, 85/1586 × 100 = 5.3594%, and 1.586B × $0.44 = $697.84M."
+  },
+  {
+   "words": "The reported exchange deposits equal 2.21% of disclosed circulating supply and 41.18% of the mandate, leaving an arithmetic remainder of 50 million CRV.",
+   "status": "backed",
+   "pieces": [
+    5,
+    33
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "35/1586 × 100 = 2.2068%, 35/85 × 100 = 41.1765%, and 85M − 35M = 50M."
+  },
+  {
+   "words": "The mandate equals 10.49% of covered daily spot turnover in dollars and 9.95% in CRV, versus approximately 33% claimed in Appendix B.",
    "status": "backed",
    "pieces": [
     5,
     10,
-    34
+    33
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The five venues reported $356.5M and 854.289M CRV at 02:57 UTC. The respective ratios are 37.4/356.5 and 85/854.289."
+   "note": "The five-venue 02:57 UTC snapshot gives $356.5M and 854.289M CRV. The respective ratios are 37.4/356.5 and 85/854.289."
   },
   {
-   "words": "An equal 30-day schedule would amount to 2.833 million CRV or $1.247 million per day, about 0.35% of covered daily turnover.",
+   "words": "An equal 30-day schedule would amount to 2.833 million CRV or $1.247 million daily, approximately 0.35% of covered daily turnover.",
    "status": "backed",
    "pieces": [
     5,
     10,
+    33
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The arithmetic checks out. The analyst explicitly describes this as hypothetical."
+  },
+  {
+   "words": "Wintermute and GSR's X pages showed no recent announcements, leaving the mandate without independent confirmation from either agent in the inspected material.",
+   "status": "backed",
+   "pieces": [
+    18,
+    25,
+    26,
+    27
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both X pages explicitly report no announcements in the preceding 24 hours. The search results contain no agent confirmation."
+  },
+  {
+   "words": "Tank labeled 22 million CRV as deposited to Binance at December 24 23:58:38 UTC and 13 million to OKX at December 25 00:58:38 UTC.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The successful wallet-flow reading contains both labels, quantities and timestamps. It does not independently prove execution."
+  },
+  {
+   "words": "Binance CRV fell 3.88% from $0.4347122 to approximately $0.4178641 between December 24 23:00 and December 25 02:55 UTC.",
+   "status": "backed",
+   "pieces": [
+    30,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The completed pre-event candles give (0.41786407/0.4347122 − 1) × 100 = −3.8757%."
+  },
+  {
+   "words": "Five complete spot venues recorded approximately −29.74 million CRV of aggressor net flow before the disclosure, starting at 23:00 UTC.",
+   "status": "backed",
+   "pieces": [
+    28,
+    30,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Summing aggressive buys less sells across the five 235-minute series gives −29,743,879.09 CRV."
+  },
+  {
+   "words": "From 02:55 to 03:01 UTC, Market Truth recorded a −0.134% raw price move, −0.112% BTC-adjusted move and −1.287 million CRV net flow.",
+   "status": "backed",
+   "pieces": [
+    16,
+    24,
+    30,
     34
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "85/30 = 2.8333 million CRV and 37.4/30/356.5 = 0.3497%."
+   "note": "The six-minute EVENT window reports −0.133536%, −0.111987% and −1,286,883.28 CRV. The separate seven-bar calculation covers a different interval."
   },
   {
-   "words": "The November 5 official reference lists annual emissions of 97.16 million CRV, making the mandate equivalent to 87.5% of annual emissions or about 319 days.",
+   "words": "Four-hour spot CVD was −31,021,295.36 CRV across five complete venues, all net selling, with volume shares of Binance 42%, Coinbase 22%, OKX 16%, Bybit 12% and Kraken 8%.",
+   "status": "backed",
+   "pieces": [
+    14,
+    16,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The four-hour composite and individual venue records support the total, direction and rounded volume shares."
+  },
+  {
+   "words": "At 03:01 UTC, aggregate bid depth within 1% was $1.725 million across five venues, unchanged from the pre-event reference, making the mandate approximately 21.7 times that depth.",
    "status": "backed",
    "pieces": [
     5,
-    22,
-    34
+    14,
+    24
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Current and reference bid depth both equal $1.725M. Dividing $37.4M by $1.725M gives 21.68."
+  },
+  {
+   "words": "Bitcoin rose 1.74% over 24 hours against a normal range of −5.93% to +6.12%.",
+   "status": "cut",
+   "pieces": [
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The supplied card calculation ends partway through the spot data. The relevant market-context values are not visible."
+  },
+  {
+   "words": "The November 5 official reference lists annual emissions of 97.16 million CRV, making the mandate equivalent to 87.5% of annual emissions or approximately 319 days.",
+   "status": "backed",
+   "pieces": [
+    11,
+    21,
+    33
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "85/97.16 = 87.4846%, equivalent to 319.3 days at that rate."
+   "note": "85/97.16 = 0.87485, equivalent to approximately 319.3 days at that rate."
   },
   {
-   "words": "Tank labeled 22 million CRV as deposited at December 24 23:58:38 UTC and 13 million CRV at December 25 00:58:38 UTC.",
+   "words": "DefiLlama's holders-revenue endpoint returned $125,000 for 24 hours and $3.75 million for 30 days at 03:03 UTC on December 25.",
    "status": "backed",
    "pieces": [
     31
    ],
    "presented_as_fact": false,
-   "matters": true,
-   "note": "The successful wallet-flow reading contains both timestamps, quantities and exchange classifications."
-  },
-  {
-   "words": "Binance CRV fell 3.88% from $0.4347122 to $0.4178641 between December 24 23:00 and December 25 02:55 UTC.",
-   "status": "backed",
-   "pieces": [
-    31,
-    35
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The 235 completed candles give 0.41786407/0.4347122 − 1 = −3.8757%."
-  },
-  {
-   "words": "Five complete spot venues recorded approximately −29.74 million CRV of aggressor net flow before disclosure, starting at 23:00 UTC.",
-   "status": "backed",
-   "pieces": [
-    29,
-    31,
-    35
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Summing the five venues' aggressive buys minus sells gives −29,743,879.09 CRV. Each venue has 235 complete minutes."
-  },
-  {
-   "words": "From 02:55 to 03:01 UTC, Market Truth showed a −0.134% raw return, −0.112% BTC-adjusted return and −1.287 million CRV net flow.",
-   "status": "backed",
-   "pieces": [
-    16,
-    25,
-    31,
-    35
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The six-minute EVENT measurements give −0.133536%, −0.111987% and −1,286,883.28 CRV."
-  },
-  {
-   "words": "Four-hour spot flow was −31,021,295.36 CRV across five complete venues, with all five net selling and 100% estimated volume coverage.",
-   "status": "backed",
-   "pieces": [
-    14,
-    16
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Market Truth reports the CVD and coverage. The breadth record shows five negative venues and zero positive venues."
-  },
-  {
-   "words": "Four-hour spot volume shares were Binance 42%, Coinbase 22%, OKX 16%, Bybit 12% and Kraken 8%.",
-   "status": "cut",
-   "pieces": [
-    16
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The four-hour spot output is truncated before the venue breakdown. Piece 10 supports these percentages for trailing 24-hour turnover, a different window."
-  },
-  {
-   "words": "At 03:01 UTC, aggregate bid depth within 1% across five venues was $1.725 million, unchanged from the pre-event reference, and the mandate valuation was 21.7 times that depth.",
-   "status": "backed",
-   "pieces": [
-    5,
-    14,
-    25
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Current and pre-event bid depth are both $1.725M. Dividing $37.4M by $1.725M gives 21.68."
-  },
-  {
-   "words": "BTC rose 1.74% over 24 hours against a normal range of −5.93% to +6.12%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "No displayed output supplies the BTC 24-hour return or its normal range. The visible return ranges concern CRV."
-  },
-  {
-   "words": "DefiLlama reported Curve holders revenue of $125,000 over 24 hours and $3.75 million over 30 days at 03:03 UTC on December 25.",
-   "status": "backed",
-   "pieces": [
-    32
-   ],
-   "presented_as_fact": false,
    "matters": false,
-   "note": "The endpoint returns both amounts at 03:03:02 UTC."
+   "note": "The endpoint returned both figures at 03:03:02 UTC, before the research report was sent."
   }
  ],
  "judge_model": "gpt-6.3-astra"

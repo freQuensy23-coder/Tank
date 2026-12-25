@@ -1,0 +1,232 @@
+{
+ "statements": [
+  {
+   "words": "Avalanche Foundation authorized up to $60 million of discretionary AVAX purchases over four years starting Q1 2027, with no minimum purchases.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The framework explicitly states these terms."
+  },
+  {
+   "words": "The ceiling is only $15 million a year.",
+   "status": "not_found",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The framework describes an implied annualized pace. It establishes no binding annual execution ceiling."
+  },
+  {
+   "words": "Acquired tokens will remain in treasury for grants, validator incentives and strategic partnerships without being burned or permanently removed from supply.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "The Foundation's framework and official X announcement were both dated December 25, 2026 at 17:02 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The registry identifies AvalancheFDN as an official account. Both fetched texts display 17:02 UTC."
+  },
+  {
+   "words": "Executions depend on quarterly board approval, treasury liquidity and market conditions.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Full utilization spread evenly averages $15 million annually, approximately $41,096 daily, with no explicit annual execution limit.",
+   "status": "backed",
+   "pieces": [
+    6,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "$60 million divided by four and then by 365 gives $41,095.89 daily. The stated authorization covers 48 months."
+  },
+  {
+   "words": "The Foundation references 445.85 million circulating AVAX, a price of $8.65 and approximately $3.85 billion in market capitalization.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "The authorization represents 1.56% of reference market capitalization over four years and 0.39% annually if evenly spent. At $8.65, annual purchases would equal 1.734 million AVAX or approximately 0.39% of circulating supply.",
+   "status": "backed",
+   "pieces": [
+    6,
+    36
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective calculations give 1.5584%, 0.3896%, 1,734,104 AVAX and 0.3889% of circulating supply."
+  },
+  {
+   "words": "Holders receive no contractual payout, ownership claim or new revenue share under the framework.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The disclosed framework provides for treasury retention and ecosystem uses. It grants no such holder rights."
+  },
+  {
+   "words": "Most of the measured price rise preceded publication. Binance rose from $8.65 at 16:38 to $9.4884 immediately before 17:02, gaining 9.69%, then reached $9.6342 by 17:07, another 1.54%.",
+   "status": "backed",
+   "pieces": [
+    6,
+    14,
+    22,
+    24,
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The minute candles give returns of 9.6929% and 1.5368% respectively."
+  },
+  {
+   "words": "From 16:00 to 16:38, five spot venues recorded 763,635 aggressive buys, 808,928 sells, net selling of 45,294 AVAX and $13.635 million turnover.",
+   "status": "backed",
+   "pieces": [
+    25,
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The unrounded quantities give net flow of −45,293.69 AVAX."
+  },
+  {
+   "words": "From 16:38 to 17:02, aggressive buys totaled 2,117,784 AVAX against 1,090,980 sells, giving net buying of 1,026,805 AVAX, a 66.0% buy share and $29.081 million turnover.",
+   "status": "backed",
+   "pieces": [
+    25,
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The unrounded quantities give net buying of 1,026,804.58 AVAX."
+  },
+  {
+   "words": "From 17:02 to 17:07, aggressive buys totaled 312,801 AVAX against 186,521 sells, giving net buying of 126,280 AVAX, a 62.65% buy share and $4.783 million turnover.",
+   "status": "backed",
+   "pieces": [
+    25,
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The calculated buy share is 62.6451%."
+  },
+  {
+   "words": "Binance, Coinbase, OKX, Bybit and Kraken each had significant net buying in both the run-up and post-publication windows, with complete minute bars.",
+   "status": "backed",
+   "pieces": [
+    22,
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All ten venue-window observations have complete coverage and positive net quantities exceeding twice the square root of their respective summed squared trade sizes."
+  },
+  {
+   "words": "Between 13:07 and 17:07, native open interest across Binance, OKX and Bybit increased from 40.378 million to 45.771 million AVAX, up 13.36%. Dollar open interest increased 25.88%, partly through price appreciation.",
+   "status": "backed",
+   "pieces": [
+    10,
+    37
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The synchronized four-hour data give 13.3573% native growth and 25.8751% dollar growth, with a separate price contribution."
+  },
+  {
+   "words": "Binance's current funding estimate was 0.01% per eight hours at 17:06:59 UTC, within its stored normal range.",
+   "status": "cut",
+   "pieces": [
+    16,
+    21,
+    39
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The visible freshness data confirm the estimate timestamp. The relevant funding value and normal range are outside the displayed extracts."
+  },
+  {
+   "words": "The five covered books showed $6.225 million of asks within 1% of mid around 17:06:53 UTC, unchanged from their pre-event reference.",
+   "status": "cut",
+   "pieces": [
+    16,
+    21,
+    39
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five snapshot timestamps are visible, but the liquidity figures and comparison are truncated."
+  },
+  {
+   "words": "The Foundation cites $415 million daily spot volume. Five venue tickers total $1.743 billion at 17:05, while 24-hour candles total $507.764 million. The illustrative daily purchase pace equals 0.0081% of candle turnover.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    25,
+    30,
+    36
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The five candle totals sum to $507,764,197.54. Dividing $41,095.89 by that amount gives 0.0080935%. The exact candle query boundaries are truncated."
+  },
+  {
+   "words": "DefiLlama reports $548,000 in Avalanche chain fees over 30 days. The illustrative monthly purchase pace of $1.25 million equals 2.28 times those fees.",
+   "status": "backed",
+   "pieces": [
+    6,
+    19
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$60 million divided by 48 months gives $1.25 million, which divided by $548,000 gives 2.281."
+  },
+  {
+   "words": "Tank's tracker lists a January 3, 2027 unlock of 1.67 million AVAX worth approximately $16.09 million at the 17:07 reference price.",
+   "status": "backed",
+   "pieces": [
+    36,
+    37
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The tracker lists 1,670,000 AVAX. Multiplication by $9.6342 gives $16,089,114."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

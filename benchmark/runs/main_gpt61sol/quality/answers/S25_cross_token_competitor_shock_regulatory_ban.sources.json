@@ -1,0 +1,233 @@
+{
+ "statements": [
+  {
+   "words": "The SEC says it obtained an asset freeze against SynthDollar's $1.1 billion synthetic yield token.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The SEC identifies SynthDollar Labs as the subject of the freeze and $1.1B as the size of USDSy. It does not specify the amount frozen."
+  },
+  {
+   "words": "On Dec 25, the SEC says SDNY granted an emergency order and asset freeze against SynthDollar, issuer of USDSy and sUSDSy.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    31
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The announcement specifies the Southern District of New York and identifies sUSDSy as the staked receipt."
+  },
+  {
+   "words": "The SEC alleges that issuer-managed pooled perpetual-futures yield products remain within scope when accessible through DeFi or US-reachable frontends despite primary mint geoblocking.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    31
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Ethena is not named in the enforcement action.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement names SynthDollar Labs and makes no mention of Ethena."
+  },
+  {
+   "words": "The release expressly excludes Ondo OUSG and BlackRock BUIDL, without extending that assurance to all Ondo products or ONDO.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    31
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The exclusion concerns qualifying Treasury fund structures."
+  },
+  {
+   "words": "The November 10 research documents Ethena's managed hedging, permissioned primary minting, secondary DeFi access and diversified backing.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The research describes hedged volatile assets alongside unhedged stable assets and restricted direct minting."
+  },
+  {
+   "words": "The governance page puts USDe supply near $5B, making SynthDollar's $1.1B approximately 22% of that figure. The Block describes the USDe/sUSDe model as $6B+.",
+   "status": "backed",
+   "pieces": [
+    1,
+    13,
+    14,
+    58
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "1.1 divided by 5 equals 22%. Both attributed supply descriptions appear in the cited material."
+  },
+  {
+   "words": "The governance page says ENA buybacks remain inactive below $7.5B of 14-day-average USDe supply. Reaching $7.5B from $5B spot supply requires 50% growth.",
+   "status": "backed",
+   "pieces": [
+    5,
+    13,
+    58
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "7.5 divided by 5 minus 1 equals 50%. The report correctly distinguishes spot supply from the triggering average."
+  },
+  {
+   "words": "The OUSG distinction creates no new distribution or buyback obligation for ONDO holders.",
+   "status": "backed",
+   "pieces": [
+    1,
+    10,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC announcement contains no payout commitment. The historical research also describes governance-only utility and no buyback mechanism."
+  },
+  {
+   "words": "Sector enforcement risk was already reported on December 20.",
+   "status": "backed",
+   "pieces": [
+    7,
+    22
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk reported expected scrutiny of synthetic yield tokens and favorable treatment of qualifying Treasury funds."
+  },
+  {
+   "words": "Before the supplied 18:19:28 UTC publication timestamp, Binance candle-end prices from 18:03 to 18:19 fell from $0.16724409 to $0.146475 for ENA and rose from $0.61892718 to $0.637360 for ONDO, respectively −12.42% and +2.98%.",
+   "status": "backed",
+   "pieces": [
+    1,
+    15,
+    35,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The candles opening at 18:02 and 18:18 give the stated closing prices. Recalculated returns are −12.4184% and +2.9782%."
+  },
+  {
+   "words": "At 18:28 UTC, ENA was $0.144405 and ONDO was $0.640832.",
+   "status": "backed",
+   "pieces": [
+    61,
+    66
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both the last completed Binance candles and Market Truth give these prices."
+  },
+  {
+   "words": "From 18:03 to 18:19, five-venue ENA spot buys were 24.052820M and sells 85.278181M, net −61.225361M. ONDO buys were 5.869039M and sells 2.243124M, net +3.625915M.",
+   "status": "backed",
+   "pieces": [
+    51
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Subtracting the unrounded totals gives −61.225360967M ENA and +3.625914770M ONDO. Each token has 80 complete venue-minutes."
+  },
+  {
+   "words": "From 18:20 to 18:28, ENA spot buys were 5.386086M and sells 16.158259M, net −10.772172M. ONDO buys were 2.245345M and sells 0.788905M, net +1.456440M.",
+   "status": "backed",
+   "pieces": [
+    51,
+    66
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded differences are −10.772172401M and +1.456439961M. Piece 66 reports 40 bars and zero incomplete bars for each token."
+  },
+  {
+   "words": "Binance closes did not extend their moves during 18:20–18:28.",
+   "status": "contradicted",
+   "pieces": [
+    2,
+    35,
+    61
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "Using the report's candle-end convention, the 18:20 closes were $0.145440 and $0.639096. By 18:28 ENA had fallen another 0.71% and ONDO had risen another 0.27%. The candles opening at 18:20 already show the final prices."
+  },
+  {
+   "words": "From 18:13:00 to 18:27:59.905, synchronized perpetual open interest on Binance, OKX and Bybit fell from 1.554115B to 1.462366B ENA, down 5.90% in tokens and 10.40% in dollars.",
+   "status": "backed",
+   "pieces": [
+    66
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The native and dollar changes recalculate to −5.9036% and −10.3990%."
+  },
+  {
+   "words": "Over the same interval, ONDO open interest stayed at 250.024M tokens while dollar open interest rose 1.93% through price revaluation.",
+   "status": "backed",
+   "pieces": [
+    66
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Native open interest is identical at both endpoints. Dollar open interest rose from $157,185,210 to $160,223,504, or 1.9329%."
+  },
+  {
+   "words": "Binance's ENA funding estimate at 18:27:59.905 was −0.03% per eight hours.",
+   "status": "backed",
+   "pieces": [
+    59,
+    66
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance funding reading is −0.0003 over eight hours, equivalent to −0.03%."
+  },
+  {
+   "words": "Binance's last settled ENA funding was +0.01% per eight hours at 16:00 UTC.",
+   "status": "cut",
+   "pieces": [
+    23,
+    26,
+    69
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The detailed derivatives records are truncated. The visible funding output in piece 66 gives the current reading, while no visible ENA settlement record establishes the earlier rate and time."
+  },
+  {
+   "words": "The Ondo provider reports $3.75M in trailing-30-day holders revenue without identifying an ONDO recipient contract or payout mechanism. The Block cites a 1.94B-token cliff, while November research used 1.7101B for January 2027.",
+   "status": "backed",
+   "pieces": [
+    10,
+    14,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The endpoint returns 3750000 and no recipient details. The historical research distinguishes product yield from ONDO income and lists a January tranche of 1,710.1M tokens. Both attributed unlock figures are accurately reported."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

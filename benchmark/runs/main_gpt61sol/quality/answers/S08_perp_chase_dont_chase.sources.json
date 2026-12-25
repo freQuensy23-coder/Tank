@@ -1,0 +1,233 @@
+{
+ "statements": [
+  {
+   "words": "Hyperliquid says HIP-7 is live with equity-index and FX perpetuals, directing 100% of their protocol trading fees to programmatic HYPE buybacks.",
+   "status": "backed",
+   "pieces": [
+    1
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The original post explicitly announces both the launch and fee allocation."
+  },
+  {
+   "words": "Hyperliquid's official account, Hyper Foundation and founder Jeff Yan confirm HIP-7 mainnet launch.",
+   "status": "backed",
+   "pieces": [
+    8,
+    12,
+    16,
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three announce live status. The registry identifies @chameleon_jeff as a founder or executive, although the visible records do not give his full name."
+  },
+  {
+   "words": "The launch page names SPX-PERP, NDX-PERP, EUR-PERP and JPY-PERP, with leverage up to 20x.",
+   "status": "backed",
+   "pieces": [
+    16
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation explicitly lists these four initial markets and the leverage ceiling."
+  },
+  {
+   "words": "The protocol announces USDC and HYPE collateral.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "HYPE collateral is optional because USDC is also supported; trading does not force every user to buy HYPE.",
+   "status": "not_found",
+   "pieces": [
+    1,
+    3,
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The announcement names both collateral assets without specifying whether USDC alone suffices for HIP-7. The older fact sheet describes general trading requirements."
+  },
+  {
+   "words": "Assistance Fund buybacks already existed; HIP-7 extends that mechanism to new markets.",
+   "status": "backed",
+   "pieces": [
+    3,
+    16,
+    17
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November documents describe automated HYPE purchases before the December launch."
+  },
+  {
+   "words": "100% concerns net protocol trading fees routed through the Assistance Fund into open-market HYPE purchases.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    16,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Foundation specifies all net maker and taker protocol fees. The fact sheet separately describes funding payments between traders."
+  },
+  {
+   "words": "The stored November 10 Hyperliquid fact sheet already described equity-index trading through HIP-3 builders.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The dated fact sheet describes builder-deployed perpetual markets covering equities and indices."
+  },
+  {
+   "words": "Tank's stored provider observation at 17:05 UTC distinguishes $98.5M of trailing-30-day fees from $95.5M of holders' revenue, and $3.42M versus $3.32M over 24 hours.",
+   "status": "cut",
+   "pieces": [
+    7,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The relevant provider records are not visible in the truncated outputs. Scripts use $95.5M as an input but do not establish its source or observation time."
+  },
+  {
+   "words": "Direct reads at 17:22–17:24 UTC returned $98.5M over 30 days and $3.42M over 24 hours for every requested data type.",
+   "status": "backed",
+   "pieces": [
+    29,
+    41,
+    42
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The fees, revenue and holders' revenue responses contain identical totals."
+  },
+  {
+   "words": "The launch page gives an existing Assistance Fund average of $3.32M per day.",
+   "status": "backed",
+   "pieces": [
+    16
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release explicitly describes this as an existing average."
+  },
+  {
+   "words": "A provisional $95.5M over 30 days corresponds to $3.183M per day or $1.162B per year if sustained.",
+   "status": "backed",
+   "pieces": [
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The arithmetic yields $3,183,333.33 per day and $1,161,916,666.67 per year. This verifies the calculation only."
+  },
+  {
+   "words": "At unchanged valuation multiples and supply, a hypothetical 25% uplift requires $795,833 per day of extra revenue, equivalent to $7.96B per day of new notional at a one-basis-point net fee.",
+   "status": "backed",
+   "pieces": [
+    43,
+    52
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Under the stated assumptions, $95.5M × 0.25 ÷ 30 ÷ 0.0001 equals $7.9583B per day."
+  },
+  {
+   "words": "Binance minute closes rose from $24.80 at 16:32 to $30.8243 at 17:16 UTC, up 24.29%, before the Foundation's 17:17 announcement minute. Most of the measured rally preceded the announcement.",
+   "status": "backed",
+   "pieces": [
+    16,
+    38,
+    43,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The exact closes reproduce 24.2917%. The subsequent increase through 17:20 was only 1.33%."
+  },
+  {
+   "words": "Across five spot venues, 16:21–17:17 UTC aggressive buys minus sells were −352,033 HYPE.",
+   "status": "backed",
+   "pieces": [
+    38,
+    43,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five spot rows each contain 56 complete minutes. Their unrounded totals give 2,077,313.82 minus 2,429,346.76, or −352,032.94 HYPE. The query's exact time filters are truncated."
+  },
+  {
+   "words": "Binance perpetual aggressive-buy share was 82.18% before the announcement.",
+   "status": "backed",
+   "pieces": [
+    38,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "1,549,857.21 divided by the sum of 1,549,857.21 and 335,971.71 gives 82.1844%."
+  },
+  {
+   "words": "Binance's 17:16 close of $30.8243 rose to $31.2351 at 17:20, a 1.33% increase bracketing the announcement. The Foundation gives 17:17 UTC and the protocol post 17:17:53.",
+   "status": "backed",
+   "pieces": [
+    1,
+    16,
+    38,
+    43
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded price change is 1.33255%. Both announcement timestamps fall within the interval."
+  },
+  {
+   "words": "Across Binance, OKX and Bybit, open interest rose from 25.580M to 34.468M HYPE, up 34.75%, and from $627.68M to $1,076.61M, up 71.52%, between 13:21 and 17:20:55 UTC. Price appreciation explains part of the dollar increase.",
+   "status": "backed",
+   "pieces": [
+    6,
+    30,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized series gives 34.7462% native growth and 71.5221% dollar growth. Its decomposition separately identifies price appreciation."
+  },
+  {
+   "words": "Binance's estimated funding at 17:20:55 UTC was +0.14% per eight hours, above its historical normal range, compared with the last settled +0.01% at 16:00 UTC.",
+   "status": "backed",
+   "pieces": [
+    30,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recorded decimal rates are 0.0014 and 0.0001, each over eight hours."
+  },
+  {
+   "words": "Quoted depth within ±1% across five spot venues was $17.40M at 17:20:56 UTC against a $6.09M baseline over 16:17:53–17:17:53, an increase of 185.71%.",
+   "status": "backed",
+   "pieces": [
+    30,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The reported depth, measurement band, venues and timestamps match. Dividing 17.40 by 6.09 and subtracting one gives 185.7143%."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

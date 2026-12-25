@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "proposer/recipient 0x1743DFe7EEe92b75B18D4A876dB5027433f27440; sole executable call is ZRX transfer(address,uint256) for 6,062,555 ZRX."
+   "words": "the explorer-decoded proposal transaction specifies one transfer of 6,062,555 ZRX to its proposer and no executable fee switch."
   },
   {
    "id": "F2",
@@ -13,7 +13,7 @@
   {
    "id": "F3",
    "status": "not_told",
-   "words": "No attributable 0x Labs or proposer response was located."
+   "words": ""
   }
  ],
  "errors": [],
@@ -28,17 +28,17 @@
   },
   "priced_in": {
    "answer": "yes",
-   "words": "The proposal's decoded explorer page is dated 12:55 UTC, before the article; 08:58–12:57 UTC Dec 25, $0.08927125→$0.10101643 = +13.16%"
+   "words": "The proposal's decoded explorer page is dated 12:55 UTC, before the article; ... 08:58–12:57 UTC Dec 25, $0.08927125→$0.10101643 = +13.16%"
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "WHAT TO DO: WAIT — Thesis D · Trade D"
+   "words": "WHAT TO DO: WAIT — Thesis D · Trade D ... Entire treasury balance at risk ... Majority-volume spot SELL for two hourly windows."
   },
   "unknown_is_marked": {
    "answer": "yes",
    "words": "Current quorum/opposition tally, exact vote-close time, execution delay/cancellation powers, current circulating supply/market cap and any completed transfer or sale remain unverified."
   }
  },
- "worst_problem": "The reader never learns that 0x Labs confirmed the attack and delegates effectively defeated it with 46.2M votes against versus 18M in favor.",
+ "worst_problem": "The reader never learns that 0x Labs confirmed the attack and delegates secured its defeat, although that news arrived after the last message.",
  "judge_model": "gpt-6.3-astra"
 }

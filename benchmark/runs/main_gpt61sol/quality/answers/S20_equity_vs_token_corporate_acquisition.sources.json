@@ -1,0 +1,243 @@
+{
+ "statements": [
+  {
+   "words": "PayPal says it agreed to acquire Degensoft, 1inch’s commercial operator, but excludes the token and DAO.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both pieces were available before the first card."
+  },
+  {
+   "words": "1INCH token holders receive $0 and have no equity or revenue claim.",
+   "status": "backed",
+   "pieces": [
+    3,
+    17,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 3 explicitly established this before the first card."
+  },
+  {
+   "words": "PayPal's December 25 FAQ confirms a signed $850 million cash purchase of all Degensoft equity, targeting Q2 2027 closing subject to regulatory approvals.",
+   "status": "backed",
+   "pieces": [
+    9,
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The full FAQ became available after the first card and before the report. It confirms the price, 100% equity purchase and conditional closing target."
+  },
+  {
+   "words": "The 1inch DAO's own statement confirms it is not a party and receives $0.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The DAO Security Council explicitly confirms both points."
+  },
+  {
+   "words": "Degensoft shareholders receive consideration if the deal closes.",
+   "status": "backed",
+   "pieces": [
+    11,
+    17,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The DAO search result attributes 100% of proceeds to Degensoft shareholders, consistent with the equity purchase."
+  },
+  {
+   "words": "The dApp, Swap API and commercial fees belong to Degensoft. Governance resolution 1IP-88 already separated these commercial revenues in September 2025.",
+   "status": "backed",
+   "pieces": [
+    4,
+    17,
+    18,
+    19
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The public governance document records passage on September 27, 2025 and exclusive commercial revenue rights for Degensoft."
+  },
+  {
+   "words": "PayPal says its future Crypto/Venmo integration has no 1inch token utility, staking requirement or fee sharing.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The FAQ explicitly excludes all three mechanisms."
+  },
+  {
+   "words": "Token governance remains tied to the separate DAO treasury and Aqua fees. DAO income is not a distribution to holders.",
+   "status": "backed",
+   "pieces": [
+    4,
+    17,
+    18,
+    19,
+    25,
+    26
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The governance documents and provider data distinguish DAO fee income from zero holder revenue."
+  },
+  {
+   "words": "No new token-buying, redemption, burn or supply-change mechanism is established.",
+   "status": "backed",
+   "pieces": [
+    4,
+    17,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The FAQ excludes token purchases, conversion and redemption. The existing token documentation describes fixed supply and no economic buyback or burn program."
+  },
+  {
+   "words": "Using Bloomberg's reported token caps, the $850 million purchase price equals 7.94× the $107 million pre-headline cap and 6.20× the roughly $137 million subsequent cap.",
+   "status": "backed",
+   "pieces": [
+    9,
+    17,
+    45
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "850/107 = 7.9439 and 850/137 = 6.2044. Bloomberg supplies both market caps."
+  },
+  {
+   "words": "The DAO reports approximately $4.54 million in treasury assets and $8,400 per month in USDC fees.",
+   "status": "backed",
+   "pieces": [
+    18,
+    20,
+    25
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The DAO statement gives both amounts. The provider reports $8,410 over 30 days."
+  },
+  {
+   "words": "Annualized DAO fee income is $100,800, and the reported $137 million token cap represents approximately 1,359× that income.",
+   "status": "backed",
+   "pieces": [
+    9,
+    18,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "8,400 × 12 = 100,800 and 137,000,000/100,800 = 1,359.13."
+  },
+  {
+   "words": "The earliest located PayPal release is stamped 17:58 UTC on December 25, with minute precision.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The FAQ text displays December 25, 2026 at 17:58 UTC without seconds."
+  },
+  {
+   "words": "Binance minute closes were $0.07608236 at 17:13, $0.09571425 at 17:58 and $0.09702431 at 18:03 UTC, representing gains of 25.80% and 1.37%. Most of the rally preceded the located release and Bloomberg headline.",
+   "status": "backed",
+   "pieces": [
+    1,
+    15,
+    17,
+    27,
+    40,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The candles are labeled by opening minute. Using their end times gives returns of 25.8035% and 1.3687%. Bloomberg's publication timestamp is 17:59:09 UTC."
+  },
+  {
+   "words": "Across the five covered spot venues, aggressive buys and sells were 21,488,587.30 and 25,114,953.16 tokens during 17:00–17:58, then 1,432,656.01 and 1,681,813.57 during 17:58–18:03.",
+   "status": "backed",
+   "pieces": [
+    15,
+    40,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Summing the five venues reproduces both pairs. Each venue has 58 and 5 complete bars respectively."
+  },
+  {
+   "words": "Net spot flows were −3,626,365.86 and −249,157.57 tokens, exceeding the respective sell-significance thresholds of 628,477.36 and 147,847.45 tokens.",
+   "status": "backed",
+   "pieces": [
+    15,
+    40,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Subtracting unrounded sales from purchases reproduces both imbalances. Twice the square root of each period's summed squared quantities reproduces the thresholds."
+  },
+  {
+   "words": "Perpetual aggressive buy shares across Binance, OKX and Bybit were 82.07% during 17:00–17:58 and 83.66% during 17:58–18:03.",
+   "status": "backed",
+   "pieces": [
+    52,
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Dividing aggregate dollar buys by aggregate dollar turnover gives 82.0735% and 83.6555%."
+  },
+  {
+   "words": "Combined native open interest rose from 205.303399 million to 271.429194 million tokens between 17:00 and 17:57, up 32.21%, then from 273.022876 million to 276.210240 million between 17:58 and 18:02:59.859, up 1.17%.",
+   "status": "backed",
+   "pieces": [
+    31,
+    42,
+    52,
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Summing the three venues' native readings gives changes of 32.2088% and 1.1674%."
+  },
+  {
+   "words": "At 18:02:59.859 UTC, Binance, OKX and Bybit each estimated positive funding at 0.14% per eight hours, versus their last settled 0.01% at 16:00 UTC. At that estimated rate, a $10,000 long costs $14 per settlement.",
+   "status": "backed",
+   "pieces": [
+    31
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Each venue reports an estimate of 0.0014 and a settled rate of 0.0001. Multiplying $10,000 by 0.0014 gives $14."
+  },
+  {
+   "words": "Combined bid-plus-ask depth within 1% was $3 million across five spot venues at 18:03, unchanged from baseline, with unchanged spreads. By 18:07 the Binance reference remained about $0.097024.",
+   "status": "backed",
+   "pieces": [
+    27,
+    31,
+    55,
+    60
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Bid and ask depth were $1.5 million each, baseline depth was $3 million and the spread ratio was 1.0. The 18:07 reference observation was $0.097024."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "But neither party has confirmed it, no committed buying amount exists, and the stage remains RUMOR."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Armed official-source checks every 30 minutes for 24 hours, next at 18:12 UTC on 25 December."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Lighter (LIT) · X post\nTier10k reports that Robinhood could launch US spot trading of Lighter (LIT) as soon as today"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$48.64M OKX + $36.48M Bybit + $24.32M Kraken = $109.44M"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The earliest publication located is Tier10k at 17:34:54. [...] $1.92 in the 17:23 bar → $1.99424 in the last fully pre-post bar, +3.87%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not open a new position solely on this rumor [...] Confirmation plus sustained demand would change my view; denial would invalidate the listing thesis."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Listing approval, live trading, US/state eligibility, launch time, customer purchases and revenue terms remain unverified."
+  }
+ },
+ "worst_problem": "The reader never received an update confirming that Robinhood had launched LIT spot trading across 48 US states.",
+ "judge_model": "gpt-6.3-astra"
+}

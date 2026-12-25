@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Comments close March 25, 2027; nothing takes effect without a final rule"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "It applies to offshore/non-US issuers that geo-block US retail solicitation and explicitly includes Ethena's current structure."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "LEVEL: MATERIAL"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · Ethena (ENA) · official source\nCFTC and Treasury proposed 105% collateral standards for US retail synthetic-dollar issuers"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "applying 105% to a $5.0B liability base gives $5.25B of collateral, or $250M above 100%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier copy of this specific proposal was found in the searched stored items or web results. Over 17:22–17:37, price fell 5.35%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would make no new directional trade solely on this notice. ... verified spot selling. ... a full hour of stabilized price with balanced or buying-led flow"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Legal analysis rests on the readable Federal Register summary, not a complete provision-by-provision review. ... The first-publication minute remains uncertain."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

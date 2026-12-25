@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Both companies confirm a live agent-billing integration."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Before the 17:41 announcement minute, minute prices rose 2.7500→2.91740079 USDT: (2.91740079/2.75−1)×100=6.09%. Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive spot selling exceeded buying"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · NEAR (NEAR) · media report\nNEAR Protocol announced a live CoreWeave integration that settles AI compute invoices on NEAR mainnet"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "3,304,709.12 NEAR bought − 10,464,912.21 sold = −7,160,203.09 NEAR."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Before the 17:41 announcement minute, minute prices rose 2.7500→2.91740079 USDT: (2.91740079/2.75−1)×100=6.09%. No earlier CoreWeave announcement was found"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not add NEAR solely on this announcement or chase it near the observed 2.926 USDT. Commercial validation is real, but incremental token cash flow is unmeasured and the price had already advanced before publication. I would reconsider after identifiable paid settlements show sustained net fee capture and broad spot buying supports the price."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Market Truth calls absorption a candidate, not a confirmed explanation."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

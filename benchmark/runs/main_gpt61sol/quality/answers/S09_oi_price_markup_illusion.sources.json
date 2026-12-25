@@ -1,0 +1,238 @@
+{
+ "statements": [
+  {
+   "words": "World says World Pay is live across 42 million Visa/Stripe-enabled merchant terminals in World App.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both sources were available before the initial card. The figure describes claimed acceptance reach."
+  },
+  {
+   "words": "World’s X post claims availability in 110+ countries.",
+   "status": "backed",
+   "pieces": [
+    1,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "World’s official release and CEO say World Pay is live across 42M merchant terminals.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    5,
+    32
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Alex Blania confirms the figure. The fact sheet identifies him more precisely as CEO of Tools for Humanity, and the registry associates him with World."
+  },
+  {
+   "words": "World’s launch FAQ says users spend Circle’s USDC on World Chain and merchants receive local fiat.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    28
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The FAQ specifies settlement in USDC and local fiat. The registry identifies Circle as the USDC issuer."
+  },
+  {
+   "words": "The Foundation subsidizes gas in Ethereum’s ETH.",
+   "status": "backed",
+   "pieces": [
+    3,
+    28,
+    47
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The product-specific FAQ explicitly names World Foundation as the gas sponsor."
+  },
+  {
+   "words": "Interchange revenue goes to the issuing partner and Tools for Humanity, not World token holders.",
+   "status": "backed",
+   "pieces": [
+    3,
+    28
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The FAQ names both recipients and excludes protocol fee sharing."
+  },
+  {
+   "words": "No World token fee, burn, buyback, holding or staking requirement exists for this product.",
+   "status": "backed",
+   "pieces": [
+    3,
+    28
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five exclusions appear explicitly in the launch FAQ."
+  },
+  {
+   "words": "Visa’s and Stripe’s checked X profiles show no recent announcement.",
+   "status": "backed",
+   "pieces": [
+    51,
+    52
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both profiles report no announcements in the preceding 24 hours."
+  },
+  {
+   "words": "World’s July 28, 2026 tokenomics page already states that gas is paid in ETH and holders receive no programmatic fee share, buyback or burn.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The displayed date and all four economic terms match."
+  },
+  {
+   "words": "The blog displays 17:21 UTC at minute precision and the exact X-post time was 17:21:45 UTC on December 25, 2026.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The stored X record explicitly marks its publication timestamp as exact."
+  },
+  {
+   "words": "World’s published daily unlock rate is approximately 2.9M WLD, equivalent to 0.45% of 639.624M WLD of covered 24-hour spot turnover across five venues at 17:23 UTC.",
+   "status": "backed",
+   "pieces": [
+    7,
+    17,
+    46
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "2,900,000 divided by 639,623,879.2915 times 100 gives 0.45339%. All five ticker timestamps are 17:23 UTC."
+  },
+  {
+   "words": "Fourteen days at the unchanged daily unlock rate would unlock approximately 40.6M tokens.",
+   "status": "backed",
+   "pieces": [
+    17,
+    46
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "2.9M multiplied by 14 gives 40.6M. The projection is conditional on an unchanged rate."
+  },
+  {
+   "words": "Binance rose 12.03% from 0.86283586 to 0.96661333 USDT in the full hour before the announcement minute.",
+   "status": "backed",
+   "pieces": [
+    1,
+    26,
+    38,
+    46
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 60 complete pre-event candles give a return of 12.02749%. The output labels the window PRE_60M without printing its exact endpoints."
+  },
+  {
+   "words": "Before the post, five spot venues recorded 11.892M WLD of aggressive buying and 10.149M of selling, for net buying of approximately 1.742M WLD.",
+   "status": "backed",
+   "pieces": [
+    26,
+    38,
+    46
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded totals give 11,891,779.60 minus 10,149,482.92 = 1,742,296.67 WLD. Subtracting the displayed rounded inputs alone gives 1.743M."
+  },
+  {
+   "words": "Each of the five venues passed Tank’s size-adjusted flow significance test before the announcement.",
+   "status": "backed",
+   "pieces": [
+    26,
+    38,
+    46
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Each venue’s net buying exceeds twice the square root of its summed squared trade quantities."
+  },
+  {
+   "words": "During the four full post-announcement minutes, Binance rose 0.31% from 0.97258667 to 0.97557333 USDT.",
+   "status": "backed",
+   "pieces": [
+    1,
+    26,
+    38,
+    46
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The four complete POST_FULL_MINUTES candles give 0.30708%. The output does not separately print the window endpoints."
+  },
+  {
+   "words": "Post-announcement aggressive buys were 824,316.72 WLD and sells were 719,261.57 WLD, giving net buying of 105,055.15 WLD above the combined 78,011.48 threshold, with no individual venue passing.",
+   "status": "backed",
+   "pieces": [
+    26,
+    38,
+    46
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The aggregate subtraction and significance threshold match. All five individual net flows are below their respective thresholds."
+  },
+  {
+   "words": "From 16:27:00 to 17:26:58.784 UTC, synchronized open interest fell from 251.490M to 247.787M WLD, down 1.47%, while dollar open interest rose from $216.475M to $241.734M, up 11.67%.",
+   "status": "backed",
+   "pieces": [
+    47,
+    48,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The unrounded observations give −1.47260% in token units and +11.66836% in dollars. The implied dollar price per token increased."
+  },
+  {
+   "words": "From 17:22:00 to 17:26:58.784 UTC, Binance, OKX and Bybit combined showed native open interest up 0.0151% and dollar open interest up 0.3222%.",
+   "status": "backed",
+   "pieces": [
+    54
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized event observations give +0.0150807% and +0.3222119%, respectively."
+  },
+  {
+   "words": "At the 17:25 UTC cutoff, five spot books showed $3.9M of bids and $3.9M of asks within 1% of mid-price, with combined depth unchanged against the sampled pre-event baseline.",
+   "status": "cut",
+   "pieces": [
+    15,
+    30,
+    56
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Piece 15 identifies the relevant liquidity fields. Piece 30 requests the liquidity figures, but its output is truncated before that section. The supplied Tank calculation is also incomplete."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

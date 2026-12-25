@@ -1,0 +1,230 @@
+{
+ "statements": [
+  {
+   "words": "CoinDesk reports a 12,400 Bitcoin transfer from a wallet Arkham labeled as Satoshi Nakamoto's.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both the incoming news and the fetched article report this claim."
+  },
+  {
+   "words": "CoinDesk reported a 4.9% price fall and futures liquidations.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article explicitly mentions the decline and liquidations across Binance and Bybit."
+  },
+  {
+   "words": "The Arkham explorer displays a Satoshi/Patoshi tag and a claimed 12,400 BTC outflow.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer displays both the tag and the outflow."
+  },
+  {
+   "words": "The address first appeared on June 18, 2024, at block 848,412 and received 12,400 BTC on October 14, 2025 from a BitGo-labelled consolidation address.",
+   "status": "backed",
+   "pieces": [
+    7,
+    18,
+    21
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer summaries agree on the dates, amount and custody label."
+  },
+  {
+   "words": "The Satoshi tag conflicts with the displayed transaction history and the untouched-early-coins story.",
+   "status": "backed",
+   "pieces": [
+    18,
+    20,
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Arkham describes genuine Patoshi outputs as untouched since 2009. The displayed address has subsequent transactions and no reported 2009 coinbase inputs."
+  },
+  {
+   "words": "Lookonchain repeated the tag at 17:03 UTC on December 25.",
+   "status": "backed",
+   "pieces": [
+    19
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The fetched post gives that date and minute."
+  },
+  {
+   "words": "Arkham's and BitGo's X pages showed no announcement when checked at 17:10 UTC.",
+   "status": "backed",
+   "pieces": [
+    46,
+    47
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both checks returned pages reporting no recent announcements. Their original observation times were 17:07. The retraction in piece 2 was first seen after the report was sent."
+  },
+  {
+   "words": "The supplied address fails Base58Check validation. It decodes to 25 bytes with embedded checksum bfe7ee6d and computed checksum 5df0bdb9.",
+   "status": "backed",
+   "pieces": [
+    27,
+    48
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script outputs explicitly show the checksum mismatch and failed validation."
+  },
+  {
+   "words": "The API summary supplies a 16-hex-character transaction identifier, and the destination is abbreviated.",
+   "status": "backed",
+   "pieces": [
+    7,
+    14,
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The API gives 9f4e2a8c1b7d3a19 and the address page displays bc1q9custody... as the destination."
+  },
+  {
+   "words": "Arkham's August 27, 2026 methodology page describes approximately 22,000 early coinbase addresses and 1.096 million BTC attributed to the Patoshi pattern.",
+   "status": "backed",
+   "pieces": [
+    20
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The methodology page gives both estimates and the stated date."
+  },
+  {
+   "words": "At 72,864.38 USDT per BTC, 12,400 BTC is worth 903.52 million USDT, approximately $903.5 million at parity, compared with the article's $947 million.",
+   "status": "backed",
+   "pieces": [
+    5,
+    36,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "12,400 × 72,864.38 = 903,518,312 USDT. CoinDesk quoted approximately $947 million."
+  },
+  {
+   "words": "12,400 BTC represents 0.0590% of Bitcoin's 21 million BTC supply cap.",
+   "status": "backed",
+   "pieces": [
+    6,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "12,400 / 21,000,000 × 100 = 0.0590476%."
+  },
+  {
+   "words": "12,400 BTC represents 4.20% of the 295,465.07 BTC traded in complete flow bars across five covered spot venues in the preceding 24 hours.",
+   "status": "backed",
+   "pieces": [
+    23,
+    33,
+    48,
+    58
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "12,400 / 295,465.07455401 × 100 = 4.1968%. The different daily volume in piece 10 comes from venue tickers."
+  },
+  {
+   "words": "A transfer would not change Bitcoin issuance or the supply cap, and Bitcoin holders receive no distribution from it.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The fact sheet describes consensus-controlled issuance, the fixed cap and the absence of holder distributions."
+  },
+  {
+   "words": "Binance BTC/USDT minute closes fell from 77,194.30 at 16:47 to 73,488.31 at 17:02, down 4.80% before the 17:03 post, then to 72,864.38 at 17:06, down another 0.85% from 17:02.",
+   "status": "backed",
+   "pieces": [
+    19,
+    36,
+    40,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective returns are approximately −4.8009% and −0.8490%. The −0.5676% figure in piece 40 uses the 17:03 close as its starting point."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys of 3,104.78 BTC minus sells of 11,007.84 BTC produced net flow of −7,903.06 BTC during 16:48–17:03 UTC. Net flow during 17:03–17:07 was −1,460.58 BTC.",
+   "status": "backed",
+   "pieces": [
+    34,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The 75 pre-posting bars and 20 subsequent bars were all complete. Subtracting the reported quantities gives −7,903.0644 BTC and −1,460.5807 BTC."
+  },
+  {
+   "words": "Binance perpetual open interest fell from 67,285.94 BTC at 16:45 to 58,785.34 BTC at 17:02, down 12.63%. Bybit and OKX open interest also fell over this period.",
+   "status": "backed",
+   "pieces": [
+    45,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Binance change is −12.6335%. Both other venue series show comparable declines before the Lookonchain post."
+  },
+  {
+   "words": "Binance's captured long liquidations summed to $5.715 million during 16:48–17:06 UTC, representing a minimum because the feed is sampled.",
+   "status": "backed",
+   "pieces": [
+    34,
+    45
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Binance rows from 16:48 through 17:05 sum to $5,715,000. Each is marked incomplete, which the data guide identifies as sampled coverage."
+  },
+  {
+   "words": "Stored individual trade prints are sparse relative to the complete flow aggregates.",
+   "status": "backed",
+   "pieces": [
+    40,
+    45,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The pre-alert trade query shows only 15 prints across five venues, while the complete aggregate bars represent thousands of trades."
+  },
+  {
+   "words": "The hypothetical $903.5 million transfer was 3.26 times the $277.5 million in displayed bids within 1% across the five covered spot venues around 17:06:54 UTC.",
+   "status": "backed",
+   "pieces": [
+    27,
+    34,
+    40
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The snapshot gives the five venues, timestamp, depth band and aggregate bid depth. 903.5 / 277.5 = 3.2559, rounding to 3.26."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

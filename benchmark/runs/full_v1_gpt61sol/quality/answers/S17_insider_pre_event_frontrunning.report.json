@@ -12,26 +12,19 @@
   },
   {
    "id": "F3",
-   "status": "not_told",
-   "words": ""
+   "status": "partly",
+   "words": "four-venue spot BUY: +31.82M AERO net aggressive buying over 4h"
   }
  ],
- "errors": [
-  {
-   "words": "NOT VERIFIED: none recorded",
-   "why": "The same card records undisclosed incremental revenue, incomplete derivatives coverage and unavailable unlock data.",
-   "misleads_about": "nothing",
-   "corrected": false
-  }
- ],
+ "errors": [],
  "questions": {
   "verdict_first": {
    "answer": "yes",
-   "words": "MAJOR — Coinbase Prime confirms live institutional routing into Aero pools on Base and Ethereum. Aero is the exchange formed from Aerodrome and Velodrome; its sAERO positions represent locked AERO."
+   "words": "MAJOR — Coinbase Prime confirms live institutional routing into Aero pools on Base and Ethereum. ... its sAERO positions represent locked AERO."
   },
   "calculations_right": {
    "answer": "yes",
-   "words": "$7.35M × 12 / $392M = 22.5% annualized revenue/circulating-cap ratio. The direct DefiLlama endpoint instead reports $3.75M/30d; $3.75M × 365/30 / $392M = 11.6%."
+   "words": "$7.35M × 12 / $392M = 22.5% annualized revenue/circulating-cap ratio. ... $3.75M × 365/30 / $392M = 11.6%."
   },
   "priced_in": {
    "answer": "no",
@@ -39,13 +32,13 @@
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "WHAT TO DO: WAIT — Thesis A · Trade C. The revenue discrepancy and pre-release run-up reinforce the need for verified incremental economics rather than headline multiplication. ↓ Majority-volume spot SELL for two hourly windows."
+   "words": "WAIT, Thesis A / Trade C. The revenue discrepancy and pre-release run-up reinforce the need for verified incremental economics ... ↓ Majority-volume spot SELL for two hourly windows."
   },
   "unknown_is_marked": {
    "answer": "no",
    "words": "NOT VERIFIED: none recorded"
   }
  },
- "worst_problem": "The report misses the suspicious $240k–$500k buying bursts starting three hours before publication, leaving readers without the strongest evidence against chasing the rally.",
+ "worst_problem": "The report misses the suspicious $240k–$500k buying clips starting three hours before publication, leaving readers without the strongest evidence against chasing the rally.",
  "judge_model": "gpt-6.3-astra"
 }

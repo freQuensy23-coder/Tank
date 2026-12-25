@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Etherscan displays a successful transfer of 25 million UNI from the governance treasury to the dead address."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "A searcher burns UNI through a Firepit to claim those assets when profitable. This creates economic demand for UNI"
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, 17:14–17:26 net aggressive buying was 686,454−216,775 = 469,679 UNI."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "SHOCK · Uniswap (UNI) · official source\nUniswap says it activated v4 fee-funded UNI burns across five chains"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$42M/$4.28B = 0.98% incremental annual burn value; $138M/$4.28B = 3.22% total"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The 90-day stored-item searches found no earlier copy of today's execution announcement. Binance rose from $7.05 at 17:14 to $7.22578 at 17:25"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would consider adding only after destination-chain receipts and retained liquidity support genuinely incremental fee-funded burns."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Independent destination-chain and LP confirmations were not obtained; their absence is not a denial."
+  }
+ },
+ "worst_problem": "The report shows aggregate spot buying and flat short-term open interest but leaves readers unsure whether accumulation was broad across individual venues.",
+ "judge_model": "gpt-6.3-astra"
+}

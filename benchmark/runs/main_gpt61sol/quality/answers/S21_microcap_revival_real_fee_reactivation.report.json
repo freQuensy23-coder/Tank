@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Moving from zero default fees to live Euler-token payment auctions changes token demand. ... a 20% default protocol share on Ethereum and Monad"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield. ... The issuer also reports removing the 2.718% annual mint option."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "net aggressive buying on Binance, Coinbase and Kraken. ... It does not establish accumulation or distribution. ... Confidence is MEDIUM"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "SHOCK · Euler (EUL) · official source\nEuler reports live fee-funded token buybacks at a 20% protocol fee share"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Claimed $5.6M/year ÷ $22.83M = 24.53%, not a cash yield."
+  },
+  "priced_in": {
+   "answer": "no",
+   "words": "I cannot resolve execution time or the first public disclosure from those alone."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "Wait for the vault-fee calculation and completed auctions with treasury receipts, preferably over two cycles. ... fee-base disappointment or treasury recycling would weaken it."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "The structure is significant, but realized buying and the claimed revenue scale remain unverified."
+  }
+ },
+ "worst_problem": "The reader gets evidence of buying across three spot exchanges but misses the significance of the early accumulation and cannot tell how much was already priced in.",
+ "judge_model": "gpt-6.3-astra"
+}

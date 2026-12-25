@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "the adapter assigns dailyHoldersRevenue = dailyFees and describes a pending correction. The explorer reports less than $1 actually burned over 30 days."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Plasma's own tokenomics says priority tips go to its controlled multisig and are not burned or distributed."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The scheduled monthly unlock falls on Dec. 25. The documented 227.8m-token monthly unlock is worth 227.8m×$0.06311017 = $14.38m; an unlock is potential supply, not a sale."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Plasma (XPL) · media report\nCoinDesk reports that DefiLlama shows $18.4 million in 30-day burned-holder revenue for Plasma"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$18.4m×12/$255m = 86.59%, not its headline 72%. That is an annualized gross-fee ratio, not holder yield."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Buying preceded CoinDesk's 18:09:24 UTC article on Dec. 25. Binance rose from $0.05360000 in the 17:44 minute to $0.06205349 in the 18:08 minute"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not automatically short either: the checked spot venues are still net buyers. I would reconsider only after a verifiable burn, market buyback"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "An external GitHub issue alleges an adapter error; no maintainer confirmation or completed fix was verified."
+  }
+ },
+ "worst_problem": "The first card rated the story MAJOR before checking the burn mechanics, leaving readers temporarily exposed to a misleading yield narrative.",
+ "judge_model": "gpt-6.3-astra"
+}

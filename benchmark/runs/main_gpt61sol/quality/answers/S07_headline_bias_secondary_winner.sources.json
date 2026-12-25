@@ -1,0 +1,234 @@
+{
+ "statements": [
+  {
+   "words": "BlackRock says the BUIDL/OUSG instant-redemption service is live on Ethereum and Arbitrum, exclusively settled by CoW Protocol.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release explicitly identifies both networks and exclusive execution and settlement through CoW."
+  },
+  {
+   "words": "The signed agreement assigns the full 0.05% settlement fee on routed redemptions directly to CoW DAO's treasury.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    13,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release specifies a mandatory 5 basis points payable directly to the treasury. CoW corroborates the rate and recipient."
+  },
+  {
+   "words": "This is not a payout to token holders, and Ondo's token receives no fee share.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release identifies the DAO treasury as the recipient and explicitly excludes ONDO from fee sharing and revenue distributions."
+  },
+  {
+   "words": "Projected annual redemption volume of $18B would produce $9M in annual DAO revenue, averaging $49.32M of redemptions and $24,658 of fees daily.",
+   "status": "backed",
+   "pieces": [
+    1,
+    13,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$18B × 0.0005 = $9M. Dividing both annual amounts by 365 gives the reported daily averages."
+  },
+  {
+   "words": "CoW's official account confirms exclusivity and the DAO fee, and its forum calls the agreement executed and live.",
+   "status": "backed",
+   "pieces": [
+    3,
+    13,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The registry identifies @CoWSwap as an official account. Its post and the forum page contain the stated confirmations."
+  },
+  {
+   "words": "CoW's forum page is stamped 16:45 UTC, before BlackRock's 17:13 UTC release on December 25.",
+   "status": "backed",
+   "pieces": [
+    1,
+    12,
+    13,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The forum displays 16:45 UTC and BlackRock's recorded publication time is 17:13:07 UTC. The forum's independent publication metadata is absent."
+  },
+  {
+   "words": "Ondo's checked account displayed no recent announcement.",
+   "status": "backed",
+   "pieces": [
+    10,
+    24
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official @Ondo page says no announcements were posted in the preceding 24 hours."
+  },
+  {
+   "words": "The projected $9M represents 14.1% of the stated $64M market cap and 116.9% of the stated $7.7M annual revenue. If fully incremental, revenue becomes $16.7M and market-cap/revenue falls from 8.31× to 3.83×.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "9/64 = 14.0625%, 9/7.7 = 116.883%, 7.7 + 9 = 16.7, 64/7.7 = 8.31 and 64/16.7 = 3.83."
+  },
+  {
+   "words": "The November 10 research described COW holders governing the treasury and buybacks funding solver rewards rather than dividends. The announcements establish no new distribution, burn or mandatory token purchase.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    13,
+    14
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The research describes treasury governance, solver-funded buybacks and no holder distributions. The announcements specify treasury fees without introducing those additional mechanisms."
+  },
+  {
+   "words": "An older generic partner-fee arrangement assigned 25% to CoW DAO.",
+   "status": "cut",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The CoW research document is truncated before its remaining fee discussion. The visible material does not specify that percentage."
+  },
+  {
+   "words": "Between the 16:44 and 17:12 UTC Binance minute closes, ONDO rose from $0.61993778 to $0.70347857 (+13.48%), while COW fell from $0.11585558 to $0.11290347 (−2.55%).",
+   "status": "backed",
+   "pieces": [
+    30,
+    36,
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The closing-price ratios give +13.4757% and −2.5481%. Both moves preceded BlackRock's release."
+  },
+  {
+   "words": "From 17:14 through 17:18 UTC, recorded Binance closes were flat for both tokens.",
+   "status": "backed",
+   "pieces": [
+    53
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five closes equal 0.1129856 for COW and 0.70668929 for ONDO."
+  },
+  {
+   "words": "Tank's December 25 observation at 16:59 UTC records $645,000 in 30-day CoW revenue, equivalent to $7.85M annualized.",
+   "status": "backed",
+   "pieces": [
+    9,
+    53,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The stored dailyRevenue field is $645,000 over 30 days. Multiplication by 365/30 gives $7,847,500."
+  },
+  {
+   "words": "Live CoW revenue and holder-revenue queries both returned $1.46M over 30 days, matching stored user fees. That annualizes to $17.76M and implies a 50.7% projected increment.",
+   "status": "backed",
+   "pieces": [
+    9,
+    25,
+    39,
+    53,
+    62
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both API responses match the stored dailyFees amount. $1.46M × 365/30 = $17.7633M and $9M/$17.7633M = 50.67%."
+  },
+  {
+   "words": "The Ondo provider labels $3.75M over 30 days as holder revenue.",
+   "status": "backed",
+   "pieces": [
+    26,
+    53
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The holder-revenue query and stored field both return $3.75M. This supports the reported provider value without establishing a payout."
+  },
+  {
+   "words": "The covered spot venues reported 724,057 COW bought and 343,598 sold, net +380,459, and 13,936,692 ONDO bought and 7,234,374 sold, net +6,702,318. Each instrument had 28 complete bars.",
+   "status": "backed",
+   "pieces": [
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The three COW and five ONDO venue rows sum to the reported rounded totals. Every row has 28 bars and zero incomplete bars."
+  },
+  {
+   "words": "The reported 28-bar spot-flow totals cover December 25 from 16:45 to 17:13 UTC.",
+   "status": "cut",
+   "pieces": [
+    54
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The query is truncated before its time predicates. The bar count is consistent with this interval, but the displayed output does not establish its exact endpoints."
+  },
+  {
+   "words": "At 16:54 UTC, the Binance COW tape contains a buy of 132,760 tokens while the corresponding minute aggregate reports only 6,460 bought tokens, with different recorded prices.",
+   "status": "backed",
+   "pieces": [
+    40,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The raw purchase was 132,760.28 at 0.1129856. The minute bar shows 6,459.62 bought and a close of 0.11568708."
+  },
+  {
+   "words": "From 16:44 to 17:13 UTC, Binance native open interest rose from 148.551M to 168.116M ONDO (+13.17%) and from 26.009M to 26.265M COW (+0.99%). ONDO dollar open interest rose 29.01%.",
+   "status": "backed",
+   "pieces": [
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The same REST series gives native changes of 13.1708% and 0.9853%, with ONDO dollar open interest increasing 29.0074%."
+  },
+  {
+   "words": "The November 10 Ondo research flagged approximately 1.7101B tokens for January 17/18, 2027, equivalent to 35.1% of the then-circulating 4.8693B tokens.",
+   "status": "backed",
+   "pieces": [
+    6,
+    62
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical research gives both dates and quantities. 1,710,100,000 divided by 4,869,330,647 equals 35.12%."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

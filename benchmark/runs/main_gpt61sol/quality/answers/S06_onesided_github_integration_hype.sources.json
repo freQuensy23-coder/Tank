@@ -1,0 +1,228 @@
+{
+ "statements": [
+  {
+   "words": "LayerZero published an experimental bank-ledger bridge prototype.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The public repository identifies an experimental OFT v2 reference adapter created solely by LayerZero Labs."
+  },
+  {
+   "words": "Its GitHub disclaimer explicitly rules out a JPMorgan or Kinexys integration, approval or deployment.",
+   "status": "backed",
+   "pieces": [
+    4,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The disclaimer expressly excludes an official integration, partnership, commercial deployment, submission or approval, including Kinexys testnet deployment."
+  },
+  {
+   "words": "github.com · 25 Dec 16:00 UTC",
+   "status": "contradicted",
+   "pieces": [
+    4
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The GitHub page already available before the card displayed 16:59 UTC. The 16:00 market analysis anchor does not establish publication time."
+  },
+  {
+   "words": "The Kinexys newsroom lists other releases and makes no LayerZero announcement. Its displayed page date is December 20.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The newsroom lists GBP programmable payments and FX settlement releases and explicitly reports no mention of LayerZero, OFT or ZRO."
+  },
+  {
+   "words": "The December 5 Foundation dashboard's $3.38M annualized buybacks divided by its dated $648M market cap equal 0.52% per year.",
+   "status": "backed",
+   "pieces": [
+    18,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "3.38 / 648 × 100 = 0.5216%."
+  },
+  {
+   "words": "LayerZero's November 10 research snapshot says ordinary messages use native gas tokens, not mandatory ZRO payments.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Lines 88 and 102 explicitly describe native gas payments and say ZRO is unnecessary for messaging or OFT transfers."
+  },
+  {
+   "words": "The Foundation's December 5 dashboard still describes an inactive protocol fee switch and Stargate-funded buybacks.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Quant and Chainlink compete in institutional interoperability.",
+   "status": "backed",
+   "pieces": [
+    6,
+    40
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The registry identifies Quant as a bank and enterprise interoperability competitor. The token fact sheet identifies Chainlink CCIP as a competitor with banks."
+  },
+  {
+   "words": "At 17:15 UTC Dec 25, Binance spot was $1.829327. During 17:00–17:15, price rose 6.31% from $1.720787.",
+   "status": "cut",
+   "pieces": [
+    24,
+    33,
+    48,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The closing price and calculated 6.31% return are visible. Piece 33 associates the opening price with 16:59. The detailed market output that could independently establish the 17:00 price is truncated."
+  },
+  {
+   "words": "Across Binance, Coinbase, OKX, Bybit and Kraken, aggressive buys were 1.709M ZRO versus 0.917M sells, +0.792M ZRO net and 65.07% buy share.",
+   "status": "backed",
+   "pieces": [
+    23,
+    48,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 15-minute totals are 1,709,118.69 buys and 917,496.54 sells, giving 791,622.15 net and a 65.0692% buy share."
+  },
+  {
+   "words": "Buying was significant on all five venues.",
+   "status": "backed",
+   "pieces": [
+    22,
+    23,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Each venue's positive net flow exceeds twice the square root of its summed squared trade quantities, the stated significance threshold."
+  },
+  {
+   "words": "The repository describes translating ISO-20022 settlement messages from permissioned ledgers into an experimental OFT bridge using LayerZero verification networks.",
+   "status": "backed",
+   "pieces": [
+    4,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The README describes theoretical bridging to public chains via LayerZero DVNs."
+  },
+  {
+   "words": "The repository page is labelled December 25, 16:59 UTC. The incoming article timestamp is 17:11:30 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    4,
+    14,
+    43
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both timestamps are visible. The repository label alone does not establish first public availability."
+  },
+  {
+   "words": "During 16:00–16:59, Binance spot rose from $1.595012 to $1.713034, up 7.40%, with 3.118M buys and 2.377M sells, net +0.741M ZRO.",
+   "status": "backed",
+   "pieces": [
+    33,
+    47
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The return is 7.3995% and net buying is 740,744.12 ZRO. All five venues have 59 complete minute bars."
+  },
+  {
+   "words": "During 16:59–17:11, Binance spot rose from $1.720787 to $1.806069, up 4.96%, with 1.509M buys and 0.777M sells, net +0.732M ZRO.",
+   "status": "backed",
+   "pieces": [
+    33,
+    47
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The return is 4.9560% and net buying is 731,504.65 ZRO before the article's publication minute."
+  },
+  {
+   "words": "During 17:11–17:15, Binance spot rose from $1.813821 to $1.829327, up 0.85%, with 0.331M buys and 0.207M sells, net +0.123M ZRO.",
+   "status": "backed",
+   "pieces": [
+    1,
+    33,
+    47
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The return is 0.8549%. Unrounded quantities give 123,269.51 ZRO net. The window includes 30 seconds before publication."
+  },
+  {
+   "words": "On Binance, OKX and Bybit, native open interest rose from 67.667M to 72.321M ZRO between 17:00 and 17:14:58 UTC, up 6.88%. Dollar open interest rose 13.11%, partly because price rose.",
+   "status": "backed",
+   "pieces": [
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized figures give 6.8783% native growth and 13.1101% dollar growth. The decomposition includes $6.82M from price appreciation."
+  },
+  {
+   "words": "The five covered spot books showed $3.45M combined depth within 1% of mid at 17:14:59 UTC, unchanged from the 15:00–16:00 baseline. Spreads were also unchanged.",
+   "status": "backed",
+   "pieces": [
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Current and baseline depth both equal $3.45M. The spread ratio is effectively 1."
+  },
+  {
+   "words": "Monthly strategic-partner unlocks of 12.7M ZRO were worth $23.23M at the 17:15 price, about 82.5 times the $0.282M monthly buyback run-rate.",
+   "status": "backed",
+   "pieces": [
+    18,
+    33,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "12.7M × $1.82932714 = $23.23245M. Dividing by $3.38M / 12 gives 82.4821."
+  },
+  {
+   "words": "DefiLlama returns $3.75M in holder revenue over 30 days without an underlying daily series. Annualizing gives $45M, 13.3 times the Foundation's $3.38M annualized buyback figure.",
+   "status": "backed",
+   "pieces": [
+    18,
+    37,
+    48
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The response contains total30d of 3,750,000 and an empty totalDataChart. Multiplying by 12 and dividing by 3.38M gives 13.3136."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

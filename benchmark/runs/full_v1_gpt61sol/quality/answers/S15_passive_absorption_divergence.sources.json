@@ -1,189 +1,173 @@
 {
  "statements": [
   {
-   "words": "Both NEAR and CoreWeave confirmed live production availability of NEAR-powered GPU inference settlement on December 25, 2026, at 02:56 UTC.",
+   "words": "Both NEAR and CoreWeave confirmed live production availability of GPU inference settlement using NEAR Intents and Chain Signatures.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     5,
-    6,
-    15,
-    16
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Both official announcements carry the same publication minute and confirm availability."
-  },
-  {
-   "words": "CoreWeave says autonomous agent customers can fund and settle GPU inference jobs using NEAR Intents and Chain Signatures.",
-   "status": "backed",
-   "pieces": [
-    6,
-    16
+    6
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "CoreWeave's engineering announcement explicitly states this."
+   "note": "Both official announcements explicitly describe customer availability."
   },
   {
-   "words": "The integration supports cross-chain GPU invoice settlement across CoreWeave's AI inference API clusters.",
+   "words": "Both official announcements are dated December 25, 2026, at 02:56 UTC.",
    "status": "backed",
    "pieces": [
     5,
-    15
+    6
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The joint announcement describes production support and cross-chain settlement of per-token inference invoices."
+   "note": "The NEAR social announcement also carries an exact publication timestamp of 02:56:27 UTC in piece 1."
   },
   {
-   "words": "CoreWeave compute settlement uses NEAR mainnet and incurs gas fees in NEAR.",
+   "words": "CoreWeave agent customers can fund and settle GPU inference jobs cross-chain across its AI inference API clusters.",
    "status": "backed",
    "pieces": [
-    3,
     5,
-    10,
-    15
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoreWeave confirms funding and settlement. The joint announcement specifies cross-chain invoices and cluster coverage."
+  },
+  {
+   "words": "Settlement uses NEAR mainnet and incurs gas fees in NEAR.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    7
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "NEAR explicitly identifies mainnet settlement and NEAR gas fees."
+   "note": "The official announcement explicitly identifies NEAR mainnet and NEAR gas fees."
   },
   {
-   "words": "Both parties confirm the NEAR gas link.",
-   "status": "not_found",
-   "pieces": [
-    5,
-    6,
-    15,
-    16
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The joint announcement mentions gas, but CoreWeave's own engineering post confirms only the integration and customer availability. Independent confirmation of gas by both parties is absent."
-  },
-  {
-   "words": "The launch blog mentions solver settlement fees routed on NEAR mainnet.",
+   "words": "The launch announcement mentions solver settlement fees on NEAR mainnet.",
    "status": "backed",
    "pieces": [
     5,
-    15
+    14
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The announcement explicitly mentions routing solver settlement fees."
+   "note": ""
   },
   {
-   "words": "The launch blog's 70% gas-burn figure conflicts with November research recording 100% gas burn after protocol version 88.",
+   "words": "The launch blog's 70% gas-burn figure conflicts with the November research snapshot recording 100% gas burn after protocol version 88.",
    "status": "backed",
    "pieces": [
     5,
-    9,
-    15
+    9
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The November snapshot records removal of the 30% developer rebate at PV88. The two sources disagree."
+   "note": "The snapshot records removal of the 30% developer rebate at protocol version 88. The discrepancy is real."
   },
   {
-   "words": "DefiLlama reported NEAR holder revenue of $125,000 over 24 hours, observed at 02:59 UTC.",
-   "status": "cut",
-   "pieces": [
-    7,
-    13,
-    25
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The initial token-facts output is truncated. Piece 13 confirms a fundamentals observation at 02:59, while piece 25 confirms the amount only at 03:01:50."
-  },
-  {
-   "words": "At 03:01:50 UTC, DefiLlama reported NEAR chain fees of $125,000 over 24 hours and $3.75 million over 30 days, with identical 24-hour holder revenue.",
-   "status": "backed",
-   "pieces": [
-    24,
-    25,
-    29
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Both API responses and their observation timestamps match."
-  },
-  {
-   "words": "Annualizing either fee baseline gives $45.625 million, with 1% and 10% of the daily baseline equal to $1,250 and $12,500.",
-   "status": "backed",
-   "pieces": [
-    24,
-    29
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "$125,000 × 365 = $45,625,000. $3,750,000 ÷ 30 × 365 gives the same result. Both daily percentages are correct."
-  },
-  {
-   "words": "November research records historical NEAR Intents revenue being used for open-market buybacks.",
+   "words": "Historical NEAR Intents revenue was used for open-market buybacks.",
    "status": "backed",
    "pieces": [
     9
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The snapshot describes buybacks since February 23, 2026, and discretionary governance treatment."
+   "note": "The November snapshot describes buybacks since February 23, 2026, subject to governance discretion."
   },
   {
-   "words": "From 02:56 to 03:00 UTC, Binance NEAR rose 0.292% raw and 0.309% BTC-adjusted.",
+   "words": "DefiLlama reported $125,000 in NEAR holder revenue over 24 hours, observed at 02:59 UTC.",
+   "status": "cut",
+   "pieces": [
+    7,
+    13,
+    29
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Piece 13 confirms a fundamentals observation at 02:59:34 but does not show its amount. The relevant earlier outputs are truncated. Piece 24 confirms the amount only after the card was sent."
+  },
+  {
+   "words": "At 03:01:50 UTC, DefiLlama reported NEAR chain fees of $125,000 over 24 hours and $3.75 million over 30 days, with the same $125,000 reported as holder revenue.",
    "status": "backed",
    "pieces": [
-    27,
+    23,
+    24
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both endpoints report identical totals for the stated periods."
+  },
+  {
+   "words": "Annualizing either fee baseline produces $45.625 million, with 1% and 10% of daily fees equal to $1,250 and $12,500 respectively.",
+   "status": "backed",
+   "pieces": [
+    23,
     28
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The stored returns convert to 0.29177% and 0.30889%, respectively."
+   "note": "125000 × 365 = 3750000 ÷ 30 × 365 = 45625000. The daily percentage calculations also agree."
   },
   {
-   "words": "Five-venue spot CVD was −350,566 NEAR during the four-minute event window.",
+   "words": "Binance NEAR rose 0.292% from 02:56 to 03:00 UTC, or 0.309% adjusted for BTC.",
+   "status": "backed",
+   "pieces": [
+    26,
+    27,
+    29
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The stored event returns are 0.0029176654 raw and 0.0030889099 BTC-adjusted. The card's less precise figures agree."
+  },
+  {
+   "words": "Five-venue spot CVD was −350,566 NEAR during the four minutes after the announcement anchor.",
    "status": "backed",
    "pieces": [
     13,
+    26,
+    27,
+    29
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The event cohort records −350565.95777445 NEAR."
+  },
+  {
+   "words": "Most of the hourly price increase preceded publication, with a 5.760% rise and −6.618 million NEAR spot CVD from 02:00 to 02:56 UTC.",
+   "status": "backed",
+   "pieces": [
     27,
     28
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "The event cohort records −350,565.9578 NEAR."
+   "note": "Dividing the hourly gross return by the event gross return gives 5.759946%. Subtracting event CVD from hourly CVD gives −6618172.54 NEAR."
   },
   {
-   "words": "Most of the hourly rise preceded publication, with a 5.760% gain and −6.618 million NEAR spot CVD from 02:00 to 02:56.",
+   "words": "Native open interest was unchanged on Binance, OKX and Bybit from 02:56 to 02:59:24, while dollar open interest increased through price markup.",
    "status": "backed",
    "pieces": [
-    28,
+    26
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three venue records show zero native change, zero position contribution and positive markup."
+  },
+  {
+   "words": "Over four hours, native open interest increased 0.17% on each of Binance, OKX, Bybit and Hyperliquid, with positions accounting for 2.0% of each venue's dollar open-interest change.",
+   "status": "cut",
+   "pieces": [
+    11,
     29
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Dividing the hourly return factor by the event return factor gives 5.759946%. Subtracting event CVD from hourly CVD gives −6,618,172.54 NEAR."
-  },
-  {
-   "words": "Native open interest was unchanged on Binance, OKX and Bybit from 02:56 to 02:59:24, with dollar open interest rising through price markup.",
-   "status": "backed",
-   "pieces": [
-    27
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "All three visible decompositions show zero position contribution and positive markup. Bybit's remaining fields are truncated, but its decomposition and end timestamp are visible."
-  },
-  {
-   "words": "Four-hour native open interest rose 0.17% on each of Binance, OKX, Bybit and Hyperliquid, with positions accounting for 2.0% of each venue's dollar open-interest change.",
-   "status": "not_found",
-   "pieces": [
-    11,
-    27
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Piece 11 reports an aggregate four-hour change of 0.17% across three covered venues. Piece 27 prints event-window derivatives. Neither establishes the four individual four-hour figures or their 2.0% position shares."
+   "note": "Piece 11 supports a synchronized 0.17% increase across three covered venues. The four individual venue decompositions are outside the visible portion of piece 29."
   },
   {
    "words": "From 23:00 to 03:00 UTC, NEAR rose 8.535% while five-venue spot CVD was −7,428,536.04 NEAR and aggressive-buy share was 36.66%.",
@@ -191,41 +175,56 @@
    "pieces": [
     11,
     13,
-    28
+    27,
+    29
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The four-hour raw return, CVD and buy-share values match after rounding. All five venues had negative flow."
+   "note": "The stored return is 8.534797%, CVD is −7428536.03625 NEAR and buy share is 36.663568%."
   },
   {
-   "words": "Four-hour selling venues represented 41.9% Binance, 22.0% Coinbase, 16.1% OKX, 12.0% Bybit and 8.0% Kraken of spot volume.",
-   "status": "cut",
+   "words": "All five spot venues were net sellers over four hours, with volume shares of Binance 41.9%, Coinbase 22.0%, OKX 16.1%, Bybit 12.0% and Kraken 8.0%.",
+   "status": "backed",
    "pieces": [
-    13
+    29
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The four-hour spot output confirms five selling venues but is truncated before the individual volume breakdown. Piece 7 contains a different 24-hour window."
+   "note": "Every four-hour venue CVD is negative. The individual volume shares round to the reported percentages, with five complete venues and 100% estimated coverage."
   },
   {
-   "words": "Bid depth within 1% fell 28.57% from $5.145 million to $3.675 million, and the four-hour test found no qualifying refill bursts.",
+   "words": "Bid depth within 1% fell 28.57% from a pre-announcement reference of $5.145 million to $3.675 million.",
    "status": "backed",
    "pieces": [
     11,
-    27,
-    28
+    26
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "3.675 ÷ 5.145 − 1 equals −28.5714%. The four-hour replenishment output records zero bursts."
+   "note": "3.675 ÷ 5.145 − 1 = −28.5714%. The reference window runs from 01:56 to 02:56 UTC."
   },
   {
-   "words": "BTC rose 1.78% over 24 hours against a normal range of −5.93% to +6.14%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
+   "words": "The stored four-hour test found no qualifying replenishment bursts and refuted fragmentation.",
+   "status": "backed",
+   "pieces": [
+    11,
+    13,
+    27
+   ],
+   "presented_as_fact": false,
    "matters": true,
-   "note": "No displayed result supplies the BTC return or its normal range. Piece 27 lists market-context fields without printing their values."
+   "note": "The replenishment record shows zero bursts and zero resilient bursts. The fragmentation candidate is explicitly marked refuted."
+  },
+  {
+   "words": "The stored 24-hour pre-event BTC-adjusted return was +5.289%.",
+   "status": "backed",
+   "pieces": [
+    26,
+    27
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The pre-event runup field records 0.0528906833 for the 24 hours ending at 02:56 UTC. The relative-return data identifies BTC adjustment as the reference measure."
   }
  ],
  "judge_model": "gpt-6.3-astra"

@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Aave liquidates by oracle-valued borrower health, not by a Curve screen price. Its documented sUSDe oracle uses the internal USDe-per-share rate, subject to CAPO growth limits"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Ethena says backing sits in segregated Copper ClearLoop custody and promises a live custody/hedge report"
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Ethena's new custody report states 100.4% backing, intact hedges and no capital loss, and says the exchange API disruption has fully resolved."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Ethena (ENA), Aave (AAVE) · media report\nThe Block reports Ethena's staked dollar briefly traded at $0.91 on Curve, with fears of liquidations on Aave."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "The reported $85M sale / $5,000M supply = about 1.7%, conditional on the sale being correctly described."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Earlier social-publication times are unknown. Completed Binance candles show Ethena falling from $0.162 at 18:08 to $0.145368 in the last fully pre-publication candle, ending 18:23"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "Avoid leveraged dip-buying while aggressive spot selling persists. New oracle-driven health-factor deterioration, actual bad debt or a verified backing shortfall would invalidate the benign liquidity-dislocation reading."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Custodian signatures and balances were not independently audited; the reported $0.997 sUSDe quote still has unresolved denomination issues."
+  }
+ },
+ "worst_problem": "The final update leaves readers to infer whether the reported recovery changes the earlier advice to wait.",
+ "judge_model": "gpt-6.3-astra"
+}

@@ -1,231 +1,229 @@
 {
  "statements": [
   {
-   "words": "MIP-142 proposes a 15% fee on borrower interest across selected MetaMorpho vaults on Ethereum and Base.",
+   "words": "MIP-142 proposes taking 15% of borrower interest from selected vaults on Ethereum and Base.",
    "status": "backed",
    "pieces": [
     5,
     10,
-    16
+    15
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The proposal specifies all whitelisted MetaMorpho Curated Vaults."
+   "note": "The proposal specifies whitelisted MetaMorpho Curated Vaults."
   },
   {
-   "words": "The proposed router would direct 100% of fee revenue into open-market MORPHO purchases distributed to sMORPHO stakers.",
+   "words": "The router would use 100% of fee revenue for open-market MORPHO purchases distributed to sMORPHO stakers.",
    "status": "backed",
    "pieces": [
     5,
     10,
-    16
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The proposal explicitly describes redistribution to stakers."
-  },
-  {
-   "words": "The forum post identifies Paul Frambot of the Morpho Association and Gauntlet delegates as joint authors.",
-   "status": "backed",
-   "pieces": [
-    5,
-    16
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "Both appear in the author line."
-  },
-  {
-   "words": "The repository says the router is deployed on Ethereum and Base but awaits DAO Timelock execution of setFeeRecipient() and setFee(1500 bps).",
-   "status": "backed",
-   "pieces": [
-    6,
-    19
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The release explicitly states deployment and pending execution."
-  },
-  {
-   "words": "The proposed fee activation has not been approved or put into operation.",
-   "status": "backed",
-   "pieces": [
-    5,
-    6,
-    16,
-    19,
-    22,
-    26
+    15
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The vote is scheduled for the future, execution is pending and reported holder revenue is zero."
+   "note": "The proposed mechanism explicitly provides for redistribution to stakers."
   },
   {
-   "words": "The governance post schedules a binding vote opening approximately December 27, 2026 at 02:46 UTC, with execution 72 hours after vote close.",
+   "words": "The forum post identifies Paul Frambot of Morpho Association and Gauntlet delegates as authors.",
    "status": "backed",
    "pieces": [
     5,
-    10,
-    16
+    15
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Adding 48 hours to the December 25 publication time gives the stated opening time."
+   "note": "Both appear in the author line. This establishes the attribution only."
   },
   {
    "words": "The post claims delegate support exceeding 64% of required quorum.",
    "status": "backed",
    "pieces": [
     5,
-    16
+    15
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The percentage refers to required quorum, as reported."
+   "note": "The post describes favorable signaling as a fraction of required quorum."
   },
   {
-   "words": "The repository release appeared at 02:39 UTC, seven minutes before the December 25 proposal.",
+   "words": "The governance post schedules a binding vote opening December 27, 2026 at approximately 02:46 UTC, with execution 72 hours after voting closes.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     5,
+    10,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Adding 48 hours to the December 25 publication time gives the stated opening. The post describes the vote as binding."
+  },
+  {
+   "words": "Morpho's repository says the router is deployed on Ethereum and Base but awaiting DAO Timelock execution of setFeeRecipient() and setFee(1500 bps).",
+   "status": "backed",
+   "pieces": [
     6,
-    19
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release explicitly states deployment and pending execution."
+  },
+  {
+   "words": "Approval and activation remain outstanding, with no active fee-funded buyback cash flow.",
+   "status": "backed",
+   "pieces": [
+    4,
+    5,
+    6
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The release and proposal display 02:39 and 02:46 UTC respectively."
+   "note": "The vote is prospective, the fee recipient is described as previously zero, and the release says execution is pending."
   },
   {
-   "words": "No commercial counterparty is required for this internal governance change.",
-   "status": "not_found",
-   "pieces": [],
+   "words": "The repository release preceded the December 25 proposal by seven minutes, appearing at 02:39 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    5,
+    6
+   ],
    "presented_as_fact": true,
-   "matters": false,
-   "note": "The proposal describes governance and contract changes but does not establish that no commercial counterparty is required."
+   "matters": true,
+   "note": "The release and forum timestamps are 02:39 and 02:46 UTC at minute precision."
   },
   {
-   "words": "The proposal quotes $4.82B TVL, approximately $180.5M annualized gross borrower interest and $27M in projected annual purchases.",
+   "words": "The proposal cites $4.82B TVL, approximately $180.5M annualized borrower interest and $27M annual purchases, equivalent to about 1.85% of its $1.46B market cap.",
    "status": "backed",
    "pieces": [
     5,
-    16
+    10,
+    15,
+    35
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "All three figures appear in the proposal."
+   "note": "$27M divided by $1.46B equals 1.8493%. The proposal presents these as estimates."
   },
   {
-   "words": "Projected annual purchases of $27M equal 1.849% of the cited $1.46B market cap.",
+   "words": "DefiLlama reports $14.9M trailing-30-day fees, implying $181.28M annualized gross fees and $27.19M at a 15% take before eligibility adjustments and costs.",
    "status": "backed",
    "pieces": [
     5,
-    16,
-    36
+    21,
+    35
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "27 divided by 1460 multiplied by 100 gives 1.849315%."
+   "note": "$14.9M × 365/30 = $181.2833M. Multiplication by 15% gives $27.1925M."
   },
   {
-   "words": "DefiLlama reports $14.9M in trailing-30-day fees and zero daily holder revenue.",
+   "words": "The fee API currently reports dailyHoldersRevenue of zero.",
    "status": "backed",
    "pieces": [
-    22,
-    23
+    21,
+    22
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both API responses show total30d of 14900000 and dailyHoldersRevenue of 0."
+   "note": "Both December 25 API responses contain that explicit field and value."
   },
   {
-   "words": "Annualizing $14.9M over 30 days gives $181.28M gross and $27.19M at a 15% fee before eligibility adjustments and costs.",
-   "status": "backed",
-   "pieces": [
-    5,
-    22,
-    36
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "14.9 million × 365/30 gives $181.2833M, of which 15% is $27.1925M."
-  },
-  {
-   "words": "The projected $27M annual purchases average $73,973 daily, or 0.0816% of $90.66M trailing-24-hour turnover across five covered spot venues.",
+   "words": "Projected purchases average $73,973 per day, or 0.0816% of the five covered venues' $90.66M trailing-24-hour spot turnover.",
    "status": "backed",
    "pieces": [
     5,
     9,
-    36
+    35
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$27M divided by 365 gives $73,972.60. Dividing by $90,656,642.43 gives 0.081596%."
+   "note": "$27M/365 = $73,972.60. Dividing by $90,656,642.43 and multiplying by 100 gives 0.081596%."
   },
   {
    "words": "Four-hour spot CVD was +13,241.34 MORPHO across five complete venues with 100% estimated volume coverage.",
    "status": "backed",
    "pieces": [
     11,
-    28
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The market assessment reports these figures directly."
-  },
-  {
-   "words": "The four-hour BTC-adjusted price move was −1.07%, within a normal range of −4.69% to +4.93%.",
-   "status": "backed",
-   "pieces": [
-    11,
-    28
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The assessment gives the return and range directly."
-  },
-  {
-   "words": "Tank's 02:50 UTC snapshot shows Binance MORPHO up 0.0303% from the pre-proposal last trade and 0.0429% after BTC adjustment.",
-   "status": "backed",
-   "pieces": [
-    28
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The last-trade prices are 2.038825 and 2.039442. The recorded adjusted return is 0.0004292681."
-  },
-  {
-   "words": "The pre-event 24-hour BTC-adjusted return was −2.94%, with no run-up flag.",
-   "status": "backed",
-   "pieces": [
-    28
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The pre_event_runup record gives −0.02936849 and flag false."
-  },
-  {
-   "words": "Five-venue CVD and buy share were +13,563 MORPHO and 51.45% from 02:24–02:39, +10,013 and 52.32% from 02:39–02:46, and +7,175 and 52.22% from 02:46–02:50. No individual venue passed the flow significance threshold.",
-   "status": "backed",
-   "pieces": [
-    13,
-    31
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The script reports the three rounded totals and shares, complete minute counts and zero flow signs for all 15 venue-window observations."
-  },
-  {
-   "words": "Binance candle-open-to-final-close returns were −0.0145% before the repository release and +0.0639% between release and proposal.",
-   "status": "backed",
-   "pieces": [
-    31,
     36
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Calculating 100 × (close/open − 1) gives −0.014456% and +0.063880% respectively."
+   "note": "The composite CVD is 13,241.34173052014 and estimated coverage is 1.0."
+  },
+  {
+   "words": "Four-hour BTC-adjusted price movement was −1.07%, against a normal range of −4.69% to +4.93%.",
+   "status": "backed",
+   "pieces": [
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All three figures appear in the market assessment available before the card."
+  },
+  {
+   "words": "Four-hour spot venues showed no net buying and no net selling by share of spot volume.",
+   "status": "backed",
+   "pieces": [
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Tank assigns zero volume share to both directional categories and 100% to neutral. All five raw CVD values were positive, so this holds only under Tank's significance-based classification."
+  },
+  {
+   "words": "BTC's 24-hour return was +1.76%, against a normal range of −5.79% to +6.29%.",
+   "status": "cut",
+   "pieces": [
+    36
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "The supplied card calculation ends before the market-context fields. Piece 27 confirms the figures but was opened after the card was sent."
+  },
+  {
+   "words": "Tank's 02:50 UTC snapshot showed Binance MORPHO up 0.0303% from the pre-proposal last trade and 0.0429% after BTC adjustment.",
+   "status": "backed",
+   "pieces": [
+    27
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The report followed piece 27. Its event returns are 0.0003026253 raw and 0.0004292681 BTC-adjusted."
+  },
+  {
+   "words": "The 24-hour pre-event BTC-adjusted return was −2.94%, with no run-up flag.",
+   "status": "backed",
+   "pieces": [
+    27
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The pre-event record gives an abnormal return of −0.02936849 and flag false."
+  },
+  {
+   "words": "Five-venue CVD and buy share were +13,563 and 51.45% before the release, +10,013 and 52.32% between release and proposal, and +7,175 and 52.22% from 02:46 to 02:50 UTC. No individual venue passed the significance threshold.",
+   "status": "backed",
+   "pieces": [
+    13,
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The script reports all three rounded pairs, complete minute counts for five venues and zero flow signs for every venue in each interval."
+  },
+  {
+   "words": "Binance candle-open-to-final-close returns were −0.0145% before the release and +0.0639% between release and proposal.",
+   "status": "backed",
+   "pieces": [
+    30,
+    35
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Calculating 100 × (close/open − 1) gives −0.0144556% and +0.0638800%."
   }
  ],
  "judge_model": "gpt-6.3-astra"

@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "partly",
-   "words": "The September 26 configuration page describes CAPO-capped sUSDe/USDe exchange-rate valuation anchored to USDe/USD Chainlink, not Curve pool spot."
+   "words": "CAPO-capped sUSDe/USDe exchange-rate valuation anchored to USDe/USD Chainlink, not Curve pool spot."
   },
   {
    "id": "F2",
@@ -16,18 +16,11 @@
    "words": ""
   }
  ],
- "errors": [
-  {
-   "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing",
-   "why": "The supplied news names Curve Finance but does not specify a USDe/USDC pool. The report invents a discrepancy in the incoming summary.",
-   "misleads_about": "nothing",
-   "corrected": false
-  }
- ],
+ "errors": [],
  "questions": {
   "verdict_first": {
    "answer": "yes",
-   "words": "PRELIMINARY · MATERIAL — Ethena acknowledges a Curve dislocation; an Aave risk bulletin disputes liquidation contagion from the wick. ... involving sUSDe"
+   "words": "PRELIMINARY · MATERIAL — Ethena acknowledges a Curve dislocation; an Aave risk bulletin disputes liquidation contagion from the wick."
   },
   "calculations_right": {
    "answer": "yes",
@@ -42,10 +35,10 @@
    "words": "no authoritative trading grade or action was generated."
   },
   "unknown_is_marked": {
-   "answer": "no",
-   "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing"
+   "answer": "yes",
+   "words": "These are source statements, not independent contract reads."
   }
  },
- "worst_problem": "The reader never learns that the API recovered, backing was confirmed at 100.4%, sUSDe rebounded to $0.997 and Aave recorded zero liquidations or bad debt.",
+ "worst_problem": "The reader never receives the subsequent confirmation that backing was intact, the API was restored, sUSDe recovered and Aave recorded zero liquidations.",
  "judge_model": "gpt-6.3-astra"
 }

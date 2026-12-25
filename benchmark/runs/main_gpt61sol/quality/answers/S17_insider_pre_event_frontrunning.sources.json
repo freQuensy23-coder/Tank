@@ -1,0 +1,233 @@
+{
+ "statements": [
+  {
+   "words": "Aerodrome says Coinbase Prime routing into its liquidity pools is live, with 100% of protocol swap fees from routed volume paid to sAERO lockers.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both sources were available before the first card. Piece 3 specifies protocol swap fees."
+  },
+  {
+   "words": "Coinbase independently confirms live smart-order router access to Aero pools on Base and Ethereum for eligible institutional clients on Dec 25.",
+   "status": "backed",
+   "pieces": [
+    8,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Coinbase's own release confirms access. It was retrieved after the first card and before the report."
+  },
+  {
+   "words": "The X post was published at 17:49:45 UTC, while both releases give only 17:49 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3,
+    11,
+    44
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The X timestamp has second-level precision. Both release texts display minute-level timestamps."
+  },
+  {
+   "words": "Aero cites about $7.35M per month in existing holder revenue and $392M in circulating capitalization.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both figures appear together in Aero's announcement."
+  },
+  {
+   "words": "The announcement's figures imply a 22.5% annualized revenue-to-circulating-cap ratio.",
+   "status": "backed",
+   "pieces": [
+    3,
+    49
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "7.35 × 12 ÷ 392 × 100 = 22.5%."
+  },
+  {
+   "words": "The Nov 10 research snapshot says holders must stake and allocate to pools to receive revenue, and unlocked AERO receives no direct distribution.",
+   "status": "backed",
+   "pieces": [
+    4
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The visible snapshot explicitly describes these conditions and allows delegated allocation through Autopilot."
+  },
+  {
+   "words": "Trading through Aero does not require mandatory AERO purchases.",
+   "status": "backed",
+   "pieces": [
+    4,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The snapshot says trading fees are paid in pool tokens and AERO is unnecessary for trading. Coinbase announces router access."
+  },
+  {
+   "words": "Uniswap and PancakeSwap are potential venue competitors in the registry.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": "The Aerodrome registry entry lists both competitors."
+  },
+  {
+   "words": "Binance spot minute closes rose 21.69% before publication, from $0.55912429 at 13:49 to $0.6804 at 17:48 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    11,
+    34,
+    55,
+    56
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The two complete closes imply a 21.6903% increase. The ending bar precedes the releases' stated minute."
+  },
+  {
+   "words": "Across Binance, Coinbase, Bybit and Kraken, aggressive spot buys minus sells from 13:49 to 17:49 UTC totaled 31.777M AERO, from 48.112M buys and 16.335M sells.",
+   "status": "backed",
+   "pieces": [
+    34,
+    49,
+    55
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "48,111,875.54 minus 16,335,033.46 equals 31,776,842.09 AERO. Each venue has 240 complete bars, excluding 17:49."
+  },
+  {
+   "words": "From 17:50 to 17:57 UTC, net buying was 39,960 AERO, below the 40,142-AERO significance threshold, and Binance remained at $0.6804.",
+   "status": "backed",
+   "pieces": [
+    34,
+    55,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Seven complete bars per venue give 39,959.97 AERO against a threshold of 40,141.51. The ending price is $0.6804."
+  },
+  {
+   "words": "Tank's stored fundamentals already showed $7.35M in trailing 30-day holder revenue at 17:37 UTC on Dec 25, before the release.",
+   "status": "cut",
+   "pieces": [
+    7
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The get_token_facts response is truncated before the relevant fundamentals. Aero's release independently supplies the amount but cannot establish the earlier Tank observation."
+  },
+  {
+   "words": "DefiLlama's aero and aerodrome holder-revenue responses showed $3.75M and $10.12M respectively over 30 days at 17:54 UTC.",
+   "status": "backed",
+   "pieces": [
+    17,
+    25
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both endpoint responses explicitly contain the reported totals and observation times."
+  },
+  {
+   "words": "The fresh provider responses returned identical figures across fee and revenue query types.",
+   "status": "backed",
+   "pieces": [
+    17,
+    25,
+    35,
+    36,
+    52
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The aero totals match across all three queried metrics. The aerodrome totals match across the two queried revenue metrics."
+  },
+  {
+   "words": "A 10% increase over $7.35M per month requires $735,000 additional monthly revenue, corresponding to $49M daily volume at 5 basis points, $245M at 1 basis point or $24.5M at 10 basis points.",
+   "status": "backed",
+   "pieces": [
+    3,
+    49
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The hypothetical calculations reproduce exactly using a 30-day month and the stated assumed rates."
+  },
+  {
+   "words": "The Oct 22 upgrade page gives approximately 700M circulating AERO, 2.14B total and 1.06B staked.",
+   "status": "backed",
+   "pieces": [
+    16
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All three figures and the date appear on the upgrade page."
+  },
+  {
+   "words": "At $0.6804, 700M circulating tokens imply a $476.28M capitalization, while $392M implies $0.56 per token at that float.",
+   "status": "backed",
+   "pieces": [
+    3,
+    16,
+    49,
+    55
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "700M × $0.6804 = $476.28M and $392M ÷ 700M = $0.56. The statement is conditional on the historical float."
+  },
+  {
+   "words": "Pre-release spot trades of at least $100,000 included 23 Binance buys totaling $8.51M from 14:49 to 17:01 UTC and 22 Coinbase buys totaling $8.14M from 14:52 to 16:58 UTC.",
+   "status": "backed",
+   "pieces": [
+    55,
+    56
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The filtered trade query reports the stated sides, counts, totals and time ranges."
+  },
+  {
+   "words": "Across Binance, OKX and Bybit from 13:57 to about 17:57 UTC, native open interest rose from 86.558M to 100.300M AERO, up 15.88%, while dollar open interest rose from $48.265M to $68.244M, up approximately 41.40%, partly because of price appreciation.",
+   "status": "backed",
+   "pieces": [
+    57,
+    58
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The unrounded endpoints give 15.8764% and 41.3952%. The decomposition attributes about $10.63M of the dollar increase to repricing alone."
+  },
+  {
+   "words": "At about 17:57 UTC, covered spot books showed $1.26M of bids and $1.26M of asks within 1% of mid across Binance, Coinbase, Bybit and Kraken.",
+   "status": "backed",
+   "pieces": [
+    24,
+    58,
+    67
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 58 reports both aggregate depths at 17:56:59. Piece 24 establishes the 1% measurement band and four-venue coverage, and piece 67 shows the same four spot venues at the later cutoff."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

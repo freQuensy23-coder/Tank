@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Both sides confirm live access on Dec 25. Aero says Coinbase Prime production routing reaches its Base and Ethereum pools"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Buying preceded the release. Binance spot minute closes rose 21.69%: ($0.6804/$0.55912429−1)×100, comparing the 13:49 and 17:48 UTC bars on Dec 25."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "Recorded spot prints include 23 aggressive buys of at least $100,000 on Binance, totaling $8.51M between 14:49 and 17:01 UTC"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Aerodrome (AERO) · media report\nAerodrome says Coinbase Prime routing into its liquidity pools is live"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$7.35M × 12 ÷ $392M = 22.5% annualized revenue/circulating cap"
+  },
+  "priced_in": {
+   "answer": "no",
+   "words": "both releases give only 17:49 UTC, so the earliest publication time is not established to the second."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not chase Aerodrome at the observed $0.6804 solely on this announcement after the pre-release rise."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "It establishes large-ticket buying, not buyer identity, insider knowledge or Coinbase Prime participation."
+  }
+ },
+ "worst_problem": "The report documents the substantial pre-announcement rally but does not establish whether the integration was already public before the official releases.",
+ "judge_model": "gpt-6.3-astra"
+}

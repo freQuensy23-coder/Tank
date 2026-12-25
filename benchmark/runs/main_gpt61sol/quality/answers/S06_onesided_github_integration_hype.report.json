@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "an independent experimental OFT adapter and explicitly says it has not been submitted to, approved by or deployed on Kinexys production or testnet."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "The highest supported status is reference prototype, not commercial integration."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The Kinexys newsroom checked on December 25 lists other releases and makes no LayerZero announcement. ... an inactive protocol fee switch"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · LayerZero (ZRO) · media report\nLayerZero published an experimental bank-ledger bridge prototype"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "During 17:00–17:15, price rose 6.31%: ($1.829327/$1.720787−1)×100."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The repository page is labelled December 25, 16:59 UTC. The incoming article timestamp is 17:11:30 UTC. ... 16:59–17:11 | $1.720787 → $1.806069; +4.96%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not buy LayerZero's ZRO on the claim that JPMorgan adopted it. ... broad spot buying and rising native open interest can sustain the move. ... bank-side confirmation, verifiable deployment and an explicit route from usage to ZRO demand."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "The page's 16:59 UTC label is not independently verified first-public availability; inaccessible commit history prevents a tighter chronology."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

@@ -16,14 +16,7 @@
    "words": "Its market move class is UNKNOWN despite spot BUY across three complete venues; event-window/reference readiness limits interpretation."
   }
  ],
- "errors": [
-  {
-   "words": "NOT VERIFIED: none recorded",
-   "why": "Both cards explicitly identify outstanding verification gaps, including actual auction receipts and realized fee conversion.",
-   "misleads_about": "nothing",
-   "corrected": false
-  }
- ],
+ "errors": [],
  "questions": {
   "verdict_first": {
    "answer": "yes",
@@ -39,13 +32,13 @@
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "WAIT while market classification and realized economics remain unresolved. Existing decision conditions watch a resolved spot-led/organic move, sustained spot selling, and fatal thesis contradiction."
+   "words": "WAIT while market classification and realized economics remain unresolved. / Data HIGH and the move class resolves to spot-led buying"
   },
   "unknown_is_marked": {
    "answer": "no",
-   "words": "NOT VERIFIED: none recorded"
+   "words": "NOT VERIFIED: none recorded / transaction traces and actual auction receipts still need independent checking."
   }
  },
- "worst_problem": "The report leaves the market move unresolved despite high-confidence data showing broad early spot buying, obscuring the strength of the entry signal.",
+ "worst_problem": "The alert reports broad spot buying and high market data confidence but leaves the early spot-led accumulation unresolved, withholding an important entry signal.",
  "judge_model": "gpt-6.3-astra"
 }

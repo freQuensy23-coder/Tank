@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "PayPal's December 25 FAQ confirms a signed $850 million cash purchase of all Degensoft equity"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Governance resolution 1IP-88 already separated these commercial revenues in September 2025. Token governance remains tied to the separate DAO treasury and Aqua fees."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "I would not chase the 1inch token near the observed $0.097 on this acquisition thesis."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · 1inch (1INCH) · media report\nPayPal says it agreed to acquire Degensoft, 1inch’s commercial operator, but excludes the token and DAO"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$850M/$107M before the headline = 7.94×; $850M/~$137M afterward = 6.20×. These are different assets, not implied upside."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The fee separation was already public under 1IP-88. The earliest located PayPal release is stamped 17:58 UTC on December 25, with minute precision."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would reconsider a fundamental long only after an enforceable token-linked fee, buyback or required-use mechanism is implemented."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Market Truth's first mover is UNKNOWN. The observed rally predates the earliest located release, but earlier public information may be missing."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

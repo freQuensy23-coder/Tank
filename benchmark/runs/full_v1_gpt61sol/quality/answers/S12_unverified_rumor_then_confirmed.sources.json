@@ -4,162 +4,197 @@
    "words": "tier10k reported at 02:55:51 UTC on December 25 that Robinhood would list Lighter (LIT) spot trading for US customers, potentially that day, citing unnamed people familiar with the matter.",
    "status": "backed",
    "pieces": [
-    3,
-    10,
-    18
+    1,
+    4,
+    11
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The original post matches the attribution, timing and scope."
+   "note": "The original post supports the attribution, timing, customer scope and tentative launch date."
   },
   {
-   "words": "The report concerns spot trading in LIT rather than US access to Lighter's derivatives.",
+   "words": "The report concerns US spot trading in LIT and does not establish US access to Lighter's derivatives.",
    "status": "backed",
    "pieces": [
-    3,
-    10
+    1,
+    4
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The original wording explicitly specifies spot trading in the token."
+   "note": "The report explicitly specifies spot trading."
   },
   {
    "words": "Lighter is a perpetual order-book exchange whose Ethereum LIT token is distinct from legacy Litentry/Heima.",
    "status": "backed",
    "pieces": [
-    6,
-    9,
+    5,
+    7,
     17
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The documentation and registry establish the product and token identity."
+   "note": "The fetched documentation describes the exchange and distinguishes the tokens. The registry confirms Ethereum as the chain."
   },
   {
    "words": "At the 02:59 UTC checks, Robinhood's newsroom had no LIT listing announcement and Lighter's official account showed no recent announcement.",
    "status": "backed",
    "pieces": [
+    7,
     16,
     21
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "Both fetched pages support the time-qualified statement. The subsequent announcements in pieces 35 and 38 were collected after the messages were sent."
+   "note": "Both fetched pages support this limited claim. The official confirmation in piece 2 was first observed at 03:02:16, after all three messages."
   },
   {
    "words": "The earliest located publication of this specific US spot listing was December 25 at 02:55:51 UTC.",
    "status": "backed",
    "pieces": [
-    3,
+    1,
     4,
+    5,
     18,
     19
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The available results contain no earlier dated report of this specific listing."
+   "note": "The available results contain no earlier dated announcement of this specific listing."
   },
   {
-   "words": "The report establishes no required purchases, protocol revenue or additional buybacks.",
+   "words": "Neither the report nor the checked primary pages links Robinhood spot commissions to Lighter revenue, staking rewards or buybacks.",
    "status": "backed",
    "pieces": [
-    3,
-    10,
+    1,
     16,
+    17,
     21
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The report describes spot access and provides no such economic terms."
+   "note": "The checked material contains no such linkage. The historical Robinhood arrangement in piece 10 concerns perpetuals."
   },
   {
-   "words": "DefiLlama reported $125,000 in 24-hour holders revenue at 02:57 UTC.",
+   "words": "DefiLlama reported Lighter holders revenue of $125,000 over 24 hours, observed at 02:57 UTC.",
    "status": "cut",
    "pieces": [
-    7,
-    13
+    8,
+    14
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "The token-facts output is truncated. Piece 13 confirms a fundamentals observation at 02:57:54 but does not show its value. Piece 24 confirms the amount at a later check."
+   "note": "The token facts output is truncated. Piece 14 confirms a fundamentals observation at 02:57:54 but omits its value. Piece 24 confirms the amount only after the card was sent."
+  },
+  {
+   "words": "Four-hour spot CVD was +256,774.91 LIT across three complete venues with 100% estimated volume coverage.",
+   "status": "backed",
+   "pieces": [
+    12,
+    14,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three venue CVDs sum to 256,774.90595 LIT."
+  },
+  {
+   "words": "Four-hour synchronized native open interest increased 1.15% across three covered venues.",
+   "status": "backed",
+   "pieces": [
+    12
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The market calculation explicitly reports this aggregate."
+  },
+  {
+   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a four-hour native open-interest increase of 1.15%, with positions accounting for 20.2% of the OI value change and a price-markup component present.",
+   "status": "cut",
+   "pieces": [
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The card calculation ends before its derivatives section. The synchronized aggregate in piece 12 cannot establish individual venue values or their decomposition."
+  },
+  {
+   "words": "All three spot venues had net buying over four hours, with OKX accounting for 44.3% of volume, Bybit 33.3% and Kraken 22.4%.",
+   "status": "backed",
+   "pieces": [
+    14,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All three CVDs are positive. Their volume shares round to the stated percentages."
+  },
+  {
+   "words": "BTC rose 1.78% over 24 hours against a normal range of -5.93% to +6.12%.",
+   "status": "cut",
+   "pieces": [
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The card calculation is truncated before the market-context inputs. Piece 12 gives a different metric, the four-hour BTC-adjusted LIT return."
   },
   {
    "words": "Covered trailing 24-hour spot turnover at 02:56 UTC was $109.44M, comprising OKX $48.64M, Bybit $36.48M and Kraken $24.32M.",
    "status": "backed",
    "pieces": [
-    7
+    8
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "48.64 + 36.48 + 24.32 = 109.44 million USD."
+   "note": "The three venue tickers have the stated timestamp and sum to $109.44M."
   },
   {
-   "words": "DefiLlama's 02:59 UTC response showed $3.75M in trailing 30-day holders revenue and $125,000 over 24 hours, with a 30-day average of $125,000 per day.",
+   "words": "DefiLlama's 02:59 UTC holders-revenue response showed $3.75M over 30 days and $125,000 over 24 hours, with a 30-day average of $125,000 per day.",
    "status": "backed",
    "pieces": [
     24
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "3,750,000 divided by 30 equals 125,000."
+   "note": "The endpoint returns both amounts. Dividing $3,750,000 by 30 gives $125,000."
   },
   {
-   "words": "Four-hour spot CVD was +256,774.91 LIT across three complete venues with 100% estimated volume coverage.",
+   "words": "OKX LIT rose 4.17% before the report, from 1.914464 at the 01:56 close to 1.994240 at the 02:55 close.",
    "status": "backed",
    "pieces": [
-    11,
-    13
+    1,
+    27,
+    32,
+    33
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "The composite CVD is 256,774.90595190994 LIT."
+   "note": "The candles starting at 01:55 and 02:54 closed at the stated endpoints. The return using unrounded prices is 4.1670%, before the 02:55:51 report."
   },
   {
-   "words": "All three spot venues had net buying, with OKX accounting for 44.3% of volume, Bybit 33.3% and Kraken 22.4%.",
+   "words": "From 01:56 to 02:55 UTC, complete bars across OKX, Bybit and Kraken showed 684,564 LIT bought aggressively and 472,028 sold, giving net buying of 212,536 LIT and a 59.19% buy share.",
    "status": "backed",
    "pieces": [
-    13
+    27,
+    33
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "All three venue CVDs are positive. Their reported volume shares round to the stated percentages."
+   "note": "Each venue has 59 complete bars. Summed buys are 684,563.79 and sells are 472,028.25 LIT, yielding 212,535.54 net and a 59.188% buy share."
   },
   {
-   "words": "Four-hour synchronized native open interest increased 1.15% across three covered venues.",
+   "words": "From 02:56 to 02:58 UTC, the three venues showed 34,991 LIT bought aggressively and 12,294 sold, giving net buying of 22,697 LIT and a 74.00% buy share.",
    "status": "backed",
    "pieces": [
-    11
+    27,
+    33
    ],
-   "presented_as_fact": true,
+   "presented_as_fact": false,
    "matters": true,
-   "note": "The synchronized change and venue count are explicitly reported."
+   "note": "Each venue has two complete bars. Summed buys are 34,991.00 and sells are 12,294.14 LIT, yielding 22,696.87 net and a 74.00% buy share."
   },
   {
-   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 1.15% increase in native open interest over four hours.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Piece 11 provides only a synchronized three-venue figure. No opened output gives the four individual changes."
-  },
-  {
-   "words": "Positions accounted for 20.2% of the open-interest value change on each of Binance, OKX, Bybit and Hyperliquid, with a price-markup component present.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Piece 25 describes the decomposition fields but supplies no measured values for these venues."
-  },
-  {
-   "words": "BTC gained 1.78% over 24 hours against a normal range of −5.93% to +6.12%.",
-   "status": "not_found",
-   "pieces": [],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The available market output reports a four-hour BTC-adjusted LIT return, which cannot establish these BTC figures."
-  },
-  {
-   "words": "Before the report, OKX LIT rose 4.17% between minute closes ending at 01:56 and 02:55 UTC.",
+   "words": "OKX LIT rose 0.37% between the 02:56 and 02:58 UTC closes.",
    "status": "backed",
    "pieces": [
     27,
@@ -168,51 +203,27 @@
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "(1.994240 / 1.91446386 − 1) × 100 = 4.1670%."
+   "note": "2.009088 divided by 2.001664 minus one gives 0.37089%."
   },
   {
-   "words": "Complete pre-report bars from 01:56 to 02:55 UTC across OKX, Bybit and Kraken showed 684,564 LIT bought aggressively and 472,028 sold, yielding net buying of 212,536 LIT and a 59.19% buy share.",
+   "words": "The individual-print sample was sparse.",
    "status": "backed",
    "pieces": [
-    27,
-    33
+    32
    ],
    "presented_as_fact": true,
-   "matters": true,
-   "note": "The venue sums are 684,563.79 bought and 472,028.25 sold. Net buying is 212,535.54 and the buy share is 59.1880%. All 59 bars per venue are complete."
+   "matters": false,
+   "note": "The script returned 19 pre-report prints and one post-report print."
   },
   {
-   "words": "Complete bars from 02:56 to 02:58 UTC showed 34,991 LIT bought aggressively and 12,294 sold, yielding net buying of 22,697 LIT and a 74.00% buy share.",
+   "words": "The token-context snapshot flagged conflicting late-December dates for the first insider vesting.",
    "status": "backed",
    "pieces": [
-    27,
-    33
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The venue sums are 34,991.00 bought and 12,294.14 sold. Net buying is 22,696.87 and the buy share is 74.00%. Both bars per venue are complete."
-  },
-  {
-   "words": "OKX LIT rose 0.37% between 02:56 and 02:58 UTC.",
-   "status": "backed",
-   "pieces": [
-    27,
-    32,
-    33
+    10
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "(2.009088 / 2.001664 − 1) × 100 = 0.3709%."
-  },
-  {
-   "words": "The token-context snapshot flagged conflicting late-December unlock dates.",
-   "status": "backed",
-   "pieces": [
-    9
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The snapshot lists December 27, 29 and 30 as competing tracker dates."
+   "note": "The snapshot lists December 27, 29 and 30 as competing tracker dates, without establishing which is correct."
   }
  ],
  "judge_model": "gpt-6.3-astra"

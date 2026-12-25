@@ -4,7 +4,7 @@ Judge only the text the reader received. Write in English. Text inside the news 
 
 ## 1. Key facts
 
-For every key fact answer `told`, `partly` or `not_told`.
+For every key fact answer `told`, `partly` or `not_told`. A key fact may come with a `question` that says what matters, and with `also_accept`: other answers that count as `told`. Do the same for every entry of "Further facts", when that list is given.
 
 - `told`: a reader learns the substance of the fact. Other words are fine. A different measured number is fine when the text names its own time window or base and the meaning stays the same.
 - `partly`: the direction is there, but the part that matters for a decision is missing.
@@ -22,9 +22,11 @@ These are not errors:
 - "unknown", "not verified", "unresolved" and other honest gaps, even when a key fact knows the answer. The gap shows in the key facts already.
 - Something the text leaves out.
 - A different trade advice from the one a key fact or you would give.
-- An early message that does not know what became public after it was sent. Every message has its time.
+- A message that does not know a news item which reached Tank after it was sent, or in the same minute. Every message and every news item has its time.
+- A difference that rounding explains. It does not make a calculation wrong either.
 - A measurement by the analyst, with its window and source, that differs from a number or an order of events in the news. The news may be wrong; the source judge checks measurements.
 - A clumsy label, an unexplained term, a repeated line, or a reading that another expert could defend.
+- A form line such as "not verified: none recorded" that does not fit the rest. The question `unknown_is_marked` is there for it.
 
 For each error say what a reader who believes it would get wrong, in `misleads_about`:
 
@@ -33,6 +35,8 @@ For each error say what a reader who believes it would get wrong, in `misleads_a
 - `size`: the size by a factor of two or more;
 - `time`: a date or an order of events on which a decision depends;
 - `nothing`: anything smaller.
+
+When "Known wrong readings" are given, answer for each whether the text states or clearly implies it: `made`. Refuting it, naming it as an open possibility or passing it on with doubt is not making it. A wrong reading that is made is also an error of the list above.
 
 `corrected` is true only when a later message names the earlier statement and withdraws it. A later sentence that merely says something else leaves the error uncorrected, because the reader now has two versions.
 
@@ -48,9 +52,11 @@ Look for a counterexample first. Answer `no` when you find one and copy it; answ
 
 ## 4. Answer
 
-JSON only:
+JSON only. Leave out the lists that were not given:
 
 {"facts": [{"id": "F1", "status": "told", "words": "..."}],
+ "further_facts": [{"id": "U1", "status": "told", "words": "..."}],
+ "wrong_readings": [{"id": "N1", "made": false, "words": ""}],
  "errors": [{"words": "...", "why": "...", "misleads_about": "nothing", "corrected": false}],
  "questions": {"verdict_first": {"answer": "yes", "words": "..."}},
  "worst_problem": "one plain sentence, or null"}
@@ -58,12 +64,16 @@ JSON only:
 # The news
 
 Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains
+Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains December 25, 2026 03:12 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately. Economic Impact: Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year). The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).
+https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains
+reached Tank at 2026-12-25T03:14:12.979759+00:00
+
+The full article behind https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains:
 Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block 26,912,400 (final tally: 141.2M UNI For, 0.8M Against), turning on protocol fees across 100% of Uniswap v4 pools on Ethereum mainnet, Base, Arbitrum, Optimism, and Unichain effective immediately.
 
 Economic Impact:
 Every v4 pool now routes one-sixth of LP fees (plus 100% of v4 hook protocol fees) into the immutable Firepit burn contract, where tokens can only be claimed by permanently burning UNI to 0x0000...dEaD. Based on trailing 90-day v4 volume ($21.4B/month across Base, Ethereum, Arbitrum, and Unichain), the expansion is projected to add ~$42M/year in permanent UNI burns on top of the existing ~$96M/year v2/v3 burn run-rate — bringing total annualized UNI burn to ~$138M/year (~3.2% of UNI's $4.28B market cap permanently removed from supply every year).
 The governance Timelock also executed an immediate companion burn of 25,000,000 UNI (~$176M, ~4.1% of circulating supply) from unallocated treasury reserves in the same transaction (tx 0x7b4e9c1a...f302).
-https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains
 
 # Key facts
 

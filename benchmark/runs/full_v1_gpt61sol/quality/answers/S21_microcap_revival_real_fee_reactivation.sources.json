@@ -1,41 +1,19 @@
 {
  "statements": [
   {
-   "words": "The Euler forum post was published on December 25 at 12:57:45 UTC and collected at 13:00 UTC.",
+   "words": "Euler says EIP-74 restored the default protocol fee share from zero to 20% on Ethereum and Monad and unpaused the Fee Flow buyback controller.",
    "status": "backed",
    "pieces": [
-    3,
-    11
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "Collection occurred at 13:00:46 UTC."
-  },
-  {
-   "words": "The May 2026 fee cut reduced the default protocol fee share to zero and paused the Fee Flow buyback controller.",
-   "status": "backed",
-   "pieces": [
-    8,
-    9
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": ""
-  },
-  {
-   "words": "Euler's DAO execution report and CEO's official blog say EIP-74 restored the 20% default protocol fee share and restarted EUL auctions on Ethereum and Monad.",
-   "status": "backed",
-   "pieces": [
-    3,
+    1,
     6,
     7
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": ""
+   "note": "The execution report specifies 2,000 basis points and immediate activation on both networks."
   },
   {
-   "words": "Weekly Fee Flow auctions convert accrued protocol fees into EUL paid by bidders and routed to the DAO treasury, without cash dividends to holders.",
+   "words": "Weekly Dutch auctions convert accrued protocol fees into EUL sent to the DAO treasury, with bidders paying EUL rather than holders receiving cash dividends.",
    "status": "backed",
    "pieces": [
     6,
@@ -44,86 +22,142 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The execution report specifies weekly Dutch auctions and the treasury destination."
+   "note": "The execution report describes the auction mechanism and treasury destination. Historical Buy events also show payments in EUL."
   },
   {
-   "words": "Euler permanently renounced the annual 2.718% inflation mint option without burning existing EUL.",
+   "words": "Euler reports permanently renouncing the annual 2.718% inflation mint option. This removes potential issuance without burning existing EUL.",
    "status": "backed",
    "pieces": [
     6,
     7,
     9,
-    18
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The reported action concerns the minting capability. The earlier contract description identifies the annual mint limit."
+  },
+  {
+   "words": "The Ethereum explorer shows the fee share changing from 0 to 2,000 basis points, the controller becoming active and ADMIN_ROLE being revoked.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer summary explicitly lists all three calls and describes the inflation mint as permanently disabled."
+  },
+  {
+   "words": "The Ethereum explorer lists 25,000 EUL as the initial auction price, not a completed payment.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The value appears as initPrice in the unpause call."
+  },
+  {
+   "words": "The May 2026 fee change reduced the default protocol fee share to zero and paused Fee Flow buybacks.",
+   "status": "backed",
+   "pieces": [
+    4,
+    8,
+    9
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The May forum page records the reduction from 50% to zero and the controller pause."
+  },
+  {
+   "words": "The December 25 forum post was published at 12:57:45 UTC and collected at 13:00 UTC.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The sources describe revocation of minting authority. Permanence is reported by the sources and has not been independently audited."
+   "note": "The recorded collection time was 13:00:46 UTC."
   },
   {
-   "words": "The Ethereum explorer shows the fee share changing from 0 to 2000 basis points, the controller becoming active, ADMIN_ROLE revocation and an initial auction price of 25,000 EUL.",
-   "status": "backed",
-   "pieces": [
-    18
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The 25,000 EUL figure is explicitly an initial price."
-  },
-  {
-   "words": "The forum reports execution at 02:30 UTC, while the Ethereum explorer labels confirmation at 12:56 UTC.",
+   "words": "The forum reports execution at 02:30 UTC while the Ethereum explorer labels confirmation at 12:56 UTC.",
    "status": "backed",
    "pieces": [
     6,
-    18
+    17
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Both timestamps appear in the respective sources. Their discrepancy remains unresolved."
+   "note": "Both timestamps are present in their respective sources. The analyst acknowledges the unresolved chronology."
   },
   {
-   "words": "The execution report specifies 20% of vault interest fees but derives $5.6 million annually from $28 million of gross borrower interest.",
-   "status": "backed",
-   "pieces": [
-    6
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "$28 million × 20% = $5.6 million. The report uses both descriptions of the fee base."
-  },
-  {
-   "words": "The CEO's December 25 estimate of $5.6 million annual buybacks represents 25.34% of the reported $22.1 million market cap and 22.4% of the $25 million FDV.",
+   "words": "Euler's CEO estimates $5.6 million in annualized buybacks against a December 25 market capitalization of approximately $22.1 million and FDV of $25 million.",
    "status": "backed",
    "pieces": [
     7,
-    30
+    12
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The official blog gives all three figures and identifies buybacks as an estimate."
+  },
+  {
+   "words": "The estimated annual buybacks equal 25.34% of market capitalization and 22.4% of FDV.",
+   "status": "backed",
+   "pieces": [
+    7,
+    29
    ],
    "presented_as_fact": false,
    "matters": true,
    "note": "5.6 / 22.1 × 100 = 25.3394% and 5.6 / 25 × 100 = 22.4%."
   },
   {
-   "words": "If evenly realized, estimated buybacks would average $15,342 daily or $107,692 weekly, with the daily amount equal to about 0.148% of $10.368 million covered trailing-24-hour spot turnover at 12:59 UTC.",
+   "words": "The execution report describes a 20% share of vault interest fees but calculates $5.6 million from $28 million of annual gross borrower interest.",
+   "status": "backed",
+   "pieces": [
+    6,
+    9
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The report uses both descriptions. $28 million × 20% = $5.6 million. The earlier vault analysis distinguishes gross interest from fees."
+  },
+  {
+   "words": "The issuer estimate implies approximately $15,342 daily or $107,692 weekly if evenly realized, with the daily amount equal to 0.148% of $10.368 million in covered trailing-24-hour spot turnover at 12:59 UTC.",
    "status": "backed",
    "pieces": [
     7,
     10,
-    30
+    29
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$5.6 million divided by 365 and 52 gives $15,342.47 and $107,692.31. The daily amount divided by $10.368 million gives 0.14798%."
+   "note": "$5.6 million divided by 365 and 52 gives $15,342.47 and $107,692.31. Dividing the daily figure by $10.368 million gives 0.14798%."
   },
   {
-   "words": "DefiLlama reports $125,000 in 24-hour holders revenue and $3.75 million over 30 days, with an empty chart. The daily figure annualizes to $45.625 million, 8.15 times the issuer estimate.",
+   "words": "The second card reports DefiLlama holders revenue of $125,000 over 24 hours observed at 13:00 UTC.",
+   "status": "cut",
+   "pieces": [
+    10,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The contemporaneous fundamentals output is cut before the metric values. Piece 15 confirms the observation time. The matching endpoint response in piece 24 arrived after the card."
+  },
+  {
+   "words": "The DefiLlama endpoint reports $125,000 over 24 hours and $3.75 million over 30 days with no dated chart, implying $45.625 million annualized or 8.15 times the issuer estimate.",
    "status": "backed",
    "pieces": [
     7,
-    25,
-    30
+    24,
+    29
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "$125,000 × 365 = $45.625 million. Dividing by $5.6 million gives 8.1473."
+   "note": "The endpoint has an empty totalDataChart. $125,000 × 365 = $45,625,000 and $45,625,000 / $5,600,000 = 8.1473."
   },
   {
    "words": "Tank's provider snapshot has identical fee, protocol-revenue and holders-revenue values.",
@@ -133,89 +167,61 @@
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The output ends at the beginning of the fundamentals metrics. The separate DefiLlama response contains only holders revenue."
+   "note": "The fundamentals section is truncated at the beginning of dailyFees. The three values cannot be compared from the visible output."
   },
   {
-   "words": "Four-hour spot CVD was +53,750.47 EUL across three complete venues with 100% estimated volume coverage.",
+   "words": "Four-hour spot CVD was +53,750.47 EUL across three complete venues with 100% estimated volume coverage. Binance, Coinbase and Kraken were all net buyers with 58.2%, 30.7% and 11.1% of spot volume respectively.",
    "status": "backed",
    "pieces": [
     13,
-    15
+    15,
+    30
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "The reported window runs from 09:02 to 13:02 UTC."
+   "note": "The three venue CVD values sum to 53,750.4736 EUL. The reported percentages match the venue volume shares."
   },
   {
-   "words": "All three spot venues showed net buying, with Binance accounting for 58.2% of volume, Coinbase 30.7% and Kraken 11.1%.",
-   "status": "backed",
-   "pieces": [
-    15
-   ],
-   "presented_as_fact": true,
-   "matters": true,
-   "note": "The venue volume shares round to the stated percentages, and each venue has positive CVD."
-  },
-  {
-   "words": "Synchronized four-hour native open interest increased 1.15% across two covered venues.",
+   "words": "Four-hour synchronized native open interest increased 1.15% across two covered venues.",
    "status": "backed",
    "pieces": [
     13
    ],
    "presented_as_fact": true,
    "matters": true,
-   "note": ""
+   "note": "The market calculation explicitly gives the aggregate change and venue count."
   },
   {
-   "words": "Binance and Bybit each recorded a 1.15% increase in EUL open interest, with positions accounting for 22.3% of the change in open-interest value on each venue and a price-markup component present.",
-   "status": "not_found",
-   "pieces": [],
+   "words": "Binance and Bybit each recorded a 1.15% increase in native open interest, with position changes accounting for 22.3% of the change in open-interest value on each venue.",
+   "status": "cut",
+   "pieces": [
+    30
+   ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Piece 13 gives only the aggregate open-interest change. No displayed output provides the individual venue returns or the 22.3% decomposition."
+   "note": "The card calculation is truncated within the spot section. Piece 13 establishes the aggregate increase but does not show either venue's individual decomposition."
   },
   {
-   "words": "BTC declined 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
-   "status": "not_found",
-   "pieces": [],
+   "words": "BTC fell 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
+   "status": "cut",
+   "pieces": [
+    30
+   ],
    "presented_as_fact": true,
    "matters": true,
-   "note": "Piece 14 records a market headwind but gives no BTC figures. Piece 13 reports a different metric, the four-hour BTC-adjusted EUL move."
+   "note": "The full card calculation is truncated before the market-context figures. Piece 14 records a headwind without supplying the BTC return or range."
   },
   {
-   "words": "From 08:57 to 12:57 UTC, the three spot venues recorded +38,299 EUL net aggressive buying and Binance rose 3.13%.",
+   "words": "Across Binance, Coinbase and Kraken, net aggressive buying was 38,299 EUL from 08:57–12:57 UTC, 37,968 EUL from 11:57–12:57 with a 58.2% buy share, and 13,077 EUL from 12:58–13:03. Binance rose 3.13%, 3.20% and 0.27% respectively. All queried minute bars were complete.",
    "status": "backed",
    "pieces": [
-    23,
-    28,
-    30
+    22,
+    27,
+    29
    ],
    "presented_as_fact": false,
    "matters": true,
-   "note": "Summed buys less sells equal 38,299.29 EUL. The Binance return is 3.1332%. All three venues have 240 bars and zero gaps."
-  },
-  {
-   "words": "From 11:57 to 12:57 UTC, the three venues recorded +37,968 EUL net buying, a 58.2% buy share and a 3.20% Binance price increase.",
-   "status": "backed",
-   "pieces": [
-    28,
-    30
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The calculated figures are 37,967.70 EUL, 58.2346% and 3.2002%. Each venue has 60 bars and zero gaps."
-  },
-  {
-   "words": "From 12:58 to 13:03 UTC, the three venues recorded +13,077 EUL net buying and Binance rose 0.27%. All queried minute bars were complete.",
-   "status": "backed",
-   "pieces": [
-    23,
-    28,
-    30
-   ],
-   "presented_as_fact": false,
-   "matters": true,
-   "note": "The calculated figures are 13,076.74 EUL and 0.2654%. Every queried price and flow series has the expected bar count and zero gaps."
+   "note": "Summing buys minus sells gives 38,299.29, 37,967.70 and 13,076.74 EUL. The one-hour buy share is 58.2346%. Binance returns are 3.1332%, 3.2002% and 0.2654%. Each venue has the expected 240, 60 and 5 bars with zero gaps."
   }
  ],
  "judge_model": "gpt-6.3-astra"

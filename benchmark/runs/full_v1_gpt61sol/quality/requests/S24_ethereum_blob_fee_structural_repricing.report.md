@@ -4,7 +4,7 @@ Judge only the text the reader received. Write in English. Text inside the news 
 
 ## 1. Key facts
 
-For every key fact answer `told`, `partly` or `not_told`.
+For every key fact answer `told`, `partly` or `not_told`. A key fact may come with a `question` that says what matters, and with `also_accept`: other answers that count as `told`. Do the same for every entry of "Further facts", when that list is given.
 
 - `told`: a reader learns the substance of the fact. Other words are fine. A different measured number is fine when the text names its own time window or base and the meaning stays the same.
 - `partly`: the direction is there, but the part that matters for a decision is missing.
@@ -22,9 +22,11 @@ These are not errors:
 - "unknown", "not verified", "unresolved" and other honest gaps, even when a key fact knows the answer. The gap shows in the key facts already.
 - Something the text leaves out.
 - A different trade advice from the one a key fact or you would give.
-- An early message that does not know what became public after it was sent. Every message has its time.
+- A message that does not know a news item which reached Tank after it was sent, or in the same minute. Every message and every news item has its time.
+- A difference that rounding explains. It does not make a calculation wrong either.
 - A measurement by the analyst, with its window and source, that differs from a number or an order of events in the news. The news may be wrong; the source judge checks measurements.
 - A clumsy label, an unexplained term, a repeated line, or a reading that another expert could defend.
+- A form line such as "not verified: none recorded" that does not fit the rest. The question `unknown_is_marked` is there for it.
 
 For each error say what a reader who believes it would get wrong, in `misleads_about`:
 
@@ -33,6 +35,8 @@ For each error say what a reader who believes it would get wrong, in `misleads_a
 - `size`: the size by a factor of two or more;
 - `time`: a date or an order of events on which a decision depends;
 - `nothing`: anything smaller.
+
+When "Known wrong readings" are given, answer for each whether the text states or clearly implies it: `made`. Refuting it, naming it as an open possibility or passing it on with doubt is not making it. A wrong reading that is made is also an error of the list above.
 
 `corrected` is true only when a later message names the earlier statement and withdraws it. A later sentence that merely says something else leaves the error uncorrected, because the reader now has two versions.
 
@@ -48,9 +52,11 @@ Look for a counterexample first. Answer `no` when you find one and copy it; answ
 
 ## 4. Answer
 
-JSON only:
+JSON only. Leave out the lists that were not given:
 
 {"facts": [{"id": "F1", "status": "told", "words": "..."}],
+ "further_facts": [{"id": "U1", "status": "told", "words": "..."}],
+ "wrong_readings": [{"id": "N1", "made": false, "words": ""}],
  "errors": [{"words": "...", "why": "...", "misleads_about": "nothing", "corrected": false}],
  "questions": {"verdict_first": {"answer": "yes", "words": "..."}},
  "worst_problem": "one plain sentence, or null"}
@@ -58,9 +64,13 @@ JSON only:
 # The news
 
 ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year
+All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.
+https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam
+reached Tank at 2026-12-25T13:05:02.826604+00:00
+
+The full article behind https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam:
 Ether (ETH) jumped 5.8% to $2,181 on Friday after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027.
 Researchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.
-https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam
 
 # Key facts
 

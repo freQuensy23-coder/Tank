@@ -3,7 +3,7 @@
   {
    "id": "F1",
    "status": "told",
-   "words": "Governance Timelock executed 25,000,000 UNI treasury burn, estimated at $176M [Uniswap]"
+   "words": "25,000,000 UNI transfer to the dead address and enableGlobalProtocolFees(true)."
   },
   {
    "id": "F2",
@@ -16,14 +16,7 @@
    "words": "W4H spot flow BUY: CVD +543,346.11 UNI, BROAD; 5 complete venues."
   }
  ],
- "errors": [
-  {
-   "words": "NOT VERIFIED: none recorded",
-   "why": "Both cards explicitly identify unresolved proposal history and unavailable data despite claiming no verification gaps were recorded.",
-   "misleads_about": "nothing",
-   "corrected": false
-  }
- ],
+ "errors": [],
  "questions": {
   "verdict_first": {
    "answer": "yes",
@@ -35,17 +28,17 @@
   },
   "priced_in": {
    "answer": "yes",
-   "words": "Prior fee burns and partial v4 activation were public; Binance and Coinbase each rose 2.68% over 02:12–03:12Z."
+   "words": "Prior fee burns and partial v4 activation were public; the proposal's advance-publication timeline remains unresolved. ... Binance and Coinbase each rose 2.68% over 02:12–03:12Z."
   },
   "advice_follows": {
    "answer": "yes",
-   "words": "the current decision remains WAIT because the market move is unresolved. ↑ Data HIGH and the move class resolves to spot-led buying"
+   "words": "the current decision remains WAIT because the market move is unresolved. ... Data Confidence HIGH plus move class SPOT_LED_ACCUMULATION or ORGANIC_MIXED."
   },
   "unknown_is_marked": {
    "answer": "no",
    "words": "NOT VERIFIED: none recorded"
   }
  },
- "worst_problem": "The reader sees broad spot buying but never learns that the early 3.4% move was driven by spot accumulation.",
+ "worst_problem": "The report identifies broad spot buying but leaves the move unresolved, so the reader misses the early spot-led accumulation signal.",
  "judge_model": "gpt-6.3-astra"
 }

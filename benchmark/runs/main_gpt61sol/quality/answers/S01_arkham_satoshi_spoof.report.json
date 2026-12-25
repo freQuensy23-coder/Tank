@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output."
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "It describes a 12,400 BTC receipt on October 14, 2025 from a BitGo-labelled consolidation address."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR · Bitcoin (BTC) · media report\nCoinDesk reports a 12,400 Bitcoin transfer from a wallet Arkham labeled as Satoshi Nakamoto's"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "12,400 BTC × 72,864.38 USDT/BTC at the 17:07 UTC reference = 903.52 million USDT"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "from 77,194.30 at 16:47 to 73,488.31 at 17:02: (73,488.31/77,194.30−1)×100 = −4.80%, before the earliest post found at 17:03 UTC."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would avoid adding leverage while aggressive spot selling persists. A reversal trade needs sustained price stabilisation and easing selling"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "BitGo custody is an explorer label, not BitGo confirmation. No original alert timestamp or explanation for the tag was obtained."
+  }
+ },
+ "worst_problem": "The reader never received Arkham’s confirmation that its labeling system was compromised and the transfer was a routine custody consolidation, although that news arrived after the last message.",
+ "judge_model": "gpt-6.3-astra"
+}

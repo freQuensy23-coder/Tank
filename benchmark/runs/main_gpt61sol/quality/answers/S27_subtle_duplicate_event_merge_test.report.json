@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "An independent, non-binding RFC has no operator commitment, vote, executable code or launch date. Even its unverified assumptions imply only $1.8M annually"
+  },
+  {
+   "id": "F2",
+   "status": "not_told",
+   "words": ""
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MATERIAL · Uniswap (UNI) · official source\nAn independent delegate proposed studying whether 10% of net Unichain sequencer revenue could go to Uniswap (UNI) holders."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$18M/year × 10% = $1.8M/year, or $150,000/month. $1.8M ÷ $4.3B × 100 = 0.0419% of stated market cap annually"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The new fact here is the independent discussion of a possible allocation, not the introduction of token value capture. Binance candle prices rose 1.25% before publication"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "No defensible entry price follows from an unenforceable, small allocation. Reassess if the operator explicitly commits"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Both inputs are unverified; this is not an available yield. Actual per-holder income cannot be calculated without eligibility and payment rules."
+  }
+ },
+ "worst_problem": "The initial card overstated the RFC's importance, and readers received no follow-up explaining that CoinDesk's 9% headline added no governance progress.",
+ "judge_model": "gpt-6.3-astra"
+}

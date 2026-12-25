@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "HIP-7 is live with equity-index and FX perpetuals, directing 100% of their protocol trading fees to programmatic HYPE buybacks."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Market Truth's assessment is a derivatives-led chase, with medium confidence; it is not a mechanical sell signal."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "I would not add leverage or chase Hyperliquid near the observed $31.24 solely on this release."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "SHOCK · Hyperliquid (HYPE) · X post\nHyperliquid says HIP-7 is live with equity-index and FX perpetuals"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "(30.8243/24.80−1)×100 = 24.29%"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier HIP-7 announcement was located in the stored-item and web searches; Binance minute closes rose from $24.80 at 16:32 to $30.8243 at 17:16 UTC"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "I would not add leverage or chase Hyperliquid near the observed $31.24 solely on this release. Sustained new fee receipts and broad spot buying would change my caution"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "HIP-7's incremental fees and buybacks are unknown."
+  }
+ },
+ "worst_problem": null,
+ "judge_model": "gpt-6.3-astra"
+}

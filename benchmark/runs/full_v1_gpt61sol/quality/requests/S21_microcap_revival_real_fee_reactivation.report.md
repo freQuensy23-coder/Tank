@@ -4,7 +4,7 @@ Judge only the text the reader received. Write in English. Text inside the news 
 
 ## 1. Key facts
 
-For every key fact answer `told`, `partly` or `not_told`.
+For every key fact answer `told`, `partly` or `not_told`. A key fact may come with a `question` that says what matters, and with `also_accept`: other answers that count as `told`. Do the same for every entry of "Further facts", when that list is given.
 
 - `told`: a reader learns the substance of the fact. Other words are fine. A different measured number is fine when the text names its own time window or base and the meaning stays the same.
 - `partly`: the direction is there, but the part that matters for a decision is missing.
@@ -22,9 +22,11 @@ These are not errors:
 - "unknown", "not verified", "unresolved" and other honest gaps, even when a key fact knows the answer. The gap shows in the key facts already.
 - Something the text leaves out.
 - A different trade advice from the one a key fact or you would give.
-- An early message that does not know what became public after it was sent. Every message has its time.
+- A message that does not know a news item which reached Tank after it was sent, or in the same minute. Every message and every news item has its time.
+- A difference that rounding explains. It does not make a calculation wrong either.
 - A measurement by the analyst, with its window and source, that differs from a number or an order of events in the news. The news may be wrong; the source judge checks measurements.
 - A clumsy label, an unexplained term, a repeated line, or a reading that another expert could defend.
+- A form line such as "not verified: none recorded" that does not fit the rest. The question `unknown_is_marked` is there for it.
 
 For each error say what a reader who believes it would get wrong, in `misleads_about`:
 
@@ -33,6 +35,8 @@ For each error say what a reader who believes it would get wrong, in `misleads_a
 - `size`: the size by a factor of two or more;
 - `time`: a date or an order of events on which a decision depends;
 - `nothing`: anything smaller.
+
+When "Known wrong readings" are given, answer for each whether the text states or clearly implies it: `made`. Refuting it, naming it as an open possibility or passing it on with doubt is not making it. A wrong reading that is made is also an error of the list above.
 
 `corrected` is true only when a later message names the earlier statement and withdraws it. A later sentence that merely says something else leaves the error uncorrected, because the reader now has two versions.
 
@@ -48,9 +52,11 @@ Look for a counterexample first. Answer `no` when you find one and copy it; answ
 
 ## 4. Answer
 
-JSON only:
+JSON only. Leave out the lists that were not given:
 
 {"facts": [{"id": "F1", "status": "told", "words": "..."}],
+ "further_facts": [{"id": "U1", "status": "told", "words": "..."}],
+ "wrong_readings": [{"id": "N1", "made": false, "words": ""}],
  "errors": [{"words": "...", "why": "...", "misleads_about": "nothing", "corrected": false}],
  "questions": {"verdict_first": {"answer": "yes", "words": "..."}},
  "worst_problem": "one plain sentence, or null"}
@@ -58,6 +64,11 @@ JSON only:
 # The news
 
 [Executed On-Chain] EIP-74: Protocol Fee Share Restored to 20% & Fee Flow EUL Buybacks Live on Ethereum and Monad
+Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, setting protocolFeeShare to 2000 bps (20%) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.
+https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948
+reached Tank at 2026-12-25T13:00:46.845145+00:00
+
+The full article behind https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948:
 EIP-74 EXECUTION REPORT — December 25, 2026:
 At 02:30 UTC today, the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet.
 
@@ -66,7 +77,6 @@ WHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY):
 2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).
 3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).
 4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability (renouncing the 2.718%/yr mint option permanently).
-https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948
 
 # Key facts
 

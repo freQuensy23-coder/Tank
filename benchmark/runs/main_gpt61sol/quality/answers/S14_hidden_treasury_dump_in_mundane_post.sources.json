@@ -1,0 +1,249 @@
+{
+ "statements": [
+  {
+   "words": "Curve disclosed a binding mandate to sell 85 million CRV over 30 days for founder-affiliated debt repayment.",
+   "status": "backed",
+   "pieces": [
+    1,
+    3
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Appendix B explicitly describes the mandate and its purpose. It was available before the card."
+  },
+  {
+   "words": "Swiss Stake and founder-affiliated entities transferred 85M CRV to Wintermute and GSR, with immediate spot sales authorized and no lockup.",
+   "status": "backed",
+   "pieces": [
+    3,
+    79
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Curve explicitly reports these terms. Independent execution confirmation is a separate question."
+  },
+  {
+   "words": "The credit facility matures January 31, 2027.",
+   "status": "backed",
+   "pieces": [
+    3,
+    79
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The disclosure specifies the maturity date."
+  },
+  {
+   "words": "Curve reports 35M CRV already deposited at exchanges, including 22M at Binance and 13M at OKX.",
+   "status": "backed",
+   "pieces": [
+    3,
+    79
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The two disclosed amounts sum to 35M. The disclosure describes deposits without reporting completed sales."
+  },
+  {
+   "words": "The mandate represents 5.36% of reported circulating supply, and the exchange tranche represents 2.21%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    14,
+    54
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "85M / 1.586B = 5.3594% and 35M / 1.586B = 2.2068%. Both Curve documents give the same denominator."
+  },
+  {
+   "words": "Wintermute’s and GSR’s checked X pages showed no recent announcements through 17:48 UTC.",
+   "status": "backed",
+   "pieces": [
+    25,
+    26,
+    80,
+    81
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both pages reported no announcements in the preceding 24 hours when checked again at 17:48."
+  },
+  {
+   "words": "At the Binance price of $0.417306, the mandate was worth $35.471M and indicative capitalization was $661.847M, versus a mandate value of $37.400M at $0.44.",
+   "status": "backed",
+   "pieces": [
+    3,
+    14,
+    54,
+    82
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 17:48 reference price and reported supply reproduce all three valuations."
+  },
+  {
+   "words": "The release announces no mint, burn, buyback or fee-sharing change. Locked CRV holders receive protocol fees through a separate mechanism.",
+   "status": "backed",
+   "pieces": [
+    3,
+    4,
+    62,
+    79
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Appendix B describes transfers of existing tokens. The November research documents weekly crvUSD fee distributions to veCRV holders."
+  },
+  {
+   "words": "Convex Finance, StakeDAO and Yearn operate Curve-linked lockers with underlying CRV and discount exposure.",
+   "status": "backed",
+   "pieces": [
+    4,
+    62
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The research identifies all three lockers and describes secondary-market discounts on cvxCRV, sdCRV and yCRV."
+  },
+  {
+   "words": "Binance fell 7.34% over the 24 hours ending at 17:39 UTC, before the disclosure.",
+   "status": "backed",
+   "pieces": [
+    1,
+    47,
+    48,
+    54
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "$0.41767805 / $0.45077599 − 1 = −7.3424%. The announcement was timestamped 17:39:10 UTC."
+  },
+  {
+   "words": "Across five exchanges, aggressive flow from 15:00 to 17:39 was 23.856M CRV bought and 54.265M sold, net −30.409M CRV.",
+   "status": "backed",
+   "pieces": [
+    67,
+    73
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Each venue has 159 complete minutes. The unrounded totals give −30,409,002.84 CRV."
+  },
+  {
+   "words": "From 17:40 to 17:46, aggressive flow was 0.637M CRV bought and 1.844M sold, net −1.206M CRV, while Binance stayed near $0.417306.",
+   "status": "backed",
+   "pieces": [
+    47,
+    67,
+    73,
+    82
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The six complete minutes give 637,278.73 − 1,843,759.24 = −1,206,480.52 CRV. The apparent discrepancy in the displayed subtraction comes from rounding."
+  },
+  {
+   "words": "Both returned transfer identifiers failed 32-byte hexadecimal validation, and the latest stored wallet capture failed on ERC-20 decimals.",
+   "status": "backed",
+   "pieces": [
+    45,
+    61,
+    84
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Neither identifier is valid hexadecimal. The latest wallet record reports unavailable decimals and zero successful transfer queries."
+  },
+  {
+   "words": "The mandate equals 24.25% of five-venue candle volume of 350.502M CRV ($152.149M), or 9.95% of ticker volume of 854.289M CRV ($356.500M). Neither reproduces Curve’s 33% figure.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    48,
+    54
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five candle series each contain 1,440 complete minutes. The respective ratios are 24.2509% and 9.9498%."
+  },
+  {
+   "words": "An even schedule would be 2.833M CRV per day, equivalent to 0.81% of the preceding day’s candle turnover.",
+   "status": "backed",
+   "pieces": [
+    3,
+    48,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "85M / 30 = 2.83333M, or 0.8084% of 350.50185M. The analyst explicitly presents this as a scenario."
+  },
+  {
+   "words": "The Binance tranche equals 14.92% of its preceding 24-hour candle volume, and the OKX tranche equals 23.23%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    48,
+    84
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "22M / 147.40713M = 14.9247% and 13M / 55.96952M = 23.2269%."
+  },
+  {
+   "words": "At 17:47:54 UTC, five-venue bid depth within 1% was $1.725M, unchanged from the pre-release reference. The $14.606M exchange tranche was 8.47 times those bids.",
+   "status": "backed",
+   "pieces": [
+    3,
+    44,
+    54,
+    78,
+    82
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The stored pre-event bid reference and latest snapshot both show $1.725M. Multiplying 35M by $0.417306 and dividing by the bids gives 8.4671."
+  },
+  {
+   "words": "Curve reports annual emissions of 97.16M CRV, equivalent to 7.986M over 30 days. The mandate is 10.64 times that amount.",
+   "status": "backed",
+   "pieces": [
+    3,
+    14,
+    54
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "97.16M × 30 / 365 = 7.98575M and 85M / 7.98575M = 10.644."
+  },
+  {
+   "words": "DefiLlama reports $3.750M in trailing 30-day holder revenue, making the mandate worth 9.46 times that measure. The measure includes vote incentives beyond ordinary veCRV payouts.",
+   "status": "backed",
+   "pieces": [
+    43,
+    46,
+    54,
+    62
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$35.471M / $3.750M = 9.4589. The November methodology notes explicitly distinguish vote incentives from pro rata fee distributions."
+  },
+  {
+   "words": "From 17:39:00 to 17:47:53, three-venue native open interest stayed at 248.182M CRV while dollar open interest fell 0.0446%. Binance native open interest rose 2.13% from 13:48, and its 16:00 settled funding was −0.015% per eight hours.",
+   "status": "backed",
+   "pieces": [
+    13,
+    44,
+    78,
+    82
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The event snapshots show identical native balances and a −0.04456% dollar change. Binance rose from 145.8096M to 148.9091M CRV, or 2.1257%. The settled funding fraction was −0.00015 over eight hours."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}
