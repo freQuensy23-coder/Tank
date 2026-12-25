@@ -3,15 +3,10 @@ package app
 import (
 	"context"
 
-	"github.com/freQuensy23-coder/Tank/internal/agent/sessionimport"
 	"github.com/freQuensy23-coder/Tank/internal/calibration"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/cutover"
-	"github.com/freQuensy23-coder/Tank/internal/cutover/ch"
-	"github.com/freQuensy23-coder/Tank/internal/cutover/pg"
 	"github.com/freQuensy23-coder/Tank/internal/decision1"
 	"github.com/freQuensy23-coder/Tank/internal/market"
-	"github.com/freQuensy23-coder/Tank/internal/marketdb"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/internal/ratebudget"
@@ -90,44 +85,4 @@ func (a *App) Calibration() (*calibration.Service, error) {
 		return nil, err
 	}
 	return calibration.New(calibration.Deps{Classifier: classifier, Pipeline: views, Policy: policy, Gen: a.Gen})
-}
-
-func (a *App) Cutover(chats map[string]int64) (*cutover.Cutover, error) {
-	configured, err := a.Gen.YAML("sources")
-	if err != nil {
-		return nil, err
-	}
-	settings := a.Gen.Settings()
-	return cutover.New(cutover.Deps{
-		DatabaseURL: settings.DatabaseURL.Reveal(), DataDir: settings.DataDir, Sources: configured,
-		Chats: a.cutoverChats(chats), Build: a.Gen.CodeVersion(), Clock: a.Clock, Log: a.Log,
-	})
-}
-
-func (a *App) MarketCutover(chunkRows uint64) (*ch.Cutover, error) {
-	return ch.New(ch.Deps{
-		ClickHouse: a.ClickHouse, Clock: a.Clock, Log: a.Log, Retention: marketdb.ApplyRetention, ChunkRows: chunkRows,
-	})
-}
-
-func (a *App) SessionImport(chats map[string]int64) (*sessionimport.Importer, error) {
-	configured, err := a.Gen.YAML("sources")
-	if err != nil {
-		return nil, err
-	}
-	agent, err := a.Gen.Agent()
-	if err != nil {
-		return nil, err
-	}
-	settings := a.Gen.Settings()
-	return sessionimport.New(sessionimport.Deps{
-		DatabaseURL: settings.DatabaseURL.Reveal(), DataDir: settings.DataDir, Sources: configured,
-		Chats: a.cutoverChats(chats), Secrets: a.Secrets, CompactionTokens: agent.CompactionTokens,
-		Build: a.Gen.CodeVersion(), Clock: a.Clock, Log: a.Log,
-	})
-}
-
-func (a *App) cutoverChats(names map[string]int64) pg.Chats {
-	settings := a.Gen.Settings()
-	return pg.Chats{Alerts: settings.TelegramAlertsChat, Ops: settings.TelegramOpsChat, Names: names}
 }

@@ -18,6 +18,6 @@ ENV NPM_CONFIG_PREFIX=/home/user/.npm-global \
     PATH=/home/user/.local/bin:/home/user/.npm-global/bin:$PATH
 WORKDIR /workspace
 
-COPY --chmod=0755 deploy/openma_browser/browser-worker.py /opt/tank/browser-worker.py
-COPY --chmod=0755 deploy/openma_browser/prepare-font-cache.py /opt/tank/prepare-browser-font-cache.py
+COPY --chmod=0755 deploy/browser/browser-worker.py /opt/tank/browser-worker.py
+COPY --chmod=0755 deploy/browser/prepare-font-cache.py /opt/tank/prepare-browser-font-cache.py
 RUN python /opt/tank/prepare-browser-font-cache.py

@@ -112,12 +112,6 @@ func seconds(n int) time.Duration {
 
 var configOwned = []string{"TANK_TELEGRAM_ALERTS_CHAT", "TANK_TELEGRAM_OPS_CHAT", "TANK_USER_AGENT"}
 
-var removed = []string{
-	"OMA_API_KEY", "OMA_DB_PASSWORD", "TANK_BACKUP_DIR", "TANK_BACKUP_HOUR_UTC", "TANK_CAPTURE_ONLY",
-	"TANK_LOGS_DIR", "TANK_MARKET_RETENTION_DAYS", "TANK_OPENMA_API_KEY", "TANK_OPENMA_DATABASE_URL",
-	"TANK_OPENMA_MODEL", "TANK_OPENMA_URL", "TANK_REPLAY_PRIVATE_MASK_PATH", "TANK_WORKERS",
-}
-
 func warnIgnored(source Source, names []string, advice string, log *slog.Logger) {
 	var present []string
 	for _, name := range names {
@@ -137,7 +131,6 @@ func Load(env, dotenv Source, log *slog.Logger) (Settings, error) {
 		if source != nil {
 			r.sources = append(r.sources, source)
 			warnIgnored(source, configOwned, "set sources.yaml contact_email and delivery.yaml chat IDs instead", log)
-			warnIgnored(source, removed, "tank does not use them any more", log)
 		}
 	}
 	s := Settings{

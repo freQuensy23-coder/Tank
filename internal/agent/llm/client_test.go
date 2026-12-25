@@ -108,7 +108,7 @@ func TestToolsLeaveStrictnessToTheServer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if want := `[{"type":"function","name":"bash","description":"","parameters":{"type":"object"}}]`; string(tools) != want {
-		t.Errorf("OpenMA sends no strict field, and the server then holds the arguments to the schema: got %s", tools)
+		t.Errorf("without a strict field the server holds the arguments to the schema: got %s", tools)
 	}
 }
 

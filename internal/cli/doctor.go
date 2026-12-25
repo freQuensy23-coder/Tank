@@ -93,7 +93,7 @@ func (p *program) doctor() *cobra.Command {
 }
 
 func (d *diagnosis) settings(a *app.App) {
-	for _, name := range []string{"sources", "delivery", "registry", "semantics", "dependency_map", "thresholds", "openma"} {
+	for _, name := range []string{"sources", "delivery", "registry", "semantics", "dependency_map", "thresholds", "agent"} {
 		_, err := a.Gen.YAML(name)
 		if d.try(name+"_syntax", err) && name == "thresholds" {
 			d.add("calibration", serve.Calibrated(a.Gen))

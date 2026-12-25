@@ -17,16 +17,15 @@ var verified []byte
 var (
 	fixtureName = regexp.MustCompile(`^F-[0-9]{2}$`)
 	bundleName  = regexp.MustCompile(`^[a-f0-9]{64}$`)
-	commitName  = regexp.MustCompile(`^[a-f0-9]{40}$`)
 )
 
 func Manifest() ([]Verified, error) { return ParseManifest(verified) }
 
-const notVerified = "insufficient_fixture: packet is not in the manifest of packets verified by Python"
+const notVerified = "insufficient_fixture: packet is not in the manifest of verified packets"
 
 type Verified struct {
-	BundleID, FixtureID, PythonCommit string
-	VerifiedAt                        time.Time
+	BundleID, FixtureID string
+	VerifiedAt          time.Time
 }
 
 func ParseManifest(raw []byte) ([]Verified, error) {
@@ -44,12 +43,8 @@ func ParseManifest(raw []byte) ([]Verified, error) {
 	var found []Verified
 	for _, value := range list {
 		row, _ := value.(record.Record)
-		packet := Verified{
-			BundleID: record.Str(row, "bundle_id"), FixtureID: record.Str(row, "fixture_id"),
-			PythonCommit: record.Str(row, "python_commit"),
-		}
-		if !bundleName.MatchString(packet.BundleID) || !fixtureName.MatchString(packet.FixtureID) ||
-			!commitName.MatchString(packet.PythonCommit) {
+		packet := Verified{BundleID: record.Str(row, "bundle_id"), FixtureID: record.Str(row, "fixture_id")}
+		if !bundleName.MatchString(packet.BundleID) || !fixtureName.MatchString(packet.FixtureID) {
 			return nil, fault.Value("Invalid packet in the manifest of verified packets")
 		}
 		if packet.VerifiedAt, err = timeprec.ParseTime(row["verified_at"]); err != nil {
@@ -64,7 +59,7 @@ func ParseManifest(raw []byte) ([]Verified, error) {
 }
 
 type fixture struct {
-	id, bundle   string
+	id           string
 	cutoffPolicy string
 	phased       bool
 	known        map[string]time.Time
@@ -77,14 +72,14 @@ func (c *Case) readFixture(given record.Record, manifest []Verified) error {
 	}
 	row := record.Map(given, "fixture")
 	read := &fixture{
-		id: record.Str(row, "fixture_id"), bundle: record.Str(row, "bundle_id"),
+		id:           record.Str(row, "fixture_id"),
 		cutoffPolicy: record.Str(row, "cutoff_policy"), phased: len(record.List(row, "phases")) > 0, known: map[string]time.Time{},
 	}
 	if !fixtureName.MatchString(read.id) {
 		return refuse("invalid fixture identifier")
 	}
 	if !slices.ContainsFunc(manifest, func(packet Verified) bool {
-		return packet.BundleID == read.bundle && packet.FixtureID == read.id
+		return packet.BundleID == c.sha256 && packet.FixtureID == read.id
 	}) {
 		return refuse(notVerified)
 	}

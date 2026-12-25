@@ -203,10 +203,10 @@ func TestOneOfTwoCallsStartsAtOnce(t *testing.T) {
 	var second <-chan error
 	opened := true
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
-		first, err := eventsdb.OpenCall(ctx, tx, call("CAL-1", "EVT-1", "AAVE", 1, at))
+		first, err := openCall(ctx, tx, call("CAL-1", "EVT-1", "AAVE", 1, at))
 		expect(t, "first call", first, true)
 		second = background(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-			opened, err = eventsdb.OpenCall(ctx, tx, call("CAL-2", "EVT-1", "AAVE", 1, at))
+			opened, err = openCall(ctx, tx, call("CAL-2", "EVT-1", "AAVE", 1, at))
 			return err
 		})
 		waiting(t, s, 1)

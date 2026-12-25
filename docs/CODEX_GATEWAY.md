@@ -51,13 +51,8 @@ checks used real credentials or authenticated endpoints.
   everything else pass through. The gateway sets no spending, token or daily limit.
 
 These sources establish protocol compatibility, not account entitlement to a model.
-The initial offline suite did not establish live access. Authorized live probes on
-18 October 2026 subsequently verified `gpt-6.1-sol`, SSE, a synthetic tool call and
-result, and nonstream JSON through the first implementation of this gateway; see
-[`verification/live-codex-gateway-2026-10-18.json`](verification/live-codex-gateway-2026-10-18.json).
-The provider omitted Content-Type on its SSE responses, so nonstream collection
-uses body framing while preserving actual JSON objects. OAuth refresh and the
-production container deployment were not exercised, and the Go version has had no live run yet.
+The provider omits Content-Type on its SSE responses, so nonstream collection
+uses body framing while preserving actual JSON objects.
 
 ## Refresh and isolation
 

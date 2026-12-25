@@ -24,13 +24,3 @@ type StageChange struct {
 }
 
 type Derived struct{ UntoldMilestones []rows.Watch }
-
-type References struct {
-	OpenCallTokens  map[string]bool
-	LiveWatchTokens map[string]bool
-	CardTokens      map[string]bool
-}
-
-func (r References) names(tokenID string) bool {
-	return r.OpenCallTokens[tokenID] || r.LiveWatchTokens[tokenID] || r.CardTokens[tokenID]
-}

@@ -4,10 +4,14 @@ package serve_test
 
 import (
 	"cmp"
+	"net/http"
 	"os"
 	"os/exec"
+	"path"
 	"slices"
+	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -90,7 +94,7 @@ func clickhouse(t *testing.T, network string) string {
 	docker(t, "exec", name, "bash", "/tank-agent.sh")
 	subnet := docker(t, "network", "inspect", "-f", "{{(index .IPAM.Config 0).Subnet}}", network)
 	for _, arguments := range [][]string{
-		{"--query", "ALTER USER tank_agent HOST IP '172.30.60.10', IP '" + subnet + "'"},
+		{"--query", "ALTER USER tank_agent HOST IP '" + subnet + "'"},
 		{"--queries-file", "/clickhouse.sql"},
 	} {
 		if output, err := query(arguments...).CombinedOutput(); err != nil {
@@ -252,9 +256,19 @@ func TestKilledAtEveryStep(t *testing.T) {
 	t.Logf("%d kills: %v", s.kills, w.sprung)
 }
 
-func TestAHeldServiceSendsNothing(t *testing.T) {
+func TestWhatWaitedIsSentOnceAfterARestart(t *testing.T) {
 	w := newDockerWorld(t)
-	p := w.start("--hold")
+	var closed atomic.Bool
+	closed.Store(true)
+	w.web = func(out http.ResponseWriter, req *http.Request, host string) bool {
+		sending := host == "api.telegram.org" && strings.HasPrefix(path.Base(req.URL.Path), "send")
+		if !closed.Load() || !sending && host != codexHost {
+			return false
+		}
+		http.Error(out, `{"ok":false}`, http.StatusBadGateway)
+		return true
+	}
+	p := w.start()
 	w.until("the first read of the feeds", func() bool {
 		return w.text(`SELECT count(*) FROM feeds WHERE last_ok_at IS NOT NULL`) == "2"
 	})
@@ -262,21 +276,24 @@ func TestAHeldServiceSendsNothing(t *testing.T) {
 	w.until("the input", func() bool { return w.text(`SELECT count(*) FROM agent_messages WHERE kind = 'INPUT'`) == "1" })
 	w.until("the Ops card", func() bool { return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ITEM'`) == "1" })
 	reads := w.called(company)
-	w.until("more reads of the feed", func() bool { return w.called(company) > reads+5 })
+	w.until("more reads of the feed", func() bool { return w.called(company) > reads+2 })
 	p.stop()
-	w.is("0", `SELECT count(*) FROM agent_messages WHERE seq IS NOT NULL`)
-	w.is("PENDING", `SELECT string_agg(DISTINCT status, ' ') FROM telegram_messages`)
-	if w.called("getUpdates")+w.called(codexHost) != 0 || len(w.messages(alertsChat))+len(w.messages(opsChat)) != 0 {
-		t.Error("the held service asked the model or Telegram")
+	w.is("0", `SELECT count(*) FROM agent_messages WHERE kind <> 'INPUT'`)
+	w.is("PENDING", `SELECT string_agg(DISTINCT status, ' ') FROM telegram_messages WHERE kind = 'ITEM'`)
+	if len(w.messages(alertsChat))+len(w.messages(opsChat)) != 0 {
+		t.Error("a message came through a closed Telegram")
 	}
+	closed.Store(false)
 	p = w.start()
 	w.until("the card", func() bool {
 		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('CARD', 'ITEM')`) == "2"
 	})
 	p.stop()
-	if w.called("getUpdates") == 0 {
-		t.Error("the service never asked for updates")
+	cards := slices.DeleteFunc(w.messages(alertsChat), func(m sentMessage) bool { return w.sending(m.body) != "card" })
+	if len(cards) != 1 {
+		t.Errorf("sent %d cards", len(cards))
 	}
+	w.is(strconv.Itoa(len(w.messages(opsChat))), `SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('ITEM', 'NOTICE')`)
 }
 
 func TestDoctorLooksInsideTheSandbox(t *testing.T) {

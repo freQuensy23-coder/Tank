@@ -1,0 +1,5 @@
+prompt_version: baseline-4.0-first-card-then-research
+model_id: gpt-6.1-sol
+reasoning_effort: medium
+research_reasoning_effort: high
+max_running_sessions: 4

@@ -21,13 +21,12 @@ Filtering and event routing use Microsoft-Decision-1 version 1 through Azure Fou
 ## Development and tests
 
 ```sh
-export GOFLAGS=-mod=readonly
 go build ./cmd/tank
 go test ./...
 go test -tags integration ./...
 ```
 
-The second test command needs a disposable PostgreSQL 16 and ClickHouse 25.8; [TESTING.md](docs/TESTING.md) says how to name them. `GOFLAGS` is needed for every Go command while the directory `vendor/` holds OpenMA instead of Go modules.
+The second test command needs a disposable PostgreSQL 16 and ClickHouse 25.8; [TESTING.md](docs/TESTING.md) says how to name them.
 
 Develop in a local checkout; servers are not development environments, and production changes only through the Deploy workflow.
 
@@ -47,17 +46,17 @@ Develop in a local checkout; servers are not development environments, and produ
 | `internal/timer`, `internal/watch`, `internal/workloop` | The minute timer, conditions, and the helper of all work loops |
 | `internal/store`, `internal/marketdb`, `internal/rows` | PostgreSQL and ClickHouse: schema files, statements, row types |
 | `internal/codexgw`, `internal/websearch`, `internal/webpage` | Model gateway, web search, page reader |
-| `internal/review`, `internal/replay`, `internal/calibration`, `internal/cutover` | Operator commands |
+| `internal/review`, `internal/replay`, `internal/calibration` | Operator commands |
 | `capture` | `tank-capture`, the only client of the exchanges ([README](capture/README.md)) |
 | `config` | Sources, registry, thresholds, and the skills of the agent |
 | `apify/x-reader` | The Apify actor that reads X |
 | `deploy`, `scripts/deploy` | Images, Grafana, the deploy scripts |
 | `fixture_check` | Recomputes the market numbers of the fixtures from exchange data |
-| `src`, `tests`, `vendor/openma` | The first implementation in Python and its agent platform; they are removed after the cutover has been confirmed |
+| `tests`, `tools/ci` | Tests of the Python scripts and of the deployment, and the rehearsal of a deployment |
 
 ## Operator commands
 
-`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `review list`, `review show`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse`, `healthcheck`, `cutover` and `sessions import`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
+`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `review list`, `review show`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse` and `healthcheck`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
 
 ## Token sheets
 

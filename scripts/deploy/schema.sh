@@ -8,6 +8,13 @@ run_tank() {
   compose "$v" run --rm --no-deps -T tank tank "$@" < /dev/null
 }
 
+stop_service() {
+  local ids
+  ids=$(docker ps -aq --filter "label=com.docker.compose.project=$PROJECT" --filter "label=com.docker.compose.service=$1") || return 1
+  [ -n "$ids" ] || return 0
+  docker stop -t "$2" $ids >/dev/null && docker rm $ids >/dev/null
+}
+
 owner_role() {
   docker exec -u postgres "$PROJECT-postgres-1" psql -Xq -v ON_ERROR_STOP=1 -d postgres \
     -f /docker-entrypoint-initdb.d/20-tank-owner.sql

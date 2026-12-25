@@ -5,8 +5,6 @@ import socket
 import conftest as policy
 import pytest
 
-from tank.settings import Settings
-
 
 def test_operator_environment_is_removed_by_name():
     environment = {
@@ -17,29 +15,10 @@ def test_operator_environment_is_removed_by_name():
         "SSH_AUTH_SOCK": "FAKE-agent-socket",
         "DOCKER_HOST": "FAKE-remote-daemon",
         "NETRC": "FAKE-netrc-path",
-        "TANK_TEST_DATABASE_URL": "postgresql://fake:fake@localhost/test",
         "PATH": "/fake/bin",
     }
     policy.scrub_inherited_environment(environment)
-    assert set(environment) == {"TANK_TEST_DATABASE_URL", "PATH"}
-
-
-def test_operator_dotenv_is_never_opened(tmp_path, monkeypatch):
-    path = tmp_path / ".env"
-    path.write_text("TANK_TELEGRAM_TOKEN=FAKE-dotenv-must-not-be-loaded\n")
-    assert Settings(_env_file=path).telegram_token is None
-    monkeypatch.setenv("TANK_TELEGRAM_TOKEN", "FAKE-explicit-test-environment")
-    assert Settings(_env_file=path).telegram_token == "FAKE-explicit-test-environment"
-
-
-def test_default_secret_and_auth_locations_are_synthetic(tmp_path):
-    settings = Settings()
-    assert settings.codex_auth_path.is_relative_to(tmp_path)
-    assert settings.apify_api_token is None
-    assert settings.tank_db_password is None
-    assert settings.telegram_token is None
-    assert settings.openma_api_key is None
-    assert settings.codex_gateway_key is None
+    assert set(environment) == {"PATH"}
 
 
 def test_external_connect_is_rejected_before_native_socket(monkeypatch):
@@ -76,15 +55,6 @@ def test_loopback_and_unix_remain_available():
     right.close()
 
 
-def test_explicit_database_host_allowlist_without_dns(monkeypatch):
-    assert policy.test_database_hosts(
-        {"TANK_TEST_DATABASE_URL": "postgresql://fake:fake@db.test.invalid/test"}
-    ) == {"db.test.invalid"}
-    monkeypatch.setattr(policy, "_ALLOWED_DATABASE_HOSTS", {"db.test.invalid"})
-    with socket.socket() as sock:
-        policy.check_address(sock, ("db.test.invalid", 5432))
-
-
 def test_external_udp_is_rejected_before_native_socket(monkeypatch):
     def forbidden_native(*args):
         raise AssertionError("native external UDP must never be called")
@@ -118,26 +88,3 @@ def test_known_operator_auth_path_is_blocked_before_file_open(monkeypatch):
     monkeypatch.setattr(policy, "_ORIGINAL_OPEN", forbidden_native)
     with pytest.raises(policy.OfflineCredentialError), open("/codex-auth/auth.json"):
         pass
-
-
-@pytest.mark.parametrize(
-    "url",
-    [
-        "postgresql://postgres:FAKE@172.30.60.2/tank",
-        "postgresql://tank:FAKE@postgres:5432/oma",
-        "host=172.30.60.2 dbname=tank_replay user=postgres",
-        "postgresql://postgres:FAKE@172.30.60.2/",
-    ],
-)
-def test_production_databases_are_refused(url):
-    with pytest.raises(pytest.UsageError):
-        policy.check_test_databases({"TANK_TEST_DATABASE_URL": url})
-
-
-def test_dedicated_test_database_is_accepted():
-    policy.check_test_databases(
-        {
-            "TANK_TEST_DATABASE_URL": "postgresql://postgres:FAKE@172.30.60.2/tank_test_tank-ops",
-            "TANK_E2E_DATABASE_URL": "host=172.30.60.2 dbname=tank_test_e2e user=postgres",
-        }
-    )

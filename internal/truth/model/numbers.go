@@ -27,13 +27,6 @@ func DecOf(f *float64) *Dec {
 	return Ptr(FromFloat(*f))
 }
 
-func FloatOf(d *Dec) *float64 {
-	if d == nil {
-		return nil
-	}
-	return Ptr(num.Float(*d))
-}
-
 func Zero() Dec { return pydec.FromInt(0) }
 
 func Ratio(a, b *Dec) *float64 {
@@ -86,8 +79,6 @@ func BeyondDec(v *Dec, r *DecRange) *bool {
 	}
 	return Ptr(v.Cmp(r.Low) < 0 || v.Cmp(r.High) > 0)
 }
-
-func WithinDec(v *Dec, r *DecRange) *bool { return Not(BeyondDec(v, r)) }
 
 func Not(b *bool) *bool {
 	if b == nil {

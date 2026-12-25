@@ -7,11 +7,10 @@ import pytest
 
 
 @pytest.mark.integration
-@pytest.mark.process
 def test_backend_release_reconciliation(tmp_path):
     project = "tank-backend-" + uuid.uuid4().hex
     repo = "localhost/" + project
-    services = ("postgres", "clickhouse", "openma")
+    services = ("postgres", "clickhouse", "worker")
     base, alias, revision, changed, missing, unlabeled = (c * 40 for c in "abcdef")
     source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
     functions = "PROJECT=tank\n" + source[source.index("grafana_enabled() {") : source.index("\nprepare() {")]
@@ -33,7 +32,7 @@ def test_backend_release_reconciliation(tmp_path):
         (stack / "proof").write_text(sha)
         spec = {}
         for svc in services:
-            worker = svc == "openma"
+            worker = svc == "worker"
             image = "worker" if worker else "db"
             spec[svc] = {
                 "image": f"{repo}/{image}:${{TANK_VERSION:?}}",
@@ -46,7 +45,7 @@ def test_backend_release_reconciliation(tmp_path):
                 "tmpfs": ["/var/lib/postgresql/data"],
                 "stop_grace_period": "1s",
             }
-        spec["openma"]["depends_on"] = ["postgres"]
+        spec["worker"]["depends_on"] = ["postgres"]
         doc = {"name": project, "services": spec, "volumes": {"data": {"name": f"{project}-{volume}"}}}
         (stack / "compose.yaml").write_text(json.dumps(doc))
 
@@ -57,7 +56,7 @@ def test_backend_release_reconciliation(tmp_path):
             "-euo",
             "pipefail",
             "-c",
-            functions + '\nfor s in postgres clickhouse openma; do start_backend "$1" "$s"; done',
+            functions + '\nfor s in postgres clickhouse worker; do start_backend "$1" "$s"; done',
             "deploy",
             sha,
         )

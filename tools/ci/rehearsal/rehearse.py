@@ -1,5 +1,4 @@
 import argparse
-import gzip
 import json
 import os
 import re
@@ -11,25 +10,24 @@ import tarfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import datetime
 from io import BytesIO
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OLD_COMMIT = "2be71f92d2257f067cd419efdd1d4002889c870b"
-RECORDED = datetime(2026, 12, 24, 1, 43, tzinfo=UTC)
-MOMENT = re.compile(r"\b20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d")
-PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
-NAMES = ("tank", "tank-capture", "tank-postgres", "tank-clickhouse", "tank-openma", "tank-sandbox")
-PERPS = (
-    ("binance:perp_linear:BTCUSDT", "binance"),
-    ("okx:perp_linear:BTC-USDT-SWAP", "okx"),
-    ("bybit:perp_linear:BTCUSDT", "bybit"),
-    ("hyperliquid:perp_linear:BTC", "hyperliquid"),
-)
+BASE_COMMIT = "3a7f05ddce2c5b9d6f49b9c43364e8b4ff878f96"
+BASE, NEXT = "a" * 40, "c" * 40
+NAMES = ("tank", "tank-capture", "tank-postgres", "tank-clickhouse", "tank-sandbox")
+PERPS = [
+    "binance:perp_linear:BTCUSDT",
+    "okx:perp_linear:BTC-USDT-SWAP",
+    "bybit:perp_linear:BTCUSDT",
+    "hyperliquid:perp_linear:BTC",
+]
 STACK = (
     "compose.yaml",
+    "deploy/schema-version",
     "compose.grafana.yaml",
     "deploy/grafana/production-version",
     "deploy/grafana/bootstrap.sql",
@@ -39,52 +37,31 @@ STACK = (
     "deploy/grafana/dashboards",
     "deploy/grafana/provisioning",
 )
-GO_STACK = ("deploy/schema-version", "tools/openma_export/export.py")
+MIGRATIONS = "internal/store/migrations"
 MIGRATION = """CREATE TABLE tank.rehearsal_marks (mark text PRIMARY KEY);
 GRANT SELECT, INSERT ON tank.rehearsal_marks TO tank;
 """
-SEED = """INSERT INTO mkt.klines_1m (storage_key, instrument_id, token_id, interval_s, open_time, o, h, l, c, volume_native,
- quote_volume_usd, quote_usd_rate, complete, recorded_at, _version)
- SELECT concat('seed', toString(number)), 'okx:spot:ONDO', 'ondo:ONDO', 60, toStartOfMinute(now()) - toIntervalHour(number),
- '1.5', '2', '1', '1.75', toString(number), '10.123456789012345678', '1', true, now() - toIntervalHour(number) + 61, 1
- FROM numbers(5000) SETTINGS max_partitions_per_insert_block = 0;
-INSERT INTO mkt.flow_bars_1m (storage_key, instrument_id, token_id, venue, minute_start, buy_qty, sell_qty, n_buy, n_sell,
- sum_sq_qty, h, l, c, complete, recorded_at, _version)
- SELECT concat('seed', toString(number)), 'okx:spot:ONDO', 'ondo:ONDO', 'okx', toStartOfMinute(now()) - toIntervalHour(number),
- '3', '2', 2, 1, '5.25', '2', '1', '1.5', true, now() - toIntervalHour(number) + 61, 1
- FROM numbers(1000) SETTINGS max_partitions_per_insert_block = 0;
+SEED = """INSERT INTO mkt.klines_1m (instrument_id, token_id, venue, open_time, o, h, l, c, volume_native, complete, recorded_at, _version)
+ SELECT 'okx:spot:ONDO', 'ondo:ONDO', 'okx', toStartOfMinute(now()) - toIntervalHour(number), 1.5, 2, 1, 1.75, number, true,
+ now() - toIntervalHour(number) + 61, 1 FROM numbers(5000) SETTINGS max_partitions_per_insert_block = 0;
 INSERT INTO mkt.trades (instrument_id, trade_id, ts, price, qty_native, _version)
  SELECT 'okx:spot:ONDO', toString(number), now64(6, 'UTC') - toIntervalMinute(number), 1.5, number, 1 FROM numbers(500);"""
-OLD_FEED = """INSERT INTO mkt.klines_1m (storage_key, instrument_id, token_id, interval_s, open_time, o, h, l, c, volume_native,
- complete, recorded_at, _version)
- SELECT concat('feed', toString(toStartOfMinute(now()))), 'okx:spot:BTC', 'bitcoin:BTC', 60, toStartOfMinute(now()), '1', '1', '1', '1',
- '1', false, now64(6, 'UTC'), toUnixTimestamp(now());
-INSERT INTO mkt.oi_obs (storage_key, instrument_id, token_id, metric_key, ts, ts_prec, oi_native, recorded_at, _version)
- SELECT concat(i, toString(now())), i, 'bitcoin:BTC', 'open-interest', now(), 'EXACT', '5', now64(6, 'UTC'), 1
- FROM (SELECT arrayJoin({perps}) AS i);
-INSERT INTO mkt.funding_obs (storage_key, instrument_id, token_id, metric_key, kind, as_of, as_of_prec, rate, interval_h,
- source_path, capture_source, recorded_at, _version)
- SELECT concat(i, toString(now())), i, 'bitcoin:BTC', 'funding', 'CURRENT_ESTIMATE', now(), 'EXACT', '0.0001', '8',
- 'venue:rest:funding', 'PUBLIC_REST', now64(6, 'UTC'), 1 FROM (SELECT arrayJoin({perps}) AS i);"""
-NEW_FEED = """INSERT INTO mkt.klines_1m (instrument_id, token_id, venue, open_time, o, h, l, c, volume_native, complete, recorded_at, _version)
+FEED = """INSERT INTO mkt.klines_1m (instrument_id, token_id, venue, open_time, o, h, l, c, volume_native, complete, recorded_at, _version)
  SELECT 'okx:spot:BTC', 'bitcoin:BTC', 'okx', toStartOfMinute(now()), 1, 1, 1, 1, 1, false, now64(6, 'UTC'), toUnixTimestamp(now());
 INSERT INTO mkt.readings (instrument_id, token_id, venue, metric, ts, source, value, interval_h, recorded_at, _version)
  SELECT i, 'bitcoin:BTC', splitByChar(':', i)[1], m, now(), 'rest:rehearsal', 1, 8, now64(6, 'UTC'), 1
  FROM (SELECT arrayJoin({perps}) AS i, arrayJoin(['OI', 'FUNDING_ESTIMATE']) AS m);"""
 
 
-def as_if_recorded_now(text):
-    """Move every moment of the recorded rows by the age of the recording, so that they do not expire."""
-    age = datetime.now(UTC).replace(second=0, microsecond=0) - RECORDED
-    return MOMENT.sub(lambda found: (datetime.fromisoformat(found[0]) + age).isoformat(), text)
+def migrations(folder):
+    return sorted(file.stem for file in (folder / MIGRATIONS).glob("*.sql"))
 
 
 class Rehearsal:
     def __init__(self, options):
         self.work = options.work.resolve()
-        self.old_commit = options.old
+        self.base_commit = options.base
         self.new_commit = options.new
-        self.patches = [file.resolve() for file in options.patch]
         self.sandbox = options.sandbox_image
         self.project = "tankgo-deploy-" + secrets.token_hex(4)
         self.store = self.project + "-store"
@@ -95,7 +72,9 @@ class Rehearsal:
         self.finished = threading.Event()
         self.started = time.monotonic()
         self.steps = []
+        self.versions = {}
         self.rows = ""
+        self.queued = 0
 
     def say(self, text):
         print(f"[{time.monotonic() - self.started:6.0f} s] {text}", flush=True)
@@ -150,17 +129,12 @@ class Rehearsal:
             check=check,
         )
 
-    def tree(self, commit, name, extra=None):
+    def tree(self, commit, name):
         folder = self.work / "source" / name
         folder.mkdir(parents=True)
         packed = subprocess.run(["git", "archive", commit], cwd=ROOT, check=True, capture_output=True).stdout
         with tarfile.open(fileobj=BytesIO(packed)) as archive:
             archive.extractall(folder, filter="data")
-        for path, content in (extra or {}).items():
-            (folder / path).write_text(content)
-        if commit == self.new_commit:
-            for file in self.patches:
-                self.run("patch", "-p1", "-i", file, cwd=folder)
         self.run("chmod", "-R", "u+rwX,go+rX", folder)
         return folder
 
@@ -202,9 +176,9 @@ class Rehearsal:
                 env={**os.environ, "DOCKER_BUILDKIT": "1"},
             )
 
-    def stage(self, folder, sha, go):
+    def stage(self, folder, sha):
         stack = self.host / "releases" / sha / "stack"
-        for name in STACK + (GO_STACK if go else ()):
+        for name in STACK:
             target = stack / name
             target.parent.mkdir(parents=True, exist_ok=True)
             source = folder / name
@@ -212,14 +186,12 @@ class Rehearsal:
                 shutil.copytree(source, target)
             else:
                 shutil.copyfile(source, target)
-        if go:
-            (stack / "deploy/cutover-chats").write_text("mock=-2001\nmock-alerts=-2002\n")
         self.run("chmod", "-R", "u+rwX,go+rX", self.host)
 
     def certificates(self):
         self.world.mkdir(parents=True)
         self.world.chmod(0o777)
-        names = re.findall(r"^\s+- ([a-z0-9.-]+\.[a-z]+)$", (HERE / "override-go.yaml").read_text(), re.M)
+        names = re.findall(r"^\s+- ([a-z0-9.-]+\.[a-z]+)$", (HERE / "override.yaml").read_text(), re.M)
         ssl = ("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2")
         self.run(
             *ssl,
@@ -250,7 +222,7 @@ class Rehearsal:
             self.world / "server.pem",
         )
         shutil.copyfile(HERE / "world.py", self.world / "world.py")
-        registry = (self.work / "source/go/config/registry.yaml").read_text()
+        registry = (self.work / "source/next/config/registry.yaml").read_text()
         perps = sorted(set(re.findall(r"hyperliquid:perp_linear:([\w-]+)", registry)))
         (self.world / "hyperliquid.json").write_text(json.dumps(perps))
         for file in self.world.iterdir():
@@ -259,26 +231,24 @@ class Rehearsal:
     def prepare(self):
         self.say("build the images")
         self.host.mkdir(parents=True)
-        python = self.tree(self.old_commit, "python")
-        go = self.tree(self.new_commit, "go")
-        following = self.tree(
-            self.new_commit, "next", {"internal/store/migrations/0003_rehearsal.sql": MIGRATION}
-        )
+        base = self.tree(self.base_commit, "base")
+        following = self.tree(self.new_commit, "next")
+        number = int(migrations(following)[-1][:4]) + 1
+        added = following / MIGRATIONS / f"{number:04d}_rehearsal.sql"
+        added.write_text(MIGRATION)
+        added.chmod(0o644)
+        self.versions = {BASE: migrations(base), NEXT: migrations(following)}
         with ThreadPoolExecutor() as pool:
-            builds = [
-                pool.submit(self.build, *pair) for pair in ((python, PYTHON), (go, GO), (following, NEXT))
-            ]
+            builds = [pool.submit(self.build, *pair) for pair in ((base, BASE), (following, NEXT))]
             for one in builds:
                 one.result()
-        self.docker("tag", f"{self.store}/tank:{PYTHON}", f"{self.store}/world")
-        self.docker("tag", f"{self.store}/tank:{PYTHON}", f"{self.store}/tank-openma:{PYTHON}")
-        for sha in (GO, NEXT):
+        self.docker("tag", self.sandbox, f"{self.store}/world")
+        for sha in (BASE, NEXT):
             self.docker("tag", self.sandbox, f"{self.store}/tank-sandbox:{sha}")
-        self.stage(python, PYTHON, go=False)
-        self.stage(go, GO, go=True)
-        self.stage(following, NEXT, go=True)
-        for name in ("deploy.sh", "schema.sh", "cutover.sh", "replay.sh", "grafana.py"):
-            shutil.copy(go / "scripts/deploy" / name, self.host / name)
+        self.stage(base, BASE)
+        self.stage(following, NEXT)
+        for name in ("deploy.sh", "schema.sh", "replay.sh", "grafana.py"):
+            shutil.copy(following / "scripts/deploy" / name, self.host / name)
         self.certificates()
         env = {
             name: secrets.token_hex(16)
@@ -286,7 +256,7 @@ class Rehearsal:
                 r"\$\{([A-Z_]+):\?\}",
                 "".join(
                     (tree / file).read_text()
-                    for tree in (python, go)
+                    for tree in (base, following)
                     for file in ("compose.yaml", "compose.grafana.yaml")
                 ),
             )
@@ -301,8 +271,7 @@ class Rehearsal:
         self.secrets = env
         self.shims = self.work / "bin"
         self.shims.mkdir()
-        for name in ("docker", "nsenter"):
-            shutil.copy(HERE / name, self.shims / name)
+        shutil.copy(HERE / "docker", self.shims / "docker")
         for name, text in (
             ("hostname", "echo rehearsal"),
             ("sleep", '[ "${1%.*}" -le 3 ] || [ "${1%.*}" -ge 60 ] || set -- 3; exec /bin/sleep "$1"'),
@@ -310,7 +279,7 @@ class Rehearsal:
             (self.shims / name).write_text(f"#!/bin/bash\n{text}\n")
             (self.shims / name).chmod(0o755)
 
-    def environment(self, sha=PYTHON, **extra):
+    def environment(self, sha=BASE, **extra):
         return {
             **os.environ,
             "PATH": f"{self.shims}:{os.environ['PATH']}",
@@ -319,10 +288,8 @@ class Rehearsal:
             "STORE": self.store,
             "WORLD": str(self.world),
             "REHEARSAL": str(HERE),
-            "REHEARSAL_SHAS": "|".join((PYTHON, GO, NEXT)),
+            "REHEARSAL_SHAS": "|".join((BASE, NEXT)),
             "TANK_VERSION": sha,
-            "TURNS_LIMIT": "8",
-            "LEASE_LIMIT": "600",
             **extra,
         }
 
@@ -372,12 +339,10 @@ class Rehearsal:
         return output
 
     def feed(self):
-        perps = str([name for name, _ in PERPS])
         while not self.finished.wait(10):
             if not self.feeding.is_set() or not self.container("tank-capture"):
                 continue
-            for statement in (OLD_FEED, NEW_FEED):
-                self.market(statement.replace("{perps}", perps), check=False)
+            self.market(FEED.replace("{perps}", str(PERPS)), check=False)
 
     def go_stale(self):
         self.feeding.clear()
@@ -402,20 +367,73 @@ class Rehearsal:
         ]
 
     def remembered(self):
-        tables = ["out.deliveries", "out.ops_cards", "out.user_questions"]
-        if self.sql("SELECT to_regclass('tank.telegram_messages') IS NOT NULL") == "t":
-            tables.append("tank.telegram_messages")
-        return "\n".join(self.sql(f"SELECT to_json(t) FROM {table} t") for table in tables)
+        return self.sql("SELECT to_json(t) FROM tank.telegram_messages t")
+
+    def queue(self, count, after, apart=5):
+        """Put messages in the queue, the first due after `after` seconds and the next ones `apart` seconds later."""
+        first = self.queued
+        self.queued += count
+        self.sql(
+            "INSERT INTO tank.telegram_messages "
+            "(direction, kind, dedup_key, chat_id, content, status, next_attempt_at, created_at) "
+            "SELECT 'OUT', (ARRAY['NOTICE', 'ANSWER'])[1 + n / 2 % 2], 'rehearsal:' || n || ':1', (ARRAY[-2001, -2002])[1 + n % 2], "
+            "jsonb_build_object('text', 'rehearsal message ' || n || '.', 'question', 0, 'part', 1, 'parts', 1), 'PENDING', "
+            f"now() + make_interval(secs => {after} + (n - {first}) * {apart}), now() "
+            f"FROM generate_series({first}, {self.queued - 1}) n"
+        )
+
+    def waiting(self):
+        return self.sql(
+            "SELECT dedup_key, chat_id, content, status, attempts FROM tank.telegram_messages "
+            "WHERE status = 'PENDING' AND next_attempt_at > now() + interval '1 hour' ORDER BY id"
+        )
+
+    def delivered(self):
+        due = (
+            "SELECT count(*) FROM tank.telegram_messages WHERE dedup_key LIKE 'rehearsal:%' "
+            "AND status <> 'SENT' AND next_attempt_at < now() + interval '1 hour'"
+        )
+        self.until("every message that was due is sent", lambda: self.sql(due) == "0")
+        later = json.loads(
+            self.sql(
+                "SELECT coalesce(json_agg(content->>'text'), '[]') FROM tank.telegram_messages "
+                "WHERE dedup_key LIKE 'rehearsal:%' AND status <> 'SENT'"
+            )
+        )
+        sent = self.sent()
+        again = []
+        for number in range(self.queued):
+            text = f"rehearsal message {number}."
+            times = [line["at"] for line in sent if text in str(line["body"].get("text"))]
+            if self.cut_off(times):
+                again.append(number)
+                times.pop()
+            assert len(times) == (text not in later), (text, times)
+        self.once()
+        self.say(
+            f"{self.queued - len(later)} messages are sent, each once, and {len(later)} wait; "
+            f"sent again because PostgreSQL was replaced during the sending: {again or 'none'}"
+        )
+
+    def cut_off(self, times):
+        """Tank sends a message again when PostgreSQL went away before the first sending was recorded."""
+        file = self.world / "postgres-starts"
+        starts = [datetime.fromisoformat(one).timestamp() for one in file.read_text().split()]
+        return len(times) == 2 and any(times[0] < one < times[1] < times[0] + 30 for one in starts)
 
     def once(self):
-        numbers = {}
+        numbers, times = {}, {}
         for line in map(json.loads, (self.world / "log.jsonl").read_text().splitlines()):
             if line["host"] == "telegram" and line["method"] == "sent":
                 body = [
                     line["body"].get(key) for key in ("chat_id", "text", "rich_message", "caption", "raw")
                 ]
-                numbers.setdefault(json.dumps([str(body[0]), *body[1:]]), []).append(line["number"])
-        repeated = {text: found for text, found in numbers.items() if len(found) > 1}
+                text = json.dumps([str(body[0]), *body[1:]])
+                numbers.setdefault(text, []).append(line["number"])
+                times.setdefault(text, []).append(line["at"])
+        repeated = {
+            text: found for text, found in numbers.items() if len(found) > 1 and not self.cut_off(times[text])
+        }
 
         def lost():
             self.rows += self.remembered()
@@ -435,33 +453,20 @@ class Rehearsal:
             time.sleep(2)
 
     def fill(self):
-        self.say("fill the old databases")
-        rows = {}
-        with gzip.open(ROOT / "internal/cutover/pg/testdata/old.jsonl.gz", "rt") as lines:
-            for table, row in map(json.loads, as_if_recorded_now(lines.read()).splitlines()):
-                rows.setdefault(table, []).append(row)
-        script = [
-            'ALTER TABLE "out".ops_notices DROP CONSTRAINT current_notice_kind;',
-            "SET session_replication_role = replica;",
-            "DELETE FROM reg.token_context;",
-        ]
-        for table, values in rows.items():
-            columns = self.sql(
-                "SELECT string_agg(quote_ident(column_name), ', ' ORDER BY ordinal_position) FROM information_schema.columns "
-                f"WHERE table_schema || '.' || table_name = '{table}' AND is_generated = 'NEVER'"
-            )
-            schema, name = table.split(".")
-            script.append(
-                f'INSERT INTO "{schema}"."{name}" ({columns}) OVERRIDING SYSTEM VALUE SELECT {columns} '
-                f'FROM jsonb_populate_recordset(NULL::"{schema}"."{name}", $rehearsal${json.dumps(values)}$rehearsal$::jsonb) '
-                "ON CONFLICT DO NOTHING;"
-            )
-        script.append(
-            "UPDATE ops.jobs SET run_after = now() + interval '6 hours', expires_at = now() + interval '7 days' "
-            "WHERE status = 'QUEUED' AND type IN ('DELIVER', 'TELEGRAM_ANSWER');"
+        self.say("fill the databases")
+        self.sql(
+            "INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status, next_attempt_at) "
+            "SELECT 'rehearsal' || n, 'S01', 'rehearsal' || n, now(), 'DONE', now() FROM generate_series(1, 20) n"
         )
-        self.sql("\n".join(script))
         self.market(SEED)
+        self.queue(12, after=6 * 3600)
+        from checks import LEFT
+
+        for name, text in LEFT.items():
+            (self.host / name).write_text(text)
+        self.compose(
+            BASE, "run", "--rm", "--no-deps", "-T", "tank", "sh", "-c", "cat > /data/cutover.json", stdin="{}"
+        )
 
     def sign_in(self, sha):
         import base64
@@ -504,82 +509,70 @@ class Rehearsal:
             f"{base}/{name}:{sha}"
             for base in (self.store, registry)
             for name in NAMES
-            for sha in (PYTHON, GO, NEXT)
+            for sha in (BASE, NEXT)
         ]
         self.docker("image", "rm", *images, f"{self.store}/world", check=False)
 
 
 def scenario(r):
     from checks import (
-        checks_after_release,
-        checks_of_the_next_release,
-        checks_of_the_old_release,
+        checks_of_a_release,
         checks_of_the_replay_step,
-        checks_of_the_second_change,
-        checks_of_the_way_back,
+        checks_of_the_sessions,
         one_capture_takes_over,
-        silent_in_hold,
     )
 
     r.prepare()
     r.feeding.set()
     threading.Thread(target=r.feed, daemon=True).start()
-    r.compose(PYTHON, "pull")
-    r.compose(PYTHON, "up", "-d", "--wait", "world", "postgres", "clickhouse")
-    r.compose(PYTHON, "run", "--rm", "--no-deps", "-T", "tank", "tank", "db", "migrate")
-    r.sign_in(PYTHON)
-    r.say("install the Python release")
-    r.deploy(PYTHON)
-    r.docker("stop", "-t", "60", f"{r.project}-tank-1")
+    r.compose(BASE, "pull")
+    r.compose(BASE, "up", "-d", "--wait", "world", "postgres", "clickhouse")
+    r.sign_in(BASE)
+    r.say("install a release")
+    r.deploy(BASE)
     r.fill()
-    r.docker("start", f"{r.project}-tank-1")
-    r.until("the old service works", lambda: r.polled(time.time() - 20))
+    checks_of_a_release(r, BASE, ahead=None)
+    waiting = r.waiting()
+    assert waiting
 
-    r.say("the Go release fails its checks in hold")
+    r.say("the next release, with a new migration, fails its checks")
     r.go_stale()
-    before = checks_of_the_old_release(r, None)
-    output = r.deploy(GO, limit=20, expect=1)
-    assert f"rolled back to {PYTHON}" in output and "NOT VERIFIED" in output, output[-6000:]
-    silent_in_hold(r, output, f"rollback to {PYTHON}")
+    r.queue(50, after=0)
+    output = r.deploy(NEXT, limit=20, expect=1)
+    assert f"rolled back to {BASE}" in output and "NOT VERIFIED" in output, output[-6000:]
     r.feeding.set()
-    checks_of_the_old_release(r, before)
+    checks_of_a_release(r, BASE, ahead=True)
+    r.delivered()
+    assert r.waiting() == waiting
 
     r.say("a second attempt")
-    output = r.deploy(GO)
-    assert "VERIFIED" in output
-    silent_in_hold(r, output, f"release {GO}")
-    checks_after_release(r)
+    r.queue(40, after=0)
+    one_capture_takes_over(r, r.deploy(NEXT))
+    checks_of_a_release(r, NEXT, ahead=False)
+    r.delivered()
+    checks_of_the_sessions(r)
     checks_of_the_replay_step(r)
 
-    r.say("Go to Go with a new migration, first with failing checks")
-    r.go_stale()
-    output = r.deploy(NEXT, limit=20, expect=1)
-    assert f"rolled back to {GO}" in output, output[-6000:]
-    r.feeding.set()
-    checks_of_the_next_release(r, applied=False)
-    one_capture_takes_over(r, r.deploy(NEXT))
-    checks_of_the_next_release(r, applied=True)
-
-    r.say("the way back")
-    r.deploy(PYTHON)
-    checks_of_the_way_back(r)
-
-    r.say("the change once more")
-    r.deploy(GO)
-    checks_of_the_second_change(r)
+    r.say("back to the first release by hand")
+    r.queue(40, after=0)
+    one_capture_takes_over(r, r.deploy(BASE))
+    checks_of_a_release(r, BASE, ahead=True)
+    r.delivered()
+    assert r.waiting() == waiting
+    r.sql("UPDATE tank.telegram_messages SET next_attempt_at = now() WHERE status = 'PENDING'")
+    r.delivered()
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Rehearse the change from the Python release to the Go release"
+        description="Rehearse the deployment of a release with a new migration over a released one"
     )
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--old", default=OLD_COMMIT)
-    parser.add_argument("--new", default="HEAD")
-    parser.add_argument("--sandbox-image", required=True)
+    parser.add_argument("--base", default=BASE_COMMIT)
     parser.add_argument(
-        "--patch", type=Path, action="append", default=[], help="a change to rehearse before it is committed"
+        "--new", default="HEAD", help="a commit, or the tree of a change that is not committed yet"
     )
+    parser.add_argument("--sandbox-image", required=True)
     parser.add_argument("--keep", action="store_true")
     options = parser.parse_args()
     rehearsal = Rehearsal(options)

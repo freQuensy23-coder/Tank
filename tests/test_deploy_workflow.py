@@ -25,16 +25,24 @@ def git(repository, *arguments):
     ).stdout.strip()
 
 
-@pytest.mark.parametrize("status", [0, 1])
-def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_path, status):
-    """The workflow's own shell runs with SSH replaced by a local shell, so its remote commands really execute."""
+OLDER_FILES = {
+    "tools/openma_export/export.py": "export\n",
+    "deploy/grafana/https/compose.yaml": "services: {}\n",
+    "deploy/grafana/https/Caddyfile": "caddy\n",
+}
+
+
+@pytest.mark.parametrize("status,older", [(0, {}), (1, {}), (0, OLDER_FILES)])
+def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_path, status, older):
+    """The workflow's own shell runs with SSH replaced by a local shell, so its remote commands really execute.
+
+    An older release keeps every file of its unpacked stack, or the comparison with that stack refuses it."""
     repository = tmp_path / "repository"
     repository.mkdir()
     (repository / "compose.yaml").write_text("services: {}\n")
     shipped = {
         "deploy/schema-version": "1\n",
-        "tools/openma_export/export.py": "export\n",
-        "deploy/cutover-chats": "a=1\n",
+        **older,
         "deploy/host/etc/systemd/system/srv-tank\\x2ddeploy.mount": "[Mount]\n",
     }
     for name, text in shipped.items():
@@ -50,7 +58,7 @@ def test_workflow_ships_the_release_and_helpers_and_runs_deploy_on_the_host(tmp_
         '#!/bin/bash\nprintf "shipped %s\\n" "$1" > "${0%/*}/dispatch"\necho "output of deploy"\nexit "$DEPLOY_STATUS"\n'
     )
     (helpers / "deploy.sh").chmod(0o755)
-    others = ("schema.sh", "cutover.sh", "replay.sh", "apify_worker.py", "grafana.py")
+    others = ("schema.sh", "replay.sh", "apify_worker.py", "grafana.py")
     for name in others:
         (helpers / name).touch()
     host = tmp_path / "tank-deploy"
@@ -91,6 +99,32 @@ ssh() {
     assert all((host / name).is_file() for name in others)
     for name, text in shipped.items():
         assert (host / f"releases/{sha}/stack" / name).read_text() == text
+
+
+def test_a_commit_without_the_go_service_is_refused(tmp_path):
+    git(tmp_path, "init", "--initial-branch=main")
+    (tmp_path / "compose.yaml").write_text("services: {}\n")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-m", "an old release")
+    old = git(tmp_path, "rev-parse", "HEAD")
+    git(tmp_path, "update-ref", "refs/remotes/origin/main", "HEAD")
+    script = next(step["run"] for step in JOB["steps"] if step.get("id") == "target")
+    output = tmp_path / "output"
+    result = subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", script],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={
+            "PATH": os.environ["PATH"],
+            "INPUT_SHA": old,
+            "RUNNER_TEMP": str(tmp_path / "runner"),
+            "GITHUB_OUTPUT": str(output),
+        },
+    )
+    assert result.returncode == 1 and not output.exists()
+    assert f"{old} is not a Go release of Tank" in result.stdout
 
 
 def test_the_replay_step_has_the_name_that_a_refused_replay_tells():

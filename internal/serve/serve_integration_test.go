@@ -29,12 +29,12 @@ func (p *process) refused(want string) {
 
 func TestOneServiceAtATime(t *testing.T) {
 	w := newSharedWorld(t)
-	first := w.start("--hold")
+	first := w.start()
 	w.until("the lock", w.running)
 	if text, code := w.output("healthcheck"); code != 0 {
 		t.Errorf("healthcheck: %d %s", code, text)
 	}
-	w.start("--hold").refused("Error: Another tank process holds the lock tank:serve; stop it first")
+	w.start().refused("Error: Another tank process holds the lock tank:serve; stop it first")
 	first.stop()
 	if text, code := w.output("healthcheck"); code != 1 || !strings.Contains(text, "No tank serve process holds the lock tank:serve") {
 		t.Errorf("healthcheck after the stop: %d %s", code, text)
@@ -59,7 +59,7 @@ WHERE locktype = 'advisory' AND granted AND database = (SELECT oid FROM pg_datab
 		t.Fatalf("%d connections held the lock", ended)
 	}
 	p.refused("Error: The lock tank:serve was lost")
-	w.start("--hold").stopSoon()
+	w.start().stopSoon()
 }
 
 func (p *process) stopSoon() {

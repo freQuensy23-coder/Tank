@@ -4,24 +4,10 @@ filter_cutoff: 0.5
 routing_cutoff: 0.5
 # ROUTE_ITEM of a GitHub repository item or an S14 instrument change waits at most this long after observation for a NEW_SESSION sibling of the same repository, or of the same venue and base asset, to settle (03 §3.1).
 release_sibling_wait_s: 300
-filter_model: microsoft-decision-1:1
-calibration_required:
-- 'filter_cutoff: V0-B highest cutoff retaining >=95% relevant items (Decision-1 remains uncalibrated; midpoint until then)'
-- 'routing_cutoff: V0-B highest cutoff with precision and recall >=0.90 (Decision-1 remains uncalibrated; midpoint until then)'
-- 'tank_agent_statement_timeout_ms: V0-G'
-- 'tank_agent_connection_limit: V0-G'
-tank_agent_statement_timeout_ms: null
-tank_agent_connection_limit: null
 normal_range_quantiles:
 - 0.025
 - 0.975
 significant_flow_sigma: 2
-freshness_hours:
-  FRESH: 1
-  NORMAL: 4
-  MEDIUM: 8
-  POOR: 24
-  OLD: 48
 min_spot_venues: 2
 large_ticket_usd: 100000
 size_buckets_usd:
@@ -67,19 +53,13 @@ disk_free_low_gib: 10
 # Tank Ops AGENT_STALL: a queued agent turn waits this long, or a busy session makes no agent model call for this long (03 §7.6).
 agent_stall_alarm_min: 15
 escalated_interval_s: 15
-escalation_expiry_s: 7200
 hot_token_cap: 15
 base_kline_interval_s: 60
 base_oi_funding_interval_s: 300
 hot_oi_funding_interval_s: 60
 base_retention_days: 90
-trades_retention_days: 30
-jobs_retention_days: 30
-# Order-book summaries (03 §14): 72 h, no event-window exception.
-book_summary_retention_hours: 72
 # 24h tickers: a 24 h volume needs no 20 s samples.
 hot_ticker_interval_s: 300
 quiet_socket_s: 30
-archive_retry_s: 3600
 routing_window_days: 3
 market_context_rule: normal_range

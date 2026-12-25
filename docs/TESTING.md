@@ -9,7 +9,7 @@ Run tests in a local checkout. Never use production credentials, production data
     go test ./...
     go test -race ./...
 
-`GOFLAGS` is needed for every Go command as long as `vendor/` holds OpenMA instead of Go modules. The Go version is the one in `go.mod`.
+The Go version is the one in `go.mod`.
 
 The tests without a tag need no network, database or container. Every run needs `rsvg-convert` (package `librsvg2-bin`) on the `PATH`. Tests with a tag need something more:
 
@@ -17,7 +17,6 @@ The tests without a tag need no network, database or container. Every run needs 
 |---|---|---|
 | `integration` | PostgreSQL 16 and ClickHouse 25.8 | `go test -tags integration ./...` |
 | `docker` | A local Docker daemon and an image of the session container, named by `TANK_TEST_SANDBOX_IMAGE` | `go test -tags docker ./internal/agent/sandbox` |
-| `integration python` | Also the first implementation in Python, to compare with it | `go test -tags 'integration python' ./internal/cutover/pg` |
 | `live` | A real key of an external service; costs money, never in CI | `go test -tags live ./internal/websearch` |
 | `docker live` | The whole service with a real model through the local gateway, on recorded news (`TANK_LIVE_CASES`). Pages of public hosts come from the internet, private addresses are refused, and the search answers from the recorded list `bank.json`. Never in CI | `go test -tags 'docker live' ./internal/serve -run TestLiveResearchReadsTheRealWeb` |
 
@@ -40,7 +39,7 @@ The PostgreSQL user must be allowed to create databases and roles, the ClickHous
 
 ### Recorded vectors
 
-Files under `testdata/golden` hold inputs and results recorded from the first implementation, in Python. They fix numbers, texts and errors: a Go test runs the same input and compares. They were recorded with `tools/golden/record.py <key>`. After the Python code is gone they can no longer be recorded again, so they are kept as they are; a result that is meant to change needs a test of its own.
+Files under `testdata/golden` hold recorded inputs and results. They fix numbers, texts and errors: a Go test runs the same input and compares. They cannot be recorded again, so they are kept as they are; a result that is meant to change needs a test of its own.
 
 ### Documentation
 
@@ -48,15 +47,13 @@ Files under `testdata/golden` hold inputs and results recorded from the first im
 
 ## Python
 
-Python remains in the X actor, the browser worker, the scripts of CI and deployment, and, until it is removed, in the first implementation in `src/`.
+Python is used in the X actor (`apify/x-reader`), the browser worker of the session container, and the scripts of CI, deployment, Grafana and the diagrams.
 
     uv sync --python 3.13.13 --frozen --extra dev
-    uv run python scripts/ci/stage_retained_fixtures.py
+    uv pip install --python .venv/bin/python -r apify/x-reader/requirements.txt
     uv run pytest -q -n auto --dist loadfile
 
-The normal selection leaves out the marker `integration`. Every case takes less than 10 seconds and p90 is below 1 second; `scripts/check-unit-timings.py` checks a JUnit report for both. Use all CPUs; add no CPU, memory or worker limits.
-
-`tests/test_apify_worker.py`, `tests/test_x_reader.py` and the deployment tests check code that stays.
+The normal selection leaves out the marker `integration`: tests with real containers or connections, run with `-m integration --timeout=300`. They need Docker and an ordinary `umask` (022), because containers read files of the checkout. Every case takes less than 10 seconds and p90 is below 1 second; `scripts/check-unit-timings.py` checks a JUnit report for both. Use all CPUs; add no CPU, memory or worker limits.
 
 ## Style
 
@@ -69,16 +66,16 @@ The normal selection leaves out the marker `integration`. Every case takes less 
 
 Checks of the source:
 
-    python3 scripts/ci/no_comments.py src tests scripts deploy capture internal cmd tools
-    uv run --frozen --extra dev ruff check src tests scripts deploy
-    uv run --frozen --extra dev ruff format --check src tests scripts deploy
+    python3 scripts/ci/no_comments.py tests scripts deploy capture internal apify/x-reader cmd tools
+    uv run --frozen --extra dev ruff check tests scripts deploy apify/x-reader tools/ci
+    uv run --frozen --extra dev ruff format --check tests scripts deploy apify/x-reader tools/ci
     uv run --frozen --extra dev mypy
-    GOFLAGS=-mod=readonly golangci-lint run ./...
+    golangci-lint run ./...
 
-`docs/verification`, `docs/grafana/evidence`, `fixture_check` and the committed vectors are evidence. Do not rewrite them for style, and do not present old results as new runs.
+`docs/verification`, `fixture_check` and the committed vectors are evidence. Do not rewrite them for style, and do not present old results as new runs.
 
 ## CI and deployment
 
 `ci.yml` runs on every pull request and every push to `main`. It calls `test-suite.yml` and `go-suite.yml`, checks the source, and builds the five images ([DOCKER_BUILDS.md](DOCKER_BUILDS.md)). The report of a lane must contain every selected test, and a skipped test fails it. For a pull request everything must be finished within 15 minutes ([CI_BUDGET.md](CI_BUDGET.md)).
 
-A push to `main` also publishes the images under the commit SHA. `deploy.yml` starts when its CI has passed ([OPERATIONS.md](OPERATIONS.md#deployment)). `tools/ci/rehearsal` runs the deploy script with real containers and synthetic data: the cutover, its failure, the way back, and a release with a new migration.
+A push to `main` also publishes the images under the commit SHA. `deploy.yml` starts when its CI has passed ([OPERATIONS.md](OPERATIONS.md#deployment)). `tools/ci/rehearsal` runs the deploy script with real containers and synthetic data. It installs a released commit of `main`, deploys the checked-out one with one more migration, first with failing checks and the automatic rollback, then successfully, and goes back by hand. It checks that no message is lost and that none is sent twice, except one that was being sent while the deployment replaced PostgreSQL ([OPERATIONS.md](OPERATIONS.md), Restart), that the new capture takes over from the old one, and what a session container and a replay container can reach. The released commit is `BASE_COMMIT` in `rehearse.py`; move it to a newer commit when a rollback to the old one is no longer needed. `--new` also takes a tree, so that a change can be rehearsed before it is committed: `--new $(git write-tree)`.

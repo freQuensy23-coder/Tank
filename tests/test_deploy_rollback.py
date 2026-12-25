@@ -12,14 +12,17 @@ PREVIOUS = "b" * 40
 
 
 def helpers(tmp_path):
-    for name in ("schema.sh", "cutover.sh", "grafana.py"):
+    for name in ("schema.sh", "grafana.py"):
         shutil.copyfile(Path(__file__).parents[1] / "scripts/deploy" / name, tmp_path / name)
 
 
 def stage_base(tmp_path):
     helpers(tmp_path)
     (tmp_path / ".env").touch(mode=0o600)
-    (tmp_path / "releases" / CANDIDATE / "stack").mkdir(parents=True)
+    for sha in (CANDIDATE, PREVIOUS):
+        marker = tmp_path / "releases" / sha / "stack/deploy/schema-version"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("1\n")
 
 
 @pytest.mark.parametrize(
@@ -70,7 +73,7 @@ def test_grafana_preflight_refuses_before_provider_or_rollout(tmp_path, invalid)
     stack = tmp_path / "releases" / CANDIDATE / "stack"
     (stack / "apify/x-reader").mkdir(parents=True)
     marker = stack / "deploy/grafana/production-version"
-    marker.parent.mkdir(parents=True)
+    marker.parent.mkdir()
     if invalid in {"overlay", "version"}:
         marker.write_text("1\n" if invalid == "overlay" else "2\n")
     env = tmp_path / ".env"
@@ -146,6 +149,8 @@ def test_historical_target_uses_current_main_deployment_helper(tmp_path):
     helper = repository / "scripts/deploy/deploy.sh"
     helper.parent.mkdir(parents=True)
     helper.write_text('python3 "releases/$SHA/apify_deploy.py" prepare\n')
+    (repository / "deploy").mkdir()
+    (repository / "deploy/schema-version").write_text("1\n")
     git("add", ".")
     git("commit", "-m", "historical deployment helper")
     historical = git("rev-parse", "HEAD")
@@ -154,7 +159,7 @@ def test_historical_target_uses_current_main_deployment_helper(tmp_path):
     helper.write_text(current_helper)
     (repository / "scripts/deploy/apify_worker.py").write_text(current_publisher)
     git("add", ".")
-    git("commit", "-m", "current Tank-only deployment helper")
+    git("commit", "-m", "current deployment helper")
     git("update-ref", "refs/remotes/origin/main", "HEAD")
     runner = tmp_path / "runner"
     runner.mkdir()
@@ -180,8 +185,15 @@ def test_historical_target_uses_current_main_deployment_helper(tmp_path):
     assert output.read_text() == f"sha={historical}\n"
 
 
-@pytest.mark.parametrize("kline_lag,failure", [("2", None), ("9999", "no kline recorded for 9999s")])
-def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, failure):
+@pytest.mark.parametrize(
+    "kline_lag,sandbox,failure",
+    [
+        ("2", "true", None),
+        ("9999", "true", "no kline recorded for 9999s"),
+        ("2", "false", "tank doctor: sandbox_clickhouse"),
+    ],
+)
+def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, sandbox, failure):
     """Prints and flow bars exist only for hot tokens (02 §4.9); the post-deploy check needs only
     data every capture tier writes, so it passes with no hot token and fails on stale klines."""
     source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
@@ -190,6 +202,14 @@ def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, failure):
     ps) echo capture-1 ;;
     inspect) case "$*" in *Health*) echo healthy ;; *StartedAt*) echo 2026-11-08T09:00:00Z ;; *) echo running ;; esac ;;
     exec)
+      case "$*" in *' tank doctor')
+        echo '{"checks": ['
+        for name in database schema clickhouse clickhouse_schema capture sandbox sandbox_start sandbox_database; do
+          echo "{\\"check\\": \\"$name\\", \\"ok\\": true},"
+        done
+        echo "{\\"check\\": \\"sandbox_clickhouse\\", \\"ok\\": $SANDBOX_CLICKHOUSE}]}"
+        return ;;
+      esac
       sql=$(cat)
       printf '%s\\n' "$sql" >> queries
       case "$sql" in *klines_1m*) echo "$KLINE_LAG" ;; esac ;;
@@ -208,7 +228,7 @@ if verify 2026-11-08T09:38:15Z; then exit 0; else exit 1; fi
         capture_output=True,
         text=True,
         timeout=4,
-        env={**os.environ, "KLINE_LAG": kline_lag},
+        env={**os.environ, "KLINE_LAG": kline_lag, "SANDBOX_CLICKHOUSE": sandbox},
     )
     failures = [line for line in result.stdout.splitlines() if line.startswith("FAIL ")]
     assert failures == ([f"FAIL {failure}"] if failure else []), result.stdout + result.stderr
@@ -324,7 +344,7 @@ CHECK = "srv/tank-nexus/tools/check-production-storage"
     [
         ("identical", "s274159", 0, [CANDIDATE], 0, "old"),
         ("changed", "s274159", 0, [CANDIDATE], 1, "new"),
-        ("changed", "oracle-vps", 0, [CANDIDATE], 0, "old"),
+        ("changed", "another-machine", 0, [CANDIDATE], 0, "old"),
         ("changed_not_verified", "s274159", 1, [CANDIDATE, PREVIOUS], 2, "old"),
         ("changed_reload_failed", "s274159", 1, [], 2, "old"),
         ("changed_unbound", "s274159", 1, [], 0, "old"),

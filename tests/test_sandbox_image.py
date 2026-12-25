@@ -36,7 +36,7 @@ def test_the_source_tag_changes_only_with_the_files_of_the_image(tmp_path):
     content = MATRIX["tank-sandbox"]["content"]
     repository = tmp_path / "repository"
     files = [repository / path for path in content.split()[:2]]
-    files += [repository / "deploy/openma_browser/browser-worker.py", repository / "internal/app.go"]
+    files += [repository / "deploy/browser/browser-worker.py", repository / "internal/app.go"]
     for file in files:
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text("first")

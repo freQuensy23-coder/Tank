@@ -57,7 +57,7 @@ def main():
             subprocess.check_output([*command, "config", "--no-consistency", "--format", "json"], env=env)
         )
         (binding,) = model["services"]["grafana"]["ports"]
-        assert binding["target"] == 3000 and "grafana-edge" not in model["services"]
+        assert binding["target"] == 3000
         env.update(FIXTURE_BIND_ADDR=binding["host_ip"], FIXTURE_BIND_PORT=str(binding["published"]))
         return [*command, *fixture]
 

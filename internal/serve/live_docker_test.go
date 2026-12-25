@@ -701,7 +701,7 @@ func TestLiveReminders(t *testing.T) {
 
 func TestLiveCompactions(t *testing.T) {
 	w, l := newLiveWorld(t, "compaction", fees)
-	settings := filepath.Join(w.settings["TANK_CONFIG_DIR"], "openma.yaml")
+	settings := filepath.Join(w.settings["TANK_CONFIG_DIR"], "agent.yaml")
 	raw, err := os.ReadFile(settings)
 	must(t, err)
 	must(t, os.WriteFile(settings, append(raw, []byte("context_window: 90000\nmax_output_tokens: 30000\n")...), 0o600))

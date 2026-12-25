@@ -105,7 +105,7 @@ func TestNoTextNamesATableThatIsGone(t *testing.T) {
 }
 
 func TestNoTextNamesAToolThatIsGone(t *testing.T) {
-	names := append(texts(t), "diagrams/tank_v0_product_view.json", "config/thresholds.yaml", "config/openma.yaml")
+	names := append(texts(t), "diagrams/tank_v0_product_view.json", "config/thresholds.yaml", "config/agent.yaml")
 	for _, name := range names {
 		for number, line := range strings.Split(read(t, name), "\n") {
 			if found := goneTool.FindString(line); found != "" {

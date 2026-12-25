@@ -52,9 +52,9 @@ def test_immutable_history_and_upstream_are_excluded(tmp_path: Path) -> None:
         "deploy/upstream/base.go",
         "deploy/vendor/copy.go",
         "capture/testdata/input.go",
-        "src/active.py",
+        "tools/active.py",
     ):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("# retained\n" if path.suffix == ".py" else "// retained\n")
-    assert list(files([str(tmp_path)])) == [tmp_path / "src/active.py"]
+    assert list(files([str(tmp_path)])) == [tmp_path / "tools/active.py"]

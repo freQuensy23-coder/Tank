@@ -140,7 +140,7 @@ PARTITION BY toYYYYMMDD(ts)
 ORDER BY (instrument_id, ts, event_hash)
 COMMENT 'One liquidation. Kept for good.';
 
--- Raw trades: the statement that origin/main 2be71f92 executes (src/tank/clickhouse_market.py, ddl()), line breaks added.
+-- Raw trades: one row per print; the statement is fixed, because the table exists on the installed server.
 CREATE TABLE IF NOT EXISTS mkt.trades (
     `instrument_id` String CODEC(ZSTD(3)),
     `trade_id` String CODEC(ZSTD(3)),

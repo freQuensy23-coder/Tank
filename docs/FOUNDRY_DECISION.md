@@ -1,6 +1,6 @@
 # Microsoft Foundry Decision-1
 
-The 2026-10-25 operator request replaces Jev for Tank's crypto relevance filter and event router. The analyst continues through the Codex subscription gateway.
+Tank's crypto relevance filter and event router use this model (operator's decision of 25 Oct 2026). The analyst uses the Codex subscription gateway.
 
 ## Configure before deployment
 
@@ -21,6 +21,6 @@ Run `tank doctor` to check credential presence. The key is excluded from Setting
 
 A score is stored with its item (`relevance`, `route`), and the current threshold is applied when it is shown. The heartbeat in Tank Ops reports the calls and tokens of the day. Azure reports no price, so no cost is shown.
 
-The 0.5 filter/router cutoffs remain explicitly uncalibrated. Prior Jev scores and quality measurements do not validate this model. Use [offline calibration](OFFLINE_CALIBRATION.md) to propose model-specific cutoffs from labeled real news; no thresholds are automatically changed.
+The 0.5 filter/router cutoffs remain explicitly uncalibrated. Use [offline calibration](OFFLINE_CALIBRATION.md) to propose model-specific cutoffs from labeled real news; no thresholds are automatically changed.
 
 Official API guide: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision

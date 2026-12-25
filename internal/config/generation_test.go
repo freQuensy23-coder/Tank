@@ -262,15 +262,15 @@ func TestGenerationFilesAndVersions(t *testing.T) {
 }
 
 func TestAgentSettings(t *testing.T) {
-	g := generation(t, map[string]string{"openma.yaml": "model_id: old\nmax_running_sessions: 1\nprompt_version: p\nreasoning_effort: high\n"})
+	g := generation(t, map[string]string{"agent.yaml": "model_id: old\nmax_running_sessions: 1\nprompt_version: p\nreasoning_effort: high\n"})
 	agent, err := g.Agent()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if agent.ModelID != "old" || agent.MaxRunning != 1 || agent.PromptVersion != "p" || agent.ReasoningEffort != "high" || agent.ResearchEffort != "high" || agent.CompactionTokens != 219136 || agent.Raw["model_id"] != "old" {
+	if agent.ModelID != "old" || agent.MaxRunning != 1 || agent.PromptVersion != "p" || agent.ReasoningEffort != "high" || agent.ResearchEffort != "high" || agent.CompactionTokens != 219136 {
 		t.Errorf("got %+v", agent)
 	}
-	g = generation(t, map[string]string{"openma.yaml": "model_id: old\n", "agent.yaml": "model_id: new\nresearch_reasoning_effort: high\ncontext_window: 100000\nmax_output_tokens: 1000\n"})
+	g = generation(t, map[string]string{"agent.yaml": "model_id: new\nresearch_reasoning_effort: high\ncontext_window: 100000\nmax_output_tokens: 1000\n"})
 	agent, err = g.Agent()
 	if err != nil {
 		t.Fatal(err)
@@ -278,13 +278,11 @@ func TestAgentSettings(t *testing.T) {
 	if agent.ModelID != "new" || agent.MaxRunning != 2 || agent.ReasoningEffort != "medium" || agent.ResearchEffort != "high" || agent.CompactionTokens != 94904 {
 		t.Errorf("got %+v", agent)
 	}
-	_, err = generation(t, map[string]string{"openma.yaml": "a: 1\n"}).Agent()
+	_, err = generation(t, map[string]string{"agent.yaml": "a: 1\n"}).Agent()
 	expect(t, err, fault.KeyError, "'model_id'")
 	for _, value := range []string{"0", "-1", "true", "1.0", "'2'", "null"} {
-		for _, name := range []string{"openma.yaml", "agent.yaml"} {
-			_, err = generation(t, map[string]string{name: "model_id: m\nmax_running_sessions: " + value + "\n"}).Agent()
-			expect(t, err, fault.ConfigurationError, name+" max_running_sessions must be a positive integer")
-		}
+		_, err = generation(t, map[string]string{"agent.yaml": "model_id: m\nmax_running_sessions: " + value + "\n"}).Agent()
+		expect(t, err, fault.ConfigurationError, "agent.yaml max_running_sessions must be a positive integer")
 	}
 }
 

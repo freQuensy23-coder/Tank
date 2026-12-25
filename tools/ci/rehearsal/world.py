@@ -3,7 +3,6 @@ import hashlib
 import itertools
 import json
 import ssl
-import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,7 +30,6 @@ def updates(offset):
 
 class World(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    plain = False
 
     def log_message(self, *arguments):
         pass
@@ -58,8 +56,6 @@ class World(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0]
         if self.headers.get("Upgrade", "").lower() == "websocket":
             self.stream()
-        elif self.plain:
-            self.openma()
         elif host == "api.telegram.org":
             self.telegram(body)
         elif exchange := self.exchange(host, body):
@@ -122,41 +118,15 @@ class World(BaseHTTPRequestHandler):
         else:
             self.answer({"ok": True, "result": True})
 
-    def openma(self):
-        path = self.path.split("?")[0]
-        note(host="openma", method=self.command, path=path)
-        file = FOLDER / "openma.json"
-        sessions = json.loads(file.read_text()) if file.exists() else {}
-        parts = path.strip("/").split("/")
-        if path in ("/health", "/healthz"):
-            self.answer({"status": "ok"})
-        elif self.command == "GET" and parts == ["v1", "sessions"]:
-            self.answer({"data": [one["session"] for one in sessions.values()], "next_page": None})
-        elif self.command == "GET" and parts[:2] == ["v1", "sessions"] and parts[2] in sessions:
-            one = sessions[parts[2]]
-            self.answer(
-                {"data": one["events"], "next_page": None} if parts[3:] == ["events"] else one["session"]
-            )
-        else:
-            self.answer({"error": "the rehearsal has no answer"}, 503)
 
-
-class Plain(World):
-    plain = True
-
-
-def listen(port, handler, context=None):
+def listen(port, handler, context):
     server = ThreadingHTTPServer(("0.0.0.0", port), handler)
     server.daemon_threads = True
-    if context:
-        server.socket = context.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
+    server.socket = context.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
     threading.Thread(target=server.serve_forever).start()
 
 
 def main():
-    if sys.argv[1:] == ["openma"]:
-        listen(8787, Plain)
-        return
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(FOLDER / "server.pem", FOLDER / "server.key")
     listen(443, World, context)

@@ -202,7 +202,7 @@ func TestGenerationIgnoresOperatorVariables(t *testing.T) {
 func TestPort_production_databases_are_refused(t *testing.T) {
 	for _, raw := range []string{
 		"postgresql://postgres:FAKE@172.30.60.2/tank",
-		"postgresql://tank:FAKE@postgres:5432/oma",
+		"postgresql://tank:FAKE@postgres:5432/tank",
 		"host=172.30.60.2 dbname=tank_replay user=postgres",
 		"postgresql://postgres:FAKE@172.30.60.2/",
 		"postgresql://postgres:FAKE@172.30.60.2:bad/tank_test",

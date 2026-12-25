@@ -2,7 +2,7 @@
 # `docker` of a rehearsal: a pull takes the images from the local store, every Compose call gets the overrides
 # of the rehearsal, and the clean-up of old images sees only its own.
 set -euo pipefail
-names=(tank tank-capture tank-postgres tank-clickhouse tank-openma tank-sandbox)
+names=(tank tank-capture tank-postgres tank-clickhouse tank-sandbox)
 registry=ghcr.io/frequensy23-coder/tank
 
 fetch() {
@@ -20,9 +20,8 @@ if [[ $1 == image && $2 == ls && $3 == --format ]]; then
 fi
 if [[ $1 != compose || " $* " == *' -p tank-settings '* ]]; then exec "$REAL_DOCKER" "$@"; fi
 shift
-before=() kind=python
+before=()
 while [[ $1 == -* ]]; do
-  if [[ $1 == -f && -f ${2%/*}/deploy/schema-version ]]; then kind=go; fi
   before+=("$1" "$2")
   if [[ $2 == */compose.yaml && " $* " != *compose.grafana.yaml* ]]; then before+=(-f "${2%/*}/compose.grafana.yaml"); fi
   shift 2
@@ -31,4 +30,9 @@ case $1 in
   pull) fetch; exit 0 ;;
   run) fetch ;;
 esac
-exec "$REAL_DOCKER" compose "${before[@]}" -f "$REHEARSAL/override-$kind.yaml" "$@"
+if [[ $1 == up && ${*: -1} == postgres ]]; then
+  "$REAL_DOCKER" compose "${before[@]}" -f "$REHEARSAL/override.yaml" "$@"
+  "$REAL_DOCKER" inspect -f '{{.State.StartedAt}}' "$COMPOSE_PROJECT_NAME-postgres-1" >> "$WORLD/postgres-starts"
+  exit
+fi
+exec "$REAL_DOCKER" compose "${before[@]}" -f "$REHEARSAL/override.yaml" "$@"

@@ -99,7 +99,7 @@ func TestTheDatabaseRefusesWhatTheRulesForbid(t *testing.T) {
 		{"a card from an unknown session", "cards_session_id_fkey", cardWith(func(c *rows.Card) { c.SessionID = ptr("nope") })},
 		{"a card without its evidence", "evidence", cardWith(func(c *rows.Card) { c.Evidence = nil })},
 		{"a call without a card", "calls_event_id_card_version_fkey", func(ctx context.Context, tx store.Tx) error {
-			_, err := eventsdb.OpenCall(ctx, tx, call("CAL-2", "EVT-1", "CRV", 9, at))
+			_, err := openCall(ctx, tx, call("CAL-2", "EVT-1", "CRV", 9, at))
 			return err
 		}},
 		{"a second open call written without the rule", "calls_one_open_idx", func(ctx context.Context, tx store.Tx) error {

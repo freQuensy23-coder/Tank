@@ -184,7 +184,6 @@ type QuestionFile struct {
 func TelegramKeyCard(eventID string, version int32) string {
 	return "card:" + eventID + ":" + strconv.FormatInt(int64(version), 10)
 }
-func TelegramKeyItem(itemID string) string { return "item:" + itemID }
 func TelegramKeyAnswer(questionID int64, part int) string {
 	return "answer:" + strconv.FormatInt(questionID, 10) + ":" + strconv.Itoa(part)
 }

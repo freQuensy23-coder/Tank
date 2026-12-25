@@ -131,30 +131,6 @@ func TestPort_test_configuration_values_never_come_from_environment(t *testing.T
 	}
 }
 
-func TestRemovedSettingsAreIgnoredWithOneWarning(t *testing.T) {
-	log, lines := recordingLogger()
-	env := config.Variables{
-		"tank_workers": "FAKE-not-a-number", "oma_api_key": "FAKE-key", "tank_openma_url": "FAKE-url",
-		"tank_logs_dir": "", "tank_unknown": "FAKE-unknown",
-	}
-	s, err := config.Load(env, config.Variables{"tank_capture_only": "FAKE-true"}, log)
-	if err != nil {
-		t.Fatal(err)
-	}
-	got := lines.String()
-	for _, want := range []string{
-		"WARNING tank.settings Ignoring OMA_API_KEY, TANK_OPENMA_URL, TANK_WORKERS from the environment: tank does not use them any more\n",
-		"WARNING tank.settings Ignoring TANK_CAPTURE_ONLY from the environment: tank does not use them any more\n",
-	} {
-		if !strings.Contains(got, want) {
-			t.Errorf("%q is missing in %q", want, got)
-		}
-	}
-	if strings.Count(got, "\n") != 2 || strings.Contains(got+fmt.Sprintf("%+v", s), "FAKE") {
-		t.Errorf("got %q", got)
-	}
-}
-
 func TestInvalidValuesAreNamedWithoutTheirText(t *testing.T) {
 	_, err := config.Load(nil, config.Variables{
 		"tank_codex_gateway_port":   "FAKE-a",

@@ -68,15 +68,6 @@ jobs:
         with:
           go-version: "1.25.14"
           cache-dependency-path: go.sum
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
-        with:
-          version: "0.11.7"
-          python-version: "3.13.13"
-          enable-cache: true
-      - name: The first implementation, to compare the conversion with it
-        run: |
-          uv sync --python 3.13.13 --frozen --extra dev
-          echo "TANK_PYTHON=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
       - name: Start the databases of this job
         run: scripts/ci/services.sh start
       - name: Install the renderer of the production image
@@ -90,7 +81,7 @@ jobs:
           mkdir -p .test-results
           scripts/ci/go_packages.sh integration "$((SHARD - 1))" 4 > .test-results/packages
           failed=0
-          tests() { xargs -r go test -tags 'integration python' -timeout 15m -json "$@" >> .test-results/go.jsonl || failed=1; }
+          tests() { xargs -r go test -tags integration -timeout 15m -json "$@" >> .test-results/go.jsonl || failed=1; }
           tests -race < <(sed -n '/^\.\/capture\//p' .test-results/packages)
           tests < <(sed '/^\.\/capture\//d' .test-results/packages)
           [ "$failed" = 0 ] || {
