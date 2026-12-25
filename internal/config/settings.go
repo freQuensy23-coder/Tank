@@ -23,6 +23,8 @@ type Settings struct {
 	GatewayPort           int
 	GatewayKey            Secret
 	CodexAuthPath         string
+	CodexUpstreamURL      string
+	CodexUpstreamKey      Secret
 	FoundryEndpoint       string
 	FoundryDeployment     string
 	FoundryAPIKey         Secret
@@ -65,7 +67,7 @@ func (s Settings) Secrets() []string {
 		}
 	}
 	for _, secret := range []Secret{
-		s.FoundryAPIKey, s.TelegramToken, s.EtherscanAPIKey, s.GatewayKey, s.ApifyAPIToken,
+		s.FoundryAPIKey, s.TelegramToken, s.EtherscanAPIKey, s.GatewayKey, s.CodexUpstreamKey, s.ApifyAPIToken,
 		s.FirecrawlAPIKey, s.OpenRouterAPIKey, s.TankDBPassword, s.AgentDBPassword, s.ReplayAgentDBPassword,
 	} {
 		add(secret.Reveal())

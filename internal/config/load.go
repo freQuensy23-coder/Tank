@@ -144,6 +144,8 @@ func Load(env, dotenv Source, log *slog.Logger) (Settings, error) {
 		GatewayHost:           r.text("0.0.0.0", "TANK_CODEX_GATEWAY_HOST"),
 		GatewayPort:           r.integer(8790, "TANK_CODEX_GATEWAY_PORT"),
 		GatewayKey:            r.secret("TANK_CODEX_GATEWAY_KEY", "CODEX_GATEWAY_KEY", "codex_gateway_key"),
+		CodexUpstreamURL:      r.text("", "TANK_CODEX_UPSTREAM_URL"),
+		CodexUpstreamKey:      r.secret("TANK_CODEX_UPSTREAM_KEY"),
 		FoundryEndpoint:       r.text("https://alexeym-4644-resource.services.ai.azure.com", "TANK_FOUNDRY_ENDPOINT"),
 		FoundryDeployment:     r.text("decision-1", "TANK_FOUNDRY_DEPLOYMENT"),
 		FoundryAPIKey:         r.secret("TANK_FOUNDRY_API_KEY", "FOUNDRY_API_KEY", "foundry_api_key"),

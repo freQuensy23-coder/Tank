@@ -9,8 +9,10 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -45,14 +47,16 @@ type Deps struct {
 }
 
 type Gateway struct {
-	key      string
-	address  string
-	authPath string
-	clock    clock.Clock
-	log      *slog.Logger
-	model    *http.Client
-	tokens   *http.Client
-	secrets  *secretSet
+	key         string
+	address     string
+	authPath    string
+	upstreamURL string
+	upstreamKey string
+	clock       clock.Clock
+	log         *slog.Logger
+	model       *http.Client
+	tokens      *http.Client
+	secrets     *secretSet
 
 	credentialsLimit time.Duration
 	shutdownGrace    time.Duration
@@ -82,6 +86,8 @@ func New(d Deps) (*Gateway, error) {
 		key:              s.GatewayKey.Reveal(),
 		address:          net.JoinHostPort(s.GatewayHost, strconv.Itoa(s.GatewayPort)),
 		authPath:         s.CodexAuthPath,
+		upstreamURL:      strings.TrimSpace(s.CodexUpstreamURL),
+		upstreamKey:      s.CodexUpstreamKey.Reveal(),
 		clock:            d.Clock,
 		log:              d.Log.With(redact.LoggerKey, "tank.codex_gateway"),
 		model:            client(responseIdle),
@@ -104,6 +110,16 @@ func (g *Gateway) Preflight(context.Context) error {
 		if err := g.secrets.remember(g.key); err != nil {
 			return errKeyMissing
 		}
+	}
+	if g.upstreamURL != "" {
+		parsed, err := url.Parse(g.upstreamURL)
+		if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" || clean(g.upstreamKey) == "" {
+			return errUpstreamConfig
+		}
+		if err := g.secrets.remember(g.upstreamKey); err != nil {
+			return errUpstreamConfig
+		}
+		return nil
 	}
 	current, err := g.load()
 	if err != nil {
