@@ -20,13 +20,20 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-const patience = 20 * time.Second
+const (
+	patience = 20 * time.Second
+
+	keyBySeq = `CASE WHEN agent_messages.dedup_key ~ '^research:[^:]+:[0-9]+$' THEN regexp_replace(agent_messages.dedup_key, '[0-9]+$',
+  (SELECT ended.seq::text FROM tank.agent_messages ended WHERE ended.id = substring(agent_messages.dedup_key FROM '[0-9]+$')::bigint))
+  ELSE agent_messages.dedup_key END`
+)
 
 func must(t *testing.T, err error) {
 	t.Helper()
@@ -77,6 +84,7 @@ type world struct {
 	replaced bool
 	turns    []contracts.Turn
 	answers  []string
+	findings []string
 	cards    []string
 	items    []string
 	notices  []string
@@ -128,9 +136,16 @@ func (p prompts) Build(context.Context) (contracts.PromptBundle, error) {
 }
 
 func (p prompts) Message(
-	_ context.Context, _ store.Querier, _ rows.Session, kind contracts.InputKind, payload json.RawMessage,
+	_ context.Context, _ store.Querier, session rows.Session, kind contracts.InputKind, payload json.RawMessage,
 ) (string, error) {
-	return string(kind) + " " + string(payload), nil
+	text := string(kind) + " " + string(payload)
+	if !contracts.Background(kind) {
+		return text, nil
+	}
+	if session.TurnStartedAt == nil {
+		return "", fault.Runtime("A background message was asked for outside a turn")
+	}
+	return text + " started " + session.TurnStartedAt.UTC().Format(time.RFC3339Nano), nil
 }
 
 type runner struct{ w *world }
@@ -231,6 +246,20 @@ func (a answers) Message(_ context.Context, question int64) (string, error) {
 
 func (a answers) Attachments(_ context.Context, question int64) ([]contracts.Attachment, error) {
 	return []contracts.Attachment{{Filename: strconv.FormatInt(question, 10)}}, nil
+}
+
+func (a answers) Finding(_ context.Context, _ store.Tx, call contracts.ToolCall, text string) (int, error) {
+	a.w.mu.Lock()
+	defer a.w.mu.Unlock()
+	a.w.findings = append(a.w.findings, call.EventID+" "+text)
+	return 1, nil
+}
+
+func (a answers) Report(_ context.Context, _ store.Tx, call contracts.ToolCall, report record.Record) (int, error) {
+	a.w.mu.Lock()
+	defer a.w.mu.Unlock()
+	a.w.findings = append(a.w.findings, call.EventID+" report "+record.Str(report, "verdict"))
+	return 2, nil
 }
 
 type cards struct{ w *world }
@@ -436,13 +465,13 @@ func (w *world) session(id string) rows.Session {
 
 func (w *world) waiting(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT dedup_key FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
+	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
 		pgx.NamedArgs{"id": id})
 }
 
 func (w *world) read(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT dedup_key FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
+	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
 		pgx.NamedArgs{"id": id})
 }
 

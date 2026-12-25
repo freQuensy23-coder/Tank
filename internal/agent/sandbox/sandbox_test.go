@@ -205,6 +205,22 @@ func TestSessionFolder(t *testing.T) {
 	if _, err := os.Stat(stale); !errors.Is(err, fs.ErrNotExist) {
 		t.Errorf("an old skill file is left: %v", err)
 	}
+	shipped := filepath.Join("..", "..", "..", "config", "skills")
+	if err := filepath.WalkDir(shipped, func(name string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		relative, err := filepath.Rel(shipped, name)
+		if err != nil {
+			return err
+		}
+		if _, err := os.Stat(f.path(skillsPart, relative)); err != nil {
+			t.Errorf("the session does not get %s: %v", relative, err)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := os.Stat(f.path(skillsPart, "tank-data", "references", "DATA_GUIDE.md")); err != nil {
 		t.Error(err)
 	}

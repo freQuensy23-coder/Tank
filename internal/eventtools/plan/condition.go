@@ -23,8 +23,9 @@ import (
 
 const (
 	maxRules      = 10
-	defaultHours  = 72
+	defaultHours  = 48
 	defaultWindow = "W1H"
+	directed      = "price.repricing_band"
 
 	asStored = `SELECT @expr::jsonb::text`
 )
@@ -40,6 +41,9 @@ func (s *Set) setWatchCondition(
 	if record.Str(args, "action") == "DISARM" {
 		return disarm(ctx, tx, snapshot, record.Str(args, "cond_id"), now)
 	}
+	if err := s.delivered(ctx, tx, call.EventID); err != nil {
+		return nil, err
+	}
 	asked, err := s.rule(snapshot.Event, args, now)
 	if err != nil {
 		return nil, err
@@ -50,7 +54,7 @@ func (s *Set) setWatchCondition(
 	}
 	active := 0
 	for _, watch := range snapshot.Watches {
-		if watch.Kind == rows.WatchMilestone || watch.Origin != eventdom.OriginAnalyst || watch.Status != rows.WatchArmed {
+		if !isRule(watch) || watch.Origin != eventdom.OriginAnalyst || watch.Status != rows.WatchArmed {
 			continue
 		}
 		same, err := sameRule(watch, asked, expression)
@@ -76,7 +80,7 @@ func disarm(
 	ctx context.Context, tx store.Tx, snapshot eventsdb.Snapshot, watchID string, now time.Time,
 ) (any, error) {
 	i := slices.IndexFunc(snapshot.Watches, func(w rows.Watch) bool {
-		return w.WatchID == watchID && w.Kind != rows.WatchMilestone
+		return w.WatchID == watchID && isRule(w)
 	})
 	if i < 0 {
 		return nil, fault.Value("cond_id does not name a watch condition of this event")
@@ -92,15 +96,21 @@ func disarm(
 	return record.Record{"accepted": true, "cond_id": watchID, "status": string(rows.WatchCancelled)}, nil
 }
 
-func (s *Set) rule(event rows.Event, args record.Record, now time.Time) (rows.Watch, error) {
+func isRule(w rows.Watch) bool { return w.Kind == rows.WatchMetric || w.Kind == rows.WatchReview }
+
+func armed(event rows.Event, args record.Record, now time.Time) rows.Watch {
 	hours := int64(defaultHours)
 	if given, ok := record.Int(args, "expires_in_hours"); ok {
 		hours = given
 	}
-	watch := rows.Watch{
+	return rows.Watch{
 		EventID: event.EventID, Origin: eventdom.OriginAnalyst, Status: rows.WatchArmed, CreatedAt: now,
 		ExpiresAt: now.Add(time.Duration(hours) * time.Hour),
 	}
+}
+
+func (s *Set) rule(event rows.Event, args record.Record, now time.Time) (rows.Watch, error) {
+	watch := armed(event, args, now)
 	_, timed := args["review_at"]
 	_, asked := args["review_question"]
 	if timed || asked {
@@ -177,9 +187,13 @@ func expressionOf(conditions []any) (record.Record, error) {
 	return record.Record{"all": leaves}, nil
 }
 
+func watchable() []string {
+	return slices.DeleteFunc(condexpr.SupportedMetrics(), func(metric string) bool { return metric == directed })
+}
+
 func leafOf(given record.Record) (record.Record, error) {
 	metric, op, value := record.Str(given, "metric"), record.Str(given, "op"), given["value"]
-	if supported := condexpr.SupportedMetrics(); !slices.Contains(supported, metric) {
+	if supported := watchable(); !slices.Contains(supported, metric) {
 		return nil, fault.Value(
 			"metric is not evaluated by the watch scheduler; use one of %s", strings.Join(supported, ", "))
 	}

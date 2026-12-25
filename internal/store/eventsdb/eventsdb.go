@@ -24,7 +24,7 @@ type Refresh struct {
 var (
 	ErrNotFound     = fault.Value("The row does not exist")
 	ErrMerged       = fault.Value("The event is merged into another event")
-	ErrMergeBlocked = fault.Value("The event has an open call or a card waiting to be sent")
+	ErrMergeBlocked = fault.Value("The event has a card waiting to be sent")
 
 	errMergedMeanwhile = fault.Value("The event was merged while its lock was awaited")
 )

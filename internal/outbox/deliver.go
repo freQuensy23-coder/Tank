@@ -97,8 +97,12 @@ func (l *lane) cardRequest(
 	if rich := string(body.RichMessage); rich != "" && rich != "{}" && rich != "null" {
 		return l.Client.SendRich(ctx, chat, body.RichMessage, reply)
 	}
+	html := tgformat.CardHTML(body.Text)
+	if body.Source != nil {
+		html = tgformat.ShortCardHTML(body.Text, body.Source.Text, body.Source.URL)
+	}
 	return l.Client.SendText(ctx, contracts.TextMessage{
-		ChatID: chat, Text: tgformat.CardHTML(body.Text), ParseMode: parseHTML, ReplyTo: reply,
+		ChatID: chat, Text: html, ParseMode: parseHTML, ReplyTo: reply,
 	})
 }
 

@@ -39,8 +39,6 @@ WHERE s.session_id IN (
         ON t.dedup_key = 'card:' || c.event_id || ':' || c.version
       WHERE c.event_id = x.event_id AND t.status IN ('PENDING','SENT')))
     AND (x.status = 'FAILED' OR NOT EXISTS (
-      SELECT 1 FROM tank.calls k WHERE k.event_id = x.event_id AND k.closed_at IS NULL))
-    AND (x.status = 'FAILED' OR NOT EXISTS (
       SELECT 1 FROM tank.watches w WHERE w.event_id = x.event_id AND w.status = 'ARMED'))
   ORDER BY x.last_input_at, x.session_id COLLATE "C" LIMIT @n
   FOR NO KEY UPDATE OF x SKIP LOCKED)
@@ -48,7 +46,10 @@ RETURNING s.session_id`
 )
 
 func (s *Service) Steps() []workloop.Step {
-	return []workloop.Step{{Name: "close sessions", Every: closeEvery, Timeout: stepTimeout, Run: s.closeStep}}
+	return []workloop.Step{
+		{Name: "close sessions", Every: closeEvery, Timeout: stepTimeout, Run: s.closeStep},
+		{Name: "lost research", Every: reviveEvery, Timeout: stepTimeout, Run: s.reviveStep},
+	}
 }
 
 func (s *Service) closeStep(ctx context.Context, now time.Time) error {

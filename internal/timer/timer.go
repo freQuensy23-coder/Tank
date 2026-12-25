@@ -13,11 +13,15 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/redact"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/watch"
 	"github.com/freQuensy23-coder/Tank/internal/workloop"
 )
 
-const afterMinute = 14 * time.Second
+const (
+	afterMinute = 14 * time.Second
+	cancelPause = 5 * time.Second
+)
 
 type Deps struct {
 	Store    *store.Store
@@ -36,6 +40,7 @@ type Timer struct {
 	upkeep   *upkeep
 	steps    []*step
 	launched sync.WaitGroup
+	opening  func(ctx context.Context) error
 }
 
 type step struct {
@@ -58,7 +63,6 @@ func New(d Deps) (*Timer, error) {
 	log := d.Log.With(redact.LoggerKey, "tank.timer")
 	u := &upkeep{
 		store: d.Store, clock: d.Clock, truth: d.Truth, sessions: d.Sessions, log: log,
-		callDays:      d.Gen.ThresholdFloat("call_expiry_days", defaultCallDays),
 		closeDays:     d.Gen.ThresholdFloat("event_close_days", defaultCloseDays),
 		settling:      watch.SettleBudget,
 		retentionHour: d.Gen.Settings().RetentionHourUTC,
@@ -69,19 +73,25 @@ func New(d Deps) (*Timer, error) {
 		watches.Step(),
 		{Name: "reviews", Every: time.Minute, Timeout: stepTimeout, Run: u.reviews},
 		{Name: "milestones", Every: time.Minute, Timeout: stepTimeout, Run: u.milestones},
-		{Name: "calls", Every: time.Minute, Timeout: stepTimeout, Run: u.expireCalls},
+		{Name: "schedules", Every: time.Minute, Timeout: stepTimeout, Run: u.schedules},
 		{Name: "refreshes", Every: time.Minute, Run: u.refreshAnalyses},
 		{Name: "lifecycle", Every: time.Minute, Timeout: stepTimeout, Run: u.closeEvents},
 		{Name: "retention", Every: time.Minute, Timeout: retentionTimeout, Run: u.deleteOld},
 	}, d.Steps...) {
 		t.steps = append(t.steps, &step{Step: s})
 	}
+	t.opening = t.cancelOldConditions
 	return t, nil
 }
 
 func (t *Timer) Run(ctx context.Context) error {
 	defer t.Close()
 	defer t.launched.Wait()
+	if t.opening != nil {
+		if err := t.opening(ctx); err != nil {
+			return err
+		}
+	}
 	var last time.Time
 	for {
 		now := t.clock.Now()
@@ -99,6 +109,25 @@ func (t *Timer) Run(ctx context.Context) error {
 			}
 		}
 		if err := t.clock.Sleep(ctx, minute.Add(time.Minute+afterMinute).Sub(now)); err != nil {
+			return err
+		}
+	}
+}
+
+func (t *Timer) cancelOldConditions(ctx context.Context) error {
+	for {
+		cancelled, err := eventsdb.CancelObsoleteWatches(ctx, t.upkeep.store)
+		if err == nil {
+			if cancelled > 0 {
+				t.log.Info("Conditions that can never be met again were cancelled", "count", cancelled)
+			}
+			return nil
+		}
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		t.log.Error("The conditions that can never be met again could not be cancelled", "error", fault.KindOf(err))
+		if err := t.clock.Sleep(ctx, cancelPause); err != nil {
 			return err
 		}
 	}

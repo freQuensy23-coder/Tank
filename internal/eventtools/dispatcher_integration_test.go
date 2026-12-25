@@ -24,7 +24,7 @@ import (
 
 const (
 	absorbedText = "The current event was merged into another event and can no longer be changed"
-	boundText    = `{"accepted":false,"error":"Use add_observation for the session event","reason":"EVENT_ALREADY_BOUND"`
+	boundText    = `{"accepted":false,"error":"This session got its event meanwhile: call report_event again and give relation"`
 )
 
 func answers(value any) func(context.Context, store.Tx, contracts.ToolCall, record.Record, any) (any, error) {
@@ -43,38 +43,34 @@ func class(t *testing.T, s *store.Store, id string) string {
 	return string(*found.Class)
 }
 
-func TestRecordEventThenAssessmentInOneTurn(t *testing.T) {
+func TestReportEventThenAFindingInOneTurn(t *testing.T) {
 	s := database(t)
 	addSession(t, s, unbound, nil)
-	d := with(t, s, recordEvent(created), setClass(nil))
-	early := dispatch(t, d, call("set_assessment", "c0", assessed()))
+	d := with(t, s, reportEvent(created), setClass(nil))
+	early := dispatch(t, d, call("post_finding", "c0", finding))
 	if early.Status != rows.ToolRefused ||
-		early.Reason != "set_assessment works on the current event; record it with record_event first" {
-		t.Fatalf("an assessment without an event: %+v", early)
+		early.Reason != "post_finding works on the current event; report it with report_event first" {
+		t.Fatalf("a finding without an event: %+v", early)
 	}
-	if got := dispatch(t, d, call("record_event", "c1", recorded)); got.Status != rows.ToolOK {
-		t.Fatalf("record_event: %+v", got)
+	if got := dispatch(t, d, call("report_event", "c1", recorded)); got.Status != rows.ToolOK {
+		t.Fatalf("report_event: %+v", got)
 	}
-	got := dispatch(t, d, call("set_assessment", "c2", assessed()))
+	got := dispatch(t, d, call("post_finding", "c2", finding))
 	if got.Status != rows.ToolOK || got.Text != `{"class":"MATERIAL"}` {
-		t.Fatalf("set_assessment: %+v", got)
+		t.Fatalf("post_finding: %+v", got)
 	}
 	if class(t, s, created) != "MATERIAL" || results(t, s) != 3 {
 		t.Error("the effects of the turn are not stored")
 	}
-	again := dispatch(t, d, call("record_event", "c3", recorded))
-	if again.Status != rows.ToolOK || !strings.HasPrefix(again.Text, boundText) {
-		t.Errorf("a second event: %+v", again)
-	}
 }
 
-func TestPort_ConcurrentRecordEventBindsOneEvent(t *testing.T) {
+func TestPort_ConcurrentReportsBindOneEvent(t *testing.T) {
 	s := database(t)
 	addSession(t, s, unbound, nil)
 	var ready sync.WaitGroup
 	ready.Add(2)
 	together := func(id string) *eventtools.Dispatcher {
-		tool := recordEvent(id)
+		tool := reportEvent(id)
 		tool.Prepare = func(context.Context, contracts.ToolCall, record.Record) (any, error) {
 			ready.Done()
 			ready.Wait()
@@ -87,7 +83,7 @@ func TestPort_ConcurrentRecordEventBindsOneEvent(t *testing.T) {
 	for i, id := range []string{created, earlier} {
 		d := together(id)
 		group.Go(func() {
-			c := call("record_event", "c"+id, recorded)
+			c := call("report_event", "c"+id, recorded)
 			got, err := d.Dispatch(testkit.Context(t), c, writer(c))
 			if err != nil {
 				t.Error(err)
@@ -105,7 +101,7 @@ func TestPort_ConcurrentRecordEventBindsOneEvent(t *testing.T) {
 	}
 }
 
-func TestMergedEventRefusesEveryWriterButTheCard(t *testing.T) {
+func TestMergedEventRefusesEveryWriter(t *testing.T) {
 	s := bound(t)
 	merged(t, s, created, earlier)
 	prepared := 0
@@ -113,28 +109,24 @@ func TestMergedEventRefusesEveryWriterButTheCard(t *testing.T) {
 	assess := setClass(nil)
 	assess.Prepare = count
 	d := with(t, s, assess,
-		contracts.Tool{Name: "add_observation", Lock: contracts.LockEvent, Handle: answers("changed")},
+		contracts.Tool{Name: "report_event", Lock: contracts.LockReport, Handle: answers("changed")},
 		contracts.Tool{Name: "merge_into", Lock: contracts.LockPair, Handle: answers("changed")},
-		contracts.Tool{Name: "publish_card", Lock: contracts.LockEvent, Prepare: count, Handle: answers(
-			record.Record{"published": false, "reason": "TERMINAL_EVENT"})},
 		contracts.Tool{Name: "get_event", Prepare: count, Handle: answers("read")},
 	)
 	refusal := func(text string) string {
 		return `{"accepted":false,"error":"` + text + `","reason":"EVENT_SCOPE"}`
 	}
 	for _, c := range []struct{ tool, raw, want string }{
-		{"set_assessment", assessed(), refusal(absorbedText)},
-		{"add_observation", observed, refusal(absorbedText)},
+		{"post_finding", finding, refusal(absorbedText)},
+		{"report_event", repeated, refusal(absorbedText)},
 		{"merge_into", `{"event_id": "` + earlier + `"}`, refusal("Merge requires a bound source event")},
-		{"publish_card", `{"kind": "FULL", "what": "World launched", "verdict": "Live", "why": []}`,
-			`{"published":false,"reason":"TERMINAL_EVENT"}`},
 		{"get_event", `{}`, `"read"`},
 	} {
 		if got := dispatch(t, d, call(c.tool, c.tool, c.raw)); got.Status != rows.ToolOK || got.Text != c.want {
 			t.Errorf("%s: %+v", c.tool, got)
 		}
 	}
-	if prepared != 2 || class(t, s, created) != "" {
+	if prepared != 1 || class(t, s, created) != "" {
 		t.Errorf("prepared %d calls, class %q", prepared, class(t, s, created))
 	}
 }
@@ -146,7 +138,7 @@ func TestMergeDuringPrepareIsSeenUnderTheLock(t *testing.T) {
 		merged(t, s, created, earlier)
 		return nil, nil
 	}
-	got := dispatch(t, with(t, s, tool), call("set_assessment", "c1", assessed()))
+	got := dispatch(t, with(t, s, tool), call("post_finding", "c1", finding))
 	if !strings.Contains(got.Text, absorbedText) || class(t, s, created) != "" {
 		t.Errorf("got %+v", got)
 	}
@@ -159,15 +151,15 @@ func (looseArguments) Arguments(context.Context, store.Querier, contracts.ToolCa
 }
 
 func TestScopeIsCheckedBehindTheArguments(t *testing.T) {
-	const outside = "Analyst mutations must target the session bound event; record_event first for an unbound session"
+	const outside = "This tool works on the event of the session; an unbound session records it with report_event first"
 	s := bound(t)
 	addSession(t, s, "SES-free", nil)
 	d := dispatcher(t, eventtools.Deps{Store: s, Contract: looseArguments{contract(t)}, Sets: []contracts.ToolSet{set{
 		setClass(nil), {Name: "merge_into", Lock: contracts.LockPair, Handle: answers("changed")},
 	}}})
 	for _, c := range []struct{ session, tool, want string }{
-		{unbound, "set_assessment", outside},
-		{"SES-free", "set_assessment", outside},
+		{unbound, "post_finding", outside},
+		{"SES-free", "post_finding", outside},
 		{"SES-free", "merge_into", "Merge requires a bound source event"},
 	} {
 		asked := call(c.tool, c.tool, `{}`)
@@ -191,7 +183,7 @@ func TestARepeatedCallReturnsTheStoredResult(t *testing.T) {
 			runs++
 			return nil, fault.Value("No such event")
 		}})
-	for _, c := range []contracts.ToolCall{call("set_assessment", "c1", assessed()), call("get_event", "c2", `{}`)} {
+	for _, c := range []contracts.ToolCall{call("post_finding", "c1", finding), call("get_event", "c2", `{}`)} {
 		first, second := dispatch(t, d, c), dispatch(t, d, c)
 		if first.Text != second.Text || first.Status != second.Status || first.Reason != second.Reason {
 			t.Errorf("%+v, then %+v", first, second)
@@ -208,7 +200,7 @@ func TestTheSameCallTwiceAtOnceHasOneEffect(t *testing.T) {
 	var ready sync.WaitGroup
 	ready.Add(2)
 	d := with(t, s, contracts.Tool{
-		Name: "set_assessment", Lock: contracts.LockEvent,
+		Name: "post_finding", Lock: contracts.LockEvent,
 		Prepare: func(context.Context, contracts.ToolCall, record.Record) (any, error) {
 			ready.Done()
 			ready.Wait()
@@ -219,7 +211,7 @@ func TestTheSameCallTwiceAtOnceHasOneEffect(t *testing.T) {
 			return record.Record{"done": true}, err
 		},
 	})
-	c := call("set_assessment", "c1", assessed())
+	c := call("post_finding", "c1", finding)
 	var group sync.WaitGroup
 	for range 2 {
 		group.Go(func() {
@@ -267,7 +259,7 @@ func TestAFailureLeavesOnlyItsResult(t *testing.T) {
 				Store: s, Contract: contract(t), Sets: []contracts.ToolSet{set{setClass(c.after)}},
 				Log: slog.New(slog.NewTextHandler(&log, nil)),
 			})
-			got := dispatch(t, d, call("set_assessment", "c1", assessed()))
+			got := dispatch(t, d, call("post_finding", "c1", finding))
 			if got.Status != c.status || got.Reason != c.reason || !strings.Contains(got.Text, `"ok":false`) {
 				t.Errorf("got %+v", got)
 			}
@@ -292,7 +284,7 @@ func TestALostConnectionIsNotAResult(t *testing.T) {
 		_, err := tx.Exec(ctx, `SELECT pg_terminate_backend(pg_backend_pid())`)
 		return err
 	}))
-	c := call("set_assessment", "c1", assessed())
+	c := call("post_finding", "c1", finding)
 	if _, err := d.Dispatch(testkit.Context(t), c, writer(c)); !store.Outage(err) {
 		t.Errorf("got %v", err)
 	}
@@ -308,7 +300,7 @@ func TestACancelledTurnWritesNothing(t *testing.T) {
 	s := bound(t)
 	ctx, cancel := context.WithCancel(testkit.Context(t))
 	d := with(t, s, setClass(func(context.Context, store.Tx) error { cancel(); return ctx.Err() }))
-	c := call("set_assessment", "c1", assessed())
+	c := call("post_finding", "c1", finding)
 	if _, err := d.Dispatch(ctx, c, writer(c)); !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
 	}
@@ -320,7 +312,7 @@ func TestACancelledTurnWritesNothing(t *testing.T) {
 func TestResultsThatCannotBeWritten(t *testing.T) {
 	s := bound(t)
 	d := with(t, s, setClass(nil))
-	c := call("set_assessment", "c1", assessed())
+	c := call("post_finding", "c1", finding)
 	lost := errors.New("no place for the result")
 	_, err := d.Dispatch(testkit.Context(t), c, func(context.Context, store.Tx, contracts.ToolResult) error { return lost })
 	if !errors.Is(err, lost) || class(t, s, created) != "" {
@@ -338,15 +330,17 @@ func TestRefusedInput(t *testing.T) {
 	d := with(t, s, setClass(nil))
 	for _, c := range []struct{ tool, raw, want string }{
 		{"propose_pattern", `{}`, "propose_pattern is not a tool of this agent"},
+		{"set_assessment", `{}`, "set_assessment no longer exists"},
+		{"publish_card", `{"kind": "FULL"}`, "publish_card no longer exists"},
 		{"get_item", `{}`, "Unknown Tank tool: get_item"},
-		{"set_assessment", `{"assessment"`, "Tool arguments must be an object"},
+		{"post_finding", `{"text"`, "Tool arguments must be an object"},
 		{"fetch_page", `{"url": "https://example.com/?q=` + secret + `"}`, "redacted"},
 	} {
 		got := dispatch(t, d, call(c.tool, c.tool, c.raw))
 		if got.Status != rows.ToolRefused || strings.Contains(got.Text, secret) {
 			t.Errorf("%s: %+v", c.tool, got)
 		}
-		if c.want != "redacted" && got.Reason != c.want || !strings.Contains(got.Text, `"category":"VALIDATION"`) ||
+		if c.want != "redacted" && !strings.HasPrefix(got.Reason, c.want) || !strings.Contains(got.Text, `"category":"VALIDATION"`) ||
 			(c.want == "redacted") != strings.Contains(got.Text, `"type":"CredentialRejected"`) {
 			t.Errorf("%s: %+v", c.tool, got)
 		}

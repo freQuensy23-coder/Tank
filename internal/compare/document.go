@@ -8,16 +8,8 @@ import (
 )
 
 const (
-	Parsed      = "parsed"
-	Routing     = "routing"
-	Truths      = "truths"
-	Decisions   = "decisions"
-	Cards       = "cards"
-	ToolResults = "tool_results"
-	Watches     = "watches"
-	Calls       = "calls"
-	OpsCards    = "ops_cards"
-	Telegram    = "telegram"
+	Parsed  = "parsed"
+	Routing = "routing"
 )
 
 type list struct {
@@ -30,14 +22,6 @@ func lists() []list {
 	return []list{
 		{Parsed, 1, []string{"source_id", "external_id"}},
 		{Routing, 2, []string{"source_id", "external_id"}},
-		{Truths, 3, []string{"token_id", "cutoff"}},
-		{Decisions, 4, []string{"feed", "token_id", "cutoff"}},
-		{Cards, 5, []string{"version"}},
-		{ToolResults, 6, []string{"n", "tool"}},
-		{Watches, 7, []string{"token_id", "origin", "role", "text", "created_at"}},
-		{Calls, 7, []string{"token_id", "opened_at"}},
-		{OpsCards, 8, []string{"source_id", "external_id"}},
-		{Telegram, 5, []string{"n"}},
 	}
 }
 
@@ -132,4 +116,12 @@ func (l list) label(row record.Record, seen map[string]int) string {
 		text += " #" + strconv.Itoa(n)
 	}
 	return text
+}
+
+func without(row record.Record, keys ...string) record.Record {
+	out := record.CloneRecord(row)
+	for _, key := range keys {
+		delete(out, key)
+	}
+	return out
 }

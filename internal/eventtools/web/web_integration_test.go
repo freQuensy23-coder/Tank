@@ -6,9 +6,11 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -172,6 +174,43 @@ func TestAFetchedPageIsStoredOncePerSession(t *testing.T) {
 	dispatch(t, d, "SES-1", "fetch_page", "c3", `{"url": "https://e.org/old"}`)
 	if n := len(stored(t, s)); n != 3 {
 		t.Fatalf("%d rows for another session and a changed page", n)
+	}
+	if item.Meta["requested_url"] != "https://e.org/old" || strings.Contains(got.Text, "/old") {
+		t.Fatalf("the address before the redirect: %v %s", item.Meta, got.Text)
+	}
+	direct := dispatch(t, d, "SES-1", "fetch_page", "c4", `{"url": "https://e.org/page"}`)
+	pages := stored(t, s)
+	unredirected := slices.ContainsFunc(pages, func(page rows.Item) bool {
+		_, known := page.Meta["requested_url"]
+		return !known && *page.SessionID == "SES-1"
+	})
+	if direct.Status != rows.ToolOK || len(pages) != 4 || !unredirected {
+		t.Fatalf("%s: %d rows, one of them without a redirect: %v", direct.Status, len(pages), unredirected)
+	}
+}
+
+func TestAnUnchangedPageSaysThatItWasReadAgain(t *testing.T) {
+	s := database(t, "SES-1")
+	page := evidence{
+		kind: fetchedPage, feed: "web:page", url: "https://e.org/", title: "Fetched page", text: "text",
+		original: []byte("text"), mediaType: "text/plain", observedAt: testkit.Now().Add(300 * time.Nanosecond),
+	}
+	read := func(after time.Duration) string {
+		t.Helper()
+		var shown record.Record
+		again := page
+		again.observedAt = page.observedAt.Add(after)
+		must(t, s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) (err error) {
+			shown, err = again.store(ctx, tx, "SES-1")
+			return err
+		}))
+		return fmt.Sprint(shown["observed_at"], " ", shown["checked_at"])
+	}
+	if got := read(0); got != "2026-12-24T00:00:00Z <nil>" {
+		t.Fatal(got)
+	}
+	if got := read(20 * time.Minute); got != "2026-12-24T00:00:00Z 2026-12-24T00:20:00Z" {
+		t.Fatal(got)
 	}
 }
 

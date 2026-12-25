@@ -3,7 +3,6 @@ package compare
 import (
 	"cmp"
 	"maps"
-	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -20,16 +19,11 @@ const (
 	Changed Kind = "CHANGED"
 	Order   Kind = "ORDER"
 
-	truthLevel  = 3
-	tolerance   = 1e-9
 	alignDigits = 8
 	alikeShare  = 0.5
 )
 
-var (
-	decimal  = regexp.MustCompile(`^-?\d+(\.\d+)?([eE][-+]?\d+)?$`)
-	fraction = regexp.MustCompile(`-?\d+\.\d+([eE][-+]?\d+)?`)
-)
+var fraction = regexp.MustCompile(`-?\d+\.\d+([eE][-+]?\d+)?`)
 
 type Difference struct {
 	Level int    `json:"level"`
@@ -47,12 +41,11 @@ type comparison struct {
 	name  string
 	row   string
 	names *names
-	fed   *names
 	found []Difference
 }
 
 func Diff(name string, old, fresh *Document) []Difference {
-	c := &comparison{name: name, names: newNames(), fed: newNames()}
+	c := &comparison{name: name, names: newNames()}
 	for _, l := range lists() {
 		c.level = l.level
 		c.list(l, old.Rows(l.name), fresh.Rows(l.name))
@@ -83,19 +76,10 @@ func (c *comparison) list(l list, old, fresh []record.Record) {
 	added, after := labelled(l, fresh)
 	for _, label := range labels {
 		c.row = label
-		path := l.name
-		if l.name == ToolResults {
-			path += "." + record.Str(before[label], "tool")
-		}
-		if row, ok := after[label]; ok && before[label]["feed"] == feedPython {
-			own := c.names
-			c.names = c.fed
-			c.object(path, before[label], row)
-			c.names = own
-		} else if ok {
-			c.object(path, before[label], row)
+		if row, ok := after[label]; ok {
+			c.object(l.name, before[label], row)
 		} else {
-			c.add(Missing, path, before[label], nil)
+			c.add(Missing, l.name, before[label], nil)
 		}
 	}
 	for _, label := range added {
@@ -126,7 +110,7 @@ func (c *comparison) object(path string, old, fresh record.Record) {
 func (c *comparison) value(path, key string, old, fresh any) {
 	switch before := old.(type) {
 	case record.Record:
-		if after, ok := fresh.(record.Record); ok && refusal(before) == refusal(after) && due(key, before) == due(key, after) {
+		if after, ok := fresh.(record.Record); ok {
 			c.object(path, before, after)
 			return
 		}
@@ -141,24 +125,6 @@ func (c *comparison) value(path, key string, old, fresh any) {
 	}
 }
 
-func refusal(answer record.Record) string {
-	_, explained := answer["error"].(string)
-	switch {
-	case answer["ok"] == false:
-		return "ok"
-	case explained && answer["accepted"] == false:
-		return "accepted"
-	}
-	return ""
-}
-
-func due(key string, milestone record.Record) string {
-	if key != "next_milestone" {
-		return ""
-	}
-	return record.PyStr(milestone["due_at"])
-}
-
 func (c *comparison) scalar(key string, old, fresh any) bool {
 	before, text := old.(string)
 	after, both := fresh.(string)
@@ -166,39 +132,13 @@ func (c *comparison) scalar(key string, old, fresh any) bool {
 		if identifierKey(key) && identifier.FindString(before) == before && identifier.FindString(after) == after {
 			return c.names.same(before, after)
 		}
-		return c.names.texts(before, after) || c.level == truthLevel && close(old, fresh)
+		return c.names.texts(before, after)
 	}
-	if record.Equal(old, fresh) && canonical(old) == canonical(fresh) {
-		return true
-	}
-	return c.level == truthLevel && close(old, fresh)
-}
-
-func close(old, fresh any) bool {
-	_, text := old.(string)
-	_, both := fresh.(string)
-	a, numeric := number(old)
-	b, comparable := number(fresh)
-	if text != both || !numeric || !comparable {
-		return false
-	}
-	return math.Abs(a-b) <= tolerance*max(math.Abs(a), math.Abs(b))
-}
-
-func number(value any) (float64, bool) {
-	text, ok := value.(string)
-	if !ok {
-		text = canonical(value)
-	}
-	if !decimal.MatchString(text) {
-		return 0, false
-	}
-	n, err := strconv.ParseFloat(text, 64)
-	return n, err == nil
+	return record.Equal(old, fresh) && canonical(old) == canonical(fresh)
 }
 
 func (c *comparison) array(path, key string, old, fresh []any) {
-	before, after := c.unnamed(old), c.unnamed(fresh)
+	before, after := unnamed(old), unnamed(fresh)
 	if len(old) == len(fresh) && !slices.Equal(before, after) &&
 		slices.Equal(slices.Sorted(slices.Values(before)), slices.Sorted(slices.Values(after))) {
 		c.add(Order, path, old, fresh)
@@ -309,13 +249,10 @@ func leaves(path string, value any, found map[string]string) {
 	}
 }
 
-func (c *comparison) unnamed(values []any) []string {
+func unnamed(values []any) []string {
 	texts := make([]string, len(values))
 	for i, value := range values {
 		texts[i] = blanked(canonical(value))
-		if c.level == truthLevel {
-			texts[i] = fraction.ReplaceAllStringFunc(texts[i], rounded)
-		}
 	}
 	return texts
 }

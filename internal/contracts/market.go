@@ -43,7 +43,6 @@ type Truth interface {
 	Refresh(ctx context.Context, eventID, tokenID string, cutoff time.Time) error
 	Conditions(ctx context.Context, eventID, tokenID string, m Moment, reqs []condexpr.Requirement) (record.Record, error)
 	Benchmark(ctx context.Context, instruments []string, start, end, knownBy time.Time) (record.Record, error)
-	Window(ctx context.Context, tokenID string, from, cutoff, knownBy time.Time) (record.Record, error)
 }
 
 type RateLimitedError struct {
@@ -59,45 +58,4 @@ type Capture interface {
 	Fetch(ctx context.Context, r captureapi.FetchRequest) (captureapi.FetchResponse, error)
 	Repair(ctx context.Context, tokenID string, start, end time.Time, budget time.Duration) (map[string]captureapi.Repaired, error)
 	Streams(ctx context.Context) (streams []captureapi.StreamState, answered bool)
-}
-
-type DecisionInput struct {
-	Event, Assessment, Beneficiary, MarketTruth, OpenCall record.Record
-	Conditions                                            []record.Record
-}
-
-type DecisionEngine interface {
-	Evaluate(in DecisionInput) (record.Record, error)
-	IsPositive(action string) bool
-}
-
-type Gate struct {
-	OK     bool
-	Reason string
-}
-
-type AlertGateInput struct {
-	Event, Assessment, Previous record.Record
-	Decisions                   []record.Record
-	Now                         time.Time
-	CompletingPartial           bool
-}
-
-type CardInput struct {
-	Event, Assessment                      record.Record
-	Beneficiaries, Decisions, MarketTruths []record.Record
-	Kind, What, Verdict                    string
-	Why                                    []string
-	Unconfirmed                            string
-}
-
-type Cards interface {
-	AlertGate(in AlertGateInput) (Gate, error)
-	PreliminaryGate(event, assessment, previous record.Record, previousFailed bool) (Gate, error)
-	PublicationImmediate(event, assessment, previous record.Record, decisions []record.Record) (bool, error)
-	Compose(in CardInput) (string, error)
-	RichMessage(text string, assessment record.Record) (record.Object, error)
-	LegacyHTML(text string) string
-	RichText(value any) string
-	ScoreSummary(assessment record.Record) string
 }

@@ -39,11 +39,8 @@ VALUES (@id, @statement, @token_ids::text[], @entities::jsonb, @lifecycle, @merg
 	freshness = @freshness, event_time = @event_time::timestamptz, public_at = @public_at::timestamptz,
 	public_precision = @public_precision, known_at = LEAST(known_at, @known_at::timestamptz),
 	last_news_at = GREATEST(last_news_at, @last_news_at::timestamptz), class = @class,
-	major_at = COALESCE(major_at, @major_at::timestamptz), assessment = @assessment::jsonb,
-	beneficiaries = @beneficiaries::jsonb
+	major_at = COALESCE(major_at, @major_at::timestamptz)
 WHERE event_id = @id AND (lifecycle <> 'MERGED' OR (@lifecycle = 'MERGED' AND merged_into = @merged_into))`
-
-	addEventReview = `UPDATE tank.events SET reviews = reviews || jsonb_build_array(@review::jsonb) WHERE event_id = @id`
 )
 
 func Lock(ctx context.Context, tx store.Tx, ids ...string) (map[string]rows.Event, error) {
@@ -178,25 +175,4 @@ func Save(ctx context.Context, tx store.Tx, e rows.Event) error {
 		return missing("evt.events", e.EventID)
 	}
 	return ErrMerged
-}
-
-func AddReview(ctx context.Context, tx store.Tx, eventID string, r rows.Review) error {
-	return appendReview(ctx, tx, addEventReview, pgx.NamedArgs{"id": eventID}, r, "evt.events", eventID)
-}
-
-func appendReview(ctx context.Context, tx store.Tx, sql string, args pgx.NamedArgs, r rows.Review, table, id string) error {
-	var docs documents
-	args["review"] = docs.add(r)
-	if docs.err != nil {
-		return docs.err
-	}
-	return changedOne(ctx, tx, sql, args, table, id)
-}
-
-func changedOne(ctx context.Context, tx store.Tx, sql string, args pgx.NamedArgs, table, id string) error {
-	changed, err := store.Affected(ctx, tx, sql, args)
-	if err == nil && changed == 0 {
-		err = missing(table, id)
-	}
-	return err
 }

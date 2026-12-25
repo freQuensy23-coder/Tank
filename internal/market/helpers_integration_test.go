@@ -57,18 +57,17 @@ VALUES (@id, 'x', 'OPEN', 'x', @verified, 'HIGH', @event::timestamptz, @public::
   CASE WHEN @class::text IN ('MAJOR', 'STRUCTURAL_SHOCK') THEN @known::timestamptz END)`, pgx.NamedArgs{
 			"id": e.ID, "verified": e.Verified, "event": e.EventTime, "public": e.PublicAt, "known": e.KnownAt, "class": e.Class,
 		})
-		execute(t, s, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-VALUES (@id, 1, 'FULL', 'LOW', '{}', '{}', '{}', '{}', false, 'x', @known::timestamptz)`, pgx.NamedArgs{"id": e.ID, "known": e.KnownAt})
 	}
 }
 
-func setCalls(t *testing.T, s *store.Store, calls []protection) {
+func holdRecordedCalls(t *testing.T, s *store.Store, calls []protection) {
 	t.Helper()
-	execute(t, s, `UPDATE tank.calls SET closed_at = opened_at, closed_by = 'EXIT' WHERE closed_at IS NULL`, nil)
+	execute(t, s, `UPDATE tank.watches SET status = 'CANCELLED' WHERE text = 'recorded call'`, nil)
 	for _, c := range calls {
 		if c.Status == "OPEN" {
-			execute(t, s, `INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at)
-VALUES (gen_random_uuid()::text, @event, @token, 1, @now::timestamptz)`, pgx.NamedArgs{"event": c.EventID, "token": c.TokenID, "now": testkit.Now()})
+			execute(t, s, `INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, expires_at, status, created_at)
+VALUES (gen_random_uuid()::text, @event, @token, 'METRIC', 'ANALYST', 'recorded call', '{}', @now::timestamptz + interval '1 year', 'ARMED', @now::timestamptz)`,
+				pgx.NamedArgs{"event": c.EventID, "token": c.TokenID, "now": testkit.Now()})
 		}
 	}
 }

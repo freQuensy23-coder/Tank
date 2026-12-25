@@ -139,29 +139,27 @@ const cardState = `SELECT concat_ws(' ', status, wanted_rev, sent_rev, attempts,
 
 func TestParity_snapshot(t *testing.T) {
 	w, facts := newWorld(t), storedFacts(t)
-	golden.Run(t, vectors("cards"), map[string]func(golden.Case) (any, error){
-		"ops_card": func(c golden.Case) (any, error) {
-			args, err := golden.Args(c)
-			if err != nil {
-				return nil, err
-			}
-			w.load(args[1].(record.Record))
-			loaded, err := Load(w.ctx, w.store, policy{}, "I")
-			if err != nil {
-				return nil, err
-			}
-			got, _ := json.Marshal(loaded)
-			want, _ := json.Marshal(facts[c.Name])
-			if string(got) != string(want) {
-				t.Errorf("%s: facts.json holds\n%s\nthe database gives\n%s", c.Name, want, got)
-			}
-			view := w.cards.view(loaded).(record.Record)
-			if html := w.html(); html != view["html"] {
-				t.Errorf("%s: Render gives\n%s", c.Name, html)
-			}
-			return view, nil
-		},
-	}, golden.CompareOptions{})
+	parity(t, func(c golden.Case) (any, error) {
+		args, err := golden.Args(c)
+		if err != nil {
+			return nil, err
+		}
+		w.load(args[1].(record.Record))
+		loaded, err := Load(w.ctx, w.store, policy{}, "I")
+		if err != nil {
+			return nil, err
+		}
+		got, _ := json.Marshal(loaded)
+		want, _ := json.Marshal(facts[c.Name])
+		if string(got) != string(want) {
+			t.Errorf("%s: facts.json holds\n%s\nthe database gives\n%s", c.Name, want, got)
+		}
+		view := w.cards.view(loaded).(record.Record)
+		if html := w.html(); html != view["html"] {
+			t.Errorf("%s: Render gives\n%s", c.Name, html)
+		}
+		return view, nil
+	})
 }
 
 func TestBurstOfChangesKeepsOneRowAndItsFirstTime(t *testing.T) {
@@ -282,16 +280,16 @@ func TestMergedEventIsFollowedToItsSurvivor(t *testing.T) {
 	}
 }
 
-func TestFailedMarketAnalysisStaysAStepToWaitFor(t *testing.T) {
+func TestTheResultOfAReportExplainsAMissingCard(t *testing.T) {
 	w := newWorld(t)
-	w.scene("needs_market")
-	before := w.html()
+	w.scene("needs_publication")
 	w.add("agent_messages", record.Record{
-		"session_id": "S", "seq": 70, "kind": "TOOL_RESULT", "tool": "get_market_truth", "tool_status": "ERROR",
-		"call_id": "c70", "content": record.Record{"text": "TimeoutError"}, "created_at": "2026-12-20T10:30:00Z",
+		"session_id": "S", "seq": 70, "kind": "TOOL_RESULT", "tool": "report_event", "tool_status": "OK", "call_id": "c70",
+		"content":    record.Record{"text": `{"class":"MAJOR","published":false,"reason":"STALE"}`},
+		"created_at": "2026-12-20T11:30:00Z",
 	})
-	if after := w.html(); after != before || w.code() != codeAnalyzing {
-		t.Errorf("got\n%s\nwant\n%s", after, before)
+	if html := w.html(); w.code() != codeBlocked || !strings.Contains(html, reasons["STALE"]) {
+		t.Errorf("got\n%s", html)
 	}
 }
 

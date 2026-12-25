@@ -8,7 +8,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
@@ -19,10 +18,6 @@ type MarketPort interface {
 
 type TruthPort interface {
 	Compute(ctx context.Context, eventID, tokenID string, cutoff time.Time) (*rows.Analysis, error)
-}
-
-type EnginePort interface {
-	Evaluate(in contracts.DecisionInput) (record.Record, error)
 }
 
 type OpsCardsPort interface {
@@ -45,7 +40,6 @@ type Deps struct {
 	IDs        clock.IDGen
 	Market     MarketPort
 	Truth      TruthPort
-	Engine     EnginePort
 	OpsCards   OpsCardsPort
 	Folders    FoldersPort
 	Projection ProjectionPort
@@ -57,7 +51,7 @@ var _ contracts.ToolSet = (*Set)(nil)
 
 func New(d Deps) (*Set, error) {
 	if d.Store == nil || d.Gen == nil || d.Clock == nil || d.IDs == nil || d.Market == nil || d.Truth == nil ||
-		d.Engine == nil || d.OpsCards == nil || d.Folders == nil || d.Projection == nil {
+		d.OpsCards == nil || d.Folders == nil || d.Projection == nil {
 		return nil, errors.New("compute: every dependency is required")
 	}
 	return &Set{d}, nil
@@ -66,6 +60,5 @@ func New(d Deps) (*Set, error) {
 func (s *Set) Tools() []contracts.Tool {
 	return []contracts.Tool{
 		{Name: marketTruthTool, Lock: contracts.LockEvent, Prepare: s.prepareTruth, Handle: s.showTruth},
-		{Name: decisionTool, Lock: contracts.LockEvent, Prepare: s.prepareDecision, Handle: s.decide},
 	}
 }

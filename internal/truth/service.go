@@ -1,7 +1,6 @@
 package truth
 
 import (
-	"cmp"
 	"context"
 	"errors"
 	"log/slog"
@@ -33,7 +32,6 @@ const (
 	repairLookback = 24 * time.Hour
 	contextRule    = "normal_range"
 	notRequested   = "NOT_REQUESTED"
-	loser          = "LOSER"
 
 	databaseTime = `SELECT clock_timestamp()`
 )
@@ -199,37 +197,13 @@ func (s subject) describe(snapshot record.Record, tokenID string) error {
 		}
 		public.Into(snapshot, "event_public_at")
 	}
-	s.direct(snapshot, tokenID)
 	return nil
 }
 
-func (s subject) direct(snapshot record.Record, tokenID string) {
-	if s.event.Beneficiaries == nil {
-		return
+func undirected(relative record.Record) {
+	if _, measured := relative["repricing_sign"]; measured && relative["expected_direction"] == nil {
+		relative["repricing_sign"], relative["repricing_band"] = nil, nil
 	}
-	var chosen record.Record
-	for _, edge := range s.event.Beneficiaries.Edges {
-		if record.Str(edge, "token_id") == tokenID && (chosen == nil || newerEdge(edge, chosen) > 0) {
-			chosen = edge
-		}
-	}
-	if chosen == nil {
-		return
-	}
-	snapshot["expected_direction"] = "BULLISH"
-	if chosen["role"] == loser {
-		snapshot["expected_direction"] = loser
-	}
-}
-
-func newerEdge(a, b record.Record) int {
-	if current := eventdom.IsCurrent(a); current != eventdom.IsCurrent(b) {
-		if current {
-			return 1
-		}
-		return -1
-	}
-	return cmp.Compare(record.Str(a, "edge_id"), record.Str(b, "edge_id"))
 }
 
 func (s *Service) measure(ctx context.Context, snapshot record.Record) (record.Record, error) {
@@ -245,7 +219,9 @@ func (s *Service) measure(ctx context.Context, snapshot record.Record) (record.R
 			return nil, err
 		}
 	}
-	return document(in)
+	measured, err := document(in)
+	undirected(record.Map(measured, "relative"))
+	return measured, err
 }
 
 func (s *Service) input(raw record.Record) (in flow.Input, query statements.Request, usable bool, err error) {
@@ -277,9 +253,6 @@ func (s *Service) Conditions(
 	if anchor != nil {
 		snapshot["anchor"] = about.origin
 	}
-	if condition.NeedsDirection(reqs) {
-		about.direct(snapshot, tokenID)
-	}
 	in, query, usable, err := s.input(snapshot)
 	if err != nil {
 		return nil, err
@@ -289,16 +262,9 @@ func (s *Service) Conditions(
 			return nil, err
 		}
 	}
-	return condition.Values(in, reqs)
-}
-
-func (s *Service) Window(ctx context.Context, tokenID string, from, cutoff, knownBy time.Time) (record.Record, error) {
-	anchor := contracts.Anchor{At: from, Kind: model.KnownAt, Exact: true}
-	snapshot, err := s.market.Snapshot(ctx, "", tokenID, contracts.Moment{Cutoff: cutoff, Assembled: knownBy}, &anchor)
-	if err != nil {
-		return nil, err
-	}
-	return s.measure(ctx, snapshot)
+	values, err := condition.Values(in, reqs)
+	undirected(record.Map(values, "relative"))
+	return values, err
 }
 
 func (s *Service) Benchmark(ctx context.Context, instruments []string, start, end, knownBy time.Time) (record.Record, error) {

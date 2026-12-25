@@ -66,6 +66,9 @@ func (s *Service) lastFailure(ctx context.Context, tx store.Tx, session rows.Ses
 	if err != nil {
 		return err
 	}
+	if kept, err := s.keepResearch(ctx, tx, session, active, class); kept || err != nil {
+		return err
+	}
 	now := s.Clock.Now()
 	endTurn(&session)
 	session.Status, session.StatusReason, session.ClosedAt = rows.SessionFailed, &class, &now
@@ -105,7 +108,7 @@ func (s *Service) lastFailure(ctx context.Context, tx store.Tx, session rows.Ses
 		}
 	}
 	switch active.Kind {
-	case contracts.ConditionFired, contracts.Milestone, contracts.CallExpired:
+	case contracts.ConditionFired, contracts.Milestone, contracts.CallExpired, contracts.Research, contracts.ScheduleWake:
 		if err := s.Notices.InputFailed(ctx, tx, session.SessionID, active.Kind, class); err != nil {
 			return err
 		}

@@ -120,8 +120,18 @@ func (s *Sessions) Post(ctx context.Context, tx store.Tx, in contracts.Input) (c
 			return contracts.Posted{}, err
 		}
 	}
-	if _, err := agentdb.LockSessions(ctx, tx, open.SessionID); err != nil {
+	locked, err := agentdb.LockSessions(ctx, tx, open.SessionID)
+	if err != nil {
 		return contracts.Posted{}, err
+	}
+	if in.IfIdle {
+		waiting, err := agentdb.Waiting(ctx, tx, open.SessionID)
+		if err != nil {
+			return contracts.Posted{}, err
+		}
+		if session := locked[open.SessionID]; session.TurnStartedAt != nil || session.TurnAttempts > 0 || len(waiting) > 0 {
+			return contracts.Posted{SessionID: open.SessionID, Skipped: true}, nil
+		}
 	}
 	content, err := json.Marshal(rows.InputContent{Payload: in.Payload})
 	if err != nil {

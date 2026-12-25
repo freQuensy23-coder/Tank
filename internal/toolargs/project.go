@@ -7,9 +7,8 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
-const contextReminder = "Could you please read the markdown file for the token in this folder after work? " +
-	"/workspace/token-context/ — each affected token has a read-only <token_id>.md file. " +
-	"Read it after determining which tokens are affected, before final assessment."
+const contextReminder = "/workspace/token-context/ holds a read-only <token_id>.md file for each token. " +
+	"In the research of an event read the files of the affected tokens first; the fast step of a new source needs none."
 
 type projector struct {
 	registry registry
@@ -48,19 +47,7 @@ func (c *Contract) Result(tool string, value any) (string, error) {
 }
 
 func shown(tool string, fields record.Record) record.Record {
-	switch tool {
-	case "publish_card":
-		kept := record.Record{}
-		for _, key := range []string{
-			"published", "reason", "delivery_status", "delivery_not_before", "error", "actual", "max", "excess",
-			"sections", "preview",
-		} {
-			if value, ok := fields[key]; ok {
-				kept[key] = value
-			}
-		}
-		return kept
-	case "record_event", "add_observation", "set_assessment", "set_beneficiaries", "get_registry", "get_token_facts":
+	if tool == "get_registry" || tool == "get_token_facts" {
 		if slices.ContainsFunc([]string{"token_ids", "tokens_mentioned", "registry", "token_id"}, func(key string) bool {
 			_, named := fields[key]
 			return named
@@ -329,6 +316,10 @@ func describeCondition(row record.Record, r registry) record.Record {
 	if name, ok := row["milestone"]; ok {
 		description = present(row, "due_at", "created_at")
 		description["text"] = name
+	}
+	if question, ok := row["question"]; ok {
+		description = present(row, "every_minutes", "next_wake_at", "created_at")
+		description["text"] = question
 	}
 	if record.Truthy(row["token_id"]) {
 		description["token"] = r.token(record.PyStr(row["token_id"]))

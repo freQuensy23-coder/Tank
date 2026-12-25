@@ -10,6 +10,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
+	"github.com/freQuensy23-coder/Tank/internal/store"
 )
 
 const (
@@ -22,7 +23,10 @@ const (
 )
 
 func (s *Service) Tools() []contracts.Tool {
-	return []contracts.Tool{{Name: "send_telegram_file", Lock: contracts.NoLock, Prepare: s.sendFile}}
+	return []contracts.Tool{
+		{Name: "send_telegram_file", Lock: contracts.NoLock, Prepare: s.sendFile},
+		{Name: "post_finding", Lock: contracts.LockEvent, Handle: s.postFinding},
+	}
 }
 
 func (s *Service) sendFile(ctx context.Context, call contracts.ToolCall, args record.Record) (any, error) {
@@ -53,6 +57,32 @@ func (s *Service) sendFile(ctx context.Context, call contracts.ToolCall, args re
 		return nil, err
 	}
 	return fileAnswer(sent)
+}
+
+func (s *Service) postFinding(
+	ctx context.Context, tx store.Tx, call contracts.ToolCall, args record.Record, _ any,
+) (any, error) {
+	if s.replay {
+		return nil, fault.Value("post_finding is not available in a replay")
+	}
+	parts, err := s.Answers.Finding(ctx, tx, call, record.Str(args, "text"))
+	if err != nil {
+		return nil, err
+	}
+	return record.Record{"posted": true, "parts": int64(parts), "delivery_status": fileQueued}, nil
+}
+
+func (s *Service) PublishReport(
+	ctx context.Context, tx store.Tx, call contracts.ToolCall, report record.Record,
+) (int, error) {
+	switch {
+	case s.replay:
+		return 0, fault.Value("publish_research is not available in a replay")
+	case call.Trigger != contracts.Research:
+		return 0, fault.Value("publish_research is available only in the RESEARCH turn after the first card; " +
+			"send what you found in another turn with post_finding")
+	}
+	return s.Answers.Report(ctx, tx, call, report)
 }
 
 func outputName(args record.Record) (string, error) {

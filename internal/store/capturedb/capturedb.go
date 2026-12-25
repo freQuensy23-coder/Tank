@@ -72,8 +72,7 @@ func RefreshExpiry(ctx context.Context, tx store.Tx, now time.Time) (changed int
 	return tx.Exec(ctx, `UPDATE tank.capture_targets t SET expires_at = n.expires_at
 FROM (
   SELECT o.event_id, o.token_id,
-    CASE WHEN EXISTS (SELECT 1 FROM tank.calls c WHERE c.event_id = o.event_id AND c.token_id = o.token_id AND c.closed_at IS NULL)
-      OR EXISTS (SELECT 1 FROM tank.watches w WHERE w.event_id = o.event_id AND w.token_id = o.token_id AND w.status = 'ARMED' AND w.expires_at > @now::timestamptz)
+    CASE WHEN EXISTS (SELECT 1 FROM tank.watches w WHERE w.event_id = o.event_id AND w.token_id = o.token_id AND w.status = 'ARMED' AND w.expires_at > @now::timestamptz)
     THEN NULL
     ELSE greatest(@now::timestamptz, coalesce(CASE WHEN e.stage_verified THEN e.event_time END, e.public_at, e.known_at) + interval '72 hours')
     END AS expires_at

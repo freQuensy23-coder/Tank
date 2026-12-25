@@ -38,7 +38,7 @@ func canonical(t *testing.T, d *result.Document) string {
 
 func document(rows map[string]string) string {
 	var parts []string
-	for _, name := range []string{"items", "events", "analyses", "cards", "watches", "calls", "tool_results"} {
+	for _, name := range []string{"items", "events", "analyses", "cards", "watches", "tool_results"} {
 		parts = append(parts, `"`+name+`":[`+rows[name]+`]`)
 	}
 	return "{" + strings.Join(parts, ",") + "}"
@@ -52,20 +52,20 @@ func sample(first, second string) string {
 			{"event_id":"` + second + `","known_at":"2026-01-01T00:00:00Z","statement":"earlier","facts":[]}`,
 		"cards": `{"event":"` + first + `","version":10,"text":"b"},{"event":"` + first + `","version":9,"text":"a"},{"event":"` + second + `","version":1,"text":"c"}`,
 		"tool_results": `{"n":2,"tool":"x","status":"REFUSED","result":"Unknown fact ` + fact + ` of ` + first + `"},
-			{"n":1,"tool":"record_event","status":"OK","result":{"event_id":"` + first + `","claim_ids":["` + fact + `"],"item_ids":["` + webA + `"],"events":{"` + second + `":2,"` + first + `":1}}}`,
+			{"n":1,"tool":"report_event","status":"OK","result":{"event_id":"` + first + `","claim_ids":["` + fact + `"],"item_ids":["` + webA + `"],"events":{"` + second + `":2,"` + first + `":1}}}`,
 	})
 }
 
 func TestIdentifiersAreRenamedByFirstAppearanceInTheOrderOfContent(t *testing.T) {
 	got := canonical(t, result.Canonical(parse(t, sample(eventA, eventB))))
-	want := `{"analyses":[],"calls":[],"cards":[{"event":"@event:2","text":"c","version":1},` +
+	want := `{"analyses":[],"cards":[{"event":"@event:2","text":"c","version":1},` +
 		`{"event":"@event:1","text":"a","version":9},{"event":"@event:1","text":"b","version":10}],` +
 		`"events":[{"event_id":"@event:2","facts":[],"known_at":"2026-01-01T00:00:00Z","statement":"earlier"},` +
 		`{"event_id":"@event:1","facts":[{"fact_id":"@fact:1","supersedes":[]}],"known_at":"2026-01-02T00:00:00Z","statement":"later"}],` +
 		`"items":[{"duplicate_of":null,"event":"@event:1","external_id":"a","ref":"@item:1","source_id":"S01"},` +
 		`{"duplicate_of":"@item:1","event":null,"external_id":"b","ref":"@item:2","source_id":"S02"}],` +
 		`"tool_results":[{"n":1,"result":{"claim_ids":["@fact:1"],"event_id":"@event:1","events":{"@event:1":1,"@event:2":2},` +
-		`"item_ids":["@item:3"]},"status":"OK","tool":"record_event"},` +
+		`"item_ids":["@item:3"]},"status":"OK","tool":"report_event"},` +
 		`{"n":2,"result":"Unknown fact @fact:1 of @event:1","status":"REFUSED","tool":"x"}],"watches":[]}`
 	if got != want {
 		t.Fatalf("got  %s\nwant %s", got, want)
@@ -102,12 +102,12 @@ func TestCanonicalLeavesItsArgumentAlone(t *testing.T) {
 
 func TestSemanticIgnoresProseAndSessions(t *testing.T) {
 	one := document(map[string]string{
-		"cards":        `{"event":"` + eventA + `","version":1,"kind":"FULL","text":"one","telegram":{"a":1}}`,
-		"tool_results": `{"n":1,"tool":"publish_card","status":"OK","result":{"session_id":"SES-1","card_text":"one","removed_prose":["x"],"state":"QUEUED"}}`,
+		"cards":        `{"event":"` + eventA + `","version":1,"kind":"FIRST","text":"one","telegram":{"a":1}}`,
+		"tool_results": `{"n":1,"tool":"report_event","status":"OK","result":{"session_id":"SES-1","card_text":"one","removed_prose":["x"],"state":"QUEUED"}}`,
 	})
 	two := document(map[string]string{
-		"cards":        `{"event":"` + eventB + `","version":1,"kind":"FULL","text":"two","telegram":{"a":2}}`,
-		"tool_results": `{"n":1,"tool":"publish_card","status":"OK","result":{"session_id":"SES-2","card_text":"two","state":"QUEUED"}}`,
+		"cards":        `{"event":"` + eventB + `","version":1,"kind":"FIRST","text":"two","telegram":{"a":2}}`,
+		"tool_results": `{"n":1,"tool":"report_event","status":"OK","result":{"session_id":"SES-2","card_text":"two","state":"QUEUED"}}`,
 	})
 	if a, b := canonical(t, result.Semantic(parse(t, one))), canonical(t, result.Semantic(parse(t, two))); a != b {
 		t.Fatalf("%s\n%s", a, b)

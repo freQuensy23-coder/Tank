@@ -2,7 +2,7 @@
 
 The main branch contains the specifications and the production code together. CI builds images from `main`; the Deploy workflow deploys each merged commit after its CI passes.
 
-Tank collects public information and market data, keeps one agent session per event, calculates market assessments and long-position guidance, and delivers evidence-backed decision cards to Telegram. It has no exchange trading credentials and no way to place an order.
+Tank collects public information and market data, keeps one agent session per event, sends one short card to Telegram for what matters, then researches the event in depth and replies to the card with a sourced report. It has no exchange trading credentials and no way to place an order.
 
 It is one Go program, `tank serve`, with the exchange client `tank-capture` beside it, PostgreSQL 16 and ClickHouse. The agent runs inside Tank on the Eino ADK and uses `gpt-6.1-sol` through the operator's ChatGPT subscription. Each session has a Docker container of its own for scripts, files and a browser. There are no local token or spending caps.
 
@@ -41,13 +41,13 @@ Develop in a local checkout; servers are not development environments, and produ
 | `internal/sources`, `internal/sourceparse`, `internal/xsensor` | Reading the sources and the X accounts |
 | `internal/pipeline`, `internal/decision1` | Filter and router |
 | `internal/agent` | Sessions, the model loop, prompts, session containers |
-| `internal/eventtools` | The 20 tools of the agent |
-| `internal/truth`, `internal/decision`, `internal/market`, `internal/supply` | Market Truth, grades and actions, market history around an event, supply data |
-| `internal/card`, `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Cards, Telegram in both directions, Tank Ops |
+| `internal/eventtools` | The 18 tools of the agent |
+| `internal/truth`, `internal/market`, `internal/supply` | Market Truth, market history around an event, supply data |
+| `internal/outbox`, `internal/inbox`, `internal/telegram`, `internal/opscard`, `internal/opsnotice` | Cards, Telegram in both directions, Tank Ops |
 | `internal/timer`, `internal/watch`, `internal/workloop` | The minute timer, conditions, and the helper of all work loops |
 | `internal/store`, `internal/marketdb`, `internal/rows` | PostgreSQL and ClickHouse: schema files, statements, row types |
 | `internal/codexgw`, `internal/websearch`, `internal/webpage` | Model gateway, web search, page reader |
-| `internal/review`, `internal/reaction`, `internal/replay`, `internal/calibration`, `internal/cutover` | Operator commands |
+| `internal/review`, `internal/replay`, `internal/calibration`, `internal/cutover` | Operator commands |
 | `capture` | `tank-capture`, the only client of the exchanges ([README](capture/README.md)) |
 | `config` | Sources, registry, thresholds, and the skills of the agent |
 | `apify/x-reader` | The Apify actor that reads X |
@@ -57,7 +57,7 @@ Develop in a local checkout; servers are not development environments, and produ
 
 ## Operator commands
 
-`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `reaction`, `review list`, `review show`, `review label`, `review metrics`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse`, `healthcheck`, `cutover` and `sessions import`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
+`tank serve` is the service. The others run beside it, in the same container: `doctor`, `sources check`, `sources recapture`, `sources read-report`, `coverage`, `reanalyse`, `review list`, `review show`, `token-context status`, `token-context import`, `replay`, `calibrate`, and for the deployment `db script`, `db clickhouse`, `healthcheck`, `cutover` and `sessions import`. Each explains its arguments with `--help`. They print JSON; the exit code is 0, 1 for a failure, 2 for wrong arguments. [Operations](docs/OPERATIONS.md) describes the ones that change something.
 
 ## Token sheets
 

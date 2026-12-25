@@ -53,16 +53,34 @@ type MilestonePayload struct {
 	Instruction          string          `json:"instruction"`
 }
 
-type CallPayload struct {
-	Kind    string        `json:"kind"`
-	EventID string        `json:"event_id"`
-	Call    record.Record `json:"call"`
-}
-
 type QuestionPayload struct {
 	Kind       string `json:"kind"`
 	SessionID  string `json:"session_id"`
 	QuestionID int64  `json:"question_id"`
+}
+
+type ResearchPayload struct {
+	Kind       string `json:"kind"`
+	EventID    string `json:"event_id"`
+	CardKind   string `json:"card_kind"`
+	CardSentAt string `json:"card_sent_at"`
+	Resumed    bool   `json:"resumed,omitempty"`
+
+	Final         bool    `json:"final,omitempty"`
+	TurnMinutes   float64 `json:"turn_minutes,omitempty"`
+	SpentMinutes  float64 `json:"spent_minutes,omitempty"`
+	Interruptions int     `json:"interruptions,omitempty"`
+	Undisturbed   bool    `json:"undisturbed,omitempty"`
+}
+
+type WakePayload struct {
+	Kind         string `json:"kind"`
+	EventID      string `json:"event_id"`
+	WatchID      string `json:"watch_id"`
+	Question     string `json:"question"`
+	EveryMinutes int32  `json:"every_minutes"`
+	TickAt       string `json:"tick_at"`
+	EndsAt       string `json:"ends_at"`
 }
 
 type ReminderPayload struct {
@@ -124,6 +142,7 @@ type AnswerContent struct {
 	Question int64           `json:"question"`
 	Part     int             `json:"part"`
 	Parts    int             `json:"parts"`
+	Class    EventClass      `json:"class,omitempty"`
 }
 
 type FileContent struct {
@@ -169,6 +188,12 @@ func TelegramKeyItem(itemID string) string { return "item:" + itemID }
 func TelegramKeyAnswer(questionID int64, part int) string {
 	return "answer:" + strconv.FormatInt(questionID, 10) + ":" + strconv.Itoa(part)
 }
+func TelegramKeyFinding(sessionID, callID string, part int) string {
+	return "finding:" + sessionID + ":" + callID + ":" + strconv.Itoa(part)
+}
+func TelegramKeyReport(eventID string, part int) string {
+	return "report:" + eventID + ":" + strconv.Itoa(part)
+}
 func TelegramKeyFile(sessionID, callID string) string { return "file:" + sessionID + ":" + callID }
 func TelegramKeySheet(sheetID int64) string           { return "sheet:" + strconv.FormatInt(sheetID, 10) }
 func TelegramKeyIncoming(chatID, messageID int64) string {
@@ -184,3 +209,10 @@ func TelegramKeyTurnFailed(messageID int64) string {
 func TelegramKeyDeliveryFailed(messageRow int64) string {
 	return "delivery-failed:" + strconv.FormatInt(messageRow, 10)
 }
+
+const (
+	QuestionPriority   int16 = 0
+	BackgroundPriority int16 = 3
+	WakePriority             = BackgroundPriority
+	ResearchPriority         = BackgroundPriority + 1
+)

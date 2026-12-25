@@ -7,7 +7,6 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
@@ -35,17 +34,6 @@ func readDeliveries(ctx context.Context, q store.Querier, keys []string) (map[st
 		deliveries[one.DedupKey] = one
 	}
 	return deliveries, nil
-}
-
-func (d delivery) attempted() bool {
-	return d.Attempts > 0 || d.Status == string(rows.TelegramSent) || d.Status == string(rows.TelegramFailed)
-}
-
-func (d delivery) reached() *time.Time {
-	if d.Status != string(rows.TelegramSent) {
-		return nil
-	}
-	return d.SentAt
 }
 
 func (d delivery) document() record.Object {

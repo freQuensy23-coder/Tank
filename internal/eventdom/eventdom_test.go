@@ -2,7 +2,6 @@ package eventdom_test
 
 import (
 	"reflect"
-	"slices"
 	"testing"
 	"time"
 
@@ -75,44 +74,8 @@ func TestRetainKeepsReferencedEntriesAsNotCurrent(t *testing.T) {
 		t.Error("the given entries changed")
 	}
 	third := eventdom.Retain(got, rows.Beneficiaries{}, eventdom.References{CardTokens: refs.CardTokens})
-	if len(third.Edges) != 1 || eventdom.IsCurrent(third.Edges[0]) {
+	if len(third.Edges) != 1 || third.Edges[0]["current"] != false {
 		t.Errorf("an entry that is not current must stay while a card names it: %v", third.Edges)
-	}
-}
-
-func TestLeastRepricedLeavesOutEntriesThatAreNotCurrent(t *testing.T) {
-	truth := record.Record{
-		"liquidity": record.Record{"liquidity_state": "NORMAL"},
-		"relative": record.Record{
-			"repricing_band": "NEGATIVE", "windows": record.Record{"EVENT": record.Record{"pctile": 1.0}},
-		},
-	}
-	edge := record.Record{"token_id": "a", "edge_id": "EDG-1", "credible": true, "exposure_score": 1.0, "current": false}
-	got := eventdom.LeastRepriced(
-		rows.Beneficiaries{Edges: []record.Record{edge}}, map[string]rows.Analysis{"a": {Truth: truth}},
-	)
-	if got.EdgeID != nil {
-		t.Errorf("chose %s", *got.EdgeID)
-	}
-}
-
-func TestReconcileComparesNumbersByValueAndAddsOneOfEqualConditions(t *testing.T) {
-	expr := func(value any) record.Record { return record.Record{"metric": "m", "value": value} }
-	watch := rows.Watch{
-		WatchID: "CND-1", TokenID: ptr("a"), Kind: rows.WatchMetric, Origin: eventdom.OriginDecision,
-		Role: ptr("UPGRADE"), Expr: expr(80.0), Status: rows.WatchArmed, ExpiresAt: now().Add(time.Hour),
-	}
-	other := watch
-	other.WatchID, other.Kind = "CND-2", rows.WatchReview
-	asked := func(token string, value any) eventdom.Condition {
-		return eventdom.Condition{TokenID: token, Role: "UPGRADE", Expr: expr(value), ExpiresAt: now()}
-	}
-	plan := eventdom.Reconcile(
-		[]eventdom.Condition{asked("a", 80), asked("b", 80), asked("b", 80.0)}, []rows.Watch{watch, other}, now(),
-	)
-	same(t, plan.Keep, []string{"CND-1"})
-	if len(plan.Cancel) != 0 || len(plan.Add) != 1 || *plan.Add[0].TokenID != "b" || !plan.Add[0].CreatedAt.Equal(now()) {
-		t.Errorf("unexpected plan %+v", plan)
 	}
 }
 
@@ -194,21 +157,6 @@ func TestApplyReadingRaisesNewsTimeOnlyWhenItReopens(t *testing.T) {
 	}
 }
 
-func TestLinkContradictionsLeavesOutThoseOfStageMarkers(t *testing.T) {
-	reading := rows.Reading{Link: rows.LinkDenial, Facts: []rows.Fact{{State: ptr("CANCELLED"), Verified: true}}}
-	if _, err := eventdom.ApplyReading(rows.Event{Stage: "LIVE"}, &reading); err != nil {
-		t.Fatal(err)
-	}
-	shown := eventdom.LinkContradictions(reading)
-	if len(reading.Contradictions) != 2 || len(shown) != 1 || shown[0].Text != "Official denial" {
-		t.Fatalf("unexpected contradictions %v", reading.Contradictions)
-	}
-	view := eventdom.ContradictionViews(reading, shown)[0].(record.Record)
-	same(t, view["contradiction_id"], any(".c2"))
-	reading.Link = rows.LinkStateUpdate
-	same(t, len(eventdom.LinkContradictions(reading)), 0)
-}
-
 func milestone(id string, status rows.WatchStatus, created int) rows.Watch {
 	return rows.Watch{
 		WatchID: id, Kind: rows.WatchMilestone, Status: status, Text: "Vote ends", SourceID: ptr("S01"),
@@ -276,19 +224,15 @@ func TestEventViewShowsWhatTheReaderHasNotBeenTold(t *testing.T) {
 	snapshot := timeline()
 	snapshot.Event.Class = ptr(rows.ClassShock)
 	snapshot.Event.MergedInto, snapshot.Event.NegativeMarker = ptr("EVT-0"), ptr("PAUSED")
-	view := eventdom.EventView(snapshot, eventdom.Derived{
-		UntoldCalls:      []rows.Call{{CallID: "CAL-2"}, {CallID: "CAL-1"}},
-		UntoldMilestones: []rows.Watch{{}},
-	})
+	view := eventdom.EventView(snapshot, eventdom.Derived{UntoldMilestones: []rows.Watch{{}}})
 	for key, want := range map[string]any{
-		"call_expired": true, "call_expired_ids": []string{"CAL-1", "CAL-2"}, "milestone_resolved": true,
-		"first_card_deadline": "2026-12-24T00:03:00Z", "merged_into": "EVT-0", "negative_marker": "PAUSED",
+		"milestone_resolved": true, "class": "SHOCK", "merged_into": "EVT-0", "negative_marker": "PAUSED",
 		"certainty_evidence_claims": []string{"OBS-1.1"}, "public_at_basis": "basis",
 	} {
 		same(t, view[key], want)
 	}
 	quiet := eventdom.EventView(timeline(), eventdom.Derived{})
-	for _, key := range []string{"call_expired", "call_expired_ids", "milestone_resolved", "first_card_deadline"} {
+	for _, key := range []string{"milestone_resolved", "class"} {
 		if _, shown := quiet[key]; shown {
 			t.Errorf("%s is shown without a reason", key)
 		}
@@ -370,12 +314,4 @@ func TestWatchView(t *testing.T) {
 	same(t, review["role"], any("AGENT"))
 	same(t, review["expr"], any(record.Record{"review_at": "2026-12-24T00:00:00Z", "review_question": "ok?"}))
 	same(t, eventdom.WatchView(milestone("CND-3", rows.WatchArmed, 0))["milestone"], any("Vote ends"))
-}
-
-func TestProvenance(t *testing.T) {
-	got := eventdom.Provenance("b", rows.Session{SessionID: "SES-1", Model: "m", PromptVersion: "p"})
-	same(t, got, record.Record{"build": "b", "session_id": "SES-1", "model": "m", "prompt_version": "p"})
-	if !slices.Contains(eventdom.Stages(), "LIVE") {
-		t.Error("the ladder is incomplete")
-	}
 }

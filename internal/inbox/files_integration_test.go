@@ -14,7 +14,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -143,7 +142,7 @@ func TestFilesOver20MiBAreRefused(t *testing.T) {
 func (w *world) startSender() {
 	w.t.Helper()
 	sender, err := outbox.NewSender(outbox.SenderDeps{
-		Store: w.env.Store, Gen: w.inbox.Gen, Clock: w.clock, IDs: clock.SystemIDs{Clock: clock.System{}},
+		Store: w.env.Store, Gen: w.inbox.Gen, Clock: w.clock,
 		Log: slog.New(slog.DiscardHandler), Outbox: w.outbox, Client: w.client, OpsCards: opsCards{}, Notices: notices{},
 		TokenSheets: w.sheets,
 	})

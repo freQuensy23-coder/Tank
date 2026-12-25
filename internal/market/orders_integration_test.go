@@ -57,7 +57,7 @@ func escalated(t *testing.T, raw []byte) (any, error) {
 	})
 	defer h.store.Close()
 	addEvents(t, h.store, args.Events...)
-	setCalls(t, h.store, args.Calls)
+	holdRecordedCalls(t, h.store, args.Calls)
 	addWatches(t, h.store, args.Watches)
 	ctx, now := testkit.Context(t), testkit.Now()
 	for _, o := range args.Orders {
@@ -66,7 +66,7 @@ func escalated(t *testing.T, raw []byte) (any, error) {
 		}
 	}
 	kept := h.active(t)
-	setCalls(t, h.store, args.LaterCalls)
+	holdRecordedCalls(t, h.store, args.LaterCalls)
 	h.minute(t)
 	return record.Record{"kept": kept, "refreshed": h.active(t)}, nil
 }
@@ -170,13 +170,12 @@ func TestPort_hot_expiry_protection_is_scoped_to_event_and_token(t *testing.T) {
 			t.Fatalf("protected: %v, expires %v", want, expires)
 		}
 	}
-	setCalls(t, h.store, []protection{{EventID: "OTHER", TokenID: uni, Status: "OPEN"}, {EventID: "E", TokenID: btc, Status: "OPEN"}})
+	addWatches(t, h.store, []protection{
+		{EventID: "OTHER", TokenID: uni, Status: "ARMED", ExpiresAt: moment(5)},
+		{EventID: "E", TokenID: btc, Status: "ARMED", ExpiresAt: moment(5)},
+	})
 	h.escalate(t, "E", anchor, uni)
 	protects(false)
-	setCalls(t, h.store, []protection{{EventID: "E", TokenID: uni, Status: "OPEN"}})
-	h.minute(t)
-	protects(true)
-	setCalls(t, h.store, nil)
 	addWatches(t, h.store, []protection{{EventID: "E", TokenID: uni, Status: "ARMED", ExpiresAt: moment(1)}})
 	h.minute(t)
 	protects(true)

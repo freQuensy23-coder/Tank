@@ -30,6 +30,7 @@ type Deps struct {
 	Gen          *config.Generation
 	ToolContract modelctx.ContractPort
 	Sandbox      BuiltinsPort
+	Brief        modelctx.BriefPort
 }
 
 type Prompts struct {
@@ -40,7 +41,7 @@ type Prompts struct {
 var _ contracts.Prompts = (*Prompts)(nil)
 
 func New(d Deps) (*Prompts, error) {
-	messages, err := modelctx.New(modelctx.Deps{Gen: d.Gen, ToolContract: d.ToolContract})
+	messages, err := modelctx.New(modelctx.Deps{Gen: d.Gen, ToolContract: d.ToolContract, Brief: d.Brief})
 	if err != nil {
 		return nil, err
 	}
@@ -129,7 +130,9 @@ func version(gen *config.Generation, bundle contracts.PromptBundle) (string, err
 	}
 	known := record.Record{
 		"system": bundle.System,
-		"model":  record.Record{"id": agent.ModelID, "effort": agent.ReasoningEffort},
+		"model": record.Record{
+			"id": agent.ModelID, "effort": agent.ReasoningEffort, "research_effort": agent.ResearchEffort,
+		},
 	}
 	var inlined, tools []any
 	for _, name := range skills() {

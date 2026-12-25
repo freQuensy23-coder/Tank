@@ -2,126 +2,150 @@ package publish
 
 import (
 	"context"
+	"encoding/json"
 	"slices"
+	"time"
 
+	"github.com/jackc/pgx/v5"
+
+	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
+const storyOf = `WITH RECURSIVE story AS (
+	SELECT @event::text AS event_id
+	UNION
+	SELECT e.event_id FROM tank.events e JOIN story s ON e.merged_into = s.event_id)
+SELECT event_id FROM story ORDER BY event_id = @event DESC, event_id COLLATE "C"`
+
 type history struct {
-	highest       int32
-	firstFull     *rows.Card
-	ordinary      bool
-	previous      *rows.Card
-	waiting       *rows.TelegramMessage
-	failed        bool
-	sent          *rows.Card
-	sentMessage   *rows.TelegramMessage
-	preliminaries bool
+	highest int32
+	sent    *rows.Card
+	sentAt  time.Time
+	waiting []rows.Card
+	report  *reportedClass
 }
 
-func readHistory(ctx context.Context, q store.Querier, eventID string, preliminary bool) (history, error) {
-	cards, err := eventsdb.Cards(ctx, q, eventID)
-	if err != nil || len(cards) == 0 {
-		return history{}, err
-	}
-	past := history{highest: cards[len(cards)-1].Version, preliminaries: preliminary}
-	for i, card := range cards {
-		past.ordinary = past.ordinary || card.Kind != rows.CardPreliminary
-		if card.Kind == rows.CardFull && past.firstFull == nil {
-			past.firstFull = &cards[i]
-		}
-		if (card.Kind == rows.CardPreliminary) == preliminary {
-			past.previous = &cards[i]
-		}
-	}
-	if past.previous == nil {
-		return past, nil
-	}
-	messages, err := telegramdb.CardMessages(ctx, q, eventID)
+type reportedClass struct {
+	class rows.EventClass
+	at    time.Time
+}
+
+func readHistory(ctx context.Context, q store.Querier, eventID string) (past history, err error) {
+	story, err := store.Collect[string](ctx, q, storyOf, pgx.NamedArgs{"event": eventID})
 	if err != nil {
-		return history{}, err
+		return past, err
 	}
-	past.read(cards, messages)
+	for _, id := range story {
+		cards, err := eventsdb.Cards(ctx, q, id)
+		if err != nil {
+			return past, err
+		}
+		messages, err := telegramdb.CardMessages(ctx, q, id)
+		if err != nil {
+			return past, err
+		}
+		if id == eventID && len(cards) > 0 {
+			past.highest = cards[len(cards)-1].Version
+		}
+		past.read(cards, messages)
+		report, err := telegramdb.ByKey(ctx, q, rows.TelegramKeyReport(id, 0))
+		if err != nil {
+			return past, err
+		}
+		if err := past.readReport(report); err != nil {
+			return past, err
+		}
+	}
 	return past, nil
 }
 
-func (h *history) read(cards []rows.Card, messages []rows.TelegramMessage) {
-	for i, message := range messages {
-		if message.CardVersion == nil {
-			continue
-		}
-		if *message.CardVersion == h.previous.Version {
-			h.failed = message.Status == rows.TelegramFailed
-			if message.Status == rows.TelegramPending {
-				h.waiting = &messages[i]
-			}
-		}
-		if message.Status == rows.TelegramSent && message.SentAt != nil &&
-			(h.sentMessage == nil || !message.SentAt.Before(*h.sentMessage.SentAt)) {
-			h.sentMessage = &messages[i]
-		}
-	}
-	if h.sentMessage == nil {
-		return
-	}
-	at := slices.IndexFunc(cards, func(card rows.Card) bool { return card.Version == *h.sentMessage.CardVersion })
-	if at < 0 || (cards[at].Kind == rows.CardPreliminary) != h.preliminaries {
-		h.sentMessage = nil
-		return
-	}
-	h.sent = &cards[at]
-}
-
-func (h *history) baseline() *rows.Card {
-	if h.sent != nil {
-		return h.sent
-	}
-	return h.previous
-}
-
-func (h *history) comparison() record.Record {
-	card := h.baseline()
-	if card == nil {
+func (h *history) readReport(message *rows.TelegramMessage) error {
+	if message == nil || message.Status != rows.TelegramPending && message.Status != rows.TelegramSent ||
+		h.report != nil && message.CreatedAt.Before(h.report.at) {
 		return nil
 	}
-	view := cardView(*card)
-	view["published_at"] = nil
-	if h.sentMessage != nil {
-		view["published_at"] = timeprec.ISO(*h.sentMessage.SentAt)
+	var content rows.AnswerContent
+	if err := json.Unmarshal(message.Content, &content); err != nil {
+		return err
 	}
-	return view
+	if content.Class != "" {
+		h.report = &reportedClass{content.Class, message.CreatedAt}
+	}
+	return nil
 }
 
-func cardView(card rows.Card) record.Record {
-	event := record.CloneRecord(record.Map(card.Evidence, "event"))
-	if event == nil {
-		event = record.Record{}
-	}
-	contradictions := []any{}
-	for _, entry := range records(card.Evidence, "contradictions") {
-		contradictions = append(contradictions, contradiction(entry))
-	}
-	event["contradictions"] = contradictions
-	decisions := []any{}
-	for _, token := range sortedKeys(record.Map(card.Evidence, "decisions")) {
-		if frozen := record.Map(record.Map(card.Evidence, "decisions"), token); frozen != nil {
-			decision := record.CloneRecord(record.Map(frozen, "decision"))
-			if decision == nil {
-				decision = record.Record{}
-			}
-			decision["token_id"], decision["action"] = token, frozen["action"]
-			decisions = append(decisions, decision)
+func (h *history) read(cards []rows.Card, messages []rows.TelegramMessage) {
+	for _, message := range messages {
+		at := slices.IndexFunc(cards, func(card rows.Card) bool {
+			return message.CardVersion != nil && card.Version == *message.CardVersion
+		})
+		if at < 0 {
+			continue
+		}
+		switch {
+		case message.Status == rows.TelegramPending:
+			h.waiting = append(h.waiting, cards[at])
+		case message.Status == rows.TelegramSent && message.SentAt != nil && !message.SentAt.Before(h.sentAt):
+			h.sent, h.sentAt = &cards[at], *message.SentAt
 		}
 	}
-	return record.Record{
-		"card_struct": record.Record{"event": event, "assessment": record.Record{"class": string(card.Class)}},
-		"decisions":   decisions, "ems_class": string(card.Class), "event_state": event["event_state"],
-		"state_verified": event["state_verified"], "negative_marker": event["negative_marker"],
-		"terminal_correction": card.Evidence["terminal_correction"],
+}
+
+func (h history) heard() []rows.Card {
+	if h.sent == nil {
+		return h.waiting
 	}
+	return append([]rows.Card{*h.sent}, h.waiting...)
+}
+
+type told struct {
+	class    rows.EventClass
+	stage    string
+	verified bool
+	marker   any
+	denied   bool
+	fatal    map[string]bool
+	resolved map[string]bool
+}
+
+func (h history) told(cards []rows.Card) told {
+	known := readTold(cards)
+	if h.report != nil && !h.report.at.Before(cards[len(cards)-1].CreatedAt) {
+		known.class = h.report.class
+	}
+	return known
+}
+
+func readTold(cards []rows.Card) told {
+	newest := cards[len(cards)-1]
+	event := record.Map(newest.Evidence, "event")
+	known := told{
+		class: newest.Class, stage: record.Str(event, "event_state"), verified: record.Truthy(event["state_verified"]),
+		marker: event["negative_marker"], fatal: map[string]bool{}, resolved: map[string]bool{},
+	}
+	for _, card := range cards {
+		known.denied = known.denied || record.Truthy(card.Evidence["terminal_correction"])
+		for _, found := range records(card.Evidence, "contradictions") {
+			if record.Str(found, "severity") == eventdom.SeverityFatal {
+				known.fatal[fatalKey(record.Str(found, "text"), record.Strings(found, "fact_ids"))] = true
+			}
+		}
+		for _, id := range record.Strings(card.Evidence, "milestone_watch_ids") {
+			known.resolved[id] = true
+		}
+	}
+	return known
+}
+
+func fatalKey(text string, facts []string) string {
+	key := text
+	for _, id := range facts {
+		key += "\n" + id
+	}
+	return key
 }

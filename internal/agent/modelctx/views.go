@@ -29,9 +29,6 @@ func (c *Context) Event(ctx context.Context, q store.Querier, eventID string) (r
 		return nil, err
 	}
 	var untold eventdom.Derived
-	if untold.UntoldCalls, err = eventsdb.UntoldExpiredCalls(ctx, q, eventID); err != nil {
-		return nil, err
-	}
 	if untold.UntoldMilestones, err = eventsdb.UntoldMilestones(ctx, q, eventID); err != nil {
 		return nil, err
 	}

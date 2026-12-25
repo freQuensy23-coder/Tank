@@ -67,6 +67,23 @@ func TestMergeMovesEverythingThatIsStillNeeded(t *testing.T) {
 	expect(t, "absorbed event", string(gone.Lifecycle)+" "+*gone.MergedInto, "MERGED EVT-1")
 }
 
+func TestMergeEndsTheWakeScheduleOfTheAbsorbedEvent(t *testing.T) {
+	t.Parallel()
+	s := testkit.Postgres(t)
+	addEvents(t, s, "EVT-1", "EVT-2")
+	recurring := func(id, eventID string, status rows.WatchStatus) rows.Watch {
+		minutes := int32(30)
+		watch := dated(rows.WatchSchedule, id, eventID, "Did they confirm?", at)
+		watch.SourceID, watch.Status, watch.EveryMin = nil, status, &minutes
+		return watch
+	}
+	addWatches(t, s, recurring("CND-kept", "EVT-1", rows.WatchArmed), recurring("CND-ended", "EVT-2", rows.WatchArmed),
+		recurring("CND-old", "EVT-2", rows.WatchExpired))
+	mergeInto(t, s, "EVT-1", "EVT-2")
+	expect(t, "schedules", text(t, s, `SELECT concat_ws(' ', watch_id, event_id, status) FROM tank.watches ORDER BY watch_id COLLATE "C"`),
+		"CND-ended EVT-2 CANCELLED, CND-kept EVT-1 ARMED, CND-old EVT-2 EXPIRED")
+}
+
 func TestMergeKnownAtTakesTheEarlierTime(t *testing.T) {
 	t.Parallel()
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
@@ -99,13 +116,13 @@ func TestMergeIsRefused(t *testing.T) {
 	addEvents(t, s, "EVT-1", "EVT-2", "EVT-3", "EVT-4", "EVT-5")
 	addCard(t, s, card("EVT-2", 1, rows.CardFull, at), "PENDING")
 	addCard(t, s, card("EVT-3", 2, rows.CardFull, at), "SENT")
-	expect(t, "call opened", startCall(t, s, call("CAL-1", "EVT-3", "AAVE", 2, at)), true)
+	expect(t, "a call of the past, which holds nothing", startCall(t, s, call("CAL-1", "EVT-3", "AAVE", 2, at)), true)
 	mergeInto(t, s, "EVT-1", "EVT-4")
 	for _, c := range []struct {
 		survivor, absorbed string
 		want               error
 	}{
-		{"EVT-1", "EVT-2", eventsdb.ErrMergeBlocked}, {"EVT-1", "EVT-3", eventsdb.ErrMergeBlocked},
+		{"EVT-1", "EVT-2", eventsdb.ErrMergeBlocked},
 		{"EVT-1", "EVT-4", eventsdb.ErrMerged}, {"EVT-5", "EVT-4", eventsdb.ErrMerged}, {"EVT-4", "EVT-5", eventsdb.ErrMerged},
 		{"EVT-1", "EVT-9", eventsdb.ErrNotFound}, {"EVT-9", "EVT-5", eventsdb.ErrNotFound},
 	} {
@@ -123,7 +140,6 @@ func TestMergeIsRefused(t *testing.T) {
 	})
 	refusedBy(t, itself, "events_merged_check")
 
-	endCall(t, s, "EVT-3", "AAVE", "EXIT", at)
 	mergeInto(t, s, "EVT-1", "EVT-3")
 	exec(t, s, "UPDATE tank.telegram_messages SET status = 'SENT' WHERE event_id = 'EVT-2'")
 	mergeInto(t, s, "EVT-1", "EVT-2")

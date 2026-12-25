@@ -20,9 +20,6 @@ func named(fn func(in record.Record) (any, error)) func(golden.Case) (any, error
 
 func TestParity_telegram_rich(t *testing.T) {
 	golden.Run(t, "testdata/golden/rich.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"card_rich_message": named(func(in record.Record) (any, error) {
-			return Card(record.Str(in, "text"), record.Map(in, "assessment"))
-		}),
 		"rich_message_text": named(func(in record.Record) (any, error) { return Flatten(in["message"]), nil }),
 		"message_text":      named(func(in record.Record) (any, error) { return MessageText(record.Map(in, "message")), nil }),
 		"rich_text":         named(func(in record.Record) (any, error) { return Text(in["value"]), nil }),

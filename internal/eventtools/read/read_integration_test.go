@@ -225,11 +225,9 @@ func TestTokensAddedByTheAnalysisDoNotIdentifyAnEvent(t *testing.T) {
 func TestAnEventShowsWhatTheAnalystWasNotTold(t *testing.T) {
 	s, set := testkit.Postgres(t), tools(t, noMarket{})
 	e := event("EVT-1", testkit.Now().AddDate(0, 0, -9))
-	edge := "EDG-1"
-	e.Beneficiaries = &rows.Beneficiaries{
-		MappedAt: "2026-12-20T00:00:00Z", Layers: map[string]rows.Layer{"VENUE_DEX": {Status: "UNKNOWN"}},
-		LeastRepriced: &rows.LeastRepriced{EdgeID: &edge, Reason: "Lowest band"},
-	}
+	e.Class, e.MajorAt = ptr(rows.ClassShock), ptr(testkit.Now())
+	e.Assessment = &rows.Assessment{ClassReasons: []string{"old score"}, AssessedAt: "2026-12-20T00:00:00Z"}
+	e.Beneficiaries = &rows.Beneficiaries{MappedAt: "2026-12-20T00:00:00Z", Layers: map[string]rows.Layer{}}
 	addEvents(t, s, e)
 	due := testkit.Now().Add(-time.Hour)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
@@ -240,35 +238,16 @@ func TestAnEventShowsWhatTheAnalystWasNotTold(t *testing.T) {
 		}); err != nil {
 			return err
 		}
-		if err := eventsdb.AddCard(ctx, tx, rows.Card{
-			EventID: "EVT-1", Version: 1, Kind: rows.CardFull, Class: rows.ClassLow, TokenIDs: []string{"bitcoin:BTC"},
-			Body: rows.CardBody{Text: "START"}, Evidence: record.Record{}, Build: "build", CreatedAt: due,
-		}); err != nil {
-			return err
-		}
-		for i, id := range []string{"CAL-2", "CAL-1"} {
-			token := fmt.Sprintf("token:%d", i)
-			if _, err := eventsdb.OpenCall(ctx, tx, rows.Call{
-				CallID: id, EventID: "EVT-1", TokenID: token, CardVersion: 1, OpenedAt: due.AddDate(0, 0, -8),
-				EntryPrice: ptr(pydec.FromInt(1)),
-			}); err != nil {
-				return err
-			}
-			if _, err := eventsdb.CloseCall(ctx, tx, "EVT-1", token, "EXPIRED", due.Add(time.Minute)); err != nil {
-				return err
-			}
-		}
 		return nil
 	})
 	got := read(t, s, set, "get_event", record.Record{"event_id": "EVT-1"})
 	shown := record.Map(got, "event")
-	if shown["milestone_resolved"] != true || shown["call_expired"] != true ||
-		record.PyStr(shown["call_expired_ids"]) != "['CAL-1', 'CAL-2']" {
+	if shown["milestone_resolved"] != true {
 		t.Fatal(canonical(t, shown))
 	}
-	maps := asRecords(got["beneficiary_maps"])
-	if len(maps) != 1 || *maps[0]["least_repriced_edge"].(*string) != edge || maps[0]["least_repriced_reason"] != "Lowest band" {
-		t.Fatal(canonical(t, got))
+	if text := canonical(t, got); shown["class"] != "SHOCK" || strings.Contains(text, "old score") || strings.Contains(text, "beneficiary") ||
+		strings.Contains(text, "ems_assessments") {
+		t.Fatal(text)
 	}
 }
 
@@ -363,5 +342,17 @@ func TestTheRegistryIsReadThroughTheDispatcher(t *testing.T) {
 	one := object(t, dispatch(t, d, "get_registry", "one", `{"name":"CoW Protocol"}`).Text)
 	if len(asRecords(one["entities"])) != 1 || len(asRecords(one["tokens"])) != 1 || one["name_identities"] == nil {
 		t.Error(canonical(t, one))
+	}
+}
+
+func TestTheListOfOpenEventsGivesTheKeyThatOtherToolsTake(t *testing.T) {
+	s := testkit.Postgres(t)
+	addSession(t, s, session, nil, rows.SessionOpen, testkit.Now())
+	e := event("EVT-1", testkit.Now())
+	e.Class, e.MajorAt = ptr(rows.ClassShock), ptr(testkit.Now())
+	addEvents(t, s, e)
+	got := asRecords(object(t, dispatch(t, dispatcher(t, s, noMarket{}), "list_open_events", "list", `{}`).Text)["events"])
+	if len(got) != 1 || got[0]["event_key"] != "EVT-1" || got[0]["class"] != "SHOCK" {
+		t.Fatal(got)
 	}
 }

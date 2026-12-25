@@ -1,7 +1,6 @@
 package condition
 
 import (
-	"slices"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/condexpr"
@@ -44,13 +43,6 @@ func domainOf(metric string) domain {
 		return relativeDomain
 	}
 	return noDomain
-}
-
-func NeedsDirection(requirements []condexpr.Requirement) bool {
-	return slices.ContainsFunc(requirements, func(r condexpr.Requirement) bool {
-		d := domainOf(r.Metric)
-		return d == stateDomain || d == relativeDomain
-	})
 }
 
 type Needs struct {

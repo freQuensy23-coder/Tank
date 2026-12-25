@@ -6,12 +6,20 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+)
+
+const (
+	reportTool   = "report_event"
+	mergeTool    = "merge_into"
+	researchTool = "publish_research"
 )
 
 type SessionsPort interface {
 	BindEvent(ctx context.Context, tx store.Tx, sessionID, eventID string) error
 	Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID string, readings []string) error
+	PublishReport(ctx context.Context, tx store.Tx, call contracts.ToolCall, report record.Record) (parts int, err error)
 }
 
 type OpsCardsPort interface {
@@ -29,6 +37,7 @@ type Deps struct {
 	Gen      *config.Generation
 	Identity IdentityPort
 	Sessions SessionsPort
+	Cards    contracts.NewsCards
 	OpsCards OpsCardsPort
 	Clock    clock.Clock
 	IDs      clock.IDGen
@@ -37,6 +46,7 @@ type Deps struct {
 type Set struct {
 	Deps
 	registry registry
+	caps     map[string]int
 }
 
 var _ contracts.ToolSet = (*Set)(nil)
@@ -46,15 +56,17 @@ func New(d Deps) (*Set, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Set{Deps: d, registry: known}, nil
+	caps, err := reportCaps(d.Gen)
+	if err != nil {
+		return nil, err
+	}
+	return &Set{Deps: d, registry: known, caps: caps}, nil
 }
 
 func (s *Set) Tools() []contracts.Tool {
 	return []contracts.Tool{
-		{Name: "record_event", Lock: contracts.LockSession, Handle: s.recordEvent},
-		{Name: "add_observation", Lock: contracts.LockEvent, Handle: s.addObservation},
-		{Name: "merge_into", Lock: contracts.LockPair, Handle: s.mergeInto},
-		{Name: "set_assessment", Lock: contracts.LockEvent, Handle: s.setAssessment},
-		{Name: "set_beneficiaries", Lock: contracts.LockEvent, Handle: s.setBeneficiaries},
+		{Name: reportTool, Lock: contracts.LockReport, Handle: s.reportEvent},
+		{Name: mergeTool, Lock: contracts.LockPair, Handle: s.mergeInto},
+		{Name: researchTool, Lock: contracts.LockEvent, Handle: s.publishResearch},
 	}
 }

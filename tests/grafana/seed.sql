@@ -32,7 +32,9 @@ SELECT session, seq, kind, CASE WHEN kind = 'INPUT' THEN 'item:1' END, call, too
     ('idle',    7,    'TOOL_RESULT', 'e',  'publish_card',   'OK',      '{"published":false,"reason":"BELOW_MAJOR"}', '2026-01-01 00:04Z'),
     ('idle',    8,    'TOOL_RESULT', 'f',  'publish_card',   'REFUSED', '{"error":"no decision"}', '2026-01-01 00:05Z'),
     ('idle',    9,    'TOOL_RESULT', 'g',  'publish_card',   'OK',      '{"published":true,"reason":"a\u0000b"}', '2026-01-01 00:06Z'),
-    ('slow',    1,    'TOOL_RESULT', 'a',  'set_assessment', 'OK',      '{}', '2026-01-01 00:04Z')
+    ('slow',    1,    'TOOL_RESULT', 'a',  'set_assessment', 'OK',      '{}', '2026-01-01 00:04Z'),
+    ('slow',    2,    'TOOL_RESULT', 'b',  'report_event',   'OK',      '{"text":"{\"class\":\"LOW\",\"published\":false,\"reason\":\"LOW_CLASS\"}"}', '2026-01-01 00:05Z'),
+    ('slow',    3,    'TOOL_RESULT', 'c',  'report_event',   'OK',      '{"text":"{\"recorded\":true}"}', '2026-01-01 00:06Z')
 ) AS m(session, seq, kind, call, tool, state, content, at);
 
 INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, session_id, build, created_at) VALUES

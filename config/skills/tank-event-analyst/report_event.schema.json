@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "report_event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome"
+  ],
+  "properties": {
+    "outcome": {
+      "enum": [
+        "EVENT",
+        "NO_EVENT"
+      ],
+      "description": "NO_EVENT: the incoming source tells of no development that could matter for a token. Give no_event_reason and nothing else."
+    },
+    "no_event_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300,
+      "description": "NO_EVENT only: one sentence."
+    },
+    "relation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NEW_FACT",
+        "SAME_FACT",
+        "CONTRADICTION",
+        "DENIAL",
+        "MILESTONE_RESOLVED",
+        null
+      ],
+      "description": "Only when this session already has an event, and then required: how the source relates to it. NEW_FACT: it adds something. SAME_FACT: another source of what is known. CONTRADICTION: it speaks against the event; with a verified source the reader is told at once. DENIAL: the organization concerned denies the event, verified; the event ends. MILESTONE_RESOLVED: a scheduled date has passed and a verified source states the outcome, which goes into what_happened."
+    },
+    "same_as": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "event_key (EVT-…) of the open event in the brief, or in list_open_events, that covers the same real-world development. Tank adds the source to that event and sends no card from this session."
+    },
+    "what_happened": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S",
+      "description": "One plain sentence: who did what, with the one number that matters. A claim that nobody has confirmed names who makes it. Printed on the card as it is."
+    },
+    "class": {
+      "enum": [
+        "SHOCK",
+        "MAJOR",
+        "MATERIAL",
+        "LOW"
+      ],
+      "description": "How much this matters for the affected tokens, judged by what is in front of you."
+    },
+    "why_it_matters": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S",
+      "description": "One plain sentence: what it can change for the token. Printed on the card as it is."
+    },
+    "certainty": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "description": "HIGH: a primary source or an observable market or chain fact. MEDIUM: likely, not proven. LOW: implausible, or an unknown or unreliable author."
+    },
+    "not_confirmed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160,
+      "description": "What of the above is not confirmed, in a few words. Give it whenever no source is verified or certainty is not HIGH; without it the card carries only a general line that the claim is unproven. null when nothing is open: an empty phrase is worse than none."
+    },
+    "lead": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160,
+      "description": "One concrete thing worth digging into, named so that a researcher can start on it: a counterparty to check, a contract, a flow, a date, a filing. It decides whether a MATERIAL event gets a card. null when there is none; that no number could be calculated is not a lead."
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Registry entity key, shown after « · » next to the name in Tank's messages and results, e.g. uniswap in «Uniswap · uniswap»."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of an entity outside the registry, kept unresolved. Tank refuses a name the registry resolves; pass that entity's entity_id instead."
+          },
+          "role": {
+            "enum": [
+              "ACTOR",
+              "COUNTERPARTY",
+              "SUBJECT",
+              "REGULATOR"
+            ]
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "entity_id"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    "token_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tokens the event really concerns, by registry token key, shown after « · » next to the name in Tank's messages and results, e.g. bitcoin:BTC. The first three stand on the card. [] when none is registered."
+    },
+    "token_names": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "Tickers or names of tokens outside the registry, kept unresolved. Tank refuses a registry token here; pass its token_id in token_ids."
+    },
+    "public_at": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "precision",
+        "basis"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "ISO time in UTC."
+        },
+        "precision": {
+          "enum": [
+            "EXACT",
+            "HOUR",
+            "DAY"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Where the time comes from, e.g. time of the post."
+        }
+      },
+      "description": "When the news first became public anywhere. null when it is not known."
+    },
+    "known_before": {
+      "type": "boolean",
+      "description": "true when all of this was public before this source and the source adds nothing new. Such news gets no card."
+    },
+    "stage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "RUMOR",
+        "PROPOSED",
+        "APPROVED",
+        "SIGNED",
+        "DEPLOYED",
+        "LIVE",
+        "MONEY_FLOWING",
+        "CANCELLED",
+        "REVERSED",
+        "REJECTED",
+        "PAUSED",
+        null
+      ],
+      "description": "The highest stage the quotes prove; null when the news is not about a stage. A committed future plan is APPROVED, not LIVE."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "verified"
+        ],
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Address of a page you read. null for the incoming source, also when you opened its article."
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S",
+            "description": "The words that state the fact, copied exactly. Tank refuses a quote that the stored text of the incoming source does not contain, unless only its title is stored or you read its article with fetch_page."
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "true only when a primary source, or an observable market or chain fact, proves what_happened."
+          }
+        }
+      },
+      "description": "What the report rests on, the strongest first. The card links the first verified source, or the first one."
+    }
+  },
+  "anyOf": [
+    {
+      "properties": {
+        "outcome": {
+          "enum": [
+            "EVENT"
+          ]
+        }
+      },
+      "required": [
+        "what_happened",
+        "class",
+        "why_it_matters",
+        "certainty",
+        "entities",
+        "token_ids",
+        "known_before",
+        "sources"
+      ]
+    },
+    {
+      "properties": {
+        "outcome": {
+          "enum": [
+            "NO_EVENT"
+          ]
+        }
+      },
+      "required": [
+        "no_event_reason"
+      ]
+    }
+  ],
+  "description": "Record what the incoming source says and, when the rules allow, send the first short card: everything of the fast step in one call. Tank writes the event or adds the source to the event of this session, saves the class, closes the news item and queues the card. SHOCK and MAJOR always get a card, also when nothing is confirmed. MATERIAL gets one only with a lead. LOW and news known before get none. When the event already has a card, a short update goes out only if something material changed: a higher class, a higher verified stage, a denial, a verified contradiction or a resolved milestone. The result says whether a card was sent and, if not, why. accepted=false with POSSIBLY_THE_SAME_EVENT means that nothing was recorded because another session has just recorded an event on the same token or entity: answer with same_as, or repeat the call unchanged when it is a different development."
+}

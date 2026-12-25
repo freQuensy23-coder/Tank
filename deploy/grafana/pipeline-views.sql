@@ -15,7 +15,8 @@ SELECT s.opened_at, s.status, s.status_reason,
        extract(epoch FROM card.at - s.opened_at) AS seconds_to_card
 FROM tank.agent_sessions s
 LEFT JOIN LATERAL (SELECT min(m.created_at) AS at FROM tank.agent_messages m
-    WHERE m.session_id = s.session_id AND m.kind = 'TOOL_RESULT' AND m.tool = 'set_assessment' AND m.tool_status = 'OK') grade ON true
+    WHERE m.session_id = s.session_id AND m.kind = 'TOOL_RESULT' AND m.tool IN ('report_event', 'set_assessment') AND m.tool_status = 'OK'
+          AND (m.tool = 'set_assessment' OR strpos(m.content::text, '"class') > 0)) grade ON true
 LEFT JOIN LATERAL (SELECT t.sent_at AS at, k.session_id FROM tank.telegram_messages t
     JOIN tank.cards k ON k.event_id = t.event_id AND k.version = t.card_version
     WHERE t.event_id = s.event_id AND t.kind = 'CARD' AND t.sent_at IS NOT NULL
@@ -40,10 +41,12 @@ SELECT m.created_at AS at,
             ELSE 'Unknown' END AS disposition,
        coalesce(r.reason, 'Unknown / unclassified') AS reason
 FROM tank.agent_messages m
-CROSS JOIN LATERAL (SELECT
-    CASE WHEN strpos(m.content::text, '\u0000') = 0 AND json_typeof(m.content) = 'object' THEN m.content ->> 'published' END AS published,
-    CASE WHEN strpos(m.content::text, '\u0000') = 0 AND json_typeof(m.content) = 'object' THEN m.content ->> 'reason' END AS reason) r
-WHERE m.kind = 'TOOL_RESULT' AND m.tool = 'publish_card';
+CROSS JOIN LATERAL (SELECT CASE WHEN strpos(m.content::text, '\u0000') = 0 AND json_typeof(m.content) = 'object'
+    THEN m.content END AS content) c
+CROSS JOIN LATERAL (SELECT CASE WHEN c.content ->> 'text' IS JSON OBJECT THEN (c.content ->> 'text')::json END AS shown) s
+CROSS JOIN LATERAL (SELECT coalesce(s.shown ->> 'published', c.content ->> 'published') AS published,
+    coalesce(s.shown ->> 'reason', c.content ->> 'reason') AS reason) r
+WHERE m.kind = 'TOOL_RESULT' AND (m.tool = 'publish_card' OR m.tool = 'report_event' AND r.published IS NOT NULL);
 
 GRANT SELECT ON tank_metrics.feed_health, tank_metrics.sessions, tank_metrics.model_turns, tank_metrics.analyst_watches,
                 tank_metrics.card_activity, tank_metrics.publish_calls TO tank_grafana_reader;

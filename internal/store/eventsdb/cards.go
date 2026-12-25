@@ -2,7 +2,6 @@ package eventsdb
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/jackc/pgx/v5"
 
@@ -22,9 +21,6 @@ VALUES (@event_id, @version, @kind, @class, @token_ids::text[], @body::jsonb, @a
 	getCard = `SELECT ` + cardColumns + ` FROM tank.cards WHERE event_id = @event_id AND version = @version`
 
 	cardsOfEvent = `SELECT ` + cardColumns + ` FROM tank.cards WHERE event_id = @event_id ORDER BY version`
-
-	addCardReview = `UPDATE tank.cards SET reviews = reviews || jsonb_build_array(@review::jsonb)
-WHERE event_id = @event_id AND version = @version`
 )
 
 func AddCard(ctx context.Context, tx store.Tx, c rows.Card) error {
@@ -62,9 +58,4 @@ func dropNullLayout(c *rows.Card) {
 	if string(c.Body.RichMessage) == "null" {
 		c.Body.RichMessage = nil
 	}
-}
-
-func AddCardReview(ctx context.Context, tx store.Tx, eventID string, version int32, r rows.Review) error {
-	args := pgx.NamedArgs{"event_id": eventID, "version": version}
-	return appendReview(ctx, tx, addCardReview, args, r, "out.alerts", fmt.Sprintf("%s:%d", eventID, version))
 }

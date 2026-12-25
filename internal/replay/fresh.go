@@ -216,7 +216,7 @@ func (r *run) fire(ctx context.Context, group []message, at time.Time) error {
 	}
 	for i, in := range produced {
 		got[i] = in.Kind
-		if !strings.HasPrefix(in.DedupKey, keyPrefix(contracts.InputKind(in.Kind))) {
+		if !strings.HasPrefix(in.DedupKey, contracts.KeyWatch("")) {
 			return diverge(notFired)
 		}
 	}
@@ -226,13 +226,6 @@ func (r *run) fire(ctx context.Context, group []message, at time.Time) error {
 		return diverge(notFired)
 	}
 	return nil
-}
-
-func keyPrefix(kind contracts.InputKind) string {
-	if kind == contracts.CallExpired {
-		return contracts.KeyCallExpired("")
-	}
-	return contracts.KeyWatch("")
 }
 
 func (r *run) finished(ctx context.Context) error {

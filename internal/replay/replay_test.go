@@ -181,6 +181,18 @@ func TestPort_reject_contaminated_or_unpinned(t *testing.T) {
 			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "COMPLETION_REMINDER"}}},
 			"Invalid subsequent replay message",
 		},
+		"research": {
+			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "RESEARCH"}}},
+			"Invalid subsequent replay message",
+		},
+		"scheduled wake": {
+			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "SCHEDULE_WAKE"}}},
+			"Invalid subsequent replay message",
+		},
+		"expired call": {
+			record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:00:00Z", "kind": "CALL_EXPIRED"}}},
+			"this replay needs CALL_EXPIRED messages, and calls no longer expire",
+		},
 		"not chronological": {
 			record.Record{"messages": []any{
 				record.Record{"at": "2020-03-01T12:02:00Z", "kind": "NEW_ITEM", "item": "i1"},

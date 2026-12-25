@@ -45,6 +45,7 @@ type Request struct {
 	Messages []Message
 	Tools    json.RawMessage
 	CacheKey string
+	Effort   string
 }
 
 type Answer struct {
@@ -70,15 +71,16 @@ func New(ctx context.Context, d Deps) (*Client, error) {
 		Store:             &store,
 		ParallelToolCalls: &parallel,
 		Include:           []responses.ResponseIncludable{responses.ResponseIncludableReasoningEncryptedContent},
-		Reasoning: &responses.ReasoningParam{
-			Effort:  shared.ReasoningEffort(settings.ReasoningEffort),
-			Summary: shared.ReasoningSummaryAuto,
-		},
+		Reasoning:         reasoning(settings.ReasoningEffort),
 	})
 	if err != nil {
 		return nil, err
 	}
 	return &Client{model: model, clock: d.Clock, log: d.Log}, nil
+}
+
+func reasoning(effort string) *responses.ReasoningParam {
+	return &responses.ReasoningParam{Effort: shared.ReasoningEffort(effort), Summary: shared.ReasoningSummaryAuto}
 }
 
 func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
@@ -109,6 +111,9 @@ func (c *Client) once(ctx context.Context, r Request) (*Answer, error) {
 	options := []option{agenticopenai.WithResponsesPromptCacheKey(r.CacheKey)}
 	if len(r.Tools) > 0 {
 		options = append(options, agenticopenai.WithExtraFields(map[string]any{"tools": r.Tools}))
+	}
+	if r.Effort != "" {
+		options = append(options, agenticopenai.WithResponsesReasoning(reasoning(r.Effort)))
 	}
 	message, err := c.model.Generate(context.WithValue(ctx, exchangeKey{}, x), r.Messages, options...)
 	if err != nil {

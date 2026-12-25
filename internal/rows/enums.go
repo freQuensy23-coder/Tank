@@ -52,6 +52,7 @@ const (
 	WatchMetric    WatchKind = "METRIC"
 	WatchReview    WatchKind = "REVIEW"
 	WatchMilestone WatchKind = "MILESTONE"
+	WatchSchedule  WatchKind = "SCHEDULE"
 
 	WatchArmed     WatchStatus = "ARMED"
 	WatchFired     WatchStatus = "FIRED"
@@ -84,6 +85,7 @@ const (
 	CardPartial     CardKind = "PARTIAL"
 	CardFull        CardKind = "FULL"
 	CardUpdate      CardKind = "UPDATE"
+	CardFirst       CardKind = "FIRST"
 
 	SheetProposed SheetStatus = "PROPOSED"
 	SheetApproved SheetStatus = "APPROVED"

@@ -39,11 +39,6 @@ func (c *Contract) Arguments(ctx context.Context, q store.Querier, call contract
 	if err := b.references(ctx, given, "$", ""); err != nil {
 		return nil, err
 	}
-	if call.Tool == "set_assessment" {
-		if err := checkScores(given); err != nil {
-			return nil, err
-		}
-	}
 	arguments, _ := flatten(given).(record.Record)
 	return arguments, b.bind(ctx, arguments)
 }
@@ -80,31 +75,6 @@ func checkShape(schema *toolschema.Schema, given record.Object) error {
 	return fault.Value("%s", text)
 }
 
-func checkScores(given record.Object) error {
-	assessment, _ := given.Get("assessment")
-	fields, _ := assessment.(record.Object)
-	dims, _ := fields.Get("dims")
-	scored, _ := dims.(record.Object)
-	var uncited []string
-	for _, name := range []string{
-		"economic_directness", "magnitude", "permanence", "distribution_expansion", "mechanical_flows", "surprise",
-	} {
-		value, _ := scored.Get(name)
-		dimension, ok := value.(record.Object)
-		score, _ := dimension.Get("value")
-		evidence, _ := dimension.Get("evidence")
-		if ok && score != nil && !record.Truthy(evidence) {
-			uncited = append(uncited, "$.assessment.dims."+name+".evidence")
-		}
-	}
-	if len(uncited) == 0 {
-		return nil
-	}
-	return fault.Value("%s: a numeric score cites the claim IDs of the current event that support it. Cite them, or set "+
-		"value null with a reason where no recorded claim supports the score: without evidence a score is unknown, "+
-		"never a number, 0 included. %s", strings.Join(uncited, ", "), lookup(kindClaim))
-}
-
 type binding struct {
 	contract *Contract
 	q        store.Querier
@@ -113,7 +83,7 @@ type binding struct {
 
 func (b binding) refuseIDsInText(value any, path, field string) error {
 	return each(value, path, field, func(path, field, text string) error {
-		if fieldKind(b.call.Tool, field) == "" && !isLiteral(field) && cleanText(text) != text {
+		if fieldKind(field) == "" && !isLiteral(field) && cleanText(text) != text {
 			return fault.Value("%s: write this text without internal record IDs; IDs go only in ID fields", path)
 		}
 		return nil
@@ -122,7 +92,7 @@ func (b binding) refuseIDsInText(value any, path, field string) error {
 
 func (b binding) references(ctx context.Context, value any, path, field string) error {
 	return each(value, path, field, func(path, field, id string) error {
-		switch kind := fieldKind(b.call.Tool, field); kind {
+		switch kind := fieldKind(field); kind {
 		case "":
 			return nil
 		case kindItem, kindEvent, kindClaim, kindCondition:
@@ -213,6 +183,9 @@ func (b binding) record(ctx context.Context, path, kind, id string) error {
 	}
 	if b.call.Tool == "merge_into" && path == "$.event_id" && row.lifecycle != rows.LifecycleOpen {
 		return fault.Value("$.event_id: that event is %s; merge into an open event. %s", row.lifecycle, lookup(kindEvent))
+	}
+	if path == "$.same_as" && row.lifecycle != rows.LifecycleOpen {
+		return fault.Value("$.same_as: that event is %s; same_as takes an open event. Report the source without it", row.lifecycle)
 	}
 	return nil
 }

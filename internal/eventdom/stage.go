@@ -2,7 +2,6 @@ package eventdom
 
 import (
 	"slices"
-	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -32,16 +31,6 @@ func StageHistory(s eventsdb.Snapshot) []StageChange {
 		})
 	}
 	return history
-}
-
-func OwnTime(e rows.Event) (at time.Time, kind string) {
-	switch {
-	case e.EventTime != nil && e.StageVerified:
-		return *e.EventTime, "T0"
-	case e.PublicAt != nil:
-		return *e.PublicAt, "T1"
-	}
-	return e.KnownAt, "KNOWN_TO_US_AT"
 }
 
 type Approval struct {
@@ -96,15 +85,6 @@ func ApplyReadingWith(e rows.Event, r *rows.Reading, thesis Thesis) (rows.Event,
 	}
 	r.Contradictions = append(contradictions, linked...)
 	return e, nil
-}
-
-func LinkContradictions(r rows.Reading) []rows.Contradiction {
-	count := 0
-	switch {
-	case r.Link == rows.LinkDenial, r.Link == rows.LinkContradiction && slices.ContainsFunc(r.Facts, func(f rows.Fact) bool { return !IsOutcome(f) }):
-		count = 1
-	}
-	return slices.Clone(r.Contradictions[max(0, len(r.Contradictions)-count):])
 }
 
 func climb(e rows.Event, claims []rows.Fact) (stage string, verified bool) {

@@ -33,9 +33,11 @@ WHERE session_id = @session`
 
 	stallSQL = `SELECT
   (SELECT count(*) FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
-    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL) AS waiting,
+    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL
+      AND m.priority < @background::smallint) AS waiting,
   (SELECT min(m.created_at) FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
-    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL) AS oldest_waiting,
+    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL
+      AND m.priority < @background::smallint) AS oldest_waiting,
   (SELECT count(*) FROM tank.agent_sessions WHERE status = 'OPEN' AND turn_started_at IS NOT NULL) AS running,
   (SELECT min(turn_started_at) FROM tank.agent_sessions WHERE status = 'OPEN') AS running_since,
   (SELECT count(*) FROM tank.agent_messages
@@ -89,6 +91,7 @@ func sessionArgs(s rows.Session) pgx.NamedArgs {
 }
 
 func Stall(ctx context.Context, q store.Querier, since time.Time) (StallFacts, error) {
-	facts, _, err := store.One[StallFacts](ctx, q, stallSQL, pgx.NamedArgs{"since": since})
+	facts, _, err := store.One[StallFacts](ctx, q, stallSQL,
+		pgx.NamedArgs{"since": since, "background": rows.BackgroundPriority})
 	return facts, err
 }

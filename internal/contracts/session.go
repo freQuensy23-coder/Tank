@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"strconv"
+	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/workloop"
@@ -20,7 +22,18 @@ const (
 	CallExpired        InputKind = "CALL_EXPIRED"
 	UserQuestion       InputKind = "USER_QUESTION"
 	CompletionReminder InputKind = "COMPLETION_REMINDER"
+	Research           InputKind = "RESEARCH"
+	ScheduleWake       InputKind = "SCHEDULE_WAKE"
 )
+
+const (
+	QuestionPriority   = rows.QuestionPriority
+	BackgroundPriority = rows.BackgroundPriority
+	WakePriority       = rows.WakePriority
+	ResearchPriority   = rows.ResearchPriority
+)
+
+func Background(kind InputKind) bool { return kind == Research || kind == ScheduleWake }
 
 type Address struct {
 	NewSubject bool
@@ -34,12 +47,14 @@ type Input struct {
 	Kind     InputKind
 	Key      string
 	Priority int16
+	IfIdle   bool
 	Payload  json.RawMessage
 }
 
 type Posted struct {
 	SessionID string
 	Duplicate bool
+	Skipped   bool
 }
 
 type PostRefused struct {
@@ -68,6 +83,8 @@ type Answers interface {
 	Record(ctx context.Context, tx store.Tx, question int64, text string, ok bool) error
 	Message(ctx context.Context, question int64) (string, error)
 	Attachments(ctx context.Context, question int64) ([]Attachment, error)
+	Finding(ctx context.Context, tx store.Tx, call ToolCall, text string) (parts int, err error)
+	Report(ctx context.Context, tx store.Tx, call ToolCall, report record.Record) (parts int, err error)
 }
 
 type Attachment struct {
@@ -100,3 +117,11 @@ func KeyMerge(absorbedEventID string) string { return "merge:" + absorbedEventID
 func KeyQuestion(telegramID int64) string    { return "telegram:" + strconv.FormatInt(telegramID, 10) }
 func KeyCallExpired(callID string) string    { return "call-expired:" + callID }
 func KeyReminder(n int) string               { return "reminder:" + strconv.Itoa(n) }
+func KeyResearch(eventID string) string      { return "research:" + eventID }
+func KeyResearchResumed(eventID string, endedInput int64) string {
+	return KeyResearch(eventID) + ":" + strconv.FormatInt(endedInput, 10)
+}
+func KeyScheduleWakes(watchID string) string { return "wake:" + watchID + ":" }
+func KeyScheduleWake(watchID string, tick time.Time) string {
+	return KeyScheduleWakes(watchID) + tick.UTC().Format("20060102T1504")
+}

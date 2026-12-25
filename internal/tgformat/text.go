@@ -73,3 +73,25 @@ func CardHTML(text string) string {
 	}
 	return strings.Join(lines, "\n")
 }
+
+func ShortCardHTML(text, linked, url string) string {
+	lines := pytext.SplitLines(text)
+	for index, line := range lines {
+		escaped := EscapeHTML(line)
+		switch {
+		case index == 0:
+			escaped = "<b>" + escaped + "</b>"
+		case index == len(lines)-1 && linked != "" && url != "" && strings.HasPrefix(line, linked):
+			escaped = `<a href="` + EscapeHTML(url) + `">` + EscapeHTML(linked) + "</a>" +
+				EscapeHTML(line[len(linked):])
+		default:
+			for _, label := range [...]string{"Why it matters:", "Not confirmed:"} {
+				if strings.HasPrefix(line, label) {
+					escaped = "<b>" + label + "</b>" + EscapeHTML(line[len(label):])
+				}
+			}
+		}
+		lines[index] = escaped
+	}
+	return strings.Join(lines, "\n")
+}

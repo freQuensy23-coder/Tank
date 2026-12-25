@@ -87,10 +87,12 @@ elif words[0] == "exec":
         note("sql agent host")
     elif "DROP DATABASE" in piped:
         note(f"sql {piped.strip()}")
+    elif "tank.watches" in piped:
+        note("sql withdraw the work of a newer release")
     elif "to_regclass" in text:
-        print("f")
+        print("t" if (host / "ahead").exists() else "f")
     elif "count(*)" in text:
-        print("0")
+        print((host / "ahead").read_text() if "schema_migrations_ahead" in text else "0")
 """
 
 
@@ -289,6 +291,28 @@ def test_the_next_release_migrates_before_capture_starts(host):
         "stop tank-capture",
         "new up tank",
     ]
+
+
+@pytest.mark.parametrize("ahead", ["1", "0"])
+def test_a_rollback_withdraws_the_work_of_the_newer_release_between_the_two(host, ahead):
+    assert deploy(host, NEW)[0].returncode == 0
+    (host / "ahead").write_text(ahead)
+    result, calls = deploy(host, NEW)
+    assert result.returncode == 0, result.stdout + result.stderr
+    withdrawn = ["stop tank", "sql withdraw the work of a newer release"] if ahead == "1" else []
+    assert calls[-3 - len(withdrawn) :] == [
+        "new up tank-capture",
+        "stop tank-capture",
+        *withdrawn,
+        "new up tank",
+    ]
+
+
+def test_a_rollback_whose_withdrawal_fails_starts_no_older_release(host):
+    assert deploy(host, NEW)[0].returncode == 0
+    (host / "ahead").write_text("1")
+    result, calls = deploy(host, NEW, broken="withdraw")
+    assert result.returncode == 1 and "new up tank" not in calls, result.stdout + result.stderr
 
 
 def test_a_stopped_capture_of_an_interrupted_deploy_goes_before_the_new_one_starts(host):

@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -145,8 +146,6 @@ func TestADayOfFakeTime(t *testing.T) {
 	f.env.Clock.Set(start)
 	watchtest.AddEvent(t, f.env.Store, "busy", start)
 	watchtest.AddEvent(t, f.env.Store, "quiet", start.Add(-7*day+9*time.Hour))
-	f.card("busy", 1, start.Add(-day), "SENT")
-	f.call("call", "busy", "T", start.Add(-7*day+3*time.Hour))
 	watchtest.AddWatches(t, f.env.Store,
 		dated(rows.WatchReview, "review", "busy", start.Add(5*time.Hour+30*time.Second)),
 		dated(rows.WatchMilestone, "stone", "busy", start.Add(6*time.Hour)),
@@ -179,7 +178,7 @@ VALUES ('T', 'UNLOCKS', '', $1, '{}')`, start.Add(-8*day))
 		}
 	}
 	want := map[string]string{
-		"deleted": "02:00", "call-expired:call": "03:00", "watch:review": "05:01", "watch:stone": "06:00",
+		"deleted": "02:00", "watch:review": "05:01", "watch:stone": "06:00",
 		"watch:stone:missed": "08:00", "closed": "09:00", "watch:rule": "10:00",
 	}
 	if len(appeared) != len(want) {
@@ -256,7 +255,7 @@ func TestAMilestoneSendsTwoMessages(t *testing.T) {
 	}
 	for i, text := range map[int]string{
 		2: "Verify outcome against the scheduled official source; retain a quote. Mark a missed window explicitly.",
-		3: "Milestone verification window elapsed without accepted resolution. Re-score; verify source outcome. " +
+		3: "Milestone verification window elapsed without accepted resolution. Verify the outcome at its source and report it. " +
 			"Timer expiry is not evidence that the source milestone failed.",
 	} {
 		var payload rows.MilestonePayload
@@ -310,87 +309,41 @@ WHERE datname = current_database() AND wait_event_type = 'Lock')`).Scan(&waiting
 	})
 }
 
-func TestAnExpiredCallIsClosedWithItsMessage(t *testing.T) {
+func TestAnOldOpenCallIsLeftAloneAndDoesNotHoldItsEvent(t *testing.T) {
 	f := newFixture(t)
-	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	f.card("e", 1, noon.Add(-7*day), "SENT")
-	f.call("old", "e", "T", noon.Add(-7*day))
-	f.call("young", "e", "U", noon.Add(-7*day+time.Second))
-	f.ok(noon)
-	f.ok(noon.Add(time.Second))
-	f.read("old EXPIRED 2026-10-18 12:00:00, young open", `SELECT string_agg(call_id || ' ' || coalesce(closed_by || ' ' ||
-	to_char(closed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS'), 'open'), ', ' ORDER BY call_id) FROM tank.calls`)
-	f.messages("call-expired:old")
-	var payload rows.CallPayload
-	strict(t, watchtest.Messages(t, f.env.Store)[0].Payload, &payload)
-	want := record.Record{
-		"call_id": "old", "event_id": "e", "token_id": "T", "status": "OPEN", "opened_by_version": 1.0,
-		"opened_at": "2026-10-11T12:00:00Z", "entry_ref_price": "270.50", "invalidation_price": nil,
-	}
-	if payload.Kind != "CALL_EXPIRED" || !record.Equal(payload.Call, want) {
-		t.Fatalf("%+v", payload)
-	}
-}
-
-func TestACallClosedByAnExitMeanwhileSendsNothing(t *testing.T) {
-	f := newFixture(t)
-	watchtest.AddEvent(t, f.env.Store, "e", noon)
+	watchtest.AddEvent(t, f.env.Store, "e", noon.Add(-8*day))
 	f.card("e", 1, noon.Add(-8*day), "SENT")
 	f.call("c", "e", "T", noon.Add(-8*day))
-	closing, release, exited := make(chan struct{}), make(chan struct{}), make(chan error, 1)
-	ctx := testkit.Context(t)
-	go func() {
-		exited <- f.env.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
-			if _, err := eventsdb.Lock(ctx, tx, "e"); err != nil {
-				return err
-			}
-			_, err := eventsdb.CloseCall(ctx, tx, "e", "T", "EXIT", noon)
-			close(closing)
-			<-release
-			return err
-		})
-	}()
-	<-closing
-	ticked := make(chan error, 1)
-	go func() { ticked <- f.timer.Tick(ctx, noon) }()
-	f.waitForLock()
-	close(release)
-	watchtest.Must(t, <-exited)
-	watchtest.Must(t, <-ticked)
-	f.read("EXIT", "SELECT closed_by FROM tank.calls")
+	f.ok(noon)
 	f.messages()
+	f.read("open", "SELECT coalesce(closed_by, 'open') FROM tank.calls")
+	f.events("e CLOSED")
 }
 
 func TestOneFailingEventDoesNotStopTheOthers(t *testing.T) {
 	f := newFixture(t)
 	for _, id := range []string{"a", "b", "c"} {
 		watchtest.AddEvent(t, f.env.Store, id, noon)
-		f.card(id, 1, noon.Add(-8*day), "SENT")
-		f.call("call-"+id, id, "T", noon.Add(-8*day))
 		watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "r-"+id, id, noon), dated(rows.WatchMilestone, "s-"+id, id, noon))
 	}
 	f.sessions.Refuse("a", true)
 	if err := f.tick(noon); !errors.Is(err, watchtest.ErrRefused) {
 		t.Fatal(err)
 	}
-	f.messages("watch:r-b", "watch:r-c", "watch:s-b", "watch:s-c", "call-expired:call-b", "call-expired:call-c")
-	f.read("call-a", "SELECT string_agg(call_id, ',') FROM tank.calls WHERE closed_at IS NULL")
-	for _, name := range []string{"reviews", "milestones", "calls"} {
+	f.messages("watch:r-b", "watch:r-c", "watch:s-b", "watch:s-c")
+	for _, name := range []string{"reviews", "milestones"} {
 		if !strings.Contains(f.log(), name+" maintenance failed; next tick will retry") {
 			t.Fatal(f.log())
 		}
 	}
 	f.sessions.Refuse("a", false)
 	f.ok(noon.Add(time.Minute))
-	f.messages("watch:r-b", "watch:r-c", "watch:s-b", "watch:s-c", "call-expired:call-b", "call-expired:call-c",
-		"watch:r-a", "watch:s-a", "call-expired:call-a")
+	f.messages("watch:r-b", "watch:r-c", "watch:s-b", "watch:s-c", "watch:r-a", "watch:s-a")
 }
 
 func TestTwoTimersSendEveryMessageOnce(t *testing.T) {
 	f := newFixture(t)
 	watchtest.AddEvent(t, f.env.Store, "e", noon)
-	f.card("e", 1, noon.Add(-8*day), "SENT")
-	f.call("c", "e", "T", noon.Add(-8*day))
 	watchtest.AddWatches(t, f.env.Store, dated(rows.WatchReview, "r", "e", noon), dated(rows.WatchMilestone, "s", "e", noon))
 	first := f.timer
 	f.restart()
@@ -404,7 +357,7 @@ func TestTwoTimersSendEveryMessageOnce(t *testing.T) {
 	}
 	keys := watchtest.Keys(t, f.env.Store)
 	slices.Sort(keys)
-	if !slices.Equal(keys, []string{"call-expired:c", "watch:r", "watch:s"}) {
+	if !slices.Equal(keys, []string{"watch:r", "watch:s"}) {
 		t.Fatalf("messages %q", keys)
 	}
 }
@@ -416,11 +369,6 @@ func TestAnEventClosesSevenDaysAfterItsLastActivity(t *testing.T) {
 			watchtest.Exec(f, f.env.Store, "UPDATE tank.events SET last_news_at = $1", late)
 		},
 		"newest card": func(f *fixture) { f.card("e", 1, old, "SENT"); f.card("e", 2, late, "SENT") },
-		"closed call": func(f *fixture) {
-			f.card("e", 1, old, "SENT")
-			f.call("c", "e", "T", old)
-			watchtest.Exec(f, f.env.Store, "UPDATE tank.calls SET closed_at = $1, closed_by = 'EXIT'", late)
-		},
 		"fired watch": func(f *fixture) {
 			w := metric("w", "e", "T", noon)
 			w.Status, w.FiredAt = rows.WatchFired, &late
@@ -442,19 +390,17 @@ func TestAnEventClosesSevenDaysAfterItsLastActivity(t *testing.T) {
 func TestAnEventWithOpenWorkStaysOpen(t *testing.T) {
 	f := newFixture(t)
 	old := noon.Add(-9 * day)
-	for _, id := range []string{"call", "card", "milestone", "plain", "rule"} {
+	for _, id := range []string{"card", "milestone", "plain", "rule"} {
 		watchtest.AddEvent(t, f.env.Store, id, old)
 	}
 	watchtest.AddEvent(t, f.env.Store, "ended", old)
 	watchtest.Exec(t, f.env.Store, "UPDATE tank.events SET lifecycle = 'INVALIDATED' WHERE event_id = 'ended'")
-	f.card("call", 1, old, "SENT")
-	f.call("c", "call", "T", noon.Add(-6*day))
 	f.card("card", 1, old, "PENDING")
 	fired := dated(rows.WatchMilestone, "m", "milestone", noon.Add(-time.Hour))
 	fired.Status, fired.FiredAt = rows.WatchFired, &old
 	watchtest.AddWatches(t, f.env.Store, fired, metric("w", "rule", "T", noon.Add(day)))
 	f.ok(noon)
-	f.events("call OPEN, card OPEN, ended INVALIDATED, milestone OPEN, plain CLOSED, rule OPEN")
+	f.events("card OPEN, ended INVALIDATED, milestone OPEN, plain CLOSED, rule OPEN")
 }
 
 func TestClosingChecksTheEventAgainUnderItsLock(t *testing.T) {
@@ -484,4 +430,28 @@ func TestClosingChecksTheEventAgainUnderItsLock(t *testing.T) {
 	watchtest.Must(t, <-changed)
 	watchtest.Must(t, <-ticked)
 	f.events("e OPEN")
+}
+
+func TestConditionsThatCanNeverBeMetAreCancelledAtTheStart(t *testing.T) {
+	f := newFixture(t)
+	f.timer.steps = nil
+	watchtest.AddEvent(t, f.env.Store, "e", noon)
+	old, own, fired := metric("old", "e", "T", noon.Add(day)), metric("own", "e", "T", noon.Add(day)), metric("fired", "e", "T", noon.Add(day))
+	old.Origin, own.Origin, fired.Origin = eventdom.OriginDecision, eventdom.OriginAnalyst, eventdom.OriginDecision
+	fired.Status, fired.FiredAt = rows.WatchFired, &noon
+	band := metric("band", "e", "T", noon.Add(day))
+	band.Origin = eventdom.OriginAnalyst
+	band.Expr = record.Record{"all": []any{
+		record.Record{"metric": "mt.move_class", "op": "==", "value": "UNKNOWN"},
+		record.Record{"metric": "price.repricing_band", "op": "==", "value": "NOT_REPRICED"},
+	}}
+	watchtest.AddWatches(t, f.env.Store, band, old, own, fired)
+	stop := start(t, f.timer)
+	testkit.Eventually(t, time.Minute, func() bool {
+		return watchtest.Text(t, f.env.Store, `SELECT status FROM tank.watches WHERE watch_id = 'old'`) == "CANCELLED"
+	})
+	if err := stop(); !errors.Is(err, context.Canceled) {
+		t.Fatal(err)
+	}
+	f.watches("band CANCELLED, fired FIRED, old CANCELLED, own ARMED")
 }

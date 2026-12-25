@@ -22,17 +22,35 @@ const (
 	firstOutageWait   = 2 * time.Second
 	mostOutageWait    = 30 * time.Second
 
-	unfinishedSQL = `SELECT session_id, turn_attempts, next_turn_at FROM tank.agent_sessions
-WHERE status = 'OPEN' AND (turn_started_at IS NOT NULL OR turn_attempts > 0) AND session_id <> ALL(@busy::text[])
-ORDER BY turn_started_at, session_id COLLATE "C"`
+	headIsBackground = `coalesce((SELECT m.priority >= @background::smallint FROM tank.agent_messages m
+  WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
+  ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
+
+	headIsUndisturbed = `coalesce((SELECT m.content->'payload'->>'undisturbed' = 'true' FROM tank.agent_messages m
+  WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
+  ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
+
+	urgentWaits = `EXISTS (SELECT 1 FROM tank.agent_messages u
+  WHERE u.session_id = s.session_id AND u.seq IS NULL
+    AND u.priority < CASE WHEN ` + headIsUndisturbed + ` THEN @question::smallint + 1 ELSE @background::smallint END)`
+
+	unfinishedSQL = `SELECT s.session_id, s.turn_attempts, s.next_turn_at, ` + headIsBackground + ` AND NOT ` + urgentWaits + ` AS background
+FROM tank.agent_sessions s
+WHERE s.status = 'OPEN' AND (s.turn_started_at IS NOT NULL OR s.turn_attempts > 0) AND s.session_id <> ALL(@busy::text[])
+ORDER BY s.turn_started_at, s.session_id COLLATE "C"`
+
+	backgroundBusySQL = `SELECT count(*) FROM tank.agent_sessions s
+WHERE s.session_id = ANY(@busy::text[]) AND ` + headIsBackground
 
 	nextInputsSQL = `WITH first AS (
   SELECT DISTINCT ON (m.session_id) m.session_id, m.priority, m.id
   FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
   WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL AND s.turn_attempts = 0
+    AND (m.priority < @background::smallint OR coalesce(s.next_turn_at <= @now::timestamptz, true))
     AND m.session_id <> ALL(@busy::text[])
   ORDER BY m.session_id, m.priority, m.id)
-SELECT session_id FROM first ORDER BY priority, session_id = @last::text DESC, id LIMIT @n::bigint`
+SELECT session_id, priority >= @background::smallint AS background FROM first
+ORDER BY priority, session_id = @last::text DESC, id LIMIT @n::bigint`
 )
 
 type job struct {
@@ -44,6 +62,12 @@ type unfinished struct {
 	SessionID    string
 	TurnAttempts int16
 	NextTurnAt   *time.Time
+	Background   bool
+}
+
+type next struct {
+	SessionID  string
+	Background bool
 }
 
 type source struct{ s *Service }
@@ -54,7 +78,12 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if busy == nil {
 		busy = []string{}
 	}
-	started, err := store.Collect[unfinished](ctx, o.s.Store, unfinishedSQL, pgx.NamedArgs{"busy": busy})
+	args := pgx.NamedArgs{"busy": busy, "background": contracts.BackgroundPriority, "question": contracts.QuestionPriority}
+	started, err := store.Collect[unfinished](ctx, o.s.Store, unfinishedSQL, args)
+	if err != nil {
+		return nil, err
+	}
+	room, err := o.backgroundRoom(ctx, args)
 	if err != nil {
 		return nil, err
 	}
@@ -62,6 +91,12 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	for _, turn := range started {
 		if n == 0 {
 			return due, nil
+		}
+		if turn.Background {
+			if room == 0 {
+				continue
+			}
+			room--
 		}
 		n--
 		if turn.NextTurnAt == nil || !turn.NextTurnAt.After(now) {
@@ -71,15 +106,26 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if n == 0 {
 		return due, nil
 	}
-	waiting, err := store.Collect[string](ctx, o.s.Store, nextInputsSQL,
-		pgx.NamedArgs{"busy": busy, "last": o.s.lastSession(), "n": n})
+	args["last"], args["n"], args["now"] = o.s.lastSession(), n, now
+	waiting, err := store.Collect[next](ctx, o.s.Store, nextInputsSQL, args)
 	if err != nil {
 		return nil, err
 	}
-	for _, sessionID := range waiting {
-		due = append(due, &job{sessionID: sessionID})
+	for _, session := range waiting {
+		if session.Background {
+			if room == 0 {
+				continue
+			}
+			room--
+		}
+		due = append(due, &job{sessionID: session.SessionID})
 	}
 	return due, nil
+}
+
+func (o source) backgroundRoom(ctx context.Context, args pgx.NamedArgs) (int, error) {
+	running, _, err := store.One[int](ctx, o.s.Store, backgroundBusySQL, args)
+	return max(max(o.s.loop.Slots-1, 1)-running, 0), err
 }
 
 func (o source) Do(ctx context.Context, j *job) workloop.Outcome {

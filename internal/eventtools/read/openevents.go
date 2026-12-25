@@ -148,7 +148,12 @@ func (e openEvent) concerns(sides [][]string) bool {
 
 func (e openEvent) view(ranked bool) record.Record {
 	whole := eventdom.EventView(eventsdb.Snapshot{Event: e.Event}, eventdom.Derived{})
-	view := record.Record{"last_activity_at": timeprec.ISO(e.Activity), "sessions": e.Sessions}
+	view := record.Record{
+		"event_key": e.EventID, "last_activity_at": timeprec.ISO(e.Activity), "sessions": e.Sessions, "class": nil,
+	}
+	if e.Class != nil {
+		view["class"] = e.Class.Name()
+	}
 	for _, name := range []string{
 		"event_id", "statement", "entities", "tokens_mentioned", "event_state", "state_verified", "lifecycle",
 		"certainty", "freshness", "known_to_us_at", "public_at",

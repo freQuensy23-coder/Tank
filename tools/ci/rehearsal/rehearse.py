@@ -262,7 +262,7 @@ class Rehearsal:
         python = self.tree(self.old_commit, "python")
         go = self.tree(self.new_commit, "go")
         following = self.tree(
-            self.new_commit, "next", {"internal/store/migrations/0002_rehearsal.sql": MIGRATION}
+            self.new_commit, "next", {"internal/store/migrations/0003_rehearsal.sql": MIGRATION}
         )
         with ThreadPoolExecutor() as pool:
             builds = [

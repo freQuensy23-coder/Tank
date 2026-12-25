@@ -12,7 +12,7 @@ import (
 )
 
 const oneWatch = `SELECT watch_id, event_id, token_id, kind, origin, role, text, expr, source_id, due_at, expires_at, status,
-	needs_clear, fired_at, consumed_at, created_at FROM tank.watches WHERE watch_id = @id`
+	needs_clear, fired_at, consumed_at, created_at, every_min FROM tank.watches WHERE watch_id = @id`
 
 const SettleBudget = 8 * time.Second
 

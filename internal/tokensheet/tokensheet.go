@@ -227,7 +227,7 @@ func (s *Service) Propose(
 func checkGrounds(
 	ctx context.Context, q store.Querier, event rows.Event, tokenID string, factIDs []string,
 ) error {
-	if !affects(event, tokenID) {
+	if !slices.Contains(event.TokenIDs, tokenID) {
 		return fault.Value("The current event must affect this token")
 	}
 	if len(factIDs) == 0 {
@@ -243,15 +243,6 @@ func checkGrounds(
 		}
 	}
 	return nil
-}
-
-func affects(event rows.Event, tokenID string) bool {
-	if slices.Contains(eventdom.Mentioned(event), tokenID) {
-		return true
-	}
-	return event.Beneficiaries != nil && slices.ContainsFunc(event.Beneficiaries.Edges, func(edge record.Record) bool {
-		return record.Str(edge, "token_id") == tokenID
-	})
 }
 
 func checkReplacement(tokenID, before, after string, expansion bool) error {
