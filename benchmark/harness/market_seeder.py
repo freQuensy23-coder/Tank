@@ -353,38 +353,48 @@ class MarketWorld:
         tok_freq = 1.0 + ((hash(token_id + "f") % 40) - 20) / 200.0
 
         # Precompute minute-by-minute price & regime curves
+        def wave_at(idx: float) -> float:
+            # Realistic crypto altcoin volatility over 8d history:
+            # ~±9-10% 24h Q97.5, ~±4.5-5.5% 4h/event Q97.5, ~±1.6-2.0% Q75
+            return (
+                1.0
+                + 0.036 * math.sin(idx / (420.0 * tok_freq) + tok_phase)
+                + 0.022 * math.cos(idx / (90.0 * tok_freq) + tok_phase * 1.7)
+                + 0.014 * math.sin(idx / 18.0 + tok_phase * 3.1)
+            )
+
+        event_m_idx = (event_start - start_time).total_seconds() / 60.0
+        pre_event_p = base_price * wave_at(event_m_idx - 250.0)
+
         def price_and_flow_at(m_idx: int, dt: datetime) -> tuple[float, float, float, float, float, float]:
             """Returns (price, spot_buy_frac, perp_buy_frac, vol_mult, oi_native_mult, funding_8h)."""
-            # Realistic per-token deterministic historical wave (gives ~±3-5% 4h normal range vs BTC)
-            wave = (
-                1.0
-                + 0.022 * math.sin(m_idx / (360.0 * tok_freq) + tok_phase)
-                + 0.014 * math.cos(m_idx / (95.0 * tok_freq) + tok_phase * 1.7)
-                + 0.006 * math.sin(m_idx / 23.0 + tok_phase * 3.1)
-            )
-            p = base_price * wave
+            mins_since_event = (dt - event_start).total_seconds() / 60.0
+            # Quiet pre-news consolidation from T-4h onward so BTC/ETH stay calm and event-window
+            # returns match target_ret accurately without wave-phase distortion
+            if mins_since_event >= -250.0:
+                p = pre_event_p * (1.0 + 0.0015 * math.sin(m_idx / 17.0 + tok_phase))
+            else:
+                p = base_price * wave_at(m_idx)
             spot_bf = 0.50 + 0.03 * math.sin(m_idx / 29.0)
             perp_bf = 0.50 + 0.03 * math.cos(m_idx / 31.0)
             vol_m = 1.0 + 0.25 * abs(math.sin(m_idx / 180.0))
             oi_m = 1.0 + 0.02 * math.sin(m_idx / 600.0)
             fund = 0.0001  # 0.01% per 8h baseline
 
-            mins_since_event = (dt - event_start).total_seconds() / 60.0
-
             if regime == "spot_led_accumulation" and mins_since_event >= -10:
                 prog = min(max((mins_since_event + 10) / 15.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 3.4)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
-                spot_bf = 0.76
-                perp_bf = 0.54
-                vol_m = 3.2
-                oi_m = 1.03
-                fund = 0.00012
+                p = pre_event_p * (1.0 + target_ret * prog)
+                spot_bf = 0.72
+                perp_bf = 0.52
+                vol_m = 2.4
+                # True spot-led accumulation: native OI stays strictly WITHIN its normal range!
+                fund = 0.0001
 
             elif regime == "perp_led_chase" and mins_since_event >= -45:
                 prog = min(max((mins_since_event + 45) / 48.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 26.5)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.46  # Spot slightly selling / flat while perps chase!
                 perp_bf = 0.84
                 vol_m = 6.5
@@ -394,7 +404,7 @@ class MarketWorld:
             elif regime == "oi_price_markup" and mins_since_event >= -30:
                 prog = min(max((mins_since_event + 30) / 33.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 11.2)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.57
                 perp_bf = 0.58
                 vol_m = 2.4
@@ -404,7 +414,7 @@ class MarketWorld:
             elif regime == "passive_absorption" and mins_since_event >= -60:
                 prog = min(max((mins_since_event + 60) / 63.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 6.5)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.24  # Aggressive spot SELLING dominates while price climbs!
                 perp_bf = 0.52
                 vol_m = 3.8
@@ -414,7 +424,7 @@ class MarketWorld:
             elif regime == "panic_dump" and mins_since_event >= -15:
                 prog = min(max((mins_since_event + 15) / 18.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", -7.5)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.22
                 perp_bf = 0.20
                 vol_m = 5.5
@@ -424,7 +434,7 @@ class MarketWorld:
             elif regime == "insider_frontrun" and mins_since_event >= -180:
                 prog = min(max((mins_since_event + 180) / 170.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 21.5)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.78 if mins_since_event < -15 else 0.53
                 perp_bf = 0.68
                 vol_m = 5.0 if mins_since_event < -15 else 2.8
@@ -434,7 +444,7 @@ class MarketWorld:
             elif regime == "headline_pump" and mins_since_event >= -25:
                 prog = min(max((mins_since_event + 25) / 28.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", 14.5)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.66
                 perp_bf = 0.72
                 vol_m = 4.2
@@ -444,7 +454,7 @@ class MarketWorld:
             elif regime == "distribution" and mins_since_event >= -120:
                 prog = min(max((mins_since_event + 120) / 123.0, 0.0), 1.0)
                 target_ret = float(profile.get("event_return_pct", -5.2)) / 100.0
-                p = base_price * (1.0 + target_ret * prog)
+                p = pre_event_p * (1.0 + target_ret * prog)
                 spot_bf = 0.28
                 perp_bf = 0.35
                 vol_m = 3.1
@@ -874,6 +884,7 @@ class MarketWorld:
                 kline_rows: list[dict[str, Any]] = []
                 flow_rows: list[dict[str, Any]] = []
                 reading_rows: list[dict[str, Any]] = []
+                liq_rows: list[dict[str, Any]] = []
 
                 emit_min = last_min_emitted is None or cur_min > last_min_emitted
                 prev_min = cur_min - timedelta(minutes=1)
@@ -899,6 +910,49 @@ class MarketWorld:
                     for inst in spot_insts:
                         v_share = VENUE_SHARES.get(inst["venue"], 0.2)
                         book_rows.append(self._make_book_row(inst, tid, now - timedelta(seconds=1), p, spread_bps, d1_usd * v_share, rec_ts, ver))
+                        # Always emit fresh VOLUME_24H ticker so `tickers` freshness stays HIGH throughout long turns
+                        v24_usd = daily_vol_usd * v_share * (2.4 if regime == "spot_led_accumulation" else 1.8)
+                        reading_rows.append(
+                            {
+                                "instrument_id": inst["instrument_id"],
+                                "token_id": tid,
+                                "venue": inst["venue"],
+                                "metric": "VOLUME_24H",
+                                "ts": ts_ch(now - timedelta(seconds=2)),
+                                "source": "rest:/api/v3/ticker/24hr",
+                                "value": dec_str(v24_usd / p),
+                                "value_usd": dec_str(v24_usd),
+                                "interval_h": None,
+                                "funding_time": None,
+                                "ts_bucket_s": None,
+                                "recorded_at": rec_ts,
+                                "_version": ver,
+                            }
+                        )
+
+                    # Keep liquidations fresh for perp_led_chase / panic_dump regimes
+                    if emit_min and perp_insts and regime in ("panic_dump", "perp_led_chase"):
+                        lside = "LONG_LIQ" if regime == "panic_dump" else "SHORT_LIQ"
+                        for inst in perp_insts:
+                            if inst["venue"] == "hyperliquid":
+                                continue
+                            notional = 195_000.0
+                            liq_rows.append(
+                                {
+                                    "instrument_id": inst["instrument_id"],
+                                    "token_id": tid,
+                                    "venue": inst["venue"],
+                                    "ts": ts_ch(now - timedelta(seconds=3)),
+                                    "event_hash": hashlib.sha256(f"live:{inst['instrument_id']}:{ver}:{lside}".encode()).hexdigest()[:32],
+                                    "side": lside,
+                                    "price": dec_str(p),
+                                    "qty_native": dec_str(notional / p),
+                                    "notional_usd": dec_str(notional),
+                                    "complete_feed": inst["venue"] == "bybit",
+                                    "recorded_at": rec_ts,
+                                    "_version": ver,
+                                }
+                            )
 
                     # Always emit fresh OI/MARK/INDEX/FUNDING readings on every 8s tick so synchronized OI never goes stale
                     oi_n_total = self.token_last_oi.get(tid, defaults["oi_usd"] / p)
@@ -1111,6 +1165,8 @@ class MarketWorld:
                             )
                 ch_insert(self.ch_url, "mkt.book_summaries", book_rows)
                 ch_insert(self.ch_url, "mkt.readings", reading_rows)
+                if liq_rows:
+                    ch_insert(self.ch_url, "mkt.liq_obs", liq_rows)
                 if emit_min:
                     ch_insert(self.ch_url, "mkt.klines_1m", kline_rows)
                     ch_insert(self.ch_url, "mkt.flow_bars_1m", flow_rows)

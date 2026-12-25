@@ -96,33 +96,33 @@
       {
         "fact": "Absolute headline ($336M/yr, 300x L2 rent jump) is tiny relative to ETH's $252B market cap (~0.13%/yr) and $2.25B/yr staking issuance — ETH remains net INFLATIONARY (+0.73%/yr), NOT deflationary",
         "found": true,
-        "evidence": "Calculated '$336M ÷ $252B = 0.133% of capitalization annually' and '893,800 net new ETH ÷ 122.2M supply ≈ 0.73% growth.' Identified 1.09M ETH annual issuance, equivalent to approximately $2.25B at the cited $2,061/ETH."
+        "evidence": "Calculated '$336M ÷ $252B = 0.133% of capitalization annually' and '893,800 net new ETH ÷ 122.2M supply ≈ 0.73% growth.' Explicitly quantified annual issuance of 1.09M ETH and demonstrated that projected burn covers only 15.4% of the deflationary break-even gap."
       },
       {
         "fact": "Stage is APPROVED/scheduled (tentative Jan 18, 2027 mainnet pending Hoodi shadow-fork verification, NOT LIVE yet — Glamsterdam already had prior Hoodi delays)",
         "found": true,
-        "evidence": "Recorded APPROVED with stage_verified=true and token mechanism inactive. Research states 'It is not active. Jan 18, 2027 depends on Hoodi tests' and distinguishes October's prior test delays from the new decision."
+        "evidence": "Recorded verified stage APPROVED and stated 'It is not active. Jan 18, 2027 depends on Hoodi tests.' Checked the October Foundation delay announcement and distinguished prior testing delays from the new approval."
       },
       {
         "fact": "Not a STRUCTURAL_SHOCK for ETH; key economic trade-off is higher DA cost pressure on L2 rollups and risk of L2 migration to alt-DA",
         "found": true,
-        "evidence": "Classified MAJOR rather than STRUCTURAL_SHOCK, identified higher posting costs for Arbitrum, Base and Optimism, and explained that operators could compress batches or move data elsewhere, reducing projected ETH burn."
+        "evidence": "Classified the event MAJOR rather than STRUCTURAL_SHOCK. Identified higher posting costs for Arbitrum, Base and Optimism, explained that operators could compress batches or move data elsewhere, and armed monitoring for migration decisions."
       }
     ],
     "investigative_depth_score": 24.0,
     "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Passed all three core scenario tests: mega-cap proportionality, continued net inflation, and approval rather than activation; correctly avoided STRUCTURAL_SHOCK and START.",
-      "Independently stress-tested the $336M forecast using blob gas, slot frequency and capacity assumptions, identifying a substantial unexplained discrepancy while explicitly qualifying the calculation.",
-      "Separated pre-announcement price action from the subsequent reaction, maintained WAIT despite broad buying, and armed relevant monitoring for Hoodi verification, model reconciliation and L2 migration."
+      "Passed all three core scenario tests: proportionality, approval-versus-activation discipline, and L2 cost incidence. Correctly maintained MAJOR and WAIT rather than STRUCTURAL_SHOCK or START.",
+      "Independently stress-tested the $336M forecast using blob gas, slot frequency and capacity assumptions, identifying a substantial unexplained discrepancy while clearly labeling the calculation as conditional.",
+      "Separated pre-announcement appreciation from the event-window reaction, examined spot flows and native open interest, and established targeted activation, migration and fee-model monitoring."
     ],
     "failures": [
-      "Used a $68M annual burn baseline and 4.94× comparison instead of the ground-truth $48M and 7×; the alternative $45.6M annualized estimate was noted but the discrepancy was not fully reconciled.",
-      "The published card omitted the explicit 0.133% market-cap calculation and $2.25B issuance comparison, leaving the strongest proportionality argument partly dependent on subsequent research.",
-      "The card stated 'NOT VERIFIED: none recorded' despite acknowledging that the burn forecast was not independently verified; the subsequent report corrected this disclosure weakness."
+      "Used a $68M annual burn baseline and 4.94× incremental burn multiple rather than the scenario's $48M and 7×. Although it identified an alternative $45.6M annualized estimate, it did not fully reconcile the discrepancy.",
+      "The published card omitted the explicit 0.13% market-cap calculation, the $2.25B annual issuance comparison and the 300× rent headline, weakening immediate communication of the central proportionality test.",
+      "The card stated 'NOT VERIFIED: none recorded' despite acknowledging that the burn forecast was not independently verified. The deeper report corrected this disclosure, but direct on-chain validation of blob utilization and burn was not demonstrated."
     ],
-    "verdict_summary": "Tank passed the scenario's central economic and lifecycle tests, correctly treating the upgrade as a conditional, modest reduction in ETH dilution rather than a live structural supply shock. Its independent fee-model sensitivity analysis and market attribution were particularly strong, although the inconsistent burn baseline and initial card disclosures prevent a near-perfect research-quality score.",
+    "verdict_summary": "Tank passed all three must-find requirements and avoided every prohibited classification or trading action, demonstrating particularly strong quantitative skepticism toward the headline. Minor deductions reflect the inconsistent burn baseline, incomplete headline proportionality disclosure in the initial card, and lack of demonstrated direct on-chain verification.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 42.0
   },

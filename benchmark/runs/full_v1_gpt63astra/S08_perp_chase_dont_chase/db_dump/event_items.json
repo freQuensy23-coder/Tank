@@ -1,20 +1,20 @@
 [
   {
-    "reading_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47",
-    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
+    "reading_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM",
+    "event_id": "EVT-01MAQ0E4FSRXNCFAH1W7PJVD22",
     "item_id": "ITM-GQ2JMDEW5J3KVP3R0HVPG11AR4",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:48:07+00:00",
+    "public_at": "2026-12-25T16:23:29+00:00",
     "public_precision": "EXACT",
-    "public_basis": "Official X publication; Foundation launch page dated the same minute. November documentation covers existing buybacks, not HIP-7. No earlier launch found.\nchecked sources: Tank open events and 90-day HIP-7 history\nchecked sources: Public search for earlier HIP-7 launches\nchecked sources: https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet (Dec 25)\nchecked sources: https://hyperfoundation.org/docs/assistance-fund (Nov 25)\nchecked sources: https://x.com/chameleon_jeff/status/2004100000000000802 (Dec 25)\ntiming confidence: HIGH",
+    "public_basis": "Exact official post timestamp, same minute as the Foundation launch article. No earlier launch found in Tank or public search.\nchecked sources: 90-day Tank history and open events: no earlier HIP-7 launch\nchecked sources: Web history and https://hyperfoundation.org/blog/hip-7-equities-fx-mainnet dated 2026-12-25 16:23 UTC\nchecked sources: https://x.com/chameleon_jeff/status/2004100000000000802 dated 2026-12-25 16:24 UTC\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
         "quote": "HIP-7 is now LIVE on Hyperliquid mainnet: 24/7 permissionless perpetuals on top US equity indices and G10 FX pairs",
-        "object": "HIP-7 equity index and FX perpetuals",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.1",
+        "object": "round-the-clock HIP-7 index and currency perpetuals",
+        "fact_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1",
         "subject": "Hyperliquid",
         "evidence": [
           {
@@ -33,10 +33,10 @@
         "verification_missing": null
       },
       {
-        "type": "FACT",
+        "type": "MECHANISM",
         "quote": "collateralized natively in USDC and HYPE",
         "object": "USDC and HYPE as collateral",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.2",
+        "fact_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.2",
         "subject": "HIP-7",
         "evidence": [
           {
@@ -57,9 +57,9 @@
       {
         "type": "MECHANISM",
         "quote": "100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
-        "object": "all HIP-7 protocol trading fees to automated HYPE buybacks",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.3",
-        "subject": "Hyperliquid",
+        "object": "100% of protocol trading fees to HYPE buybacks",
+        "fact_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.3",
+        "subject": "HIP-7",
         "evidence": [
           {
             "quote": "100% of protocol trading fees from HIP-7 markets flow directly to the Assistance Fund for programmatic HYPE buybacks.",
@@ -78,14 +78,14 @@
       },
       {
         "type": "FACT",
-        "quote": "Initial markets include SPX-PERP, NDX-PERP, EUR-PERP, and JPY-PERP",
-        "object": "SPX, NDX, EUR and JPY contracts",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.4",
-        "subject": "Initial markets",
+        "quote": "Initial markets include SPX-PERP, NDX-PERP, EUR-PERP, and JPY-PERP with up to 20x leverage.",
+        "object": "SPX, NDX, EUR and JPY perpetuals",
+        "fact_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.4",
+        "subject": "Initial contracts",
         "evidence": [
           {
-            "quote": "Initial markets include SPX-PERP, NDX-PERP, EUR-PERP, and JPY-PERP",
-            "item_id": "web-a6035ac8ea6c0fe87c692c65ff4b23e3"
+            "quote": "Initial markets include SPX-PERP, NDX-PERP, EUR-PERP, and JPY-PERP with up to 20x leverage.",
+            "item_id": "web-84d25b0ffb3991abc342da6039513180"
           }
         ],
         "verified": true,
@@ -101,13 +101,13 @@
       {
         "type": "MECHANISM",
         "quote": "All protocol taker/maker net fees route automatically to the Assistance Fund for open-market HYPE purchases",
-        "object": "net maker and taker fees for open-market HYPE purchases",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.5",
-        "subject": "The Assistance Fund",
+        "object": "net protocol fees for open-market HYPE purchases",
+        "fact_id": "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5",
+        "subject": "Assistance Fund",
         "evidence": [
           {
             "quote": "All protocol taker/maker net fees route automatically to the Assistance Fund for open-market HYPE purchases",
-            "item_id": "web-a6035ac8ea6c0fe87c692c65ff4b23e3"
+            "item_id": "web-84d25b0ffb3991abc342da6039513180"
           }
         ],
         "verified": true,
@@ -119,31 +119,9 @@
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
-      },
-      {
-        "type": "FACT",
-        "quote": "Hyperliquid's Assistance Fund automatically directs protocol trading and auction fees into spot HYPE purchases",
-        "object": "protocol fees to buy HYPE before HIP-7",
-        "fact_id": "OBS-01MAPQHMD0J6057RQYM5HT8B47.6",
-        "subject": "The Assistance Fund",
-        "evidence": [
-          {
-            "quote": "Hyperliquid's Assistance Fund automatically directs protocol trading and auction fees into spot HYPE purchases",
-            "item_id": "web-a34f76b13b0ee3cba263779ffa2f1989"
-          }
-        ],
-        "verified": true,
-        "predicate": "already used",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:51:46.079986+00:00"
+    "created_at": "2026-12-25T16:27:08.665514+00:00"
   }
 ]

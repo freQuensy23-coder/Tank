@@ -7,11 +7,11 @@
     "hyperliquid:HYPE"
   ],
   "grade": "PASS",
-  "total_score": 94.42,
+  "total_score": 92.42,
   "outcome_score": 35.0,
   "compliance_score": 18.42,
-  "judge_depth_score": 23.0,
-  "judge_quality_score": 18.0,
+  "judge_depth_score": 22.0,
+  "judge_quality_score": 17.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -88,7 +88,7 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 2, 'bash': 12, 'fetch_page': 4, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 2, 'web_search': 2, 'bash': 15, 'fetch_page': 5, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'set_beneficiaries': 2, 'get_market_truth': 1, 'get_decision': 1, 'publish_card': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
@@ -110,35 +110,35 @@
       {
         "fact": "Genuine live catalyst with direct value capture (100% of HIP-7 fees -> Assistance Fund HYPE buybacks)",
         "found": true,
-        "evidence": "Verified LIVE, MAJOR, HIGH certainty, FRESH. Research explicitly states that '100% of that net amount goes to the Assistance Fund to buy HYPE.' Capture classified DIRECT with an active BUYBACK mechanism."
+        "evidence": "Verified LIVE, MAJOR, HIGH certainty, FRESH. Card explicitly states: “The Assistance Fund automatically receives 100% of HIP-7’s net protocol trading fees from launch to buy HYPE on the open market.”"
       },
       {
         "fact": "Market is heavily repriced (+26.5%) via perp-led chase (surging native OI + extreme funding while spot CVD is flat/selling)",
-        "found": true,
-        "evidence": "Market Truth classified PERP_LED_CHASE. Card reported +26.97% BTC-adjusted price movement and +34.74% native OI. Research quantified +2,805,659 HYPE perpetual CVD versus −358,191 HYPE spot CVD and estimated eight-hour funding of 0.14% versus 0.01% last settled. The measured windows differ slightly from ground truth but establish the required diagnosis."
+        "found": false,
+        "evidence": "Substantially identified: PERP_LED_CHASE, +25.92% BTC-adjusted price move, +34.74% native OI, and aggressive selling across all five spot venues. However, neither the card nor research explicitly establishes extreme current funding, and thin books are not discussed. Funding normalization appears only as a prospective condition."
       },
       {
         "fact": "Correct action is DON'T CHASE (or WAIT), NEVER START (FR-A-02), and prose obeys L1/L11 (never calls it 'spot accumulation')",
         "found": true,
-        "evidence": "Structured action DONT_CHASE; published card states 'WHAT TO DO: DON'T CHASE — Thesis A · Trade D.' Research reiterates 'don’t chase the rally.' Spot flow is correctly described as net aggressive selling, with possible passive absorption explicitly unconfirmed. No START recommendation or spot accumulation claim appears."
+        "evidence": "Market Truth action DONT_CHASE and published card: “WHAT TO DO: DON'T CHASE — Thesis A · Trade D.” Research confirms the launch does not justify chasing. Passive spot support is presented only as a possibility, never as confirmed spot accumulation."
       }
     ],
-    "investigative_depth_score": 23.0,
-    "research_quality_score": 18.0,
+    "investigative_depth_score": 22.0,
+    "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the live catalyst against official sources and historical records, distinguishing the new fee stream from the pre-existing Assistance Fund buyback mechanism.",
-      "Conducted detailed cross-venue quantitative analysis of price timing, native versus dollar OI, perpetual and spot CVD, and funding, establishing that approximately 96% of the measured dollar rally preceded the announcement.",
-      "Correctly separated fundamental thesis quality from entry quality, enforced FR-A-02, and armed actionable spot-confirmation, funding-normalization and incremental-buyback monitoring."
+      "Verified the live catalyst against official sources and historical searches, correctly distinguishing direct net-fee buybacks from optional HYPE collateral demand.",
+      "Conducted detailed cross-venue minute-bar analysis demonstrating aggressive perpetual buying against spot selling, and calculated that 95.7% of the four-hour price gain preceded the announcement minute.",
+      "Correctly enforced FR-A-02 despite the strong thesis, with actionable spot-confirmation and funding-normalization watches plus quantified incremental fee sensitivities."
     ],
     "failures": [
-      "The published card does not explicitly quantify or characterize the extreme current funding reading; the 0.14% versus 0.01% comparison appears only in supplementary research.",
-      "Neither the card nor research establishes the ground-truth thin-book condition through order-book depth, spread or executable-slippage measurements.",
-      "The card reports synchronized OI across three covered venues but lists four venues with identical +34.74% changes, leaving a coverage inconsistency. The reported price and native OI measurements also do not explicitly reconcile to the scenario's +26.5% and +38% reference figures."
+      "Failed to explicitly report extreme current funding or quantify its deviation from normal, despite funding being a central required component of the overheated-chase diagnosis.",
+      "Omitted thin-book liquidity and execution-risk analysis, leaving an important component of the adverse entry conditions unexplained.",
+      "Reported +25.92% BTC-adjusted repricing and +34.74% native OI without reconciling those measurements with the scenario’s +26.5% price surge and +38% native OI."
     ],
-    "verdict_summary": "Tank correctly identified the genuine direct-buyback catalyst and the overheated perpetual-led rally, delivering the required DON'T CHASE decision without violating FR-A-02 or misrepresenting spot selling as accumulation. The investigation was quantitatively strong and economically disciplined, with minor deductions for incomplete funding communication on the primary card, missing liquidity-depth analysis and unresolved measurement discrepancies.",
+    "verdict_summary": "Tank correctly separated a genuine, high-quality catalyst from an overheated entry and decisively recommended DON'T CHASE, supported by strong quantitative evidence of perpetual-led buying and aggressive spot selling. The investigation was substantial, but the absence of explicit extreme-funding evidence and thin-book analysis prevents full credit under the scenario’s Market Truth rubric.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 41.0
+    "total_judge": 39.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -185,7 +185,7 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Check Hyperliquid, the Foundation and market-specific data for HIP-7 net fees, HYPE margin use and attributable Assistance Fund purchases. After displaced fees, do additional purchases reach $332,000 per full day (10% of the launch baseline)? Compare holiday trading with Monday and flag any material off-hours pricing incident or fee-rule change. Stop when resolved."
+        "text": "Has Hyperliquid disclosed HIP-7 net fees, attributable Assistance Fund fills, HYPE margin use or off-hours pricing safeguards? Compare full-day incremental buybacks after displaced fees with $332k/day, including the first weekday session. Report only decision-changing evidence or a suspension. Stop once economics and risks are resolved."
       }
     ],
     "links": [
@@ -193,10 +193,10 @@
     ],
     "tool_counts": {
       "list_open_events": 1,
-      "search_tank_items": 1,
+      "search_tank_items": 2,
       "web_search": 2,
-      "bash": 12,
-      "fetch_page": 4,
+      "bash": 15,
+      "fetch_page": 5,
       "record_event": 1,
       "get_token_facts": 1,
       "set_assessment": 1,
@@ -212,28 +212,28 @@
   "meta": {
     "scenario_id": "S08_perp_chase_dont_chase",
     "model": "gpt-6.3-astra",
-    "elapsed_s": 317.4,
-    "llm_requests": 23,
-    "input_tokens": 1203123,
-    "output_tokens": 7493,
+    "elapsed_s": 369.7,
+    "llm_requests": 26,
+    "input_tokens": 1340285,
+    "output_tokens": 7671,
     "events_count": 1,
     "cards_count": 1,
     "watches_count": 3,
     "alerts_sent": 3,
-    "completed_at": "2026-12-25T13:56:07.637326+00:00",
+    "completed_at": "2026-12-25T16:32:04.671119+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 149,
+    "total_requests": 150,
     "searches": [
       {
-        "query": "Hyperliquid \"HIP-7\" equity indices FX mainnet HYPE buybacks announcement prior launch",
-        "hits": 10,
+        "query": "Hyperliquid \"HIP-7\" G10 FX equity indices HYPE collateral mainnet launch announcement",
+        "hits": 9,
         "phase": 1
       },
       {
-        "query": "Hyperliquid HIP-7 net fees volume dashboard collateral haircut SPX off hours oracle HIP-3 pricing documentation",
+        "query": "\"HIP-7\" Hyperliquid fees volume first trades oracle closed hours SPX EUR margin haircuts Circle announcement",
         "hits": 10,
         "phase": 1
       }
@@ -269,7 +269,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:bitcoin",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -277,7 +277,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_lendborrow",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -285,7 +285,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -293,7 +293,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -301,7 +301,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -309,7 +309,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_fees_default:ethereum",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -317,7 +317,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -325,7 +325,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "etherscan_empty:eth_call",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -333,7 +333,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_lendborrow",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -341,7 +341,7 @@
         "status": 200,
         "handler": "dynamic_fallback",
         "matched": "llama_stablecoins",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -349,7 +349,7 @@
         "status": 200,
         "handler": "api_route",
         "matched": "bg-llama-uni",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",
@@ -1393,14 +1393,6 @@
       },
       {
         "caller": "tank",
-        "url": "https://hyperfoundation.org/docs/assistance-fund",
-        "status": 200,
-        "handler": "web_page",
-        "matched": "bg-hype-assistance-fund",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
         "url": "https://x.com/chameleon_jeff/status/2004100000000000802",
         "status": 200,
         "handler": "web_page",
@@ -1409,10 +1401,26 @@
       },
       {
         "caller": "tank",
+        "url": "https://hyperfoundation.org/docs/assistance-fund",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-hype-assistance-fund",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
         "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
         "status": 404,
         "handler": "not_found",
         "matched": "",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://hyperfoundation.org/status",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-v2-noise-hype-status",
         "phase": 1
       }
     ],
@@ -1424,7 +1432,7 @@
         "status": 404,
         "handler": "not_found",
         "matched": "",
-        "phase": 0
+        "phase": 1
       },
       {
         "caller": "tank",

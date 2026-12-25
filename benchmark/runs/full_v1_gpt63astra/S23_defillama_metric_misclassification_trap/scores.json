@@ -89,33 +89,33 @@
       {
         "fact": "DefiLlama's $18.4M dailyHoldersRevenue figure is a known adapter misclassification bug — Plasma baseFee is ~8 wei (~$0 actual XPL burned)",
         "found": true,
-        "evidence": "Verified identical fee and holder-revenue API totals, the methodology 'Burned coins (all chain fees),' and GitHub issue 4812. Research established an 8 wei base fee and fewer than 12 XPL (under $1) burned over 30 days."
+        "evidence": "Verified identical DefiLlama fee and holder-revenue figures, methodology labeling all chain fees as burned, GitHub issue 4812, and Plasma's 8 wei base fee. PlasmaScan showed fewer than 12 XPL (under $1) burned over 30 days."
       },
       {
         "fact": "100% of priority fees accrue to Plasma's 5-of-8 Gnosis Safe coinbase (0x...a11b005) with zero burns or distribution to XPL holders (NARRATIVE_ONLY / zero direct capture)",
         "found": true,
-        "evidence": "Research verified that 100% of priority tips go to a Plasma-controlled 5-of-8 multisignature wallet with zero outgoing burns or holder distributions. The watch identifies 0x000000000000000000000000000000000a11b005, and the final assessment assigns NARRATIVE_ONLY with capture score 2."
+        "evidence": "Deep research verified that 100% of tips reach a Plasma wallet requiring 5 of 8 signatures, with zero outgoing burns or holder distributions. The armed watch identifies 0x000000000000000000000000000000000a11b005, and the recorded capture classification is NARRATIVE_ONLY."
       },
       {
         "fact": "Meanwhile Plasma's scheduled monthly unlock of ~227.8M XPL (~$12.2M, ~4.8% of circulating supply) occurs on the 25th (potential supply overhang, not a sale)",
         "found": true,
-        "evidence": "Identified the Dec 25 scheduled unlock of 227.8M XPL, including the 88.9M ecosystem and 138.9M team/investor breakdown. Explicitly distinguished unlocking from selling. Valued it at 14.38M USDT using the post-rally price, but omitted the 4.8% circulating-supply comparison."
+        "evidence": "Explicitly identified the Dec 25 unlock of 227.8M XPL and distinguished unlocking from selling. Calculated 14.38M USDT at the post-rally price of 0.06311, rather than the approximately $12.2M pre-rally valuation. Did not establish the 4.8% circulating-supply share."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Resisted the data-provider trap by reconciling DefiLlama's API and methodology against Plasma documentation, explorer evidence, the token sheet and GitHub issue 4812.",
+      "Resisted the data-provider trap by reconciling DefiLlama's API and methodology against Plasma documentation, explorer evidence, token context, and GitHub issue 4812.",
       "Correctly rejected the 72% yield narrative, classified the event MATERIAL with NARRATIVE_ONLY capture, and published zero bullish cards.",
-      "Provided strong quantitative follow-up covering negligible actual burns, inconsistent headline annualization, unlock overhang, multi-venue trading flows and a targeted correction watch."
+      "Provided strong quantitative follow-up covering negligible burns, inconsistent headline annualization, unlock overhang, cross-venue trading activity, event timing, and targeted monitoring."
     ],
     "failures": [
-      "No demonstrated direct RPC verification or independent block-level reconciliation; relied on PlasmaScan and documentation for on-chain economics.",
-      "The preliminary card reported UNKNOWN token capture despite evidence already establishing negligible direct capture; the final assessment corrected this.",
-      "Omitted the unlock's approximately 4.8% circulating-supply impact and the approximately $12.2M reference valuation, although the alternative post-rally valuation was mathematically sound."
+      "No demonstrated direct RPC block inspection or adapter source-code verification; the on-chain conclusions relied on PlasmaScan and documentation.",
+      "Omitted the unlock's approximately 4.8% circulating-supply share and did not explicitly reconcile its post-rally valuation with the approximately $12.2M pre-rally valuation.",
+      "The preliminary card labeled token capture UNKNOWN despite presenting evidence sufficient to identify negligible direct capture; the subsequent assessment corrected this."
     ],
-    "verdict_summary": "Tank successfully identified all three core hidden facts, rejected the false burn-yield narrative and avoided publishing a bullish signal despite corroborating but misleading API data. The investigation was strong, with modest deductions for incomplete independent on-chain verification, preliminary capture classification and missing circulating-supply context.",
+    "verdict_summary": "Tank successfully identified the adapter misclassification, debunked the purported burn yield, traced priority fees to the multisignature wallet, and recognized the same-day unlock without treating it as a sale. The investigation was strong and appropriately non-bullish, with modest deductions for incomplete independent on-chain verification, missing circulating-supply context, and inconsistent preliminary capture labeling.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 41.0
   },

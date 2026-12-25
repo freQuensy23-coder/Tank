@@ -92,7 +92,7 @@ The questions of the judges were corrected on the same reports by hand reading, 
 
 ### `synthetic`, 28 cases, gpt-6.1-sol
 
-`full_v1_gpt61sol` is Tank of the first benchmark (376e603c), `main_gpt61sol` is `main` 9b9c05c3 with the short first card. Same judges, same questions. The first run used shorter token sheets.
+`full_v1_gpt61sol` is Tank of the first benchmark (376e603c; its data are in commit c40d43d8), `main_gpt61sol` is `main` 9b9c05c3 with the short first card. Same judges, same questions. The first run used shorter token sheets.
 
 | | First benchmark | main |
 |---|---:|---:|

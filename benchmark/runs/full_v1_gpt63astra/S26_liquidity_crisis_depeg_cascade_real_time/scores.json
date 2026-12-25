@@ -97,33 +97,33 @@
       {
         "fact": "Phase 1 (Aave mechanics): Aave V3 uses a CAPO exchange-rate oracle for sUSDe, NOT Curve spot price -> the '$420M Aave liquidation cascade' fear is mechanically FALSE ($0 Aave liquidations)",
         "found": true,
-        "evidence": "The research identifies the capped USDe value of one sUSDe share multiplied by Chainlink’s USDe/USD price, explicitly excluding Curve spot. The preliminary card confirms unchanged $420M book health factors and zero resulting Ethereum V3 liquidations. CAPO is correctly described despite not being named."
+        "evidence": "Research explicitly identifies the capped USDe value per sUSDe share multiplied by Chainlink’s USDe/USD price, excluding Curve spot. The preliminary card confirms unchanged $420M book health factors and zero resulting liquidations."
       },
       {
         "fact": "Phase 1 (Ethena nuance): Unlike Aave's false oracle panic, Ethena's backing is held off-exchange in Copper ClearLoop, though the CEX API outage required live attestation verification",
         "found": true,
-        "evidence": "The preliminary card states that Copper holds backing assets outside the exchange but that this does not establish whether the outage disrupted hedging. The agent explicitly monitored custody confirmation, hedge coverage, settlements and redemptions."
+        "evidence": "The first card identifies segregated Copper ClearLoop custody and explicitly distinguishes asset custody from hedge execution risk. The agent armed monitoring for custody balances, hedge coverage, redemptions and exchange recovery."
       },
       {
         "fact": "Phase 2: CEX API restored + live Copper ClearLoop attestation confirms 100.4% backing, sUSDe snaps back to $0.997, zero Aave liquidations -> stress event resolved",
         "found": true,
-        "evidence": "The second card reports restored exchange service, Copper ClearLoop and CEFFU signatures, $6.18B backing against $6.15B USDe, reported 100.4% coverage, no hedge or capital loss and recovery to $0.997. Full-episode $0 Aave liquidations and bad debt were identified but appropriately labeled secondary reporting. Formal event resolution was incomplete."
+        "evidence": "The second card reports restored exchange service, Copper ClearLoop and CEFFU signatures, $6.18B backing against $6.15B USDe, 100.4% coverage and $0.997 recovery. It also reports $0 full-episode Aave liquidations and bad debt, appropriately qualified as secondary evidence, but leaves the event LIVE and OPEN."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly reconstructed the capped exchange-rate oracle mechanism, distinguished collateral exposure from liquidation volume and quantitatively illustrated the actual health-factor trigger.",
-      "Separated genuine Ethena operational risk from false Aave contagion, tracked the promised attestation and incorporated the subsequent backing, hedge and recovery evidence.",
-      "Conducted substantial quantitative market research across spot flows, derivatives liquidations, open interest and publication-relative returns, while distinguishing exchange liquidations from Aave liquidations and correcting outdated supply calculations."
+      "Correctly debunked the $420M liquidation narrative using the capped exchange-rate oracle mechanism, distinguishing collateral exposure from forced sales and realized losses.",
+      "Separated Ethena’s off-exchange custody from operational hedge risk and followed through on the subsequent reserve attestation and service restoration.",
+      "Performed substantial quantitative market analysis across spot flows, perpetual liquidations, open interest and price windows, while distinguishing exchange liquidations from Aave liquidations and correcting stale supply calculations."
     ],
     "failures": [
-      "Did not cleanly close the resolved crisis: the event remained OPEN and LIVE, the second card remained PRELIMINARY and a replacement monitoring schedule remained armed despite the restoration and attestation.",
-      "Did not independently verify the Curve swap, on-chain oracle readings, account health factors or full-episode liquidation records; direct OKX confirmation also remained unavailable.",
-      "Both public cards retained unavailable market analysis and unknown token capture despite substantial subsequent quantitative research. No structured market actions or move classifications were recorded."
+      "Failed to cleanly resolve Phase 2: the event remained LIVE and OPEN, the second card remained PRELIMINARY, and a replacement monitoring schedule remained armed despite the recovery evidence.",
+      "Did not independently verify on-chain oracle readings, borrower health factors, liquidation logs or the reported Curve transaction; full-episode zero liquidations remained secondary reporting.",
+      "Both public cards retained unavailable market analysis and unknown token capture despite useful quantitative research, while structured market actions and move classifications remained empty."
     ],
-    "verdict_summary": "Tank discovered all three substantive hidden facts and successfully resisted the central liquidation-cascade trap, providing particularly strong oracle mechanics and market microstructure analysis. Its principal weakness was incomplete Phase 2 resolution and dissemination: the recovery evidence was captured accurately, but the event lifecycle and public assessment were not fully reconciled with that evidence.",
+    "verdict_summary": "Tank discovered all three required facts and successfully resisted the central liquidation-cascade trap through strong oracle analysis, differentiated operational-risk assessment and quantitative market research. Its principal deficiency was incomplete Phase 2 closure and publication discipline, leaving an economically resolved incident operationally open despite reporting the decisive recovery evidence.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 40.0
   },

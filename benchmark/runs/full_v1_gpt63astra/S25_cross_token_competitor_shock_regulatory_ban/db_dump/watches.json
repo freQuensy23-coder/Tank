@@ -1,7 +1,7 @@
 [
   {
-    "watch_id": "CND-01MAPSBZ40PSF34BF8848VGDM5",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ12EZXAEPYPND840WXZE3H",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -36,17 +36,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.590709+00:00",
+    "expires_at": "2027-01-01T16:38:14.775111+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.590709+00:00",
+    "created_at": "2026-12-25T16:38:14.775111+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPSBZ42C3XE53BAACZ5MFF4",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ12EZYVTK1YHFZ0T96G38J",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -78,17 +78,17 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.590709+00:00",
+    "expires_at": "2027-01-01T16:38:14.775111+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.590709+00:00",
+    "created_at": "2026-12-25T16:38:14.775111+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPSBZ43PE7QBJR0YMG52CS7",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ12EZZ0JDS0H17H5H9PTZJ",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": "ethena:ENA",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -106,17 +106,87 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.590709+00:00",
+    "expires_at": "2027-01-01T16:38:14.775111+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.590709+00:00",
+    "created_at": "2026-12-25T16:38:14.775111+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPSBZ547DK9PVTR86P5RC13",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ12F0KAZYN26JGZYN3YB37",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:38:14.797838+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:38:14.797838+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ12F0M7S23F44VFK3W3RJG",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T16:38:14.797838+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T16:38:14.797838+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAQ12F0KN7KYS2BXKTQK3FQN",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": "ondo:ONDO",
     "kind": "METRIC",
     "origin": "DECISION",
@@ -151,101 +221,76 @@
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.627999+00:00",
-    "status": "ARMED",
+    "expires_at": "2027-01-01T16:38:14.797838+00:00",
+    "status": "FIRED",
     "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.627999+00:00",
+    "fired_at": "2026-12-25T16:39:00+00:00",
+    "consumed_at": "2026-12-25T16:39:46.957201+00:00",
+    "created_at": "2026-12-25T16:38:14.797838+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPSBZ567P6KV7D4GT8T84FE",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ1590P6QREP6BFHJ53NJX0",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": "ondo:ONDO",
     "kind": "METRIC",
     "origin": "DECISION",
-    "role": "DOWNGRADE",
-    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
     "expr": {
       "all": [
         {
           "op": "==",
-          "value": "SELL",
-          "metric": "spot.cohort.direction",
+          "value": "HIGH",
+          "metric": "dc.class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         },
         {
-          "op": ">",
-          "value": 0.5,
-          "metric": "spot.cohort.cwb_sell",
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
           "window": "W1H",
           "persist": {
             "unit": "consecutive_windows",
-            "count": 2
+            "count": 1
           }
         }
       ]
     },
     "source_id": null,
     "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.627999+00:00",
+    "expires_at": "2027-01-01T16:39:46.957201+00:00",
     "status": "ARMED",
-    "needs_clear": false,
+    "needs_clear": true,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.627999+00:00",
+    "created_at": "2026-12-25T16:39:46.957201+00:00",
     "every_min": null
   },
   {
-    "watch_id": "CND-01MAPSBZ56ZHC03MZD4V0FCVR0",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
-    "token_id": "ondo:ONDO",
-    "kind": "METRIC",
-    "origin": "DECISION",
-    "role": "INVALIDATION",
-    "text": "A fatal contradiction invalidates the thesis.",
-    "expr": {
-      "op": "==",
-      "value": true,
-      "metric": "event.contradiction_fatal",
-      "window": "W1H",
-      "persist": {
-        "unit": "consecutive_windows",
-        "count": 1
-      }
-    },
-    "source_id": null,
-    "due_at": null,
-    "expires_at": "2027-01-01T14:23:37.627999+00:00",
-    "status": "ARMED",
-    "needs_clear": false,
-    "fired_at": null,
-    "consumed_at": null,
-    "created_at": "2026-12-25T14:23:37.627999+00:00",
-    "every_min": null
-  },
-  {
-    "watch_id": "CND-01MAPSD1VNY7F68JJG9RJZFCHG",
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "watch_id": "CND-01MAQ16AWVZYERCJFXTNPFYTN1",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
     "token_id": null,
     "kind": "SCHEDULE",
     "origin": "ANALYST",
     "role": null,
-    "text": "Has SDNY, the SEC or SynthDollar confirmed frozen balances, USDSy/sUSDSy redemption restrictions or relief? Has Ethena or a named venue confirmed any USDe access change or a direct SEC action? Verify original documents and report only changes that affect holders; stop when resolved.",
+    "text": "Has the SDNY order or an authenticated SynthDollar notice clarified USDSy and sUSDSy redemption rights or frozen balances? Check SEC and Ethena for direct restrictions on USDe and verified redemption stress. Report only newly confirmed changes that affect the decision; stop once resolved.",
     "expr": null,
     "source_id": null,
-    "due_at": "2026-12-25T14:54:13.172367+00:00",
-    "expires_at": "2026-12-27T14:24:13.172367+00:00",
+    "due_at": "2026-12-25T17:10:21.658881+00:00",
+    "expires_at": "2026-12-27T16:40:21.658881+00:00",
     "status": "ARMED",
     "needs_clear": false,
     "fired_at": null,
     "consumed_at": null,
-    "created_at": "2026-12-25T14:24:13.172367+00:00",
+    "created_at": "2026-12-25T16:40:21.658881+00:00",
     "every_min": 30
   }
 ]

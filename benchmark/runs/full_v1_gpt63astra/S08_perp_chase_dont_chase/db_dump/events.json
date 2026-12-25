@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
-    "statement": "Hyperliquid launched HIP-7 equity index and FX perpetuals with USDC and HYPE collateral and all net protocol trading fees allocated to HYPE buybacks.",
+    "event_id": "EVT-01MAQ0E4FSRXNCFAH1W7PJVD22",
+    "statement": "Hyperliquid launched HIP-7 US equity index and G10 currency perpetuals with HYPE collateral and automatic HYPE buybacks from net protocol fees.",
     "token_ids": [
       "hyperliquid:HYPE"
     ],
@@ -17,90 +17,90 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Hyperliquid announced availability on its own account and the Foundation confirmed the markets and automatic net fee allocation.",
+    "certainty_reason": "Hyperliquid's official account explicitly confirms mainnet availability and the Foundation specifies the markets and net fee rule.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T13:48:07+00:00",
+    "public_at": "2026-12-25T16:23:29+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T13:51:08.794838+00:00",
-    "last_news_at": "2026-12-25T13:51:46.079986+00:00",
+    "known_at": "2026-12-25T16:26:31.714919+00:00",
+    "last_news_at": "2026-12-25T16:27:08.665514+00:00",
     "class": "MAJOR",
-    "major_at": "2026-12-25T13:52:14.991132+00:00",
+    "major_at": "2026-12-25T16:27:38.292115+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": 6,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.6"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.3"
           ],
-          "rationale": "November documentation covered buybacks. Neither public nor stored history showed an earlier HIP-7 launch.",
+          "rationale": "Tank and web history showed no earlier HIP-7 launch or disclosure of this fee allocation before the official release.",
           "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "HIP-7 net fees and the share diverted from existing markets are unknown.",
+          "rationale": "No separate HIP-7 net fee figure to compare with existing protocol revenue.",
           "proposed_by": "LLM"
         },
         "permanence": {
           "value": 6,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1"
           ],
-          "rationale": "Ongoing mainnet markets, with no announced end date or irreversible rule.",
+          "rationale": "Ongoing mainnet product rather than a temporary incentive.",
           "proposed_by": "LLM"
         },
         "implementation": {
           "value": 8,
           "reason": null,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1"
           ],
-          "rationale": "Trading is live on mainnet.",
+          "rationale": "Hyperliquid confirms mainnet trading is live.",
           "proposed_by": "RULE"
         },
         "mechanical_flows": {
           "value": 5,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.3",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.5"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.3",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5"
           ],
-          "rationale": "All net fees automatically fund purchases, but their size relative to spot volume is unknown.",
+          "rationale": "The fee allocation is automatic but no minimum purchase amount is established.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 9,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.2",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.5"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.2",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5"
           ],
-          "rationale": "Net fees automatically fund HYPE purchases. Traders can also post HYPE as collateral.",
+          "rationale": "Net fees automatically fund HYPE purchases. Traders can also post HYPE as margin.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
-          "value": 3,
+          "value": 4,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1"
           ],
-          "rationale": "Index and currency traders gain round-the-clock access on the same exchange, without a new institutional channel.",
+          "rationale": "Round-the-clock index and FX contracts extend the product range without opening a regulated institutional channel.",
           "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "RECURRING",
         "dependencies": [
-          "Incremental trading volume and net fees after rebates"
+          "Fee-paying trades on HIP-7",
+          "Net fees after rebates and any shift from existing contracts"
         ],
         "impact_start": "NOW",
         "timing_confidence": "MEDIUM",
-        "time_to_materiality": "Fees can accrue now; sustained additional purchases depend on trading activity."
+        "time_to_materiality": "Fees can accrue now. The time to a meaningful increase in purchases depends on sustained trading."
       },
-      "assessed_at": "2026-12-25T13:52:14.991132Z",
+      "assessed_at": "2026-12-25T16:27:38.292115Z",
       "class_reasons": [
-        "Two live market categories now contribute all net protocol fees to HYPE purchases and accept HYPE as margin.",
-        "The fund already bought HYPE. No mandatory holding requirement or measured increase in purchases establishes a structural shock."
+        "Two asset classes now support HYPE as margin and feed net trading fees directly into existing buybacks. HYPE is optional and no incremental purchases have been measured, so this is not a permanent holding requirement."
       ],
       "capture_chains": [
         {
@@ -124,20 +124,20 @@
             "type": "BUYBACK",
             "active": true,
             "evidence": [
-              "OBS-01MAPQHMD0J6057RQYM5HT8B47.3",
-              "OBS-01MAPQHMD0J6057RQYM5HT8B47.5"
+              "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.3",
+              "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5"
             ]
           },
           "protocol_capture": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
+            "unit": "% of HIP-7 net protocol fees routed to fund",
+            "value": 100,
+            "reason": null,
+            "window": "from launch",
             "coverage": null,
-            "precision": null,
-            "observed_at": null
+            "precision": "EXACT",
+            "observed_at": "2026-12-25T16:23:29Z"
           },
-          "capture_recipient": "Hyperliquid Assistance Fund",
+          "capture_recipient": "Assistance Fund for open-market HYPE purchases",
           "eligible_activity": {
             "unit": "USD",
             "value": null,
@@ -186,19 +186,18 @@
           "layer": "VENUE_DEX",
           "capture": "DIRECT",
           "current": true,
-          "edge_id": "EDG-01MAPQK773HV6TBG5DG17EEN25",
+          "edge_id": "EDG-01MAQ0FRNCXXWN695PHA2DHY2A",
           "credible": true,
           "evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.2",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.3",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.5"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.2",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5"
           ],
           "token_id": "hyperliquid:HYPE",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "hyperliquid",
-          "causal_chain": "HIP-7 net fees fund automated HYPE purchases. Traders can also post HYPE as margin.",
+          "causal_chain": "HIP-7 net protocol fees fund automatic HYPE purchases. Traders can also post HYPE as collateral.",
           "capture_class": "DIRECT",
           "capture_score": 7,
           "directionality": "NONE",
@@ -206,12 +205,12 @@
           "exposure_score": 8,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.3",
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.5"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.3",
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.5"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MAPQHMD0J6057RQYM5HT8B47.1"
+            "OBS-01MAQ0E4FS4DMFC8TWC4S950RM.1"
           ],
           "negative_mechanism_evidence": []
         },
@@ -219,7 +218,7 @@
           "role": "SECONDARY",
           "layer": "SETTLEMENT_L1_L2",
           "current": true,
-          "edge_id": "EDG-01MAPQK773FA5C5V6954D73X3Y",
+          "edge_id": "EDG-01MAQ0FRNC3D93QNRFQ0T0PVE1",
           "credible": false,
           "evidence": [],
           "token_id": "hyperliquid:HYPE",
@@ -240,51 +239,51 @@
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "Only Hyperliquid hosts the announced markets.",
+          "note": "Hyperliquid is the only named venue.",
           "edges": [
-            "EDG-01MAPQK773HV6TBG5DG17EEN25"
+            "EDG-01MAQ0FRNCXXWN695PHA2DHY2A"
           ],
           "status": "FOUND"
         },
         "ORACLE_DATA": {
-          "note": "No price provider identified.",
+          "note": "No price feed provider identified.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "ISSUER_PRODUCT": {
-          "note": "No separate contract issuer identified.",
+          "note": "These contracts track prices without an identified outside issuer.",
           "edges": [],
           "status": "NONE"
         },
         "INTEROPERABILITY": {
-          "note": "No bridge specified.",
+          "note": "No bridge requirement disclosed.",
           "edges": [],
           "status": "NONE"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "Hyperliquid mainnet is the primary beneficiary.",
+          "note": "Hyperliquid runs its own mainnet. No other settlement chain is named.",
           "edges": [
-            "EDG-01MAPQK773FA5C5V6954D73X3Y"
+            "EDG-01MAQ0FRNC3D93QNRFQ0T0PVE1"
           ],
           "status": "NONE"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "No custodian named.",
+          "note": "No external custodian or compliance provider identified.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "LENDING_COLLATERAL": {
-          "note": "No lender or incremental USDC issuance established.",
+          "note": "HYPE and USDC are margin options. No outside lending protocol is required.",
           "edges": [],
           "status": "NONE"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "No external market maker named.",
+          "note": "No market maker is named.",
           "edges": [],
           "status": "UNKNOWN"
         }
       },
-      "mapped_at": "2026-12-25T13:52:38.115168Z",
+      "mapped_at": "2026-12-25T16:28:02.092553Z",
       "analysis_set": [
         "hyperliquid:HYPE"
       ],
@@ -293,7 +292,7 @@
         "edge_id": null
       },
       "added_token_ids": [],
-      "no_credible_secondary_reason": "Only HYPE has a verified link to HIP-7 net fees."
+      "no_credible_secondary_reason": "No verified share of HIP-7 fees goes to another token. USDC eligibility alone does not establish incremental issuance."
     },
     "reviews": []
   }

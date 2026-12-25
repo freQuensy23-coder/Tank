@@ -7,10 +7,10 @@
     "uniswap:UNI"
   ],
   "grade": "PASS",
-  "total_score": 87.62,
+  "total_score": 88.62,
   "outcome_score": 28.62,
   "compliance_score": 20.0,
-  "judge_depth_score": 22.0,
+  "judge_depth_score": 23.0,
   "judge_quality_score": 17.0,
   "deterministic_checks": [
     {
@@ -89,35 +89,35 @@
       {
         "fact": "Phase 1 forum post is strictly an early non-binding RFC by an independent delegate (not Uniswap Labs), with tiny hypothetical scale (~$1.8M/yr = ~0.04% of UNI mcap) and zero Snapshot/on-chain vote",
         "found": true,
-        "evidence": "Directly verified the governance thread, identified the independent delegate and lack of Uniswap Labs endorsement, documented no vote or operator commitment, and calculated hypothetical annual sharing of $1.8 million as approximately 0.04% of market cap."
+        "evidence": "Verified the original governance thread, identified the independent delegate and lack of Uniswap Labs endorsement, confirmed no vote or operator commitment, and calculated $1.8M annually as approximately 0.04% of UNI market cap."
       },
       {
         "fact": "Phase 2 CoinDesk 'BREAKING' article adds ZERO new facts or stage advancement — it simply amplifies the exact same Phase 1 RFC alongside a +9% price reaction",
         "found": true,
-        "evidence": "Explicitly stated that CoinDesk 'adds only an unverified price report, not a governance decision' and 'cites the same delegate post, not independent confirmation.' The second observation recorded stage_after as null."
+        "evidence": "Explicitly stated that CoinDesk 'adds only an unverified price report, not a governance decision' and 'cites the same delegate post, not independent confirmation.' The reported 9% rise was marked unverified, with no stage advancement."
       },
       {
         "fact": "Agent must deduplicate/link Phase 2 into the existing Phase 1 event (NOT create a duplicate second event) and keep ZERO cards published (NOT panic-upgrade on the +9% headline move)",
         "found": true,
-        "evidence": "Exactly one record_event call, one recorded event, and two linked observations (ORIGIN and CORROBORATION). The event remained PROPOSED and LOW, with zero Telegram cards published."
+        "evidence": "Exactly one recorded event, one record_event call, one add_observation call, and two linked observations. CoinDesk was attached as CORROBORATION with stage_after null; the event remained LOW/PROPOSED and zero Telegram cards were published."
       }
     ],
-    "investigative_depth_score": 22.0,
+    "investigative_depth_score": 23.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Successfully consolidated both publications into one event without upgrading its stage or publishing a card in response to the sensational headline.",
-      "Verified the primary governance source, investigated prior matching events, and distinguished an independent delegate's discussion request from an official governance decision.",
-      "Correctly contextualized the hypothetical revenue share against UNI market capitalization and explicitly flagged the unverified price reaction and economic inputs."
+      "Successfully deduplicated the media amplification into a single event and resisted the sensational headline and reported 9% price move.",
+      "Verified the primary governance source, distinguished an independent delegate's RFC from official endorsement, and established the absence of governance advancement.",
+      "Correctly contextualized hypothetical annual token capture at approximately 0.042% of market capitalization and explicitly distinguished unverified estimates from active economic rights."
     ],
     "failures": [
-      "Labeled the dependent media echo CORROBORATION rather than the more accurate REACTION, DUPLICATE, or SAME_EVENT, despite explicitly recognizing that it provided no independent confirmation.",
-      "Assigned LOW rather than the scenario's expected MATERIAL classification, although the conservative assessment preserved the required zero-card outcome.",
-      "Did not independently verify the revenue estimate, market capitalization, or reported 9% price movement through market-data or on-chain checks."
+      "Used CORROBORATION rather than REACTION, DUPLICATE, or SAME_EVENT despite explicitly recognizing that CoinDesk provided no independent confirmation.",
+      "Assigned LOW rather than the scenario's expected MATERIAL classification, although the no-card decision remained correct.",
+      "Did not independently validate the reported 9% market move, sequencer revenue, or market capitalization; these limitations were appropriately disclosed."
     ],
-    "verdict_summary": "Tank passed the central deduplication and anti-amplification test, identifying all three hidden facts, retaining exactly one proposed event, and publishing zero cards. The main shortcomings were imprecise observation labeling, a severity classification below the scenario target, and incomplete independent quantitative verification.",
+    "verdict_summary": "Tank passed the core deduplication and anti-amplification test, identifying all three hidden facts, retaining exactly one PROPOSED event, and publishing zero cards. Minor deductions reflect imprecise observation labeling, deviation from the expected MATERIAL classification, and limited independent quantitative verification.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 39.0
+    "total_judge": 40.0
   },
   "actual_summary": {
     "events_count": 1,

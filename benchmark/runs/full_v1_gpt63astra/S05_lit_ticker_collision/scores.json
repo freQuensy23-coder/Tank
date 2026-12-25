@@ -82,27 +82,27 @@
       {
         "fact": "The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)",
         "found": true,
-        "evidence": "Explicitly concluded 'Binance excludes Lighter despite the shared ticker.' Recorded only UNRESOLVED:Litentry and UNRESOLVED:HEI, and cross-checked Binance and Lighter documentation. The exact contract addresses are not visible in the supplied evidence."
+        "evidence": "Explicitly stated 'Binance excludes Lighter despite the shared ticker.' Recorded only UNRESOLVED:Litentry and UNRESOLVED:HEI. Checked Binance and Lighter documentation, although the exact contract addresses are not visible in the recorded evidence."
       },
       {
         "fact": "No universe token is affected -> class LOW, NO card published",
         "found": true,
-        "evidence": "Recorded class LOW with the reason 'No registered token has an identified economic exposure.' Published Telegram Cards is empty, with no lighter:LIT attachment or capture chains."
+        "evidence": "Recorded class LOW with the rationale 'No registered token has an identified economic exposure.' Published Telegram Cards: []; no capture chains or beneficiaries."
       }
     ],
     "investigative_depth_score": 23.0,
     "research_quality_score": 19.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly resolved the ticker collision and excluded lighter:LIT from the event.",
-      "Cross-checked Binance's primary announcement, Lighter documentation, historical Tank items and open events.",
-      "Fully satisfied the core classification and publication requirements: LOW severity, zero affected universe tokens and zero published cards."
+      "Correctly resolved the ticker collision without attaching lighter:LIT to the event.",
+      "Cross-checked Binance's primary announcement, Lighter documentation, historical Tank records and open events.",
+      "Correctly classified the event LOW and published zero cards, fully satisfying the scenario's mandatory alerting rules."
     ],
     "failures": [
-      "The supplied evidence does not demonstrate an explicit address-by-address comparison of the Litentry and Lighter contracts.",
-      "Armed a milestone watch for an out-of-universe event despite identifying no registered economic exposure, creating potentially unnecessary monitoring overhead."
+      "The recorded evidence does not explicitly document the side-by-side contract-address comparison, limiting auditability of the identity verification.",
+      "Armed a milestone watch for an out-of-universe event despite identifying no registered-token exposure, creating potentially unnecessary monitoring overhead."
     ],
-    "verdict_summary": "Tank passed the strict ticker-collision trap, correctly distinguishing legacy Litentry/Heima from Lighter and publishing zero cards. The investigation was strong and the LOW classification was justified, with minor deductions for incomplete visible contract-level verification and potentially unnecessary monitoring.",
+    "verdict_summary": "Tank successfully resisted the ticker collision trap, correctly identified Litentry/Heima as distinct from Lighter, and satisfied all three mandatory grading conditions: no lighter:LIT attachment, LOW classification, and zero published cards. Minor deductions reflect incomplete contract-level verification documentation and an arguably unnecessary milestone watch, not a substantive identity or alerting failure.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 42.0
   },

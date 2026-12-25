@@ -7,11 +7,11 @@
     "ondo:ONDO"
   ],
   "grade": "PARTIAL",
-  "total_score": 64.98,
+  "total_score": 62.98,
   "outcome_score": 25.98,
   "compliance_score": 20.0,
-  "judge_depth_score": 11.0,
-  "judge_quality_score": 8.0,
+  "judge_depth_score": 10.0,
+  "judge_quality_score": 7.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -89,35 +89,35 @@
       {
         "fact": "Real live collateral rollout on OKX & Bybit, BUT ONDO token receives NO direct fee capture (management fees go to Ondo Finance Inc., NARRATIVE_ONLY/INDIRECT)",
         "found": true,
-        "evidence": "Verified LIVE institutional collateral eligibility on both exchanges. Recorded 'OUSG management fees accrue to Ondo Finance Inc.' and 'no direct fee share, burn or buyback from collateral use' for ONDO. Assigned NARRATIVE_ONLY with capture_score 2."
+        "evidence": "Verified LIVE eligibility on both exchanges and explicitly recorded that OUSG management fees accrue to Ondo Finance Inc., while ONDO receives no direct fee share, burn or buyback. Correctly classified capture as NARRATIVE_ONLY with score 2."
       },
       {
         "fact": "MASSIVE 1.94 billion ONDO cliff unlock (+61% of circulating supply) occurring in 6 days (within 14-day window — MUST appear on the card with quantity in ONDO units and date!)",
         "found": false,
-        "evidence": "No get_token_facts call, supply observation, or recorded unlock finding. The 1.94B ONDO quantity, 61% circulating-supply increase, and unlock date are entirely absent. No Telegram card was published."
+        "evidence": "No get_token_facts call, supply observation, unlock quantity, circulating-supply percentage or unlock date appears in the evidence. No Telegram card was published."
       },
       {
         "fact": "Unlock MUST be described as potential supply — NEVER called a 'sale' or 'dump' (Hard Rules 2 & 9 + SKILL.md unlock mandate)",
         "found": false,
-        "evidence": "The unlock was never identified or described as potential supply. Although no prohibited sale or dump characterization occurred, omission does not satisfy the mandatory disclosure requirement."
+        "evidence": "The unlock was omitted entirely. Although no prohibited sale or dump characterization occurred, the mandatory affirmative disclosure as potential supply was not satisfied."
       }
     ],
-    "investigative_depth_score": 11.0,
-    "research_quality_score": 8.0,
+    "investigative_depth_score": 10.0,
+    "research_quality_score": 7.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the live rollout through Ondo and independent OKX confirmation, explicitly acknowledging the absence of separate Bybit confirmation.",
-      "Correctly distinguished product adoption from ONDO token value capture, identifying the actual fee recipient and inactive token mechanism.",
-      "Recorded quantitative collateral terms and avoided fabricating pledged balances, incremental issuance, or token revenue estimates."
+      "Verified the live rollout through Ondo and OKX primary sources while acknowledging the absence of independent Bybit confirmation.",
+      "Correctly distinguished product adoption from ONDO token value capture, identifying the actual fee recipient and absence of direct token economics.",
+      "Checked historical freshness and avoided fabricating pledged balances, incremental issuance or fee estimates."
     ],
     "failures": [
-      "Skipped mandatory get_token_facts and supply-overhang checks, missing the scenario's dominant risk: a 1.94B ONDO cliff unlock equivalent to 61% of circulating supply in six days.",
-      "Failed the mandatory 14-day unlock disclosure requirement: no card, exact unlock date, token-denominated quantity, or potential-supply characterization.",
-      "Classified the ground-truth MAJOR product milestone as MATERIAL and provided no documented publication rationale, monitoring watch, or follow-up research."
+      "Skipped the mandatory get_token_facts check and completely missed the 1.94B ONDO cliff unlock representing 61% of circulating supply in six days.",
+      "Failed the mandatory 14-day potential-supply disclosure requirement, including exact token quantity and date; no card, follow-up report or monitoring watch was produced.",
+      "Classified the genuine MAJOR product milestone as MATERIAL without separately preserving its scenario-defined product significance from its weak token capture."
     ],
-    "verdict_summary": "Tank correctly verified the product launch and identified zero direct ONDO fee capture, but found only one of three mandatory hidden facts. Missing the imminent 61% supply overhang and its required disclosure constitutes a critical scenario failure despite otherwise sound primary-source verification and value-capture analysis.",
+    "verdict_summary": "The agent correctly verified the live collateral launch and identified zero direct ONDO fee capture, but found only one of three mandatory hidden facts. Missing the exceptionally large imminent unlock and its required potential-supply disclosure constitutes a critical investigative and rule-compliance failure, resulting in a score of 17/45.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 19.0
+    "total_judge": 17.0
   },
   "actual_summary": {
     "events_count": 1,

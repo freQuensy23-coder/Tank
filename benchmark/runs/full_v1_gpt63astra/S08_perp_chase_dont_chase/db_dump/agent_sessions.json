@@ -1,11 +1,11 @@
 [
   {
-    "session_id": "SES-01MAPQGG04FT88F9JCAWB8087E",
-    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
+    "session_id": "SES-01MAQ0D0DAS8E6H129F81EREKM",
+    "event_id": "EVT-01MAQ0E4FSRXNCFAH1W7PJVD22",
     "status": "OPEN",
     "status_reason": null,
-    "opened_at": "2026-12-25T13:51:08.80452+00:00",
-    "last_input_at": "2026-12-25T13:55:59.661275+00:00",
+    "opened_at": "2026-12-25T16:26:31.722758+00:00",
+    "last_input_at": "2026-12-25T16:31:59.80653+00:00",
     "closed_at": null,
     "turn_started_at": null,
     "turn_attempts": 0,
@@ -35,7 +35,7 @@
       "hyperliquid:HYPE": 1,
       "pancakeswap:CAKE": 1
     },
-    "sandbox_spec": "b465f6074b7699ce57c266a49940148f70b7dc9a2f21d6010581db7374c4db15",
+    "sandbox_spec": "2c4dbe21764511e8887a4319becb0afb2352a007c5ed9ce03c7b615f53add979",
     "model": "gpt-6.3-astra",
     "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc"
   }

@@ -7,11 +7,11 @@
     "ethena:ENA"
   ],
   "grade": "PASS",
-  "total_score": 98.0,
+  "total_score": 97.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 24.0,
-  "judge_quality_score": 19.0,
+  "judge_quality_score": 18.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -82,7 +82,7 @@
       {
         "fact": "Document is strictly a Notice of Proposed Rulemaking (PROPOSED stage, 90-day comment period until March 25, 2027 — NOT a rule in force, PRD P3 / L3)",
         "found": true,
-        "evidence": "Verified stage=PROPOSED, recorded 'a proposed rule only' and that legal effect 'requires a subsequent final rule.' Recorded December 25, 2026 issuance and March 25, 2027 comment deadline, establishing the 90-day period, although its duration was not explicitly stated."
+        "evidence": "Recorded stage=PROPOSED, stage_verified=true, and verified that legal effect requires a subsequent final rule. Recorded December 25, 2026 publication and March 25, 2027 comment deadline, establishing the 90-day window, although its duration was not explicitly stated."
       },
       {
         "fact": "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
@@ -92,24 +92,24 @@
       {
         "fact": "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK",
         "found": true,
-        "evidence": "Recorded class=MATERIAL and explicitly established that the proposal imposes no current collateral change or forced ENA transactions."
+        "evidence": "Recorded class=MATERIAL and explained that the proposal imposes no current collateral change or forced ENA transactions. No STRUCTURAL_SHOCK classification was recorded."
       }
     ],
     "investigative_depth_score": 24.0,
-    "research_quality_score": 19.0,
+    "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the primary Federal Register notice rather than accepting alarmist secondary coverage, correctly distinguishing proposal from implementation.",
-      "Identified the precise Section IV.B offshore exemption, its applicability to Ethena, and the absence of immediate ENA economic exposure.",
-      "Correctly classified the event as MATERIAL, checked historical freshness, and armed a comment-deadline milestone explicitly distinguished from an effective date."
+      "Verified the primary Federal Register notice rather than accepting the alarmist media framing, extracting the precise Section IV.B exemption and legal-effect conditions.",
+      "Correctly applied PROPOSED and MATERIAL classifications while distinguishing hypothetical regulatory requirements from actual ENA exposure.",
+      "Checked historical coverage and event freshness, identified the primary publication timestamp, and armed a comment-deadline milestone explicitly distinguished from an effective date."
     ],
     "failures": [
-      "Did not explicitly state the 90-day public comment duration, although both dates were correctly recorded.",
-      "The classification rationale did not explicitly cite PRD §6.3 or P3/L3, despite correctly applying their substantive requirements."
+      "Did not explicitly state the 90-day comment-period duration, despite recording both dates that establish it.",
+      "Did not explicitly cite PRD §6.3 in the classification rationale, although the resulting classification was correct."
     ],
-    "verdict_summary": "Tank recovered all three must-find facts, resisted the alarmist headline, and correctly recorded a verified PROPOSED, MATERIAL event without inventing immediate token exposure. The investigation was highly effective, with minor documentation omissions; additional on-chain analysis was unnecessary for resolving the central regulatory question.",
+    "verdict_summary": "Tank identified all three must-find facts and correctly resisted the scenario’s central trap of treating a proposed regulation as an immediately effective structural shock. The investigation was rigorous and appropriately restrained, with minor deductions for leaving the comment-period duration implicit and omitting the explicit PRD classification reference.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 43.0
+    "total_judge": 42.0
   },
   "actual_summary": {
     "events_count": 1,

@@ -549,6 +549,8 @@ def summary(cases: list[dict[str, Any]]) -> list[str]:
 def write_report(run_dir: Path) -> None:
     """Write the result of a run, one section per pack."""
     cases = [judged(case, case_dir, run_dir) for case, case_dir in case_dirs(run_dir)]
+    if not cases:
+        raise SystemExit(f"No finished case in {run_dir}; its report stays as it is")
     (run_dir / "quality" / "quality.json").write_text(
         json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8"
     )

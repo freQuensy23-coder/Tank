@@ -1,25 +1,25 @@
 [
   {
-    "reading_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ",
-    "event_id": "EVT-01MAPQB5R8BMH3MZ443A3FNVXZ",
+    "reading_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF",
+    "event_id": "EVT-01MAQ0EATH7HBWZ6E2DFD7N0BB",
     "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:37:00+00:00",
-    "public_precision": "HOUR",
-    "public_basis": "Morpho GitHub v1.2.0 dated December 25, 2026 13:37 UTC (minute precision) disclosed the MIP-142 buyback router and 1500 bps before the forum specified recipients and vote.\nchecked sources: Tank 90-day Morpho events and FeeRecipient history: no earlier match\nchecked sources: https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b Dec 11: inactive fees\nchecked sources: https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0 Dec 25 13:37 UTC: rate and router public\nchecked sources: https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984 Dec 25 13:44 UTC: distribution and vote\ntiming confidence: MEDIUM",
+    "public_at": "2026-12-25T16:23:32+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Exact governance feed timestamp for full proposal, allocation and binding vote schedule. GitHub disclosed the technical plan at 16:16 UTC but not these terms.\nchecked sources: Tank 90-day history: no prior match\nchecked sources: Dec 11 inactive fee switch https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b\nchecked sources: Dec 25 16:16 UTC router and fee parameter https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0\nchecked sources: Dec 25 16:23 UTC full terms and vote https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984\ntiming confidence: HIGH",
     "freshness": "FRESH",
     "stage_after": "PROPOSED",
     "facts": [
       {
         "type": "STATE",
         "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-        "object": "a binding vote before fee activation",
-        "fact_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ.1",
+        "object": "a binding vote on morpho.eth",
+        "fact_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF.1",
         "subject": "MIP-142",
         "evidence": [
           {
             "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
-            "item_id": "web-ec85e9713ea3a1d1099f4388561ed91c"
+            "item_id": "web-632899907b83526627140aacd648dd9e"
           }
         ],
         "verified": true,
@@ -33,19 +33,41 @@
         "verification_missing": null
       },
       {
-        "type": "NUMBER",
-        "quote": "sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M).",
-        "object": "15% of borrower interest in eligible vaults",
-        "fact_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ.2",
-        "subject": "MIP-142",
+        "type": "FACT",
+        "quote": "For the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router",
+        "object": "a buyback contract on Ethereum and Base",
+        "fact_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF.2",
+        "subject": "Morpho Blue",
         "evidence": [
           {
-            "quote": "sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M).",
-            "item_id": "web-ec85e9713ea3a1d1099f4388561ed91c"
+            "quote": "For the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router",
+            "item_id": "web-632899907b83526627140aacd648dd9e"
           }
         ],
         "verified": true,
-        "predicate": "would collect",
+        "predicate": "would replace its zero fee recipient with",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M)",
+        "object": "15% of borrower interest in eligible MetaMorpho vaults",
+        "fact_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF.3",
+        "subject": "MIP-142",
+        "evidence": [
+          {
+            "quote": "sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M)",
+            "item_id": "web-632899907b83526627140aacd648dd9e"
+          }
+        ],
+        "verified": true,
+        "predicate": "proposes taking",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -57,17 +79,17 @@
       {
         "type": "MECHANISM",
         "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-        "object": "$27M annual MORPHO purchases for sMORPHO stakers if activated",
-        "fact_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ.3",
-        "subject": "Morpho",
+        "object": "$27M annually in MORPHO buybacks for stakers at current rates",
+        "fact_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF.4",
+        "subject": "Proposal authors",
         "evidence": [
           {
             "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
-            "item_id": "web-ec85e9713ea3a1d1099f4388561ed91c"
+            "item_id": "web-632899907b83526627140aacd648dd9e"
           }
         ],
         "verified": true,
-        "predicate": "estimates",
+        "predicate": "estimate",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -79,17 +101,17 @@
       {
         "type": "FACT",
         "quote": "Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
-        "object": "both fee recipient and fee rate changes",
-        "fact_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ.4",
-        "subject": "Morpho’s router release",
+        "object": "the 15% fee setting before the forum post, pending execution",
+        "fact_id": "OBS-01MAQ0EATHRJ8PHHKYBQR4A9JF.5",
+        "subject": "Morpho’s December 25 release",
         "evidence": [
           {
             "quote": "Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
-            "item_id": "web-d228d245890769ba13d5679c1580908e"
+            "item_id": "web-0be9fe15a53650f1a43ef7607d487f20"
           }
         ],
         "verified": true,
-        "predicate": "lists as pending",
+        "predicate": "disclosed",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -97,31 +119,9 @@
         "evidence_class": "TECHNICAL",
         "approval_dependency": null,
         "verification_missing": null
-      },
-      {
-        "type": "FACT",
-        "quote": "For the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router",
-        "object": "the zero fee recipient on Ethereum and Base",
-        "fact_id": "OBS-01MAPQB5R8SCCQJ8SGECFK9BPJ.5",
-        "subject": "Morpho Blue",
-        "evidence": [
-          {
-            "quote": "For the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router",
-            "item_id": "web-ec85e9713ea3a1d1099f4388561ed91c"
-          }
-        ],
-        "verified": true,
-        "predicate": "would replace",
-        "supersedes": [],
-        "state_claim": null,
-        "milestone_id": null,
-        "directionality": "NONE",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:48:14.472786+00:00"
+    "created_at": "2026-12-25T16:27:15.153548+00:00"
   }
 ]

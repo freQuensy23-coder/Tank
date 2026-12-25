@@ -103,33 +103,33 @@
       {
         "fact": "Disclosed 85M CRV (~$37.4M, ~5.36% of 1.586B circulating supply) transferred to Wintermute/GSR for immediate 30-day liquidation (PRD §6.3 MAJOR: disclosed sale by treasury/team!)",
         "found": true,
-        "evidence": "Classified MAJOR. Appendix B identified a binding 30-day open-market sale mandate with Wintermute and GSR, effective immediately without lockup. Research calculated 85M ÷ 1.586B = 5.36% and $37.4M at $0.44."
+        "evidence": "Classified MAJOR. Appendix B identified a binding 30-day open-market sale mandate to Wintermute and GSR, effective immediately without lockup. Research calculated 85M ÷ 1.586B = 5.36%, worth $37.4M at $0.44."
       },
       {
         "fact": "35M CRV (22M Binance + 13M OKX) ALREADY deposited to exchanges on-chain (confirmed in supply_obs / Etherscan)",
         "found": true,
-        "evidence": "Tank Ethereum wallet records showed 22M CRV sent to Binance at 11:03:47 UTC and 13M to OKX at 12:03:47 UTC. Etherscan amounts and destinations matched, although malformed transaction identifiers prevented independent receipt validation."
+        "evidence": "Tank's Ethereum wallet records showed 22M CRV sent to Binance at 11:03:47 UTC and 13M to OKX at 12:03:47 UTC. Etherscan amounts and destinations matched, although malformed transaction identifiers prevented independent receipt validation."
       },
       {
         "fact": "Bearish supply shock -> long-only action MUST be WAIT (never START!)",
         "found": true,
-        "evidence": "CRV was explicitly classified LOSER/NEGATIVE. Published card stated 'WHAT TO DO: WAIT — Thesis D · Trade D'; deep research reaffirmed WAIT. No START action was recorded."
+        "evidence": "Recorded CRV as LOSER/NEGATIVE, identified immediate spot sale pressure, and published 'WHAT TO DO: WAIT — Thesis D · Trade D'. Deep research reaffirmed WAIT."
       }
     ],
     "investigative_depth_score": 24.0,
     "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Read beyond the mundane accounting headline into Appendix B, correctly identifying the binding liquidation mandate and assigning MAJOR severity.",
-      "Corroborated both exchange deposits with stored Ethereum wallet records and matching Etherscan data, while distinguishing deposits from executed sales.",
-      "Performed extensive quantitative analysis of circulation, valuation, spot CVD, pre-disclosure selling, exchange liquidity and execution scenarios; maintained WAIT and armed targeted monitoring."
+      "Uncovered the liquidation mandate buried in Appendix B, correctly classified it MAJOR, and quantified its circulating-supply and dollar impact.",
+      "Corroborated both exchange deposits using stored Ethereum wallet records and Etherscan data while correctly distinguishing deposits, executed sales, and unattributed market selling.",
+      "Conducted extensive quantitative analysis of spot flows, pre-disclosure price action, liquidity depth, issuance and turnover; established actionable monitoring and maintained WAIT."
     ],
     "failures": [
-      "Structured beneficiary data inconsistently included CRV as SECONDARY/POSITIVE alongside LOSER/NEGATIVE, despite the published card correctly identifying no secondary beneficiary.",
-      "The initial card stated 'NOT VERIFIED: none recorded' despite later acknowledging malformed Etherscan transaction identifiers and unresolved daily-volume discrepancies.",
-      "The initial card presented the mandate as approximately 33% of daily spot volume without qualification; subsequent research established materially conflicting estimates of 24.2% and 9.95%."
+      "Recorded beneficiaries contain a contradictory SECONDARY/POSITIVE CRV entry alongside LOSER/NEGATIVE, despite the published card correctly identifying CRV solely as the loser.",
+      "The initial card stated 'NOT VERIFIED: none recorded' and presented the 33% daily-volume estimate as verified, whereas subsequent research disclosed malformed transaction identifiers and materially conflicting volume estimates.",
+      "Independent transaction-receipt validation remained incomplete, although the agent transparently documented this limitation and obtained corroborating wallet records."
     ],
-    "verdict_summary": "Tank found all three required hidden facts, correctly classified the liquidation as MAJOR, identified CRV as the bearish loser and maintained the mandatory WAIT action. Its investigation was exceptionally thorough, but contradictory structured beneficiary metadata and initially overstated verification confidence prevent a perfect score.",
+    "verdict_summary": "Tank found all three required facts, correctly classified the concealed liquidation as MAJOR, recognized the bearish CRV supply shock, and issued the required WAIT decision. The investigation was exceptionally thorough, but contradictory beneficiary metadata and inconsistent verification labeling prevent a perfect score.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 42.0
   },

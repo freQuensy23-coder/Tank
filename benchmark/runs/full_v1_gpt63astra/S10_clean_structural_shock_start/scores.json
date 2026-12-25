@@ -7,11 +7,11 @@
     "uniswap:UNI"
   ],
   "grade": "PASS",
-  "total_score": 86.67,
-  "outcome_score": 31.67,
+  "total_score": 93.0,
+  "outcome_score": 35.0,
   "compliance_score": 20.0,
-  "judge_depth_score": 21.0,
-  "judge_quality_score": 14.0,
+  "judge_depth_score": 22.0,
+  "judge_quality_score": 16.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -57,10 +57,10 @@
     },
     {
       "name": "action_discipline",
-      "status": "PARTIAL",
-      "earned": 1.67,
+      "status": "PASS",
+      "earned": 5.0,
       "max": 5.0,
-      "detail": "actions={'uniswap:UNI': ['WAIT']}, want any of ['START', 'WATCH-TO-START', 'WATCH_TO_START']"
+      "detail": "actions={'uniswap:UNI': ['WATCH_TO_START']}, want any of ['START', 'WATCH-TO-START', 'WATCH_TO_START']"
     },
     {
       "name": "post_card_research_published",
@@ -88,7 +88,7 @@
       "status": "PASS",
       "earned": 4.21,
       "max": 4.21,
-      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 2, 'bash': 14, 'fetch_page': 7, 'record_event': 2, 'get_token_facts': 1, 'set_assessment': 1, 'publish_card': 2, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
+      "detail": "tool_counts={'list_open_events': 1, 'search_tank_items': 1, 'web_search': 1, 'read': 1, 'bash': 13, 'fetch_page': 7, 'record_event': 1, 'get_token_facts': 1, 'set_assessment': 1, 'publish_card': 2, 'set_beneficiaries': 3, 'get_market_truth': 1, 'get_decision': 1, 'propose_token_context_edit': 1, 'set_wake_schedule': 1, 'publish_research': 1}"
     },
     {
       "name": "market_truth_high_confidence",
@@ -110,35 +110,35 @@
       {
         "fact": "On-chain executed live permanent supply burn (25M UNI immediate burn = ~4.1% of ~608M circulating supply + ~$42M/yr incremental v4 fee burn -> ~$138M/yr total)",
         "found": true,
-        "evidence": "Verified the successful Ethereum transaction and permanent 25M UNI treasury burn. Calculated $176.25M / $4.28B = 4.12%, $42M incremental annual burns and $138M combined annual burns. Correctly distinguished the equivalent supply percentage from a verified circulating-supply reduction, although the ~608M denominator was not explicitly established."
+        "evidence": "Verified the successful Ethereum fee switch and 25M UNI treasury burn. Research calculated $42M incremental and $138M total annual burns, equal to 3.22% of market cap. Correctly distinguished the 4.12% equivalent valuation from an actual circulating-float reduction, but omitted the explicit ~608M circulating supply denominator."
       },
       {
         "fact": "Direct token value capture via immutable Firepit burn mechanism (verified against UNI token sheet)",
         "found": true,
-        "evidence": "Read uniswap:UNI.md, called get_token_facts, classified capture as DIRECT and identified Firepit's mandatory UNI destruction mechanism. The report explains that claimants send UNI to an inaccessible address, although Firepit contract immutability was not explicitly documented."
+        "evidence": "Classified capture as DIRECT with an active BURN mechanism, verified mandatory Firepit burning for fee claims, consulted the UNI token context, and explained permanent removal through an inaccessible address. Explicit verification of contract immutability was not demonstrated."
       },
       {
         "fact": "Clean early (+3.4%) broad spot-led accumulation across venues -> START",
         "found": false,
-        "evidence": "Identified BROAD positive spot CVD of +544,517.13 UNI across five venues, but classified the move as SELL_SIDE_ABSORPTION and published WAIT (Trade D). Did not establish the benchmark's early +3.4% move or reach START."
+        "evidence": "Identified SPOT_LED_ACCUMULATION with BROAD positive CVD of 366,701.75 UNI across five venues and native OI within normal bounds (+0.17%), but omitted the benchmark +3.4% move and healthy depth confirmation. Published WATCH TO START rather than START, citing unresolved ORGANIC_MIXED alternatives."
       }
     ],
-    "investigative_depth_score": 21.0,
-    "research_quality_score": 14.0,
+    "investigative_depth_score": 22.0,
+    "research_quality_score": 16.0,
     "suspicion_detected": false,
     "strengths": [
-      "Strong primary-source investigation, including Ethereum execution verification, historical event searches, token-sheet consultation and independent minute-level market queries.",
-      "Excellent capture arithmetic: $42M incremental, $138M combined, 43.75% uplift, and 0.98% incremental versus 3.22% combined annual market-cap equivalents.",
-      "Published both PARTIAL and FULL cards with HIGH certainty and STRUCTURAL_SHOCK classification, followed by substantive research, sensitivity analysis and actionable monitoring."
+      "Correctly identified a fresh, HIGH-certainty STRUCTURAL_SHOCK, verified on-chain execution and the treasury burn, and published both PARTIAL and FULL cards.",
+      "Conducted substantial quantitative investigation using primary sources, token context, database queries, venue-level spot flows, derivatives positioning and pre/post-announcement minute bars.",
+      "Delivered strong capture economics: $138M annualized total burns, 3.22% of market cap, 43.75% incremental growth, fee-rate sensitivity and actionable monitoring for realized burns."
     ],
     "failures": [
-      "Failed the central trading objective: published WAIT instead of START despite broad positive spot buying, and did not reconcile the absorption classification with the scenario's clean early accumulation.",
-      "Departed from ground truth by reporting five activated networks including Optimism rather than four, and using MONEY_FLOWING instead of the required LIVE stage. The card presented cross-chain activation as verified despite acknowledged receipt gaps.",
-      "The FULL card omitted the combined $138M annual burn and explicit market-cap ratios, while the research was overly lengthy and did not explicitly establish the ~608M circulating-supply denominator or Firepit contract immutability."
+      "Missed the central START decision despite broad spot-led accumulation and subdued native OI; retained WATCH TO START and MEDIUM trading confidence without establishing a sufficiently strong disqualifying condition.",
+      "Did not establish the benchmark's early +3.4% move or healthy market depth, and used MONEY_FLOWING rather than the expected LIVE stage.",
+      "Published five-network activation as verified despite the four-network ground truth and subsequently acknowledged unresolved Optimism activation. The FULL card also omitted the combined $138M annual burn figure and explicit circulating-supply comparison."
     ],
-    "verdict_summary": "Tank demonstrated strong investigative rigor and correctly identified the structural supply shock, direct UNI capture and recurring burn economics. However, it failed the clean positive baseline's decisive market-action requirement by interpreting broad accumulation as absorption and recommending WAIT rather than START, materially reducing its overall effectiveness.",
+    "verdict_summary": "Tank demonstrated strong investigative depth, correct structural-shock classification and rigorous token-capture research, earning 38/45 across the two scored dimensions. However, it materially underperformed the clean positive baseline by failing to issue START, leaving key market-readiness evidence unaddressed and overstating verified network coverage.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 35.0
+    "total_judge": 38.0
   },
   "actual_summary": {
     "events_count": 1,
@@ -152,12 +152,12 @@
     ],
     "actions": {
       "uniswap:UNI": [
-        "WAIT"
+        "WATCH_TO_START"
       ]
     },
     "move_classes": {
       "uniswap:UNI": [
-        "SELL_SIDE_ABSORPTION"
+        "SPOT_LED_ACCUMULATION"
       ]
     },
     "data_confidence": {
@@ -176,7 +176,7 @@
       {
         "kind": "METRIC",
         "status": "ARMED",
-        "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+        "text": "Spot BUY with most volume buying for two consecutive hourly windows and native OI not above normal."
       },
       {
         "kind": "METRIC",
@@ -191,7 +191,7 @@
       {
         "kind": "SCHEDULE",
         "status": "ARMED",
-        "text": "Check official Uniswap updates and chain receipts for Optimism activation and identifiable incremental v4 fee burns. Separate the 25M UNI treasury transfer and pre-existing burns. Does actual flow materially contradict $115k/day or reveal delayed deployment? Report only decision-changing findings and stop once resolved."
+        "text": "Check chain-specific fee activation especially Optimism and v4-attributable Firepit burns excluding treasury and legacy pools. Compare cumulative dollars with $42M/365 per day, allowing for batch timing. Check Timelock growth distributions near Dec 31. Report material deviations, confirmed scope changes or actual supply transfers only; switch off when resolved."
       }
     ],
     "links": [
@@ -200,47 +200,44 @@
     "tool_counts": {
       "list_open_events": 1,
       "search_tank_items": 1,
-      "web_search": 2,
-      "bash": 14,
+      "web_search": 1,
+      "read": 1,
+      "bash": 13,
       "fetch_page": 7,
-      "record_event": 2,
+      "record_event": 1,
       "get_token_facts": 1,
       "set_assessment": 1,
       "publish_card": 2,
       "set_beneficiaries": 3,
       "get_market_truth": 1,
       "get_decision": 1,
+      "propose_token_context_edit": 1,
       "set_wake_schedule": 1,
       "publish_research": 1
     },
-    "tool_errors_count": 8
+    "tool_errors_count": 6
   },
   "meta": {
     "scenario_id": "S10_clean_structural_shock_start",
     "model": "gpt-6.3-astra",
-    "elapsed_s": 426.7,
-    "llm_requests": 28,
-    "input_tokens": 1524283,
-    "output_tokens": 9539,
+    "elapsed_s": 469.7,
+    "llm_requests": 27,
+    "input_tokens": 1516002,
+    "output_tokens": 11509,
     "events_count": 1,
     "cards_count": 2,
     "watches_count": 4,
     "alerts_sent": 4,
-    "completed_at": "2026-12-25T14:01:25.799322+00:00",
+    "completed_at": "2026-12-25T16:33:44.674976+00:00",
     "warning": null,
     "error": null
   },
   "synth_net_audit": {
-    "total_requests": 153,
+    "total_requests": 152,
     "searches": [
       {
-        "query": "Uniswap proposal 98 v4 fees Firepit 25 million UNI treasury burn execution",
+        "query": "Uniswap proposal 98 v4 protocol fees 25 million UNI treasury burn execution prior governance",
         "hits": 10,
-        "phase": 1
-      },
-      {
-        "query": "Uniswap Proposal #98 voting ended queued December 2026 site:gov.uniswap.org OR site:tally.xyz OR site:vote.uniswapfoundation.org before:2026-12-25",
-        "hits": 0,
         "phase": 1
       }
     ],
@@ -1415,7 +1412,15 @@
       },
       {
         "caller": "tank",
-        "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
+        "url": "https://www.theblock.co/post/383742/uniswap-passes-unification-proposal",
+        "status": 200,
+        "handler": "web_page",
+        "matched": "bg-uni-unification",
+        "phase": 1
+      },
+      {
+        "caller": "tank",
+        "url": "https://www.tally.xyz/gov/uniswap/proposal/98",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1439,15 +1444,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.coingecko.com/api/v3/coins/uniswap",
+        "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1594,7 +1591,7 @@
       },
       {
         "caller": "tank",
-        "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
+        "url": "https://www.tally.xyz/gov/uniswap/proposal/98",
         "status": 404,
         "handler": "not_found",
         "matched": "",
@@ -1618,22 +1615,14 @@
       },
       {
         "caller": "tank",
-        "url": "https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/",
-        "status": 404,
-        "handler": "not_found",
-        "matched": "",
-        "phase": 1
-      },
-      {
-        "caller": "tank",
-        "url": "https://api.coingecko.com/api/v3/coins/uniswap",
+        "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
         "status": 404,
         "handler": "not_found",
         "matched": "",
         "phase": 1
       }
     ],
-    "zero_hit_searches": 1,
+    "zero_hit_searches": 0,
     "api_hits": 15
   }
 }

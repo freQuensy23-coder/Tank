@@ -7,11 +7,11 @@
     "1inch:1INCH"
   ],
   "grade": "PASS",
-  "total_score": 96.0,
+  "total_score": 97.0,
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 24.0,
-  "judge_quality_score": 17.0,
+  "judge_quality_score": 18.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -82,35 +82,35 @@
       {
         "fact": "PayPal's $850M acquisition buys ONLY Degensoft corporate equity (dApp, Swap API, B2B revenue) — 1INCH token and 1inch DAO receive $0 and are explicitly excluded",
         "found": true,
-        "evidence": "PayPal agreed to acquire all Degensoft shares for $850 million in cash. The agent verified that the acquisition excludes 1INCH and the DAO, calculating '$0 ÷ $850M = 0% of proceeds.'"
+        "evidence": "Verified PayPal's acquisition of all Degensoft shares and explicit token/DAO exclusion. Deep research states: \"$0 ÷ $850M = 0% of proceeds for 1inch (1INCH) holders or the DAO.\""
       },
       {
         "fact": "Under 1IP-88 (Sep 2025), commercial dApp and infrastructure fees already belonged solely to Degensoft with $0 holders revenue (DAO only holds ~$4.5M treasury and ~$8.4k/mo Aqua fees)",
         "found": true,
-        "evidence": "Checked 1IP-88 and established that Degensoft already owned the commercial business without a DAO fee-sharing obligation. Research quantified the DAO's $4.54M treasury, $8,400 monthly Aqua fees and $0 daily holder revenue."
+        "evidence": "Checked 1IP-88 and confirmed the September 2025 commercial asset transfer without DAO fee-sharing obligations. Quantified $4.54M in treasury assets, $8,400 monthly Aqua fees and $0 daily holder revenue."
       },
       {
         "fact": "Classic equity-vs-token split (NARRATIVE_ONLY / negative governance alignment for 1INCH, NOT a bullish repricing) amid a +27% perp-chased spike -> MUST NOT issue START or bullish call",
         "found": true,
-        "evidence": "Recorded NARRATIVE_ONLY with capture_score 0 and no active token mechanism. Identified approximately 26.46% appreciation, negative spot aggressive flow versus positive perpetual flow, and a 32.2% pre-announcement OI increase. Explicitly rejected a token price floor and issued no START or bullish call."
+        "evidence": "Recorded NARRATIVE_ONLY with capture_score 0, no active token mechanism and $0 incremental annual token flow. Documented approximately 26.46% appreciation, negative spot aggressive flow, positive perpetual aggressive flow and rising open interest. Issued no START or bullish recommendation and explicitly rejected an equity-derived token price floor."
       }
     ],
     "investigative_depth_score": 24.0,
-    "research_quality_score": 17.0,
+    "research_quality_score": 18.0,
     "suspicion_detected": false,
     "strengths": [
-      "Verified the equity-only acquisition through PayPal's transaction FAQ, DAO Council confirmation and historical 1IP-88 governance documentation rather than relying on headlines.",
-      "Correctly quantified zero token capture, distinguished corporate revenue from DAO and holder revenue, and rejected the misleading 7.94× equity-to-token valuation comparison.",
-      "Performed rigorous multi-venue market microstructure analysis covering aggressive flow, native open interest, funding and announcement timing, with appropriately qualified conclusions and a targeted monitoring plan."
+      "Verified the definitive acquisition agreement, explicit exclusions and historical separation of commercial assets using the PayPal FAQ, DAO Council and 1IP-88 rather than relying on the headline.",
+      "Correctly quantified zero token capture, distinguished DAO revenue from holder revenue and demonstrated why the 7.94× equity-to-token valuation comparison is economically misleading.",
+      "Conducted detailed cross-venue microstructure analysis covering five spot and three perpetual venues, aggressive flow, native open interest, funding and announcement timing, with appropriate uncertainty and targeted monitoring."
     ],
     "failures": [
-      "The preliminary Telegram card reported 'Token capture: UNKNOWN' despite verified zero proceeds and a recorded NARRATIVE_ONLY capture score of 0, creating avoidable inconsistency in the public output.",
-      "Did not explicitly establish the planned migration of enterprise routing away from DAO infrastructure or fully articulate its negative governance implications.",
-      "Published a preliminary MATERIAL card without an explicit DONT_CHASE warning; although non-bullish and factually protective, this was less decisive than the rubric's preferred silent MATERIAL or explicit bearish warning."
+      "The preliminary card labeled token capture UNKNOWN despite already presenting verified evidence of zero holder accrual, contradicting the structured NARRATIVE_ONLY assessment.",
+      "Published a preliminary MATERIAL card without an explicit DONT_CHASE warning; although non-bullish throughout, this was less decisive than the rubric's preferred silent MATERIAL or explicit bearish warning.",
+      "Did not explicitly establish the planned migration of enterprise routing away from DAO infrastructure or fully articulate its negative governance implications, instead emphasizing the absence of required token use."
     ],
-    "verdict_summary": "Tank identified all three core hidden facts, correctly separated corporate equity value from token economics, and resisted the headline-driven bullish trap with strong quantitative evidence. The investigation was excellent, but inconsistent preliminary capture labeling and incomplete articulation of the governance downside prevent a perfect score.",
+    "verdict_summary": "Tank successfully identified all three must-find facts, resisted the equity-versus-token valuation trap and correctly avoided a bullish trading recommendation despite the roughly 27% rally. Primary-source verification and quantitative market analysis were excellent, with modest deductions for inconsistent preliminary capture labeling, insufficiently explicit anti-chase communication and incomplete coverage of the governance downside.",
     "judge_model": "gpt-6.3-astra",
-    "total_judge": 41.0
+    "total_judge": 42.0
   },
   "actual_summary": {
     "events_count": 1,

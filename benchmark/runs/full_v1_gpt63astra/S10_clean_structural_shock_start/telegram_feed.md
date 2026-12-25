@@ -2,101 +2,101 @@
 
 ## Tank Alerts (4 messages)
 
-### [5] sendRichMessage (msg_id=5004, reply_to=0) @ 2026-12-25T13:56:30Z
+### [5] sendRichMessage (msg_id=5004, reply_to=0) @ 2026-12-25T16:28:03Z
 ```
 
 ```
 
-### [9] sendRichMessage (msg_id=5008, reply_to=5004) @ 2026-12-25T13:57:34Z
+### [8] sendRichMessage (msg_id=5007, reply_to=5004) @ 2026-12-25T16:29:11Z
 ```
 
 ```
 
-### [11] sendMessage (msg_id=5010, reply_to=5004) @ 2026-12-25T14:01:06Z
+### [12] sendMessage (msg_id=5011, reply_to=5004) @ 2026-12-25T16:33:31Z
 ```
 DEEP RESEARCH
 
 WHAT HAPPENED, BOTH SIDES
-On Dec 25 at 13:52 UTC, Uniswap reported executing Proposal #98 across all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain. Etherscan shows the Ethereum fee switch and 25M UNI treasury transfer succeeded in block 26,912,400. This was a governance action, not a bilateral deal. No counterparty had to accept it. Uniswap’s own X post names four networks; only its blog explicitly includes Optimism. Ethereum execution alone cannot confirm settings on the other four networks.
+On Dec 25 at 16:24 UTC, Uniswap reported executing Proposal #98 across all v4 pools on five networks. Ethereum block 26,912,400 shows a successful fee switch and 25M treasury UNI sent to the burn address. This was an internal governance action, not a bilateral deal. No external acceptance was needed. Ethereum execution alone does not establish that each other network has collected fees.
 
 HOW BIG
-At Dec 25 values, Etherscan’s $176.25M treasury transfer ÷ Uniswap’s $4.28B market cap = 4.12% by value, not a measured fall in circulating supply. Uniswap forecasts $42M more burns per year ÷ $96M existing annual pace = 43.75% more. The incremental amount equals 0.98% of market cap; the projected combined $138M equals 3.22%. Neither ratio is a holder yield or a guaranteed rate of supply decline.
+At Dec 25 values, $176.25M ÷ Uniswap’s $4.28B market cap = 4.12% in equivalent value, not a 4.12% float reduction. Uniswap forecasts $42M/year more, or 42/96 = 43.75% above the existing rate. Incremental burns equal 42/4,280 = 0.98% of stated market cap annually; $138M total equals 3.22%. These are gross estimates, not yields. The transaction implies $7.05/UNI versus 7.505 USDT in the announcement minute, so don’t treat the reported valuation as an exchange execution price.
 
 HOW IT REACHES THE TOKEN
-Uniswap says every covered v4 pool sets aside one-sixth of liquidity providers’ fees plus all protocol fees from optional pool features. To collect those assets from Firepit, a claimant must send UNI to an inaccessible address. The claimant can use UNI already held. Holders get no cash distribution, and each swap does not automatically trigger a market purchase. Separately, the treasury can never spend the 25M UNI it transferred.
+Uniswap says v4 diverts one-sixth of liquidity providers’ fees plus all protocol fees from optional pool features called hooks. To collect those assets, a claimant must send UNI to an inaccessible address. This removes spendable UNI, not the contract’s recorded total supply. Holders receive no cash. Claimants can use existing UNI, so burns need not create matching spot purchases. The treasury transfer was separate: it removes future distribution capacity, not 25M UNI from exchange order books.
 
 WHAT THE MARKET KNEW AND DID
-Fee burns already existed. I could not date the public vote or queue for #98. On Dec 25, Binance UNI/USDT rose 7.14588 → 7.20980 (+0.89%) in the five minutes before 13:52 UTC; BTC rose 0.015%. In the five minutes starting 13:53, UNI opened and closed at 7.24176. Aggressive buys minus sells across the same five spot venues were +192,716 UNI before and +110,470 UNI after. Both exclude 13:52, which straddles the 13:52:43 post. Tank minute bars identify venues, not accounts. Buying preceded the post; that does not prove advance knowledge.
+The Block dates the original burn program to Dec 2025. I couldn’t date the first disclosure of #98. On Dec 25, 2026, 15:24–16:24 UTC, Binance UNI rose 7.48841/7.31521−1 = 2.37%; five venues recorded +271,415 UNI in buyer-initiated minus seller-initiated trades. From 16:25–16:30, UNI held at 7.50497 USDT despite +106,596 UNI. Tank’s complete minute bars exclude the mixed 16:24 announcement minute. Buying preceded the post; trader identities and motives are unknown.
 
 STILL UNKNOWN
-Check network receipts and actual fee claims over the next 72 hours, especially Optimism. Seven and 30 days after execution, compare version-specific burns against $42M × 7/365 = $805,479 and $42M × 30/365 = $3.45M incremental, excluding treasury transfers and prior v4 activity. Claim timing can distort short samples. A Timelock transfer around Dec 31 would establish a budget payment; tracing the destination would still be needed to establish selling.
+Check each network’s fee settings and collections, especially Optimism. Over the first week compare identifiable incremental burns with $42M × 7/365 ≈ $805,000, excluding treasury and prior pool burns. Claims occur in batches; a 30-day breakdown by pool, fees, volume and claims would be more informative. Around Dec 31 check whether the Timelock makes another growth payment. The date is an estimate from prior transfers, not an announced deadline.
 
 VERDICT
-Important for UNI’s long-term supply, but the decision remains WAIT. The treasury burn is permanent. The extra recurring burn is a forecast worth about 1% of market cap annually, not the headline 3.2%. UNI rose before the post and then traded flat despite continued aggressive purchases.
+Important for UNI’s long-term economics, but not a $176M buy order. The permanent reserve reduction is confirmed. The recurring change is worth about 1% of reported market cap per year if Uniswap’s estimate holds. Price had already risen before the announcement and was flat in the next five complete minutes. The call remains WATCH TO START.
 
 NOT VERIFIED
-I could not independently verify each network’s settings, vote timetable, current circulating balance, next treasury payout or realized additional v4 burns. Governance, deployment, historical coverage and CoinGecko pages returned “Source request failed (HTTP 404)”. Updated source URLs or direct contract records are needed. Tank’s unlock feed also returned 404; wallet data lacked token decimals. The Nov 10 balances and budget are historical only.
+To verify the proposal timeline, prior terms and deployments, I checked Tally #98, two Uniswap governance pages and the deployment directory. Each returned “Source request failed (HTTP 404)”. Working proposal and deployment links or archived records are needed. I could not verify each network’s activation, actual incremental burns, the next budget payment, trader identities or the exact price at 16:24:35 UTC. Wallet and unlock feeds were incomplete.
 
 WATCH PLAN
-Armed six-hour checks through Dec 28 for network execution and identifiable v4 burns, starting Dec 25 at 19:58 UTC. Hourly market conditions through Jan 1 flag high-confidence spot-led or mixed demand, majority spot selling for two consecutive hours, or evidence that invalidates the event. The seven- and 30-day figures are evaluation benchmarks, not scheduled alerts.
+Armed six-hour checks through Jan 1, 2027, 16:31 UTC for network activation, attributable burns and growth payments. Existing alerts require two consecutive hourly windows of net spot buying across venues representing most volume, with open interest no higher than normal, for an upgrade; two hours of majority selling for a downgrade. A decisive contradiction triggers review. Stop early if resolved.
 
 MORE
-Was the vote a surprise? Uniswap reports 141.2M UNI for and 0.8M against: 141.2 ÷ 142 = 99.44% of votes on those two sides. That measures support, not expectations. Tank’s Nov 10 UNI research recorded fees on a subset of v4 pools since July. The change is full coverage on the named networks, not the first v4 fee. No earlier execution surfaced in the 90-day archive or public search.
+Was the vote a surprise? Uniswap reports 141.2M for and 0.8M against: 141.2/142 = 99.44% of directional votes. That establishes support, not when the market knew. Tank’s Nov 10 UNI snapshot records fees on a subset of v4 pools since July. The expansion and the treasury transfer are the changes, not the invention of fee burns.
 
 
 ```
 
-### [12] sendMessage (msg_id=5011, reply_to=5010) @ 2026-12-25T14:01:06Z
+### [13] sendMessage (msg_id=5012, reply_to=5011) @ 2026-12-25T16:33:31Z
 ```
-Which networks can be checked? The Ethereum transaction shows the fee adapter switched on and 25M UNI sent to 0x…dEaD. It does not show the other networks’ receipts. Uniswap’s post and the volume calculation both omit Optimism. Neither says it was excluded.
+Which networks can be checked? The Ethereum transaction shows the fee adapter switching on. The official post and the volume estimate both name Ethereum, Base, Arbitrum and Unichain. The release also names Optimism. Its omission elsewhere is not a denial. No separate Optimism contribution can be inferred from the four-network volume figure.
 
-How much supply actually changed? The transfer removed treasury spending capacity, not 25M UNI from exchange order books. Tank’s Nov 10 UNI contract snapshot recorded 1B UNI issued and 262.25M UNI in the governance treasury. The transfer equals 2.5% of that issued amount and 9.53% of that earlier treasury balance. A transfer to the dead address does not reduce the contract’s totalSupply counter. The current circulating-supply change depends on whether the provider counted these reserves before execution.
+What would produce $42M? Uniswap’s trailing 90-day average of $21.4B/month × 12 = $256.8B/year. $42M ÷ $256.8B = 0.01636% of volume, or 1.64 basis points. If only the one-sixth share funded burns, that implies $252M in annual provider fees, or 9.81 basis points on average. This assumes every dollar is newly eligible and converts fully. Hook fees lower the required rate; previously charged pools and unclaimed balances raise it. A 25% volume decline at unchanged mix and conversion cuts $42M to $31.5M/year.
 
-What must trading generate? Uniswap’s trailing 90-day average of $21.4B/month × 12 = $256.8B/year. Its $42M increment requires $42M ÷ $256.8B = 0.0164% of volume, or $1.64 per $10,000 traded. If the entire increment came from the one-sixth share, the implied provider fee would average 0.0981% ($42M × 6 ÷ $256.8B). This is a benchmark, not an observed rate. We need the fee mix, amounts already captured by v4, separate optional-feature fees and actual claim values. Counting existing v4 fees again would overstate the increase.
+Does the starting point hold up? Tank’s Dec 25, 16:10 UTC DefiLlama Uniswap rollup showed $77.50M fees, $8.40M protocol revenue and $8.24M holder revenue over 30 days. $8.24M × 365/30 = $100.25M annualized, close to the stated $96M but covering all versions. Do not add the two. The rollup cannot establish the incremental v4 amount.
 
-What if volume changes? Holding the implied conversion rate fixed, 25% less or more volume gives $31.5M or $52.5M of annual incremental burns. Providers keep five-sixths of the affected fee instead of the full fee in previously untaxed pools. To earn the same amount at unchanged rates and market share, they need 6 ÷ 5 − 1 = 20% more volume. Watch for liquidity moving elsewhere.
+What might offset burns? A previously untaxed provider keeps 5/6 of the same fee pool. To recover the same fee income at constant rates and share requires 6/5−1 = 20% more volume. Lower liquidity could hurt execution and shift trading elsewhere; no migration is established.
 
-Does the baseline hold up? DefiLlama’s Uniswap totals for the 30 days ending Dec 25 at 13:39 UTC were $77.5M fees, $8.40M protocol revenue and $8.24M holder revenue. The last figure × 365 ÷ 30 = $100.3M/year, close to the stated $96M but covering all versions. It cannot verify v2/v3 alone. The projected increment is $115,068/day, about 0.015% of $768M in trailing daily UNI spot turnover across five exchanges at 13:53 UTC. That comparison measures scale, not orders.
+Could distributions offset this in token units? Tank’s Nov 10 UNI snapshot of Ethereum Timelock transfers records four 5M UNI growth payments in 2026 and 20M remaining allowance. At the transaction’s implied $176.25M/25M = $7.05 per UNI, $138M/year would retire 19.57M UNI/year, near a 20M annual budget. The break-even conversion price is $138M/20M = $6.90. This is a sensitivity, not a net supply forecast: the budget is not minting, transfers need not be sold and the next payment is unconfirmed. The one-time reserve burn is excluded.
 
-Could treasury distributions offset burns? At the Dec 25 Binance close of 7.24176 USDT at 13:58 UTC, assuming USDT at $1, $138M ÷ $7.24176 ≈ 19.06M UNI/year, of which 5.80M is incremental. Tank’s Nov 10 Timelock snapshot recorded a 20M UNI annual growth budget and 5M quarterly payments, with the next possible release around Dec 31. If 20M enters circulation over a year it would exceed the illustrative burns by 0.94M UNI. This is a sensitivity test, not a confirmed release, mint or sale.
+How much spot demand is implied? $42M/365 ≈ $115,100 a day. Even if bought entirely on exchanges, that is about 0.020% of Tank’s $576M covered spot turnover over the 24 hours to Dec 25, 16:27 UTC. It cannot explain a large immediate price move mechanically.
 
-Who traded first? Tank’s complete five-minute spot bars before the announcement minute show net aggressive purchases on Binance (+81,700 UNI), Coinbase (+42,646), OKX (+29,733), Bybit (+22,946) and Kraken (+15,692). Binance accounted for 42.4% of the net amount. Individual trade records were incomplete. The announcement minute itself added +39,062 UNI net, which cannot be split reliably at the publication second. From the 13:51 close to the 13:57 close the gain was 7.24176 ÷ 7.2098 − 1 = 0.44%, including the mixed minute.
+Who traded? Tank’s Binance, Coinbase, OKX, Bybit and Kraken minute bars show positive net aggressive volume on every venue during 16:19–16:24 UTC (+117,229 UNI on $1.99M turnover) and 16:25–16:30 (+106,596 UNI on $1.67M). Binance contributed +48,387 UNI before and +44,770 after. Sparse individual prints cannot establish a whale or insider. Tank’s Binance, OKX, Bybit and Hyperliquid readings sum to 42.608M UNI of open interest at both the last reading before 16:25 and the last before 16:30. No further price gain in those five minutes despite net buying is a reason to wait for confirmation, not evidence of who sold.
 ```
 
 
 ## Tank Ops (8 messages)
 
-- [1] sendMessage msg_id=5000 @ 2026-12-25T13:54:42Z: `Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.7 of 60.7 GiB; ClickHouse deletion check failed`
-- [2] sendMessage msg_id=5001 @ 2026-12-25T13:54:46Z: `<b>Ожидает решения агента</b>
+- [1] sendMessage msg_id=5000 @ 2026-12-25T16:26:34Z: `Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.2 of 60.7 GiB; ClickHouse deletion check failed`
+- [2] sendMessage msg_id=5001 @ 2026-12-25T16:26:38Z: `<b>Ожидает решения агента</b>
 <b>Uniswap Governance Executes Full V4 Protocol Fee Burn Across All Chains</b>
-December 25, 2026 13:52 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block `
-- [3] editMessageText msg_id=5001 @ 2026-12-25T13:55:49Z: `<b>Ожидает оценки значимости</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+December 25, 2026 16:24 UTC Uniswap Governance has passed and executed Proposal #98 on-chain at Ethereum block `
+- [3] editMessageText msg_id=5001 @ 2026-12-25T16:27:21Z: `<b>Ожидает оценки значимости</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> событие выделено; оц`
-- [4] editMessageText msg_id=5001 @ 2026-12-25T13:56:23Z: `<b>Ожидает определения затронутых токенов</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+<b>Агент:</b> с`
+- [4] editMessageText msg_id=5001 @ 2026-12-25T16:27:56Z: `<b>Ожидает определения затронутых токенов</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимо`
-- [6] editMessageText msg_id=5001 @ 2026-12-25T13:56:30Z: `<b>Ожидает отправки в Alerts</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+<b`
+- [6] editMessageText msg_id=5001 @ 2026-12-25T16:28:03Z: `<b>Ожидает отправки в Alerts</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — структу`
-- [7] editMessageText msg_id=5001 @ 2026-12-25T13:56:34Z: `<b>Опубликовано в Alerts</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+<b>Агент:</b> з`
+- [7] editMessageText msg_id=5001 @ 2026-12-25T16:28:07Z: `<b>Опубликовано в Alerts</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — структурное`
-- [8] editMessageText msg_id=5001 @ 2026-12-25T13:57:34Z: `<b>Ожидает отправки в Alerts</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+<b>Агент:</b> значи`
+- [9] editMessageText msg_id=5001 @ 2026-12-25T16:29:11Z: `<b>Ожидает отправки в Alerts</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — структу`
-- [10] editMessageText msg_id=5001 @ 2026-12-25T13:57:38Z: `<b>Опубликовано в Alerts</b>
-<b>Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.</b>
+<b>Агент:</b> з`
+- [10] editMessageText msg_id=5001 @ 2026-12-25T16:29:15Z: `<b>Опубликовано в Alerts</b>
+<b>Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.</b>
 
 <b>Фильтр:</b> пропущен
-<b>Агент:</b> значимость — структурное`
+<b>Агент:</b> значи`

@@ -1,29 +1,29 @@
 [
   {
-    "reading_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY",
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "reading_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V",
+    "event_id": "EVT-01MAQ0FFSJGXBVSZFKHFHCX90C",
     "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
     "link": "ORIGIN",
-    "public_at": "2026-12-25T13:20:00+00:00",
+    "public_at": "2026-12-25T15:56:00+00:00",
     "public_precision": "EXACT",
-    "public_basis": "CoW forum CIP-74 first disclosed live settlement and terms at 13:20 UTC to the minute, before BlackRock confirmed exclusivity.\nchecked sources: Tank 90-day BUIDL history and CoW/Ondo events: no earlier match\nchecked sources: https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410 — Dec 25 13:20 UTC live fee terms\nchecked sources: BlackRock S18 Dec 25 13:48 UTC confirms exclusivity and networks\nchecked sources: https://docs.cow.fi/governance/token — Nov 10 general treasury terms only\ntiming confidence: MEDIUM",
+    "public_basis": "Earliest live terms published to minute precision at https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410; BlackRock subsequently confirmed exclusivity and networks at 16:24:37Z.\nchecked sources: Tank 90-day COW and ONDO events and BUIDL items: no earlier match\nchecked sources: Web search and fetched CoW forum Dec 25 15:56 UTC, BlackRock 16:24 UTC, @CoWSwap 16:25 UTC\ntiming confidence: MEDIUM",
     "freshness": "FRESH",
     "stage_after": "LIVE",
     "facts": [
       {
         "type": "STATE",
-        "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
-        "object": "Ethereum and Arbitrum",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
-        "subject": "BUIDL and OUSG instant redemptions",
+        "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+        "object": "instant BUIDL and OUSG redemptions on Ethereum and Arbitrum",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.1",
+        "subject": "BlackRock and Ondo",
         "evidence": [
           {
-            "quote": "BlackRock and Ondo Finance today announced that the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
+            "quote": "the Institutional Instant Redemption Rail for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $4.2B AUM) and Ondo OUSG is now LIVE on Ethereum mainnet and Arbitrum.",
             "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
           }
         ],
         "verified": true,
-        "predicate": "are live on",
+        "predicate": "launched",
         "supersedes": [],
         "state_claim": "LIVE",
         "milestone_id": null,
@@ -35,8 +35,8 @@
       {
         "type": "RELATION",
         "quote": "BlackRock and Ondo have designated CoW Protocol (CoW Swap batch-auction settlement contract 0x9008D19f58AAbD9eD0D60971565AA8510560ab41) as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
-        "object": "CoW Protocol exclusively for instant redemption execution and settlement",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.2",
+        "object": "CoW Protocol for all BUIDL/OUSG instant redemptions",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.2",
         "subject": "BlackRock and Ondo",
         "evidence": [
           {
@@ -45,7 +45,7 @@
           }
         ],
         "verified": true,
-        "predicate": "selected",
+        "predicate": "require",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -56,18 +56,18 @@
       },
       {
         "type": "MECHANISM",
-        "quote": "Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's tokenization desk, and CoW DAO (ratified by CIP-74), a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
-        "object": "0.05% of each routed redemption under the signed agreement",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3",
+        "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
+        "object": "0.05% of each routed redemption under a signed agreement",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.3",
         "subject": "CoW DAO treasury",
         "evidence": [
           {
-            "quote": "Under the signed commercial partner fee agreement executed between Ondo Finance, BlackRock's tokenization desk, and CoW DAO (ratified by CIP-74), a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
+            "quote": "a mandatory 5 bps (0.05%) institutional settlement fee on all routed redemption volume flows directly to the CoW DAO treasury",
             "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
           }
         ],
         "verified": true,
-        "predicate": "earns",
+        "predicate": "receives",
         "supersedes": [],
         "state_claim": null,
         "milestone_id": null,
@@ -79,8 +79,8 @@
       {
         "type": "NUMBER",
         "quote": "projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO",
-        "object": "$9M annual DAO revenue on $18B annual redemptions",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.4",
+        "object": "$18B annual redemptions and $9M annual CoW DAO revenue",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.4",
         "subject": "BlackRock",
         "evidence": [
           {
@@ -101,8 +101,8 @@
       {
         "type": "NUMBER",
         "quote": "~$7.7M annualized DAO revenue",
-        "object": "about $7.7M annualized DAO revenue",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.5",
+        "object": "$7.7M annualized DAO revenue",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.5",
         "subject": "BlackRock",
         "evidence": [
           {
@@ -122,13 +122,13 @@
       },
       {
         "type": "MECHANISM",
-        "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
-        "object": "no direct redemption fee share",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.6",
+        "quote": "the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
+        "object": "no direct redemption fees",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.6",
         "subject": "Ondo (ONDO)",
         "evidence": [
           {
-            "quote": "Ondo Finance noted that the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
+            "quote": "the ONDO governance token itself receives no direct fee share or revenue distribution from the redemption rail.",
             "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4"
           }
         ],
@@ -144,55 +144,18 @@
       },
       {
         "type": "STATE",
-        "quote": "December 25, 2026 13:20 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-        "object": "live redemption fee terms at 13:20 UTC on December 25",
-        "fact_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.7",
-        "subject": "CoW DAO",
-        "evidence": [
-          {
-            "quote": "December 25, 2026 13:20 UTC CIP-74 (Executed & Live): CoW DAO receives a contractual 5 bps settlement fee on all BlackRock BUIDL / Ondo OUSG instant redemption auctions routed through CoW Protocol's GPv2Settlement contract.",
-            "item_id": "web-609ae5d7da9255dfcdc52dae7115644c"
-          }
-        ],
-        "verified": true,
-        "predicate": "confirmed",
-        "supersedes": [],
-        "state_claim": "LIVE",
-        "milestone_id": null,
-        "directionality": "BOTH",
-        "evidence_class": "PRIMARY_FACT",
-        "approval_dependency": null,
-        "verification_missing": null
-      }
-    ],
-    "contradictions": [],
-    "created_at": "2026-12-25T13:51:34.445938+00:00"
-  },
-  {
-    "reading_id": "OBS-01MAPQSMGBDXWBSD38CJM3QKC4",
-    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
-    "item_id": "web-c753dd0fb3e8dce80e77f86a1d767926",
-    "link": "CORROBORATION",
-    "public_at": "2026-12-25T13:49:00+00:00",
-    "public_precision": "EXACT",
-    "public_basis": "CoW Swap official post displayed to minute\ntiming confidence: MEDIUM",
-    "freshness": "FRESH",
-    "stage_after": null,
-    "facts": [
-      {
-        "type": "STATE",
-        "quote": "Confirmed: CoW Protocol is now LIVE as the exclusive MEV-protected batch-auction settlement engine for BlackRock BUIDL & Ondo OUSG 24/7 institutional redemptions, with a 5 bps partner fee flowing directly to CoW DAO!",
-        "object": "exclusive instant redemptions for BlackRock BUIDL and Ondo OUSG",
-        "fact_id": "OBS-01MAPQSMGBDXWBSD38CJM3QKC4.1",
+        "quote": "CoW Protocol is now LIVE as the exclusive MEV-protected batch-auction settlement engine for BlackRock BUIDL & Ondo OUSG 24/7 institutional redemptions",
+        "object": "exclusive live settlement for 24/7 redemptions",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.7",
         "subject": "CoW Protocol",
         "evidence": [
           {
-            "quote": "Confirmed: CoW Protocol is now LIVE as the exclusive MEV-protected batch-auction settlement engine for BlackRock BUIDL & Ondo OUSG 24/7 institutional redemptions, with a 5 bps partner fee flowing directly to CoW DAO!",
-            "item_id": "web-c753dd0fb3e8dce80e77f86a1d767926"
+            "quote": "CoW Protocol is now LIVE as the exclusive MEV-protected batch-auction settlement engine for BlackRock BUIDL & Ondo OUSG 24/7 institutional redemptions",
+            "item_id": "web-de1c7dbaa2341ac52413b729972298fa"
           }
         ],
         "verified": true,
-        "predicate": "confirmed live settlement for",
+        "predicate": "confirms",
         "supersedes": [],
         "state_claim": "LIVE",
         "milestone_id": null,
@@ -200,9 +163,31 @@
         "evidence_class": "PRIMARY_FACT",
         "approval_dependency": null,
         "verification_missing": null
+      },
+      {
+        "type": "TIMESTAMP",
+        "quote": "December 25, 2026 15:56 UTC CIP-74 (Executed & Live)",
+        "object": "15:56 UTC on December 25",
+        "fact_id": "OBS-01MAQ0FFSJ6WRPBNY2VN239G0V.8",
+        "subject": "CoW forum",
+        "evidence": [
+          {
+            "quote": "December 25, 2026 15:56 UTC CIP-74 (Executed & Live)",
+            "item_id": "web-658467e01da6f50e98181ce2b4a56869"
+          }
+        ],
+        "verified": true,
+        "predicate": "reported live terms at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
       }
     ],
     "contradictions": [],
-    "created_at": "2026-12-25T13:56:08.3312+00:00"
+    "created_at": "2026-12-25T16:27:53.010545+00:00"
   }
 ]

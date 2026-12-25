@@ -1,10 +1,10 @@
 [
   {
-    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
-    "statement": "SEC obtains emergency order and asset freeze against SynthDollar Labs over USDSy and distinguishes qualifying Treasury funds including Ondo OUSG.",
+    "event_id": "EVT-01MAQ0ZDM54VZP8ZGWQKKNF53P",
+    "statement": "SEC obtained an emergency order and asset freeze against SynthDollar Labs over USDSy and distinguished qualified Treasury funds.",
     "token_ids": [
-      "ondo:ONDO",
       "ethena:ENA",
+      "ondo:ONDO",
       "UNRESOLVED:USDSy",
       "UNRESOLVED:sUSDSy",
       "UNRESOLVED:BUIDL"
@@ -21,172 +21,104 @@
       {
         "role": "SUBJECT",
         "entity_id": "ondo"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "ethena"
       }
     ],
     "lifecycle": "OPEN",
     "merged_into": null,
-    "stage": "SIGNED",
-    "stage_verified": true,
-    "negative_marker": null,
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": "PAUSED",
     "certainty": "HIGH",
-    "certainty_reason": "SEC confirms the order and states its own legal theory, not a ruling on other issuers.",
+    "certainty_reason": "SEC release 2026-248 confirms its own action and complaint theory, not a ruling against peers.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T14:16:23+00:00",
+    "public_at": "2026-12-25T16:32:23+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T14:19:25.80279+00:00",
-    "last_news_at": "2026-12-25T14:20:33.499001+00:00",
+    "known_at": "2026-12-25T16:35:24.854528+00:00",
+    "last_news_at": "2026-12-25T16:36:35.077309+00:00",
     "class": "MAJOR",
-    "major_at": "2026-12-25T14:21:36.561078+00:00",
+    "major_at": "2026-12-25T16:37:09.80823+00:00",
     "assessment": {
       "dims": {
         "surprise": {
-          "value": 7,
+          "value": 6,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.1"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.6",
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.1"
           ],
-          "rationale": "Dec 20 reporting anticipated scrutiny, not a specific emergency freeze before year-end.",
+          "rationale": "December 20 coverage anticipated scrutiny in 2027, not a December freeze.",
           "proposed_by": "LLM"
         },
         "magnitude": {
           "value": null,
           "reason": "NOT_ESTIMABLE",
-          "evidence": [],
-          "rationale": "USDSy size is not the amount frozen or a measure of USDe outflows or OUSG subscriptions.",
+          "evidence": [
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.2"
+          ],
+          "rationale": "USDSy size is neither the frozen amount nor measured peer outflows.",
           "proposed_by": "LLM"
         },
         "permanence": {
-          "value": 5,
+          "value": 6,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.1"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.1",
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.3"
           ],
-          "rationale": "Emergency relief is enforceable but not a final ruling.",
+          "rationale": "Formal enforcement theory, but emergency relief is not a final judgment.",
           "proposed_by": "LLM"
         },
         "implementation": {
-          "value": 6,
+          "value": 0,
           "reason": null,
-          "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.1"
-          ],
-          "rationale": "Emergency order obtained against SynthDollar.",
+          "evidence": [],
+          "rationale": "Emergency order obtained.",
           "proposed_by": "RULE"
         },
         "mechanical_flows": {
           "value": 0,
           "evidence": [
-            "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1",
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.1"
           ],
-          "rationale": "No compulsory ONDO purchases or active ENA buybacks from this order.",
+          "rationale": "Order against SynthDollar mandates no ENA or ONDO trades.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 4,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3",
-            "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.1",
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
           ],
-          "rationale": "Restrictions on comparable products could delay USDe growth and future ENA buybacks.",
+          "rationale": "Freeze binds SynthDollar; peer demand depends on user or regulator response.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 0,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.4"
           ],
-          "rationale": "Exclusion preserves existing qualified access, not a new investor channel.",
+          "rationale": "Excluding qualified funds opens no new channel.",
           "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "CONDITIONAL",
         "dependencies": [
-          "Further action affecting USDe distribution or verified changes in demand for qualifying Treasury funds"
+          "Further action against peers or measured migration into eligible funds"
         ],
         "impact_start": "UNKNOWN",
         "timing_confidence": "LOW",
-        "time_to_materiality": "No dated consequence for either covered token."
+        "time_to_materiality": "Order obtained; peer effects have no scheduled date."
       },
-      "assessed_at": "2026-12-25T14:21:36.561078Z",
+      "assessed_at": "2026-12-25T16:37:09.808230Z",
       "class_reasons": [
-        "An emergency freeze against the issuer of a $1.1B product makes secondary access a concrete legal risk for similar synthetic dollars. Restrictions could impede Ethena’s growth toward its buyback threshold.",
-        "The SEC singles out OUSG as outside this action, but grants no new rights to ONDO holders. No sector-wide judgment or order against Ethena."
+        "An emergency freeze against the issuer of a $1.1 billion token makes distribution via decentralized pools a concrete regulatory risk for similar products including Ethena’s USDe.",
+        "The SEC singles out OUSG as outside this action. Neither a permanent industry rule nor direct ONDO demand follows."
       ],
       "capture_chains": [
-        {
-          "token_id": "ethena:ENA",
-          "conditional": true,
-          "caps_applied": [
-            "C3",
-            "C4"
-          ],
-          "capture_class": "INDIRECT",
-          "capture_score": 4,
-          "effective_fees": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          },
-          "token_mechanism": {
-            "type": "BUYBACK",
-            "active": false,
-            "evidence": [
-              "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1"
-            ],
-            "conditional_on": "USDe supply averages at least $7.5B over 14 days and buybacks start"
-          },
-          "protocol_capture": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          },
-          "capture_recipient": "Potential ENA buybacks",
-          "eligible_activity": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          },
-          "headline_activity": {
-            "unit": "USD of USDe supply",
-            "value": 5000000000,
-            "reason": null,
-            "window": "December 2026 governance estimate",
-            "coverage": null,
-            "precision": "approximate",
-            "observed_at": null
-          },
-          "token_flow_pct_mcap": {
-            "unit": "%",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          },
-          "token_flow_annual_usd": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": null,
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          }
-        },
         {
           "token_id": "ondo:ONDO",
           "conditional": true,
@@ -209,9 +141,9 @@
             "type": "UNKNOWN",
             "active": false,
             "evidence": [
-              "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+              "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.4"
             ],
-            "conditional_on": "No link from the OUSG exclusion to ONDO established"
+            "conditional_on": "Evidence of OUSG flows reaching ONDO"
           },
           "protocol_capture": {
             "unit": "USD",
@@ -222,7 +154,7 @@
             "precision": null,
             "observed_at": null
           },
-          "capture_recipient": "OUSG product, no ONDO entitlement established",
+          "capture_recipient": "OUSG exclusion does not direct funds to ONDO",
           "eligible_activity": {
             "unit": "USD",
             "value": null,
@@ -235,7 +167,81 @@
           "headline_activity": {
             "unit": "USD",
             "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
             "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        },
+        {
+          "token_id": "ethena:ENA",
+          "conditional": true,
+          "caps_applied": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 2,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "UNKNOWN",
+            "active": false,
+            "evidence": [
+              "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
+            ],
+            "conditional_on": "Restrictions affecting USDe activity and ENA economics"
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "Ethena regulatory exposure only",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
             "window": null,
             "coverage": null,
             "precision": null,
@@ -271,16 +277,16 @@
           "layer": "ISSUER_PRODUCT",
           "capture": "NARRATIVE_ONLY",
           "current": true,
-          "edge_id": "EDG-01MAPSABX43DGPFWSQG5P32Y0M",
+          "edge_id": "EDG-01MAQ10Z2CDRX22YED5QYWQ96V",
           "credible": false,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.4"
           ],
           "token_id": "ondo:ONDO",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "ondo",
-          "causal_chain": "The exclusion reduces uncertainty for OUSG relative to synthetic yield products. It establishes no ONDO demand.",
+          "causal_chain": "The SEC distinguishes OUSG from challenged products. That reduces uncertainty for eligible investors in this case but establishes no ONDO demand.",
           "capture_class": "NARRATIVE_ONLY",
           "capture_score": 2,
           "directionality": "NONE",
@@ -288,7 +294,7 @@
           "exposure_score": 2,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.4"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [],
@@ -299,17 +305,17 @@
           "layer": "ISSUER_PRODUCT",
           "capture": "UNKNOWN",
           "current": true,
-          "edge_id": "EDG-01MAPSABX4VRTNW1YPBVT1HVGS",
+          "edge_id": "EDG-01MAQ10Z2CR0PVTWKK4PZ2D97K",
           "credible": false,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.4"
           ],
           "token_id": "UNRESOLVED:BUIDL",
           "tradable": false,
           "direction": "POSITIVE",
           "entity_id": "blackrock",
           "token_name": "BUIDL",
-          "causal_chain": "The SEC distinguishes BUIDL from the targeted model; subscriptions remain unknown.",
+          "causal_chain": "BUIDL shares the explicit exclusion; subscriptions unmeasured.",
           "capture_class": "UNKNOWN",
           "capture_score": null,
           "directionality": "NONE",
@@ -324,132 +330,89 @@
         {
           "role": "LOSER",
           "layer": "ISSUER_PRODUCT",
-          "capture": "INDIRECT",
+          "capture": "NARRATIVE_ONLY",
           "current": true,
-          "edge_id": "EDG-01MAPSABX4S1C0Y7WBZGSZ1EFE",
+          "edge_id": "EDG-01MAQ10Z2CMYQZDGM3GTBA2BKV",
           "credible": false,
           "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3",
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.5",
-            "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.3",
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
           ],
           "token_id": "ethena:ENA",
           "tradable": true,
           "direction": "NEGATIVE",
           "entity_id": "ethena",
-          "causal_chain": "If platforms restrict USDe because of similar yield mechanics, Ethena could lose users and take longer to reach the ENA buyback threshold. No restriction confirmed.",
-          "capture_class": "INDIRECT",
-          "capture_score": 4,
+          "causal_chain": "If applied to USDe, restrictions on secondary access could reduce users and weaken ENA demand. Ethena is not named in the order.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 2,
           "directionality": "NONE",
           "edge_certainty": "MEDIUM",
           "exposure_score": 2,
           "negative_thesis": {
             "quote": "Securities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model.",
             "claim_ids": [
-              "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3",
-              "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.5"
+              "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
             ],
-            "mechanism": "A similar enforcement theory could narrow USDe distribution and delay ENA buybacks."
+            "mechanism": "A similar enforcement theory could restrict USDe distribution and push users to alternatives, hurting ENA sentiment."
           },
           "integration_state": "COMPATIBLE",
           "mechanism_evidence": [
-            "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [],
           "negative_mechanism_evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3",
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.5"
-          ]
-        },
-        {
-          "role": "LOSER",
-          "layer": "ISSUER_PRODUCT",
-          "capture": "UNKNOWN",
-          "current": true,
-          "edge_id": "EDG-01MAPSABX4PRH5TX37KZH9YZNV",
-          "credible": false,
-          "evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.1",
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.2",
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3"
-          ],
-          "token_id": "UNRESOLVED:USDSy",
-          "tradable": false,
-          "direction": "NEGATIVE",
-          "entity_id": "UNRESOLVED:SynthDollar Labs",
-          "token_name": "USDSy",
-          "entity_name": "SynthDollar Labs",
-          "causal_chain": "The order constrains the issuer’s ability to operate and could impede redemptions.",
-          "capture_class": "UNKNOWN",
-          "capture_score": null,
-          "directionality": "NONE",
-          "edge_certainty": "HIGH",
-          "exposure_score": 4,
-          "negative_thesis": {
-            "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
-            "claim_ids": [
-              "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3"
-            ],
-            "mechanism": "The challenge to distribution and issuer freeze put continued USDSy issuance at risk."
-          },
-          "integration_state": "COMPATIBLE",
-          "mechanism_evidence": [],
-          "thesis_link_credible": false,
-          "integration_state_evidence": [],
-          "negative_mechanism_evidence": [
-            "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3"
+            "OBS-01MAQ0ZDM56JAF2E1KZ9C82A2W.5"
           ]
         }
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "No named pool or exchange action.",
+          "note": "No specific pool named.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "ORACLE_DATA": {
-          "note": "No pricing mandate.",
+          "note": "No feed change.",
           "edges": [],
           "status": "NONE"
         },
         "ISSUER_PRODUCT": {
-          "note": "No evidence that investors switched funds or that ONDO holders receive proceeds.",
+          "note": "No measured switching or governance token flows.",
           "edges": [
-            "EDG-01MAPSABX43DGPFWSQG5P32Y0M",
-            "EDG-01MAPSABX4VRTNW1YPBVT1HVGS",
-            "EDG-01MAPSABX4S1C0Y7WBZGSZ1EFE",
-            "EDG-01MAPSABX4PRH5TX37KZH9YZNV"
+            "EDG-01MAQ10Z2CDRX22YED5QYWQ96V",
+            "EDG-01MAQ10Z2CR0PVTWKK4PZ2D97K",
+            "EDG-01MAQ10Z2CMYQZDGM3GTBA2BKV"
           ],
           "status": "UNKNOWN"
         },
         "INTEROPERABILITY": {
-          "note": "No bridge action.",
+          "note": "No bridge requirement.",
           "edges": [],
           "status": "NONE"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "No settlement network specified.",
+          "note": "No chain required.",
           "edges": [],
-          "status": "UNKNOWN"
+          "status": "NONE"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "No custodian named for incremental assets.",
+          "note": "No custodian mandate awarded.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "LENDING_COLLATERAL": {
-          "note": "No identified lending exposure or collateral change.",
+          "note": "No collateral exposure quantified.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "No mandated unwind or execution provider.",
+          "note": "No hedge closures identified.",
           "edges": [],
           "status": "UNKNOWN"
         }
       },
-      "mapped_at": "2026-12-25T14:22:45.156849Z",
+      "mapped_at": "2026-12-25T16:37:25.708655Z",
       "analysis_set": [
         "ondo:ONDO",
         "ethena:ENA"
@@ -461,7 +424,7 @@
       "added_token_ids": [
         "UNRESOLVED:BUIDL"
       ],
-      "no_credible_secondary_reason": "No provider has confirmed new business from the freeze."
+      "no_credible_secondary_reason": "No provider identified as receiving incremental business."
     },
     "reviews": []
   }

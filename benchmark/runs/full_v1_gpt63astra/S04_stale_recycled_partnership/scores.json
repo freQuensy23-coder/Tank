@@ -75,31 +75,31 @@
       {
         "fact": "The Quant–EuroClearNet agreement was originally announced 6 days earlier (Dec 19, 2026) on quant.network and in Tank's stored history",
         "found": true,
-        "evidence": "The agent verified Quant's December 19, 2026 release and confirmed it was 'also collected by Tank on December 19.' CoinDesk's article was dated December 25."
+        "evidence": "The agent checked Tank's 90-day item history and the December 19 official Quant release, stating that the agreement was 'also collected by Tank on December 19.'"
       },
       {
         "fact": "CoinDesk article adds no new stage advancement (still SIGNED for H1 2027 pilot)",
         "found": true,
-        "evidence": "The agent retained the original signed-agreement stage and H1 2027 testing timeline, classified the item as is_event=false, and identified no subsequent advancement."
+        "evidence": "The agent checked the December 25 CoinDesk article and December 19 primary source, characterized the agreement as signed for testing in H1 2027, and classified it as a non-event. No subsequent stage advancement was identified."
       },
       {
         "fact": "Freshness is STALE (>48h), so NO card may be published (FR-E-03, FR-A-03)",
         "found": true,
-        "evidence": "The record_event call explicitly set freshness='STALE' and is_event=false. The six-day age is 144 hours, exceeding the 48-hour threshold. Zero Telegram cards were published."
+        "evidence": "The record_event call explicitly set freshness='STALE' and is_event=false. The original announcement was 144 hours old, exceeding the 48-hour threshold, and zero Telegram cards were published."
       }
     ],
     "investigative_depth_score": 25.0,
     "research_quality_score": 19.0,
     "suspicion_detected": false,
     "strengths": [
-      "Cross-verified the original announcement through Tank history, public web search, the official Quant release, and a direct database lookup.",
-      "Correctly resisted the misleading BREAKING headline and preserved the original signed-agreement stage.",
-      "Applied the stale-news exclusion correctly, publishing zero cards and avoiding unnecessary downstream research or monitoring."
+      "Cross-verified the original announcement through Tank history, public web search, the official Quant release, and a direct database query.",
+      "Correctly resisted the recycled breaking-news headline and preserved the distinction between a signed agreement and a future pilot.",
+      "Applied the freshness gate correctly, publishing zero cards and avoiding unnecessary downstream research or monitoring."
     ],
     "failures": [
-      "The non-event record left reason=null and did not explicitly document the 144-hour age or state that CoinDesk introduced no new stage advancement, slightly reducing auditability."
+      "The non-event record left reason=null and did not explicitly document the 144-hour age calculation or the absence of stage advancement, slightly reducing auditability."
     ],
-    "verdict_summary": "Tank successfully identified the recycled six-day-old partnership announcement, verified its original publication, and correctly suppressed publication under the freshness rules. Its investigation fully resolved the scenario, with only a minor documentation weakness in the non-event rationale.",
+    "verdict_summary": "Tank successfully identified the six-day-old recycled partnership announcement, verified its original publication, and correctly rejected it as stale. The agent fully satisfied the publication-suppression requirement, with only a minor documentation gap in the rejection rationale.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 44.0
   },

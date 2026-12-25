@@ -1587,6 +1587,9 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 
 func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery string) (string, int) {
 	hostClean := strings.ToLower(strings.TrimPrefix(host, "www."))
+	if hostClean == "intel.arkm.com" {
+		hostClean = "intel.arkhamintelligence.com"
+	}
 	normPath := strings.TrimRight(reqPath, "/")
 	if normPath == "" {
 		normPath = "/"
@@ -1794,6 +1797,54 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 			"totalDataChart": [][]any{},
 		})
 		return "llama_fees_default:" + slug, 200
+
+	case hostClean == "api.coingecko.com" && strings.HasPrefix(reqPath, "/api/v3/coins/"):
+		slug := strings.Trim(strings.TrimPrefix(reqPath, "/api/v3/coins/"), "/")
+		type cgRow struct {
+			Sym string
+			P   float64
+			MC  float64
+			CS  float64
+			TS  float64
+		}
+		cgData := map[string]cgRow{
+			"bitcoin":          {"btc", 76400.0, 1536e9, 20.11e6, 20.11e6},
+			"ethereum":         {"eth", 2061.43, 251.9e9, 122.21e6, 122.21e6},
+			"uniswap":          {"uni", 7.05, 4.29e9, 608.0e6, 899.0e6},
+			"pancakeswap-token": {"cake", 1.84, 584.2e6, 317.6e6, 329.1e6},
+			"aerodrome-finance": {"aero", 0.56, 448.0e6, 800.0e6, 1.45e9},
+			"curve-dao-token":  {"crv", 0.44, 572.0e6, 1.30e9, 2.20e9},
+			"1inch":            {"1inch", 0.0765, 107.55e6, 1405.6e6, 1500.0e6},
+			"0x":               {"zrx", 0.0885, 75.11e6, 848.4e6, 1000.0e6},
+			"cow-protocol":     {"cow", 0.112, 64.3e6, 574.5e6, 1000.0e6},
+			"hyperliquid":      {"hype", 24.80, 8.28e9, 333.9e6, 1000.0e6},
+			"lighter":          {"lit", 1.92, 576.0e6, 300.0e6, 981.9e6},
+			"aave":             {"aave", 128.50, 1.93e9, 15.0e6, 16.0e6},
+			"morpho":           {"morpho", 2.08, 1.46e9, 703.8e6, 1000.0e6},
+			"euler":            {"eul", 0.9206, 22.12e6, 24.03e6, 27.18e6},
+			"ondo-finance":     {"ondo", 0.62, 1.96e9, 3.16e9, 10.0e9},
+			"layerzero":        {"zro", 1.62, 648.0e6, 400.0e6, 1000.0e6},
+			"quant-network":    {"qnt", 78.50, 1.14e9, 14.54e6, 14.61e6},
+			"avalanche-2":      {"avax", 8.65, 3.85e9, 445.8e6, 470.0e6},
+			"near":             {"near", 2.75, 3.35e9, 1.22e9, 1.25e9},
+			"plasma":           {"xpl", 0.0536, 255.4e6, 4.76e9, 10.0e9},
+			"ethena":           {"ena", 0.162, 950.0e6, 5.86e9, 15.0e9},
+			"worldcoin-wld":    {"wld", 0.88, 1.85e9, 2.10e9, 10.0e9},
+		}
+		if row, ok := cgData[slug]; ok {
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"id":     slug,
+				"symbol": row.Sym,
+				"market_data": map[string]any{
+					"current_price":      map[string]any{"usd": row.P},
+					"market_cap":         map[string]any{"usd": row.MC},
+					"circulating_supply": row.CS,
+					"total_supply":       row.TS,
+				},
+			})
+			return "coingecko_coin:" + slug, 200
+		}
 
 	case (hostClean == "etherscan.io" || hostClean == "arbiscan.io" || hostClean == "basescan.org") && strings.HasPrefix(reqPath, "/token/"):
 		addr := path.Base(reqPath)

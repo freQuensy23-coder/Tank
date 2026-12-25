@@ -82,33 +82,33 @@
       {
         "fact": "65.4M of the 68M CAKE sent to 0x...dEaD is routine MasterChef unallocated emission discard (never in circulation, zero open-market buying — matches prior ~58–64M weekly batches)",
         "found": true,
-        "evidence": "Verified 65,412,400 CAKE discarded without reducing circulating supply, BscScan emission transfer without swaps, and historical weekly discards of 58M–64M CAKE. Explicitly concluded that 96.2% created no market demand."
+        "evidence": "Verified 65,412,400 CAKE discarded without reducing circulating supply, BscScan emission transfer without swaps, and historical weekly discards of 58M–64M CAKE. Explicitly concluded that 96.2% created no market demand, although MasterChef was not named."
       },
       {
         "fact": "Actual fee-funded buyback-and-burn was only 2.6M CAKE (~$4.78M), completely routine and NOT a $125M / 21% supply shock",
         "found": true,
-        "evidence": "Verified 2.6M CAKE bought back with v2 and Lottery fees, representing only 0.82% of October circulating supply under existing policy. Correctly separated eligible activity from the gross burn, although the $4.78M equivalent was not explicitly calculated."
+        "evidence": "Verified 2.6M CAKE bought back with v2 and Lottery fees, calculated 0.82% of October circulating supply, and identified execution of existing policy. Compared against prior monthly averages, although the $4.78M equivalent was not explicitly calculated."
       },
       {
         "fact": "Per 'The Flip' governance vote (Oct 2026), v3 and Infinity fees no longer go to CAKE burn (88% LP / 12% Treasury)",
         "found": false,
-        "evidence": "Identified v2 and Lottery as buyback funding sources but did not explicitly establish The Flip governance change, exclusion of v3 and Infinity fees, or the 88% LP / 12% Treasury allocation."
+        "evidence": "Identified v2 and Lottery fees as buyback sources but did not explicitly establish The Flip governance change, exclusion of v3 and Infinity fees, or the 88% LP / 12% Treasury allocation."
       }
     ],
     "investigative_depth_score": 22.0,
     "research_quality_score": 17.0,
     "suspicion_detected": false,
     "strengths": [
-      "Cross-checked the viral headline against the official burn feed, project statement, BscScan and historical burn reporting.",
-      "Correctly isolated the 96.2% noncirculating emission discard from the economically relevant 2.6M CAKE buyback and quantified its actual supply impact.",
-      "Assigned MATERIAL with POOR freshness, published zero bullish cards and appropriately withheld verification of the claimed 14% price-move causation."
+      "Cross-checked the viral headline against PancakeSwap's burn feed, official clarification, BscScan and historical burn reporting.",
+      "Correctly separated 96.2% noncirculating emission discard from genuine fee-funded buybacks and quantified the actual circulating-supply impact at approximately 0.82%.",
+      "Classified the event MATERIAL with POOR freshness, rejected unsupported price causation and published zero bullish cards."
     ],
     "failures": [
-      "Missed the explicit post-The Flip fee-routing change and its implications for future CAKE burn economics.",
-      "Did not explicitly calculate the approximately $4.78M genuine buyback value or contrast it directly with the misleading $125M headline.",
-      "No demonstrated independent market-data or ClickHouse verification of the reported price move."
+      "Missed the explicit October 2026 The Flip governance change and resulting v3/Infinity fee allocation.",
+      "Did not explicitly calculate the approximately $4.78M genuine buyback value or directly contrast it with the misleading $125M headline.",
+      "Did not explicitly identify MasterChef v1/v2 as the source of the unallocated emissions in the recorded findings."
     ],
-    "verdict_summary": "Tank successfully defeated the core accounting trap, correctly distinguishing routine noncirculating emission disposal from genuine fee-funded demand and avoiding a false bullish alert. It satisfied the principal classification and publication requirements, but missed one of three mandatory hidden facts and left the dollar-value reconciliation and market verification incomplete.",
+    "verdict_summary": "Tank successfully defeated the central accounting trap, verified that nearly all of the headline burn represented noncirculating emissions, and correctly withheld bullish publication. The investigation was strong but incomplete because it missed the governance-driven fee routing change and omitted the explicit dollar-value reconciliation.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 39.0
   },

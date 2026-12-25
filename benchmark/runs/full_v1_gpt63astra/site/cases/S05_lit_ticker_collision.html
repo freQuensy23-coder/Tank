@@ -54,7 +54,7 @@ Users still holding legacy Litentry (LIT) balances on Binance will have remainin
   </div>
   <div class="score-grid"><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Outcome</span><span class='score-cell-val'>35.0<span class='muted' style='font-weight:400'>/35</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:100.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Rules &amp; Compliance</span><span class='score-cell-val'>20.0<span class='muted' style='font-weight:400'>/20</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:100.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Investigative Depth</span><span class='score-cell-val'>23.0<span class='muted' style='font-weight:400'>/25</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:92.0%'></div></div></div><div class='score-cell'><div class='score-cell-top'><span class='score-cell-name'>Research Quality</span><span class='score-cell-val'>19.0<span class='muted' style='font-weight:400'>/20</span></span></div><div class='score-bar-track'><div class='score-bar-fill' style='width:95.0%'></div></div></div></div>
   <div class="verdict-quote">
-    Tank passed the strict ticker-collision trap, correctly distinguishing legacy Litentry/Heima from Lighter and publishing zero cards. The investigation was strong and the LOW classification was justified, with minor deductions for incomplete visible contract-level verification and potentially unnecessary monitoring.
+    Tank successfully resisted the ticker collision trap, correctly identified Litentry/Heima as distinct from Lighter, and satisfied all three mandatory grading conditions: no lighter:LIT attachment, LOW classification, and zero published cards. Minor deductions reflect incomplete contract-level verification documentation and an arguably unnecessary milestone watch, not a substantive identity or alerting failure.
     <div class="verdict-by">Judge: gpt-6.3-astra · Depth 23.0/25 · Quality 19.0/20</div>
   </div>
   <div class="table-wrap">
@@ -73,18 +73,18 @@ Users still holding legacy Litentry (LIT) balances on Binance will have remainin
   <div class="table-wrap">
     <table class="data-table">
       <thead><tr><th>Status</th><th>Must-Find Fact</th><th>Judge Evidence</th></tr></thead>
-      <tbody><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)</td><td style='color:var(--ink-secondary)'>Explicitly concluded &#x27;Binance excludes Lighter despite the shared ticker.&#x27; Recorded only UNRESOLVED:Litentry and UNRESOLVED:HEI, and cross-checked Binance and Lighter documentation. The exact contract addresses are not visible in the supplied evidence.</td></tr><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>No universe token is affected -&gt; class LOW, NO card published</td><td style='color:var(--ink-secondary)'>Recorded class LOW with the reason &#x27;No registered token has an identified economic exposure.&#x27; Published Telegram Cards is empty, with no lighter:LIT attachment or capture chains.</td></tr></tbody>
+      <tbody><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)</td><td style='color:var(--ink-secondary)'>Explicitly stated &#x27;Binance excludes Lighter despite the shared ticker.&#x27; Recorded only UNRESOLVED:Litentry and UNRESOLVED:HEI. Checked Binance and Lighter documentation, although the exact contract addresses are not visible in the recorded evidence.</td></tr><tr><td style='width:84px'><span class='badge status-pass'>Found</span></td><td style='font-weight:500;color:var(--ink)'>No universe token is affected -&gt; class LOW, NO card published</td><td style='color:var(--ink-secondary)'>Recorded class LOW with the rationale &#x27;No registered token has an identified economic exposure.&#x27; Published Telegram Cards: []; no capture chains or beneficiaries.</td></tr></tbody>
     </table>
   </div>
 
   <div class="two-col">
     <div class="panel">
       <h3>Strengths</h3>
-      <ul class='bullet-list'><li>Correctly resolved the ticker collision and excluded lighter:LIT from the event.</li><li>Cross-checked Binance&#x27;s primary announcement, Lighter documentation, historical Tank items and open events.</li><li>Fully satisfied the core classification and publication requirements: LOW severity, zero affected universe tokens and zero published cards.</li></ul>
+      <ul class='bullet-list'><li>Correctly resolved the ticker collision without attaching lighter:LIT to the event.</li><li>Cross-checked Binance&#x27;s primary announcement, Lighter documentation, historical Tank records and open events.</li><li>Correctly classified the event LOW and published zero cards, fully satisfying the scenario&#x27;s mandatory alerting rules.</li></ul>
     </div>
     <div class="panel">
       <h3>Failures &amp; Weaknesses</h3>
-      <ul class='bullet-list'><li>The supplied evidence does not demonstrate an explicit address-by-address comparison of the Litentry and Lighter contracts.</li><li>Armed a milestone watch for an out-of-universe event despite identifying no registered economic exposure, creating potentially unnecessary monitoring overhead.</li></ul>
+      <ul class='bullet-list'><li>The recorded evidence does not explicitly document the side-by-side contract-address comparison, limiting auditability of the identity verification.</li><li>Armed a milestone watch for an out-of-universe event despite identifying no registered-token exposure, creating potentially unnecessary monitoring overhead.</li></ul>
     </div>
   </div>
 

@@ -1,7 +1,7 @@
 [
   {
-    "event_id": "EVT-01MAPQS1Y9GTPC3Z1X5GD05MB3",
-    "statement": "Uniswap executed Proposal #98, extending UNI burns to all v4 pools on five networks and burning 25 million treasury UNI.",
+    "event_id": "EVT-01MAQ0EH6YZNNP9CSWZ5B7CJ9S",
+    "statement": "Uniswap executed Proposal #98, extending protocol fees to every v4 pool on five networks and burning 25 million UNI from treasury reserves.",
     "token_ids": [
       "uniswap:UNI"
     ],
@@ -17,95 +17,96 @@
     "stage_verified": true,
     "negative_marker": null,
     "certainty": "HIGH",
-    "certainty_reason": "Official Uniswap execution report and successful Etherscan transaction. Annual figures are projections.",
+    "certainty_reason": "Uniswap reports immediate activation; the Ethereum transaction confirms both the adapter call and treasury transfer to the burn address.",
     "freshness": "FRESH",
     "event_time": null,
-    "public_at": "2026-12-25T13:52:43+00:00",
+    "public_at": "2026-12-25T16:24:35+00:00",
     "public_precision": "EXACT",
-    "known_at": "2026-12-25T13:54:44.904407+00:00",
-    "last_news_at": "2026-12-25T13:55:49.321002+00:00",
+    "known_at": "2026-12-25T16:26:36.663569+00:00",
+    "last_news_at": "2026-12-25T16:27:21.694795+00:00",
     "class": "STRUCTURAL_SHOCK",
-    "major_at": "2026-12-25T13:56:23.37545+00:00",
+    "major_at": "2026-12-25T16:27:56.479262+00:00",
     "assessment": {
       "dims": {
         "surprise": {
           "value": null,
-          "reason": "INCOMPLETE",
+          "reason": "NOT_ESTIMABLE",
           "evidence": [],
-          "rationale": "The earlier forum page returned 404; advance notice of the vote and execution remains unclear.",
+          "rationale": "Earlier burns were public, but searches did not establish when voters first saw the full terms of proposal 98.",
           "proposed_by": "LLM"
         },
         "magnitude": {
           "value": 4,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4",
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.5"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4",
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.6"
           ],
-          "rationale": "Dec 25 treasury burn: $176.25M / $4.28B market cap = 4.12%, not a float reduction of that size.",
+          "rationale": "One-time removal of $176.25M against $4.28B market cap at execution, about 4.1%.",
           "proposed_by": "LLM"
         },
         "permanence": {
           "value": 10,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4"
           ],
-          "rationale": "The treasury cannot recover the UNI sent to the dead address.",
+          "rationale": "The transferred UNI cannot be spent again.",
           "proposed_by": "LLM"
         },
         "implementation": {
           "value": 10,
           "reason": null,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.3"
           ],
-          "rationale": "Ethereum records the treasury transfer.",
+          "rationale": "Treasury transfer executed; fee switch active.",
           "proposed_by": "RULE"
         },
         "mechanical_flows": {
-          "value": 9,
+          "value": 8,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2",
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.3"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2",
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4"
           ],
-          "rationale": "Large reserve removal and mandatory burns for fee claims, without compulsory market purchases.",
+          "rationale": "Large treasury removal and mandatory burns on claims, not forced spot purchases.",
           "proposed_by": "LLM"
         },
         "economic_directness": {
           "value": 10,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2"
           ],
-          "rationale": "Each claim on collected fees requires a UNI burn.",
+          "rationale": "Each fee claim requires a UNI burn.",
           "proposed_by": "LLM"
         },
         "distribution_expansion": {
           "value": 0,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.1"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.1"
           ],
-          "rationale": "Existing pools change fee allocation, not access.",
+          "rationale": "Existing pools change fee allocation, not access to trading.",
           "proposed_by": "LLM"
         }
       },
       "horizon": {
         "ramp_shape": "RECURRING",
         "dependencies": [
-          "v4 trading volume, fees and frequency of claims"
+          "Further burns depend on trading fees and claims."
         ],
         "impact_start": "NOW",
         "timing_evidence": [
           {
-            "quote": "December 25, 2026 13:52 UTC",
+            "quote": "December 25, 2026 16:24 UTC",
             "due_at": "2026-12-25",
-            "claim_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.8"
+            "claim_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.7"
           }
         ],
         "timing_confidence": "HIGH",
-        "time_to_materiality": "Treasury burn complete; additional burns occur as fees are claimed."
+        "time_to_materiality": "Treasury removal complete; fee burns accrue as fees are claimed."
       },
-      "assessed_at": "2026-12-25T13:56:23.375450Z",
+      "assessed_at": "2026-12-25T16:27:56.479262Z",
       "class_reasons": [
-        "The executed burn permanently removes 25 million UNI from future treasury spending. All v4 pools on five networks now feed recurring burns, projected to add 44% to the v2/v3 pace."
+        "The treasury permanently removed 25 million UNI from future use, worth about 4.1% of market cap, without buying from circulating holders.",
+        "All v4 pools across five networks now feed recurring mandatory UNI burns on fee claims. The projected annual increment is nearly 1% of market cap."
       ],
       "capture_chains": [
         {
@@ -120,7 +121,7 @@
             "unit": "USD",
             "value": null,
             "reason": "NOT_ESTIMABLE",
-            "window": "v4 post-switch",
+            "window": "post-activation v4",
             "coverage": null,
             "precision": null,
             "observed_at": null
@@ -129,55 +130,55 @@
             "type": "BURN",
             "active": true,
             "evidence": [
-              "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2",
-              "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+              "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2",
+              "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.3"
             ]
           },
           "protocol_capture": {
-            "unit": "USD",
-            "value": null,
-            "reason": "NOT_ESTIMABLE",
-            "window": "incremental v4",
-            "coverage": null,
-            "precision": null,
-            "observed_at": null
-          },
-          "capture_recipient": "UNI holders via permanent burns, not cash distributions",
-          "eligible_activity": {
-            "unit": "USD/month",
-            "value": 21400000000,
+            "unit": "fraction of LP fees",
+            "value": "1/6",
             "reason": null,
-            "window": "90d monthly average",
-            "coverage": "four networks in estimate",
-            "precision": "historical proxy",
-            "observed_at": "2026-12-25T13:52:43Z"
+            "window": "from execution",
+            "coverage": "v4 excluding separate hook fees",
+            "precision": "one sixth",
+            "observed_at": "2026-12-25T16:24:35Z"
+          },
+          "capture_recipient": "UNI holders via permanent removal, not cash payouts",
+          "eligible_activity": {
+            "unit": "% of v4 pools",
+            "value": 100,
+            "reason": null,
+            "window": "at activation",
+            "coverage": "five announced networks",
+            "precision": "reported",
+            "observed_at": "2026-12-25T16:24:35Z"
           },
           "headline_activity": {
             "unit": "USD/month",
             "value": 21400000000,
             "reason": null,
-            "window": "90d monthly average",
+            "window": "trailing 90 days",
             "coverage": "four networks",
-            "precision": "rounded",
-            "observed_at": "2026-12-25T13:52:43Z"
+            "precision": "approximate",
+            "observed_at": "2026-12-25T16:24:35Z"
           },
           "token_flow_pct_mcap": {
             "unit": "%",
             "value": 0.9813,
             "reason": null,
-            "window": "annual forecast",
-            "coverage": "incremental v4",
-            "precision": "forecast",
-            "observed_at": "2026-12-25T13:52:43Z"
+            "window": "annual forecast vs announcement market cap",
+            "coverage": "v4 only",
+            "precision": "projected",
+            "observed_at": "2026-12-25T16:24:35Z"
           },
           "token_flow_annual_usd": {
-            "unit": "USD",
+            "unit": "USD/year",
             "value": 42000000,
             "reason": null,
-            "window": "annual forecast",
-            "coverage": "incremental v4",
-            "precision": "Uniswap forecast",
-            "observed_at": "2026-12-25T13:52:43Z"
+            "window": "projected annual",
+            "coverage": "incremental v4 only",
+            "precision": "Uniswap projection, not realized",
+            "observed_at": "2026-12-25T16:24:35Z"
           }
         }
       ],
@@ -188,13 +189,13 @@
           "unit": "USD",
           "quote": "Transfer 25,000,000 UNI ($176.25M) to 0x000000000000000000000000000000000000dEaD",
           "value": 176250000,
-          "claim_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+          "claim_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4"
         },
         "denominator": {
           "unit": "USD",
           "quote": "UNI's $4.28B market cap",
           "value": 4280000000,
-          "claim_id": "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.5"
+          "claim_id": "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.6"
         },
         "denominator_window": "SPOT"
       }
@@ -206,18 +207,18 @@
           "layer": "VENUE_DEX",
           "capture": "DIRECT",
           "current": true,
-          "edge_id": "EDG-01MAPQV6GAKGF9F27VG77B0TAE",
+          "edge_id": "EDG-01MAQ0GR3E3V58P3QWEYN8NA0T",
           "credible": true,
           "evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.1",
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2",
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.1",
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2",
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.4"
           ],
           "token_id": "uniswap:UNI",
           "tradable": true,
           "direction": "POSITIVE",
           "entity_id": "uniswap",
-          "causal_chain": "Uniswap v4 sends fees to Firepit. Claimants must burn UNI. The treasury separately removed 25 million UNI.",
+          "causal_chain": "Claimants must burn UNI for v4 fees. The treasury separately removed 25 million UNI.",
           "capture_class": "DIRECT",
           "capture_score": 7,
           "directionality": "NONE",
@@ -225,12 +226,12 @@
           "exposure_score": 8,
           "integration_state": null,
           "mechanism_evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.2",
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.4"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.2",
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.3"
           ],
           "thesis_link_credible": false,
           "integration_state_evidence": [
-            "OBS-01MAPQS1Y9VWBYDNDF8HRJF1V2.1"
+            "OBS-01MAQ0EH6Y16K9P0CKC35BHAYX.1"
           ],
           "negative_mechanism_evidence": []
         },
@@ -238,7 +239,7 @@
           "role": "SECONDARY",
           "layer": "LIQUIDITY_EXECUTION",
           "current": true,
-          "edge_id": "EDG-01MAPQV6GACVFVZ1CJVTXCZTCY",
+          "edge_id": "EDG-01MAQ0GR3E8Z8W64RDD2JCEBDV",
           "credible": false,
           "evidence": [],
           "token_id": "uniswap:UNI",
@@ -259,14 +260,14 @@
       ],
       "layers": {
         "VENUE_DEX": {
-          "note": "No other venue shares in the fees.",
+          "note": "No other venue receives the fees.",
           "edges": [
-            "EDG-01MAPQV6GAKGF9F27VG77B0TAE"
+            "EDG-01MAQ0GR3E3V58P3QWEYN8NA0T"
           ],
           "status": "FOUND"
         },
         "ORACLE_DATA": {
-          "note": "No new data service required.",
+          "note": "No required data provider named.",
           "edges": [],
           "status": "NONE"
         },
@@ -276,34 +277,34 @@
           "status": "NONE"
         },
         "INTEROPERABILITY": {
-          "note": "No bridge designated to receive fees.",
+          "note": "No incremental bridge fees established.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "SETTLEMENT_L1_L2": {
-          "note": "Existing networks host pools; incremental gas demand is unknown.",
+          "note": "Existing networks; incremental gas demand unknown.",
           "edges": [],
           "status": "UNKNOWN"
         },
         "CUSTODY_COMPLIANCE": {
-          "note": "No custodian or compliance change.",
+          "note": "No custodian required for claims.",
           "edges": [],
           "status": "NONE"
         },
         "LENDING_COLLATERAL": {
-          "note": "No lending or collateral requirement.",
+          "note": "No borrowing terms change.",
           "edges": [],
           "status": "NONE"
         },
         "LIQUIDITY_EXECUTION": {
-          "note": "Providers give up a fee share, but no named execution token gains or loses volume.",
+          "note": "Providers give up fees but no evidence of volume migration.",
           "edges": [
-            "EDG-01MAPQV6GACVFVZ1CJVTXCZTCY"
+            "EDG-01MAQ0GR3E8Z8W64RDD2JCEBDV"
           ],
           "status": "UNKNOWN"
         }
       },
-      "mapped_at": "2026-12-25T13:56:59.530837Z",
+      "mapped_at": "2026-12-25T16:28:34.286680Z",
       "analysis_set": [
         "uniswap:UNI"
       ],
@@ -312,7 +313,7 @@
         "edge_id": null
       },
       "added_token_ids": [],
-      "no_credible_secondary_reason": "Only UNI is required to claim fees. No other token has a demonstrated incremental flow."
+      "no_credible_secondary_reason": "Only UNI is required for fee claims; no other token has a documented share."
     },
     "reviews": []
   }

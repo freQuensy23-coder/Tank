@@ -1,15 +1,15 @@
 {
   "scenario_id": "S21_microcap_revival_real_fee_reactivation",
   "model": "gpt-6.3-astra",
-  "elapsed_s": 579.1,
-  "llm_requests": 26,
-  "input_tokens": 1454702,
-  "output_tokens": 10607,
+  "elapsed_s": 354.0,
+  "llm_requests": 23,
+  "input_tokens": 1230174,
+  "output_tokens": 8024,
   "events_count": 1,
   "cards_count": 2,
   "watches_count": 5,
-  "alerts_sent": 2,
-  "completed_at": "2026-12-25T15:10:05.149493+00:00",
-  "warning": "Timed out after 540.0s waiting for: Phase 1 NEW_ITEM settled (last_err=None)",
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T16:38:00.177077+00:00",
+  "warning": null,
   "error": null
 }

@@ -1,15 +1,15 @@
 {
   "scenario_id": "S03_stealth_fee_switch_governance",
   "model": "gpt-6.3-astra",
-  "elapsed_s": 312.0,
-  "llm_requests": 19,
-  "input_tokens": 957290,
-  "output_tokens": 7196,
+  "elapsed_s": 329.0,
+  "llm_requests": 22,
+  "input_tokens": 1166536,
+  "output_tokens": 7262,
   "events_count": 1,
   "cards_count": 1,
   "watches_count": 5,
   "alerts_sent": 3,
-  "completed_at": "2026-12-25T13:52:07.960837+00:00",
+  "completed_at": "2026-12-25T16:31:24.007770+00:00",
   "warning": null,
   "error": null
 }

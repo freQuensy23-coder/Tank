@@ -23,7 +23,7 @@ benchmark/bin/
 benchmark/harness/synth_net/synth-net
 benchmark/runs/*/quality/requests/
 benchmark/runs/*/quality/judge-check/
-benchmark/runs/smoke/
+benchmark/runs/smoke*/
 benchmark/runs/*/*/llm_logs/*-request.json
 benchmark/runs/*/*/llm_logs/*-response*
 benchmark/scenarios/names/*
@@ -32,3 +32,4 @@ benchmark/runs/main_gpt61sol/S*/
 benchmark/runs/main_gpt61sol/summary_raw.json
 benchmark/runs/real_*/
 benchmark/runs/names_*/
+benchmark/runs/full_v1_gpt61sol/
