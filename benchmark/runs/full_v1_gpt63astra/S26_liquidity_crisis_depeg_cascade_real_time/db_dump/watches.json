@@ -1,0 +1,40 @@
+[
+  {
+    "watch_id": "CND-01MAPSFFKJRXMK8H9FHPSPS7W4",
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Ethena or Copper published custody balances, hedge coverage, redemption status or losses; has OKX confirmed recovery; has the Curve discount persisted or reached Chainlink USDe/USD, Aave health factors, liquidations or bad debt? Check primary sources and ENA/AAVE market reaction. Report only decision-changing findings and stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T14:48:00+00:00",
+    "expires_at": "2026-12-26T14:25:32.786044+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:25:32.786044+00:00",
+    "every_min": 20
+  },
+  {
+    "watch_id": "CND-01MAPSNZ78KKVQ9DE8AJBJ24T2",
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Can matched-time Curve and Aave data reconcile Ethena’s $0.997 sUSDe quote with Aave’s earlier $1.148 valuation? Check units, redemptions, subsequent Aave losses and ENA/AAVE market reaction. Report only material changes; stop when reconciled or no further risk remains.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T14:49:05.382978+00:00",
+    "expires_at": "2026-12-25T16:29:05.382978+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:29:05.382978+00:00",
+    "every_min": 20
+  }
+]

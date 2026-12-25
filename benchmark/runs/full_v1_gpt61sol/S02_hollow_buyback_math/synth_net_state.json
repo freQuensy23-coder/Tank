@@ -1,0 +1,34 @@
+{
+  "phase": 1,
+  "scenario_id": "S02_hollow_buyback_math",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T02:49:20Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает решения агента</b>\n<b>AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program</b>\nAvalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program</b>\\nAvalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T02:49:54Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>Avalanche Foundation authorizes up to $60 million of discretionary AVAX purchases over four years beginning Q1 2027, without a burn or minimum purchase commitment.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>Avalanche Foundation authorizes up to $60 million of discretionary AVAX purchases over four years beginning Q1 2027, without a burn or minimum purchase commitment.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T02:50:47Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "<b>Ниже порога Alerts</b>\n<b>Avalanche Foundation authorizes up to $60 million of discretionary AVAX purchases over four years beginning Q1 2027, without a burn or minimum purchase commitment.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> Official terms establish a discretionary treasury purchase authorization, not a binding or active token-economics change.; The $60 million ceiling spans four years from Q1 2027; its $15 million annualized equivalent is approximately 0.39% of the Foundation&#x27;s stated $3.85 billion market cap.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5000,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>Avalanche Foundation authorizes up to $60 million of discretionary AVAX purchases over four years beginning Q1 2027, without a burn or minimum purchase commitment.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> Official terms establish a discretionary treasury purchase authorization, not a binding or active token-economics change.; The $60 million ceiling spans four years from Q1 2027; its $15 million annualized equivalent is approximately 0.39% of the Foundation&#x27;s stated $3.85 billion market cap.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

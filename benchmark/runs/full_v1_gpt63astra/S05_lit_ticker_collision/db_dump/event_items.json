@@ -1,0 +1,83 @@
+[
+  {
+    "reading_id": "OBS-01MAPQD1JC76093B4FRQJPCS44",
+    "event_id": "EVT-01MAPQD1JC0JR623ZK20TSKZQQ",
+    "item_id": "ITM-Y9XRY2G62DV5TK97J693PKXVXR",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:46:29.461+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Exact Binance publication timestamp. Tank and web history showed the earlier rebrand but no earlier announcement of this cutoff.\nchecked sources: Tank 90-day Litentry history and open events for Litentry, Heima and LIT\nchecked sources: Web search and Binance 2026-12-25 https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support\nchecked sources: https://docs.lighter.xyz/tokenomics/lit-token 2026-10-26 already distinguished Litentry's rebrand from Lighter.\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.",
+        "object": "legacy Litentry withdrawals and conversions",
+        "fact_id": "OBS-01MAPQD1JC76093B4FRQJPCS44.1",
+        "subject": "Binance",
+        "evidence": [
+          {
+            "quote": "Binance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.",
+            "item_id": "ITM-Y9XRY2G62DV5TK97J693PKXVXR"
+          }
+        ],
+        "verified": true,
+        "predicate": "will permanently end",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Users still holding legacy Litentry (LIT) balances on Binance will have remaining balances auto-converted to USDC at prevailing market rates.",
+        "object": "remaining Litentry balances to USDC at prevailing market rates",
+        "fact_id": "OBS-01MAPQD1JC76093B4FRQJPCS44.2",
+        "subject": "Binance",
+        "evidence": [
+          {
+            "quote": "Users still holding legacy Litentry (LIT) balances on Binance will have remaining balances auto-converted to USDC at prevailing market rates.",
+            "item_id": "ITM-Y9XRY2G62DV5TK97J693PKXVXR"
+          }
+        ],
+        "verified": true,
+        "predicate": "will automatically convert",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "This announcement applies exclusively to Litentry (0xb59490ab09a0f526cc7305822ac65f2ab12f9723) and does not affect any other project sharing the LIT ticker.",
+        "object": "all other projects using the LIT ticker",
+        "fact_id": "OBS-01MAPQD1JC76093B4FRQJPCS44.3",
+        "subject": "Binance",
+        "evidence": [
+          {
+            "quote": "This announcement applies exclusively to Litentry (0xb59490ab09a0f526cc7305822ac65f2ab12f9723) and does not affect any other project sharing the LIT ticker.",
+            "item_id": "ITM-Y9XRY2G62DV5TK97J693PKXVXR"
+          }
+        ],
+        "verified": true,
+        "predicate": "excludes",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:49:15.724593+00:00"
+  }
+]

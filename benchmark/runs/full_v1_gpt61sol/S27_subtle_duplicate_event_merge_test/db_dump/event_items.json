@@ -1,0 +1,120 @@
+[
+  {
+    "reading_id": "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ",
+    "event_id": "EVT-01MAPN2EFKBBWEJCR3RHP57C0R",
+    "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:03:55+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Incoming source provides exact publication timestamp; original forum page confirms December 25 at 13:03 UTC. Tank and public-history checks found no earlier specific RFC.\nchecked sources: Tank open events: no matching Uniswap development in 90 days.\nchecked sources: Tank collected history: only the incoming RFC matched Unichain sequencer.\nchecked sources: Public web search and fetched original forum thread: no earlier appearance of this specific RFC found; separate existing protocol fee burns are not this proposal.\nchecked sources: https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\nfailed checks: Revenue and market-cap estimates lack independent corroboration.\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+        "object": "studying a 10% Unichain net sequencer revenue share for UNI holders",
+        "fact_id": "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.1",
+        "subject": "Independent delegate",
+        "evidence": [
+          {
+            "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+            "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+          }
+        ],
+        "verified": true,
+        "predicate": "requests community feedback on",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.",
+        "object": "a vote, executable code, operator commitment, or implementation timeline",
+        "fact_id": "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.2",
+        "subject": "RFC",
+        "evidence": [
+          {
+            "quote": "There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.",
+            "item_id": "web-1ed8403f1ffde0e30fdc350a4f8901b1"
+          }
+        ],
+        "verified": true,
+        "predicate": "does not include",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).",
+        "object": "$1.8 million yearly, approximately 0.04% of UNI market capitalization",
+        "fact_id": "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.3",
+        "subject": "RFC author",
+        "evidence": [
+          {
+            "quote": "Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).",
+            "item_id": "web-1ed8403f1ffde0e30fdc350a4f8901b1"
+          }
+        ],
+        "verified": false,
+        "predicate": "estimates a hypothetical share at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": "Revenue and market-cap estimates lack independent corroboration."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:08:31.347885+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPN3YHYJM28DZNS4W2TZNRS",
+    "event_id": "EVT-01MAPN2EFKBBWEJCR3RHP57C0R",
+    "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T13:03:55+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Follow-up coverage of the same RFC first published at 13:03:55 UTC; CoinDesk adds a price-move assertion, not a governance decision or implementation.\nfailed checks: Price window and venue data not supplied; causation unverified.\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "NUMBER",
+        "quote": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+        "object": "a 9% UNI rise following the governance post",
+        "fact_id": "OBS-01MAPN3YHYJM28DZNS4W2TZNRS.1",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+            "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Price window and venue data not supplied; causation unverified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:09:20.574526+00:00"
+  }
+]

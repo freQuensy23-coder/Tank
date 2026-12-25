@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S15_passive_absorption_divergence",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 309.8,
+  "llm_requests": 23,
+  "input_tokens": 1168587,
+  "output_tokens": 6876,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 4,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-25T14:09:12.303677+00:00",
+  "warning": null,
+  "error": null
+}

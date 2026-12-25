@@ -1,0 +1,888 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8",
+    "priority": 1,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+      },
+      "text": "{\"item\":{\"author\":\"Ondo Finance\",\"author_organization\":\"Ondo Finance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T14:07:30Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Ondo Finance · S16\",\"source_class\":\"PRIMARY\",\"source_name\":\"Ondo Finance\",\"text\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit December 25, 2026 14:07 UTC NEW YORK, December 25, 2026 — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit. Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit. Both exchanges confirmed live collateral eligibility today. Note on Token Structure: OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer); the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"kind\":\"NEW_ITEM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:31.650651+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_3dfd35f63bb14b25a8d3a68caa5dda9f",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": \"ONDO\", \"offset\": null, \"query\": \"USDY OUSG collateral OKX Bybit\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e79209f0087d2abf1da45aa5d173d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7deeb26ac41448c5ae8f84e58f9723f9",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"OUSG\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7923b86887d28823f4a659183b1f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1eba08242e7d45248607353a02f0bbba",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Ondo USDY OUSG margin collateral OKX Bybit institutional derivatives launch\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7923b86887d29984d73dd40071d4",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f11e8b0b60e4421a9e2c59776264cf9f",
+            "name": "bash",
+            "arguments": "{\"command\": \"head -150 /home/user/.skills/tank-data/references/DATA_GUIDE.md; ls /workspace/token-context | grep -i ondo \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7923b86887d2b90324d804713d4e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 28060,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 172,
+          "total_tokens": 28232,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e791c9ed487d2a87a9bff6fa90f7b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207772,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 28060,
+    "tokens_out": 172,
+    "created_at": "2026-12-25T14:09:39.921709+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_3dfd35f63bb14b25a8d3a68caa5dda9f",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[],\"name_identities\":[\"Ondo · ondo\",\"Ondo (ONDO) · ondo:ONDO\"],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:39.929619+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7deeb26ac41448c5ae8f84e58f9723f9",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"Ondo Finance\",\"author_organization\":\"Ondo Finance\",\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T14:07:30Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Ondo Finance · S16\",\"source_class\":\"PRIMARY\",\"source_name\":\"Ondo Finance\",\"text\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit December 25, 2026 14:07 UTC NEW YORK, December 25, 2026 — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit. Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit. Both exchanges confirmed live collateral eligibility today. Note on Token Structure: OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer); the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:39.935378+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1eba08242e7d45248607353a02f0bbba",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":335,\"source_class\":\"SECONDARY\",\"text\":\"OKX and Bybit institutional prime desks now accept Ondo's yield-bearing Treasury tokens USDY and OUSG as cross-margin collateral for perpetual futures.\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"@Ondo on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read \",\"url\":\"https://x.com/Ondo/status/2004100000000001801\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":338,\"source_class\":\"SECONDARY\",\"text\":\"USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read the announcement: https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\",\"title\":\"@Ondo on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read \",\"url\":\"https://x.com/Ondo/status/2004100000000001801\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"OKX Institutional Adds Ondo USDY and OUSG as Off-Exchange Margin Collateral\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":281,\"source_class\":\"SECONDARY\",\"text\":\"OKX confirms live support for Ondo USDY and OUSG as institutional cross-margin collateral effective today.\",\"title\":\"OKX Institutional Adds Ondo USDY and OUSG as Off-Exchange Margin Collateral\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":304,\"source_class\":\"SECONDARY\",\"text\":\"Ondo leads tokenized Treasuries with OUSG/USDY, though ONDO remains governance-only ahead of its annual cliff unlock.\",\"title\":\"Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock\",\"url\":\"https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"Avalanche C-Chain Institutional Subnet Activity Edges Higher in Q4 2026\",\"url\":\"https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":294,\"source_class\":\"SECONDARY\",\"text\":\"AVAX trades near $8.65 with a $3.85B market cap and roughly 446M circulating supply ahead of scheduled quarterly unlocks.\",\"title\":\"Avalanche C-Chain Institutional Subnet Activity Edges Higher in Q4 2026\",\"url\":\"https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":342,\"source_class\":\"SECONDARY\",\"text\":\"Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.\",\"title\":\"SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027\",\"url\":\"https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"Crypto Traders Eye $14B Year-End BTC and ETH Options Expiry Amid Thin Holiday Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/crypto-traders-eye-year-end-options-expiry/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":317,\"source_class\":\"SECONDARY\",\"text\":\"Deribit year-end options expiry approaches with muted realized volatility across major altcoins and DEX tokens.\",\"title\":\"Crypto Traders Eye $14B Year-End BTC and ETH Options Expiry Amid Thin Holiday Liquidity\",\"url\":\"https://www.coindesk.com/markets/2026/12/23/crypto-traders-eye-year-end-options-expiry/\"},{\"document\":{\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:09:39.942048Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":326,\"source_class\":\"SECONDARY\",\"text\":\"Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.\",\"title\":\"Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration\",\"url\":\"https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:39.955979+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f11e8b0b60e4421a9e2c59776264cf9f",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# Tank data guide\n\nTwo read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».\n\n| Topic | Rule |\n|---|---|\n| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id`), `MTA-` one market calculation with its decision (`analysis_id`), `EDG-` beneficiary edge, `CND-` watch (`watch_id`, the `cond_id` of the tools), `CAL-` call. A claim ID is the ID of its reading and a number: `OBS-….1`; an older claim is named `CLM-…`. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |\n| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |\n| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-hour equivalent is `value / interval_h * 8`. Basis in bps. |\n| Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIMABLE`, `PENDING`. |\n| Scores | 0–10 rubric levels (§4.1–4.2, §4.5, §4.7), or `null` with a reason. Scores are never averaged into one number. |\n| Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realized volatility — the normal range is the middle 95% of the token's own values for the same window length over its stored history (up to 90 days, 01 §9; at least 7 days, one weekly cycle, else n/a). \"Beyond normal\" means outside it. Each token is judged against itself; 95% is the usual significance level. |\n| Majority | \"Most\" means more than half — of volume, of net flow, of a USD change. |\n| Significant flow | A net flow counts as BUY or SELL only when `\\|CVD\\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens in only 5% of windows. Otherwise it is NEUTRAL. |\n| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |\n\n---\n\n# Executable sandbox access\n\n- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql \"$TANK_DB_URL\"`. Read-only. Eight tables of the schema `tank` can be read: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.\n- **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`, `liq_obs`, `book_summaries` and `trades`.\n  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.\n  - Always filter on `instrument_id` and the time column: only the partitions needed are read.\n  - Queries run read-only, at most 120 s and 1.5 GB each.\n- **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.\n\nNever print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.\n\n```python\nimport json, os, urllib.parse\nimport httpx, psycopg\nfrom psycopg.rows import dict_row\n\ndef q(sql, **params):\n    with psycopg.connect(os.environ[\"TANK_DB_URL\"], row_factory=dict_row) as connection:\n        return connection.execute(sql, params).fetchall()\n\ndef ch(sql, **params):\n    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ[\"TANK_DB_URL\"]).password)\n    answer = httpx.post(\n        \"http://clickhouse:8123/\", content=sql, timeout=130,\n        params={\"default_format\": \"JSONEachRow\", **{f\"param_{name}\": value for name, value in params.items()}},\n        headers={\"X-ClickHouse-User\": \"tank_agent\", \"X-ClickHouse-Key\": password},\n    )\n    if answer.is_error:\n        raise RuntimeError(answer.text)\n    return [json.loads(line) for line in answer.text.splitlines()]\n```\n\nA `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id=\"EVT-…\")`, `ch(sql, instrument=\"binance:spot:BTCUSDT\", start=\"2026-12-24 00:00:00\", end=\"2026-12-24 01:00:00\")`. In `q` a literal percent sign is written `%%`. `pandas.DataFrame(q(sql))` gives a data frame. `ch` returns decimals as Python floats and times as text; for exact decimals use `json.loads(line, parse_float=Decimal)`.\n\nTank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded `items.relevance` and `items.route` instead of calling a substitute classifier. The current 0.5 cutoffs are uncalibrated for Decision-1.\n\nWeb search: use Tank's `web_search(query)`. It searches with Firecrawl, returns at most 10 results and stores titles, URLs and descriptions as durable evidence (`items`, source `WEB`, `evidence_kind = SEARCH_RESULT`). A failed or empty search returns an explicit error; there is no other search engine behind it. The search key belongs to the service and is not in the sandbox. Read a page with `fetch_page`.\n\nEtherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ[\"ETHERSCAN_API_KEY\"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.\n\nThe sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt` tables, written only by tank-capture; read it there.\n\n\n# Finding record IDs for tool arguments\n\nTank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.\n\n- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.\n- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.\n- **Implicit records take no ID:** the current event (in every tool scoped to it) and the incoming source (`record_event`, `add_observation`, `get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, the `merge_into` target, the `add_observation` document of a callback without an incoming source (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), claim evidence from another document, assessment and beneficiary evidence (claims of the current event), `supersedes_claim_ids`, the watch to DISARM.\n- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.\n\n## Source document by URL\n\n```sql\nSELECT item_id, source_id, meta ->> 'evidence_kind' AS kind, observed_at, title\nFROM tank.items\nWHERE url = %(url)s\nORDER BY observed_at DESC;\n```\n\nA page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).\n\nA document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:\n\n```sql\nSELECT item_id, source_id, observed_at, title\nFROM tank.items\nWHERE search @@ phraseto_tsquery('simple', %(excerpt)s)\n  AND strpos(coalesce(title, '') || ' ' || coalesce(body, ''), %(excerpt)s) > 0\nORDER BY observed_at DESC\nLIMIT 20;\n```\n\n## The current event\n\n```sql\nSELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle\nFROM tank.events e\nJOIN tank.event_items r USING (event_id)\nJOIN tank.items i USING (item_id)\nWHERE i.url = %(url)s;\n```\n\n`url` is the URL of the incoming source.\n\n## Claims of an event\n\n```sql\nSELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n       (f ->> 'verified')::boolean AS verified\nFROM tank.event_items r\nCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\nWHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL\nORDER BY r.created_at, r.reading_id;\n```\n\nClaims of the event that contains a source URL, without its event_id first:\n\n```sql\nSELECT r.event_id, f ->> 'fact_id' AS claim_id, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n       (f ->> 'verified')::boolean AS verified\nFROM tank.event_items r\nCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\nWHERE f ->> 'milestone_id' IS NULL\n  AND r.event_id IN (\n    SELECT o.event_id FROM tank.event_items o JOIN tank.items i USING (item_id) WHERE i.url = %(url)s)\nORDER BY r.created_at, r.reading_id;\n```\n\nNarrow to one claim with `AND strpos(f ->> 'quote', %(quote)s) > 0`. The rows come in the order in which the claims were recorded. A fact with a `milestone_id` is the recorded outcome of a milestone and not a claim, so it cannot be cited. After `merge_into`, the claims belong to the surviving event.\n\n## Events by statement, time or token\n\n```sql\nSELECT event_id, statement, public_at, known_at, lifecycle, stage\nFROM tank.events\nWHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')\n  AND to_tsvector('simple', statement) @@ plainto_tsquery('simple', %(words)s)\nORDER BY known_at DESC\nLIMIT 20;\n```\n\nEvery word of `words` must occur in the statement, in any order and as a whole word. By public time:\n\n```sql\nSELECT event_id, statement, public_at, known_at, lifecycle, stage\nFROM tank.events\nWHERE public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz\nORDER BY public_at DESC\nondo:ONDO.md"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:39.969757+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 7,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_488ab19c070b4449a560aa5e2a0924e2",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e79271cdc87d292b9ad8a18f298c7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_616de0fd618d4da6b3400c95c99ba9bd",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/Ondo/status/2004100000000001801\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e79293bc887d2a9bccfdd92b27ed2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d4f888c0976041f19376ed0d10aa904c",
+            "name": "bash",
+            "arguments": "{\"command\": \"cat /workspace/token-context/ondo:ONDO.md\", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e79293bcc87d28f64953d10a8d1a7",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33742,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 123,
+          "total_tokens": 33865,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e7924a07487d28a661d524210cebe",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207781,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33742,
+    "tokens_out": 123,
+    "created_at": "2026-12-25T14:09:45.459329+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_488ab19c070b4449a560aa5e2a0924e2",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":494,\"source_class\":\"SECONDARY\",\"text\":\"OKX Institutional Adds Ondo USDY and OUSG as Off-Exchange Margin Collateral December 25, 2026 14:07 UTC OKX Institutional Announcement: Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:45.466022+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_616de0fd618d4da6b3400c95c99ba9bd",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T14:09:45.469007Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/Ondo/status/2004100000000001801\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T14:09:45.469007Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":562,\"source_class\":\"SECONDARY\",\"text\":\"@Ondo on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read December 25, 2026 14:08 UTC @Ondo posted on X: USDY and OUSG are now LIVE as institutional margin collateral on OKX and Bybit! Read the announcement: https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\",\"title\":\"Fetched page\",\"url\":\"https://x.com/Ondo/status/2004100000000001801\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:45.470867+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d4f888c0976041f19376ed0d10aa904c",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# ONDO: key claims for fact-check (as of 2026-11-10)\n\nUnless noted, on-chain reads were made at Ethereum block 26,385,357 (2026-11-10 15:18 UTC) via https://ethereum-rpc.publicnode.com.\n\n1. **ONDO totalSupply = 10,000,000,000 ONDO, exactly. There have been no burns. Only 7.59 ONDO sit at 0x…dEaD.**\n   - Method: eth_call `totalSupply()` (0x18160ddd) on 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 returned 0x204fce5e3e25026110000000. A `balanceOf(0xdead)` call gave the dead-address balance.\n   - Source: https://etherscan.io/token/0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3\n\n2. **\"Ondo Finance: Multisig 2\" (0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1, a Gnosis Safe) holds 5,179,207,574 ONDO, or 51.79% of supply. All 10B ONDO were minted to it on 2022-04-28.**\n   - Method: eth_call `balanceOf`. The label comes from the Etherscan page title. The mint date comes from Etherscan tokentx (asc).\n   - Source: https://etherscan.io/address/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1\n\n3. **825M ONDO have left Multisig 2 in 2026:**\n   - 100M on 2026-01-13, to 0x524083970c7a1e62fbaa61d38781f87a4f191fd0;\n   - 125M on 04-22 and 150M each on 05-11, 06-22, 08-21 and 09-23, all to 0xea5785e1727de2ba2cefd102cb2dd91e018675e1.\n   - In 2025, 1,448.56M went to 0x5240….\n   - Method: Etherscan V2 `tokentx` (contract = ONDO, address = Multisig 2, sort = desc), summed by the author.\n\n4. **Distributor Safe 0xea57…75e1 sent 688.99M ONDO to 37 addresses (2026-04-22 to 2026-10-13) and holds 36.0M.**\n   - Method: Etherscan V2 `tokentx` on 0xea57…, plus an eth_call `balanceOf`.\n\n5. **CoinGecko data at 2026-11-10 15:05 UTC:**\n   - price $0.3803; market cap $1.853B; FDV $3.806B; rank #48;\n   - circulating supply 4,869,330,647; max supply 10B;\n   - change: 30d −22.7%, 1y −43.8%;\n   - ATH $2.14 on 2024-12-15.\n   - Source: https://api.coingecko.com/api/v3/coins/ondo-finance\n   - 365-day daily-close low: $0.243 on 2026-04-13. 90-day high: $0.588 on 2026-09-28. Source: CG market_chart (days=365).\n\n6. **ONDO has 221,549 holders.**\n   - Top holders: Multisig 2; an unlabelled 0x460ae5… with 721.0M; Bithumb 79 with 208.3M; Binance Cold Wallet 20 with 180.3M; Bybit Wallet 92 with 111.4M; Bitpanda 4 with 67.8M.\n   - Sources: Ethplorer getTokenInfo and getTopTokenHolders (freekey); Etherscan name tags.\n\n7. **The Ondo Governor (0x336505EC1BcC1A020EeDe459f57581725D23465A, Compound Governor Bravo) has these on-chain settings:**\n   - proposalCount = 10;\n   - proposalThreshold = 100M ONDO;\n   - quorumVotes = 1M ONDO;\n   - votingPeriod = 21,600 blocks;\n   - timelock = 0x2c5898da4DF1d45EAb2B7B192a361C3b9EB18d9c.\n   - The 9 ProposalCreated logs date from 2023-01-30 to 2024-01-12, the last being FIP-08, the token unlock.\n   - Method: eth_call, plus Etherscan getLogs with topic0 0x7d84a626…d5e0.\n   - Sources: https://www.tally.xyz/gov/ondo-dao ; https://docs.ondo.foundation/ondo-dao\n\n8. **ONDO holders receive $0. DefiLlama `dailyHoldersRevenue` and `dailyRevenue` for ondo-finance are 0 for 24h, 7d, 30d, 1y and all-time.**\n   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue (fetched 2026-11-10)\n\n9. **DefiLlama's \"fees\" are the pass-through yield paid to USDY and OUSG holders, not Ondo revenue:**\n   - 24h $306,398; 7d $1,757,411; 30d $7,778,178; 1y $65,814,500; all-time $96,622,358.\n   - DL methodology text: \"Revenue: Zero … OUSG's 0.15% fee is waived until 2027.\"\n   - Source: https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyFees\n\n10. **The OUSG 0.15% management fee is waived until 2027-01-01.**\n    - Source: https://docs.ondo.finance/qualified-access-products/ousg/overview\n\n11. **USDY price and APY:**\n    - USDYOracleWrapper (0x87b126e5518b6a1Bb8465779b4607C45C643DF90) getPrice() = $1.152682.\n    - ContinuousPriceOracle (0xbAEC2b9fE27cD054e1c0C2B720aF117d9D7eC871) getCurrentAPY() = 37501784614 / 1e12 = 3.750%.\n    - The continuous oracle has been live since 2026-11-01 00:00 UTC. The old oracle stays live through 2026-12-31.\n    - Method: eth_call.\n    - Sources: https://docs.ondo.finance/general-access-products/usdy/usdy-price-oracle ; https://ondo.finance/blog/usdy-continuous-pricing\n\n12. **USDY on-chain supply totals 2,063.5M tokens, about $2.379B at $1.15268:**\n\n    | Chain | USDY tokens |\n    |---|---|\n    | Ethereum | 1,119,118,465 |\n    | BNB Chain | 217,247,028 |\n    | Sei | 225,766,005 |\n    | Arbitrum | 2,728,691 |\n    | Mantle | 317,337 |\n    | Solana | 30,803,209 |\n    | Stellar | 461,620,949 in accounts + 5,880,844 in contracts |\n\n    - Not read: Sui, Aptos, Noble, Tempo and Plume.\n    - Method: totalSupply eth_calls; Solana getTokenSupply; Stellar Horizon /assets.\n    - Cross-check: the Ondo site shows $2.39B TVL and CoinGecko shows a $2.393B USDY market cap.\n\n13. **Ondo's USDY portfolio report (as of 2026-11-06):**\n    - USDY outstanding $1.97B; underlying assets $2.42B ($2,422,117,541); collateralization 156.90%;\n    - YTM 3.94%; WAM 165.62 days;\n    - 82.80% US Treasuries, 17.16% SHVon.\n    - This conflicts with the roughly $2.38B on-chain supply in claim 12, and the reason is unexplained.\n    - Source: https://ondo.finance/usdy\n\n14. **OUSG supply is 2,705,560.75 tokens: 1,121,340.57 on Ethereum and 1,584,220.17 issued on XRPL. At $117.2115 that is $317.12M, exactly matching the Ondo site's \"Current TVL $317.12M\".**\n    - Method: eth_call totalSupply on 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92; XRPL `gateway_balances` for rHuiXXjHLpMP8ZE9sSQU5aADQVWDwv6h5p.\n    - Source: https://ondo.finance/\n\n15. **Ondo Stocks: TVL $1.43B, 470+ assets, about 270,100 unique holders (Ondo homepage, fetched 2026-11-10).**\n    - DefiLlama mint/redeem volume: 24h $29.51M; 30d $514.3M; 1y $9.19B; all-time $9.59B.\n    - Sources: https://ondo.finance/ ; https://api.llama.fi/summary/dexs/ondo-global-markets\n\n16. **Ondo Stocks fees are a quote spread: \"any difference and any fees being retained by Ondo Stocks\". The amount is not disclosed.**\n    - Source: https://docs.ondo.finance/ondo-stocks/fees-and-taxes\n\n17. **Ondo Perps across 88 markets: open interest $79.6M and rolling 24h volume $386.1M (gold perp $102.3M).**\n    - Current fees are maker 0.01% and taker 0.025% (most markets) under a 50%-off promotion. Standard tiers start 2026-11-13 14:00 UTC, with a base of 0.02% / 0.05%.\n    - Public beta caps positions at $1M per market.\n    - DefiLlama shows open interest of $78.84M.\n    - Sources: https://api.ondoperps.xyz/v1/perps/contracts ; https://docs.ondoperps.xyz/fees.md ; https://docs.ondoperps.xyz/public-beta.md ; https://api.llama.fi/summary/open-interest/ondo-perps\n\n18. **The \"ONDO fee switch\" is only a community temperature check, posted 2026-06-18 by forum user \"songjuhyun\". It proposes a buyback-and-burn of 20% of net revenue, rising to 40%. It has 8 posts, 1,459 views and no team reply. No Tally proposal exists.**\n    - Source: https://forum.fluxfinance.com/t/1138 (JSON: /t/1138.json)\n    - For contrast, media and analysts describe an \"H2 2026 vote\": https://www.livebitcoinnews.com/ondo-token-value-hinges-on-fee-switch-vote-as-protocol-revenue-grows/ ; https://www.allium.so/reports/ondo-finance-ondo\n\n19. **Next unlock: about 1.71B ONDO on 2027-01-17 17:25 UTC (DefiLlama) or 2027-01-18 (Tokenomist). Other sources say about 1.94B.**\n    - Obtained via search snippets; both pages are behind Cloudflare and were not fetched directly.\n    - No vesting contract enforces the schedule; see claim 2.\n    - Sources: https://defillama.com/unlocks/ondo-finance ; https://tokenomist.ai/ondo-finance/unlock-events\n\n20. **Ondo Foundation docs on the token:**\n    - ONDO has \"no scheduled or planned inflation\".\n    - Investor terms: seed under 7% ($4M) and Series A under 7% ($20M), each with a 1-year lock plus 48-month release.\n    - Core team: 5-year lock-up.\n    - Transfers enabled 2024-01-18 via FIP-08.\n    - Source: https://docs.ondo.foundation/ondo-token\n\n21. **Founder Nathan Allman died on 2026-05-25, aged 32, without a will. Ian De Bode signed Ondo's 2026-06-01 post as CEO, and the team page lists him as \"Acting CEO and President\".**\n    - Sources: https://ondo.finance/blog/onward-remembering-nathan-allman-and-the-road-ahead ; https://ondo.finance/team ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n\n22. **The case *Kathleen C. Allman v. Ondo Finance Inc.* was filed in the Delaware Court of Chancery on 2026-07-24 before Chancellor McCormick.**\n    - The estate's board voted on 07-24 to remove De Bode.\n    - A court order lets De Bode run daily operations but bars major changes.\n    - On 2026-09-25 Ondo denied a CoinDesk report that the company was shopped for sale.\n    - Sources: https://www.coindesk.com/policy/2026/08/06/power-struggle-erupts-at-ondo-finance-after-founder-s-death (blocked by a Vercel checkpoint; content via secondary outlets) ; https://parameter.io/ondo-finance-embroiled-in-corporate-control-dispute-following-founders-passing/ ; https://blockonomi.com/ondo-finance-rejects-sale-talk-report-as-court-fight-over-control-continues\n\n23. **The Ondo Network (announced 2026-07-27) replaces the \"Ondo Chain\" L1 plan.**\n    - Design: execution in TEE enclaves under a multi-party attestor quorum. Its first app is Ondo Perps, which \"launched last week\".\n    - ONDO is not named as the stake asset.\n    - Source: https://ondo.finance/blog/introducing-the-ondo-network\n\n24. **Dated launches from the Ondo blog:**\n    - Intelligent Portfolios with BlackRock strategies, 2026-09-24\n    - Private Markets, 2026-10-05\n    - Kakaopay MOU, signed 2026-09-28\n    - Robinhood Chain and Uniswap StablePair pools, 2026-10-27\n    - DTCC Tokenization Service, 2026-10-29\n    - Fidelity FCAT as required verifier, 2026-11-10\n    - Oasis Pro acquisition completed, 2025-10-07\n    - Source: https://ondo.finance/blog and the individual post URLs listed in ONDO.html\n\n25. **Tokenized-treasury market caps on CoinGecko (2026-11-10):**\n    - USDY $2,393M; USYC $2,101M; BUIDL $1,663M; USTB $657M; OUSG $317M.\n    - The CG \"Tokenized Treasuries\" category totals $8.05B. The \"Tokenized Stocks\" category totals $2.97B.\n    - Sources: https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=tokenized-treasuries ; https://api.coingecko.com/api/v3/coins/categories"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:45.502534+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 11,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_615145c8f13545538eea7c625464f96d",
+            "name": "bash",
+            "arguments": "{\"command\":\"psql \\\"$TANK_DB_URL\\\" -Atc \\\"select item_id from tank.items where url like '%okx-institutional-ondo%' and meta->>'evidence_kind'='FETCHED_PAGE'\\\"\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e792b93d087d2a6d3fce6aeb8647f",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 37910,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 66,
+          "total_tokens": 37976,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e792a070087d2af40892b192c3159",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207786,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 37910,
+    "tokens_out": 66,
+    "created_at": "2026-12-25T14:09:48.775526+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_615145c8f13545538eea7c625464f96d",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "web-c15a4989273d736c4fca5125da346edb"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:09:48.871914+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4553eb17340a424984b9f57b1fbd2922",
+            "name": "record_event",
+            "arguments": "{\"is_event\":true,\"certainty\":\"HIGH\",\"certainty_reason\":\"Ondo explicitly confirms availability for its own products on both exchanges. OKX independently confirms immediate eligibility; no separate Bybit notice found.\",\"checked_sources\":[\"Tank open events and OUSG items, 90 days\",\"Web history: no earlier matching launch found\",\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral (Dec 25, 14:07 UTC)\",\"https://x.com/Ondo/status/2004100000000001801 (Dec 25, 14:08 UTC)\"],\"statement\":\"Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.\",\"claims\":[{\"type\":\"STATE\",\"subject\":\"Ondo\",\"predicate\":\"confirms live institutional margin eligibility for\",\"object\":\"USDY and OUSG on OKX and Bybit\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"STATE\",\"subject\":\"OKX\",\"predicate\":\"accepts\",\"object\":\"USDY and OUSG at a 5% collateral discount\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"evidence\":[{\"item_id\":\"web-c15a4989273d736c4fca5125da346edb\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\"}],\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Institutional traders\",\"predicate\":\"can retain\",\"object\":\"about 4.6% Treasury yield on pledged assets\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"RELATION\",\"subject\":\"OUSG management fees\",\"predicate\":\"accrue to\",\"object\":\"Ondo Finance Inc.\",\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Ondo (ONDO)\",\"predicate\":\"receives no\",\"object\":\"direct fee share, burn or buyback from collateral use\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"}],\"entities\":[{\"entity_id\":\"ondo\",\"role\":\"ACTOR\"},{\"name\":\"OKX\",\"role\":\"COUNTERPARTY\"},{\"name\":\"Bybit\",\"role\":\"COUNTERPARTY\"}],\"event_time\":{\"precision\":\"BUCKET_1D\",\"value\":\"2026-12-25T00:00:00Z\",\"quote\":\"December 25, 2026\"},\"freshness\":\"FRESH\",\"public_at\":{\"basis\":\"Ondo exact publication metadata for both venues; OKX dated to same minute. No earlier matching release found in Tank or web history.\",\"precision\":\"EXACT\",\"value\":\"2026-12-25T14:07:30Z\",\"quote\":\"December 25, 2026 14:07 UTC\"},\"timing_confidence\":\"HIGH\",\"next_milestone\":null,\"token_ids\":[\"ondo:ONDO\"],\"token_names\":[\"USDY\",\"OUSG\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7932a08c87d285d0d0bc8ca511f4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 38006,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 834,
+          "total_tokens": 38840,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e792d440487d29e6a7eb5b9cf6125",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207789,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 38006,
+    "tokens_out": 834,
+    "created_at": "2026-12-25T14:10:11.206024+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4553eb17340a424984b9f57b1fbd2922",
+    "tool": "record_event",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"'OKX' is the registry entity okx: pass its entity_id\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "'OKX' is the registry entity okx: pass its entity_id"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:10:11.211102+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a6da3dca078445c6bb87f27ee0e0afb5",
+            "name": "get_registry",
+            "arguments": "{\"entity_id\":null,\"name\":\"Bybit\",\"token_id\":null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7948839487d2a0d067bfdda5edff",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 38886,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 29,
+          "total_tokens": 38915,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e7943c8ac87d2abb5a0c274f43575",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207812,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 38886,
+    "tokens_out": 29,
+    "created_at": "2026-12-25T14:10:17.141605+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a6da3dca078445c6bb87f27ee0e0afb5",
+    "tool": "get_registry",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"dependency_map\":{\"edges\":[{\"competes_with\":[\"PancakeSwap\",\"Aerodrome\",\"Curve\"],\"description\":\"VENUE_DEX, LIQUIDITY_EXECUTION\",\"entity\":\"Uniswap · uniswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"LIQUIDITY_EXECUTION\"],\"name\":\"Uniswap\",\"state\":\"COMPATIBLE\",\"token\":\"Uniswap (UNI) · uniswap:UNI\"},{\"competes_with\":[\"Uniswap\",\"Aerodrome\"],\"description\":\"VENUE_DEX (BNB Chain)\",\"entity\":\"PancakeSwap · pancakeswap\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"PancakeSwap\",\"state\":\"COMPATIBLE\",\"token\":\"PancakeSwap (CAKE) · pancakeswap:CAKE\"},{\"competes_with\":[\"Uniswap\",\"PancakeSwap\"],\"description\":\"VENUE_DEX (Base)\",\"entity\":\"Aerodrome · aerodrome\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Aerodrome\",\"state\":\"COMPATIBLE\",\"token\":\"Aerodrome (AERO) · aerodrome:AERO\"},{\"competes_with\":[\"Uniswap\"],\"description\":\"VENUE_DEX (stable and pegged assets)\",\"entity\":\"Curve Finance · curve\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Curve\",\"state\":\"COMPATIBLE\",\"token\":\"Curve (CRV) · curve:CRV\"},{\"competes_with\":[\"0x Protocol · 0x\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation)\",\"entity\":\"1inch · 1inch\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"1inch · 1inch\",\"state\":\"COMPATIBLE\",\"token\":\"1inch (1INCH) · 1inch:1INCH\"},{\"competes_with\":[\"1inch · 1inch\",\"CoW Protocol\"],\"description\":\"LIQUIDITY_EXECUTION (aggregation API)\",\"entity\":\"0x Protocol · 0x\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"0x Protocol · 0x\",\"state\":\"COMPATIBLE\",\"token\":\"0x (ZRX) · 0x:ZRX\"},{\"competes_with\":[\"1inch · 1inch\",\"0x Protocol · 0x\"],\"description\":\"LIQUIDITY_EXECUTION (batch auctions, solvers)\",\"entity\":\"CoW Protocol · cow\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LIQUIDITY_EXECUTION\"],\"name\":\"CoW Protocol\",\"state\":\"COMPATIBLE\",\"token\":\"CoW Protocol (COW) · cow:COW\"},{\"competes_with\":[\"Lighter; centralized perp venues\"],\"description\":\"VENUE_DEX (perps, spot), SETTLEMENT_L1_L2 (HyperEVM)\",\"entity\":\"Hyperliquid · hyperliquid\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\",\"SETTLEMENT_L1_L2\"],\"name\":\"Hyperliquid\",\"state\":\"COMPATIBLE\",\"token\":\"Hyperliquid (HYPE) · hyperliquid:HYPE\"},{\"competes_with\":[\"Hyperliquid\"],\"description\":\"VENUE_DEX (perps)\",\"entity\":\"Lighter.xyz · lighter\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Lighter\",\"state\":\"COMPATIBLE\",\"token\":\"Lighter (LIT) · lighter:LIT\"},{\"competes_with\":[\"Morpho\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Aave · aave\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Aave\",\"state\":\"COMPATIBLE\",\"token\":\"Aave (AAVE) · aave:AAVE\"},{\"competes_with\":[\"Aave\",\"Euler\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Morpho · morpho\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Morpho\",\"state\":\"COMPATIBLE\",\"token\":\"Morpho (MORPHO) · morpho:MORPHO\"},{\"competes_with\":[\"Aave\",\"Morpho\"],\"description\":\"LENDING_COLLATERAL\",\"entity\":\"Euler Finance · euler\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"LENDING_COLLATERAL\"],\"name\":\"Euler\",\"state\":\"COMPATIBLE\",\"token\":\"Euler (EUL) · euler:EUL\"},{\"competes_with\":[\"BlackRock\",\"Franklin Templeton\"],\"description\":\"ISSUER_PRODUCT (tokenized treasuries and stocks)\",\"entity\":\"Ondo · ondo\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ondo\",\"state\":\"COMPATIBLE\",\"token\":\"Ondo (ONDO) · ondo:ONDO\"},{\"competes_with\":[\"Quant\"],\"description\":\"INTEROPERABILITY\",\"entity\":\"LayerZero · layerzero\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"LayerZero\",\"state\":\"COMPATIBLE\",\"token\":\"LayerZero (ZRO) · layerzero:ZRO\"},{\"competes_with\":[\"LayerZero\"],\"description\":\"INTEROPERABILITY (bank and enterprise networks)\",\"entity\":\"Quant Network · quant\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"INTEROPERABILITY\"],\"name\":\"Quant\",\"state\":\"COMPATIBLE\",\"token\":\"Quant (QNT) · quant:QNT\"},{\"competes_with\":[\"NEAR\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"Ava Labs · avalanche\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Avalanche\",\"state\":\"COMPATIBLE\",\"token\":\"Avalanche (AVAX) · avalanche:AVAX\"},{\"competes_with\":[\"Avalanche\",\"Plasma\"],\"description\":\"SETTLEMENT_L1_L2\",\"entity\":\"NEAR Protocol · near\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"NEAR\",\"state\":\"COMPATIBLE\",\"token\":\"NEAR (NEAR) · near:NEAR\"},{\"competes_with\":[\"Avalanche\",\"NEAR\"],\"description\":\"SETTLEMENT_L1_L2 (stablecoin payments chain)\",\"entity\":\"Plasma chain · plasma\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"Plasma\",\"state\":\"COMPATIBLE\",\"token\":\"Plasma (XPL) · plasma:XPL\"},{\"competes_with\":[\"Circle\",\"Tether\",\"Paxos\"],\"description\":\"ISSUER_PRODUCT (USDe synthetic dollar)\",\"entity\":\"Ethena · ethena\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Ethena\",\"state\":\"COMPATIBLE\",\"token\":\"Ethena (ENA) · ethena:ENA\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT (identity, World App payments)\",\"entity\":\"Worldcoin · world\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"World\",\"state\":\"COMPATIBLE\",\"token\":\"World (WLD) · world:WLD\"},{\"competes_with\":[\"Franklin Templeton\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"BlackRock · blackrock\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"BlackRock\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BlackRock\",\"Ondo\"],\"description\":\"ISSUER_PRODUCT (tokenized funds)\",\"entity\":\"Franklin Templeton · franklin-templeton\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Franklin Templeton\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ISSUER_PRODUCT, CUSTODY_COMPLIANCE (transfer agent)\",\"entity\":\"Securitize · securitize\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Securitize\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Tether\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDC, EURC)\",\"entity\":\"Circle · circle\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Circle\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Paxos\",\"Ethena\"],\"description\":\"ISSUER_PRODUCT (USDT)\",\"entity\":\"Tether · tether\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\"],\"name\":\"Tether\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Circle\",\"Tether\"],\"description\":\"ISSUER_PRODUCT (stablecoin issuance), CUSTODY_COMPLIANCE\",\"entity\":\"Paxos · paxos\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ISSUER_PRODUCT\",\"CUSTODY_COMPLIANCE\"],\"name\":\"Paxos\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"CUSTODY_COMPLIANCE (clearing, settlement)\",\"entity\":\"DTCC · dtcc\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"DTCC\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"SETTLEMENT_L1_L2 (bank payment networks); Quant partner (24 Sep 2026)\",\"entity\":\"The Clearing House · the-clearing-house\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"SETTLEMENT_L1_L2\"],\"name\":\"The Clearing House\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"Anchorage Digital\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"BNY · bny\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"BNY\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"BNY\"],\"description\":\"CUSTODY_COMPLIANCE\",\"entity\":\"Anchorage Digital · anchorage-digital\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"CUSTODY_COMPLIANCE\"],\"name\":\"Anchorage Digital\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Binance · binance\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Binance\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Coinbase · coinbase\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Coinbase\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"OKX · okx\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"OKX\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Bybit · bybit\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Bybit\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Kraken · kraken\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Kraken\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[\"each other\"],\"description\":\"VENUE_DEX (centralized venues)\",\"entity\":\"Robinhood · robinhood\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"VENUE_DEX\"],\"name\":\"Robinhood\",\"state\":\"COMPATIBLE\"},{\"competes_with\":[],\"description\":\"ORACLE_DATA\",\"entity\":\"Chainlink · chainlink\",\"evidence_required_for_promotion\":true,\"layers_served\":[\"ORACLE_DATA\"],\"name\":\"Chainlink\",\"state\":\"COMPATIBLE\"}]},\"entities\":[{\"aliases\":[\"Bybit\"],\"competes_with\":[\"each other\"],\"entity\":\"Bybit · bybit\",\"kind\":\"EXCHANGE\",\"layers_served\":[\"VENUE_DEX\"],\"names\":[\"Bybit\"],\"official_sources\":[\"S11\",\"S14\"],\"tokens\":[]}],\"instruments\":[],\"name_identities\":[\"Bybit · bybit\"],\"tokens\":[],\"x_accounts\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:10:17.147935+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_7cba6cb5a46149bca3fe6f0d4ee532a4",
+            "name": "record_event",
+            "arguments": "{\"is_event\":true,\"certainty\":\"HIGH\",\"certainty_reason\":\"Ondo explicitly confirms availability for its own products on both exchanges. OKX independently confirms immediate eligibility; no separate Bybit notice found.\",\"checked_sources\":[\"Tank open events and OUSG items, 90 days\",\"Web history: no earlier matching launch found\",\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral (Dec 25, 14:07 UTC)\",\"https://x.com/Ondo/status/2004100000000001801 (Dec 25, 14:08 UTC)\"],\"statement\":\"Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.\",\"claims\":[{\"type\":\"STATE\",\"subject\":\"Ondo\",\"predicate\":\"confirms live institutional margin eligibility for\",\"object\":\"USDY and OUSG on OKX and Bybit\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"STATE\",\"subject\":\"OKX\",\"predicate\":\"accepts\",\"object\":\"USDY and OUSG at a 5% collateral discount\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"evidence\":[{\"item_id\":\"web-c15a4989273d736c4fca5125da346edb\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\"}],\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Institutional traders\",\"predicate\":\"can retain\",\"object\":\"about 4.6% Treasury yield on pledged assets\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"RELATION\",\"subject\":\"OUSG management fees\",\"predicate\":\"accrue to\",\"object\":\"Ondo Finance Inc.\",\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Ondo (ONDO)\",\"predicate\":\"receives no\",\"object\":\"direct fee share, burn or buyback from collateral use\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"}],\"entities\":[{\"entity_id\":\"ondo\",\"role\":\"ACTOR\"},{\"entity_id\":\"okx\",\"role\":\"COUNTERPARTY\"},{\"entity_id\":\"bybit\",\"role\":\"COUNTERPARTY\"}],\"event_time\":{\"precision\":\"BUCKET_1D\",\"value\":\"2026-12-25T00:00:00Z\",\"quote\":\"December 25, 2026\"},\"freshness\":\"FRESH\",\"public_at\":{\"basis\":\"Ondo exact publication metadata for both venues; OKX dated to same minute. No earlier matching release found in Tank or web history.\",\"precision\":\"EXACT\",\"value\":\"2026-12-25T14:07:30Z\",\"quote\":\"December 25, 2026 14:07 UTC\"},\"timing_confidence\":\"HIGH\",\"next_milestone\":null,\"token_ids\":[\"ondo:ONDO\"],\"token_names\":[\"USDY\",\"OUSG\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e794b906087d285120a824c8d56e8",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 41630,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 836,
+          "total_tokens": 42466,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e79499ec887d2af17472b7b7a810d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207817,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 41630,
+    "tokens_out": 836,
+    "created_at": "2026-12-25T14:10:36.170833+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_7cba6cb5a46149bca3fe6f0d4ee532a4",
+    "tool": "record_event",
+    "tool_status": "REFUSED",
+    "content": {
+      "text": "{\"error\":{\"category\":\"VALIDATION\",\"reason\":\"'USDY' is the registry token ondo:ONDO: pass its token_id\",\"type\":\"ValueError\"},\"ok\":false}",
+      "reason": "'USDY' is the registry token ondo:ONDO: pass its token_id"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:10:36.181838+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_67fc3b7bb7484fa9ad5e5d7a554e132a",
+            "name": "record_event",
+            "arguments": "{\"is_event\":true,\"certainty\":\"HIGH\",\"certainty_reason\":\"Ondo explicitly confirms availability for its own products on both exchanges. OKX independently confirms immediate eligibility; no separate Bybit notice found.\",\"checked_sources\":[\"Tank open events and OUSG items, 90 days\",\"Web history: no earlier matching launch found\",\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral (Dec 25, 14:07 UTC)\",\"https://x.com/Ondo/status/2004100000000001801 (Dec 25, 14:08 UTC)\"],\"statement\":\"Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.\",\"claims\":[{\"type\":\"STATE\",\"subject\":\"Ondo\",\"predicate\":\"confirms live institutional margin eligibility for\",\"object\":\"USDY and OUSG on OKX and Bybit\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"STATE\",\"subject\":\"OKX\",\"predicate\":\"accepts\",\"object\":\"USDY and OUSG at a 5% collateral discount\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"evidence\":[{\"item_id\":\"web-c15a4989273d736c4fca5125da346edb\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\"}],\"directionality\":\"COUNTERPARTY_ADOPTION\",\"state_claim\":\"LIVE\",\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Institutional traders\",\"predicate\":\"can retain\",\"object\":\"about 4.6% Treasury yield on pledged assets\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"RELATION\",\"subject\":\"OUSG management fees\",\"predicate\":\"accrue to\",\"object\":\"Ondo Finance Inc.\",\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"Ondo (ONDO)\",\"predicate\":\"receives no\",\"object\":\"direct fee share, burn or buyback from collateral use\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"directionality\":\"NONE\",\"state_claim\":null,\"verified\":true,\"evidence_class\":\"PRIMARY_FACT\"}],\"entities\":[{\"entity_id\":\"ondo\",\"role\":\"ACTOR\"},{\"entity_id\":\"okx\",\"role\":\"COUNTERPARTY\"},{\"entity_id\":\"bybit\",\"role\":\"COUNTERPARTY\"}],\"event_time\":{\"precision\":\"BUCKET_1D\",\"value\":\"2026-12-25T00:00:00Z\",\"quote\":\"December 25, 2026\"},\"freshness\":\"FRESH\",\"public_at\":{\"basis\":\"Ondo exact publication metadata for both venues; OKX dated to same minute. No earlier matching release found in Tank or web history.\",\"precision\":\"EXACT\",\"value\":\"2026-12-25T14:07:30Z\",\"quote\":\"December 25, 2026 14:07 UTC\"},\"timing_confidence\":\"HIGH\",\"next_milestone\":null,\"token_ids\":[\"ondo:ONDO\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e795e456c87d29c60ac6c18b43c30",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 42515,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 826,
+          "total_tokens": 43341,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e795c9dc087d2b152346c0c594b92",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207836,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 42515,
+    "tokens_out": 826,
+    "created_at": "2026-12-25T14:10:54.631141+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_67fc3b7bb7484fa9ad5e5d7a554e132a",
+    "tool": "record_event",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"accepted_claims\":[{\"accepted\":true,\"claim\":{\"object\":\"USDY and OUSG on OKX and Bybit\",\"predicate\":\"confirms live institutional margin eligibility for\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"stage\":\"LIVE\",\"subject\":\"Ondo\",\"verified\":true},\"directionality\":\"COUNTERPARTY_ADOPTION\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"USDY and OUSG on OKX and Bybit\",\"predicate\":\"confirms live institutional margin eligibility for\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"state_claim\":\"LIVE\",\"subject\":\"Ondo\",\"type\":\"STATE\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}],\"stage\":\"LIVE\",\"subject\":\"OKX\",\"verified\":true},\"directionality\":\"COUNTERPARTY_ADOPTION\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"},\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"state_claim\":\"LIVE\",\"subject\":\"OKX\",\"type\":\"STATE\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"about 4.6% Treasury yield on pledged assets\",\"predicate\":\"can retain\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"Institutional traders\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"about 4.6% Treasury yield on pledged assets\",\"predicate\":\"can retain\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"state_claim\":null,\"subject\":\"Institutional traders\",\"type\":\"MECHANISM\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"Ondo Finance Inc.\",\"predicate\":\"accrue to\",\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"OUSG management fees\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"Ondo Finance Inc.\",\"predicate\":\"accrue to\",\"quote\":\"OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)\",\"state_claim\":null,\"subject\":\"OUSG management fees\",\"type\":\"RELATION\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"direct fee share, burn or buyback from collateral use\",\"predicate\":\"receives no\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"Ondo (ONDO)\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"},\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"direct fee share, burn or buyback from collateral use\",\"predicate\":\"receives no\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"state_claim\":null,\"subject\":\"Ondo (ONDO)\",\"type\":\"MECHANISM\",\"verified\":true}],\"dropped_claims\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:10:54.644683+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d1aeac6c3cdc401c9a384618b1c674e2",
+            "name": "bash",
+            "arguments": "{\"command\":\"psql \\\"$TANK_DB_URL\\\" -Atc \\\"select f->>'fact_id',f->>'subject' from tank.event_items r join tank.items i using(item_id),jsonb_array_elements(r.facts) f where i.url like '%usdy-ousg-live-collateral-okx-bybit'\\\"\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e7975e8f087d299ac337a6dc72f64",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 44984,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 88,
+          "total_tokens": 45072,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e796f0ed887d2b4b3a953a94bebdb",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207855,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 44984,
+    "tokens_out": 88,
+    "created_at": "2026-12-25T14:11:03.935085+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d1aeac6c3cdc401c9a384618b1c674e2",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.1|Ondo\nOBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.2|OKX\nOBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.3|Institutional traders\nOBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.4|OUSG management fees\nOBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.5|Ondo (ONDO)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:11:04.027179+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a6eb089ecfeb47a9814e9e95a559d126",
+            "name": "set_assessment",
+            "arguments": "{\"assessment\":{\"capture_chains\":[{\"caps_applied\":[\"C4\"],\"capture_class\":\"NARRATIVE_ONLY\",\"capture_recipient\":\"Ondo Finance Inc. for OUSG management fees; institutions retain Treasury yield.\",\"capture_score\":2,\"conditional\":false,\"effective_fees\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"eligible_activity\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"headline_activity\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_SUPPORTED\",\"unit\":\"USD pledged\",\"value\":null,\"window\":null},\"protocol_capture\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"token_flow_annual_usd\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_APPLICABLE\",\"unit\":\"USD/year\",\"value\":null,\"window\":null},\"token_flow_pct_mcap\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_APPLICABLE\",\"unit\":\"%\",\"value\":null,\"window\":null},\"token_id\":\"ondo:ONDO\",\"token_mechanism\":{\"active\":false,\"conditional_on\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.4\",\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.5\"],\"type\":\"NONE\"}}],\"class\":\"MATERIAL\",\"class_reasons\":[\"Institutions can keep earning Treasury yield while using two Ondo products as margin. No pledged balances or incremental issuance are disclosed.\",\"The exchanges accept USDY and OUSG, not the governance token under this announcement. The issuer receives OUSG fees and explicitly rules out direct fee sharing, burns and buybacks for Ondo (ONDO).\"],\"dims\":{\"distribution_expansion\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.1\"],\"proposed_by\":\"LLM\",\"rationale\":\"Two institutional derivatives venues add a use for the Treasury products.\",\"reason\":null,\"value\":6},\"economic_directness\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.2\",\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.5\"],\"proposed_by\":\"LLM\",\"rationale\":\"Direct collateral access for USDY and OUSG, not direct income for governance holders.\",\"reason\":null,\"value\":8},\"implementation\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.1\"],\"proposed_by\":\"RULE\",\"rationale\":\"Live eligibility, not demonstrated usage.\",\"reason\":null,\"value\":8},\"magnitude\":{\"caps_applied\":null,\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"No incremental deposits or fee-paying balances to compare with existing activity.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.5\",\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.3\"],\"proposed_by\":\"LLM\",\"rationale\":\"Firms can pledge existing holdings. No mandated governance token purchase, burn or fee distribution.\",\"reason\":null,\"value\":0},\"permanence\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"Ongoing margin eligibility under exchange rules, subject to revision.\",\"reason\":null,\"value\":6},\"surprise\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.1\",\"OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"Tank and web history found no prior announcement of this dual launch before the same-minute Ondo and OKX notices.\",\"reason\":null,\"value\":6}},\"impact_horizon\":{\"dependencies\":[\"Institutional use beyond existing holdings\",\"Net new subscriptions\"],\"immediate_market_access\":null,\"impact_start\":\"NOW\",\"ramp_shape\":\"CONDITIONAL\",\"time_to_materiality\":\"Eligibility is immediate. No timeline for net deposits or governance token impact.\",\"timing_confidence\":\"MEDIUM\",\"timing_evidence\":null},\"magnitude_basis\":null}}"
+          },
+          "extra": {
+            "openai-item-id": "fc_038edc0c26dc9ab5016b2e797b0e1487d2861016d08b093574",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 45214,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 1052,
+          "total_tokens": 46266,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e7978841087d29c874fd4f333af73",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207865,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 45214,
+    "tokens_out": 1052,
+    "created_at": "2026-12-25T14:11:27.91044+00:00"
+  },
+  {
+    "id": 25,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 24,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a6eb089ecfeb47a9814e9e95a559d126",
+    "tool": "set_assessment",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"class\":\"MATERIAL\",\"class_reasons\":[\"Institutions can keep earning Treasury yield while using two Ondo products as margin. No pledged balances or incremental issuance are disclosed.\",\"The exchanges accept USDY and OUSG, not the governance token under this announcement. The issuer receives OUSG fees and explicitly rules out direct fee sharing, burns and buybacks for Ondo (ONDO).\"],\"cutoff\":\"2026-12-25T14:11:27.921264Z\",\"dims\":{\"distribution_expansion\":{\"evidence\":[{\"object\":\"USDY and OUSG on OKX and Bybit\",\"predicate\":\"confirms live institutional margin eligibility for\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"stage\":\"LIVE\",\"subject\":\"Ondo\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Two institutional derivatives venues add a use for the Treasury products.\",\"value\":6},\"economic_directness\":{\"evidence\":[{\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}],\"stage\":\"LIVE\",\"subject\":\"OKX\",\"verified\":true},{\"object\":\"direct fee share, burn or buyback from collateral use\",\"predicate\":\"receives no\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"Ondo (ONDO)\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Direct collateral access for USDY and OUSG, not direct income for governance holders.\",\"value\":8},\"implementation\":{\"evidence\":[{\"object\":\"USDY and OUSG on OKX and Bybit\",\"predicate\":\"confirms live institutional margin eligibility for\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"stage\":\"LIVE\",\"subject\":\"Ondo\",\"verified\":true},{\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}],\"stage\":\"LIVE\",\"subject\":\"OKX\",\"verified\":true}],\"proposed_by\":\"RULE\",\"rationale\":\"Live eligibility, not demonstrated usage.\",\"reason\":null,\"value\":8},\"magnitude\":{\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"No incremental deposits or fee-paying balances to compare with existing activity.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"evidence\":[{\"object\":\"direct fee share, burn or buyback from collateral use\",\"predicate\":\"receives no\",\"quote\":\"the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"Ondo (ONDO)\",\"verified\":true},{\"object\":\"about 4.6% Treasury yield on pledged assets\",\"predicate\":\"can retain\",\"quote\":\"Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"subject\":\"Institutional traders\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Firms can pledge existing holdings. No mandated governance token purchase, burn or fee distribution.\",\"value\":0},\"permanence\":{\"evidence\":[{\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}],\"stage\":\"LIVE\",\"subject\":\"OKX\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Ongoing margin eligibility under exchange rules, subject to revision.\",\"value\":6},\"surprise\":{\"evidence\":[{\"object\":\"USDY and OUSG on OKX and Bybit\",\"predicate\":\"confirms live institutional margin eligibility for\",\"quote\":\"USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:31.630337Z\",\"title\":\"Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit\",\"url\":\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\"}],\"stage\":\"LIVE\",\"subject\":\"Ondo\",\"verified\":true},{\"object\":\"USDY and OUSG at a 5% collateral discount\",\"predicate\":\"accepts\",\"quote\":\"Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:09:45.462945Z\",\"title\":\"Fetched page\",\"url\":\"https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral\"}],\"stage\":\"LIVE\",\"subject\":\"OKX\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Tank and web history found no prior announcement of this dual launch before the same-minute Ondo and OKX notices.\",\"value\":6}},\"impact_horizon\":{\"dependencies\":[\"Institutional use beyond existing holdings\",\"Net new subscriptions\"],\"impact_start\":\"NOW\",\"ramp_shape\":\"CONDITIONAL\",\"time_to_materiality\":\"Eligibility is immediate. No timeline for net deposits or governance token impact.\",\"timing_confidence\":\"MEDIUM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:11:27.926807+00:00"
+  },
+  {
+    "id": 26,
+    "session_id": "SES-01MAPRJ4ZX9523K4X3NM4KNEQY",
+    "seq": 25,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**MATERIAL · LIVE · High certainty — Tracked without a trading alert.**\n\nOndo Finance announced that institutions can now use USDY and OUSG as derivatives collateral on OKX and Bybit while retaining approximately 4.6% Treasury yield.\n\n- **OKX independently confirmed** eligibility with a 5% collateral discount. Separate Bybit confirmation was not located.\n- **Product adoption:** The integration expands institutional utility, but actual collateral deposits remain undisclosed.\n- **Ondo (ONDO) token capture: Narrative only — 2/10.** OUSG management fees accrue to the corporate issuer. Collateral usage generates no direct governance-token fee sharing, buybacks or burns.\n\n**Verdict:** Positive for Ondo’s Treasury products, but no demonstrated change in the governance token’s fundamental economics.\n\n[Ondo announcement](https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit) · [OKX confirmation](https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral)",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_038edc0c26dc9ab5016b2e79938a2487d2a3db458909898706",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 48005,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 224,
+          "total_tokens": 48229,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_038edc0c26dc9ab5016b2e799062a887d29c42eaf69f06cf2b",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798207888,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 48005,
+    "tokens_out": 224,
+    "created_at": "2026-12-25T14:11:36.746223+00:00"
+  }
+]

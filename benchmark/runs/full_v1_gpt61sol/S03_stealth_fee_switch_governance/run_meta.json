@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S03_stealth_fee_switch_governance",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 403.4,
+  "llm_requests": 27,
+  "input_tokens": 1782014,
+  "output_tokens": 12744,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 7,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T02:55:21.784751+00:00",
+  "warning": null,
+  "error": null
+}

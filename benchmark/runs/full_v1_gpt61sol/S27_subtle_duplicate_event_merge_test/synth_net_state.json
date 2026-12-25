@@ -1,0 +1,52 @@
+{
+  "phase": 2,
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T13:07:55Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.0 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.0 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T13:07:59Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T13:08:31Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-25T13:09:02Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> An independent delegate requests study and feedback, not a binding vote or approved token-economics change; no current holder entitlement or new mechanical flow is established.; The author&#x27;s hypothetical annual distribution is small relative to its stated UNI capitalization and remains unverified. This does not establish a substantial change in UNI&#x27;s outlook.\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> An independent delegate requests study and feedback, not a binding vote or approved token-economics change; no current holder entitlement or new mechanical flow is established.; The author&#x27;s hypothetical annual distribution is small relative to its stated UNI capitalization and remains unverified. This does not establish a substantial change in UNI&#x27;s outlook.\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-25T13:09:11Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ниже порога Alerts</b>\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> An independent delegate requests study and feedback, not a binding vote or approved token-economics change; no current holder entitlement or new mechanical flow is established.; The author&#x27;s hypothetical annual distribution is small relative to its stated UNI capitalization and remains unverified. This does not establish a substantial change in UNI&#x27;s outlook.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> An independent delegate requests study and feedback, not a binding vote or approved token-economics change; no current holder entitlement or new mechanical flow is established.; The author&#x27;s hypothetical annual distribution is small relative to its stated UNI capitalization and remains unverified. This does not establish a substantial change in UNI&#x27;s outlook.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    }
+  ],
+  "x_polls": 0
+}

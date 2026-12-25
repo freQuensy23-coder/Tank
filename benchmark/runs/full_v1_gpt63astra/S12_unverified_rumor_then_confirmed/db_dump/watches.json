@@ -1,0 +1,164 @@
+[
+  {
+    "watch_id": "CND-01MAPR1WVYDH9HW8JN82KP4NYG",
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:00:39.03438+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:00:39.03438+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPR1WVZXVGEZ0DM1EVW463H",
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:00:39.03438+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:00:39.03438+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPR1WW066YE5C44ZHSGK010",
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:00:39.03438+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:00:39.03438+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPR38EWP9GR0Z9ZKVVQRN7Y",
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Robinhood confirmed, denied or opened US spot orders specifically for Lighter (LIT), and does Lighter corroborate? Check official channels and tradability, distinguish derivatives, reassess spot demand on confirmation and stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T14:34:00+00:00",
+    "expires_at": "2026-12-26T14:01:23.675569+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:01:23.675569+00:00",
+    "every_min": 30
+  },
+  {
+    "watch_id": "CND-01MAPR3SWWTN3XHF0ZWJK6NFHK",
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "token_id": "lighter:LIT",
+    "kind": "METRIC",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Check whether a 5% LIT rise versus the event reference is supported by spot orders and official Robinhood confirmation.",
+    "expr": {
+      "op": ">=",
+      "value": 0.05,
+      "metric": "price.vs_anchor_pct",
+      "window": "W15M",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2026-12-26T14:01:41.531864+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:01:41.531864+00:00",
+    "every_min": null
+  }
+]

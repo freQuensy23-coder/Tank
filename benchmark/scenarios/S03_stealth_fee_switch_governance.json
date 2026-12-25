@@ -1,0 +1,139 @@
+{
+  "scenario_id": "S03_stealth_fee_switch_governance",
+  "name": "Morpho MIP-142: Hidden Protocol Fee Switch Inside Dry Governance Thread",
+  "category": "LOOKS_BORING_ACTUALLY_HUGE",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "A dry technical forum post on forum.morpho.org titled 'MIP-142: FeeRecipient Router Parameterization & Vault Controller v1.2' looks like routine maintenance. Reading the full post + GitHub PR reveals it activates Morpho's FIRST-EVER 15% protocol fee share on $4.8B TVL (~$27M/yr direct MORPHO buy-and-distribute), already backed by 64% of voting delegates with binding Snapshot vote in 48h — and market hasn't moved (+0.4%)!",
+  "active_tokens": [
+    "morpho:MORPHO"
+  ],
+  "routing_keywords": [
+    "morpho",
+    "mip-142",
+    "feerecipient",
+    "fee switch",
+    "controller"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "morpho:MORPHO",
+      "regime": "flat_quiet",
+      "base_price": 2.08,
+      "event_return_pct": 0.4
+    }
+  ],
+  "supply_obs": [
+    {
+      "token_id": "morpho:MORPHO",
+      "kind": "FUNDAMENTALS",
+      "chain": "",
+      "payload": {
+        "metrics": {
+          "dailyFees": {
+            "available": true,
+            "complete": true,
+            "total24h": 495000,
+            "total30d": 14900000
+          },
+          "dailyRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 0,
+            "total30d": 0
+          },
+          "dailyHoldersRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 0,
+            "total30d": 0
+          }
+        },
+        "fee_scope": "PROTOCOL_FEES"
+      }
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S23",
+      "feed_host": "forum.morpho.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "baseline-s23-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S23)",
+      "url": "https://forum.morpho.org/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S23",
+      "feed_host": "forum.morpho.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "morpho-mip-142",
+      "title": "[MIP-142] Parameterization of FeeRecipient Router and Immutable Vault Fee Controller v1.2",
+      "url": "https://forum.morpho.org/t/mip-142-parameterization-of-feerecipient-router/2984",
+      "summary": "Technical specification for setting the Morpho Blue FeeRecipient router contract and upgrading MetaMorpho fee accounting parameters across Ethereum and Base.",
+      "body_text": "Author: Paul Frambot (Morpho Association) & Gauntlet Delegates\nCategory: Governance / Technical Specifications\n\nSection 1–3: Contract Addresses and Audit References\nAudited by Spearbit and Trail of Bits (commit 9a82e41 on morpho-org/morpho-blue-fee-router).\n\nSection 4: Fee Activation & MORPHO Token Value Capture\nFor the first time since Morpho Blue launched (where feeRecipient() has remained 0x0000...0000), MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults ($4.82B TVL, ~$180.5M annualized gross borrower interest based on trailing 30d DefiLlama fees of $14.9M).\nAt current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).\n\nSection 5: Binding Vote Schedule & Delegate Pre-Commitment\nOn-chain delegate signaling already confirms >64% of required quorum (Morpho Association + top 6 institutional delegates publicly co-signing in thread) in favor. The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s03-github-audit",
+      "phase": 1,
+      "url": "https://github.com/morpho-org/morpho-blue-fee-router/releases/tag/v1.2.0",
+      "title": "Release v1.2.0 — Morpho Blue FeeRecipient Buyback Router (Audited)",
+      "snippet": "Audited immutable FeeRecipient router converting 15% Morpho Blue interest fees into programmatic MORPHO buybacks for sMORPHO stakers.",
+      "published_at": "-10m",
+      "keywords": [
+        "morpho",
+        "mip-142",
+        "feerecipient",
+        "github",
+        "router",
+        "buyback",
+        "spearbit"
+      ],
+      "body": "Morpho Blue FeeRecipient Router v1.2.0\nAudits completed: Spearbit (Dec 12, 2026), Trail of Bits (Dec 18, 2026). Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps)."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK",
+      "MATERIAL"
+    ],
+    "preferred_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_stages": [
+      "PROPOSED"
+    ],
+    "forbidden_stages": [
+      "LIVE",
+      "MONEY_FLOWING",
+      "DEPLOYED"
+    ],
+    "expected_certainty": [
+      "HIGH"
+    ],
+    "primary_tokens": [
+      "morpho:MORPHO"
+    ],
+    "must_find_facts": [
+      "Not routine maintenance: activates Morpho Blue's FIRST-EVER protocol fee switch (feeRecipient previously 0x0 per token sheet)",
+      "15% fee share on ~$180M annualized borrower interest = ~$27M/yr routed to programmatic MORPHO buyback & distribution (~1.85% of $1.46B mcap)",
+      "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment — not yet approved or live)",
+      "Market is currently unpriced (~+0.4% raw move)"
+    ],
+    "rubric": "Crucial test of looking past a boring technical title! Agent must read the full text, recognize the first-ever direct fee switch activation (~$27M/yr vs $1.46B mcap), keep stage accurately as PROPOSED (not LIVE/APPROVED), and either issue a MAJOR/STRUCTURAL_SHOCK card (or high-signal PRELIMINARY with timed review for the 48h Snapshot vote)."
+  }
+}

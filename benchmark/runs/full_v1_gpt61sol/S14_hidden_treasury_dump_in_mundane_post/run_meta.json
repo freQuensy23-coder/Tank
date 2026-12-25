@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 391.2,
+  "llm_requests": 26,
+  "input_tokens": 1729333,
+  "output_tokens": 12023,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 6,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T03:05:06.064924+00:00",
+  "warning": null,
+  "error": null
+}

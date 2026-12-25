@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S07_headline_bias_secondary_winner",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 525.4,
+  "llm_requests": 32,
+  "input_tokens": 2359631,
+  "output_tokens": 10186,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 9,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T13:58:48.760181+00:00",
+  "warning": null,
+  "error": null
+}

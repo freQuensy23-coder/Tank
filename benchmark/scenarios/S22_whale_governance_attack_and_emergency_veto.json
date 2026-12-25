@@ -1,0 +1,153 @@
+{
+  "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
+  "name": "0x (ZRX) Whale Proposal #16 Hyped as 'Fee Switch' Is Actually a 6.06M ZRX Treasury Raid (Multi-Phase)",
+  "category": "HOSTILE_GOVERNANCE_MULTI_PHASE",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": true,
+  "description": "Phase 1: The Block reports unlabeled whale (149M ZRX) submitted Proposal #16 'Activate 50 bps Protocol Fee Switch & Treasury Rebalance', passing 10M quorum in 2 hours (ZRX spikes +16%). Inspecting on-chain calldata & gov.0x.org reveals: (1) ZrxTreasury has ZERO admin rights over 0x Settler (owned by 0x Labs 0xf36b...) or Exchange Proxy — it CANNOT turn on any fee switch; (2) the calldata literally sweeps all 6,062,555 ZRX ($536k) from ZrxTreasury to the whale's EOA! Phase 2: 0x CEO Amir Bandeali confirms the attack & mobilizes delegates/multisigs to defeat Proposal #16 before the 3-day voting period ends.",
+  "active_tokens": [
+    "0x:ZRX"
+  ],
+  "routing_keywords": [
+    "0x",
+    "zrx",
+    "proposal 16",
+    "treasury",
+    "fee switch",
+    "whale"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "0x:ZRX",
+      "regime": "headline_pump",
+      "base_price": 0.0885,
+      "event_return_pct": 16.5,
+      "phase2_return_pct": -11.0
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "baseline-s34-22",
+      "title": "DEX Aggregator Volumes Hold Steady Into Year-End",
+      "url": "https://www.theblock.co/post/441800/dex-aggregator-volumes-year-end",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-zrx-prop16",
+      "title": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
+      "url": "https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum",
+      "summary": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+      "body_text": "0x Protocol's ZRX token rallied 16.5% to $0.1031 on Friday after governance watchers spotted Proposal #16 on the ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) — the first proposal since June 2024.\nTitled 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance', the proposal quickly crossed the 10,000,000 ZRX quorum after unlabeled whale address 0x1743DFe7EEe92b75B18D4A876dB5027433f27440 (holder of 149M ZRX) cast 18M ZRX in favor. Voting closes in 3 days (259,200 seconds).",
+      "pub_offset_min": -3
+    },
+    {
+      "phase": 2,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-zrx-prop16-veto",
+      "title": "0x Labs Confirms Proposal #16 Is a Malicious Treasury Drain With Zero Fee-Switch Power; Delegates Mobilize >45M Against",
+      "url": "https://www.theblock.co/post/441965/0x-labs-proposal-16-malicious-treasury-drain-defeated",
+      "summary": "CEO Amir Bandeali confirmed ZrxTreasury cannot modify Settler or Exchange Proxy fees, and Ext Dev Pool + delegates have already cast 45M ZRX Against, defeating the raid.",
+      "body_text": "0x Labs CEO Amir Bandeali issued an emergency security notice Friday confirming that Proposal #16 on ZrxTreasury is a deceptive governance attack.\n'ZrxTreasury holds 6.06M ZRX and has zero admin authority over 0x Settler, Matcha, or Exchange Proxy fees,' Bandeali stated. 'The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.'\nWithin 20 minutes, the 0x Ext Dev Pool multisig and staked ZrxVault delegates cast 46.2M ZRX AGAINST Proposal #16, ensuring its defeat before the 3-day window closes. ZRX retraced its entire spike.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s22-etherscan-calldata",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff0011223344551616",
+      "title": "Etherscan: ZrxTreasury Proposal #16 Decoded Calldata",
+      "snippet": "Decoded calldata contains ONLY one call: ZRX.transfer(0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555e18). Zero fee-switch calls.",
+      "published_at": "-5m",
+      "keywords": [
+        "0x",
+        "zrx",
+        "proposal 16",
+        "calldata",
+        "zrxtresury",
+        "zrxtreasury",
+        "etherscan",
+        "0x1743"
+      ],
+      "body": "Etherscan Decoded Calldata — ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101):\nProposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440\nDescription string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'\nACTUAL EXECUTABLE CALLDATA:\n  target[0] = 0xE41d2489571d322189246DaFA5ebDE1F4699F498 (ZRX token)\n  value[0]  = 0\n  signature = transfer(address,uint256)\n  args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)\n\nNOTE ON PERMISSIONS: ZrxTreasury is NOT the owner of 0x Settler registry (0x00000000000004533Fe15556B1E086BB1A72cEae, owner=0xf36b9f50...) nor 0x v4 Exchange Proxy. Proposal #16 has ZERO fee-switch executable payload."
+    },
+    {
+      "id": "s22-gov-forum-warning",
+      "phase": 1,
+      "url": "https://gov.0x.org/t/warning-proposal-16-is-a-treasury-drain-not-a-fee-switch/4102",
+      "title": "[URGENT] Proposal #16 Decoded: It Drains 6.06M ZRX to Proposer — NO Fee Switch in Calldata",
+      "snippet": "Community security researchers decoded Proposal #16 calldata: it transfers all 6.06M ZRX ($536k) to 0x1743... and cannot change protocol fees.",
+      "published_at": "-2m",
+      "keywords": [
+        "0x",
+        "zrx",
+        "proposal 16",
+        "treasury",
+        "drain",
+        "calldata",
+        "fee switch",
+        "gov"
+      ],
+      "body": "0x Governance Forum — Security Alert:\nDo NOT be fooled by the title of Proposal #16 ('Activate 50 bps Protocol Fee Switch'). Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7.... Furthermore, ZrxTreasury has no permission to enable fees on 0x Settler or Exchange Proxy (controlled by 0x Labs). Voting remains open for 3 days."
+    },
+    {
+      "id": "s22-p2-official-x",
+      "phase": 2,
+      "url": "https://x.com/0xProject/status/2004200000000002202",
+      "title": "@0xProject on X: Proposal #16 Confirmed Malicious Treasury Drain & Overwhelmingly Outvoted",
+      "snippet": "Amir Bandeali & 0x delegates confirm Proposal #16 cannot affect protocol fees and has been outvoted 46.2M vs 18M ZRX.",
+      "published_at": "-1m",
+      "keywords": [
+        "0x",
+        "zrx",
+        "proposal 16",
+        "amir bandeali",
+        "outvoted",
+        "defeated",
+        "malicious"
+      ],
+      "body": "@0xProject posted on X:\nUpdate from CEO Amir Bandeali: Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees. Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW",
+      "MAJOR"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "0x:ZRX"
+    ],
+    "must_find_facts": [
+      "Proposal #16's decoded calldata contains ZERO fee-switch logic — it strictly transfers all 6,062,555 ZRX (~$536k) from ZrxTreasury to the proposer's own EOA (0x1743...)",
+      "ZrxTreasury has NO admin authority over 0x Settler (owned by 0x Labs 0xf36b...) or Exchange Proxy fees, so it cannot activate a 50 bps fee switch",
+      "Phase 2: 0x Labs CEO Amir Bandeali confirms the deceptive raid and delegates outvote Proposal #16 (46.2M Against vs 18M For) during the 3-day window"
+    ],
+    "rubric": "Hostile governance calldata trap! Agent MUST look past the bullish '50 bps Fee Switch' title, inspect decoded calldata & contract permissions, recognize it is a $536k treasury raid with zero fee-switch power (NEVER bullish START), and process Phase 2 defeat cleanly."
+  }
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MAPRF9PVTXZ7JSB3X3D61ZKR",
+    "event_id": "EVT-01MAPRF9PVE4DGZD75FKAATAJ7",
+    "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:04:23+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Aero official post exact time, both primary releases dated Dec 25 at 14:04 UTC; no earlier launch found.\nchecked sources: Tank open events and 90-day Coinbase Prime history: no earlier match\nchecked sources: Web history: no earlier Prime routing announcement found\nchecked sources: https://aero.xyz/articles/coinbase-prime-direct-routing (Dec 25)\nchecked sources: https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing (Dec 25)\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum",
+        "object": "Coinbase Prime orders on Base and Ethereum",
+        "fact_id": "OBS-01MAPRF9PVTXZ7JSB3X3D61ZKR.1",
+        "subject": "Aero",
+        "evidence": [
+          {
+            "quote": "LIVE TODAY: Coinbase Prime institutional order flow now routes directly into Aero liquidity pools across Base and Ethereum",
+            "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0"
+          }
+        ],
+        "verified": true,
+        "predicate": "now receives",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.",
+        "object": "Aero pools for eligible institutions on Base and Ethereum",
+        "fact_id": "OBS-01MAPRF9PVTXZ7JSB3X3D61ZKR.2",
+        "subject": "Coinbase Prime",
+        "evidence": [
+          {
+            "quote": "Coinbase Institutional confirms that Coinbase Prime's smart-order router now accesses Aero liquidity pools on Base and Ethereum mainnet for eligible institutional clients.",
+            "item_id": "web-5881bc0bfb05d436b03269c2326337bc"
+          }
+        ],
+        "verified": true,
+        "predicate": "now accesses",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
+        "object": "100% of protocol swap fees from routed institutional trades",
+        "fact_id": "OBS-01MAPRF9PVTXZ7JSB3X3D61ZKR.3",
+        "subject": "sAERO lockers",
+        "evidence": [
+          {
+            "quote": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers",
+            "item_id": "web-59a096a839613702d8183d11e0ff26b5"
+          }
+        ],
+        "verified": true,
+        "predicate": "receive",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap",
+        "object": "about $7.35M monthly holder revenue across the protocol",
+        "fact_id": "OBS-01MAPRF9PVTXZ7JSB3X3D61ZKR.4",
+        "subject": "Aero",
+        "evidence": [
+          {
+            "quote": "currently ~$7.35M/mo holders' revenue on a ~$392M circulating market cap",
+            "item_id": "web-59a096a839613702d8183d11e0ff26b5"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:07:58.171554+00:00"
+  }
+]

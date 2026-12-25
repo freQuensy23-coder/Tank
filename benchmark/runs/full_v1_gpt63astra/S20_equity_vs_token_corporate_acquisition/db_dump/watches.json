@@ -1,0 +1,21 @@
+[
+  {
+    "watch_id": "CND-01MAPRX188WMETJXGGK25CAYW0",
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Degensoft, PayPal or the DAO disclosed terms changing 1INCH payment, fee rights or required use? In complete 30-minute data, has five-venue spot net aggressive flow turned significantly positive, or has price fallen through the 14:07 UTC close ($0.095714 on Coinbase) alongside falling three-venue native open interest? Report material changes only; stop when the divergence resolves.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T14:45:28.26389+00:00",
+    "expires_at": "2026-12-25T20:15:28.26389+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:15:28.26389+00:00",
+    "every_min": 30
+  }
+]

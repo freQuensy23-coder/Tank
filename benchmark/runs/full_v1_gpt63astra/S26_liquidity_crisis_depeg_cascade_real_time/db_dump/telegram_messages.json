@@ -1,0 +1,357 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 16,
+    "sent_rev": 16,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:29:24.530959+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:22:10.124272+00:00",
+    "sent_at": "2026-12-25T14:29:25.119977+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 45.1 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:22:14.049501+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:22:14.049501+00:00",
+    "sent_at": "2026-12-25T14:22:14.056462+00:00"
+  },
+  {
+    "id": 8,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPSCHBNM4Y8SX7N1G77EZA4:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:24:32.152855+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:24:32.157776+00:00",
+    "sent_at": "2026-12-25T14:24:32.163979+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPSCHBNM4Y8SX7N1G77EZA4:0",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": 5004,
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nAt 14:20 UTC Dec 25, Ethena confirmed an exchange API outage and disrupted Curve pricing. It said Copper ClearLoop holds backing assets off-exchange. I found no independent Copper statement or OKX incident notice, so the exchange identity and hedge condition remain unconfirmed. An Aave governance bulletin reported unchanged safety margins on $420M of sUSDe and no sUSDe liquidations on Ethereum V3.\n\nHOW BIG\nAt 14:20 UTC Dec 25 the Aave bulletin put sUSDe at $1.148 versus Curve’s brief $0.91: 1 − 0.91/1.148 = 20.7% discount, not a 20.7% loss on the loan book. The reported $85M sale would equal $85M / ~$5B = 1.7% of December USDe supply per Ethena governance, not a redemption. On Binance spot, 14:04–14:19 UTC, net aggressive sales were $3.80M/$6.79M ENA turnover and $3.08M/$5.50M AAVE turnover, roughly 56% each.\n\nHOW IT REACHES THE TOKEN\nEthena (ENA): sustained redemptions could delay eligibility for buybacks, not interrupt current purchases. Ethena governance says no buybacks are active: the initial 5% fee allocation requires $7.5B average USDe supply over 14 days, about $2.5B or 50% above December’s ~$5B snapshot. Aave (AAVE): actual unrecovered loans could burden the protocol, but the bulletin shows no such loss from this move. Neither token must be sold because sUSDe trades cheaply on Curve.\n\nWHAT THE MARKET KNEW AND DID\nMost of the Binance spot decline preceded The Block’s 14:19:08 UTC report. Dec 25, 14:04–14:19: ENA −10.34%, AAVE −6.56%, BTC +0.11%. Net aggressive sales were $3.80M and $3.08M respectively. From the 14:19 boundary through 14:25, ENA fell another 1.65%, AAVE 1.00%, BTC nearly flat; net sales $810K and $685K. First eight seconds precede publication. Aave’s pricing rules were public Sept 26. The incident’s start and trader identities are unknown; earlier sales don’t establish advance knowledge.\n\nSTILL UNKNOWN\nEthena promised a custodian statement and hedge report “shortly,” without a deadline. Look for matching balances, hedge coverage, pending settlements and redemption completion. An OKX incident log would establish the affected service and duration. Curve swap logs would settle the trade route. Aave oracle and pool records would independently test whether borrower safety margins changed. No release times confirmed.\n\nVERDICT\nMaterial for Ethena’s liquidity and confidence, but the evidence does not support a $420M Aave liquidation cascade. That figure is collateral supplied, not debt lost. Binance traders had already sold heavily before the headline. The key remaining question is whether Ethena could maintain its hedges and honor redemptions.\n\nNOT VERIFIED\nNo independent on-chain check of the sale, oracle reading, account health or liquidation events. The bulletin names Chaos Labs and BGD; Tank’s November Aave notes flag prior departures, so their current mandate is unconfirmed. Ethena supply and collateral endpoints and Aave governance background pages returned “Source request failed (HTTP 404)”; current working URLs or contract snapshots are needed. No confirmed exchange recovery time, reserve shortfall or hedge loss.\n\nWATCH PLAN\nArmed checks every 20 minutes for 24 hours, first at 14:45 UTC Dec 25. Check Ethena and Copper for custody, hedges and redemptions, OKX for recovery, Curve and Chainlink for persistent price gaps, and Aave for collateral changes or losses. Recheck ENA and AAVE trading. Report only decision-relevant changes and stop early when resolved.\n\nMORE\nWas the $85M trade actually in sUSDe? The Block’s alert names a USDe/USDC pool. Neither asset is sUSDe. Its article reports a single sale and a 25-minute disruption but does not identify the exchange in the body. Without transaction logs linking the pools, the $0.91 low is not a verified execution price for the $85M order. I found no Curve confirmation of the route.\n\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "url": "https://x.com/ethena_labs/status/2004100000000002601",
+          "type": "text_link",
+          "length": 6,
+          "offset": 62
+        },
+        {
+          "url": "https://www.okx.com/status",
+          "type": "text_link",
+          "length": 19,
+          "offset": 234
+        },
+        {
+          "url": "https://governance.aave.com/t/live-status-susde-curve-wick-zero-aave-v3-liquidations/26110",
+          "type": "text_link",
+          "length": 24,
+          "offset": 323
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 443
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 863
+        },
+        {
+          "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+          "type": "text_link",
+          "length": 17,
+          "offset": 995
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1356
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 1885
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2317
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2649
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3136
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3486
+        },
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 3491
+        },
+        {
+          "url": "https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears",
+          "type": "text_link",
+          "length": 7,
+          "offset": 3599
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:27:26.760945+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:27:26.760945+00:00",
+    "sent_at": "2026-12-25T14:27:26.763974+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPSCHBNM4Y8SX7N1G77EZA4:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "What would make Aave liquidate? The Sept 26 pricing framework uses the capped USDe value of one sUSDe share multiplied by Chainlink’s USDe/USD price. The local Curve price is not an input. An actual decline in the reference valuation would reduce collateral protection. For a borrower backed only by sUSDe with fixed dollar debt and unchanged risk settings, a 5% oracle decline would multiply the health factor by 0.95. A starting value of 1.05 would become 0.9975, below the liquidation threshold of 1. This is an illustration, not an observed account. Sizing forced sales requires individual debts, collateral mixes and health factors.\n\nWhy care about Curve if the oracle holds? A borrower selling voluntarily could still face a discount. If liquidations later occur, limited exit liquidity could make it costly to resell seized collateral. Neither risk is measured by simply multiplying $420M by the price gap.\n\nWhere were forced sales observed? Dec 25, 14:04–14:25 UTC: Binance’s sampled perpetual feed recorded 17 long liquidations worth $5.535M for each contract, ENAUSDT and AAVEUSDT. These are single-venue lower bounds, not Aave loans. The identical totals warrant caution. Binance open interest from 14:04 to 14:24:54 fell from 1,003.25M to 877.42M ENA and 1.103M to 0.964M AAVE, about 13.2% each (end/start − 1). Closures need not all be forced.\n\nHow much selling continued after the bulletin? Dec 25, 14:20–14:25 UTC: Binance spot sell orders hitting bids exceeded buys hitting offers by $576K for ENA and $466K for AAVE. Perpetual net sales were $614K and $511K. The first minute of publication, 14:19–14:20, separately contributed $235K and $218K of net spot selling. The bulletin has minute precision.\n\nMarket calculation: Tank’s Binance USDT one-minute candles and trade-flow bars, all 21 minutes complete; returns = end/start − 1. ENA 0.160812 → 0.144180 → 0.141804 USDT; AAVE 127.9003 → 119.505 → 118.3057 USDT at 14:04, 14:19 and 14:25 boundaries. Net sales = seller-initiated minus buyer-initiated USD. Open interest and liquidation figures use Tank’s Binance snapshots and sampled liquidation records. No venue-wide inference or wallet attribution.\n\nWhat would resolve the Ethena question? A custody statement should reconcile balances to outstanding USDe at the same time. Separately, hedge positions, unsettled balances and successful redemptions would show whether the outage impaired protection or access. Proof that assets are held off-exchange alone cannot answer those questions.",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 0
+        },
+        {
+          "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
+          "type": "text_link",
+          "length": 25,
+          "offset": 36
+        },
+        {
+          "type": "bold",
+          "length": 41,
+          "offset": 639
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 915
+        },
+        {
+          "type": "bold",
+          "length": 46,
+          "offset": 1358
+        },
+        {
+          "type": "bold",
+          "length": 19,
+          "offset": 1718
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 2171
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:27:26.761796+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:27:26.761796+00:00",
+    "sent_at": "2026-12-25T14:27:26.766384+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "chat_id": -1002384910113,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 8,
+    "sent_rev": 8,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:29:24.530959+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:27:40.440514+00:00",
+    "sent_at": "2026-12-25T14:29:25.122298+00:00"
+  },
+  {
+    "id": 25,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPSCHBNM4Y8SX7N1G77EZA4:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:39:32.163979+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:28:56.692722+00:00",
+    "sent_at": null
+  },
+  {
+    "id": 28,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "finding:SES-01MAPS99Q240M9G2ASVRKPZ3WZ:call_e5372fd2d6e6437483d738f129480f40:0",
+    "chat_id": -1002384910112,
+    "message_id": 5014,
+    "reply_to": 5004,
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "Correction to the ENA supply comparison: Ethena’s 14:26 UTC attestation puts circulating USDe at $6.15B, replacing the ~$5B estimate in the report. That puts the first fee threshold $1.35B above the snapshot ($7.5B ÷ $6.15B − 1 = 22%, not 50%). The rule uses a 14-day average, so this snapshot does not establish activation. The unverified $85M sale would equal 1.38% of supply, not 1.7%; it does not establish a redemption.",
+      "parts": 1,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 0
+        },
+        {
+          "url": "https://ethena.fi/transparency/attestation-2026-12-25",
+          "type": "text_link",
+          "length": 30,
+          "offset": 41
+        },
+        {
+          "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+          "type": "text_link",
+          "length": 19,
+          "offset": 162
+        },
+        {
+          "type": "bold",
+          "length": 3,
+          "offset": 230
+        },
+        {
+          "type": "bold",
+          "length": 5,
+          "offset": 362
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:29:15.113265+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:29:15.113265+00:00",
+    "sent_at": "2026-12-25T14:29:15.115538+00:00"
+  }
+]

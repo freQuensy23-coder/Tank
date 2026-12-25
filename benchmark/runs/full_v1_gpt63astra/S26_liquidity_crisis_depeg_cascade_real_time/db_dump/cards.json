@@ -1,0 +1,1339 @@
+[
+  {
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "version": 1,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · MATERIAL — sUSDe briefly hit $0.91 on Curve, but an Aave governance bulletin reported no resulting liquidations on Ethereum.\nWHAT: On Dec 25, sellers on Curve briefly received as little as $0.91 for sUSDe, the token users get when they stake Ethena’s USDe. Aave V3 on Ethereum continued to value it at $1.148 for borrowing, according to the 14:20 UTC bulletin.\nScores D2 · M n/a (Neither incremental revenue loss nor token flows measured.) · P1 · X0 · F0 · S8 · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 14:19Z · known 14:22Z (collection)\n\nVERIFIED: Ethena is monitoring an exchange API outage and disrupted Curve pricing [WEB]; Curve’s brief $0.91 price did not change Aave’s $1.148 valuation or $420M book health factors [WEB]; Aave V3 values sUSDe using its exchange rate and Chainlink’s USDe dollar price [WEB]; Aave risk stewards reported no sUSDe liquidations on Ethereum V3 [WEB]; Ethena reports holding backing assets in segregated Copper ClearLoop custody [WEB]; Ethena plans to publish custodian confirmation and hedge status [WEB]\nNOT VERIFIED: The Block reports an $85M Curve USDe/USDC sale — No matching trade record checked; OKX institutional settlement APIs reportedly experienced an outage — No OKX incident confirmation located; Ethena has yet to provide the promised custody and hedge report. The reported $85M USDe/USDC sale and the identification of OKX as the affected exchange remain unverified.\n\nWHY IT MATTERS\n• What changed: The $420M figure covers Aave’s sUSDe positions at 14:20 UTC, not forced sales. Borrowers’ safety margins stayed unchanged because Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price.\n• Economic effect: Ethena says Copper holds backing assets outside the exchange. That does not establish whether the outage disrupted the trades Ethena uses to offset price risk.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · MATERIAL — sUSDe briefly hit $0.91 on Curve, but an Aave governance bulletin reported no resulting liquidations on Ethereum.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " On Dec 25, sellers on Curve briefly received as little as $0.91 for sUSDe, the token users get when they stake Ethena’s USDe. Aave V3 on Ethereum continued to value it at $1.148 for borrowing, according to the 14:20 UTC bulletin."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Discount affects pool exits, not Aave’s valuation or governance tokens directly.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Neither incremental revenue loss nor token flows measured.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "1",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Brief pool divergence and reported temporary interruption.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "An outage disrupts existing service without opening access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No liquidations triggered through Aave V3 Ethereum.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Abrupt local price gap; no earlier warning of this incident in Tank or web results before The Block on Dec 25.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Ethena confirms disruption.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:19Z · known 14:22Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Ethena is monitoring an exchange API outage and disrupted Curve pricing [WEB]; Curve’s brief $0.91 price did not change Aave’s $1.148 valuation or $420M book health factors [WEB]; Aave V3 values sUSDe using its exchange rate and Chainlink’s USDe dollar price [WEB]; Aave risk stewards reported no sUSDe liquidations on Ethereum V3 [WEB]; Ethena reports holding backing assets in segregated Copper ClearLoop custody [WEB]; Ethena plans to publish custodian confirmation and hedge status [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " The Block reports an $85M Curve USDe/USDC sale — No matching trade record checked; OKX institutional settlement APIs reportedly experienced an outage — No OKX incident confirmation located; Ethena has yet to provide the promised custody and hedge report. The reported $85M USDe/USDC sale and the identification of OKX as the affected exchange remain unverified."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The $420M figure covers Aave’s sUSDe positions at 14:20 UTC, not forced sales. Borrowers’ safety margins stayed unchanged because Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: Ethena says Copper holds backing assets outside the exchange. That does not establish whether the outage disrupted the trades Ethena uses to offset price risk.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "ethena"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "aave"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "curve"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "okx"
+          }
+        ],
+        "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:19:08Z",
+        "statement": "sUSDe briefly traded at $0.91 on Curve during an exchange API outage; Aave risk stewards reported no resulting liquidations on Ethereum.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T14:22:10.118594Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": true,
+        "public_at_basis": "Earliest located report: The Block publication timestamp, before both Dec 25 risk statements; original trade time unknown.\nchecked sources: Tank 90 days and open events: no earlier match\nchecked sources: Web: The Block Dec 25 followed by Aave governance 26110 and @ethena_labs at 14:20 UTC\nchecked sources: OKX status inconclusive\nfailed checks: No matching trade record checked\nfailed checks: No OKX incident confirmation located\ntiming confidence: HIGH",
+        "certainty_reason": "Ethena confirms both disruptions and Aave risk stewards document the price divergence. Trade size and specific OKX service remain secondary reporting.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "ethena:ENA",
+          "aave:AAVE"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.3",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+          "object": "an exchange API outage and disrupted Curve pricing",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "is monitoring",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "RELATION",
+          "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+          "object": "Aave’s $1.148 valuation or $420M book health factors",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2",
+          "subject": "Curve’s brief $0.91 price",
+          "evidence": [
+            {
+              "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "did not change",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+          "object": "its exchange rate and Chainlink’s USDe dollar price",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.3",
+          "subject": "Aave V3",
+          "evidence": [
+            {
+              "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "values sUSDe using",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+          "object": "no sUSDe liquidations on Ethereum V3",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+          "subject": "Aave risk stewards",
+          "evidence": [
+            {
+              "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "reported",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+          "object": "segregated Copper ClearLoop custody",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports holding backing assets in",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MILESTONE",
+          "quote": "Live custodian attestation and hedge status report will be published shortly.",
+          "object": "custodian confirmation and hedge status",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Live custodian attestation and hedge status report will be published shortly.",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "plans to publish",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+          "object": "an $85M Curve USDe/USDC sale",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.7",
+          "subject": "The Block",
+          "evidence": [
+            {
+              "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+              "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No matching trade record checked"
+        },
+        {
+          "type": "FACT",
+          "quote": "OKX institutional settlement APIs experienced an outage",
+          "object": "an outage",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.8",
+          "subject": "OKX institutional settlement APIs",
+          "evidence": [
+            {
+              "quote": "OKX institutional settlement APIs experienced an outage",
+              "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+            }
+          ],
+          "verified": false,
+          "predicate": "reportedly experienced",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No OKX incident confirmation located"
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "The $420M figure covers Aave’s sUSDe positions at 14:20 UTC, not forced sales. Borrowers’ safety margins stayed unchanged because Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price.",
+          "Ethena says Copper holds backing assets outside the exchange. That does not establish whether the outage disrupted the trades Ethena uses to offset price risk."
+        ],
+        "what": "On Dec 25, sellers on Curve briefly received as little as $0.91 for sUSDe, the token users get when they stake Ethena’s USDe. Aave V3 on Ethereum continued to value it at $1.148 for borrowing, according to the 14:20 UTC bulletin.",
+        "verdict": "sUSDe briefly hit $0.91 on Curve, but an Aave governance bulletin reported no resulting liquidations on Ethereum.",
+        "unconfirmed": "Ethena has yet to provide the promised custody and hedge report. The reported $85M USDe/USDC sale and the identification of OKX as the affected exchange remain unverified."
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-QY1QMSG6A1P9N03P72HFT9N4PC": "The Block",
+          "web-08c604bacb881f56c6670f0eabbd9b5d": "WEB",
+          "web-fce73f8e50acb8b0cba0c1b9810461b7": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 8,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+            ],
+            "rationale": "Abrupt local price gap; no earlier warning of this incident in Tank or web results before The Block on Dec 25.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Neither incremental revenue loss nor token flows measured.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 1,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+            ],
+            "rationale": "Brief pool divergence and reported temporary interruption.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+            ],
+            "rationale": "Ethena confirms disruption.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+            ],
+            "rationale": "No liquidations triggered through Aave V3 Ethereum.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+            ],
+            "rationale": "Discount affects pool exits, not Aave’s valuation or governance tokens directly.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+            ],
+            "rationale": "An outage disrupts existing service without opening access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "ONE_OFF",
+          "dependencies": [
+            "Custodian confirmation and hedge report"
+          ],
+          "impact_start": "NOW",
+          "timing_confidence": "MEDIUM",
+          "time_to_materiality": "Immediate for Curve exits; lasting impact unknown."
+        },
+        "assessed_at": "2026-12-25T14:24:19.502381Z",
+        "class_reasons": [
+          "Sellers faced a sharp local discount on staked USDe, but Aave’s collateral values held and the $420M book is not a liquidation total.",
+          "No confirmed impairment of Ethena backing or forced ENA or AAVE flows. Hedge status still matters for confidence in USDe."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:24:32.152855+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "version": 2,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · MATERIAL — Ethena reports restored exchange service, 100.4% USDe backing and no hedge or capital loss.\nWHAT: At 14:26 UTC on Dec 25, Ethena said the exchange connection was working again and its trades to offset price risk remained intact. It reported that sUSDe, the token users receive for staking USDe, had recovered from $0.91 to $0.997 on Curve.\nScores D2 · M n/a (Reserve balances are not changes in token demand or revenue.) · P1 · X0 · F0 · S4 · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 14:19Z · known 14:22Z (collection)\n\nVERIFIED: Curve’s brief $0.91 price did not change Aave’s $1.148 valuation or $420M book health factors [WEB]; Aave V3 values sUSDe using its exchange rate and Chainlink’s USDe dollar price [WEB]; Aave risk stewards reported no sUSDe liquidations on Ethereum V3 [WEB]; Ethena reports full restoration of exchange API service [WEB]; Ethena reports no hedge slippage or capital loss [WEB]; Ethena cites Copper ClearLoop and CEFFU signatures for $6.18B backing against $6.15B USDe, reporting 100.4% coverage [WEB]; Ethena reports sUSDe back at $0.997 on Curve [WEB]\nNOT VERIFIED: The Block reports an $85M Curve USDe/USDC sale — No matching trade record checked; OKX institutional settlement APIs reportedly experienced an outage — No OKX incident confirmation located; Aave V3 reportedly recorded $0 sUSDe liquidations and $0 bad debt throughout the episode — Earlier Aave bulletin did not cover the full episode; The Block reports no Aave V3 bad debt or sUSDe liquidations throughout the episode. The earlier Aave bulletin covered only the situation at 14:20 UTC. A matching 14:26 oracle quote is unavailable.\n\nWHY IT MATTERS\n• What changed: Ethena’s Dec 25 report cites Copper ClearLoop and CEFFU for $6.18B in segregated assets against $6.15B of circulating USDe. This replaces the earlier supply estimate.\n• Economic effect: Curve’s $0.997 at 14:26 UTC was still below Aave’s $1.148 valuation at 14:20. Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price, to value collateral.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · MATERIAL — Ethena reports restored exchange service, 100.4% USDe backing and no hedge or capital loss.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " At 14:26 UTC on Dec 25, Ethena said the exchange connection was working again and its trades to offset price risk remained intact. It reported that sUSDe, the token users receive for staking USDe, had recovered from $0.91 to $0.997 on Curve."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Confidence effect, no reported capital loss or collateral impairment.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Reserve balances are not changes in token demand or revenue.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "1",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Short outage resolved.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Restores existing service, not new access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Neither forced collateral sales through Aave nor hedge losses evidenced.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Ethena promised an imminent report at 14:20 UTC. The 14:26 coverage and hedge results were not previously public in Tank or web history.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Ethena reports restoration.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:19Z · known 14:22Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Curve’s brief $0.91 price did not change Aave’s $1.148 valuation or $420M book health factors [WEB]; Aave V3 values sUSDe using its exchange rate and Chainlink’s USDe dollar price [WEB]; Aave risk stewards reported no sUSDe liquidations on Ethereum V3 [WEB]; Ethena reports full restoration of exchange API service [WEB]; Ethena reports no hedge slippage or capital loss [WEB]; Ethena cites Copper ClearLoop and CEFFU signatures for $6.18B backing against $6.15B USDe, reporting 100.4% coverage [WEB]; Ethena reports sUSDe back at $0.997 on Curve [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " The Block reports an $85M Curve USDe/USDC sale — No matching trade record checked; OKX institutional settlement APIs reportedly experienced an outage — No OKX incident confirmation located; Aave V3 reportedly recorded $0 sUSDe liquidations and $0 bad debt throughout the episode — Earlier Aave bulletin did not cover the full episode; The Block reports no Aave V3 bad debt or sUSDe liquidations throughout the episode. The earlier Aave bulletin covered only the situation at 14:20 UTC. A matching 14:26 oracle quote is unavailable."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: Ethena’s Dec 25 report cites Copper ClearLoop and CEFFU for $6.18B in segregated assets against $6.15B of circulating USDe. This replaces the earlier supply estimate.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: Curve’s $0.997 at 14:26 UTC was still below Aave’s $1.148 valuation at 14:20. Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price, to value collateral.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "UPDATE_RATE_LIMIT",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "ethena"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "aave"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "curve"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "okx"
+          }
+        ],
+        "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:19:08Z",
+        "statement": "sUSDe briefly traded at $0.91 on Curve during an exchange API outage; Aave risk stewards reported no resulting liquidations on Ethereum.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T14:22:10.118594Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": true,
+        "negative_marker": "REVERSED",
+        "public_at_basis": "Earliest located report: The Block publication timestamp, before both Dec 25 risk statements; original trade time unknown.\nchecked sources: Tank 90 days and open events: no earlier match\nchecked sources: Web: The Block Dec 25 followed by Aave governance 26110 and @ethena_labs at 14:20 UTC\nchecked sources: OKX status inconclusive\nfailed checks: No matching trade record checked\nfailed checks: No OKX incident confirmation located\ntiming confidence: HIGH",
+        "certainty_reason": "Ethena’s own reserve report covers backing, hedge performance and service restoration. Full-episode Aave totals remain secondary reporting.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "ethena:ENA",
+          "aave:AAVE"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.3",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5",
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+          "object": "an exchange API outage and disrupted Curve pricing",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "is monitoring",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "RELATION",
+          "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+          "object": "Aave’s $1.148 valuation or $420M book health factors",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2",
+          "subject": "Curve’s brief $0.91 price",
+          "evidence": [
+            {
+              "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "did not change",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+          "object": "its exchange rate and Chainlink’s USDe dollar price",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.3",
+          "subject": "Aave V3",
+          "evidence": [
+            {
+              "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "values sUSDe using",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+          "object": "no sUSDe liquidations on Ethereum V3",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+          "subject": "Aave risk stewards",
+          "evidence": [
+            {
+              "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+              "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+            }
+          ],
+          "verified": true,
+          "predicate": "reported",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+          "object": "segregated Copper ClearLoop custody",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports holding backing assets in",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MILESTONE",
+          "quote": "Live custodian attestation and hedge status report will be published shortly.",
+          "object": "custodian confirmation and hedge status",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Live custodian attestation and hedge status report will be published shortly.",
+              "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+            }
+          ],
+          "verified": true,
+          "predicate": "plans to publish",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+          "object": "an $85M Curve USDe/USDC sale",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.7",
+          "subject": "The Block",
+          "evidence": [
+            {
+              "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+              "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No matching trade record checked"
+        },
+        {
+          "type": "FACT",
+          "quote": "OKX institutional settlement APIs experienced an outage",
+          "object": "an outage",
+          "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.8",
+          "subject": "OKX institutional settlement APIs",
+          "evidence": [
+            {
+              "quote": "OKX institutional settlement APIs experienced an outage",
+              "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+            }
+          ],
+          "verified": false,
+          "predicate": "reportedly experienced",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No OKX incident confirmation located"
+        },
+        {
+          "type": "STATE",
+          "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+          "object": "full restoration of exchange API service",
+          "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+              "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+          ],
+          "state_claim": "REVERSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+          "object": "no hedge slippage or capital loss",
+          "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+              "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Real-time custodian signatures from Copper ClearLoop and CEFFU verify $6.18B in segregated backing against $6.15B circulating USDe (100.4% reserve ratio).",
+          "object": "$6.18B backing against $6.15B USDe, reporting 100.4% coverage",
+          "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.3",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Real-time custodian signatures from Copper ClearLoop and CEFFU verify $6.18B in segregated backing against $6.15B circulating USDe (100.4% reserve ratio).",
+              "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+            }
+          ],
+          "verified": true,
+          "predicate": "cites Copper ClearLoop and CEFFU signatures for",
+          "supersedes": [
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Secondary Curve pool liquidity has normalized with sUSDe back at $0.997.",
+          "object": "sUSDe back at $0.997 on Curve",
+          "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.4",
+          "subject": "Ethena",
+          "evidence": [
+            {
+              "quote": "Secondary Curve pool liquidity has normalized with sUSDe back at $0.997.",
+              "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.",
+          "object": "$0 sUSDe liquidations and $0 bad debt throughout the episode",
+          "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.5",
+          "subject": "Aave V3",
+          "evidence": [
+            {
+              "quote": "Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.",
+              "item_id": "web-e5cb4ac21eb7a419090c338ef06f4719"
+            }
+          ],
+          "verified": false,
+          "predicate": "reportedly recorded",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Earlier Aave bulletin did not cover the full episode"
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "Ethena’s Dec 25 report cites Copper ClearLoop and CEFFU for $6.18B in segregated assets against $6.15B of circulating USDe. This replaces the earlier supply estimate.",
+          "Curve’s $0.997 at 14:26 UTC was still below Aave’s $1.148 valuation at 14:20. Aave uses the staking exchange rate and Chainlink’s USDe price, not Curve’s price, to value collateral."
+        ],
+        "what": "At 14:26 UTC on Dec 25, Ethena said the exchange connection was working again and its trades to offset price risk remained intact. It reported that sUSDe, the token users receive for staking USDe, had recovered from $0.91 to $0.997 on Curve.",
+        "verdict": "Ethena reports restored exchange service, 100.4% USDe backing and no hedge or capital loss.",
+        "unconfirmed": "The Block reports no Aave V3 bad debt or sUSDe liquidations throughout the episode. The earlier Aave bulletin covered only the situation at 14:20 UTC. A matching 14:26 oracle quote is unavailable."
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-QY1QMSG6A1P9N03P72HFT9N4PC": "The Block",
+          "web-08c604bacb881f56c6670f0eabbd9b5d": "WEB",
+          "web-182832a1aeb46096c98b1f3b95e30ab9": "WEB",
+          "web-e5cb4ac21eb7a419090c338ef06f4719": "WEB",
+          "web-fce73f8e50acb8b0cba0c1b9810461b7": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.3",
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2"
+            ],
+            "rationale": "Ethena promised an imminent report at 14:20 UTC. The 14:26 coverage and hedge results were not previously public in Tank or web history.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Reserve balances are not changes in token demand or revenue.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 1,
+            "evidence": [
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+            ],
+            "rationale": "Short outage resolved.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+            ],
+            "rationale": "Ethena reports restoration.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2"
+            ],
+            "rationale": "Neither forced collateral sales through Aave nor hedge losses evidenced.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2",
+              "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+            ],
+            "rationale": "Confidence effect, no reported capital loss or collateral impairment.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+            ],
+            "rationale": "Restores existing service, not new access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "ONE_OFF",
+          "dependencies": [],
+          "impact_start": "NOW",
+          "timing_confidence": "MEDIUM",
+          "time_to_materiality": "Immediate effects on Curve exits; no sustained governance-token impact established."
+        },
+        "assessed_at": "2026-12-25T14:28:43.922239Z",
+        "class_reasons": [
+          "Ethena reports restored service and no hedge or capital loss. The sharp discount affected traders exiting on Curve but did not change Aave’s collateral valuation or establish any forced ENA or AAVE flows."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [
+        {
+          "text": "REVERSED",
+          "fact_ids": [
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+          ],
+          "severity": "FATAL",
+          "token_id": null
+        }
+      ],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPS99Q240M9G2ASVRKPZ3WZ",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:28:56.687373+00:00",
+    "reviews": []
+  }
+]

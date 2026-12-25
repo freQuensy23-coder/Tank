@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S08_perp_chase_dont_chase",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 317.4,
+  "llm_requests": 23,
+  "input_tokens": 1203123,
+  "output_tokens": 7493,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 3,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-25T13:56:07.637326+00:00",
+  "warning": null,
+  "error": null
+}

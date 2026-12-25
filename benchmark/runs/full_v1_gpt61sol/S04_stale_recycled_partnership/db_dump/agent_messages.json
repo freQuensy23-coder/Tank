@@ -1,0 +1,576 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-JX50TB3NMK7EHA6R6FG9Z32SBC",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-JX50TB3NMK7EHA6R6FG9Z32SBC"
+      },
+      "text": "{\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T03:30:16.027492Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T03:30:16.027492Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T03:28:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-25T03:30:16.027492Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},\"kind\":\"NEW_ITEM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:16.038954+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_38121d4c7acd4b08979cdb00312cf174",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": null, \"name\": \"Quant\", \"offset\": null, \"query\": \"EuroClearNet sovereign bonds Overledger\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de34ab0cc87d2872244b59cb707f8",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4dc34f7a136a436d81b6eb01043ae23f",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"EuroClearNet\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de34dd4b887d2a37937e4cc8d943e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_eb96eec1a83242d0bf2b995f0f2a4e03",
+            "name": "web_search",
+            "arguments": "{\"query\": \"Quant Overledger EuroClearNet bond clearing deal 2027\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de34dd4b887d2ab9f817944e7136b",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_78e2336952024eff8f027982b3f5b669",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://quant.network/\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de34dd4b887d2b1d8881d9aa5327e",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8c76d4dce822498096132510db12d75c",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/home/user/.skills/tank-data/references/DATA_GUIDE.md\", \"limit\": 180, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de34dd4b887d2874bc6e5b8b4a048",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27924,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 174,
+          "total_tokens": 28098,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de348f9c887d281e18df037a77f39",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169417,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27924,
+    "tokens_out": 174,
+    "created_at": "2026-12-25T03:30:22.144111+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_38121d4c7acd4b08979cdb00312cf174",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[],\"name_identities\":[\"Quant Network · quant\",\"Quant (QNT) · quant:QNT\"],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:22.175949+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4dc34f7a136a436d81b6eb01043ae23f",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T03:30:16.027492Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T03:30:16.027492Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T03:28:14Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-19T03:35:05.911932Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-19T03:35:05.911932Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-19T03:30:05.911932Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:22.204461+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_eb96eec1a83242d0bf2b995f0f2a4e03",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":330,\"source_class\":\"SECONDARY\",\"text\":\"Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.\",\"title\":\"Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet\",\"url\":\"https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/\"},{\"document\":{\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026)\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":348,\"source_class\":\"SECONDARY\",\"text\":\"December 19, 2026 — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026)\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},{\"document\":{\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T03:30:22.225662Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":386,\"source_class\":\"SECONDARY\",\"text\":\"Archive release from September 24, 2026: The Clearing House selected Quant Overledger for its institutional on-chain money pilot.\",\"title\":\"The Clearing House Partners with Quant to Advance the On-Chain Money Initiative\",\"url\":\"https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:22.25055+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_78e2336952024eff8f027982b3f5b669",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T03:30:22.264313Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T03:30:22.264313Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":471,\"source_class\":\"SECONDARY\",\"text\":\"quant.network Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026) — December 19, 2026 — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:22.276849+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8c76d4dce822498096132510db12d75c",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# Tank data guide\n2\t\n3\tTwo read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».\n4\t\n5\t| Topic | Rule |\n6\t|---|---|\n7\t| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id`), `MTA-` one market calculation with its decision (`analysis_id`), `EDG-` beneficiary edge, `CND-` watch (`watch_id`, the `cond_id` of the tools), `CAL-` call. A claim ID is the ID of its reading and a number: `OBS-….1`; an older claim is named `CLM-…`. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |\n8\t| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |\n9\t| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-hour equivalent is `value / interval_h * 8`. Basis in bps. |\n10\t| Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIMABLE`, `PENDING`. |\n11\t| Scores | 0–10 rubric levels (§4.1–4.2, §4.5, §4.7), or `null` with a reason. Scores are never averaged into one number. |\n12\t| Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realized volatility — the normal range is the middle 95% of the token's own values for the same window length over its stored history (up to 90 days, 01 §9; at least 7 days, one weekly cycle, else n/a). \"Beyond normal\" means outside it. Each token is judged against itself; 95% is the usual significance level. |\n13\t| Majority | \"Most\" means more than half — of volume, of net flow, of a USD change. |\n14\t| Significant flow | A net flow counts as BUY or SELL only when `\\|CVD\\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens in only 5% of windows. Otherwise it is NEUTRAL. |\n15\t| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |\n16\t\n17\t---\n18\t\n19\t# Executable sandbox access\n20\t\n21\t- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql \"$TANK_DB_URL\"`. Read-only. Eight tables of the schema `tank` can be read: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.\n22\t- **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`, `liq_obs`, `book_summaries` and `trades`.\n23\t  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.\n24\t  - Always filter on `instrument_id` and the time column: only the partitions needed are read.\n25\t  - Queries run read-only, at most 120 s and 1.5 GB each.\n26\t- **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.\n27\t\n28\tNever print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.\n29\t\n30\t```python\n31\timport json, os, urllib.parse\n32\timport httpx, psycopg\n33\tfrom psycopg.rows import dict_row\n34\t\n35\tdef q(sql, **params):\n36\t    with psycopg.connect(os.environ[\"TANK_DB_URL\"], row_factory=dict_row) as connection:\n37\t        return connection.execute(sql, params).fetchall()\n38\t\n39\tdef ch(sql, **params):\n40\t    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ[\"TANK_DB_URL\"]).password)\n41\t    answer = httpx.post(\n42\t        \"http://clickhouse:8123/\", content=sql, timeout=130,\n43\t        params={\"default_format\": \"JSONEachRow\", **{f\"param_{name}\": value for name, value in params.items()}},\n44\t        headers={\"X-ClickHouse-User\": \"tank_agent\", \"X-ClickHouse-Key\": password},\n45\t    )\n46\t    if answer.is_error:\n47\t        raise RuntimeError(answer.text)\n48\t    return [json.loads(line) for line in answer.text.splitlines()]\n49\t```\n50\t\n51\tA `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id=\"EVT-…\")`, `ch(sql, instrument=\"binance:spot:BTCUSDT\", start=\"2026-12-24 00:00:00\", end=\"2026-12-24 01:00:00\")`. In `q` a literal percent sign is written `%%`. `pandas.DataFrame(q(sql))` gives a data frame. `ch` returns decimals as Python floats and times as text; for exact decimals use `json.loads(line, parse_float=Decimal)`.\n52\t\n53\tTank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded `items.relevance` and `items.route` instead of calling a substitute classifier. The current 0.5 cutoffs are uncalibrated for Decision-1.\n54\t\n55\tWeb search: use Tank's `web_search(query)`. It searches with Firecrawl, returns at most 10 results and stores titles, URLs and descriptions as durable evidence (`items`, source `WEB`, `evidence_kind = SEARCH_RESULT`). A failed or empty search returns an explicit error; there is no other search engine behind it. The search key belongs to the service and is not in the sandbox. Read a page with `fetch_page`.\n56\t\n57\tEtherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ[\"ETHERSCAN_API_KEY\"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.\n58\t\n59\tThe sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt` tables, written only by tank-capture; read it there.\n60\t\n61\t\n62\t# Finding record IDs for tool arguments\n63\t\n64\tTank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.\n65\t\n66\t- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.\n67\t- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.\n68\t- **Implicit records take no ID:** the current event (in every tool scoped to it) and the incoming source (`record_event`, `add_observation`, `get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, the `merge_into` target, the `add_observation` document of a callback without an incoming source (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), claim evidence from another document, assessment and beneficiary evidence (claims of the current event), `supersedes_claim_ids`, the watch to DISARM.\n69\t- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.\n70\t\n71\t## Source document by URL\n72\t\n73\t```sql\n74\tSELECT item_id, source_id, meta ->> 'evidence_kind' AS kind, observed_at, title\n75\tFROM tank.items\n76\tWHERE url = %(url)s\n77\tORDER BY observed_at DESC;\n78\t```\n79\t\n80\tA page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).\n81\t\n82\tA document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:\n83\t\n84\t```sql\n85\tSELECT item_id, source_id, observed_at, title\n86\tFROM tank.items\n87\tWHERE search @@ phraseto_tsquery('simple', %(excerpt)s)\n88\t  AND strpos(coalesce(title, '') || ' ' || coalesce(body, ''), %(excerpt)s) > 0\n89\tORDER BY observed_at DESC\n90\tLIMIT 20;\n91\t```\n92\t\n93\t## The current event\n94\t\n95\t```sql\n96\tSELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle\n97\tFROM tank.events e\n98\tJOIN tank.event_items r USING (event_id)\n99\tJOIN tank.items i USING (item_id)\n100\tWHERE i.url = %(url)s;\n101\t```\n102\t\n103\t`url` is the URL of the incoming source.\n104\t\n105\t## Claims of an event\n106\t\n107\t```sql\n108\tSELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n109\t       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n110\t       (f ->> 'verified')::boolean AS verified\n111\tFROM tank.event_items r\n112\tCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\n113\tWHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL\n114\tORDER BY r.created_at, r.reading_id;\n115\t```\n116\t\n117\tClaims of the event that contains a source URL, without its event_id first:\n118\t\n119\t```sql\n120\tSELECT r.event_id, f ->> 'fact_id' AS claim_id, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n121\t       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n122\t       (f ->> 'verified')::boolean AS verified\n123\tFROM tank.event_items r\n124\tCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\n125\tWHERE f ->> 'milestone_id' IS NULL\n126\t  AND r.event_id IN (\n127\t    SELECT o.event_id FROM tank.event_items o JOIN tank.items i USING (item_id) WHERE i.url = %(url)s)\n128\tORDER BY r.created_at, r.reading_id;\n129\t```\n130\t\n131\tNarrow to one claim with `AND strpos(f ->> 'quote', %(quote)s) > 0`. The rows come in the order in which the claims were recorded. A fact with a `milestone_id` is the recorded outcome of a milestone and not a claim, so it cannot be cited. After `merge_into`, the claims belong to the surviving event.\n132\t\n133\t## Events by statement, time or token\n134\t\n135\t```sql\n136\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n137\tFROM tank.events\n138\tWHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')\n139\t  AND to_tsvector('simple', statement) @@ plainto_tsquery('simple', %(words)s)\n140\tORDER BY known_at DESC\n141\tLIMIT 20;\n142\t```\n143\t\n144\tEvery word of `words` must occur in the statement, in any order and as a whole word. By public time:\n145\t\n146\t```sql\n147\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n148\tFROM tank.events\n149\tWHERE public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz\n150\tORDER BY public_at DESC\n151\tLIMIT 20;\n152\t```\n153\t\n154\tBy token; `token_ids` holds the tokens the event mentions and those of its assessment and beneficiaries:\n155\t\n156\t```sql\n157\tSELECT event_id, statement, public_at, known_at, lifecycle, stage, class\n158\tFROM tank.events\n159\tWHERE token_ids @> ARRAY[%(token_id)s]\n160\tORDER BY known_at DESC\n161\tLIMIT 20;\n162\t```\n163\t\n164\tBy entity:\n165\t\n166\t```sql\n167\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n168\tFROM tank.events\n169\tWHERE entities @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))\n170\tORDER BY known_at DESC\n171\tLIMIT 20;\n172\t```\n173\t\n174\tA merged event names its survivor in `merged_into`.\n175\t\n176\t## Watch conditions of an event\n177\t\n178\t```sql\n179\tSELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, every_min, created_at\n180\tFROM tank.watches\n...(file has 1355 total lines)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:22.397443+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_05969d2cc4a240bab867d2646ddf65ee",
+            "name": "fetch_page",
+            "arguments": "{\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\",\"timeout_s\":8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de353246087d2b79dbf486986ac65",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33347,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 44,
+          "total_tokens": 33391,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de34ed73087d28a76451ce86bf48d",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169423,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33347,
+    "tokens_out": 44,
+    "created_at": "2026-12-25T03:30:27.815591+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_05969d2cc4a240bab867d2646ddf65ee",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T03:30:27.818543Z\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T03:30:27.818543Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":652,\"source_class\":\"SECONDARY\",\"text\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026) December 19, 2026 03:30 UTC LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026.\",\"title\":\"Fetched page\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:27.820633+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 10,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Reading full history**",
+            "signature": "gAAAAABrLeNa3B8UFIFDw3eiIQUBvy0eORgFwy_9nlGjdgl773d_20JQDRgB4xDbJH43tCi2ZqTY7wD9VOV4LLqvjhIcnH5VcH388DPQoCW5-rwCQcY7Nj3y_WrWK0Aug26ROnZnSEQuUNqTGenwlBQ1DwV--SZXg0EM54SgSZpaLvCCN2j1pqQmCtZRiP7kcdEEsqmyZEnZ_6nlwgIc9vdWOCeO6QWjcGKH41gr4JQZw9ab2CbttEsahdo3_ljEUy-NGzIvmbTyhBYvRqlhSYWFfyH2X70IAsLPggFbxr5I2x4AhKbD1l1zLeno2kzkq59mlkYgRmXbUdVoGjAqKAohe1l80CIvvjx-Bx_HKaYHkZld0mJ7Dnh84Z2KQpujKbNyZwDc88ifISyRZ1LnVztdaRHCgjhrTBt-uM-cAhBW2tip5LVMQLfkhW0R-3S501wJAvdSOlBw8vLHhTBkHvTgImaAf6TXrktOEqx1lEw4T6_iGUNSAJe2ks3J58qUzMlhL36fHgPEw58zAQGB8bEQgXvskJeY6Kksn_xWVN7jZYfyAS9eG67hJ_QrPYMHb6j6HamxuxDDU3TbbWb6WftX49nDqNOT7Hrtp8B1al6Bo4VHA2I_XUewhrQ7mSVTN-Lvo4ukCgx1CjyTqC64GEMplTgrSGH1uElGm1JGnScDE3kGH3_bWXsNVLNCRgMWXmndB6aYC21TjRrizLE5x3tvaA88d_lfcTkiCVusRwKOFolvTEHXpQmB9jSwbyNjDKudEsI27bxgF26L2XEAyDQfgiE_m6aJ19T8igIdSp8T5bkbudjkv0ihK6pP4IRP_EmabNdjTwVHOjuCbJg_i_hjDogA5MNyJD51IVsgW9eB_CXuTKYDMCddIMjgqQNijF1c-mP5vAbJavtS0eXwmUWmVgJ3szs6_7M6GdIh0BKiViaVa5EXqig-UvGLzwGNrQd6aQKlT8-xoA8KSiMGSmW3eWOfzSF7kYJc1qqUfgqgRrpM3x-l3vgQ3eVGZeNKFeXbvPMTT9t4iRgQck0W4m0fP0BqF5Yt1Eao3Iyi_x4m_51JWKsokIfQ6BbJRbvO65JXiILgXVDFBrX3VMqZD_edp9KMtCBDSDcpWyz78JaS2puh1TOqbMvanUu1erG2pOQUlJOShvQeN2vGv33jw2F1uvtkb7hVCoSLO8WiVLNg_ZewL5RWKUdEbPl3YTC8OCM75IbKZrG5WMqD2moXquK0_efnzx6Mo_iffDjbfvnJ1hg0Lp_VKaD_WGhRjsIy5-MkJPot-Mqpk2KSZbviTmvneoBAbc0B7UEnLDxzB4EaV17dS-CGuFhKM90AZYnPXoTttPCd0qeLwlr9UXUcWu3MEGOmJW9u-JgDqyR2sqVeVY5dvtDSUBv1fa-4oVYRsRPm_MoAjW8rqgo4UOV7IzApUv2dUMEA5PRII_zKHVORaM3pzZ9BNx-fGggv_1ppTZzAl7L660OX8khjh2oYVjj6An1gdFDuaUzrI7ZiNjrg4XOv9Hoeh3IQ2w94k7cDTfCmYQTqlRXfTdz5_yEw012L4ixQPGkYXYgsSVcoK8qsf7nxZeWWuolyTUmwVdq0EB8wEh5dHcr5UB1Zkbu987Z9J3RtDSb5IJXieutUDe55s20Khud9boVq9rsHMjfkUy0-AHRVK4Br9UPbdO5NfMPHzpOF94XNQBJO-1Y1RwVx3mu_ZdFpX0AhbiB9zvEM_VHT1a_nzeQJiJNJPPf6SlnXNAoBlIeUnKd9iq2xbqTwfnLK6qAMlTD5e57bg3GwbLEnxBxdOpXl-cVjENlPNB4C4is55VPHPHsYNObIibK0UqSRINJWahA31yMoqVADBJiX96SVEXa6DqAw2muZMiNVZODT6aBY9REDOykRH6ztGAddIPjxruznnsNougPrzfN4E-fNvgJdxvUraVwEAMRiI9j5cakWEKq875VXuVs4LmXrH4ZgIP_mNRhGADsFeEAOY7pFyJJrXtfhhD3e6gPJG5h0vZ0CBBXvPwTbSuwD-e2IiYX51JZohbdBVb5-03pNlmAbMViBGAwg7mmcLc9PQaDyiNMn1OdiHsoOeYs1KGnFSHxjHIph0HodQpTKqNz62jaAWY2hr3_UlwyuAhnLOHf1v_xgZ6O4182rVsadzthHos7LCIGzqv1SacxSCusEaX8CoVj88BXvMmkiOaZ2o7OJ30N68oe_VrGw0bUd5poUmYi8vfP5Ej99XNfebSKs918_q7Rqck1naDbSasEZX16W0m5OEw4rPc5zeHrPu6IWOMPZK4vD1RIeiyQHoYdGdMQQ9udYURUNhoLc88TWA4XFLwSS14fd3RY2q9tAf04ka2i4jFN4mrwlj_ZVVgSJsMDpXy4MRbOrIpT5DQ4REXqva-MXMZDqyjWWXZyJUzNbFjZmhkJOJO8XUcTM94oW1f52cJ0NueBAXlZ90FNrB01E3EsRhx4PASYklG8JuapHFRozQPrzs5iN3oNkC34CZ1iIcKE2-21KAhivkpMZnHaT_hpUUDFjNEbgeRR9rUHyOw01TKV7mg1Yh7s-nSTZjYTn8rcYrbbSodK4XGvR6dhJZQ2dMBJPEm-oLudZcZDUK1QkoKQoX_UYsPjOYdZQXpnA8-Nixkeyqc9qkjzn3ho4MMLjux7hpX23NwU_K-Oxg5lkpReos_KMMCCiFIQ2e4oS9SisZtZEV08dRIWw-_HhAhx6W4QdlVTFNstq2aGjBLLYT2Umh3jFkyzvorPItozRMsyq_7pl8aQHw8YZ8xlR-p6Y4MB14v9Gu4HcYupwNH4q2kyZNMRzVkpf6_oep3m6hpF68PH87k0Z4JOCCPGhHUsYfsEhDyhpjb4zM9mfTSRGTU49Kr4RVuAZyBLFqiR3PHEDFAGytNGBwYVHw7wwezX8FlciO4C4BCZWOV_mooN2TTbKK22f5YJf2VPeoSRm0L13JCAFubanqipWMiRnQ6jC0iSJFeBCSCwP-eMZBaQPbPIka-K0mmMYjqIdM8qsR3fuiHdLfaD3KQryxkE-2LL04VPBKPXYjvcLKY2pgEulHNRSwcMjvBarYJWqfry5HNVANadBwRbza_WcxcbymhHAzTw9vBc3mNBJ2e6GQbjJNH8wGAvF_wUdg579E5_9Ybezrg8JHOj3x2k_DmAfN1_29cxth2KhDa-n0lFKJULaGKY-fn3EqsOjeo7MJmuIxS8222F5M8V4hHzbdtGk0QU0W2f2TIIRVyXDL7UkfZ_A4pF37zX2BZNV85thRn6gX2AY3Q6TAA7GK3atuU3w-2MEtugrphUJvvDmrH5GzsX6MmuTFA4EDBncSGTJVfpAhI3YCDFv-_jXiLfVlVI995UF0ng2nt9bZTcnsCjklK5yVB3_F3kOetiVQj_n51B4plFPkdY24Xd5BmsSeWi3UsYl0pranz7cDJ9mKArYnn2FBNbOvkbk81Zv995nygPlEqAOdC9nx9YB546I58Zwki_MolyfusHYMZHs6x7GW80AkPGSDpM6QqhqKySBm5L0MKvhJtga3unYgYTLnCgBmwVSjk-2Kshqh7YqqMvIr8k71R4MwMoh3JX-5bCnc7DQ5JPi00d0sg4N6D3iDcfbQMCfDSadf_-ce4bcPSmy9kdps4klFJpmMICtpAMHLQKPlrHje8iFml-EbZTBTfHVvzJxSiZZSik08Vxs4iCSZ5VYI6qhVgHSBk-yFoPmk8JRxMnlrpPmA47Qm5vXMaAddP4bshlN4IXgukYGL7bxx8RnjknbdZIFWk6UGG-n9UC16-BG"
+          },
+          "extra": {
+            "openai-item-id": "rs_02587d3be775e44e016b2de3557ea887d29d46be6f25ff4f5e"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_420e61fa2eac42e68c1b9191248268f9",
+            "name": "bash",
+            "arguments": "{\"command\":\"python3 - <<'PY'\\nimport os,psycopg\\nfrom psycopg.rows import dict_row\\nwith psycopg.connect(os.environ['TANK_DB_URL'],row_factory=dict_row) as c:\\n for r in c.execute(\\\"SELECT item_id, source_id, observed_at,title,meta->>'evidence_kind' AS kind FROM tank.items WHERE url=%s ORDER BY observed_at\\\",('https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/',)):\\n  print(dict(r))\\nPY\",\"timeout\":120000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de35a6dd487d2aaa1162c93414c25",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33656,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 168,
+          "total_tokens": 33824,
+          "completion_token_details": {
+            "reasoning_tokens": 25
+          }
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de354394c87d2a1aa177d67a0a3fe",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169428,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33656,
+    "tokens_out": 168,
+    "created_at": "2026-12-25T03:30:34.591241+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_420e61fa2eac42e68c1b9191248268f9",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "{'item_id': 'ITM-HIST-QNT-001', 'source_id': 'S27', 'observed_at': datetime.datetime(2026, 12, 19, 3, 35, 5, 911932, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), 'title': 'Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement', 'kind': None}\n{'item_id': 'web-ddd4204d3e2462588df11fdc8ffaf50a', 'source_id': 'WEB', 'observed_at': datetime.datetime(2026, 12, 25, 3, 30, 22, 225662, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), 'title': 'Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026)', 'kind': 'SEARCH_RESULT'}\n{'item_id': 'web-a740adcf6fb17275629e5aec6d116b1f', 'source_id': 'WEB', 'observed_at': datetime.datetime(2026, 12, 25, 3, 30, 27, 818543, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), 'title': 'Fetched page', 'kind': 'FETCHED_PAGE'}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:34.880856+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 12,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a981fe78733441de927732e1c8937c78",
+            "name": "get_item",
+            "arguments": "{\"item_id\":\"ITM-HIST-QNT-001\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de35e03c087d296a60a0eac705743",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34129,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 26,
+          "total_tokens": 34155,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de35b2f6c87d28af7db4470eff1ae",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169435,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34129,
+    "tokens_out": 26,
+    "created_at": "2026-12-25T03:30:38.329842+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a981fe78733441de927732e1c8937c78",
+    "tool": "get_item",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"author_organization\":null,\"author_role\":null,\"document\":{\"observed_at\":\"2026-12-19T03:35:05.911932Z\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-19T03:35:05.911932Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-19T03:30:05.911932Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"text\":\"LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.\",\"title\":\"Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement\",\"url\":\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:38.333115+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 14,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e3cae13a47fa431995c18877e1f564f2",
+            "name": "record_event",
+            "arguments": "{\"certainty\":\"HIGH\",\"certainty_reason\":\"Quant's official December 19 release and the stored primary announcement confirm the signed agreement; CoinDesk repeats it without a new stage.\",\"checked_sources\":[\"Tank open events: Quant, 90 days; no open matching event.\",\"Tank source history, 90 days: official December 19 announcement read in full.\",\"Public web search found the December 19 announcement; official dated page fetched and read.\",\"https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/\"],\"claims\":[{\"directionality\":\"BOTH\",\"evidence_class\":\"PRIMARY_FACT\",\"evidence\":[{\"item_id\":\"ITM-HIST-QNT-001\",\"quote\":\"LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.\"}],\"object\":\"Overledger sovereign bond settlement pilots in H1 2027\",\"predicate\":\"announced a signed agreement for\",\"quote\":\"LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.\",\"state_claim\":\"SIGNED\",\"subject\":\"Quant and EuroClearNet\",\"type\":\"STATE\",\"verified\":true,\"verification_missing\":null}],\"entities\":[{\"entity_id\":\"quant\",\"role\":\"ACTOR\"},{\"name\":\"EuroClearNet\",\"role\":\"COUNTERPARTY\"}],\"event_time\":{\"precision\":\"BUCKET_1D\",\"quote\":\"December 19, 2026\",\"value\":\"2026-12-19T00:00:00Z\"},\"freshness\":\"STALE\",\"is_event\":false,\"no_event_reason\":\"CoinDesk repeats the signed Overledger–EuroClearNet bond settlement agreement already announced on December 19, with no new deployment, launch or other factual development.\",\"next_milestone\":null,\"public_at\":{\"basis\":\"Stored official release establishes December 19 publication; fetched official page confirms it, but contains conflicting intraday times, so day precision is retained.\",\"precision\":\"DAY\",\"quote\":\"December 19, 2026\",\"value\":\"2026-12-19T00:00:00Z\"},\"statement\":\"CoinDesk repeats Quant's December 19 signed EuroClearNet agreement for H1 2027 sovereign bond settlement pilots.\",\"timing_confidence\":\"MEDIUM\",\"token_ids\":[\"quant:QNT\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_02587d3be775e44e016b2de360016487d2b184307e3f593323",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34422,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 524,
+          "total_tokens": 34946,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de35eab8887d28d305f71e313a595",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169438,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34422,
+    "tokens_out": 524,
+    "created_at": "2026-12-25T03:30:50.378257+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 15,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e3cae13a47fa431995c18877e1f564f2",
+    "tool": "record_event",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"is_event\":false}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T03:30:50.385014+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MANKZMB45G671VHQ60AGHZ28",
+    "seq": 16,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**Old news — no alert.** CoinDesk’s report repeats Quant’s December 19 announcement of a signed EuroClearNet agreement for Overledger sovereign-bond settlement pilots in H1 2027.\n\nThe supplied report adds no confirmed deployment, live settlement or other new milestone. Recorded as a duplicate, with **STALE** freshness.",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_02587d3be775e44e016b2de36bcf9487d2a72bdfea9326c0d2",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34963,
+          "prompt_token_details": {
+            "cached_tokens": 27904,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 72,
+          "total_tokens": 35035,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_02587d3be775e44e016b2de36ac0b087d28087ffe509e0b776",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798169451,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34963,
+    "tokens_out": 72,
+    "created_at": "2026-12-25T03:30:53.288364+00:00"
+  }
+]

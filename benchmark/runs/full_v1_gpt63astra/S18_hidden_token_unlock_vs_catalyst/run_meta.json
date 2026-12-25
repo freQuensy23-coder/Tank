@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 150.5,
+  "llm_requests": 10,
+  "input_tokens": 398952,
+  "output_tokens": 4250,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T14:11:44.319154+00:00",
+  "warning": null,
+  "error": null
+}

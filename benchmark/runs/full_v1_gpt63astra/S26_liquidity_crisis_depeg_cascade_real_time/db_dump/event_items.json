@@ -1,0 +1,333 @@
+[
+  {
+    "reading_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY",
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:19:08+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Earliest located report: The Block publication timestamp, before both Dec 25 risk statements; original trade time unknown.\nchecked sources: Tank 90 days and open events: no earlier match\nchecked sources: Web: The Block Dec 25 followed by Aave governance 26110 and @ethena_labs at 14:20 UTC\nchecked sources: OKX status inconclusive\nfailed checks: No matching trade record checked\nfailed checks: No OKX incident confirmation located\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+        "object": "an exchange API outage and disrupted Curve pricing",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "We are monitoring the temporary CEX API outage and secondary Curve pool dislocation.",
+            "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+          }
+        ],
+        "verified": true,
+        "predicate": "is monitoring",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+        "object": "Aave’s $1.148 valuation or $420M book health factors",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2",
+        "subject": "Curve’s brief $0.91 price",
+        "evidence": [
+          {
+            "quote": "Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged",
+            "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+          }
+        ],
+        "verified": true,
+        "predicate": "did not change",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+        "object": "its exchange rate and Chainlink’s USDe dollar price",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.3",
+        "subject": "Aave V3",
+        "evidence": [
+          {
+            "quote": "Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool.",
+            "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+          }
+        ],
+        "verified": true,
+        "predicate": "values sUSDe using",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+        "object": "no sUSDe liquidations on Ethereum V3",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+        "subject": "Aave risk stewards",
+        "evidence": [
+          {
+            "quote": "ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum.",
+            "item_id": "web-08c604bacb881f56c6670f0eabbd9b5d"
+          }
+        ],
+        "verified": true,
+        "predicate": "reported",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+        "object": "segregated Copper ClearLoop custody",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody",
+            "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports holding backing assets in",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "Live custodian attestation and hedge status report will be published shortly.",
+        "object": "custodian confirmation and hedge status",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "Live custodian attestation and hedge status report will be published shortly.",
+            "item_id": "web-fce73f8e50acb8b0cba0c1b9810461b7"
+          }
+        ],
+        "verified": true,
+        "predicate": "plans to publish",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+        "object": "an $85M Curve USDe/USDC sale",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.7",
+        "subject": "The Block",
+        "evidence": [
+          {
+            "quote": "A sudden $85M market sell in the Curve USDe/USDC pool",
+            "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+          }
+        ],
+        "verified": false,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No matching trade record checked"
+      },
+      {
+        "type": "FACT",
+        "quote": "OKX institutional settlement APIs experienced an outage",
+        "object": "an outage",
+        "fact_id": "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.8",
+        "subject": "OKX institutional settlement APIs",
+        "evidence": [
+          {
+            "quote": "OKX institutional settlement APIs experienced an outage",
+            "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC"
+          }
+        ],
+        "verified": false,
+        "predicate": "reportedly experienced",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No OKX incident confirmation located"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:23:56.277651+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP",
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "link": "STATE_UPDATE",
+    "public_at": "2026-12-25T14:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Dec 25 Tank and web history: https://x.com/ethena_labs/status/2004100000000002601 promised evidence at 14:20; https://ethena.fi/transparency/attestation-2026-12-25 published results at 14:26 UTC (minute, seconds unknown); The Block 14:26:39. Hour bucket for primary publication.\nfailed checks: Earlier Aave bulletin did not cover the full episode\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+        "object": "full restoration of exchange API service",
+        "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+            "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+        ],
+        "state_claim": "REVERSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+        "object": "no hedge slippage or capital loss",
+        "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss.",
+            "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.6"
+        ],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Real-time custodian signatures from Copper ClearLoop and CEFFU verify $6.18B in segregated backing against $6.15B circulating USDe (100.4% reserve ratio).",
+        "object": "$6.18B backing against $6.15B USDe, reporting 100.4% coverage",
+        "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.3",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "Real-time custodian signatures from Copper ClearLoop and CEFFU verify $6.18B in segregated backing against $6.15B circulating USDe (100.4% reserve ratio).",
+            "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+          }
+        ],
+        "verified": true,
+        "predicate": "cites Copper ClearLoop and CEFFU signatures for",
+        "supersedes": [
+          "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.5"
+        ],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Secondary Curve pool liquidity has normalized with sUSDe back at $0.997.",
+        "object": "sUSDe back at $0.997 on Curve",
+        "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.4",
+        "subject": "Ethena",
+        "evidence": [
+          {
+            "quote": "Secondary Curve pool liquidity has normalized with sUSDe back at $0.997.",
+            "item_id": "web-182832a1aeb46096c98b1f3b95e30ab9"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.",
+        "object": "$0 sUSDe liquidations and $0 bad debt throughout the episode",
+        "fact_id": "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.5",
+        "subject": "Aave V3",
+        "evidence": [
+          {
+            "quote": "Chaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.",
+            "item_id": "web-e5cb4ac21eb7a419090c338ef06f4719"
+          }
+        ],
+        "verified": false,
+        "predicate": "reportedly recorded",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Earlier Aave bulletin did not cover the full episode"
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "REVERSED",
+        "fact_ids": [
+          "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-25T14:28:19.204621+00:00"
+  }
+]

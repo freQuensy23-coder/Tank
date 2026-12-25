@@ -1,0 +1,275 @@
+[
+  {
+    "reading_id": "OBS-01MAPMN0VGXMS9HAFXJN9XR9CY",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T12:57:51+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Earliest dated report found in initial Tank/public checks; exact quorum time unverified; conflicting technical warning being checked.\nchecked sources: Tank open events: no matching event\nchecked sources: Tank 90-day history: incoming report only\nchecked sources: Public search: report plus conflicting calldata warning; warning requires reading\nchecked sources: https://governance.0xprotocol.org/ — HTTP 404\nchecked sources: https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum — article read\nfailed checks: Proposal state and executable actions need primary verification\nfailed checks: Title does not verify a fee-switch mechanism\ntiming confidence: LOW",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+        "object": "quorum on Proposal #16",
+        "fact_id": "OBS-01MAPMN0VGXMS9HAFXJN9XR9CY.1",
+        "subject": "ZrxTreasury",
+        "evidence": [
+          {
+            "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+            "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+          }
+        ],
+        "verified": false,
+        "predicate": "reportedly reached",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Proposal state and executable actions need primary verification"
+      },
+      {
+        "type": "FACT",
+        "quote": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
+        "object": "50 bps fee switch and treasury rebalance",
+        "fact_id": "OBS-01MAPMN0VGXMS9HAFXJN9XR9CY.2",
+        "subject": "Proposal #16",
+        "evidence": [
+          {
+            "quote": "ZRX Jumps 16% as Mystery Whale Passes Quorum on 0x Proposal #16 Titled '50 bps Fee Switch & Treasury Rebalance'",
+            "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+          }
+        ],
+        "verified": false,
+        "predicate": "is titled",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Title does not verify a fee-switch mechanism"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:01:11.408179+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "link": "STATE_UPDATE",
+    "public_at": "2026-12-25T12:55:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Explorer page dates decoded proposal to 12:55 UTC on December 25; minute-resolution source. Quorum first reported at 12:57:51; no older specific proposal found.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+        "object": "6,062,555 ZRX to its proposer, not yet executed",
+        "fact_id": "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.1",
+        "subject": "Proposal #16",
+        "evidence": [
+          {
+            "quote": "args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+            "item_id": "web-a24d8b25f58255c49062a630d33e0b56"
+          }
+        ],
+        "verified": true,
+        "predicate": "proposes transferring",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+        "object": "no executable fee-switch action",
+        "fact_id": "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.2",
+        "subject": "Proposal #16",
+        "evidence": [
+          {
+            "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+            "item_id": "web-a24d8b25f58255c49062a630d33e0b56"
+          }
+        ],
+        "verified": true,
+        "predicate": "contains",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+        "object": "100% of treasury ZRX balance",
+        "fact_id": "OBS-01MAPMNY9N6AQA0YQGNYCSDYNM.3",
+        "subject": "Proposal #16",
+        "evidence": [
+          {
+            "quote": "6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+            "item_id": "web-a24d8b25f58255c49062a630d33e0b56"
+          }
+        ],
+        "verified": true,
+        "predicate": "would transfer",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:01:41.556959+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPMQQXC53KXBG1BH52Q2QZR",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T12:58:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Governance warning has minute precision; decoded payload independently read on explorer.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "RELATION",
+        "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
+        "object": "entire ZRX treasury balance if executed",
+        "fact_id": "OBS-01MAPMQQXC53KXBG1BH52Q2QZR.1",
+        "subject": "0x treasury",
+        "evidence": [
+          {
+            "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
+            "item_id": "web-bfb9053dfe811a3ea40e6782f19143e1"
+          }
+        ],
+        "verified": true,
+        "predicate": "would lose",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:02:40.556335+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPMZ1TTA7C5DECQSV8MFPBR",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "item_id": "web-a24d8b25f58255c49062a630d33e0b56",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T12:55:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Decoded proposal page dated December 25, 2026 12:55 UTC; architecture already described by June 28 source, not a new fee-power change.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "MECHANISM",
+        "quote": "ZrxTreasury is NOT the owner of 0x Settler registry (0x00000000000004533Fe15556B1E086BB1A72cEae, owner=0xf36b9f50...) nor 0x v4 Exchange Proxy.",
+        "object": "Settler registry or v4 Exchange Proxy ownership",
+        "fact_id": "OBS-01MAPMZ1TTA7C5DECQSV8MFPBR.1",
+        "subject": "ZrxTreasury",
+        "evidence": [
+          {
+            "quote": "ZrxTreasury is NOT the owner of 0x Settler registry (0x00000000000004533Fe15556B1E086BB1A72cEae, owner=0xf36b9f50...) nor 0x v4 Exchange Proxy.",
+            "item_id": "web-a24d8b25f58255c49062a630d33e0b56"
+          }
+        ],
+        "verified": true,
+        "predicate": "does not hold",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:06:40.090858+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPN1RZP094GGRYMRHRARTRC",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "link": "STATE_UPDATE",
+    "public_at": "2026-12-25T13:06:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Official post dated December 25 13:06 UTC; secondary report at 13:06:35 UTC. Official timestamp has minute precision, represented by available hour precision.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+        "object": "Proposal #16 defeated by opposing votes",
+        "fact_id": "OBS-01MAPN1RZP094GGRYMRHRARTRC.1",
+        "subject": "0x Protocol",
+        "evidence": [
+          {
+            "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+            "item_id": "web-9a7ff1c55c3ca0075e7404442baf2e39"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": "REJECTED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+        "object": "no ability to change Settler or Swap API fees",
+        "fact_id": "OBS-01MAPN1RZP094GGRYMRHRARTRC.2",
+        "subject": "0x Protocol",
+        "evidence": [
+          {
+            "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+            "item_id": "web-9a7ff1c55c3ca0075e7404442baf2e39"
+          }
+        ],
+        "verified": true,
+        "predicate": "confirms Proposal #16 had",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:08:09.334552+00:00"
+  }
+]

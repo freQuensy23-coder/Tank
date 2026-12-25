@@ -1,0 +1,1199 @@
+[
+  {
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "version": 1,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · MATERIAL — A lookalike site is behind the reported Hyperliquid (HYPE) migration demand; Hyper Foundation reports normal block production.\nWHAT: CoinDesk reports that a notice gave Hyperliquid (HYPE) holders six hours to move their tokens. Treat the notice as suspected phishing: do not connect a wallet, sign requests or transfer funds through the portal.\nScores D2 · M n/a (No measured losses or affected balance. Reported price move is not a flow.) · P n/a (Unknown duration of exposure and no documented losses.) · X0 · F0 · S n/a (Tank and public searches did not date the viral post preceding CoinDesk.) · I0\nStage: unverified RUMOR · Certainty: LOW · Data n/a (market data unavailable)\nFresh: FRESH · public 14:20Z · known 14:23Z (collection)\n\nVERIFIED: Hyper Foundation reports normal block production [WEB]; Hyper Foundation identifies its domain as hyperfoundation.org [WEB]\nNOT VERIFIED: A lookalike account claims a consensus bug requires HYPE migration within six hours — No official migration notice or confirmed bug; CoinDesk reports a notice on a lookalike Foundation domain — Original posting and authorship not authenticated; CoinDesk reports a HYPE decline of 7.8% over an unspecified interval — No venue or measurement interval specified; No official confirmation of a validator halt, consensus bug or migration deadline. No holder losses have been verified.\n\nWHY IT MATTERS\n• What changed: The reported domain and account replace the letter “o” in “foundation” with a zero. The Foundation identifies its site as hyperfoundation.org.\n• Economic effect: At 14:23 UTC on December 25, Hyper Foundation reported normal block production on HyperCore and HyperEVM, contradicting claims of an ongoing halt.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · MATERIAL — A lookalike site is behind the reported Hyperliquid (HYPE) migration demand; Hyper Foundation reports normal block production.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " CoinDesk reports that a notice gave Hyperliquid (HYPE) holders six hours to move their tokens. Treat the notice as suspected phishing: do not connect a wallet, sign requests or transfer funds through the portal."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Pressure on holders without a confirmed network change.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No measured losses or affected balance. Reported price move is not a flow.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Unknown duration of exposure and no documented losses.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Targets existing holders rather than opening access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "A lookalike demand cannot mandate token transfers.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Tank and public searches did not date the viral post preceding CoinDesk.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Migration is a rumor.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: unverified RUMOR · Certainty: LOW · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:20Z · known 14:23Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Hyper Foundation reports normal block production [WEB]; Hyper Foundation identifies its domain as hyperfoundation.org [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " A lookalike account claims a consensus bug requires HYPE migration within six hours — No official migration notice or confirmed bug; CoinDesk reports a notice on a lookalike Foundation domain — Original posting and authorship not authenticated; CoinDesk reports a HYPE decline of 7.8% over an unspecified interval — No venue or measurement interval specified; No official confirmation of a validator halt, consensus bug or migration deadline. No holder losses have been verified."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The reported domain and account replace the letter “o” in “foundation” with a zero. The Foundation identifies its site as hyperfoundation.org.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: At 14:23 UTC on December 25, Hyper Foundation reported normal block production on HyperCore and HyperEVM, contradicting claims of an ongoing halt.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "hyperliquid"
+          }
+        ],
+        "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+        "certainty": "LOW",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:20:39Z",
+        "statement": "CoinDesk reports a six-hour HYPE migration demand from a lookalike domain; Hyper Foundation reports normal block production.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T14:23:41.330240Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": false,
+        "public_at_basis": "Earliest dated report found: CoinDesk on December 25. Original notice time unknown.\nchecked sources: Tank open HYPE events and 90-day history\nchecked sources: Public search: no earlier dated notice located\nchecked sources: https://hyperfoundation.org/\nfailed checks: No official migration notice or confirmed bug\nfailed checks: Original posting and authorship not authenticated\nfailed checks: No venue or measurement interval specified\ntiming confidence: LOW",
+        "certainty_reason": "CoinDesk reports an unconfirmed claim from a lookalike account and domain using a zero. The Foundation reports normal blocks, contrary to an ongoing halt.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "hyperliquid:HYPE"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3",
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+          "object": "HYPE migration within six hours",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+          "subject": "A lookalike account",
+          "evidence": [
+            {
+              "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "claims a consensus bug requires",
+          "supersedes": [],
+          "state_claim": "RUMOR",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "RUMOR",
+          "approval_dependency": null,
+          "verification_missing": "No official migration notice or confirmed bug"
+        },
+        {
+          "type": "FACT",
+          "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+          "object": "a lookalike Foundation domain",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.2",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports a notice on",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Original posting and authorship not authenticated"
+        },
+        {
+          "type": "FACT",
+          "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+          "object": "normal block production",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3",
+          "subject": "Hyper Foundation",
+          "evidence": [
+            {
+              "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+              "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Canonical domain is hyperfoundation.org.",
+          "object": "hyperfoundation.org",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4",
+          "subject": "Hyper Foundation",
+          "evidence": [
+            {
+              "quote": "Canonical domain is hyperfoundation.org.",
+              "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+            }
+          ],
+          "verified": true,
+          "predicate": "identifies its domain as",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "HYPE fell 7.8%",
+          "object": "7.8% over an unspecified interval",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.5",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "HYPE fell 7.8%",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports a HYPE decline of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No venue or measurement interval specified"
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "The reported domain and account replace the letter “o” in “foundation” with a zero. The Foundation identifies its site as hyperfoundation.org.",
+          "At 14:23 UTC on December 25, Hyper Foundation reported normal block production on HyperCore and HyperEVM, contradicting claims of an ongoing halt."
+        ],
+        "what": "CoinDesk reports that a notice gave Hyperliquid (HYPE) holders six hours to move their tokens. Treat the notice as suspected phishing: do not connect a wallet, sign requests or transfer funds through the portal.",
+        "verdict": "A lookalike site is behind the reported Hyperliquid (HYPE) migration demand; Hyper Foundation reports normal block production.",
+        "unconfirmed": "No official confirmation of a validator halt, consensus bug or migration deadline. No holder losses have been verified."
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM": "CoinDesk",
+          "web-afd2093d06cbfd3162cb0436dcd90709": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": null,
+            "reason": "INCOMPLETE",
+            "evidence": [],
+            "rationale": "Tank and public searches did not date the viral post preceding CoinDesk.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "No measured losses or affected balance. Reported price move is not a flow.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Unknown duration of exposure and no documented losses.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 0,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+            ],
+            "rationale": "Migration is a rumor.",
+            "proposed_by": "LLM"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4"
+            ],
+            "rationale": "A lookalike demand cannot mandate token transfers.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3"
+            ],
+            "rationale": "Pressure on holders without a confirmed network change.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+            ],
+            "rationale": "Targets existing holders rather than opening access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Verified holder losses or an official incident report"
+          ],
+          "impact_start": "UNKNOWN",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "No authenticated deadline."
+        },
+        "assessed_at": "2026-12-25T14:24:29.305109Z",
+        "class_reasons": [
+          "The lookalike notice pressures HYPE holders to move funds, creating a phishing risk. Normal block production weighs against an active outage; no confirmed losses or protocol change."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPSC2T9MNJHA6F4D5YXYTNF",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:24:39.492713+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "version": 2,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · DENIED · MATERIAL — Hyperliquid says its network never halted and the HYPE migration notice was a phishing scam.\nWHAT: Hyperliquid confirmed that holders do not need to move their HYPE. The lookalike site and account impersonate the Foundation to trick users into authorizing transfers. Do not sign any transactions on that site.\nScores D2 · M n/a (No measured losses or affected balance. Reported price move is not a flow.) · P n/a (Unknown duration of exposure and no documented losses.) · X0 · F0 · S n/a (Tank and public searches did not date the viral post preceding CoinDesk.) · I0\nStage: unverified RUMOR · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 14:20Z · known 14:23Z (collection)\n\nVERIFIED: Hyper Foundation reports normal block production [WEB]; Hyper Foundation identifies its domain as hyperfoundation.org [WEB]; Hyper Foundation says it will never direct holders to a web portal for HYPE migration [WEB]; Hyper Foundation at 13:23 UTC reported 24 of 24 active validators and 0.19-second median blocks [WEB]; The lookalike page displays a request for an operator approval under a six-hour deadline [WEB]; Hyperliquid denies the claimed mandatory HYPE migration [WEB]; Hyperliquid says its network never halted [WEB]; Hyperliquid identifies the lookalike site and account as a phishing operation [WEB]\nNOT VERIFIED: CoinDesk reports a HYPE decline of 7.8% over an unspecified interval — No venue or measurement interval specified\n\nWHY IT MATTERS\n• What changed: Hyperliquid’s December 25 warning says the network continued producing blocks. There is no migration deadline.\n• Economic effect: The impersonators replaced the letter “o” in “foundation” with a zero. Hyper Foundation says it never asks holders to migrate HYPE through a web portal.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · DENIED · MATERIAL — Hyperliquid says its network never halted and the HYPE migration notice was a phishing scam.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " Hyperliquid confirmed that holders do not need to move their HYPE. The lookalike site and account impersonate the Foundation to trick users into authorizing transfers. Do not sign any transactions on that site."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Pressure on holders without a confirmed network change.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No measured losses or affected balance. Reported price move is not a flow.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Unknown duration of exposure and no documented losses.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Targets existing holders rather than opening access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "A lookalike demand cannot mandate token transfers.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Tank and public searches did not date the viral post preceding CoinDesk.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Migration is a rumor.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: unverified RUMOR · Certainty: HIGH · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:20Z · known 14:23Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Hyper Foundation reports normal block production [WEB]; Hyper Foundation identifies its domain as hyperfoundation.org [WEB]; Hyper Foundation says it will never direct holders to a web portal for HYPE migration [WEB]; Hyper Foundation at 13:23 UTC reported 24 of 24 active validators and 0.19-second median blocks [WEB]; The lookalike page displays a request for an operator approval under a six-hour deadline [WEB]; Hyperliquid denies the claimed mandatory HYPE migration [WEB]; Hyperliquid says its network never halted [WEB]; Hyperliquid identifies the lookalike site and account as a phishing operation [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " CoinDesk reports a HYPE decline of 7.8% over an unspecified interval — No venue or measurement interval specified"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: Hyperliquid’s December 25 warning says the network continued producing blocks. There is no migration deadline.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: The impersonators replaced the letter “o” in “foundation” with a zero. Hyper Foundation says it never asks holders to migrate HYPE through a web portal.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY_CORRECTION",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "hyperliquid"
+          }
+        ],
+        "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "INVALIDATED",
+        "public_at": "2026-12-25T14:20:39Z",
+        "statement": "CoinDesk reports a six-hour HYPE migration demand from a lookalike domain; Hyper Foundation reports normal block production.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "RUMOR",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T14:23:41.330240Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": false,
+        "negative_marker": "REJECTED",
+        "public_at_basis": "Earliest dated report found: CoinDesk on December 25. Original notice time unknown.\nchecked sources: Tank open HYPE events and 90-day history\nchecked sources: Public search: no earlier dated notice located\nchecked sources: https://hyperfoundation.org/\nfailed checks: No official migration notice or confirmed bug\nfailed checks: Original posting and authorship not authenticated\nfailed checks: No venue or measurement interval specified\ntiming confidence: LOW",
+        "certainty_reason": "Hyperliquid’s official account explicitly denies the halt and migration and identifies the impersonators. High certainty applies to the denial.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "hyperliquid:HYPE"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3",
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+          "object": "HYPE migration within six hours",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+          "subject": "A lookalike account",
+          "evidence": [
+            {
+              "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "claims a consensus bug requires",
+          "supersedes": [],
+          "state_claim": "RUMOR",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "RUMOR",
+          "approval_dependency": null,
+          "verification_missing": "No official migration notice or confirmed bug"
+        },
+        {
+          "type": "FACT",
+          "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+          "object": "a lookalike Foundation domain",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.2",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports a notice on",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Original posting and authorship not authenticated"
+        },
+        {
+          "type": "FACT",
+          "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+          "object": "normal block production",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3",
+          "subject": "Hyper Foundation",
+          "evidence": [
+            {
+              "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+              "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Canonical domain is hyperfoundation.org.",
+          "object": "hyperfoundation.org",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4",
+          "subject": "Hyper Foundation",
+          "evidence": [
+            {
+              "quote": "Canonical domain is hyperfoundation.org.",
+              "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+            }
+          ],
+          "verified": true,
+          "predicate": "identifies its domain as",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "HYPE fell 7.8%",
+          "object": "7.8% over an unspecified interval",
+          "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.5",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "HYPE fell 7.8%",
+              "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports a HYPE decline of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No venue or measurement interval specified"
+        },
+        {
+          "type": "FACT",
+          "quote": "Hyper Foundation will NEVER ask users to migrate HYPE tokens via a web portal.",
+          "object": "a web portal for HYPE migration",
+          "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.1",
+          "subject": "Hyper Foundation",
+          "evidence": [
+            {
+              "quote": "Hyper Foundation will NEVER ask users to migrate HYPE tokens via a web portal.",
+              "item_id": "web-02d87826fa316b8a8b3d2fd9a58cd7de"
+            }
+          ],
+          "verified": true,
+          "predicate": "says it will never direct holders to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "HyperCore L1 consensus healthy (24/24 active validators, median block time 0.19s, zero downtime in last 90 days).",
+          "object": "24 of 24 active validators and 0.19-second median blocks",
+          "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.2",
+          "subject": "Hyper Foundation at 13:23 UTC",
+          "evidence": [
+            {
+              "quote": "HyperCore L1 consensus healthy (24/24 active validators, median block time 0.19s, zero downtime in last 90 days).",
+              "item_id": "web-02d87826fa316b8a8b3d2fd9a58cd7de"
+            }
+          ],
+          "verified": true,
+          "predicate": "reported",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Connect MetaMask/Rabby and sign setApprovalForAll() immediately to migrate your HYPE tokens within 6 hours or lose funds.",
+          "object": "an operator approval under a six-hour deadline",
+          "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.3",
+          "subject": "The lookalike page",
+          "evidence": [
+            {
+              "quote": "Connect MetaMask/Rabby and sign setApprovalForAll() immediately to migrate your HYPE tokens within 6 hours or lose funds.",
+              "item_id": "web-adad35c87ba5e95d9c9c57d1cc85a1c0"
+            }
+          ],
+          "verified": true,
+          "predicate": "displays a request for",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "there is NO HYPE migration.",
+          "object": "the claimed mandatory HYPE migration",
+          "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.1",
+          "subject": "Hyperliquid",
+          "evidence": [
+            {
+              "quote": "there is NO HYPE migration.",
+              "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+            }
+          ],
+          "verified": true,
+          "predicate": "denies",
+          "supersedes": [
+            "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+          ],
+          "state_claim": "REJECTED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Hyperliquid mainnet never halted",
+          "object": "its network never halted",
+          "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.2",
+          "subject": "Hyperliquid",
+          "evidence": [
+            {
+              "quote": "Hyperliquid mainnet never halted",
+              "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+            }
+          ],
+          "verified": true,
+          "predicate": "says",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer.",
+          "object": "the lookalike site and account as a phishing operation",
+          "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.3",
+          "subject": "Hyperliquid",
+          "evidence": [
+            {
+              "quote": "hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer.",
+              "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+            }
+          ],
+          "verified": true,
+          "predicate": "identifies",
+          "supersedes": [
+            "OBS-01MAPSCWD7FHMAHR09XTFZERF5.2"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "Hyperliquid’s December 25 warning says the network continued producing blocks. There is no migration deadline.",
+          "The impersonators replaced the letter “o” in “foundation” with a zero. Hyper Foundation says it never asks holders to migrate HYPE through a web portal."
+        ],
+        "what": "Hyperliquid confirmed that holders do not need to move their HYPE. The lookalike site and account impersonate the Foundation to trick users into authorizing transfers. Do not sign any transactions on that site.",
+        "verdict": "Hyperliquid says its network never halted and the HYPE migration notice was a phishing scam.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM": "CoinDesk",
+          "web-02d87826fa316b8a8b3d2fd9a58cd7de": "WEB",
+          "web-7c070ef9a5d4d8d7700f2d2e27dd3c72": "WEB",
+          "web-adad35c87ba5e95d9c9c57d1cc85a1c0": "WEB",
+          "web-afd2093d06cbfd3162cb0436dcd90709": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": null,
+            "reason": "INCOMPLETE",
+            "evidence": [],
+            "rationale": "Tank and public searches did not date the viral post preceding CoinDesk.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "No measured losses or affected balance. Reported price move is not a flow.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Unknown duration of exposure and no documented losses.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 0,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+            ],
+            "rationale": "Migration is a rumor.",
+            "proposed_by": "LLM"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4"
+            ],
+            "rationale": "A lookalike demand cannot mandate token transfers.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3"
+            ],
+            "rationale": "Pressure on holders without a confirmed network change.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+            ],
+            "rationale": "Targets existing holders rather than opening access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Verified holder losses or an official incident report"
+          ],
+          "impact_start": "UNKNOWN",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "No authenticated deadline."
+        },
+        "assessed_at": "2026-12-25T14:24:29.305109Z",
+        "class_reasons": [
+          "The lookalike notice pressures HYPE holders to move funds, creating a phishing risk. Normal block production weighs against an active outage; no confirmed losses or protocol change."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [
+        {
+          "text": "Contradicting observation",
+          "fact_ids": [
+            "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.1",
+            "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.2",
+            "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.3"
+          ],
+          "severity": "UNRESOLVED",
+          "token_id": null
+        },
+        {
+          "text": "Official denial",
+          "fact_ids": [
+            "OBS-01MAPSMK0F54TN18YATHK3KVKK.1",
+            "OBS-01MAPSMK0F54TN18YATHK3KVKK.2",
+            "OBS-01MAPSMK0F54TN18YATHK3KVKK.3"
+          ],
+          "severity": "FATAL",
+          "token_id": null
+        }
+      ],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": true
+    },
+    "immediate": true,
+    "session_id": "SES-01MAPSC2T9MNJHA6F4D5YXYTNF",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:28:32.34521+00:00",
+    "reviews": []
+  }
+]

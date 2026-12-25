@@ -1,0 +1,149 @@
+[
+  {
+    "reading_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD",
+    "event_id": "EVT-01MAPQMMFESK1B09BE8EF9Z1V3",
+    "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:49:28+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Exact official post timestamp within the same minute as World's dated launch article; no earlier publication established.\nchecked sources: 90-day World/WLD open events and Tank World Pay history: no prior launch\nchecked sources: Public search for World Pay, Stripe, Visa and 42 million terminals: no earlier dated launch found\nchecked sources: https://world.org/blog/world-pay-global-launch dated Dec 25 2026 13:49 UTC\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+        "object": "42 million merchant terminals via Stripe and Visa, according to World",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.1",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+            "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+          }
+        ],
+        "verified": true,
+        "predicate": "is live at",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Pay seamlessly from World App in 110+ countries.",
+        "object": "110+ countries",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.2",
+        "subject": "World App",
+        "evidence": [
+          {
+            "quote": "Pay seamlessly from World App in 110+ countries.",
+            "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+          }
+        ],
+        "verified": true,
+        "predicate": "supports payments in",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+        "object": "USDC on World Chain; the Foundation subsidizes gas in ETH",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.3",
+        "subject": "World Pay users",
+        "evidence": [
+          {
+            "quote": "Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+            "item_id": "web-e91fb27b036076813010d1f741223fdf"
+          }
+        ],
+        "verified": true,
+        "predicate": "spend",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Does World Pay charge a fee in WLD or burn WLD? No.",
+        "object": "no WLD fee",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.4",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "Does World Pay charge a fee in WLD or burn WLD? No.",
+            "item_id": "web-e91fb27b036076813010d1f741223fdf"
+          }
+        ],
+        "verified": true,
+        "predicate": "charges",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity",
+        "object": "the card issuer and Tools for Humanity",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.5",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity",
+            "item_id": "web-e91fb27b036076813010d1f741223fdf"
+          }
+        ],
+        "verified": true,
+        "predicate": "directs interchange revenue to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+        "object": "protocol fee sharing, WLD burns, buybacks and mandatory holding or staking",
+        "fact_id": "OBS-01MAPQMMFEKWN461KDQFHB0AWD.6",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+            "item_id": "web-e91fb27b036076813010d1f741223fdf"
+          }
+        ],
+        "verified": true,
+        "predicate": "excludes",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:53:24.462222+00:00"
+  }
+]

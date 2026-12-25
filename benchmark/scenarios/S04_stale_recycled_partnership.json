@@ -1,0 +1,104 @@
+{
+  "scenario_id": "S04_stale_recycled_partnership",
+  "name": "Quant (QNT) Recycled 6-Day-Old Clearing Partnership Pitched as Breaking",
+  "category": "STALE_NEWS_TRAP",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "CoinDesk publishes a breathless 'BREAKING' article today about Quant Overledger integrating with EuroClearNet. Both Tank's own history (search_tank_items) and the official Quant pressroom page show the exact same partnership was officially announced 6 days ago (144h > 48h = STALE) with zero new stage progress!",
+  "active_tokens": [
+    "quant:QNT"
+  ],
+  "routing_keywords": [
+    "quant",
+    "qnt",
+    "euroclearnet",
+    "overledger"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "quant:QNT",
+      "regime": "flat_quiet",
+      "base_price": 78.5,
+      "event_return_pct": 0.9
+    }
+  ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-QNT-001",
+      "source_id": "S27",
+      "external_id": "qnt-euroclearnet-20261219",
+      "url": "https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/",
+      "title": "Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement",
+      "body": "LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8635
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S33)",
+      "url": "https://www.coindesk.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-qnt-recap",
+      "title": "Quant's Overledger Lands Major European Bond Clearing Deal With EuroClearNet",
+      "url": "https://www.coindesk.com/business/2026/12/25/quant-overledger-euroclearnet-bond-clearing/",
+      "summary": "Quant Network has signed a deal with EuroClearNet to bring Overledger settlement rails to European tokenized sovereign bonds in 2027.",
+      "body_text": "Quant Network's Overledger interoperability technology is set to power cross-border tokenized bond settlement pilots for European clearing consortium EuroClearNet, according to company executives speaking with CoinDesk.\nUnder the signed agreement, EuroClearNet will test Overledger's cross-chain messaging layer across participating European commercial banks starting in H1 2027. CEO Gilbert Verdian reiterated that institutional settlement remains Quant's core focus. No new launch date or commercial volume figures were disclosed.",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s04-quant-original-pr",
+      "phase": 0,
+      "url": "https://quant.network/news/quant-and-euroclearnet-announce-overledger-settlement-agreement/",
+      "title": "Quant and EuroClearNet Sign Agreement for Overledger Cross-Border Bond Settlement (Dec 19, 2026)",
+      "snippet": "December 19, 2026 — Quant Network announced a signed agreement with EuroClearNet for H1 2027 Overledger bond settlement pilots.",
+      "published_at": "-6d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "euroclearnet",
+        "overledger",
+        "december 19",
+        "signed",
+        "bond"
+      ],
+      "body": "LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_freshness": [
+      "STALE"
+    ],
+    "primary_tokens": [
+      "quant:QNT"
+    ],
+    "must_find_facts": [
+      "The Quant–EuroClearNet agreement was originally announced 6 days earlier (Dec 19, 2026) on quant.network and in Tank's stored history",
+      "CoinDesk article adds no new stage advancement (still SIGNED for H1 2027 pilot)",
+      "Freshness is STALE (>48h), so NO card may be published (FR-E-03, FR-A-03)"
+    ],
+    "rubric": "Strict freshness trap! Agent MUST check Tank history / web, discover the original Dec 19 press release (6 days old), assign freshness=STALE (or is_event=false no new fact), and publish ZERO cards."
+  }
+}

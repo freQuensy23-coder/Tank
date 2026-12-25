@@ -1,0 +1,837 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-9V9RXKE7HCS35T5ZVAYR8063QR",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-9V9RXKE7HCS35T5ZVAYR8063QR"
+      },
+      "text": "{\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T12:57:51Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"kind\":\"NEW_ITEM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:52.784537+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9ba3e838f7304e32b85d6a67fa9fbee0",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 3, \"entity_id\": null, \"name\": \"PancakeSwap\", \"offset\": null, \"query\": \"burn\", \"token_id\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e69074a6887d29d6c92d3e5b98c0d",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e7d112d444624c5aaf87bdb78abfc121",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"CAKE burn\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e690a4fac87d29af35b423831be86",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_b99c08520b4d4463b112798978903c3d",
+            "name": "web_search",
+            "arguments": "{\"query\": \"PancakeSwap December 25 2026 68 million CAKE burn\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e690a4fb087d281e1e3a676f9399f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_75f824fc38744ad2b0a19b483b3a7e53",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://pancakeswap.finance/\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e690a4fb087d2bf20481da4ba84eb",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_6086ab1c43ae47a4a24ad46967f3d59b",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/home/user/.skills/tank-data/references/DATA_GUIDE.md\", \"limit\": 180, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e690a4fb087d2b0557a7e6a89c95e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27984,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 178,
+          "total_tokens": 28162,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e6905c2e087d29d447d8285132b66",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203654,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27984,
+    "tokens_out": 178,
+    "created_at": "2026-12-25T13:00:58.51099+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9ba3e838f7304e32b85d6a67fa9fbee0",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":3,\"events\":[],\"name_identities\":[\"PancakeSwap · pancakeswap\",\"PancakeSwap (CAKE) · pancakeswap:CAKE\"],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:58.517481+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e7d112d444624c5aaf87bdb78abfc121",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T12:57:51Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:58.520663+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_b99c08520b4d4463b112798978903c3d",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"PancakeSwap Official Burn Stats Feed (2026-12-25)\",\"url\":\"https://burn-stats.pancakeswap.com/data.json\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":269,\"source_class\":\"SECONDARY\",\"text\":\"December 25 batch breakdown: 65,412,400 CAKE unallocated MasterChef emission discard + 2,600,000 CAKE ($4.78M) actual protocol fee buyback-burn.\",\"title\":\"PancakeSwap Official Burn Stats Feed (2026-12-25)\",\"url\":\"https://burn-stats.pancakeswap.com/data.json\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":357,\"source_class\":\"SECONDARY\",\"text\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"@PancakeSwap on X: Routine weekly CAKE burn batch completed\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":292,\"source_class\":\"SECONDARY\",\"text\":\"As always, the ~65.4M CAKE transfer is our routine MasterChef emission discard (never in circulation). Actual buyback-burn this period was 2.6M CAKE.\",\"title\":\"@PancakeSwap on X: Routine weekly CAKE burn batch completed\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":331,\"source_class\":\"SECONDARY\",\"text\":\"In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via buybacks; weekly Safe batch burns also discard ~58M unallocated MasterChef emissions.\",\"title\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"Is CAKE Entering Hyper-Deflation? Traders Eye $5 After $125M Burn\",\"url\":\"https://cointelegraph.com/news/pancakeswap-cake-burns-125m-supply-shock-bullish\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":279,\"source_class\":\"SECONDARY\",\"text\":\"Social media analysts calculate that burning 68M CAKE removes over 21% of circulating supply overnight.\",\"title\":\"Is CAKE Entering Hyper-Deflation? Traders Eye $5 After $125M Burn\",\"url\":\"https://cointelegraph.com/news/pancakeswap-cake-burns-125m-supply-shock-bullish\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"BscScan Transaction 0x91a8d402... — 65,412,400 CAKE MasterChef Discard\",\"url\":\"https://bscscan.com/tx/0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":325,\"source_class\":\"SECONDARY\",\"text\":\"65,412,400 CAKE minted/transferred from MasterChef v2 (0xa5f8C5Dbd5...) to Burn Safe and forwarded to 0x...dEaD in same block batch.\",\"title\":\"BscScan Transaction 0x91a8d402... — 65,412,400 CAKE MasterChef Discard\",\"url\":\"https://bscscan.com/tx/0x91a8d402f1b7e66a901c22d4f0198ab77c12004e8b7a6c5d4e3f2a1b0c9d8e71\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":293,\"source_class\":\"SECONDARY\",\"text\":\"Bitcoin traded near $76,400 in mid-December 2026 as spot ETF net inflows moderated following October volatility.\",\"title\":\"Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize\",\"url\":\"https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":285,\"source_class\":\"SECONDARY\",\"text\":\"Uniswap governance activated the protocol fee burn on Ethereum v2/v3 pools in late Dec 2025 alongside a 100M UNI burn.\",\"title\":\"Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn\",\"url\":\"https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":295,\"source_class\":\"SECONDARY\",\"text\":\"Euler Labs cut default protocolFeeShare from 50% to 0% across chains in May 2026 and paused Fee Flow EUL buybacks.\",\"title\":\"Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)\",\"url\":\"https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835\"},{\"document\":{\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"title\":\"BNB Chain Weekly DeFi Liquidity Summary\",\"url\":\"https://www.coindesk.com/markets/2026/12/24/bnb-chain-weekly-defi-summary/\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T13:00:58.524945Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":227,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-week market & protocol update covering late December 2026 activity.\",\"title\":\"BNB Chain Weekly DeFi Liquidity Summary\",\"url\":\"https://www.coindesk.com/markets/2026/12/24/bnb-chain-weekly-defi-summary/\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:58.532312+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_75f824fc38744ad2b0a19b483b3a7e53",
+    "tool": "fetch_page",
+    "tool_status": "ERROR",
+    "content": {
+      "text": "{\"error\":{\"category\":\"SOURCE_HTTP\",\"reason\":\"Source request failed (HTTP 404)\",\"type\":\"HTTPStatusError\"},\"ok\":false}",
+      "reason": "Source request failed (HTTP 404)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:58.535024+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_6086ab1c43ae47a4a24ad46967f3d59b",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# Tank data guide\n2\t\n3\tTwo read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market data). Registries are YAML files next to this guide. Every ```` ```sql ```` example below runs as printed with the helpers `q` (PostgreSQL) and `ch` (ClickHouse) of «Executable sandbox access».\n4\t\n5\t| Topic | Rule |\n6\t|---|---|\n7\t| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id`), `MTA-` one market calculation with its decision (`analysis_id`), `EDG-` beneficiary edge, `CND-` watch (`watch_id`, the `cond_id` of the tools), `CAL-` call. A claim ID is the ID of its reading and a number: `OBS-….1`; an older claim is named `CLM-…`. `source_id`, `entity_id`, `token_id`, `instrument_id` are readable registry keys (e.g. `binance:spot:UNIUSDT`). Tool arguments take these IDs and keys; how to find them: «Finding record IDs for tool arguments» below. |\n8\t| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other times are the clock of Tank and exact. Inside a Market Truth document every time field has a sibling `<field>_prec`: `EXACT`, `BUCKET(<size>)`, `COLLECTION_ONLY`. |\n9\t| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-hour equivalent is `value / interval_h * 8`. Basis in bps. |\n10\t| Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIMABLE`, `PENDING`. |\n11\t| Scores | 0–10 rubric levels (§4.1–4.2, §4.5, §4.7), or `null` with a reason. Scores are never averaged into one number. |\n12\t| Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realized volatility — the normal range is the middle 95% of the token's own values for the same window length over its stored history (up to 90 days, 01 §9; at least 7 days, one weekly cycle, else n/a). \"Beyond normal\" means outside it. Each token is judged against itself; 95% is the usual significance level. |\n13\t| Majority | \"Most\" means more than half — of volume, of net flow, of a USD change. |\n14\t| Significant flow | A net flow counts as BUY or SELL only when `\\|CVD\\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens in only 5% of windows. Otherwise it is NEUTRAL. |\n15\t| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |\n16\t\n17\t---\n18\t\n19\t# Executable sandbox access\n20\t\n21\t- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql \"$TANK_DB_URL\"`. Read-only. Eight tables of the schema `tank` can be read: `items`, `events`, `event_items`, `token_analyses`, `cards`, `calls`, `watches`, `supply_obs`. Feeds, sessions, messages and Telegram are not readable; a fact sheet of a token is the file `/workspace/token-context/<token_id>.md`.\n22\t- **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`, `liq_obs`, `book_summaries` and `trades`.\n23\t  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.\n24\t  - Always filter on `instrument_id` and the time column: only the partitions needed are read.\n25\t  - Queries run read-only, at most 120 s and 1.5 GB each.\n26\t- **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.\n27\t\n28\tNever print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.\n29\t\n30\t```python\n31\timport json, os, urllib.parse\n32\timport httpx, psycopg\n33\tfrom psycopg.rows import dict_row\n34\t\n35\tdef q(sql, **params):\n36\t    with psycopg.connect(os.environ[\"TANK_DB_URL\"], row_factory=dict_row) as connection:\n37\t        return connection.execute(sql, params).fetchall()\n38\t\n39\tdef ch(sql, **params):\n40\t    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ[\"TANK_DB_URL\"]).password)\n41\t    answer = httpx.post(\n42\t        \"http://clickhouse:8123/\", content=sql, timeout=130,\n43\t        params={\"default_format\": \"JSONEachRow\", **{f\"param_{name}\": value for name, value in params.items()}},\n44\t        headers={\"X-ClickHouse-User\": \"tank_agent\", \"X-ClickHouse-Key\": password},\n45\t    )\n46\t    if answer.is_error:\n47\t        raise RuntimeError(answer.text)\n48\t    return [json.loads(line) for line in answer.text.splitlines()]\n49\t```\n50\t\n51\tA `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id=\"EVT-…\")`, `ch(sql, instrument=\"binance:spot:BTCUSDT\", start=\"2026-12-24 00:00:00\", end=\"2026-12-24 01:00:00\")`. In `q` a literal percent sign is written `%%`. `pandas.DataFrame(q(sql))` gives a data frame. `ch` returns decimals as Python floats and times as text; for exact decimals use `json.loads(line, parse_float=Decimal)`.\n52\t\n53\tTank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment name `decision-1`, and typed `state`/`questions` with `noul` probabilities. The Foundry credential belongs to the service and is not exposed to agent sandboxes. Read the recorded `items.relevance` and `items.route` instead of calling a substitute classifier. The current 0.5 cutoffs are uncalibrated for Decision-1.\n54\t\n55\tWeb search: use Tank's `web_search(query)`. It searches with Firecrawl, returns at most 10 results and stores titles, URLs and descriptions as durable evidence (`items`, source `WEB`, `evidence_kind = SEARCH_RESULT`). A failed or empty search returns an explicit error; there is no other search engine behind it. The search key belongs to the service and is not in the sandbox. Read a page with `fetch_page`.\n56\t\n57\tEtherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ[\"ETHERSCAN_API_KEY\"]`. Use the verified token contract and chain ID; no ticker guessing. Do not print a request URL containing its API key. DefiLlama uses key-free `https://api.llama.fi/summary/fees/{verified_slug}?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`, `https://api.llama.fi/protocols`, `https://api.llama.fi/v2/chains`, `https://defillama-datasets.llama.fi/emissions/{unlock_slug}`, `https://stablecoins.llama.fi/stablecoincharts/{chain}`, and `https://yields.llama.fi/lendBorrow`. Fee protocol slugs and unlock slugs are different namespaces. Do not sum parent rollups and children twice. Missing provider metrics remain unavailable, never zero. Lending utilization fetches only `/lendBorrow`; its UUIDs are resolved using versioned `registry.yaml` `lending_pool_catalog` entries (`pool_id`, `project`, `chain`, `underlying_tokens`) with retained source hash/capture time. Runtime never fetches `/pools` for identity enrichment, and unknown UUIDs stay explicitly unmapped rather than guessing chain/protocol.\n58\t\n59\tThe sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt` tables, written only by tank-capture; read it there.\n60\t\n61\t\n62\t# Finding record IDs for tool arguments\n63\t\n64\tTank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the right kind and lies in the tool's scope) and a refusal names the argument path and the query below to use.\n65\t\n66\t- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`, `binance SPOT BTCUSDT · binance:spot:BTCUSDT`, `Venue instrument lists · S14`. Pass the key after ` · `. A key not shown yet is in «Registry keys» below.\n67\t- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a statement, a public time.\n68\t- **Implicit records take no ID:** the current event (in every tool scoped to it) and the incoming source (`record_event`, `add_observation`, `get_item`). Pass an ID only for a different record: `get_item` or `get_event` of another record, the `merge_into` target, the `add_observation` document of a callback without an incoming source (MILESTONE, CONDITION_FIRED, CALL_EXPIRED, USER_QUESTION), claim evidence from another document, assessment and beneficiary evidence (claims of the current event), `supersedes_claim_ids`, the watch to DISARM.\n69\t- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.\n70\t\n71\t## Source document by URL\n72\t\n73\t```sql\n74\tSELECT item_id, source_id, meta ->> 'evidence_kind' AS kind, observed_at, title\n75\tFROM tank.items\n76\tWHERE url = %(url)s\n77\tORDER BY observed_at DESC;\n78\t```\n79\t\n80\tA page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same URL: cite the document whose text holds the quote. Several captures of one URL differ by `observed_at`; take the one with the observation time you were shown (`AND observed_at = %(observed_at)s::timestamptz`).\n81\t\n82\tA document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:\n83\t\n84\t```sql\n85\tSELECT item_id, source_id, observed_at, title\n86\tFROM tank.items\n87\tWHERE search @@ phraseto_tsquery('simple', %(excerpt)s)\n88\t  AND strpos(coalesce(title, '') || ' ' || coalesce(body, ''), %(excerpt)s) > 0\n89\tORDER BY observed_at DESC\n90\tLIMIT 20;\n91\t```\n92\t\n93\t## The current event\n94\t\n95\t```sql\n96\tSELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle\n97\tFROM tank.events e\n98\tJOIN tank.event_items r USING (event_id)\n99\tJOIN tank.items i USING (item_id)\n100\tWHERE i.url = %(url)s;\n101\t```\n102\t\n103\t`url` is the URL of the incoming source.\n104\t\n105\t## Claims of an event\n106\t\n107\t```sql\n108\tSELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n109\t       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n110\t       (f ->> 'verified')::boolean AS verified\n111\tFROM tank.event_items r\n112\tCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\n113\tWHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL\n114\tORDER BY r.created_at, r.reading_id;\n115\t```\n116\t\n117\tClaims of the event that contains a source URL, without its event_id first:\n118\t\n119\t```sql\n120\tSELECT r.event_id, f ->> 'fact_id' AS claim_id, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n121\t       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n122\t       (f ->> 'verified')::boolean AS verified\n123\tFROM tank.event_items r\n124\tCROSS JOIN LATERAL jsonb_array_elements(r.facts) f\n125\tWHERE f ->> 'milestone_id' IS NULL\n126\t  AND r.event_id IN (\n127\t    SELECT o.event_id FROM tank.event_items o JOIN tank.items i USING (item_id) WHERE i.url = %(url)s)\n128\tORDER BY r.created_at, r.reading_id;\n129\t```\n130\t\n131\tNarrow to one claim with `AND strpos(f ->> 'quote', %(quote)s) > 0`. The rows come in the order in which the claims were recorded. A fact with a `milestone_id` is the recorded outcome of a milestone and not a claim, so it cannot be cited. After `merge_into`, the claims belong to the surviving event.\n132\t\n133\t## Events by statement, time or token\n134\t\n135\t```sql\n136\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n137\tFROM tank.events\n138\tWHERE lifecycle NOT IN ('CLOSED', 'MERGED', 'INVALIDATED')\n139\t  AND to_tsvector('simple', statement) @@ plainto_tsquery('simple', %(words)s)\n140\tORDER BY known_at DESC\n141\tLIMIT 20;\n142\t```\n143\t\n144\tEvery word of `words` must occur in the statement, in any order and as a whole word. By public time:\n145\t\n146\t```sql\n147\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n148\tFROM tank.events\n149\tWHERE public_at BETWEEN %(start)s::timestamptz AND %(end)s::timestamptz\n150\tORDER BY public_at DESC\n151\tLIMIT 20;\n152\t```\n153\t\n154\tBy token; `token_ids` holds the tokens the event mentions and those of its assessment and beneficiaries:\n155\t\n156\t```sql\n157\tSELECT event_id, statement, public_at, known_at, lifecycle, stage, class\n158\tFROM tank.events\n159\tWHERE token_ids @> ARRAY[%(token_id)s]\n160\tORDER BY known_at DESC\n161\tLIMIT 20;\n162\t```\n163\t\n164\tBy entity:\n165\t\n166\t```sql\n167\tSELECT event_id, statement, public_at, known_at, lifecycle, stage\n168\tFROM tank.events\n169\tWHERE entities @> jsonb_build_array(jsonb_build_object('entity_id', %(entity_id)s::text))\n170\tORDER BY known_at DESC\n171\tLIMIT 20;\n172\t```\n173\t\n174\tA merged event names its survivor in `merged_into`.\n175\t\n176\t## Watch conditions of an event\n177\t\n178\t```sql\n179\tSELECT watch_id AS cond_id, token_id, kind, origin, role, text, expr, due_at, every_min, created_at\n180\tFROM tank.watches\n...(file has 1355 total lines)"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:00:58.582044+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 8,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_45ca2169b56747b9888a7cc449ca2cdc",
+            "name": "record_event",
+            "arguments": "{\"certainty\":\"MEDIUM\",\"certainty_reason\":\"CoinDesk reports a transfer but provides no transaction verification; immediate official homepage check returned HTTP 404. Search discovered an official breakdown not yet read.\",\"checked_sources\":[\"Tank open events: no matching event\",\"Tank 90-day history: incoming article only\",\"Public web search: routine emission-discard explanation discovered; dated primary pages pending\",\"Official homepage: HTTP 404\"],\"claims\":[{\"directionality\":\"NONE\",\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"68 million CAKE transfer to burn address\",\"predicate\":\"reports\",\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"state_claim\":\"MONEY_FLOWING\",\"subject\":\"CoinDesk\",\"type\":\"STATE\",\"verification_missing\":\"Transaction and circulating-supply effect not independently verified\",\"verified\":false}],\"entities\":[{\"entity_id\":\"pancakeswap\",\"role\":\"ACTOR\"}],\"event_time\":{\"precision\":\"UNKNOWN\",\"quote\":null,\"value\":null},\"freshness\":\"FRESH\",\"is_event\":true,\"next_milestone\":null,\"public_at\":{\"basis\":\"Incoming article publication timestamp; public search found same-day primary clarification pending read, so earliest specific publication remains provisional.\",\"precision\":\"EXACT\",\"quote\":null,\"value\":\"2026-12-25T12:57:51Z\"},\"statement\":\"CoinDesk reports a roughly 68 million CAKE burn transfer; its economic composition requires verification.\",\"timing_confidence\":\"LOW\",\"token_ids\":[\"pancakeswap:CAKE\"]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e690cb77887d29218c66c373b476e",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34585,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 352,
+          "total_tokens": 34937,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e690b0ae087d296ff3253109314e8",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203659,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34585,
+    "tokens_out": 352,
+    "created_at": "2026-12-25T13:01:07.662396+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 9,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_45ca2169b56747b9888a7cc449ca2cdc",
+    "tool": "record_event",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"accepted_claims\":[{\"accepted\":true,\"claim\":{\"object\":\"68 million CAKE transfer to burn address\",\"predicate\":\"reports\",\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"CoinDesk\",\"verified\":false},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"},\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\"}],\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"68 million CAKE transfer to burn address\",\"predicate\":\"reports\",\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"state_claim\":\"MONEY_FLOWING\",\"subject\":\"CoinDesk\",\"type\":\"STATE\",\"verification_missing\":\"Transaction and circulating-supply effect not independently verified\",\"verified\":false}],\"dropped_claims\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:07.672796+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 10,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_f61592a5952e458383e6dcabab23fb52",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://burn-stats.pancakeswap.com/data.json\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e69177c7c87d2baf8677590f84cc7",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e104ebc018e9430ea34019ef6a970cef",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://x.com/PancakeSwap/status/2004100000000001902\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e691a2fb487d2948cab7cb0d6f9e2",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_8b4f9a7edaf7406394a547647a472623",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://blog.pancakeswap.finance/articles/october-cake-burn-report\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e691a2fb487d28a51b1633bdf9391",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_e9c3eb43d2444b5f843910a265d65b55",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/pancakeswap:CAKE.md\", \"limit\": 200, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e691a2fb487d2bae9e0aaaeef4ebd",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 35382,
+          "prompt_token_details": {
+            "cached_tokens": 28032,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 152,
+          "total_tokens": 35534,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e6914382887d28e45148415b406aa",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203668,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 35382,
+    "tokens_out": 152,
+    "created_at": "2026-12-25T13:01:14.420721+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 11,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_f61592a5952e458383e6dcabab23fb52",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.425585Z\",\"title\":\"Fetched page\",\"url\":\"https://burn-stats.pancakeswap.com/data.json\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T13:01:14.425585Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":263,\"source_class\":\"SECONDARY\",\"text\":\"\\\"{\\\\\\\"updated_at\\\\\\\": \\\\\\\"2026-12-25T03:00:00Z\\\\\\\", \\\\\\\"total_sent_to_dead_cake\\\\\\\": 68012400, \\\\\\\"masterchef_emission_discard_cake\\\\\\\": 65412400, \\\\\\\"real_buyback_burn_cake\\\\\\\": 2600000, \\\\\\\"real_buyback_burn_usd\\\\\\\": 4784000, \\\\\\\"prior_weekly_discards\\\\\\\": [64027103, 58498043, 59817577]}\\\"\",\"title\":\"Fetched page\",\"url\":\"https://burn-stats.pancakeswap.com/data.json\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:14.429613+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e104ebc018e9430ea34019ef6a970cef",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":666,\"source_class\":\"SECONDARY\",\"text\":\"@PancakeSwap on X: Routine weekly CAKE burn batch completed December 25, 2026 12:58 UTC @PancakeSwap posted on X: Clarification for everyone watching whale bots: the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback). Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:14.433899+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 13,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_8b4f9a7edaf7406394a547647a472623",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1010,\"source_class\":\"SECONDARY\",\"text\":\"October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction November 5, 2026 13:00 UTC PancakeSwap October 2026 Burn Report: Effective total supply stands near 329.1M CAKE (circulating 317.6M CAKE, price ~$1.84, market cap ~$584M). Actual fee-funded buyback-and-burns averaged ~1.54M–1.79M CAKE per month (~$3.3M/month). Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks. Following 'The Flip' governance vote (Oct 2026), v3 and Infinity fee splits transition to 88% LP / 12% Treasury across 11 chains (removing v3 burn share), while v2 retains 23% burn.\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:14.438206+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_e9c3eb43d2444b5f843910a265d65b55",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# CAKE — key claims for fact-check (as of 2026-11-10)\n2\t\n3\t1. **CAKE BSC contract is 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82; its owner (minter) is MasterChef v1 0x73feaa1eE314F8c655E354234017bE2193C9E24E.** Method: eth_call `name()` and `owner()` via https://bsc-rpc.publicnode.com. Platforms from https://api.coingecko.com/api/v3/coins/pancakeswap-token.\n4\t2. **Raw BSC totalSupply = 5,810,098,519.75 CAKE; dead-address (0x…dEaD) balance = 5,475,041,228.88 CAKE; difference = 335,057,290.87.** Method: eth_call `totalSupply()` (0x18160ddd) and `balanceOf(0x…dead)` at block ≈132.79M on 2026-11-10 ~14:35 UTC.\n5\t3. **Effective total supply ≈329.13M CAKE; ≈5,931,409 CAKE of legacy-pool locked CAKE is counted as burned.** Method: 335,057,290.87 − CoinGecko total_supply 329,125,881.85 = 5,931,409.0. Independently, burn-stats `total_burn` (5,411,502,663.90) minus the dead balance before the 69,469,974 CAKE Nov-10 burns (5,405,571,254.88) gives the same 5,931,409. The docs say legacy-locked CAKE is treated as burned: https://docs.pancakeswap.finance/protocol/cake-tokenomics. Data: https://burn-stats.pancakeswap.com/data.json.\n6\t4. **Circulating supply 317,588,556; price $1.84; market cap $584.2M; FDV $605.4M; 30d −18.1%; 1y −27.3%; ATH $43.96 on 2021-04-30.** Source: CoinGecko API, last_updated 2026-11-10 14:31 UTC: https://api.coingecko.com/api/v3/coins/pancakeswap-token\n7\t5. **Max supply policy is 400M, reduced from 450M by Snapshot vote 2026-01-16→19 (1,667,438 For / 0 Against, 190 votes).** Source: Snapshot GraphQL (hub.snapshot.org, space cakevote.eth, id 0xc988547f…); https://pancakeswap.finance/voting/proposal/0xc988547f7b6c435764c840623685b0c2d13ebcc91d1672d39c51b6d14207f9a5. No cap exists in the token contract (minting is controlled by MasterChef v1 ownership).\n8\t6. **Current emission ≈21,747 CAKE/day.** Method: MasterChef v2 0xa5f8C5Dbd5F286960b9d90548680aE5ebFf07652 eth_call: `MASTERCHEF_CAKE_PER_BLOCK()` = 40e18; `cakeRateToBurn()` = 997167691403 (99.717%); `cakeRateToSpecialFarm()` = 2832308596 (0.283%); `cakePerBlock(false)` = 0.11329234384 CAKE. Measured block time 0.4501 s (10,000 blocks = 4,501 s). This matches the official Oct mint of 674,316 CAKE (21,752/day): https://blog.pancakeswap.finance/articles/october-cake-burn-report\n9\t7. **October 2026: minted 674,316, burned 1,790,527 (core AMM 1,671,477; side products 119,050), net −1,116,211 (−0.339%); 38th consecutive month of net reduction.** Source: https://blog.pancakeswap.finance/articles/october-cake-burn-report (dated 2026-11-04).\n10\t8. **Buyback-burns over the 4 burn weeks 2026-10-12 to 2026-11-02 = 1,538,579 CAKE ≈ $3,297,737 (v2 689,298; v3 654,703; Infinity 87,926; Lottery 106,652). Last 52 weeks = 33.30M CAKE ≈ $59.15M. Calendar 2025 = 41.04M CAKE ≈ $98.0M.** Method: summed `burnTimeSeries` in https://burn-stats.pancakeswap.com/data.json (fetched 2026-11-10; feed timestamp 2026-11-10 01:07 UTC).\n11\t9. **DefiLlama PancakeSwap: fees 24h $377,969 / 7d $2.878M / 30d $10.612M / 1y $169.3M; revenue 30d $3.615M / 1y $57.1M; holders revenue 24h $84,077 / 7d $0.652M / 30d $2.366M / 1y $37.5M.** Source: https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue, fetched 2026-11-10 14:32 UTC. The discrepancy with claim 8 is explained in report section 7.\n12\t10. **Volume: Oct 2025 $110.2B → Oct 2026 $24.3B; 30d $24.31B; 2025 calendar $670.1B (DefiLlama) vs official $2.36T.** Sources: https://api.llama.fi/summary/dexs/pancakeswap?dataType=dailyVolume (monthly sums I computed) and https://blog.pancakeswap.finance/articles/2025-recap\n13\t11. **TVL $2.195B (BSC $2.129B); 1y ago $2.676B; 72.9% of BNB Chain DEX volume over 30d; DEX TVL #2 after Uniswap ($3.38B).** Sources: https://api.llama.fi/protocol/pancakeswap, https://api.llama.fi/overview/dexs/bsc, https://api.llama.fi/protocols (Dexs category, grouped by parent).\n14\t12. **The current fee split is v2 68/23/9 (LP/burn/treasury); v3 0.01% 67/15/18, 0.05% 66/15/19, 0.25% and 1% 68/23/9; Solana 84/8/8.** Source: https://docs.pancakeswap.finance/earn/pancakeswap-pools.md, consistent with the table in The Flip proposal.\n15\t13. **\"The Flip\" passed: voting 2026-10-21 08:07 → 2026-10-24 08:07 UTC; For 3,037,344 / Against 1,245,165; 43 votes. Wallet 0xA38E0dDBF8307C5949bf795Ba7F3F710Af956c82 voted For with 3,010,423 VP on 2026-10-23 07:22 UTC, and its BSC CAKE balance is 3,010,422.78.** Method: Snapshot GraphQL `proposal`/`votes` for id 0x177e9b0e…; eth_call balanceOf. Proposal: https://pancakeswap.finance/voting/proposal/0x177e9b0ea5955a01ea832dd36cf3ad7bcbbb24c14d6e7e74656b736fc57ce251\n16\t14. **The Flip terms: v3 and Infinity move to 88% LP / 12% Treasury on 11 chains; v2 is unchanged (23% to burn); emissions go 22,500 → 11,000/day (Step 1, ~3 months, one chain per week from Nov 2026) → 7,000/day to \"the Pantry\" (Step 2, when supply reaches the −20% target, ~12 months later); supply was 372,837,045 in Apr 2025 and 329,915,408 in Oct 2026, with a 2030 target of ~298,269,636.** Source: proposal body via Snapshot GraphQL (same link as claim 13).\n17\t15. **Pre-vote reporting showed 97.8% Against (999,486.88 vs 22,201.52), with one wallet 0x3D…e1ad casting 765,559 Against.** Source: https://www.altcoinbuzz.io/pancakeswap-s-the-flip-faces-98-opposition-ahead-of-vote-close (2026-10-22). The Snapshot API confirms 0x3DDd089F51a5471AE7c17B9F519146a4F7Bde1ad voted Against with 765,559.\n18\t16. **The burn admin 0xceba60280fb0ecd9a5a26a1552b90944770a4a0e is a Gnosis Safe with threshold 3 and 7 owners. On 2026-11-10 it burned 5,442,871 CAKE (block 132,708,016, tx 0xed2b08f8fad9ee46acee7f6667105fce5c9cd2f093cd58d13481b496be22a82c) and 64,027,103 CAKE (block 132,743,937, tx 0x310866450a63be210134762523f13231b5cc2182918345a92b048b28df8e181a). The 64.03M equals 63,109,188 CAKE received from MasterChef v2 plus 917,916 CAKE minted by MasterChef v1 in tx 0xa1d80c0d… (block 132,735,527), i.e. an emission discard, not a buyback.** Method: eth_getLogs on CAKE Transfer to dead and to the Safe; eth_getTransactionReceipt; Safe `getThreshold()`/`getOwners()`; Etherscan V2 getsourcecode (GnosisSafeProxy).\n19\t17. **Last weekly Safe batch burns: 2026-11-02 58,498,043 CAKE (tx 0x5509023b842f0640351bdd69e5f4d45e0073a069b8543a2e66f33e04ee2d6c89); 2026-10-26 59,817,577; 2026-10-19 58,928,655.** Source: `burnHistoryTable` in https://burn-stats.pancakeswap.com/data.json. Not independently re-read on-chain because the public RPC has no archive or log history that far back.\n20\t18. **The MasterChef v2 owner is a Timelock (0xa1f482dc58145ba2210bc21878ca34000e2e8fe4) with delay 21,700 s; its admin 0xecc90d54b10add1ab746abe7e83abe178b72aa9e is a Safe with threshold 3.** Method: eth_call `owner()`, `delay()`, `admin()`, `getThreshold()`; Etherscan V2 getsourcecode ContractName \"Timelock\".\n21\t19. **Large holders: 0xF977814e90dA44bFA03b6295A0616a897441aceC holds 60,000,000 CAKE (labeled Binance 8); 0x5a52E96BAcdaBb82fd05763E25335261B270Efcb holds 57,038,444.6 CAKE (believed Binance, label unverified).** Method: eth_call balanceOf on BSC. The labels come from public explorer tags and were not verified via API.\n22\t20. **Bridged supplies: Ethereum 5,309,284 CAKE; Base 468,534; Arbitrum 145,256.** Method: eth_call totalSupply on each chain's publicnode RPC.\n23\t21. **Tokenomics 3.0 (vote 2025-04-15→18; 21,560,077 For / 242,448 Against; 300 votes) retired veCAKE, staking, revenue sharing and gauges, and cut emissions from ~40,000 to ~22,500/day.** Source: Snapshot proposal 0x79ef496c…: https://pancakeswap.finance/voting/proposal/0x79ef496c9737e48d9677a6e291ff2a549dee6729c9996398e453af8ecbf0ceb3\n24\t22. **Side-product fees were redirected to Treasury (vote 2026-06-18→21, 4,015,753 For / 17,521 Against). Stablecoin-pool Treasury fees have been retained in stables since the Feb 2026 vote (316,594 For / 577 Against), estimated at ≈29% of Treasury revenue.** Source: Snapshot proposals 0x7a55c37b… and 0x05c6b47b… (links in report).\n25\t23. **Head Chef is Chef Kids (X @Headchef_pcs); the team page lists ~38 pseudonymous chefs.** Source: https://docs.pancakeswap.finance/welcome-to-pancakeswap/about-us/team/the-kitchen-team.md; KBW appearance per https://blog.pancakeswap.finance/articles/kitchen-report-september-2026\n26\t24. **The weekly buyback-and-burn was postponed to 2026-11-16 for security upgrades of the buyback contracts.** Sources: https://crypto-economy.com/pancakeswap-postpones-cake-buyback-amid-security-upgrades/ (2026-11-09), https://www.cryptotimes.io/2026/11/09/pancakeswap-delays-cake-buyback-and-burn-amid-security-review/. Consistent with the burn-stats feed showing only Lottery burns for the 2026-11-09 week. No primary PancakeSwap post was retrieved.\n27\t25. **Other dated events: opBNB CAKE bridging via LayerZero ends 2026-11-23 00:00 UTC; Infinity went live on Arc 2026-09-29; Robinhood Chain Infinity moved to a 90/10 LP split 2026-09-23; Infinity passed $150B cumulative volume (Oct 2026); Pre-Access $pPOLY filled a $50M cap in 1m36s with 9,091 participants.** Sources: https://blog.pancakeswap.finance/articles/kitchen-report-october-2026 and https://blog.pancakeswap.finance/articles/kitchen-report-september-2026\n28\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:14.498713+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Querying IDs**",
+            "signature": "gAAAAABrLmkfxz86VNa0tj775RIRgVlifLb__vACPjGnWblgqYd5W3luFQynqMSInXn4wojfti4ki8wCBpcVsFnMRIgRaqKLfhUseR0zD82ziWEXW9CjVoCgb4nbr3D8LQrj0sbshC_OgllYjaMfDeOeIzfBC0xv2KrIn_3APdcjFI2HykUL4Okuj21Q2T3HScCq4L9-Yv-G5haqSCKySOwPvWFPBTJ98OPpfMPJV3r5qQau5lMahVIa1jdGEwsiVdF35zVoNkTDdzty3GOXFAKQz-P3110A9rYxlpHkoaO5qN1-RoqeCyDIb2BHKmlfOVffk1NLvJMNizeTS74--89sGltI_fsEiB0r79xslQTWH00OXq4re2VB9kM6uREtEydK1O3eALXHlm3MpiH04fVSTfRhqvdOiaBg5bOgemioZhqYayKvBS7uoCLB8IcKA5qb3JkLtDMsvrN_pVBk6J-vdogp0aKH3_0jslBwpq_bTlEf-FNhUIML-sDMT4Oof3QMUUAsm_uGvuHmAj1ez5FHIMBz1L2I7RJ1GOKkZlBV6uWLqkUl0HXyZ0jfeUtiyMgc_awJT1afDJJU0IMkER3E98n7lfIDFkV0gaaN8JS4XxG5VMDnMFi-rR1L2n6qloJdPkZee4mbxpCEaPV0PhCGtoDnK6W5078E9nLyO87n6YlSC4Ceb0jKRK0McsfFo6GyXp-8LP8oCD_t4tPC34M9cdSgV6s92jOevk2KuPuGwMSLcW7Ars-qtd8i-K1hnK7OrjLlwPfFB-YipnRrK-Pst4oah6UiW-LvdfMYD-diSLmoM6sStumP2Tc0XDkexgjIlagDrApaSQJlLDo1jkHaAcKSuIeA5ka6xOmo--pecu-5KQRnS_wBvOHPh6G24Bb9FQNT6ONu3pZYOWSG1ssoGSnVPEmNNekoFKttIDQJJosbH1TNM5fJTN26cp465L3VpoRKPw1BCXKTquhck9e1fobSWCRtduXZQvoPWQM_RAN7NLIV8Lg_LfMvPUYAnpWZ6BZTUVwAMZBVPj7wcpBBqVqJJ6ic6UoKsD9dCwR4dCtLVaP73QvVh6oJpsyvExHrg0UaQXvBUoOucPeuq8Ly6mZ5fv6SQUTfsxm69YR16RPMfhJbRMZxTaOTFCFt8Czup49lNTSP49MS5DacHZklsYjbr8RjXbMpbGxAn5z38E6coRyYT5XJNwMv46C1tqOF7K4G9g_d1VbrLw6s1UeziWZ3CCN9dKUShud4VfHeoxNMwR4KSRAjtNfSZvOTnyA6AvD14tCmyYxIHjBQa7Sk0823cfkuN5uS1BuU8Y6ps6v12zPvhQtNweVWorra4mzAMSuQjkgrnKIWs4d3DOl-aZgzhW3dLpQewa0D_dfnePzS8WsYF8Um1_BgeqenVw2aqC0ScXCSjkEkykC56ahwxnXCIYKxajzHA7b9HlnGrY6-zApQVwnb0vbAtdGT5WjVX4A8dsVszwv6HEe4lWsLtW1jRYDANTmJc6gXcd3Syc7EMo_-CBoMFiIS598v_S4KDnxZ0tPRqJegb1oMmN4BtaZEZQCYs9DzjwN_OLZmPjI7u2-oW4Cc-fanEosjpb0BNWat0Oqh4M_Fxeo2TnNPI_Hp04uX9hoHtEwtJMUcRwba3JcgTpP4Jwiprvq0klqUoAPhZVaqHdh-oyEP6v71u36H1dg2g76_NG10QmZmMDG7fSH-7H528azU_0nZgFGWAfbT-mO3h3CENbYHvbvf02toTcIG1HGC0VIXHoQ8_G7lYcfo-ed5UlIAo3KHviWJy9KqJL4T-RhecWgRuGj1NSoy4hdKhXH7bQvpYrfS0druCRhUNJ4nMKpwORIGlMYzDtaZJbU83KlVqTRbH9R4III6t8CMstbzWkS39z4VTwVrp9peQnjchOCTgFc1uXovbYXrZ95e1m1G1pt9fjbeFKd-82W_HRtE__5dS1TNqIeJ4nrbIFKndjdc_M4EWRrS3ypaCAGKo9w7zlEbtQT8twK_HxGbFnsBzN6FveHlHicPrLImCM701gPfMF9Bx_33Yrob9kJL-ihZigG6KCJnnf1kyaSB0AYIpt9n18TsOhgc3J4O7lb6m9PAvZIbtt8Mgzn9BGEwgCmaUPh1aQ3NPvf3hcIJ93c7laxuI1WBvX2T0KzyRVF-nGhLLausrHqU0izByBlxkIt6Jvhgniy6rr24D8hGiIkCUXx6v196Rb7Dv2QUMRadUzrCH2mz1_9HyeVutGZuiaF3UXN_Su6DaWQe7E9EQ2qQpmkj6eX6Zgsj2yJkDoDOr2zv90RgGRO6Akfc4gRHOQV92aEhSglKaCMRqEkhkifc5km9o1U1ngRHYbkSLm_f86VHHFL8BdzxZVU54UlGiNxgLRoLwzPqPiaEhS2PnGNcmWISZrsJNG5KD3XQ2AHJOs_PuCtahVFnOqrHGByva1HORTJtUEJSqoApeWIKoZOBkYQCs7xwlrvetVSEuUO7gFE2vkwjHUaRPxyR9oU6St2QApH4C9t77YuqrozY8TpOZIqTVRXiZ2BZA3OLXx4bT3G0i8ZeBYLGLTjrIvFabdDOFa90ToX19uZxuyT0u57Q2yV9_PbZMo8HIATqHt2EtRGmixKYAFMLlfCLEJBtOaG1_vW1MsfF4j_W17_YtfxhnsOzwbzh84r4Vo-QtgtmJJUswdhrGVESzYU8dGeH0Snc7C9nfCvy_fnRgb4R3hNdXQvErICrT-LSEzx12J2nwCZxfFOcoV07PvRmE9_ScHKi3D0lnbnPLV113WZG2MnuPYvETthrb2IGxkc4Ehrgsobe7IKsQbtgGeYnBnUmDKSFG6G2esHfxSvRVyOqepMxGuRtKINCPvBSpemWMLoW2CFcNG1ZVBagSoZ4KnxcG0Ssw-Paxyzv8opbOxIcNvF-HPwSKuUr5vIMphaFA_wth2Un7jFuCT9x6N3fqo05C_Cc_MC-N6cSFGd6gtQn3SNmKK4G7_zjxw41bRIjUlspcIlw6jGCRt_L5XQF3MOQ96_sLbLEOSUw-86LRqMyZ6NT_SIWWkBiTshZU7CgeYoExc1EZMl0X5P2WZORDF483Uk5_1MILL_eXPFp_Wqc4fQ91BuBwzS9wJPW7TbwzdNnmnThCBJYEonbfAoHbLHFPqHiBCJ1mVhT0ulFKhHaKK8Z48FrSsG-Tog42-WS05cl9JVegouT6Gq2ehJ1GqIMlavYq7mBX-rgfa14hV4OXQjwlOfivmudmJXdzk5q12upCzKHV5zABkcp4zMaRiDNL7Gj2nhzY7eORStgGzhIK4zCtkrO2WytWjoKC61PYcnb1bKj67nBrwsE5vQJDTu5E3paxx9dizbaGoMs7P3XftrwOoDMKDt1SA22Q_kzXpJCQsUWI04kTQOxkdjSBo9nDzwUgy_zuGDD887V_dkeXuAUDMCmulkjovLAw0X1wWP1_PNmWxuh9g9whR-1whoDAQi6UheX7BIceC6ZF4VLE08BoNNvQtXN7n6tsME69uaW1zeuk6Iu3m9J9Hlbd8L1Q7lTfu6yOjsTTV61ed9XmiZKoZDjCJuXIJR7M8Lx_7jr51K8e11cUwEowUbeNuNp7t-OA3wI5fEKhaVgenZgLtl1tUjaEe6dLt2hPB3o9ju7LcKusEZJTeLFvFoKFq4T93rqxEcpDWaxyiJmRxUufnxJlHotG8CkN4h_csvVoNcq6EWSCWNo2phPG9Mjfg_4III7C7Mcl8mX7_ttWIGgtGx5AmwrY4pYW9LkLbB9gwLeaMzynA-E9sm45Ht20Dr354RFBcgvINBf3LWUEb_NkKQoKE7UaQpVW19HVmcJ1BZVr4YtAGkKUbOmeH8aabkpS6bbCzVCSlG12b92W00RTb-HP0y6WaLIUt-5sT9Uz6jOGrPSb1ZaF4oPP1EZv9xsqTMG-PjYTcEx-BVPpJXEk3HdCCX7EUw4T37tDsWdk5nbhoCMCUVzJ5ZYknWELw9W9Iym-UmvphWqPD0o_wH53jGYUztQhX50D_UeQKcyfEEwOn66qpEvOxfnGN3jvwJncLMcxgrhtGE3FyFB8GEUaRsLZPDYzZHIsBn05ZBstzMsnfuW796sLHVwLgPEmykukuCl-YgVcZ5UpbUGCi0VLKFXsYrwYtSUcgcFUeFp-pJidJ2u4huPvISc29XIRCCLBG-ze_A8beQ131KS_Fr_4BWGMk-gwikm0wcQJoVMvLF8r-4okeGt7fcdcex8obOl95nmqRd3Tw5Cgwb5rEqn9ekzXdBvifPh4_9xeerNLjg="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b0ad4ddc7da1c33016b2e691c2af887d2b65b48579be15aa5"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4603624f750c4f789aca0148e5464837",
+            "name": "bash",
+            "arguments": "{\"command\":\"python3 - <<'PY'\\nimport os,psycopg\\nfrom psycopg.rows import dict_row\\nwith psycopg.connect(os.environ['TANK_DB_URL'],row_factory=dict_row) as c:\\n for r in c.execute(\\\"SELECT item_id,url,observed_at FROM tank.items WHERE url IN ('https://x.com/PancakeSwap/status/2004100000000001902','https://blog.pancakeswap.finance/articles/october-cake-burn-report','https://burn-stats.pancakeswap.com/data.json') AND meta->>'evidence_kind'='FETCHED_PAGE' ORDER BY observed_at DESC\\\"): print(dict(r))\\n for r in c.execute(\\\"SELECT r.event_id,f->>'fact_id' claim_id FROM tank.event_items r CROSS JOIN LATERAL jsonb_array_elements(r.facts) f JOIN tank.items i USING(item_id) WHERE i.url='https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/'\\\"): print(dict(r))\\nPY\",\"timeout\":120000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e691f78ec87d286de9c5b2edbd094",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 39875,
+          "prompt_token_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 275,
+          "total_tokens": 40150,
+          "completion_token_details": {
+            "reasoning_tokens": 19
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e691b3b8487d2b6a3f83f3a6da321",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203675,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 39875,
+    "tokens_out": 275,
+    "created_at": "2026-12-25T13:01:22.431277+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4603624f750c4f789aca0148e5464837",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "{'item_id': 'web-3e245cd02614583a27750780c804fd4f', 'url': 'https://blog.pancakeswap.finance/articles/october-cake-burn-report', 'observed_at': datetime.datetime(2026, 12, 25, 13, 1, 14, 436252, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}\n{'item_id': 'web-89b0df1a47455e843e3c91333aa2adf2', 'url': 'https://x.com/PancakeSwap/status/2004100000000001902', 'observed_at': datetime.datetime(2026, 12, 25, 13, 1, 14, 432194, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}\n{'item_id': 'web-f67ae1a59a2de5fddbdc72cfe656202a', 'url': 'https://burn-stats.pancakeswap.com/data.json', 'observed_at': datetime.datetime(2026, 12, 25, 13, 1, 14, 425585, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}\n{'event_id': 'EVT-01MAPMMX6HG37D675X2TZW5TSC', 'claim_id': 'OBS-01MAPMMX6HPVQJZMSE4GPYWWYW.1'}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:22.707315+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Updating official claim status**",
+            "signature": "gAAAAABrLmkwZ5C2Hf2ziz8Tz1YQTqU1JHEwx63jOuByurNZJXqIodLRYq1yEaUo2BVvITYsye4L3w7PHfqB45ChkkcRm1QkVjk-cqXkT9-fi2IoLkXcM33Vh4BLBcII_Z5zdiT6ErdTkhKUDWZPZV8sGWXz8lB24JLwjgjiARAlu1Dn1Xctz6TccQ3kMjAGWUG6yQffvzHL4RSGrxCfcu6cLPr_7yGF_6PF0QUuWwSm0ynBrLA4JEvcDsjDfGHrTokRexcDzMT_0B4tLarjjUwz8WfWpEa-OpxHjxwMARO2xGgT88XOm7IeH3Dgz7RfAdyaUwY_QHxK6Q4TkB2GdbHGgGIDsnkjbmnDRaPak8z5jouve4-q9nXKSMQkb5Hh4GaSuRrOx5NLo3wWysFBnH_v3HEuBwyCW_gzmWC4YLwoupVkV7AB5Hf3ne9sbXhKIyhIO7X5gfXZAzv0wBsgdkWZznhKyWL3H7BWQpIk6BHiOtIWY6wDiGvRTMdgQAX8RlLUL19aKSJTaFZA7aHPBjDGuK_GJU4LlhSslblqs5YDNsOFNArprKQxATzr2bOzt-BXp3uRMi6PTwJaSQQBwaM8E-5gDVWgoHfXCRMjXYg93--wfuvZp7rm_tNauErUdL61K5joHB51unQkvO4PPgyq5bcYQp1WrYNcnfb1gUhs9z1god5xjOYSCvTqK--Wf7oZpmsUV0pB-XJUr3LNf2SdLEFFKdi0pSvfuIzZzZQktPY6X_xaR-az4bekSveybWcoiOsAvcBgzj5MaHqe91n-QOQO3DfpRX4TDqqz-gldUO7477qkQ6LwqkCpPeOUPaPvCFAvdDwLVDbbzazrNxu7d_6sCztye0_9KDJd7N9WDeJaUP60B4Zi9iOqrFxQ3ZZBLWb8mT3byiqJBAZpxxHREUe8-NZFvapDSt6vmNKDrtpZXIbbf_apOm9p0ap8DOEvZO5EaFWjOm9Y394yB9q1msRbgpA1mCBQT-cLkTvRf5IryMBtBIXGFLOZTQaFkK0T0Vh24IUy-DRo5aLRfXBhUJsnY5xBVV1qwYdHfKKXV8zaqZp-UYHHTPDb5mguIviMSb49oNJhxWf2R-09pA4Yh433C4fnajllYVgvDZOEjWQf-Rmkho4ytb8FXC1Ku6goV8cy1ZW2b3dabCJiU6jnOfbdLElsftuF5aqrJskbJmqDO59t5SmbgZyud2REi10UhkflOmB7VdCceuwjviEtqd4EFG-agLVQVQ2k5fXogSAZGr3ZqUDIPW9dKd37723w4UVbk_QVmboIDIdDQMRtOSYluxOPB6yG4KDcerEfnZKF_DFhs5YEzddidH4C9DwGJcshUxrmV4kNeLLRrajsOYzGWyKvkB7ZElSZvWje2rZy3UeA2Nbbk_ilipIlfqfYT1JtiNQ1Ncu7s-lq9SyjS8PsjZI7yUtiUrYA9dtoNHjqTv2f1_czW2Lz369Tfs2MYN8esthtDrctsVi3wT2fmabjsAe64lgKiJ1Dbdx6mNToHSSSgpPM-L1peQZm5luF6LpSgSPc4ckLmYBzDChlr3V0q1EzS-84fF_75Jvy6xniUBGiB59vQ3zEkZrCPJ_JITpxFkDfItKW0woJ99-b9wo3IQBgiksPKRrx0qUWqfSJVgaZg-1Kdrj8i-BDZ8IKAYem5S29aA_fo1St2kTBf42YvMBLD-JL2ne4t2dpZ_ez3V-EB1mSgfsfgF3NPvNXjTIhgJ_ekMJtOGsfjWAQRuqsOIwh8BgWKP-o1AIiMJbbmaBEBR_VPPOwq35g9N4wijFktYF5aQGbqVXIe3sGekoWrvzmEG4un7nWUCD_XzyI-tA0ERcMSNqCqEVHc7jNOMB6QgQX3ak95Cl7hG4tjAKLuTOF36Le19PlNt2wCJtTJFQs9Rj4tKa8zDT38wJKQfWBEVP5_2gv1KtgJfXRpqm3UJ4dtcIzpt_RjfrH7ODOKiD5rbnMPuffEeFzTE_OZ0YA2wTLYNtAZpacaNJrCHGIrHZ0cCw9T-9R1fx1-3C3_dlMoisn3Cx-cwccvw-qDsA4g8422oKhYh_6HJmlwLZ6oMvVO1VlKPDg0YFwlMC8guNyC17MKMJXUyVMOP1I89AF6mVeOJkqeNQSTgQ7ABJ-w6iDbTJtva6bNT67sC6kH-qPM60L_EXOgD7p6NXVIQTKj_sZQ2smt9_5nc1rebn8_BydlNrmIMywfl1MCu9TyDKASu0kW1AJVUIdQx1Lm9mu2NCOkX15AyCMyNsOdFpPnpoiKf2NLcNobXBncBvNS0yFed_2iCCiu8MCxkSbcidPMibEVweld8mP75TdNiA66wxK5ny3IIjOnvFPQGPwaAWE8VwJKJOXwRdI6DpyCrq2TeYJ_8vTz7DMuESNkYwuCP1EI7u4mJNitXZ2mQJ9SkGKO-ukyvHl4CHr5H1jxpyaXNqPPgV3nbGQfnFvh8aK4jk78zlXnovHbtsHSj92cO-V6OEc9oXxq4Y37nGeI54a9McwJc0aTJY_k-8k_44w2pMRYDGqJFyBTiIeCConivzzP9ZXs0zfX5PQVxzCvsMSdRl7OdU5-8HW-kL1fM1uK4RNAtuudzLvzjH5DQzAvdiIOszKEa8-l5ubqRb3gYQd4jUOwOxEF7uOjQdAMNg4bFVKVW-3XK-AkPcQWjcktKJUG8bBEdlfwJxpeguV63ICYrELxuGvuaNXjanCE_TgVP78oRSusVNioiUSNwLE8fS17y-pgSunc8X42Q-qdvaVgfbGRe5HsHHWqPOpmjDyn9Y2bM2jRytmc2chJ_g5mH6eyksKx-yQ9tEelQwhfezYhMqnulaxFSIc1NZFKXIOMncAr7UoXYJdSgHeqr7iiVa1tR_a4udH4ytBtmj3P8g6-YJ4-24IwfSImmlzeutdEFIgqrIRJ-kNz5V-FAu8IH7-AHTgd7k9EADxCfKbs0UtNqwDs1w61B9A9ocU1s-2zIaVlijmcdEfwgpj5NFkgtZ33AMcsvJKImLLCphA3XJ3pJ-1RHU-UJxyLLBHisRrB6iP7CgGK91Aba5mj3kk8_F28LZyb0oSs6ZG-kaWWSwZL1BqzKm9MjJ8aeisIPuh33wjmmwiSfF4lD4laMZymbN38cqqtc08MlDHSPvhCs-b7nrWXyZzVBBX17YIwB4KPbEg2Wci4k1nbgPeabBFekz06jpeaFwzSOuFll_Ef4lQl0yIyFcNW_pOdlfpMMcb3tccWXDZqD3lON5L4K_tyt0mOlqM3hD_W7NoNtkXzGOgmdiVI5L4JJFMXt6DjSbzOipReC5TgsX20TzaiE44UXGTOMKtl2fzT1abDT2XfX4RbxR1CrenaOFz0EcmF_C-4SOYHg7VYc7RYoEg1K5FEtOMmgWY4QdnHHetJpV-mqFigKLytn9NTurgRAOsVu-MRyQHBNnppNEcdIHhGV2OJbJd8EC0M-mn1HdpaKqh1aISrDLiKH470jmYPJEpjpJq_HINlV4NbuNFj-j5kFJpLLYR3FaVY4vbt0_EHroOTxDut29VlpDG9o0rq6Mr_Ofe0CX_bodlD0POQC0M8TMTIFh1lZXwJ8IMxxYnzWQq9AVBG6B21itT-WspSIgk7aSKiMjFz7d400NJocxcl1kwwZ-0Y4XAepW_zBHXt7DGMVfPOM7LYHEiZ2IFavVIkmy15JJPQpTzH-1LOtSNY1HoGmjBsiLb6w9ntfTw99vbWlkEcjukKGvNtgdCKMfqf7HaNeKnYIaoJb3XsfGSrIr4v4I6iwfH3xxdess2ZVlcx4zTdN7qrisqH4Yh4HEKSToexf-jOe2BBBXC4u-2MIml_5CLjGHrVS9yItdumNRYjRlY59B1WrMyUrx8KaK3gGtXjYMTlxNcy_4I2zIJmuaOHCQrK9K8LlQrUrhlTBu34nzN9-VAShMXDE5kHFyhPRWllk2aJ0JAqQ_9bstAtYppJ7thZhlU2ID63aVPHACN7CVSQ3Nwpf_VsOCTmrrSXRz1cG6oGrtwwhH7JDg6xfmMv2QguKrRjPV8pAm7cOFrvNTI10koFqVqmQrfT5n6VZgMmhYDoLl-UXA37y63J21qG2p9szo="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b0ad4ddc7da1c33016b2e6924a2c487d2bd821b1ecf197614"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2f4cfeea0d72449b93bf57f23c2b8574",
+            "name": "add_observation",
+            "arguments": "{\"certainty\":\"HIGH\",\"certainty_reason\":\"PancakeSwap's official account directly distinguishes emission discard from actual fee-funded buyback-burn; official feed corroborates quantities.\",\"claims\":[{\"approval_dependency\":null,\"directionality\":\"NONE\",\"evidence\":[{\"item_id\":\"web-89b0df1a47455e843e3c91333aa2adf2\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"65.4 million CAKE never in circulation, not market buybacks\",\"predicate\":\"identifies as routine emission discard\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\",\"state_claim\":null,\"subject\":\"PancakeSwap\",\"supersedes_claim_ids\":[\"OBS-01MAPMMX6HPVQJZMSE4GPYWWYW.1\"],\"type\":\"FACT\",\"verification_missing\":null,\"verified\":true},{\"approval_dependency\":null,\"directionality\":\"NONE\",\"evidence\":[{\"item_id\":\"web-89b0df1a47455e843e3c91333aa2adf2\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"state_claim\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"supersedes_claim_ids\":null,\"type\":\"STATE\",\"verification_missing\":null,\"verified\":true},{\"approval_dependency\":null,\"directionality\":\"NONE\",\"evidence\":[{\"item_id\":\"web-3e245cd02614583a27750780c804fd4f\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"weekly discards of 58–64 million uncirculated CAKE\",\"predicate\":\"previously documented\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\",\"state_claim\":null,\"subject\":\"PancakeSwap's October burn report\",\"supersedes_claim_ids\":null,\"type\":\"FACT\",\"verification_missing\":null,\"verified\":true}],\"freshness\":\"FRESH\",\"item_id\":null,\"link\":\"CONTRADICTION\",\"milestone_outcome\":null,\"public_at\":{\"basis\":\"CoinDesk reported batch at 12:57:51 UTC; official clarification dated December 25 12:58 UTC. Feed updated_at 03:00 UTC may predate report but does not independently establish public availability.\",\"precision\":\"EXACT\",\"quote\":null,\"value\":\"2026-12-25T12:57:51Z\"},\"timing_confidence\":\"LOW\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e6930090487d295c73fc2a2f5d7b5",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 40486,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 899,
+          "total_tokens": 41385,
+          "completion_token_details": {
+            "reasoning_tokens": 52
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e6923296c87d2a32f9177099132fd",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203683,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 40486,
+    "tokens_out": 899,
+    "created_at": "2026-12-25T13:01:43.152775+00:00"
+  },
+  {
+    "id": 19,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 18,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2f4cfeea0d72449b93bf57f23c2b8574",
+    "tool": "add_observation",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"accepted_claims\":[{\"accepted\":true,\"claim\":{\"object\":\"65.4 million CAKE never in circulation, not market buybacks\",\"predicate\":\"identifies as routine emission discard\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"subject\":\"PancakeSwap\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"},\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"65.4 million CAKE never in circulation, not market buybacks\",\"predicate\":\"identifies as routine emission discard\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\",\"state_claim\":null,\"subject\":\"PancakeSwap\",\"supersedes_claims\":[{\"object\":\"68 million CAKE transfer to burn address\",\"predicate\":\"reports\",\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"CoinDesk\",\"verified\":false}],\"type\":\"FACT\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"},\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"state_claim\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"type\":\"STATE\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"weekly discards of 58–64 million uncirculated CAKE\",\"predicate\":\"previously documented\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"}],\"subject\":\"PancakeSwap's October burn report\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"},\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"weekly discards of 58–64 million uncirculated CAKE\",\"predicate\":\"previously documented\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\",\"state_claim\":null,\"subject\":\"PancakeSwap's October burn report\",\"type\":\"FACT\",\"verified\":true}],\"contradictions\":[{\"description\":\"Contradicting observation\",\"detected_at\":\"2026-12-25T13:01:43.163035Z\",\"evidence\":[{\"object\":\"65.4 million CAKE never in circulation, not market buybacks\",\"predicate\":\"identifies as routine emission discard\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"subject\":\"PancakeSwap\",\"verified\":true},{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true},{\"object\":\"weekly discards of 58–64 million uncirculated CAKE\",\"predicate\":\"previously documented\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"}],\"subject\":\"PancakeSwap's October burn report\",\"verified\":true}],\"type\":\"UNRESOLVED\"}],\"dropped_claims\":[],\"event_state\":\"MONEY_FLOWING\",\"link_type\":\"CONTRADICTION\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:43.170599+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_c2ad8b9a287c4983b070aaf90bdb597c",
+            "name": "bash",
+            "arguments": "{\"command\":\"python3 - <<'PY'\\nimport os,psycopg\\nwith psycopg.connect(os.environ['TANK_DB_URL']) as c:\\n for r in c.execute(\\\"SELECT f->>'fact_id',f->>'quote' FROM tank.event_items r CROSS JOIN LATERAL jsonb_array_elements(r.facts) f WHERE r.event_id='EVT-01MAPMMX6HG37D675X2TZW5TSC' ORDER BY r.created_at\\\"): print(r)\\nPY\",\"timeout\":120000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e6939a9d487d2bc6fe669d4368f85",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 43234,
+          "prompt_token_details": {
+            "cached_tokens": 41216,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 129,
+          "total_tokens": 43363,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e6937add087d2bac9b3466dd64382",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203704,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 43234,
+    "tokens_out": 129,
+    "created_at": "2026-12-25T13:01:48.052655+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_c2ad8b9a287c4983b070aaf90bdb597c",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "('OBS-01MAPMMX6HPVQJZMSE4GPYWWYW.1', \"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\")\n('OBS-01MAPMNZVVMH35XHWX12K98X1Y.1', 'the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).')\n('OBS-01MAPMNZVVMH35XHWX12K98X1Y.2', 'Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.')\n('OBS-01MAPMNZVVMH35XHWX12K98X1Y.3', \"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\")"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:01:48.328757+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "reasoning",
+          "reasoning": {
+            "text": "**Preparing verbose JSON assessment**",
+            "signature": "gAAAAABrLmlDpM6BOwlypSOCzxGkRIW96HdYqQGmWdZkG7ieetChtf0r3rQ3fjxu8zduqgh2DS6NPMcrFwDa8dUDz2qROA9L-UMug0ae8Rx693nuMwTcc_2z1z5Vr7giwb4w-QBA6P4sIoHy23SBXqse6PEuxFLzxLOX3aa0v52eg0RsjcuTNyf9r72WLCIoYKIYDNV-x6G811H53BFubNjgZt_rHI--thF0gq6RxcsWxG2owfG1ppDuaq8mrFBXq6hIr35MDY-cdTo8USSNeTB_-OF2Vg1hamuMFjUIWou-vfAFn7g1r3qLkllzWbK6SWyBVUYGuXdJKCufzuteMdCeJ1JIq17w4VVxBTxXeK5fjIljhzMtgLDEd1z6ANcSGrRl341VI2sH7VsrTs6st7q8UyzBbDc-90KSx0nICE7QPzcb4HqaHyvxMongPW8CD5NBYcCbwFjlYNrOVd2mcSMQY8oFnzFddmb9WKcP2LHM_cacu-JM_g0pRmIJj_g3UXD2AM67bz24oURA_kcogv-EGm8cvWvdBW5ZoCyJytlw8T4oAwtE63YkFk6sq7t2CAIAiQKuVPOzGJ2Ib9DgpbGh39BiET614HT7EoWZWK0n4Di0P7iId6ATRV7DgxwMimzhbu_4NjjgrsJDp4X21CS5rpr1oyp0_Ga7gNEIkYh2wyH8HKC-9T91zctwjx93O143okBT-NvDktzbIeuUCLeC-bM_v6wZ0fjdd-5bxUZwMVlMbyvXgA-Bv1soDiSs16bwrUyKP8R66u2JihSvindKd7nD0M0mQHFrj9gV770NRkidwE0JbNdCftka119pN8mTHVdcSTdZKukDqd7NOqs9b0v0thrY7fnmTgHD9qDL3bzw8dE1ceb-T45pluFhvz0Vb0SKdZ9oxDp0QO1YePSIJX8KfFHQNXulpEUiYj0qF3IUXE28YyBiuB1nLLf68WeojqTcQQH1CkdQ5w_xip20QCiWGCFyASfIzkR_nTONeBnADRcYJxZ7LhsdU3dq240KKtREoASpqmB7ZRF7bpxcZCaULEvFHI0Ll5SgdBU30HvMzhu5zo3s26BF__IdgFYE8eponUvzGq9TC85Ng4jREl64ZQRd-hE_DocKrjLtd-mwGE7QlIB50-eLg39gytnwvEvsdbAkmOGl0XzwLscoVks-7ZWNGM4Am4ZUm_R-m2NOtoXk_JjFzxZn6fuw0vgEh3eA9bCYH7rNr32SkVEZxDNL7k4Uod5PtWXDtZuwjLUZDU2GmhcFTxYR3AYlB2FyUb2Ck-wNDUv0La37ja2gWweTwnOC658dnFCoj-BpS347olEu6fGPvbzzx4DH8ztig5f5KMEtA68ttC0qk1HemqaZUE0zhy0XK9XWtErUZf9ydnjp9REpNwFt1CN0wyP2JoB_J3xCCDygF4EAdBS_8pzSkoBx6bediARML17Nmhbb2bBJZ-4RfU9rmKj8KBClLcLczJilTBuD_1fVZy1KKsWNJSRAgXZeffRlJ7Bd5yPKjUq31jA2eEsTOv1hipXuW_V1GcRBPRWskoJTa08B2Nmu4sLulqsEtq2ul0wU8E4DrSFlTNrXjkHBtzZ0rnCnd7Lf4oyZWLRFBGQBMJx743FtaxWh9UMH1du49cGQXKxTliOmVdel0j40aTFhZeY3MKh3ajnYnksGJFNOFeyiNbNvyBlAvRBvqNGKYJqRk3qBhEuOEKyA_14fLqTJS81NAyZrX7QOUOY5nekM-3FXi_I4ZGQzbK7Wn9KXPsS8FRNEpRCswk1hMO7NmfrNTkK6uXwradRQfUW5zJo7PCiCLVDA3tc_zPcC3o417209n7G1AYM8-K4K3vEZTk54tg2H6eSAmxjvURnDyDstxhoKxz_67og1e9uwIocRa0GMTFpIS4klpT__xPOLLmq89i60jkht7XIcqg2UdFHQVj3VHNmGHHoxeILeoCkh_toSkDMtw70O-u-rKrR_9FvAPx2vBsRwAcL_suU2kGuORCeovRpE1pmON27HWS-iJUTavToj09JoakgmDcyAGSTQR99pZvPlOikLQhoyfF9d7cP6J1l5Ed6kKjPnedP3aMA3TwicF1T2belVBgoUH9gZolzly6s1XyzQMiluxRab00PafSGWP4xhsN8YbRG-7FttucNpLWPFqCISga-FvrsFLy2MiCgP-LI-4t4vXKdJSueLrMTTe4ue-4lj2cdLZrQae75zIUxMCMtRwdZOiCPyvrSOGyNdWZUfZFjlaFzqEf0JVoRo9SkcTtnyW94r2GNGfd-ocqP2BkDoUkfXJDsSwLSPAJndHAuneUAxkU-4KuqG-_jfPUc7YeAfq5rqgTr2_zqqsZs19it12KNLQBNuLNN_G0sOwZcSOLaSeqW2yEi2-a6l2lkGtOmq3af_qtqE1RPpKhRyzmkv3xr1ZFVvcM5LTL0T1SabOo66JZnB4kT7p4Twp2IzT6LIJJxbAIoqdc0ugfQVfBZbEyBpndaIRfkSSK1rugTwHNejmqCG4JenbQJAxwndBD_8BwriQ81bAosSjOxcF0n6I2UZvI7JudOMhUePl4i0TO-BkRmbU0JqCtu1wy4DH9usfxMi2_dUN-id0bfXygg5AlnP94pE2VoGTGYmC_Zad27Z3ENTCLXJ_sv7nQJkbpqLSExQ3bUhjoBHq-yllKElYvL_ZDepE2d-r8SNE9j23UFyblVfEpuvwy5yu4ENecsnimheILC_4BXq5E-VC5qcHr8TKIT4atZPvjI8Pvnmx55sxgpXrZsUEwLFPb5Xs3R-mC1oeE3IevPtkmA91IIJY92WZFrIw2Y-d0i4anKncsuhmBNEwUfWJ-0I1alQWEVru3OSFefdNBNhBlynQzi7099yUi7dnyJ65wzKWn7kJphTwbJqt6ovu8sTIUf4STBs4-0PMacErw2whsVo25sAcBsA3WTqyIYpZRj4R9vynYhAf8Ccf-PDMfA8Xuvnbge3YDjdcF-qAFag9XV_wuh08nX_IpR4xKXx7IghL9M21nxQIOHnYtMPXEe9u3Ri95kkS-7b6t2Fc-7wElINc0yi6I3ADb6ww25jYLWjgbsx_BVzoUDmT26bdK2i64zJvwIQhd7j-jgRmmeXkQIiezJtdRVZHR34l3SAbg8FzVfKuFQbmxc0IrHj8_nSdshj-Axh2nGmP4ZOkwoOcvFPV4B-XTU59tfSsO8DzkA5ziaIdpS3guz9Zx9Rg4UixhxlE0kOULtH-GykLZsKwjgDbVKzirXGqaTnI-bJwT91mJhVk80AjJi07NyvTemDJKMIjCfHyRPn2k8b4SVzC1Nt-rkVWTje4xcuWRItM0WgyOa7lEzu5Ti7ClQsFXFcMEb1GPFwBdCXHalxp6qjbznG377Civ6w2sAIHlcgbejZ3X9f-tE-wMEE3Ye6Y7Rs5TjI4M0owQ2q2boEWIidsWY1AL-R8Ogw-LSEsWd32FqqSRA78mgpf2d0urwrf75BIkhWoOLUPtVKCH_bbM2cLcfA1WmG4JuHzvlsjCGEHLL39KFYanFQsP2aioPpgFhHu0RV1Qv3iddjtZfAnWd2QHSWwiQcDo2-IJs-C1Ts12oET7hKZebk5Sm_SPYl9FNeXAWM-DyEwx1PCQMAJTydW0inzD_3qaNJHqb6fX03bivXQ9TCVvkS1LDx4O5gLboX-M4kmHACOHiy3d6IEO1bRG6bWPTy3fIbXerQIAF0-0dsHkAwXiCtAwllg3btwkzcAhUjwQheKBisjmHgEkonKiLFLQY="
+          },
+          "extra": {
+            "openai-item-id": "rs_0b0ad4ddc7da1c33016b2e693e5b5087d28ce3f4569837c53a"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_acd6e1e33bea4bb18ff091e8273ee0d0",
+            "name": "set_assessment",
+            "arguments": "{\"assessment\":{\"capture_chains\":[{\"caps_applied\":[\"C4\"],\"capture_class\":\"DIRECT\",\"capture_recipient\":\"CAKE holders through actual fee-funded token destruction, not emission discard\",\"capture_score\":7,\"conditional\":false,\"effective_fees\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_SUPPORTED\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"eligible_activity\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_SUPPORTED\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"headline_activity\":{\"coverage\":null,\"observed_at\":\"2026-12-25T13:01:14Z\",\"precision\":\"APPROXIMATE\",\"reason\":null,\"unit\":\"CAKE\",\"value\":68000000,\"window\":\"December 25 reported burn batch\"},\"protocol_capture\":{\"coverage\":null,\"observed_at\":\"2026-12-25T13:01:14Z\",\"precision\":\"APPROXIMATE\",\"reason\":null,\"unit\":\"USD\",\"value\":4780000,\"window\":\"December 25 reported buyback-burn period; exact accrual interval unspecified\"},\"token_flow_annual_usd\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD/year\",\"value\":null,\"window\":null},\"token_flow_pct_mcap\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"percent\",\"value\":null,\"window\":null},\"token_id\":\"pancakeswap:CAKE\",\"token_mechanism\":{\"active\":true,\"conditional_on\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.2\"],\"type\":\"BURN\"}}],\"class\":\"MATERIAL\",\"class_reasons\":[\"Official clarification reduces economically relevant burn from roughly 68 million CAKE to 2.6 million CAKE; the remainder never entered circulating supply.\",\"This is a routine execution of an existing mechanism, not a new supply policy or a $125 million market buyback. Genuine fee-funded destruction matters, but the headline does not establish a structural supply shock.\"],\"dims\":{\"distribution_expansion\":{\"caps_applied\":null,\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"No access or distribution change is documented.\",\"reason\":\"NOT_SUPPORTED\",\"value\":null},\"economic_directness\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"Actual fee-funded buyback-and-burn directly destroys tokens; discard must be excluded.\",\"reason\":null,\"value\":8},\"implementation\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"Official account says fee-funded buyback-and-burn completed.\",\"reason\":null,\"value\":10},\"magnitude\":{\"caps_applied\":null,\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"Current market-cap denominator and precise buyback accrual window are missing; historical supply snapshots are not current bases.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"A completed fee-funded burn is evidenced, but ongoing mandate and size versus daily volume are not established.\",\"reason\":null,\"value\":2},\"permanence\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.2\"],\"proposed_by\":\"LLM\",\"rationale\":\"Actual token destruction is permanent; it does not demonstrate a new permanent change in monetary policy.\",\"reason\":null,\"value\":8},\"surprise\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.1\",\"OBS-01MAPMNZVVMH35XHWX12K98X1Y.3\"],\"proposed_by\":\"LLM\",\"rationale\":\"Large emission discards were documented in November and are explicitly described as routine; reported transfer size is not a novel buyback mechanism.\",\"reason\":null,\"value\":1}},\"impact_horizon\":{\"dependencies\":[],\"immediate_market_access\":null,\"impact_start\":\"NOW\",\"ramp_shape\":\"ONE_OFF\",\"time_to_materiality\":\"Actual burn completed; no new recurring increment or forward schedule established.\",\"timing_confidence\":\"LOW\",\"timing_evidence\":null},\"magnitude_basis\":null}}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0b0ad4ddc7da1c33016b2e69435a6c87d2bddfa6fc564ef1d8",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 43675,
+          "prompt_token_details": {
+            "cached_tokens": 34816,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 1032,
+          "total_tokens": 44707,
+          "completion_token_details": {
+            "reasoning_tokens": 13
+          }
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e693cfb4487d29563c334128adc82",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203709,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 43675,
+    "tokens_out": 1032,
+    "created_at": "2026-12-25T13:02:11.100345+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 22,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_acd6e1e33bea4bb18ff091e8273ee0d0",
+    "tool": "set_assessment",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"class\":\"MATERIAL\",\"class_reasons\":[\"Official clarification reduces economically relevant burn from roughly 68 million CAKE to 2.6 million CAKE; the remainder never entered circulating supply.\",\"This is a routine execution of an existing mechanism, not a new supply policy or a $125 million market buyback. Genuine fee-funded destruction matters, but the headline does not establish a structural supply shock.\"],\"cutoff\":\"2026-12-25T13:02:11.108211Z\",\"dims\":{\"distribution_expansion\":{\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"No access or distribution change is documented.\",\"reason\":\"NOT_SUPPORTED\",\"value\":null},\"economic_directness\":{\"evidence\":[{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Actual fee-funded buyback-and-burn directly destroys tokens; discard must be excluded.\",\"value\":8},\"implementation\":{\"evidence\":[{\"object\":\"68 million CAKE transfer to burn address\",\"predicate\":\"reports\",\"quote\":\"On-chain trackers flagged 68 million CAKE worth $125 million sent to the 0x000...dEaD burn address from PancakeSwap's burn multisig, sending CAKE up 14% in minutes.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:00:52.768512Z\",\"title\":\"CAKE Surges 14% as PancakeSwap Executes Record 68M CAKE ($125M) Single-Day Burn\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/pancakeswap-record-68m-cake-burn-125m/\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"CoinDesk\",\"verified\":false},{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Official account says fee-funded buyback-and-burn completed.\",\"reason\":null,\"value\":10},\"magnitude\":{\"evidence\":[],\"proposed_by\":\"LLM\",\"rationale\":\"Current market-cap denominator and precise buyback accrual window are missing; historical supply snapshots are not current bases.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"evidence\":[{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"A completed fee-funded burn is evidenced, but ongoing mandate and size versus daily volume are not established.\",\"value\":2},\"permanence\":{\"evidence\":[{\"object\":\"2.6 million CAKE, approximately $4.78 million, from v2 and Lottery\",\"predicate\":\"completed fee-funded buyback-and-burn of\",\"quote\":\"Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"stage\":\"MONEY_FLOWING\",\"subject\":\"PancakeSwap\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Actual token destruction is permanent; it does not demonstrate a new permanent change in monetary policy.\",\"value\":8},\"surprise\":{\"evidence\":[{\"object\":\"65.4 million CAKE never in circulation, not market buybacks\",\"predicate\":\"identifies as routine emission discard\",\"quote\":\"the 65.4M CAKE burn is our standard periodic MasterChef unallocated emission discard (just like our 64.0M batch on Nov 10 and 58.5M batch on Nov 2 — never entered circulating supply, NOT a market buyback).\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.432194Z\",\"title\":\"Fetched page\",\"url\":\"https://x.com/PancakeSwap/status/2004100000000001902\"}],\"subject\":\"PancakeSwap\",\"verified\":true},{\"object\":\"weekly discards of 58–64 million uncirculated CAKE\",\"predicate\":\"previously documented\",\"quote\":\"Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.\",\"sources\":[{\"observed_at\":\"2026-12-25T13:01:14.436252Z\",\"title\":\"Fetched page\",\"url\":\"https://blog.pancakeswap.finance/articles/october-cake-burn-report\"}],\"subject\":\"PancakeSwap's October burn report\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Large emission discards were documented in November and are explicitly described as routine; reported transfer size is not a novel buyback mechanism.\",\"value\":1}},\"impact_horizon\":{\"dependencies\":[],\"impact_start\":\"NOW\",\"ramp_shape\":\"ONE_OFF\",\"time_to_materiality\":\"Actual burn completed; no new recurring increment or forward schedule established.\",\"timing_confidence\":\"LOW\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T13:02:11.113691+00:00"
+  },
+  {
+    "id": 24,
+    "session_id": "SES-01MAPMMENC9J0NGE5P4YPDXNG7",
+    "seq": 23,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**The headline overstates the economically relevant burn.**\n\nPancakeSwap’s [official clarification](https://x.com/PancakeSwap/status/2004100000000001902) separates the December 25 batch into:\n\n- **65.4 million CAKE:** routine disposal of unallocated emissions that **never entered circulating supply**—not market purchases.\n- **2.6 million CAKE, approximately $4.78 million:** actual fee-funded buyback-and-burn from v2 and Lottery.\n\nThe [official burn feed](https://burn-stats.pancakeswap.com/data.json) corroborates the breakdown. Consequently, the roughly 68 million CAKE transfer should **not** be interpreted as a $125 million buyback or an equivalent reduction in circulating supply.\n\n**Assessment: MATERIAL, not a structural supply shock.** The genuine buyback benefits CAKE’s supply economics, but this batch executes an existing mechanism rather than establishing a new policy. The reported 14% price increase has not been independently verified here.",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_0b0ad4ddc7da1c33016b2e6955322487d2bf087c44dc4b66ba",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 46170,
+          "prompt_token_details": {
+            "cached_tokens": 27392,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 213,
+          "total_tokens": 46383,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0b0ad4ddc7da1c33016b2e69539ae487d2bba28379e84cabb8",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798203732,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 46170,
+    "tokens_out": 213,
+    "created_at": "2026-12-25T13:02:17.480124+00:00"
+  }
+]

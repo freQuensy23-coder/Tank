@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S01_arkham_satoshi_spoof",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 414.7,
+  "llm_requests": 39,
+  "input_tokens": 2038505,
+  "output_tokens": 9955,
+  "events_count": 2,
+  "cards_count": 2,
+  "watches_count": 1,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T15:07:20.821489+00:00",
+  "warning": null,
+  "error": null
+}

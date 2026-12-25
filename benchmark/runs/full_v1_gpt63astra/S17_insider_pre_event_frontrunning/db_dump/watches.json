@@ -1,0 +1,136 @@
+[
+  {
+    "watch_id": "CND-01MAPRHP2QFGDVK0C6F1DP48R0",
+    "event_id": "EVT-01MAPRF9PVE4DGZD75FKAATAJ7",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:09:16.369175+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:09:16.369175+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPRHP2RQ9DV5N6K2P7DZG0H",
+    "event_id": "EVT-01MAPRF9PVE4DGZD75FKAATAJ7",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:09:16.369175+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:09:16.369175+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPRHP2SY31EFQ8PCEV49MND",
+    "event_id": "EVT-01MAPRF9PVE4DGZD75FKAATAJ7",
+    "token_id": "aerodrome:AERO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:09:16.369175+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:09:16.369175+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPRKKYBG35DV0CDMBXR24AQ",
+    "event_id": "EVT-01MAPRF9PVE4DGZD75FKAATAJ7",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Have Coinbase or Aero disclosed attributable Prime executions, net fees or tagged addresses on Base/Ethereum? Compare incremental fees with $24,500/day for 10% uplift, accounting for displaced trades. Report only decision-relevant evidence; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T20:10:19.722121+00:00",
+    "expires_at": "2026-12-28T14:10:19.722121+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:10:19.722121+00:00",
+    "every_min": 360
+  }
+]

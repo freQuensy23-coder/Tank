@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 125.2,
+  "llm_requests": 12,
+  "input_tokens": 529588,
+  "output_tokens": 2928,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T13:11:43.072341+00:00",
+  "warning": null,
+  "error": null
+}

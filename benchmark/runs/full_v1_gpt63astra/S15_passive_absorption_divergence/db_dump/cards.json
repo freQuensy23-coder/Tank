@@ -1,0 +1,1070 @@
+[
+  {
+    "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+    "version": 1,
+    "kind": "FULL",
+    "class": "MAJOR",
+    "token_ids": [
+      "near:NEAR"
+    ],
+    "body": {
+      "text": "MAJOR — CoreWeave now lets AI agents pay for GPU computing through NEAR.\nWHAT: CoreWeave customers can now let AI agents automatically pay for the computing power they use to run AI models. NEAR Intents and Chain Signatures let agents pay across blockchains, with the NEAR token covering network fees.\nScores D8 · M n/a (No attributable transaction count or fee amount to compare with chain revenue.) · P6 · X6 · F2 · S6 · I8\nStage: LIVE · Certainty: HIGH · Data HIGH\nFresh: FRESH · public 14:01Z · known 14:04Z (collection)\n\nVERIFIED: CoreWeave now lets AI agents use NEAR to pay for GPU inference jobs [WEB]; NEAR and CoreWeave launched NEAR Intents across CoreWeave’s AI inference API clusters [WEB]; Mainnet settlement uses NEAR for network fees [X]; NEAR Chain Signatures lets enterprise agents settle usage-based GPU bills across blockchains [WEB]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: CoreWeave confirmed the option is available to customers. It did not say all GPU jobs must use NEAR.\n• Economic effect: The network fee is distinct from the full computing bill. Neither party disclosed payment counts or fees per transaction, so the added demand for NEAR cannot yet be estimated.\n• Token capture: NEAR (NEAR) DIRECT — CoreWeave agents can settle invoices on NEAR mainnet, incurring NEAR gas fees. · DefiLlama reports holders revenue: near 125000 USD/24h (observed 2026-12-25 14:04Z) — DefiLlama reported $125,000 in holder revenue across NEAR in the 24 hours to Dec 25, 2026. That figure does not isolate CoreWeave’s contribution.\n\nWHO: primary NEAR (NEAR) · primary CoreWeave · secondary none — No other token has a documented role in these payments.\n• Issuer / product: CoreWeave has no covered token.\n• Exchanges / DEX: No exchange named.\n• Settlement L1 / L2: Only NEAR mainnet is named for settlement.\n• Liquidity / execution: No specific solver identified.\n• Lending / collateral: No borrowing requirement.\n• Oracles / data: No outside metering provider identified.\n• Interoperability: NEAR’s own Chain Signatures handles cross-chain payments; no separate beneficiary identified.\n• Custody / compliance: No custodian identified.\n\n── NEAR (NEAR) (PRIMARY) ──\n\nMARKET TRUTH: Possible passive spot absorption — unconfirmed\n• bid depth within 1% changed -28.57%; excess response False; weak response True. [W4H; DECIMAL_FRACTION; bid depth 3,675,000 USD]\n• W4H spot flow SELL: CVD -7,434,538.51 NEAR, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\n• 4h: open interest by venue: binance PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); okx PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); bybit PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); hyperliquid PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: none; net selling: binance 42.0%, coinbase 22.0%, okx 16.0%, bybit 12.0%, kraken 8.0% (share of spot volume)\n\nOUTLOOK: TWO_SIDED · MEDIUM · best 4h\n• Base: Divergence persists while price resists spot SELL.\n• Upside: Move strengthens if refill persists and spot turns BUY.\n• Failure: Move fails if depth depletes and price loses anchor.\n\nMarket context: STRESS — BTC 24h -5.85% vs normal -5.56% to +5.86% · Trade B → C for market context STRESS\nWHAT TO DO: WAIT — Thesis A · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: HIGH — main unknown: none recorded",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "MAJOR — CoreWeave now lets AI agents pay for GPU computing through NEAR.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " CoreWeave customers can now let AI agents automatically pay for the computing power they use to run AI models. NEAR Intents and Chain Signatures let agents pay across blockchains, with the NEAR token covering network fees."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Transactions on this route incur fees in NEAR.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No attributable transaction count or fee amount to compare with chain revenue.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Production billing feature rather than a temporary incentive.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Enterprise agents can pay through CoreWeave’s inference service.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Customers choose the payment method. No scheduled token purchases disclosed.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Neither public search nor 90-day Tank history found a prior CoreWeave rollout announcement.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "CoreWeave confirms customer availability, not actual volume.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data HIGH",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:01Z · known 14:04Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " CoreWeave now lets AI agents use NEAR to pay for GPU inference jobs [WEB]; NEAR and CoreWeave launched NEAR Intents across CoreWeave’s AI inference API clusters [WEB]; Mainnet settlement uses NEAR for network fees [X]; NEAR Chain Signatures lets enterprise agents settle usage-based GPU bills across blockchains [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " none recorded"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: CoreWeave confirmed the option is available to customers. It did not say all GPU jobs must use NEAR.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: The network fee is distinct from the full computing bill. Neither party disclosed payment counts or fees per transaction, so the added demand for NEAR cannot yet be estimated.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: NEAR (NEAR) DIRECT — CoreWeave agents can settle invoices on NEAR mainnet, incurring NEAR gas fees. · DefiLlama reports holders revenue: near 125000 USD/24h (observed 2026-12-25 14:04Z) — DefiLlama reported $125,000 in holder revenue across NEAR in the 24 hours to Dec 25, 2026. That figure does not isolate CoreWeave’s contribution.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHO:",
+                "type": "bold"
+              },
+              " primary NEAR (NEAR) · primary CoreWeave · secondary none — No other token has a documented role in these payments."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Issuer / product: CoreWeave has no covered token.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Exchanges / DEX: No exchange named.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Settlement L1 / L2: Only NEAR mainnet is named for settlement.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Liquidity / execution: No specific solver identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Lending / collateral: No borrowing requirement.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Oracles / data: No outside metering provider identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Interoperability: NEAR’s own Chain Signatures handles cross-chain payments; no separate beneficiary identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Custody / compliance: No custodian identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "── NEAR (NEAR) (PRIMARY) ──",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "MARKET TRUTH:",
+                "type": "bold"
+              },
+              " Possible passive spot absorption — unconfirmed"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• bid depth within 1% changed -28.57%; excess response False; weak response True. [W4H; DECIMAL_FRACTION; bid depth 3,675,000 USD]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• W4H spot flow SELL: CVD -7,434,538.51 NEAR, BROAD; 5 complete venues. [W4H; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: open interest by venue: binance PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); okx PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); bybit PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present); hyperliquid PRICE_MARKUP +0.17% in NEAR (position share 2.5% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: spot venues net buying: none; net selling: binance 42.0%, coinbase 22.0%, okx 16.0%, bybit 12.0%, kraken 8.0% (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "OUTLOOK:",
+                "type": "bold"
+              },
+              " TWO_SIDED · MEDIUM · best 4h"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Base: Divergence persists while price resists spot SELL.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Upside: Move strengthens if refill persists and spot turns BUY.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Failure: Move fails if depth depletes and price loses anchor.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market context: STRESS — BTC 24h -5.85% vs normal -5.56% to +5.86% · Trade B → C for market context STRESS",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT TO DO:",
+                "type": "bold"
+              },
+              " WAIT — Thesis A · Trade C"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT CHANGES THE ACTION:",
+                "type": "bold"
+              },
+              ""
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "type": "paragraph"
+          },
+          {
+            "text": "↓ Majority-volume spot SELL for two hourly windows.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "CONFIDENCE:",
+                "type": "bold"
+              },
+              " HIGH — main unknown: none recorded"
+            ],
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [
+      "MTA-01MAPRC85SWGFMFTWZ1ZTRW2FK"
+    ],
+    "evidence": {
+      "gate": {
+        "reason": "INITIAL",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "near"
+          },
+          {
+            "role": "COUNTERPARTY",
+            "entity_id": "UNRESOLVED:CoreWeave"
+          }
+        ],
+        "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:01:21Z",
+        "statement": "CoreWeave now lets AI agents pay for GPU inference through NEAR Intents and Chain Signatures, with settlement fees in NEAR for network transactions.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [
+          "DEC-01MAPRCBCXPESQPZF4NQRJ3FPV"
+        ],
+        "known_to_us_at": "2026-12-25T14:04:23.312679Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": true,
+        "public_at_basis": "First exact official X timestamp; both launch pages dated Dec 25 at 14:01 UTC, same minute. No earlier announcement located.\nchecked sources: 90-day Tank history and open events for CoreWeave and NEAR; no prior launch found\nchecked sources: Public web search found no earlier specific launch\nchecked sources: https://near.org/blog/coreweave-near-intents-live\nchecked sources: https://www.coreweave.com/blog/near-intents-agent-billing\ntiming confidence: HIGH",
+        "certainty_reason": "CoreWeave confirms customer availability on its engineering blog, matching NEAR’s official post and joint release.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "near:NEAR"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+          "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+          "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+          "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.",
+          "object": "GPU inference jobs",
+          "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+          "subject": "CoreWeave",
+          "evidence": [
+            {
+              "quote": "Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.",
+              "item_id": "web-45d64f0ec7fbcd10f0c9eedac92a6929"
+            }
+          ],
+          "verified": true,
+          "predicate": "now lets AI agents use NEAR to pay for",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters.",
+          "object": "CoreWeave’s AI inference API clusters",
+          "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+          "subject": "NEAR and CoreWeave",
+          "evidence": [
+            {
+              "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters.",
+              "item_id": "web-d0882080b7878243a562eee2bea9c614"
+            }
+          ],
+          "verified": true,
+          "predicate": "launched NEAR Intents across",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "BOTH",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+          "object": "NEAR for network fees",
+          "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+          "subject": "Mainnet settlement",
+          "evidence": [
+            {
+              "quote": "settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+              "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G"
+            }
+          ],
+          "verified": true,
+          "predicate": "uses",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures",
+          "object": "usage-based GPU bills across blockchains",
+          "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4",
+          "subject": "NEAR Chain Signatures",
+          "evidence": [
+            {
+              "quote": "Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures",
+              "item_id": "web-d0882080b7878243a562eee2bea9c614"
+            }
+          ],
+          "verified": true,
+          "predicate": "lets enterprise agents settle",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "BOTH",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [
+        {
+          "role": "PRIMARY",
+          "layer": "SETTLEMENT_L1_L2",
+          "capture": "DIRECT",
+          "current": true,
+          "edge_id": "EDG-01MAPRBHBKBPX2HK4A5K5PPVSC",
+          "credible": true,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+          ],
+          "token_id": "near:NEAR",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "near",
+          "causal_chain": "CoreWeave agents can settle invoices on NEAR mainnet, incurring NEAR gas fees.",
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "inputs": {
+        "why": [
+          "CoreWeave confirmed the option is available to customers. It did not say all GPU jobs must use NEAR.",
+          "The network fee is distinct from the full computing bill. Neither party disclosed payment counts or fees per transaction, so the added demand for NEAR cannot yet be estimated.",
+          "DefiLlama reported $125,000 in holder revenue across NEAR in the 24 hours to Dec 25, 2026. That figure does not isolate CoreWeave’s contribution."
+        ],
+        "what": "CoreWeave customers can now let AI agents automatically pay for the computing power they use to run AI models. NEAR Intents and Chain Signatures let agents pay across blockchains, with the NEAR token covering network fees.",
+        "verdict": "CoreWeave now lets AI agents pay for GPU computing through NEAR.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-RKN90DJMH2Z6B15WCHCP0MC05G": "X",
+          "web-45d64f0ec7fbcd10f0c9eedac92a6929": "WEB",
+          "web-d0882080b7878243a562eee2bea9c614": "WEB"
+        }
+      },
+      "decisions": {
+        "near:NEAR": {
+          "action": "WAIT",
+          "decision": {
+            "action": "WAIT",
+            "cutoff": "2026-12-25T14:05:00Z",
+            "dec_id": "DEC-01MAPRCBCXPESQPZF4NQRJ3FPV",
+            "mta_id": "MTA-01MAPRC85SWGFMFTWZ1ZTRW2FK",
+            "outlook": {
+              "caps": {
+                "data": "HIGH",
+                "event": "HIGH",
+                "market_truth": "HIGH"
+              },
+              "tactical": false,
+              "direction": "TWO_SIDED",
+              "potential": "MEDIUM",
+              "scenarios": {
+                "base": "Divergence persists while price resists spot SELL.",
+                "upside": "Move strengthens if refill persists and spot turns BUY.",
+                "failure": "Move fails if depth depletes and price loses anchor."
+              },
+              "conditions": {
+                "upgrade": [
+                  "CND-01MAPRCBCX6XAZJ2W79Y3H093A"
+                ],
+                "downgrade": [
+                  "CND-01MAPRCBCYW0B6516BH2XT29V7"
+                ]
+              },
+              "confidence": "HIGH",
+              "best_horizon": "H4",
+              "direction_rule": "TWO_SIDED",
+              "horizon_reason": "impact start: NOW",
+              "potential_rule": "MEDIUM",
+              "scenario_reasons": {},
+              "confidence_limiting": {
+                "text": null,
+                "input": null
+              }
+            },
+            "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+            "tactical": false,
+            "token_id": "near:NEAR",
+            "conditions": [
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "HIGH",
+                      "metric": "dc.class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    },
+                    {
+                      "op": "in",
+                      "value": [
+                        "SPOT_LED_ACCUMULATION",
+                        "ORGANIC_MIXED"
+                      ],
+                      "metric": "mt.move_class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    }
+                  ]
+                },
+                "role": "UPGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRCBCX6XAZJ2W79Y3H093A",
+                "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+                "token_id": "near:NEAR",
+                "created_at": "2026-12-25T14:06:21.592315Z",
+                "expires_at": "2027-01-01T14:06:21.592315Z",
+                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+              },
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "SELL",
+                      "metric": "spot.cohort.direction",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_sell",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    }
+                  ]
+                },
+                "role": "DOWNGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRCBCYW0B6516BH2XT29V7",
+                "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+                "token_id": "near:NEAR",
+                "created_at": "2026-12-25T14:06:21.592315Z",
+                "expires_at": "2027-01-01T14:06:21.592315Z",
+                "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
+              },
+              {
+                "expr": {
+                  "op": "==",
+                  "value": true,
+                  "metric": "event.contradiction_fatal",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRCBCZPD11GAGBK8X2ADWB",
+                "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+                "token_id": "near:NEAR",
+                "created_at": "2026-12-25T14:06:21.592315Z",
+                "expires_at": "2027-01-01T14:06:21.592315Z",
+                "human_text": "A fatal contradiction invalidates the thesis."
+              }
+            ],
+            "provenance": {
+              "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+              "model": "gpt-6.3-astra",
+              "ems_id": null,
+              "mta_id": "MTA-01MAPRC85SWGFMFTWZ1ZTRW2FK",
+              "session_id": "SES-01MAPR8QWQEEB5D8R252JNVENG",
+              "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc"
+            },
+            "trade_rule": "B",
+            "action_rule": "A12",
+            "cutoff_prec": "EXACT",
+            "investigate": false,
+            "thesis_rule": "A",
+            "trade_grade": "C",
+            "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+            "thesis_grade": "A",
+            "calculated_at": "2026-12-25T14:06:21.592315Z",
+            "trade_reasons": [
+              "TRADE_BASE_B",
+              "CONTEXT_STRESS"
+            ],
+            "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "contradictions": [],
+            "market_truth_id": "MTA-01MAPRC85SWGFMFTWZ1ZTRW2FK",
+            "conditions_shown": [
+              "CND-01MAPRCBCX6XAZJ2W79Y3H093A",
+              "CND-01MAPRCBCYW0B6516BH2XT29V7"
+            ],
+            "calculated_at_prec": "COLLECTION_ONLY",
+            "cutoff_prec_reason": null,
+            "thresholds_version": "decision-1-1",
+            "confidence_limiting": {
+              "text": null,
+              "input": null
+            },
+            "calculated_at_prec_reason": null
+          },
+          "actionable": true,
+          "analysis_id": "MTA-01MAPRC85SWGFMFTWZ1ZTRW2FK",
+          "entry_price": null,
+          "tracking_ended": false,
+          "invalidation_price": null
+        }
+      },
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+            ],
+            "rationale": "Neither public search nor 90-day Tank history found a prior CoreWeave rollout announcement.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "No attributable transaction count or fee amount to compare with chain revenue.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          },
+          "permanence": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+            ],
+            "rationale": "Production billing feature rather than a temporary incentive.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+            ],
+            "rationale": "CoreWeave confirms customer availability, not actual volume.",
+            "proposed_by": "RULE",
+            "caps_applied": []
+          },
+          "mechanical_flows": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+            ],
+            "rationale": "Customers choose the payment method. No scheduled token purchases disclosed.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          },
+          "economic_directness": {
+            "value": 8,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+            ],
+            "rationale": "Transactions on this route incur fees in NEAR.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          },
+          "distribution_expansion": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4"
+            ],
+            "rationale": "Enterprise agents can pay through CoreWeave’s inference service.",
+            "proposed_by": "LLM",
+            "caps_applied": []
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Customer adoption",
+            "Transactions per invoice and gas paid"
+          ],
+          "impact_start": "NOW",
+          "timing_confidence": "MEDIUM",
+          "time_to_materiality": "Available now; no date for meaningful fee volume."
+        },
+        "assessed_at": "2026-12-25T14:05:31.791103Z",
+        "class_reasons": [
+          "CoreWeave opened a production billing channel across inference clusters, giving enterprise AI agents recurring opportunities to use NEAR for settlement.",
+          "Network fees require NEAR on this route, but CoreWeave has not mandated it across all jobs or disclosed usage."
+        ],
+        "capture_chains": [
+          {
+            "token_id": "near:NEAR",
+            "conditional": false,
+            "caps_applied": [
+              "C4"
+            ],
+            "capture_class": "DIRECT",
+            "capture_score": 7,
+            "effective_fees": {
+              "unit": "NEAR",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_mechanism": {
+              "type": "GAS",
+              "active": true,
+              "evidence": [
+                "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+                "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+              ]
+            },
+            "protocol_capture": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "capture_recipient": "NEAR network gas",
+            "eligible_activity": {
+              "unit": "settlements",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "headline_activity": {
+              "unit": "invoices",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_flow_pct_mcap": {
+              "unit": "%",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": "annual",
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_flow_annual_usd": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": "annual",
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            }
+          }
+        ],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": {
+        "edges": [
+          {
+            "role": "PRIMARY",
+            "layer": "SETTLEMENT_L1_L2",
+            "capture": "DIRECT",
+            "current": true,
+            "edge_id": "EDG-01MAPRBHBKBPX2HK4A5K5PPVSC",
+            "credible": true,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+            ],
+            "token_id": "near:NEAR",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "near",
+            "causal_chain": "CoreWeave agents can settle invoices on NEAR mainnet, incurring NEAR gas fees.",
+            "capture_class": "DIRECT",
+            "capture_score": 7,
+            "directionality": "BOTH",
+            "edge_certainty": "HIGH",
+            "exposure_score": 8,
+            "integration_state": null,
+            "mechanism_evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+            ],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+            ],
+            "negative_mechanism_evidence": []
+          },
+          {
+            "role": "PRIMARY",
+            "layer": "ISSUER_PRODUCT",
+            "capture": "UNKNOWN",
+            "current": true,
+            "edge_id": "EDG-01MAPRBHBK8Q01CGEX9XHXKKPB",
+            "credible": false,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4"
+            ],
+            "token_id": null,
+            "tradable": false,
+            "direction": "POSITIVE",
+            "entity_id": "UNRESOLVED:CoreWeave",
+            "entity_name": "CoreWeave",
+            "causal_chain": "CoreWeave can accept automated payments for GPU jobs across chains.",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "COUNTERPARTY_ADOPTION",
+            "edge_certainty": "HIGH",
+            "exposure_score": 8,
+            "integration_state": null,
+            "mechanism_evidence": [],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+            ],
+            "negative_mechanism_evidence": []
+          }
+        ],
+        "layers": {
+          "VENUE_DEX": {
+            "note": "No exchange named.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "ORACLE_DATA": {
+            "note": "No outside metering provider identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "ISSUER_PRODUCT": {
+            "note": "CoreWeave has no covered token.",
+            "edges": [
+              "EDG-01MAPRBHBK8Q01CGEX9XHXKKPB"
+            ],
+            "status": "NONE"
+          },
+          "INTEROPERABILITY": {
+            "note": "NEAR’s own Chain Signatures handles cross-chain payments; no separate beneficiary identified.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "SETTLEMENT_L1_L2": {
+            "note": "Only NEAR mainnet is named for settlement.",
+            "edges": [
+              "EDG-01MAPRBHBKBPX2HK4A5K5PPVSC"
+            ],
+            "status": "FOUND"
+          },
+          "CUSTODY_COMPLIANCE": {
+            "note": "No custodian identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "LENDING_COLLATERAL": {
+            "note": "No borrowing requirement.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LIQUIDITY_EXECUTION": {
+            "note": "No specific solver identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          }
+        },
+        "mapped_at": "2026-12-25T14:05:54.931625Z",
+        "analysis_set": [
+          "near:NEAR"
+        ],
+        "least_repriced": {
+          "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+          "edge_id": null
+        },
+        "added_token_ids": [],
+        "no_credible_secondary_reason": "No other token has a documented role in these payments."
+      },
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPR8QWQEEB5D8R252JNVENG",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:06:29.136917+00:00",
+    "reviews": []
+  }
+]

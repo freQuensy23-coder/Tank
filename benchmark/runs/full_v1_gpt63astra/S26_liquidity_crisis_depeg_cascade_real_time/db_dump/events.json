@@ -1,0 +1,122 @@
+[
+  {
+    "event_id": "EVT-01MAPSCHBNM4Y8SX7N1G77EZA4",
+    "statement": "sUSDe briefly traded at $0.91 on Curve during an exchange API outage; Aave risk stewards reported no resulting liquidations on Ethereum.",
+    "token_ids": [
+      "ethena:ENA",
+      "aave:AAVE"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "ethena"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "aave"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "curve"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "okx"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": "REVERSED",
+    "certainty": "HIGH",
+    "certainty_reason": "Ethena’s own reserve report covers backing, hedge performance and service restoration. Full-episode Aave totals remain secondary reporting.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:19:08+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:22:10.118594+00:00",
+    "last_news_at": "2026-12-25T14:27:40.449889+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.3",
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2"
+          ],
+          "rationale": "Ethena promised an imminent report at 14:20 UTC. The 14:26 coverage and hedge results were not previously public in Tank or web history.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Reserve balances are not changes in token demand or revenue.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 1,
+          "evidence": [
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+          ],
+          "rationale": "Short outage resolved.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.1"
+          ],
+          "rationale": "Ethena reports restoration.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.4",
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2"
+          ],
+          "rationale": "Neither forced collateral sales through Aave nor hedge losses evidenced.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.2",
+            "OBS-01MAPSCHBN965NEXH9QRQVF9ZY.2"
+          ],
+          "rationale": "Confidence effect, no reported capital loss or collateral impairment.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPSMJ44MV7ZJFZBGMJGZAEP.1"
+          ],
+          "rationale": "Restores existing service, not new access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "ONE_OFF",
+        "dependencies": [],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Immediate effects on Curve exits; no sustained governance-token impact established."
+      },
+      "assessed_at": "2026-12-25T14:28:43.922239Z",
+      "class_reasons": [
+        "Ethena reports restored service and no hedge or capital loss. The sharp discount affected traders exiting on Curve but did not change Aave’s collateral valuation or establish any forced ENA or AAVE flows."
+      ],
+      "capture_chains": [],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

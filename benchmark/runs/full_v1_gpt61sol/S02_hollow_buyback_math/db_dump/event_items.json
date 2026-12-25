@@ -1,0 +1,142 @@
+[
+  {
+    "reading_id": "OBS-01MANHNQ0S2R4P1KAZM4MDY4E6",
+    "event_id": "EVT-01MANHNQ0S1F03Z0XS1PXVF9WP",
+    "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T02:45:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Official framework displays December 25, 2026 02:45 UTC, minute precision; web and Tank checks found no earlier specific framework. Precise initial release second not established.\nchecked sources: Tank open events: no matching Avalanche buyback event in three-day window.\nchecked sources: Tank 90-day item search: only incoming report found.\nchecked sources: Public web search found dated official framework and current reporting; no earlier appearance established.\nchecked sources: Official blog index returned HTTP 404; specific official framework successfully fetched.\nchecked sources: Official framework dated December 25, 2026 02:45 UTC; announcement precedes incoming CoinDesk report.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Maximum Authorization: Up to $60,000,000 USD equivalent over a 48-month (4-year) period beginning Q1 2027",
+        "object": "up to $60 million over 48 months from Q1 2027",
+        "fact_id": "OBS-01MANHNQ0S2R4P1KAZM4MDY4E6.1",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "Maximum Authorization: Up to $60,000,000 USD equivalent over a 48-month (4-year) period beginning Q1 2027",
+            "item_id": "web-e92f6f66c340709618c3af2764291e38"
+          }
+        ],
+        "verified": true,
+        "predicate": "authorized discretionary AVAX purchases of",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "The Foundation is under no obligation to purchase any minimum amount of AVAX. Executions are strictly discretionary, subject to quarterly board approval, treasury liquidity, and market conditions.",
+        "object": "quarterly approval, treasury liquidity and market conditions",
+        "fact_id": "OBS-01MANHNQ0S2R4P1KAZM4MDY4E6.2",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "The Foundation is under no obligation to purchase any minimum amount of AVAX. Executions are strictly discretionary, subject to quarterly board approval, treasury liquidity, and market conditions.",
+            "item_id": "web-e92f6f66c340709618c3af2764291e38"
+          }
+        ],
+        "verified": true,
+        "predicate": "makes purchases discretionary and subject to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Any AVAX acquired under the framework will be held in Foundation treasury wallets for future ecosystem grants, validator incentives, and strategic partnerships — NOT burned or permanently removed from supply.",
+        "object": "treasury holdings for grants, incentives and partnerships, not burns",
+        "fact_id": "OBS-01MANHNQ0S2R4P1KAZM4MDY4E6.3",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "Any AVAX acquired under the framework will be held in Foundation treasury wallets for future ecosystem grants, validator incentives, and strategic partnerships — NOT burned or permanently removed from supply.",
+            "item_id": "web-e92f6f66c340709618c3af2764291e38"
+          }
+        ],
+        "verified": true,
+        "predicate": "designates purchased AVAX as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "implied maximum pace: $15,000,000 per year, or roughly $41,095 per day if fully utilized",
+        "object": "a maximum annualized pace of $15 million",
+        "fact_id": "OBS-01MANHNQ0S2R4P1KAZM4MDY4E6.4",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "implied maximum pace: $15,000,000 per year, or roughly $41,095 per day if fully utilized",
+            "item_id": "web-e92f6f66c340709618c3af2764291e38"
+          }
+        ],
+        "verified": true,
+        "predicate": "describes its four-year authorization as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:49:53.944971+00:00"
+  },
+  {
+    "reading_id": "OBS-01MANHP43GSWHVV5180HYJ0586",
+    "event_id": "EVT-01MANHNQ0S1F03Z0XS1PXVF9WP",
+    "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T02:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Official framework timestamp, minute precision conservatively bucketed to hour.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "NUMBER",
+        "quote": "Against AVAX's circulating supply of 445.85M AVAX (~$3.85B market cap at $8.65) and ~$415M daily spot volume, the maximum annualized $15M pace represents ~0.39% of market cap per year (~1.56% over 4 years) and ~0.01% of daily spot trading volume.",
+        "object": "approximately $3.85 billion market cap at announcement",
+        "fact_id": "OBS-01MANHP43GSWHVV5180HYJ0586.1",
+        "subject": "Foundation framework",
+        "evidence": [
+          {
+            "quote": "Against AVAX's circulating supply of 445.85M AVAX (~$3.85B market cap at $8.65) and ~$415M daily spot volume, the maximum annualized $15M pace represents ~0.39% of market cap per year (~1.56% over 4 years) and ~0.01% of daily spot trading volume.",
+            "item_id": "web-e92f6f66c340709618c3af2764291e38"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses a reference valuation of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:50:07.344611+00:00"
+  }
+]

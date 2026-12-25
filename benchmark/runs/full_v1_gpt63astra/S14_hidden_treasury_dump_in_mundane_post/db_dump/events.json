@@ -1,0 +1,333 @@
+[
+  {
+    "event_id": "EVT-01MAPR9MW3WQTJQ9G4177RME2J",
+    "statement": "Curve disclosed a binding 30-day mandate to sell 85 million CRV for Swiss Stake and founder affiliates, with 35 million CRV already deposited on exchanges.",
+    "token_ids": [
+      "curve:CRV"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "curve"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Swiss Stake AG"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:Wintermute"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:GSR"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "Curve’s official account links its own accounting disclosure. Appendix B confirms the mandate and deposits, not trade executions.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:01:13+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:04:15.048313+00:00",
+    "last_news_at": "2026-12-25T14:04:52.995752+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-25T14:05:26.60402+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1",
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.3"
+          ],
+          "rationale": "Earlier deposits signaled supply risk, but Tank and web searches found no earlier disclosure of the binding terms.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.4"
+          ],
+          "rationale": "At the same price, 85 million of 1.586 billion circulating CRV equals 5.36% of market cap.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.2"
+          ],
+          "rationale": "The mandate lasts 30 days.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.2"
+          ],
+          "rationale": "Sales are authorized immediately; fills are unknown.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1",
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.3"
+          ],
+          "rationale": "Large mandated sale with 35 million CRV already on exchanges; daily pace unspecified.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1"
+          ],
+          "rationale": "The contract requires open-market sales of CRV itself to repay debt.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.3"
+          ],
+          "rationale": "Deposits use existing exchanges, not new listings.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "GRADUAL",
+        "dependencies": [
+          "Execution pace and available bids"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Sales permitted immediately over 30 days; no daily schedule disclosed."
+      },
+      "assessed_at": "2026-12-25T14:05:26.604020Z",
+      "class_reasons": [
+        "A binding sale of 5.36% of circulating CRV could pressure spot prices immediately. Deposits cover 35 million CRV; the mandate is finite and creates no new tokens."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "curve:CRV",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "NONE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "Debt repayment, not CRV holders",
+          "eligible_activity": {
+            "unit": "CRV",
+            "value": 85000000,
+            "reason": null,
+            "window": "30-day mandate, not fills",
+            "coverage": 1,
+            "precision": "EXACT",
+            "observed_at": "2026-12-25T14:01:13Z"
+          },
+          "headline_activity": {
+            "unit": "CRV",
+            "value": 85000000,
+            "reason": null,
+            "window": "30 days",
+            "coverage": 1,
+            "precision": "EXACT",
+            "observed_at": "2026-12-25T14:01:13Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {
+        "kind": "TOKEN_MECHANICAL",
+        "numerator": {
+          "unit": "CRV",
+          "quote": "85,000,000 CRV",
+          "value": 85000000,
+          "claim_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.4"
+        },
+        "denominator": {
+          "unit": "CRV",
+          "quote": "1.586B circulating supply",
+          "value": 1586000000,
+          "claim_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.4"
+        },
+        "denominator_window": "SPOT"
+      }
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "LOSER",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPRCG2D0DDENKA1Q9YC8VGW",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1",
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.2",
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.3"
+          ],
+          "token_id": "curve:CRV",
+          "tradable": true,
+          "direction": "NEGATIVE",
+          "entity_id": "curve",
+          "causal_chain": "CRV is the asset offered for debt repayment. No separate integration or executed trade is established.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 4,
+          "negative_thesis": {
+            "quote": "To settle legacy credit facility obligations maturing January 31, 2027, Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate",
+            "claim_ids": [
+              "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1"
+            ],
+            "mechanism": "Market sales can depress CRV prices if available bids are insufficient."
+          },
+          "integration_state": "BUILT",
+          "mechanism_evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.2"
+          ],
+          "negative_mechanism_evidence": [
+            "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1"
+          ]
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "VENUE_DEX",
+          "current": true,
+          "edge_id": "EDG-01MAPRCG2D4DAFVJKM155TJ7F0",
+          "credible": false,
+          "evidence": [],
+          "token_id": "curve:CRV",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "curve",
+          "causal_chain": "VENUE_DEX (stable and pegged assets)",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "SOURCE_SIDE_SUPPORT",
+          "edge_certainty": "LOW",
+          "exposure_score": 4,
+          "integration_state": "COMPATIBLE",
+          "credibility_reasons": [
+            "Dependency-map compatibility alone does not establish adoption or capture"
+          ]
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "Binance and OKX deposits do not establish trading fees.",
+          "edges": [
+            "EDG-01MAPRCG2D4DAFVJKM155TJ7F0"
+          ],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No pricing provider selected.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "CRV faces sale pressure, not a holder payout.",
+          "edges": [
+            "EDG-01MAPRCG2D0DDENKA1Q9YC8VGW"
+          ],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "No bridge required.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "No recurring settlement demand established.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No separate custody contract disclosed.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "The creditor is unnamed.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "Wintermute and GSR received the mandate; compensation is undisclosed.",
+          "edges": [],
+          "status": "UNKNOWN"
+        }
+      },
+      "mapped_at": "2026-12-25T14:06:26.381309Z",
+      "analysis_set": [
+        "curve:CRV"
+      ],
+      "least_repriced": {
+        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+        "edge_id": null
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "No verified link from the mandate to another tradable token."
+    },
+    "reviews": []
+  }
+]

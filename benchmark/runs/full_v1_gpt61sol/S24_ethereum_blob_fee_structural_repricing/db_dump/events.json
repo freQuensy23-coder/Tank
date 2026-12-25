@@ -1,0 +1,304 @@
+[
+  {
+    "event_id": "EVT-01MAPMXE55414H9YKX96D7Z97Q",
+    "statement": "Ethereum client teams approve EIP-8099 minimum blob fee floor for Glamsterdam, tentatively January 18 pending testnet verification; modeled burn remains below issuance.",
+    "token_ids": [
+      "ethereum:ETH"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "ethereum"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "APPROVED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "Ethereum Foundation's protocol update directly confirms the client-team decision; projections are explicitly conditional modeling, not realized burn.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T13:01:00+00:00",
+    "public_precision": "HOUR",
+    "known_at": "2026-12-25T13:05:02.826604+00:00",
+    "last_news_at": "2026-12-25T13:05:47.173352+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-25T13:06:36.580133+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "History found prior testnet delays rather than this decision, but prior expectations for EIP-8099 inclusion remain unestablished.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3",
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.5"
+          ],
+          "rationale": "Conditional $336M/year incremental burn divided by $252B modeled capitalization is 0.133% per year, in the 0.1–1% rubric band.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1"
+          ],
+          "rationale": "Protocol-level fee architecture change intended to persist after fork activation.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 6,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1"
+          ],
+          "rationale": "Approved for inclusion, not live.",
+          "proposed_by": "LLM"
+        },
+        "mechanical_flows": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.2",
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+          ],
+          "rationale": "Scheduled fee rule with usage-dependent burn, not a current mandated purchase flow.",
+          "proposed_by": "LLM",
+          "caps_applied": [
+            "Not active"
+          ]
+        },
+        "economic_directness": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+          ],
+          "rationale": "Explicit ETH burn linkage, but incremental burning starts only after conditional activation.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "Fee-floor decision establishes no new investor or user access channel.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Clean Hoodi shadow-fork verification",
+          "Mainnet activation",
+          "Maintained Ethereum blob demand without migration"
+        ],
+        "impact_start": "WEEKS",
+        "timing_evidence": [
+          {
+            "quote": "with a tentative mainnet target epoch of January 18, 2027 — contingent on clean Hoodi testnet shadow-fork verification over the next 10 days (not yet live).",
+            "due_at": "2027-01-18",
+            "claim_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.2"
+          }
+        ],
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Tentative January 18, 2027 activation; modeled annual burn only after activation and subject to utilization."
+      },
+      "assessed_at": "2026-12-25T13:06:36.580133Z",
+      "class_reasons": [
+        "Client teams committed an ETH fee-economics change to the mainnet fork, moving beyond a proposal.",
+        "The incremental modeled burn is only about 0.13% of capitalization annually and leaves net supply inflation positive; this is not a structural deflationary shock.",
+        "Activation and realized burn remain conditional on testnet checks and L2 utilization staying on Ethereum."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "ethereum:ETH",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "INDIRECT",
+          "capture_score": 5,
+          "effective_fees": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": "after activation",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "BURN",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1",
+              "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.2",
+              "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+            ],
+            "conditional_on": "Mainnet activation, clean Hoodi verification, maintained utilization and no L2 data-availability migration"
+          },
+          "protocol_capture": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": "after activation",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "ETH supply through future incremental blob-fee burning",
+          "eligible_activity": {
+            "unit": "blob usage",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "after activation",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD/year incremental burn",
+            "value": 336000000,
+            "reason": null,
+            "window": "projected annual after activation",
+            "coverage": null,
+            "precision": "MODEL",
+            "observed_at": "2026-12-25T13:01:00Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "percent/year",
+            "value": 0.1333333333,
+            "reason": null,
+            "window": "annual modeled burn / current modeled capitalization",
+            "coverage": null,
+            "precision": "CONDITIONAL_MODEL",
+            "observed_at": "2026-12-25T13:01:00Z"
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD/year",
+            "value": 336000000,
+            "reason": null,
+            "window": "projected annual after activation",
+            "coverage": null,
+            "precision": "CONDITIONAL_MODEL",
+            "observed_at": "2026-12-25T13:01:00Z"
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {
+        "kind": "TOKEN_MECHANICAL",
+        "numerator": {
+          "unit": "USD/year",
+          "quote": "Projected EIP-8099 incremental blob burn: ~$336M/yr (~163k ETH/yr at current blob utilization, assuming L2s do not migrate DA off Ethereum).",
+          "value": 336000000,
+          "claim_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+        },
+        "denominator": {
+          "unit": "USD",
+          "quote": "Combined projected burn (~$404M/yr = ~196k ETH/yr) represents ~0.16% of ETH's $252B market cap; incremental burn is ~0.13% of mcap.",
+          "value": 252000000000,
+          "claim_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.5"
+        },
+        "denominator_window": "SPOT"
+      }
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "SETTLEMENT_L1_L2",
+          "capture": "INDIRECT",
+          "current": true,
+          "edge_id": "EDG-01MAPMZ89J0BBGZTDEKW4A292H",
+          "credible": true,
+          "evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1",
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+          ],
+          "token_id": "ethereum:ETH",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "ethereum",
+          "causal_chain": "Ethereum's approved blob fee floor would increase ETH burned on retained blob demand after activation; projected, not current income.",
+          "capture_class": "INDIRECT",
+          "capture_score": 5,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 6,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1",
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.2",
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No exchange or DEX adoption or fee change is established.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No oracle or data-provider procurement established.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "No issuer or tokenized product gains a quoted new role.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "Possible L2 migration is a model risk, not evidence selecting another network.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "Ethereum is the primary rail; no secondary settlement beneficiary is established.",
+          "edges": [
+            "EDG-01MAPMZ89J0BBGZTDEKW4A292H"
+          ],
+          "status": "FOUND"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No custody, clearing or regulatory-access change.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No new collateral eligibility or lending mechanism established.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "No execution provider or incremental execution fees identified.",
+          "edges": [],
+          "status": "NONE"
+        }
+      },
+      "mapped_at": "2026-12-25T13:06:46.706461Z",
+      "analysis_set": [
+        "ethereum:ETH"
+      ],
+      "least_repriced": {
+        "reason": "Lowest repricing band, event percentile, then highest exposure among credible NORMAL-liquidity beneficiaries",
+        "edge_id": "EDG-01MAPMZ89J0BBGZTDEKW4A292H"
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "No accepted claim identifies a secondary token's adopted role and economic capture; potential data-availability migration does not select a winner."
+    },
+    "reviews": []
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "watch_id": "CND-01MAPVN0800SD41KPS2ABMHX0T",
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Arkham removed or explained the Patoshi tag, has BitGo confirmed a custody sweep, or is there a valid address and full transaction ID showing a 2009 mining reward spend or exchange deposit? Check primary sources, compare BTC flows, and stop once resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T15:33:30.815594+00:00",
+    "expires_at": "2026-12-26T03:03:30.815594+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T15:03:30.815594+00:00",
+    "every_min": 30
+  }
+]

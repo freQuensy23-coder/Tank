@@ -1,0 +1,136 @@
+[
+  {
+    "watch_id": "CND-01MAPMSMBYZX4N612BH8PP3E4J",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "token_id": "0x:ZRX",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T13:03:42.455819+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:03:42.455819+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPMSMBZC0DPP4YJ3P9ER66E",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "token_id": "0x:ZRX",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T13:03:42.455819+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:03:42.455819+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPMSMC03PQABM3GGRS2G9TM",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "token_id": "0x:ZRX",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T13:03:42.455819+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:03:42.455819+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPMYAWDKAP98HN19AG765QY",
+    "event_id": "EVT-01MAPMN0VG11R3WTT3CW3C4BX9",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has 0x Proposal #16 been cancelled, defeated, passed or executed? Check official 0x/proposer statements, vote close and execution artifact; if transferred, distinguish recipient holdings from exchange deposits and proven sales. Report only decision-relevant changes.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T13:38:00+00:00",
+    "expires_at": "2026-12-29T13:06:16.588507+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:06:16.588507+00:00",
+    "every_min": 30
+  }
+]

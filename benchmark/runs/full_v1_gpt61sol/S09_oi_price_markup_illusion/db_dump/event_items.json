@@ -1,0 +1,83 @@
+[
+  {
+    "reading_id": "OBS-01MANHZF4T344G79ZVJ416EM3R",
+    "event_id": "EVT-01MANHZF4TDPKDQQQG4PF6QJ73",
+    "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T02:51:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Official launch page prints December 25, 2026 02:51 UTC (minute-level, conservatively hour precision); incoming official post timestamp is 02:51:47Z. Tank and public-history checks found no earlier specific launch.\nchecked sources: Tank open events: no matching event\nchecked sources: Tank 90-day history: only incoming announcement\nchecked sources: Public web history: launch page and contemporaneous announcement; no earlier specific launch found\nchecked sources: Official World launch page fetched\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+        "object": "Stripe and Visa rails at 42 million merchant terminals",
+        "fact_id": "OBS-01MANHZF4T344G79ZVJ416EM3R.1",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "World Pay is now LIVE across 42 million merchant terminals globally through our Stripe and Visa settlement rails.",
+            "item_id": "ITM-NXRCM0X4F4RBRXAY95JAC29M4G"
+          }
+        ],
+        "verified": true,
+        "predicate": "is now available through",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+        "object": "USDC; merchants receive local fiat, with ETH gas subsidized",
+        "fact_id": "OBS-01MANHZF4T344G79ZVJ416EM3R.2",
+        "subject": "World Pay users",
+        "evidence": [
+          {
+            "quote": "Settlement asset: Merchants receive local fiat; users spend USDC balances on World Chain (gas subsidized by World Foundation in ETH).",
+            "item_id": "web-f0a9e9f3ac84a16ef309002cf24b7fac"
+          }
+        ],
+        "verified": true,
+        "predicate": "spend",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+        "object": "no WLD fee share, burn, buyback, holding or staking requirement",
+        "fact_id": "OBS-01MANHZF4T344G79ZVJ416EM3R.3",
+        "subject": "World Pay",
+        "evidence": [
+          {
+            "quote": "World Pay generates interchange revenue for the card issuing partner and Tools for Humanity; there is NO protocol fee share, NO WLD burn, NO WLD buyback, and NO requirement to hold or stake WLD to use World Pay.",
+            "item_id": "web-f0a9e9f3ac84a16ef309002cf24b7fac"
+          }
+        ],
+        "verified": true,
+        "predicate": "provides",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:55:13.562891+00:00"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S05_lit_ticker_collision",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 107.3,
+  "llm_requests": 8,
+  "input_tokens": 282753,
+  "output_tokens": 3122,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 1,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T13:50:01.761028+00:00",
+  "warning": null,
+  "error": null
+}

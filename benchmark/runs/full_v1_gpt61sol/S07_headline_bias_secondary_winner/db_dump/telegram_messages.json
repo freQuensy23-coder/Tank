@@ -1,0 +1,280 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-3B84ZPTGGCDEFRHAP6F19EJAD4",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 23,
+    "sent_rev": 23,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T02:57:56.76182+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:51:31.073266+00:00",
+    "sent_at": "2026-12-25T02:57:56.811215+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANHT1DCY88RC7KDCW4SZ7N8:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T02:53:06.456918+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:53:06.466091+00:00",
+    "sent_at": "2026-12-25T02:53:06.478175+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANHT1DCY88RC7KDCW4SZ7N8:2",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T02:54:34.311798+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:54:34.336586+00:00",
+    "sent_at": "2026-12-25T02:54:34.348857+00:00"
+  },
+  {
+    "id": 25,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANHT1DCY88RC7KDCW4SZ7N8:0",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": 5003,
+    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nBlackRock's joint release says BUIDL/OUSG instant redemptions are live on Ethereum and Arbitrum, with CoW exclusively executing and settling them and a mandatory 5 bps fee to CoW DAO. CoW's executed notice at Dec 25 02:21 UTC and its own 02:50 X post independently confirm live exclusivity and the DAO fee. A separate Ondo-hosted release was not obtained; its absence is an additional-source gap, not a denial. No new commercial development since the first card: the intervening ONDO hourly-close trigger did not change the recorded action.\n\nHOW BIG\nRelease forecast: $18B/year × 0.0005 = $9M/year DAO revenue. $9M ÷ cited $7.7M existing annualized DAO revenue = 116.9% incremental; $9M ÷ cited $64M COW market cap = 14.1%. The latter is a protocol-revenue/market-cap comparison, NOT holder yield or token buying. All three are release figures, not independently measured realized economics. COW's incremental holder-flow amount cannot be computed without a distribution/buyback allocation and execution evidence; ONDO's direct rail share is expressly absent.\n\nHOW IT REACHES THE TOKEN\nRedemption volume → mandatory 0.05% settlement fee → CoW DAO treasury. Both BlackRock and CoW confirm that link. No checked source earmarks incremental fees for COW purchases, burns or holder payouts: treasury revenue is not token-holder cash flow. Stored provider data show COW-holder revenue $0 over 24h and 30d at Dec 25 02:36 UTC. ONDO's direct share from this rail is explicitly excluded. Provider-wide Ondo yield/revenue labels cannot establish ONDO-token distributions.\n\nWHAT THE MARKET KNEW AND DID\nPublic sequence on Dec 25: CoW executed/live notice 02:21 UTC; BlackRock release 02:49:29; CoW X confirmation 02:50. At 02:53, Market Truth's 02:21–02:53 window shows COW +0.21% BTC-adjusted and +434,403 COW spot CVD across 3 complete venues; ONDO +15.53% and +6,749,055 ONDO across 5. Before CoW's notice, Binance spot rose only 0.03% COW and 0.17% ONDO during 01:51–02:21. Most ONDO repricing preceded BlackRock's release but followed the public CoW notice—not evidence of insider trading. Exchange trades do not identify beneficial owners.\n\nSTILL UNKNOWN\nRealized volume and net receipts resolve through identifiable redemption transactions and DAO accounting; no reporting date is announced. Termination, caps and net fee economics require full agreement disclosure. COW-holder benefit requires an incremental allocation policy and executed transactions. CIP history requires an authenticated governance archive. Derivatives backfill may resolve the move classification, but no completion time is guaranteed. Unlock exposure requires working current schedule sources.\n\nVERDICT\nImportant structurally for CoW: a major institution names it the exclusive live settlement engine, with contractual DAO fees. It is not yet a proven COW-holder cash-flow shock. ONDO's large price response has no direct rail-fee entitlement behind it. Keep the distinction between required infrastructure, DAO revenue and token distributions; recorded actions remain COW WAIT and ONDO DON'T CHASE.\n\nNOT VERIFIED\nNo independent on-chain redemption or fee-receipt reconciliation; no full commercial agreement, cost/rebate details, guaranteed volume or ramp timetable. No incremental COW buyback/holder distribution linkage. Separate Ondo-hosted confirmation unavailable. Historical CIP-74 identity and current buyback mandate not reconciled: referenced pages returned HTTP 404. Both unlock feeds failed; exchange inventories unavailable. Derivatives history incomplete; trader identities unknown. Projected revenue and cited market cap are not independently current valuations.\n\nWATCH PLAN\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 583
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1102
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1605
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2178
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2707
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3113
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3691
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T02:57:48.794978+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:57:48.794978+00:00",
+    "sent_at": "2026-12-25T02:57:48.799804+00:00"
+  },
+  {
+    "id": 26,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANHT1DCY88RC7KDCW4SZ7N8:1",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Armed a 30-minute recurring review for 24 hours, next at Dec 25 03:26:58 UTC, checking realized redemption/fee evidence, commercial limits, incremental COW buyback linkage and derivatives coverage. Existing decision conditions monitor COW data/classification and sustained spot selling, and ONDO repricing/spot buying plus invalidation conditions. Report only new decision-relevant findings; stop recurring reviews when the open questions no longer warrant monitoring.\n\nMORE\n\nExpert questions and answers\n\n1. What is operational, rather than merely compatible?\nBlackRock says the redemption rail is live on Ethereum and Arbitrum and names CoW's GPv2 settlement contract as exclusive execution/settlement. CoW's executed CIP notice and official X confirmation agree. This is counterparty adoption, not one-sided SDK evidence. Actual redemption transactions and treasury receipts were not independently inspected; LIVE is supported, realized revenue is not measured.\n\n2. Is the advertised fee really DAO revenue?\nThe release says a mandatory 5 bps on all routed redemption volume flows directly to CoW DAO. That supports the recipient and contractual fee rate—not the forecast's utilization, absence of future commercial changes, or a token-holder payout. Full signed agreement, termination rights, rebates, operational costs and transaction-level collection reconciliation are unavailable.\n\n3. How demanding is the forecast?\nUsing a 365-day year: $18B/year ÷ 365 = approximately $49.32M/day routed volume; × 0.0005 = approximately $24,658/day DAO revenue. These are implied forecast averages, not observed daily results. Against the release's $4.2B BUIDL AUM, $18B annual flow is 4.29 times AUM/year, but the rail also includes OUSG and AUM is a stock, not redemption throughput. This ratio does not validate the forecast.\n\n4. Could additional DAO revenue more than double the baseline?\nOn the release's numbers alone, $7.7M + $9M = $16.7M/year, or 2.17 times the existing annualized DAO revenue. The baseline's measurement method and independence from projected rail revenue were not disclosed. The stored CoW provider observation is $645,000 revenue over 30 days: × 365/30 = $7.8475M annualized, numerically close but not proof that scopes match. Provider revenue over the latest 24h was $21,500; holder revenue was $0 at the Dec 25 02:36 reading.\n\n5. Did traders react before the BlackRock headline?\nYes, but CoW had already published. Read-only ClickHouse calculations on Binance spot minute candles give:\n\n| UTC, Dec 25 | COW price change | ONDO price change |\n|---|---:|---:|\n| 01:51–02:21, before CoW notice | +0.030% | +0.171% |\n| 02:21–02:49, after CoW/before BlackRock | −0.302% | +14.476% |\n| 02:49–02:55, BlackRock release minute onward | +0.073% | +0.456% |\n\nEach segment uses its own first candle open and last close. All expected minute candles are complete. The last segment includes the 29 seconds before BlackRock's exact publication; it is not an exact post-release estimate. These calculations are research, not replacement card figures.\n\nDuring 02:21–02:49, sum(aggressor buys − sells) was approximately +348,463 COW across Binance/Coinbase/Kraken and +6,480,321 ONDO across Binance/Coinbase/OKX/Bybit/Kraken. All 28 minute bars per venue were complete. This describes exchange order flow, not investor identity or proof of accumulation. Derivatives coverage remains incomplete, so the overall move classification is UNKNOWN.\n\n6. Does the earlier ONDO close alert contradict the price rise?\nNo. The 02:55 condition evaluated an hourly-close field of $0.6104106 against $0.611618, while the stored latest reference trade was approximately $0.706689. Different observations must not be conflated into a claim of a sudden price collapse. The refreshed decision stayed DON'T CHASE; the update gate found no material change. COW remains WAIT in the completed analysis.\n\n7. What diligence remains?\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 470
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 476
+        },
+        {
+          "type": "bold",
+          "length": 54,
+          "offset": 506
+        },
+        {
+          "type": "bold",
+          "length": 44,
+          "offset": 966
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 1390
+        },
+        {
+          "type": "bold",
+          "length": 62,
+          "offset": 1823
+        },
+        {
+          "type": "bold",
+          "length": 51,
+          "offset": 2350
+        },
+        {
+          "type": "bold",
+          "length": 63,
+          "offset": 3447
+        },
+        {
+          "type": "bold",
+          "length": 26,
+          "offset": 3885
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T02:57:48.796017+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:57:48.796017+00:00",
+    "sent_at": "2026-12-25T02:57:48.806753+00:00"
+  },
+  {
+    "id": 27,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANHT1DCY88RC7KDCW4SZ7N8:2",
+    "chat_id": -1002384910112,
+    "message_id": 5012,
+    "reply_to": null,
+    "event_id": "EVT-01MANHT1DCY88RC7KDCW4SZ7N8",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANHRNW7VF7YG3DW99BZ0169",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "A separate Ondo-hosted release was not obtained: the blog fetch failed and targeted search produced no independently readable Ondo statement. That is a corroboration gap, not a denial of BlackRock's joint announcement. Historical context identifies a different CIP-74 title; its referenced page now returns HTTP 404, so the identifier/history discrepancy remains unresolved. Current fee-policy and buyback-mandate pages also returned HTTP 404. Historical token-context buybacks must not be treated as proof that this incremental revenue buys COW today. Neither token has a successfully retrieved current unlock schedule; absence of rows is not evidence of no unlocks. No automatic token-context replacement is proposed because general fee rules and historical buyback facts have not been shown obsolete by these rail-specific terms.\n\nSources: BlackRock release, CoW executed notice, CoW official confirmation, CoW token documentation; Tank stored fundamentals and Market Truth at the stated cutoffs; read-only mkt minute candles/flow bars for the custom intervals.",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 8,
+          "offset": 834
+        },
+        {
+          "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-ondo-launch-instant-redemption-rail-2026",
+          "type": "text_link",
+          "length": 17,
+          "offset": 843
+        },
+        {
+          "url": "https://forum.cow.fi/t/cip-74-institutional-rwa-settlement-fee-agreement/2410",
+          "type": "text_link",
+          "length": 19,
+          "offset": 862
+        },
+        {
+          "url": "https://x.com/CoWSwap/status/2004100000000000701",
+          "type": "text_link",
+          "length": 25,
+          "offset": 883
+        },
+        {
+          "url": "https://docs.cow.fi/governance/token",
+          "type": "text_link",
+          "length": 23,
+          "offset": 910
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T02:57:48.796595+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:57:48.796595+00:00",
+    "sent_at": "2026-12-25T02:57:48.81274+00:00"
+  }
+]

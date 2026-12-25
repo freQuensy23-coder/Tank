@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 487.1,
+  "llm_requests": 37,
+  "input_tokens": 2120744,
+  "output_tokens": 10745,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 5,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-25T14:06:57.374741+00:00",
+  "warning": null,
+  "error": null
+}

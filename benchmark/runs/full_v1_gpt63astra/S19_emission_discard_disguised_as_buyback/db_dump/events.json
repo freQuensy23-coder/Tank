@@ -1,0 +1,202 @@
+[
+  {
+    "event_id": "EVT-01MAPRPNAHH6GMW8GGQA07NV84",
+    "statement": "PancakeSwap’s December 25 burn included 65.41M CAKE that never circulated and 2.6M CAKE bought back with fees.",
+    "token_ids": [
+      "pancakeswap:CAKE"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "pancakeswap"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "MONEY_FLOWING",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "PancakeSwap confirmed the split in its burn feed and statement. BscScan shows the emission transfer without swaps; CoinDesk's market attribution is unverified.",
+    "freshness": "POOR",
+    "event_time": null,
+    "public_at": "2026-12-25T03:00:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:11:08.905441+00:00",
+    "last_news_at": "2026-12-25T14:11:59.441113+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 3,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.5",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.4",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+          ],
+          "rationale": "November 5 report documented weekly discards of similar size. The buyback exceeded the historical monthly average.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.6"
+          ],
+          "rationale": "$4.78M divided by the October report’s $584M market cap is about 0.82%, a historical benchmark, not today's cap.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 10,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+          ],
+          "rationale": "The purchased tokens were permanently burned; future issuance is separate.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 10,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+          ],
+          "rationale": "Completed buyback and burn.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.2",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.4"
+          ],
+          "rationale": "Existing buybacks removed 2.6M CAKE. No swaps in the much larger discard.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+          ],
+          "rationale": "Fees funded actual CAKE purchases.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.2",
+            "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+          ],
+          "rationale": "Neither disposal nor buyback opens a market.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "ONE_OFF",
+        "dependencies": [],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Batch complete; purchase window and net issuance unknown."
+      },
+      "assessed_at": "2026-12-25T14:12:33.984583Z",
+      "class_reasons": [
+        "The fee-funded buyback exceeded the prior reported monthly average but represented only about 0.82% of October circulating supply. It executed an existing policy.",
+        "The remaining 96.2% of the batch never circulated. Its disposal created no market demand or change in available supply."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "pancakeswap:CAKE",
+          "conditional": false,
+          "caps_applied": [
+            "C4"
+          ],
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "INCOMPLETE",
+            "window": "December 25 batch",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "BUYBACK",
+            "active": true,
+            "evidence": [
+              "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3",
+              "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.4"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "INCOMPLETE",
+            "window": "December 25 batch",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "CAKE holders through supply removal, not a cash distribution",
+          "eligible_activity": {
+            "unit": "CAKE",
+            "value": 2600000,
+            "reason": null,
+            "window": "December 25 fee-funded buyback and burn",
+            "coverage": null,
+            "precision": "reported",
+            "observed_at": "2026-12-25T14:11:25Z"
+          },
+          "headline_activity": {
+            "unit": "CAKE",
+            "value": 68012400,
+            "reason": null,
+            "window": "December 25 gross burn",
+            "coverage": null,
+            "precision": "reported",
+            "observed_at": "2026-12-25T14:11:25Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {
+        "kind": "TOKEN_MECHANICAL",
+        "numerator": {
+          "unit": "USD",
+          "quote": "~$4.78M",
+          "value": 4780000,
+          "claim_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3"
+        },
+        "denominator": {
+          "unit": "USD",
+          "quote": "market cap ~$584M",
+          "value": 584000000,
+          "claim_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.6"
+        },
+        "denominator_window": "SPOT"
+      }
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

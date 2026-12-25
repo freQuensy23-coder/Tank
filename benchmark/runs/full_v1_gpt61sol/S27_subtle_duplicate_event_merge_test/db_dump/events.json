@@ -1,0 +1,185 @@
+[
+  {
+    "event_id": "EVT-01MAPN2EFKBBWEJCR3RHP57C0R",
+    "statement": "Independent delegate opens non-binding discussion on studying a 10% Unichain net sequencer revenue share for UNI holders; no vote or operator commitment.",
+    "token_ids": [
+      "uniswap:UNI"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "uniswap"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "PROPOSED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "The forum thread directly establishes an independent delegate's non-binding RFC, not Uniswap Labs approval. The author's financial estimates are not independently verified.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T13:03:55+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T13:07:57.323133+00:00",
+    "last_news_at": "2026-12-25T13:09:11.398196+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Tank and public-history checks found this RFC, but did not establish prior expectations about this specific fee-sharing idea.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Author estimates $1.8 million per year against $4.3 billion capitalization, about 0.042% annually; neither financial input is independently verified or an active entitlement.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "No enacted arrangement or duration exists; permanence cannot be inferred from discussion.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 4,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.1"
+          ],
+          "rationale": "Non-binding RFC only; no Snapshot vote or executable code.",
+          "proposed_by": "LLM"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.2"
+          ],
+          "rationale": "RFC explicitly has no executable code, operator commitment or timeline; it creates no mandated flow.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.1",
+            "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.2"
+          ],
+          "rationale": "Potential future holder fee share, but only an exploratory discussion with no binding commitment.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "No new venue, user group or capital-access channel is described.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Formal governance proposal and approval",
+          "Sequencer-operator commitment",
+          "Executable distribution mechanism"
+        ],
+        "impact_start": "UNKNOWN",
+        "timing_confidence": "LOW",
+        "time_to_materiality": "No implementation timeline. Community discussion does not establish eventual adoption or material holder flows."
+      },
+      "assessed_at": "2026-12-25T13:09:01.648143Z",
+      "class_reasons": [
+        "An independent delegate requests study and feedback, not a binding vote or approved token-economics change; no current holder entitlement or new mechanical flow is established.",
+        "The author's hypothetical annual distribution is small relative to its stated UNI capitalization and remains unverified. This does not establish a substantial change in UNI's outlook.",
+        "Track the early discussion without a public alert; existing protocol burns are separate from this proposed sequencer-fee share."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "uniswap:UNI",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "INDIRECT",
+          "capture_score": 4,
+          "effective_fees": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "FEE_SHARE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.1",
+              "OBS-01MAPN2EFK2KGET6ZD34SAYJSJ.2"
+            ],
+            "conditional_on": "Community acceptance, formal governance approval, sequencer-operator commitment and executable distribution design; none established."
+          },
+          "protocol_capture": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "UNI holders, only if a future fee-sharing arrangement is approved and implemented",
+          "eligible_activity": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "percent/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "PENDING",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,350 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.6 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:16:29.116421+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:16:29.116421+00:00",
+    "sent_at": "2026-12-25T13:16:29.118689+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 17,
+    "sent_rev": 17,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T13:25:31.399052+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:17:31.106734+00:00",
+    "sent_at": "2026-12-25T13:25:31.841276+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPNJXK6BJZ2M8F7VJAJR9H3",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:21:06.966544+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:21:06.976914+00:00",
+    "sent_at": "2026-12-25T13:21:06.985226+00:00"
+  },
+  {
+    "id": 19,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX:0",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": 5009,
+    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPNJXK6BJZ2M8F7VJAJR9H3",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nThe SEC's primary release says it obtained emergency relief and an asset freeze against SynthDollar and advances a wider theory targeting pooled perpetual-basis yield available through DeFi despite mint geoblocks. It explicitly excludes qualified Treasury funds such as OUSG and BUIDL. No authenticated SynthDollar response was located in the checked sources; no Ethena response or Ethena-specific order was found. This absence does not prove agreement, wrongdoing or uninterrupted operations. Earlier December 20 reporting anticipated scrutiny, but not this specific obtained order.\n\nHOW BIG\nEthena's documented supply gap to the initial fee-switch trigger is $7.5B−$5.0B≈$2.5B USDe, or $2.5B/$5.0B≈50% growth, subject to the 14-day-average condition. CoinDesk's Dec 1 report describes a January cliff of 1.94B ONDO against 10B total supply: 1.94/10=19.4% of stated total supply—not float, not a sale; exact schedule remains unverified. SynthDollar's stated $1.1B token size is not an ENA loss. No quantified lost fees/redemptions or current market-cap base supports an economic-loss percentage.\n\nHOW IT REACHES THE TOKEN\nENA: restrictions on a similar synthetic-yield model could reduce activity and delay future buybacks. The Ethena governance page says buybacks are inactive: the trigger starts at $7.5B of 14-day average USDe supply, versus roughly $5B reported for December. ONDO: OUSG's exclusion protects a product from this action, not an entitlement to Treasury yield for governance-token holders. DefiLlama labels $125,000/24h and $3.75M/30d as ondo-finance holders revenue, but the beneficiary/token attribution is unresolved; it is not verified ONDO cash flow.\n\nWHAT THE MARKET KNEW AND DID\nMost measured movement preceded the release. Binance spot, Dec 25 12:14 open→13:13 close UTC: ENA 0.16038484→0.146475 USDT (−8.67%); ONDO 0.62256575→0.63736 USDT (+2.38%). Across five complete spot venues, 12:14–13:14: ENA net −63.52M ENA; ONDO +3.39M ONDO. During 13:15–13:20, reference prices were flat, despite ENA net −6.73M ENA and ONDO +0.91M ONDO. Sources: Tank ClickHouse candles/flow bars. The exact 13:14:29 anchor is unavailable, so these are separated windows, not exact event returns or proof of advance knowledge.\n\nSTILL UNKNOWN\nApplicability to Ethena resolves through the complaint/order, authenticated issuer statements or a named enforcement step; no dated decision was found. Actual economic damage requires redemption, reserve, access and revenue evidence. ONDO capture requires current primary terms plus identified payout/buyback transactions; January dilution requires a primary calendar. Missing exact news-time price anchors prevent a reliable priced-in percentage. Search silence is not consent or evidence of solvency.\n\nVERDICT\nImportant regulatory escalation, but not a proven industry-wide prohibition or an Ethena injunction. ENA has an adverse similar-model read-through; ONDO's product-level distinction is not verified token cash flow. Much of the observed price divergence predates the release. The stored decision remains WAIT for both; neither a fresh short nor a Treasury-token rotation trade is established.\n\nNOT VERIFIED\nCourt order/complaint text, docket, appeals and hearing dates; an authenticated SynthDollar or Ethena response; Ethena-specific enforcement and current backing/access details; current USDe redemptions or peg impairment; primary ONDO vesting/token terms and exact January tranche; current circulating supplies/market caps; ONDO attribution of provider holders revenue. Several official documentation and solvency endpoints returned HTTP 404. Exact event-price anchors and complete individual-trade coverage are missing.\n\nWATCH PLAN\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 626
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1139
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1716
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2274
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2792
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3192
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3725
+        }
+      ],
+      "question": 13
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:25:24.834227+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:25:24.834227+00:00",
+    "sent_at": "2026-12-25T13:25:24.83684+00:00"
+  },
+  {
+    "id": 20,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5012,
+    "reply_to": null,
+    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPNJXK6BJZ2M8F7VJAJR9H3",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Armed a 30-minute review for 24 hours, first due December 25 at 13:54 UTC, ending December 26 at 13:24 UTC. It checks primary legal documents, authenticated SynthDollar/Ethena responses, named Ethena action and evidence needed to attribute ONDO cash flows. Existing decision conditions monitor data/move-class resolution and sustained spot selling. No legal hearing date was invented; only new decision-relevant findings will be sent.\n\nMORE\n\nExpert questions and findings\n\n1. What changed legally—and what did not?\nThe SEC release reports obtained emergency relief against SynthDollar Labs, not Ethena. Its wider statement is the Commission's enforcement theory about issuer-managed pooled perpetual-futures basis yield, including access through DeFi despite minting geoblocks. The supplied release does not establish a final merits judgment against every similar product. The actual signed order, complaint and docket were not obtained; their precise reach remains unverified. A press release's characterization must not be substituted for the court's operative wording.\n\n2. Is every stablecoin or every Ondo product covered by the same conclusion?\nNo such conclusion is supported. The described target is a particular synthetic-yield model. The exclusion expressly names qualified Treasury funds including OUSG and BUIDL. It is not a blanket legal endorsement of ONDO, USDY, all tokenized assets or every distribution channel. Nor does an exclusion require investors to buy Treasury tokens.\n\n3. Is Ethena's current exposure identical to SynthDollar's?\nThe Block quotes lawyers making that comparison, but Ethena's current backing mix, jurisdictional access and contractual structure were not independently verified. Its quoted “$6B+” model size also differs from the governance page's approximately $5B December supply. These are not interchangeable contemporaneous measurements. No verified redemption, reserve impairment, mint halt or Ethena asset freeze was found.\n\n4. What do the before/after numbers actually show?\nAll following windows are on December 25, 2026, UTC. The official publication is 13:14:29.\n\n| Complete spot-flow window | Ethena (ENA) | Ondo (ONDO) |\n|---|---:|---:|\n| 12:14–13:14, before publication | −63.52M ENA; buy share 32.14% | +3.39M ONDO; buy share 59.10% |\n| 13:15–13:20, strictly after publication | −6.73M ENA; buy share 25.00% | +0.91M ONDO; buy share 74.00% |\n\nCoverage is the same five venues: Binance, Coinbase, OKX, Bybit and Kraken. Every venue has 60/60 complete pre-window bars and 5/5 complete post-window bars. Net flow = aggressive buys minus aggressive sells. The publication-straddling 13:14 minute is excluded from both windows. Unequal durations mean totals are not flow acceleration measures. Post-window flat reference prices do not establish passive absorption; the stored divergence is NONE and move classifications are UNKNOWN.\n\nPrice calculations use Binance spot USDT candles: pre-window ENA return = (0.146475/0.16038484−1)×100 = −8.67%; ONDO = (0.63736/0.62256575−1)×100 = +2.38%. The 13:15–13:20 reference endpoints were 0.144405 USDT/ENA and 0.640832 USDT/ONDO, unchanged within that window. These are raw reference-venue returns, not BTC-adjusted event returns. Sources: Tank mkt.klines_1m FINAL and mkt.flow_bars_1m FINAL.\n\n5. Who traded before the news?\nThe separately retained print sample contains 19 pre-publication spot records per token, 12:56–13:14 UTC, totaling $514,500 per token: ENA aggressor sells and ONDO aggressor buys. That sample is much smaller than the complete bar totals; it is not a full tape. Exchange prints disclose neither beneficial owners nor their information. No insider, institution, coordinated actor or news leak can be identified from these records. Source: Tank mkt.trades FINAL.\n\n6. Can a secondary-pool dislocation alone prove an Aave liquidation cascade?\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 436
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 442
+        },
+        {
+          "type": "bold",
+          "length": 41,
+          "offset": 473
+        },
+        {
+          "type": "bold",
+          "length": 16,
+          "offset": 573
+        },
+        {
+          "type": "bold",
+          "length": 76,
+          "offset": 1073
+        },
+        {
+          "type": "bold",
+          "length": 59,
+          "offset": 1494
+        },
+        {
+          "type": "bold",
+          "length": 50,
+          "offset": 1971
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2051
+        },
+        {
+          "type": "bold",
+          "length": 8,
+          "offset": 2103
+        },
+        {
+          "type": "bold",
+          "length": 3,
+          "offset": 2780
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 2987
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 3031
+        },
+        {
+          "type": "code",
+          "length": 19,
+          "offset": 3237
+        },
+        {
+          "type": "code",
+          "length": 22,
+          "offset": 3261
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 3286
+        },
+        {
+          "type": "bold",
+          "length": 18,
+          "offset": 3432
+        },
+        {
+          "type": "code",
+          "length": 16,
+          "offset": 3759
+        },
+        {
+          "type": "bold",
+          "length": 76,
+          "offset": 3778
+        }
+      ],
+      "question": 13
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:25:24.834984+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:25:24.834984+00:00",
+    "sent_at": "2026-12-25T13:25:24.838062+00:00"
+  },
+  {
+    "id": 21,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX:2",
+    "chat_id": -1002384910112,
+    "message_id": 5013,
+    "reply_to": null,
+    "event_id": "EVT-01MAPNKSJ8V9Z9P1H70P1SVNPX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPNJXK6BJZ2M8F7VJAJR9H3",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "No. The checked Aave governance documentation describes Ethereum sUSDe valuation through an internal sUSDe/USDe exchange rate with CAPO limits, anchored to a Chainlink USDe/USD reference—not a thin Curve pool price. That design does not eliminate backing or reference-feed risks. No actual current liquidation cascade or oracle break was verified, so no additional loser thesis is justified.\n\n7. Why not upgrade ONDO capture using the provider revenue field?\nThe checked API genuinely returns $125,000 for 24 hours and $3.75M for 30 days, but does not identify a receiving ONDO contract or payout transaction. December 1 CoinDesk coverage instead describes governance-only economics. This is an attribution gap, not evidence that the API is zero or that token holders receive the whole amount. No token-context replacement is proposed on this unresolved basis.\n\nChecked sources\n\n• SEC release and reported relief\n• Ethena fee-switch thresholds\n• The Block's legal read-through\n• December 20 expectations\n• December 1 ONDO supply/economics reporting\n• DefiLlama provider series\n• Aave sUSDe oracle documentation",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 65,
+          "offset": 393
+        },
+        {
+          "type": "bold",
+          "length": 15,
+          "offset": 862
+        },
+        {
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-248",
+          "type": "text_link",
+          "length": 31,
+          "offset": 881
+        },
+        {
+          "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+          "type": "text_link",
+          "length": 28,
+          "offset": 915
+        },
+        {
+          "url": "https://www.theblock.co/post/441980/sec-synthdollar-injunction-shakes-ethena-ena-boosts-rwa",
+          "type": "text_link",
+          "length": 30,
+          "offset": 946
+        },
+        {
+          "url": "https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/",
+          "type": "text_link",
+          "length": 24,
+          "offset": 979
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/",
+          "type": "text_link",
+          "length": 42,
+          "offset": 1006
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/ondo-finance?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 25,
+          "offset": 1051
+        },
+        {
+          "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
+          "type": "text_link",
+          "length": 31,
+          "offset": 1079
+        }
+      ],
+      "question": 13
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:25:24.835349+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:25:24.835349+00:00",
+    "sent_at": "2026-12-25T13:25:24.840147+00:00"
+  }
+]

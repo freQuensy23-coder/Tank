@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ",
+    "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+    "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:01:21+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "First exact official X timestamp; both launch pages dated Dec 25 at 14:01 UTC, same minute. No earlier announcement located.\nchecked sources: 90-day Tank history and open events for CoreWeave and NEAR; no prior launch found\nchecked sources: Public web search found no earlier specific launch\nchecked sources: https://near.org/blog/coreweave-near-intents-live\nchecked sources: https://www.coreweave.com/blog/near-intents-agent-billing\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.",
+        "object": "GPU inference jobs",
+        "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+        "subject": "CoreWeave",
+        "evidence": [
+          {
+            "quote": "Starting today, autonomous agent customers on CoreWeave Cloud can fund and settle GPU inference jobs natively using NEAR Intents and Chain Signatures.",
+            "item_id": "web-45d64f0ec7fbcd10f0c9eedac92a6929"
+          }
+        ],
+        "verified": true,
+        "predicate": "now lets AI agents use NEAR to pay for",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters.",
+        "object": "CoreWeave’s AI inference API clusters",
+        "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+        "subject": "NEAR and CoreWeave",
+        "evidence": [
+          {
+            "quote": "CoreWeave and NEAR Protocol today launched live production support for NEAR Intents across CoreWeave's AI inference API clusters.",
+            "item_id": "web-d0882080b7878243a562eee2bea9c614"
+          }
+        ],
+        "verified": true,
+        "predicate": "launched NEAR Intents across",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "BOTH",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+        "object": "NEAR for network fees",
+        "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+        "subject": "Mainnet settlement",
+        "evidence": [
+          {
+            "quote": "settling compute metering natively on NEAR mainnet with NEAR gas fees.",
+            "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures",
+        "object": "usage-based GPU bills across blockchains",
+        "fact_id": "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4",
+        "subject": "NEAR Chain Signatures",
+        "evidence": [
+          {
+            "quote": "Enterprise AI agents can settle per-token GPU inference invoices cross-chain via NEAR Chain Signatures",
+            "item_id": "web-d0882080b7878243a562eee2bea9c614"
+          }
+        ],
+        "verified": true,
+        "predicate": "lets enterprise agents settle",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "BOTH",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:05:01.693422+00:00"
+  }
+]

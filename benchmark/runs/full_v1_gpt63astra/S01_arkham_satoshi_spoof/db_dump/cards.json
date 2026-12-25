@@ -1,0 +1,1311 @@
+[
+  {
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "version": 1,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · MATERIAL — Arkham’s own wallet history contradicts the suggestion that Satoshi’s early mining rewards moved.\nWHAT: On December 25, Arkham’s Bitcoin tracker displayed a 12,400 BTC outflow under Satoshi Nakamoto’s name. The label refers to a pattern associated with early Bitcoin mining, not proof of who controls the wallet.\nScores D2 · M n/a (Displayed amount cannot be treated as incremental sell volume.) · P0 · X0 · F0 · S6 · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 14:57Z–15:57Z (BUCKET(1h), end exclusive) · known 15:00Z (collection)\n\nVERIFIED: Arkham Explorer displayed a Satoshi Nakamoto label based on a mining pattern [WEB]; Arkham displayed a 12,400 BTC outflow with a truncated transaction ID [WEB]; Arkham’s history dates first activity to June 2024, not a 2009 mining reward [WEB]; Mempool.space lists a matching deposit from a BitGo-labeled wallet in October 2025 [WEB]\nNOT VERIFIED: CoinDesk attributes to Satoshi the reported 12,400 BTC transfer via Arkham’s label — Invalid address checksum; no full transaction ID or ownership proof; CoinDesk links the Arkham alert to a sudden Bitcoin price drop — No independent causal evidence; The published Bitcoin address fails its built-in error check. Arkham shows only part of the transaction ID. The transfer, Satoshi’s ownership, any sale and the cause of the reported price drop remain unverified.\n\nWHY IT MATTERS\n• What changed: Arkham dates the wallet’s first activity to June 2024. Mempool.space lists a matching 12,400 BTC deposit from a BitGo-labeled wallet in October 2025.\n• Economic effect: Traders may fear previously dormant coins are headed for sale. Even a confirmed wallet transfer would not establish that the coins reached an exchange or were sold.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · MATERIAL — Arkham’s own wallet history contradicts the suggestion that Satoshi’s early mining rewards moved.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " On December 25, Arkham’s Bitcoin tracker displayed a 12,400 BTC outflow under Satoshi Nakamoto’s name. The label refers to a pattern associated with early Bitcoin mining, not proof of who controls the wallet."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Only sentiment exposure to a disputed label.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Displayed amount cannot be treated as incremental sell volume.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "One editable label.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "An address label changes no trading access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The tag compels no transactions.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Recent label edit, first found at 14:57 UTC in Arkham and Lookonchain; no advance notice found in either history search.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Label visible, not evidence of ownership.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:57Z–15:57Z (BUCKET(1h), end exclusive) · known 15:00Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Arkham Explorer displayed a Satoshi Nakamoto label based on a mining pattern [WEB]; Arkham displayed a 12,400 BTC outflow with a truncated transaction ID [WEB]; Arkham’s history dates first activity to June 2024, not a 2009 mining reward [WEB]; Mempool.space lists a matching deposit from a BitGo-labeled wallet in October 2025 [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " CoinDesk attributes to Satoshi the reported 12,400 BTC transfer via Arkham’s label — Invalid address checksum; no full transaction ID or ownership proof; CoinDesk links the Arkham alert to a sudden Bitcoin price drop — No independent causal evidence; The published Bitcoin address fails its built-in error check. Arkham shows only part of the transaction ID. The transfer, Satoshi’s ownership, any sale and the cause of the reported price drop remain unverified."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: Arkham dates the wallet’s first activity to June 2024. Mempool.space lists a matching 12,400 BTC deposit from a BitGo-labeled wallet in October 2025.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: Traders may fear previously dormant coins are headed for sale. Even a confirmed wallet transfer would not establish that the coins reached an exchange or were sold.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:Arkham Intelligence"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "bitcoin"
+          }
+        ],
+        "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:57:00Z",
+        "statement": "Arkham displayed a Satoshi label on a reported 12,400 BTC outflow, but its own history contradicts the early-mining attribution.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T15:00:49.626289Z",
+        "next_milestone": null,
+        "public_at_prec": "BUCKET(1h)",
+        "state_verified": true,
+        "public_at_basis": "Arkham and Lookonchain both show Dec 25 at 14:57 UTC to the minute, no seconds; hour bucket with minute retained. CoinDesk added price and causation claims at 14:58:48 UTC. Exact tag change unknown.\nchecked sources: Tank BTC open events and 90-day Patoshi search: no earlier match\nchecked sources: Web history and Lookonchain Dec 25 14:57 UTC https://x.com/lookonchain/status/2004100000000000101\nchecked sources: Arkham Explorer intel.arkhamintelligence.com Dec 25 14:57 UTC; intel.arkm.com returned 404\nchecked sources: Mempool.space Dec 25 14:58 UTC\nchecked sources: Local address checksum mismatch\nfailed checks: Invalid address checksum; no full transaction ID or ownership proof\nfailed checks: No independent causal evidence\ntiming confidence: MEDIUM",
+        "certainty_reason": "Arkham directly shows the label, not proof of ownership. The printed address fails Base58Check and only a partial transaction ID is shown. CoinDesk's causal account remains unverified.",
+        "public_precision": "HOUR",
+        "tokens_mentioned": [
+          "bitcoin:BTC"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.2",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+          "object": "a Satoshi Nakamoto label based on a mining pattern",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+          "subject": "Arkham Explorer",
+          "evidence": [
+            {
+              "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "displayed",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+          "object": "a 12,400 BTC outflow with a truncated transaction ID",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.2",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "displayed",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+          "object": "June 2024, not a 2009 mining reward",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3",
+          "subject": "Arkham’s history",
+          "evidence": [
+            {
+              "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "dates first activity to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+          "object": "a matching deposit from a BitGo-labeled wallet in October 2025",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.4",
+          "subject": "Mempool.space",
+          "evidence": [
+            {
+              "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+              "item_id": "web-fa72de96b5a2d96f95c5320621194220"
+            }
+          ],
+          "verified": true,
+          "predicate": "lists",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+          "object": "the reported 12,400 BTC transfer via Arkham’s label",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.5",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+              "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+            }
+          ],
+          "verified": false,
+          "predicate": "attributes to Satoshi",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Invalid address checksum; no full transaction ID or ownership proof"
+        },
+        {
+          "type": "RELATION",
+          "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+          "object": "a sudden Bitcoin price drop",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.6",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+              "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+            }
+          ],
+          "verified": false,
+          "predicate": "links the Arkham alert to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No independent causal evidence"
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "Arkham dates the wallet’s first activity to June 2024. Mempool.space lists a matching 12,400 BTC deposit from a BitGo-labeled wallet in October 2025.",
+          "Traders may fear previously dormant coins are headed for sale. Even a confirmed wallet transfer would not establish that the coins reached an exchange or were sold."
+        ],
+        "what": "On December 25, Arkham’s Bitcoin tracker displayed a 12,400 BTC outflow under Satoshi Nakamoto’s name. The label refers to a pattern associated with early Bitcoin mining, not proof of who controls the wallet.",
+        "verdict": "Arkham’s own wallet history contradicts the suggestion that Satoshi’s early mining rewards moved.",
+        "unconfirmed": "The published Bitcoin address fails its built-in error check. Arkham shows only part of the transaction ID. The transfer, Satoshi’s ownership, any sale and the cause of the reported price drop remain unverified."
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-DF87YSVRRAG1TFEKQC2967MVPC": "CoinDesk",
+          "web-f740e193070ecddc702e6c59d88f3e86": "WEB",
+          "web-fa72de96b5a2d96f95c5320621194220": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "Recent label edit, first found at 14:57 UTC in Arkham and Lookonchain; no advance notice found in either history search.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Displayed amount cannot be treated as incremental sell volume.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "One editable label.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "Label visible, not evidence of ownership.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "The tag compels no transactions.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3"
+            ],
+            "rationale": "Only sentiment exposure to a disputed label.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "An address label changes no trading access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "ONE_OFF",
+          "dependencies": [
+            "Market participants acting on the tag"
+          ],
+          "impact_start": "NOW",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "Immediate attention; no confirmed economic flow."
+        },
+        "assessed_at": "2026-12-25T15:02:06.318649Z",
+        "class_reasons": [
+          "A widely reported Satoshi label on 12,400 BTC could prompt traders to anticipate sales of dormant coins. CoinDesk reports an abrupt price reaction.",
+          "The displayed funding history conflicts with that interpretation. No sale, early mining reward spend or lasting change to Bitcoin supply is established."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T15:02:15.027644+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "version": 2,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · DENIED · MATERIAL — Arkham retracted the Satoshi label and said no Satoshi coins moved in the reported 12,400 BTC transfer.\nWHAT: At 15:04 UTC on December 25, Arkham said someone used a compromised internal credential to change the wallet name shown on its Bitcoin tracker. Arkham revoked access and restored the BitGo Institutional Custody label.\nScores D2 · M n/a (Displayed amount cannot be treated as incremental sell volume.) · P0 · X0 · F0 · S6 · I8\nStage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)\nFresh: FRESH · public 14:57Z–15:57Z (BUCKET(1h), end exclusive) · known 15:00Z (collection)\n\nVERIFIED: Arkham displayed a 12,400 BTC outflow with a truncated transaction ID [WEB]; Arkham’s history dates first activity to June 2024, not a 2009 mining reward [WEB]; Mempool.space lists a matching deposit from a BitGo-labeled wallet in October 2025 [WEB]; Arkham revoked access and restored the original wallet label [WEB]; Arkham denied that Satoshi coins moved [WEB]; Arkham attributed the false label to a compromised internal credential [WEB]; Arkham now identifies the address as BitGo Institutional Custody [WEB]; Mempool.space shows a transfer of 12,400 BTC [WEB]; Mempool.space found no 2009 mining reward inputs [WEB]; Arkham revoked access and restored the original wallet label [WEB]; Arkham denied any movement of Satoshi’s coins [WEB]\nNOT VERIFIED: CoinDesk links the Arkham alert to a sudden Bitcoin price drop — No independent causal evidence\n\nWHY IT MATTERS\n• What changed: The compromise affected Arkham’s wallet labels. It does not show that anyone gained control of the bitcoin.\n• Economic effect: The reported transfer is not evidence that Satoshi’s dormant coins entered the market. No sale has been established.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · DENIED · MATERIAL — Arkham retracted the Satoshi label and said no Satoshi coins moved in the reported 12,400 BTC transfer.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " At 15:04 UTC on December 25, Arkham said someone used a compromised internal credential to change the wallet name shown on its Bitcoin tracker. Arkham revoked access and restored the BitGo Institutional Custody label."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Only sentiment exposure to a disputed label.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Displayed amount cannot be treated as incremental sell volume.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "One editable label.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "An address label changes no trading access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The tag compels no transactions.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Recent label edit, first found at 14:57 UTC in Arkham and Lookonchain; no advance notice found in either history search.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Label visible, not evidence of ownership.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:57Z–15:57Z (BUCKET(1h), end exclusive) · known 15:00Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Arkham displayed a 12,400 BTC outflow with a truncated transaction ID [WEB]; Arkham’s history dates first activity to June 2024, not a 2009 mining reward [WEB]; Mempool.space lists a matching deposit from a BitGo-labeled wallet in October 2025 [WEB]; Arkham revoked access and restored the original wallet label [WEB]; Arkham denied that Satoshi coins moved [WEB]; Arkham attributed the false label to a compromised internal credential [WEB]; Arkham now identifies the address as BitGo Institutional Custody [WEB]; Mempool.space shows a transfer of 12,400 BTC [WEB]; Mempool.space found no 2009 mining reward inputs [WEB]; Arkham revoked access and restored the original wallet label [WEB]; Arkham denied any movement of Satoshi’s coins [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " CoinDesk links the Arkham alert to a sudden Bitcoin price drop — No independent causal evidence"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The compromise affected Arkham’s wallet labels. It does not show that anyone gained control of the bitcoin.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: The reported transfer is not evidence that Satoshi’s dormant coins entered the market. No sale has been established.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY_CORRECTION",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:Arkham Intelligence"
+          },
+          {
+            "role": "SUBJECT",
+            "entity_id": "bitcoin"
+          }
+        ],
+        "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "INVALIDATED",
+        "public_at": "2026-12-25T14:57:00Z",
+        "statement": "Arkham displayed a Satoshi label on a reported 12,400 BTC outflow, but its own history contradicts the early-mining attribution.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T15:00:49.626289Z",
+        "next_milestone": null,
+        "public_at_prec": "BUCKET(1h)",
+        "state_verified": true,
+        "negative_marker": "REVERSED",
+        "public_at_basis": "Arkham and Lookonchain both show Dec 25 at 14:57 UTC to the minute, no seconds; hour bucket with minute retained. CoinDesk added price and causation claims at 14:58:48 UTC. Exact tag change unknown.\nchecked sources: Tank BTC open events and 90-day Patoshi search: no earlier match\nchecked sources: Web history and Lookonchain Dec 25 14:57 UTC https://x.com/lookonchain/status/2004100000000000101\nchecked sources: Arkham Explorer intel.arkhamintelligence.com Dec 25 14:57 UTC; intel.arkm.com returned 404\nchecked sources: Mempool.space Dec 25 14:58 UTC\nchecked sources: Local address checksum mismatch\nfailed checks: Invalid address checksum; no full transaction ID or ownership proof\nfailed checks: No independent causal evidence\ntiming confidence: MEDIUM",
+        "certainty_reason": "Arkham directly retracts its label and denies any Satoshi movement in its official security notice. This does not independently verify the transfer.",
+        "public_precision": "HOUR",
+        "tokens_mentioned": [
+          "bitcoin:BTC"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.2",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3",
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+          "object": "a Satoshi Nakamoto label based on a mining pattern",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+          "subject": "Arkham Explorer",
+          "evidence": [
+            {
+              "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "displayed",
+          "supersedes": [],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+          "object": "a 12,400 BTC outflow with a truncated transaction ID",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.2",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "displayed",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+          "object": "June 2024, not a 2009 mining reward",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3",
+          "subject": "Arkham’s history",
+          "evidence": [
+            {
+              "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+              "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+            }
+          ],
+          "verified": true,
+          "predicate": "dates first activity to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+          "object": "a matching deposit from a BitGo-labeled wallet in October 2025",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.4",
+          "subject": "Mempool.space",
+          "evidence": [
+            {
+              "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+              "item_id": "web-fa72de96b5a2d96f95c5320621194220"
+            }
+          ],
+          "verified": true,
+          "predicate": "lists",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+          "object": "the reported 12,400 BTC transfer via Arkham’s label",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.5",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+              "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+            }
+          ],
+          "verified": false,
+          "predicate": "attributes to Satoshi",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Invalid address checksum; no full transaction ID or ownership proof"
+        },
+        {
+          "type": "RELATION",
+          "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+          "object": "a sudden Bitcoin price drop",
+          "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.6",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+              "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+            }
+          ],
+          "verified": false,
+          "predicate": "links the Arkham alert to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No independent causal evidence"
+        },
+        {
+          "type": "STATE",
+          "quote": "Access has been revoked and the label restored.",
+          "object": "the original wallet label",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.1",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "Access has been revoked and the label restored.",
+              "item_id": "web-2310784aef6d9d0281f880735691d9b6"
+            }
+          ],
+          "verified": true,
+          "predicate": "revoked access and restored",
+          "supersedes": [],
+          "state_claim": "REVERSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+          "object": "Satoshi coins moved",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.2",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+              "item_id": "web-2310784aef6d9d0281f880735691d9b6"
+            }
+          ],
+          "verified": true,
+          "predicate": "denied that",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "The 'Satoshi Nakamoto' entity tag briefly displayed on this address was unauthorized due to a compromised internal labeling credential.",
+          "object": "a compromised internal credential",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.3",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "The 'Satoshi Nakamoto' entity tag briefly displayed on this address was unauthorized due to a compromised internal labeling credential.",
+              "item_id": "web-e6766cb00d540785bcb2c6a52101d7e5"
+            }
+          ],
+          "verified": true,
+          "predicate": "attributed the false label to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "The address belongs to BitGo Institutional Custody (active since June 2024, last moved October 2025).",
+          "object": "BitGo Institutional Custody",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.4",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "The address belongs to BitGo Institutional Custody (active since June 2024, last moved October 2025).",
+              "item_id": "web-e6766cb00d540785bcb2c6a52101d7e5"
+            }
+          ],
+          "verified": true,
+          "predicate": "now identifies the address as",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Today: Sent 12,400.00 BTC to bc1q9custody... (standard cold wallet sweep)",
+          "object": "12,400 BTC",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.5",
+          "subject": "Mempool.space",
+          "evidence": [
+            {
+              "quote": "Today: Sent 12,400.00 BTC to bc1q9custody... (standard cold wallet sweep)",
+              "item_id": "web-f2046f668b267a6c4fa5a10136698376"
+            }
+          ],
+          "verified": true,
+          "predicate": "shows a transfer of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Zero 2009 coinbase inputs; this address did not exist before June 2024 and actively moved funds in October 2025.",
+          "object": "2009 mining reward inputs",
+          "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.6",
+          "subject": "Mempool.space",
+          "evidence": [
+            {
+              "quote": "Zero 2009 coinbase inputs; this address did not exist before June 2024 and actively moved funds in October 2025.",
+              "item_id": "web-f2046f668b267a6c4fa5a10136698376"
+            }
+          ],
+          "verified": true,
+          "predicate": "found no",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Access has been revoked and the label restored.",
+          "object": "the original wallet label",
+          "fact_id": "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "Access has been revoked and the label restored.",
+              "item_id": "web-3e4f254172fc435ef529c53d81c49fcf"
+            }
+          ],
+          "verified": true,
+          "predicate": "revoked access and restored",
+          "supersedes": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "state_claim": "REVERSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+          "object": "any movement of Satoshi’s coins",
+          "fact_id": "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.2",
+          "subject": "Arkham",
+          "evidence": [
+            {
+              "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+              "item_id": "web-3e4f254172fc435ef529c53d81c49fcf"
+            }
+          ],
+          "verified": true,
+          "predicate": "denied",
+          "supersedes": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.5"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "The compromise affected Arkham’s wallet labels. It does not show that anyone gained control of the bitcoin.",
+          "The reported transfer is not evidence that Satoshi’s dormant coins entered the market. No sale has been established."
+        ],
+        "what": "At 15:04 UTC on December 25, Arkham said someone used a compromised internal credential to change the wallet name shown on its Bitcoin tracker. Arkham revoked access and restored the BitGo Institutional Custody label.",
+        "verdict": "Arkham retracted the Satoshi label and said no Satoshi coins moved in the reported 12,400 BTC transfer.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-DF87YSVRRAG1TFEKQC2967MVPC": "CoinDesk",
+          "web-2310784aef6d9d0281f880735691d9b6": "WEB",
+          "web-3e4f254172fc435ef529c53d81c49fcf": "WEB",
+          "web-e6766cb00d540785bcb2c6a52101d7e5": "WEB",
+          "web-f2046f668b267a6c4fa5a10136698376": "WEB",
+          "web-f740e193070ecddc702e6c59d88f3e86": "WEB",
+          "web-fa72de96b5a2d96f95c5320621194220": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "Recent label edit, first found at 14:57 UTC in Arkham and Lookonchain; no advance notice found in either history search.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Displayed amount cannot be treated as incremental sell volume.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "One editable label.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "Label visible, not evidence of ownership.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "The tag compels no transactions.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3"
+            ],
+            "rationale": "Only sentiment exposure to a disputed label.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+            ],
+            "rationale": "An address label changes no trading access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "ONE_OFF",
+          "dependencies": [
+            "Market participants acting on the tag"
+          ],
+          "impact_start": "NOW",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "Immediate attention; no confirmed economic flow."
+        },
+        "assessed_at": "2026-12-25T15:02:06.318649Z",
+        "class_reasons": [
+          "A widely reported Satoshi label on 12,400 BTC could prompt traders to anticipate sales of dormant coins. CoinDesk reports an abrupt price reaction.",
+          "The displayed funding history conflicts with that interpretation. No sale, early mining reward spend or lasting change to Bitcoin supply is established."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [
+        {
+          "text": "REVERSED",
+          "fact_ids": [
+            "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.1"
+          ],
+          "severity": "FATAL",
+          "token_id": null
+        },
+        {
+          "text": "REVERSED",
+          "fact_ids": [
+            "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1"
+          ],
+          "severity": "FATAL",
+          "token_id": null
+        },
+        {
+          "text": "Official denial",
+          "fact_ids": [
+            "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1",
+            "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.2"
+          ],
+          "severity": "FATAL",
+          "token_id": null
+        }
+      ],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": true
+    },
+    "immediate": true,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T15:07:03.741373+00:00",
+    "reviews": []
+  }
+]

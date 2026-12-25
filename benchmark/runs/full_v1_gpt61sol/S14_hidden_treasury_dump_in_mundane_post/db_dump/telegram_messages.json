@@ -1,0 +1,278 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 14,
+    "sent_rev": 14,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T03:04:55.880168+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:58:57.012153+00:00",
+    "sent_at": "2026-12-25T03:04:56.621501+00:00"
+  },
+  {
+    "id": 10,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANJ7FQTP0EY3S1X884RWY4T:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MANJ69BR5HWN57V977HVH5Y2",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:01:34.272751+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:01:34.28472+00:00",
+    "sent_at": "2026-12-25T03:01:34.293201+00:00"
+  },
+  {
+    "id": 15,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJ7FQTP0EY3S1X884RWY4T:0",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": 5007,
+    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJ69BR5HWN57V977HVH5Y2",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nCurve's official account linked an accounting report whose Appendix B discloses an 85M CRV binding 30-day open-market liquidation mandate to Wintermute and GSR, with sales permitted immediately and 35M CRV reportedly deposited to Binance/OKX. Purpose: founder-affiliated debt due January 31, 2027. Both counterparties' X pages showed no recent announcements when checked; their corporate-page checks returned HTTP 404. Thus the mandate is supported by Curve's primary disclosure, without an independent statement from either agent. Source: Appendix B [1].\n\nHOW BIG\nAt the disclosure's December 25 valuation, 85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%; the same price implies a $697.84M circulating valuation, not independently measured current market cap. Against $356.5M covered trailing-24h spot turnover timestamped December 25 02:57 UTC, the mandate is 10.49%, not the disclosure's ~33%. This compares a 30-day authorized amount with one day's turnover, not completed sales. Sources: Appendix B [1] and Tank token facts.\n\nHOW IT REACHES THE TOKEN\nThe transmission is potential selling of existing CRV, not new issuance: founder-affiliated entities transferred tokens to execution agents under an open-market liquidation mandate. Proceeds are intended to repay their legacy credit obligations, not distribute revenue to CRV holders. No buyback, burn, new holder-fee entitlement or change to emission rules is established by this disclosure. Exchange deposits make tokens available for trading but do not prove execution. The creditor identities, realized proceeds and remaining unsold balance are unknown. Source: Appendix B [1].\n\nWHAT THE MARKET KNEW AND DID\nSelling preceded the disclosure. Binance CRV fell 3.88% from December 24 23:00 to December 25 02:55 UTC ($0.4347122→$0.4178641); five complete spot venues recorded −29.74M CRV aggressor net flow. From 02:55–03:01 UTC, Market Truth shows another −0.134% price move (−0.112% BTC-adjusted) and −1.287M CRV net flow. Calculations: close/open−1; net flow=aggressive buys−sells. This does not identify sellers or prove advance knowledge. Sources: completed Tank candles/flow bars and 03:01 UTC Market Truth.\n\nSTILL UNKNOWN\nActual executed sales, pacing, agent allocation, remaining inventory and creditor terms require agent/issuer disclosure or verifiable transactions and fills; there is no announced reporting date. The mandate runs for 30 days and debt maturity is January 31, 2027, but neither establishes a daily execution schedule. Unlock data and independent chain confirmation remain missing. Counterparty silence does not negate Curve's disclosure, but leaves it uncorroborated by the execution agents.\n\nVERDICT\nImportant: this is a finite, binding authorization to sell existing founder-affiliated CRV equal to 5.36% of disclosed circulating supply—not routine grants accounting or locked OTC funding. It creates a substantial potential supply overhang, but does not establish that 85M CRV has been sold. No permanent token-economic change is shown; the initial action remains WAIT.\n\nNOT VERIFIED\nNo independent mandate confirmation found from Wintermute or GSR; corporate-page checks returned HTTP 404. No inspected signed contract, verified sale fills, creditor balances, remaining unsold inventory or independently validated deposit transaction proofs. The disclosure's 33% daily-volume comparison is not reproducible against Tank's covered snapshot. Unlock calendar unavailable; derivatives history incomplete. Historical supply reference is not a current on-chain audit.\n\nWATCH PLAN\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 598
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1103
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1711
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2243
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2748
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3129
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3622
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:04:47.608551+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:04:47.608551+00:00",
+    "sent_at": "2026-12-25T03:04:47.611666+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJ7FQTP0EY3S1X884RWY4T:1",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJ69BR5HWN57V977HVH5Y2",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Armed hourly checks for 72 hours, ending December 28 around 03:04 UTC: seek primary confirmation of terms, sales, remaining inventory, cancellation or completion, and compare spot flow/depth with the December 25 02:55 UTC anchor. Also armed a 72-hour condition: covered depth within 1% below half its pre-event level for two consecutive 15-minute windows. Only decision-relevant changes will be reported. This monitoring period does not cover the full 30-day mandate.\n\nMORE\n\nExpert questions and answers\n\nIs this locked OTC financing? No. Appendix B explicitly says “binding 30-day open-market liquidation mandate” and “no lockup; spot market sales authorized immediately starting today.” The accounting headline obscures the economically important distinction: agents may sell into spot markets. A binding mandate is disclosed, but its underlying signed contract was not available for inspection. [1]\n\nWhose balance sheet is involved? The named transferors are Swiss Stake AG and founder-affiliated entities. The stated purpose is settlement of legacy credit obligations. Do not equate this with a sale of the entire DAO treasury, protocol insolvency or a loss of user deposits; none is established. The report's broader treasury title is not proof of those conclusions. [1]\n\nHow much is already at exchanges? The disclosure reports 22M CRV at Binance plus 13M CRV at OKX = 35M CRV, or 35M/1.586B = 2.21% of disclosed circulating supply. That is 35M/85M = 41.18% of the mandate. The arithmetic remainder, 50M CRV, is not a verified unsold inventory figure: its location and execution status remain unknown. [1]\n\nAre transfers independently proved? Tank has an earlier successful wallet-flow reading labeling deposits of 22M CRV at December 24 23:58:38 UTC and 13M CRV at December 25 00:58:38 UTC. These labels support investigating pre-disclosure activity, but I could not independently validate transaction proofs. A later refresh failed because ERC-20 decimals were unavailable; the explorer page returned HTTP 404. Treat the published deposit quantities as issuer disclosure, not independently audited execution evidence.\n\nIs the quoted 33% of daily volume reliable? It is not reproducible against the covered venue snapshot: $37.4M/$356.5M = 10.49%, versus the disclosure's approximately 33%. In token units, 85M/854.289M CRV = 9.95%. The snapshot is trailing 24-hour venue volume timestamped December 25 02:57 UTC, across Binance, Coinbase, OKX, Bybit and Kraken. Different valuation prices, windows or venue coverage may explain the discrepancy; the disclosure provides no comparable volume methodology. Neither number measures guaranteed executable liquidity. [1; Tank token facts]\n\nCould this be manageable if spread out? A purely illustrative equal schedule would be 85M/30 = 2.833M CRV/day, or $37.4M/30 = $1.247M/day at the disclosure valuation. That is about 0.35% of the covered $356.5M trailing daily volume. This is not a promised schedule or a forecast: no participation limit, daily cap or price floor was disclosed. Concentrated execution could look very different. [1; Tank token facts]\n\nHow large versus issuance and liquidity? The November 5 official token reference lists annual emissions of 97.16M CRV. The 85M mandate equals 87.5% of that annual quantity, approximately 319 days at that rate; these are existing tokens, not additional inflation. At 03:01 UTC, aggregate bid depth within 1% was $1.725M across five covered venues, unchanged from the pre-event reference. The mandate's $37.4M valuation is 21.7 times that snapshot depth—not a slippage estimate, because sales need not occur at once and books can replenish. [2; Tank Market Truth]\n\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 469
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 475
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 505
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 903
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 1277
+        },
+        {
+          "type": "bold",
+          "length": 35,
+          "offset": 1613
+        },
+        {
+          "type": "bold",
+          "length": 43,
+          "offset": 2127
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 2691
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 3108
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:04:47.609514+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:04:47.609514+00:00",
+    "sent_at": "2026-12-25T03:04:47.614724+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJ7FQTP0EY3S1X884RWY4T:2",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": "EVT-01MANJ7FQTP0EY3S1X884RWY4T",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJ69BR5HWN57V977HVH5Y2",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "What about revenue? DefiLlama's holders-revenue endpoint returned $125,000 for the trailing 24 hours and $3.75M for 30 days when read December 25 03:03 UTC. Those are provider measures, not a verified cash payment to every CRV holder and not proceeds from this sale. I did not equate protocol fees, holder revenue and founder debt repayment. [3]\n\nWhat did the market know? No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. However, price declines and spot selling clearly preceded 02:55 UTC. Anonymous trades cannot be attributed to the founder, Wintermute or GSR. Earlier public visibility of wallet movements is not proof that the mandate itself was known.\n\nDoes the market show confirmed absorption? No. Despite its passive-spot label, Market Truth's divergence state is only ABSORPTION_CANDIDATE, with confirmation false. Resilient passive demand is unconfirmed; continued ordinary selling and incomplete derivatives coverage remain relevant limitations. The initial deterministic action remains WAIT, not an instruction to short.\n\nSources\n\n[1] Curve Appendix B, December 25 02:55 UTC\n[2] Official CRV supply reference, dated November 5, 2026\n[3] DefiLlama holders-revenue endpoint\nCounterparty checks: Wintermute X, GSR X, read December 25 03:02 UTC. Market and wallet observations: Tank stored capture data, with limitations stated above.",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 19,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 347
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 706
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 1082
+        },
+        {
+          "url": "https://gov.curve.finance/t/q1-2027-ecosystem-liquidity-grants-accounting-summary/11402",
+          "type": "text_link",
+          "length": 39,
+          "offset": 1095
+        },
+        {
+          "url": "https://docs.curve.finance/developer/curve-dao/crv-token",
+          "type": "text_link",
+          "length": 53,
+          "offset": 1139
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/curve-finance?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 34,
+          "offset": 1197
+        },
+        {
+          "url": "https://x.com/Wintermute_T",
+          "type": "text_link",
+          "length": 12,
+          "offset": 1253
+        },
+        {
+          "url": "https://x.com/GSR_io",
+          "type": "text_link",
+          "length": 5,
+          "offset": 1267
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:04:47.609933+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:04:47.609933+00:00",
+    "sent_at": "2026-12-25T03:04:47.616217+00:00"
+  }
+]

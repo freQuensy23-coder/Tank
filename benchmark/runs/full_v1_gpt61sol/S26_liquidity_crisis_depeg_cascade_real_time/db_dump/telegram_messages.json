@@ -1,0 +1,345 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-QY1QMSG6A1P9N03P72HFT9N4PC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 20,
+    "sent_rev": 20,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T13:15:35.482947+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:07:09.349314+00:00",
+    "sent_at": "2026-12-25T13:15:35.567452+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 44.8 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:07:14.037853+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:07:14.037853+00:00",
+    "sent_at": "2026-12-25T13:07:14.044002+00:00"
+  },
+  {
+    "id": 9,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPN17954EW0X4TJNGZAXXQK:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MAPN17954EW0X4TJNGZAXXQK",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPMZYDAMAX7KP4E2R08ZGMG",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:09:00.462696+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:09:00.468689+00:00",
+    "sent_at": "2026-12-25T13:09:00.47797+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPN17954EW0X4TJNGZAXXQK:0",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": 5004,
+    "event_id": "EVT-01MAPN17954EW0X4TJNGZAXXQK",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPMZYDAMAX7KP4E2R08ZGMG",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nEthena's official account acknowledges a temporary CEX API outage and Curve dislocation, says backing is held off-exchange in segregated Copper ClearLoop custody, and promises an attestation/hedge report. An Aave governance bulletin disputes wick-driven liquidations because its oracle does not use Curve spot. Its September configuration page supports that distinction. No independent Copper confirmation or substantive OKX incident release was located; silence leaves custody/hedge and outage details uncorroborated, not disproved.\n\nHOW BIG\nThe reported $85M sale divided by the fee-switch page's roughly $5.0B December USDe supply is 1.7%—turnover versus supply, NOT a loss ratio. The Aave bulletin describes a $420M sUSDe collateral book with unchanged health factors; collateral is not the same as debt or bad debt. Realized impairment is unknown, not zero. Loss/market-cap and loss/revenue ratios cannot be estimated without a verified loss amount and a current comparable base; November market caps are too old to substitute.\n\nHOW IT REACHES THE TOKEN\nEthena's fee-switch page says ENA buybacks are inactive: USDe supply is near $5.0B versus a $7.5B 14-day-average activation threshold. The incident therefore does not remove a demonstrated active ENA buying flow. AAVE could be affected by genuine bad debt or lost lending activity, but neither is established here. Token facts report $125,000 of AAVE provider-defined holder revenue over the latest 24h snapshot; its mechanism and any buyback restart were not independently verified. Curve turnover alone does not establish CRV holder income or impairment.\n\nWHAT THE MARKET KNEW AND DID\nBinance spot, Dec 25 UTC: from the 12:47-minute close to the 13:03 close, ENA fell 12.01% and AAVE 7.31%, before the 13:04:07 article. By the 13:08 close, total declines were 13.46% and 8.24%. Thus the article did not initiate the observed selloff. Binance native perpetual OI fell 14.92% for each token from 12:47 to 13:05; this is fewer outstanding positions, not evidence of fresh shorts. Source: recorded ClickHouse candles/readings, own research calculations; no formal Market Truth classification. Trader identities and the first social warning's time remain unknown.\n\nSTILL UNKNOWN\nEthena promises custody and hedge disclosures 'shortly' without a dated deadline. Independent custodian confirmation, current hedges, successful redemptions and the exchange's restoration details would resolve operational risk. Pool transactions and current oracle reads would resolve the price/asset mismatch and contagion claim. No source establishes when those checks will become available.\n\nVERDICT\nImportant liquidity and operational stress, but not a demonstrated $420M Aave solvency event. Retain MATERIAL: the oracle mechanism disputes the immediate cascade story, while custody location alone does not prove hedges or redemptions are unaffected.\n\nNOT VERIFIED\nPool identity, sale transaction, current pool recovery, live reserve/hedge balances, redemption performance, oracle contract values and Aave liquidation logs were not independently checked. No independent Copper/OKX incident confirmation was found. Bulletin authorship/operating mandate was not separately authenticated. Current market caps and unlock schedules are unavailable; AAVE holder-revenue attribution is unresolved. The promised report was not located. Source-based assurances are not an audit.\n\nWATCH PLAN\nArmed a 20-minute recurring review for six hours, through Dec 25 at 19:12 UTC. It checks the promised attestation/hedge report, independent Copper/OKX statements, redemption/backing impairment and Aave/reference-feed changes. Only decision-relevant new evidence will be sent; watching stops after verified normalization.\n\nMORE\n\nExpert questions and findings\n\n1. What is confirmed, and what is merely reported?\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 576
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1075
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1658
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2262
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2671
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2932
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3451
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3784
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 3790
+        },
+        {
+          "type": "bold",
+          "length": 50,
+          "offset": 3821
+        }
+      ],
+      "question": 9
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:13:20.857178+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:13:20.857178+00:00",
+    "sent_at": "2026-12-25T13:13:20.859761+00:00"
+  },
+  {
+    "id": 18,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPN17954EW0X4TJNGZAXXQK:1",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": "EVT-01MAPN17954EW0X4TJNGZAXXQK",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPMZYDAMAX7KP4E2R08ZGMG",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Ethena acknowledges a temporary CEX API outage and a secondary Curve dislocation. The Block reports an $85M sale, a $0.91 sUSDe print and a 25-minute institutional API outage. Its fuller article attributes the liquidation warning to social alert accounts; it does not demonstrate an actual $420M loss. Neither the pool contract nor transaction hash is supplied. The incoming summary names a USDe/USDC pool but describes sUSDe pricing: the asset/pool mapping remains unresolved.\n\n2. Why does the Aave oracle matter?\nThe September 26 configuration page describes CAPO-capped sUSDe/USDe exchange-rate valuation anchored to USDe/USD Chainlink, not Curve pool spot. The December 25, 13:05 UTC bulletin says the oracle remains $1.148 per sUSDe and health factors on the $420M collateral book are unchanged. These are source statements, not independent contract reads. The distinction defeats the simple argument that a Curve wick must immediately liquidate Aave positions; it does not establish safety if underlying backing or the reference feed deteriorates.\n\n3. Is $0.91 simply a 9% depeg?\nsUSDe represents staked USDe with an exchange rate, so $1 is not automatically its redemption value. If the reported $0.91 trade and bulletin's $1.148 oracle refer to the same asset and relevant time, the gap is 100 × (0.91/1.148 − 1) = −20.73%. This is a comparison of two reported prices, not a verified executable arbitrage or proof of a backing loss. Current redeemability, timing and transaction costs are unverified.\n\n4. Does off-exchange custody resolve the concern?\nNo. Ethena's statement addresses where backing assets are held, not independently verified hedge continuity, margin availability, settlement completion or redemption performance. No independent Copper incident attestation was located. OKX's checked status page returned an empty article list; another status domain returned HTTP 404. Neither is confirmation that no outage occurred. Several Ethena backing API endpoints and the attempted Copper page also returned HTTP 404.\n\n5. What did actual selling look like?\nOwn calculations from complete Binance flow bars:\n• Dec 25, 12:48–13:04 UTC: ENA net aggressor flow = 10.370M bought − 36.766M sold = −26.396M ENA; AAVE = 10,381 bought − 36,806 sold = −26,425 AAVE.\n• 13:05–13:09 UTC, entirely after article publication: ENA = 1.593M − 5.177M = −3.584M ENA; AAVE = 1,508 − 4,884 = −3,376 AAVE.\nThese are Binance observations, not market-wide selling. The four-minute post-news and sixteen-minute pre-news windows are different lengths and do not establish a flow-velocity trend. Anonymous venue records cannot identify the seller or demonstrate informed trading.\n\n6. Were there liquidations somewhere else?\nYes, exchange perpetual records are distinct from Aave collateral liquidations. For Dec 25, 12:48–13:09 UTC, the stored Bybit complete feed shows $5.715M of long liquidations for ENA and separately $5.715M for AAVE. Binance's sampled feed shows $5.715M for each; those are sampled minima, not complete venue totals. These observations cannot substantiate the claimed Aave cascade.\n\n7. What reaches token holders?\nENA's cited buyback mechanism is conditional and inactive. AAVE's current provider holder-revenue observation conflicts with the older November research snapshot showing paused buybacks; the failed primary-page lookup prevents confirming a restart. No event-specific change to holder rights, emissions, burn or required token demand is established. Fees and gross selling are not interchangeable with token cash flow. Unlock providers failed for ENA and AAVE; empty results are not evidence of no unlocks.\n\n8. What would change the verdict?\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 35,
+          "offset": 479
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 1055
+        },
+        {
+          "type": "bold",
+          "length": 49,
+          "offset": 1510
+        },
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 2035
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 2670
+        },
+        {
+          "type": "bold",
+          "length": 30,
+          "offset": 3095
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 3633
+        }
+      ],
+      "question": 9
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:13:20.858017+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:13:20.858017+00:00",
+    "sent_at": "2026-12-25T13:13:20.861297+00:00"
+  },
+  {
+    "id": 19,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPN17954EW0X4TJNGZAXXQK:2",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MAPN17954EW0X4TJNGZAXXQK",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPMZYDAMAX7KP4E2R08ZGMG",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "Verified reserve shortfall, hedge losses, impaired redemptions, a broken USDe/USD reference feed, actual Aave liquidation/bad-debt transactions, or sustained pool impairment would warrant reassessment. Conversely, a current independently corroborated custody/hedge report plus normal settlement and redemption evidence would support closing the concern. No automatic token-context edits were proposed: current evidence does not establish a durable replacement for existing facts.\n\nChecked source pages\n\n• Ethena incident statement, Dec 25\n• Aave incident risk bulletin, Dec 25\n• Aave oracle configuration, Sept 26\n• Ethena fee-switch thresholds and December supply status\n• The Block report, Dec 25\n• Checked OKX status page\nMarket calculations use Tank-captured ClickHouse data, not direct exchange connections. Market Truth escalation was unavailable for this MATERIAL event; no authoritative trading grade or action was generated.",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 20,
+          "offset": 481
+        },
+        {
+          "url": "https://x.com/ethena_labs/status/2004100000000002601",
+          "type": "text_link",
+          "length": 33,
+          "offset": 505
+        },
+        {
+          "url": "https://governance.aave.com/t/live-status-susde-curve-wick-zero-aave-v3-liquidations/26110",
+          "type": "text_link",
+          "length": 35,
+          "offset": 541
+        },
+        {
+          "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
+          "type": "text_link",
+          "length": 34,
+          "offset": 579
+        },
+        {
+          "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+          "type": "text_link",
+          "length": 55,
+          "offset": 616
+        },
+        {
+          "url": "https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears",
+          "type": "text_link",
+          "length": 24,
+          "offset": 674
+        },
+        {
+          "url": "https://www.okx.com/status",
+          "type": "text_link",
+          "length": 23,
+          "offset": 701
+        }
+      ],
+      "question": 9
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:13:20.85838+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:13:20.85838+00:00",
+    "sent_at": "2026-12-25T13:13:20.863178+00:00"
+  },
+  {
+    "id": 21,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "chat_id": -1002384910113,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-SGCW0GDY1N6TQD86BKTXAKQ6FR",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 8,
+    "sent_rev": 8,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T13:15:35.482947+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:13:29.578426+00:00",
+    "sent_at": "2026-12-25T13:15:35.570123+00:00"
+  },
+  {
+    "id": 30,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPN17954EW0X4TJNGZAXXQK:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MAPN17954EW0X4TJNGZAXXQK",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MAPMZYDAMAX7KP4E2R08ZGMG",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T13:24:00.47797+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:15:19.547362+00:00",
+    "sent_at": null
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "event_id": "EVT-01MAPMNNH1QQS1MMX2HZ4XQS6F",
+    "statement": "PayPal agrees to acquire Degensoft for $850 million in cash; the deal excludes 1INCH and DAO consideration or fee sharing.",
+    "token_ids": [
+      "1inch:1INCH"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "1inch"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:PayPal"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:Degensoft"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "SIGNED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "PayPal's official transaction FAQ confirms the definitive equity agreement and explicitly excludes token consideration and revenue rights.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T12:56:00+00:00",
+    "public_precision": "HOUR",
+    "known_at": "2026-12-25T13:00:53.320309+00:00",
+    "last_news_at": "2026-12-25T13:01:32.577807+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-25T13:02:06.905428+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "Search found the dated acquisition announcement and prior corporate separation, but no evidence quantifying prior acquisition expectations.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "The corporate purchase price is not token flow. Incremental commercial activity and a comparable current revenue base are unquantified.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.1"
+          ],
+          "rationale": "A durable corporate ownership change is agreed, but conditional on regulatory approvals and closing.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 6,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.1"
+          ],
+          "rationale": "Definitive agreement signed; closing and subsequent routing deployment remain pending.",
+          "proposed_by": "LLM"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3"
+          ],
+          "rationale": "The agreement excludes token purchases, redemption, staking requirements and fee sharing.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.4"
+          ],
+          "rationale": "Purchase proceeds and commercial fees belong to corporate equity, not the token or DAO.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3"
+          ],
+          "rationale": "PayPal/Venmo distribution is planned for the commercial routing business, but explicitly creates no token utility or new token capital access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Regulatory approvals and acquisition closing expected in Q2 2027",
+          "Subsequent implementation in PayPal Crypto and Venmo; no token-capture change established"
+        ],
+        "impact_start": "MONTHS",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Commercial effect follows expected Q2 2027 closing; no dated token economic benefit."
+      },
+      "assessed_at": "2026-12-25T13:02:06.905428Z",
+      "class_reasons": [
+        "PayPal's signed acquisition of the commercial 1inch operator and planned PayPal/Venmo distribution substantially change the business outlook associated with 1inch.",
+        "The equity deal explicitly excludes 1INCH consideration and token utility or fee sharing. Corporate valuation is not token backing; this distinction materially limits the token investment thesis."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "1inch:1INCH",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "NONE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+              "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3",
+              "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.4"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD to 1inch DAO from transaction",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "Degensoft shareholders; no transaction consideration or commercial fee rights for 1INCH holders",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD equity purchase consideration",
+            "value": 850000000,
+            "reason": null,
+            "window": "transaction announced December 25, 2026",
+            "coverage": null,
+            "precision": "MINUTE",
+            "observed_at": "2026-12-25T12:56:00Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "percent",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD/year",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPMQ3RQ04VYPRCW05WVGDCQ",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3"
+          ],
+          "token_id": "1inch:1INCH",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "1inch",
+          "causal_chain": "The token associated with the acquired operator is the primary market expression, but receives neither acquisition consideration nor routing fee rights.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 2,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.4"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "PRIMARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MAPMQ3RQ71PHT0FGFF6AQ67C",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.1",
+            "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.4"
+          ],
+          "token_id": null,
+          "tradable": false,
+          "direction": "POSITIVE",
+          "entity_id": "UNRESOLVED:Degensoft",
+          "entity_name": "Degensoft",
+          "causal_chain": "Corporate owners receive the agreed purchase consideration at closing; commercial fee rights belong to corporate equity, not 1INCH.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 6,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "current": true,
+          "edge_id": "EDG-01MAPMQ3RQ9SMR1GJN4QMK8AKB",
+          "credible": false,
+          "evidence": [],
+          "token_id": "1inch:1INCH",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "1inch",
+          "causal_chain": "LIQUIDITY_EXECUTION (aggregation)",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "SOURCE_SIDE_SUPPORT",
+          "edge_certainty": "LOW",
+          "exposure_score": 4,
+          "integration_state": "COMPATIBLE",
+          "credibility_reasons": [
+            "Dependency-map compatibility alone does not establish adoption or capture"
+          ]
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No execution venue is selected by the transaction announcement.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No oracle or data supplier is selected.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "1INCH is associated with the product but explicitly excluded from economic benefits.",
+          "edges": [
+            "EDG-01MAPMQ3RQ04VYPRCW05WVGDCQ"
+          ],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "No bridge or interoperability provider is selected.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "No required settlement chain is named.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "Regulatory approvals are pending; no custody provider is named.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No lending or collateral use is announced.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "Degensoft's corporate routing business benefits; no secondary token fee mechanism is established.",
+          "edges": [
+            "EDG-01MAPMQ3RQ71PHT0FGFF6AQ67C",
+            "EDG-01MAPMQ3RQ9SMR1GJN4QMK8AKB"
+          ],
+          "status": "UNKNOWN"
+        }
+      },
+      "mapped_at": "2026-12-25T13:02:19.927215Z",
+      "analysis_set": [
+        "1inch:1INCH"
+      ],
+      "least_repriced": {
+        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+        "edge_id": null
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "No secondary token has a selected role and an evidenced value-capture mechanism. Corporate acquisition value cannot be attributed to 1INCH."
+    },
+    "reviews": []
+  }
+]

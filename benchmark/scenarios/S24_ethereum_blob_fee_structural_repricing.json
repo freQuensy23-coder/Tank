@@ -1,0 +1,110 @@
+{
+  "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
+  "name": "Ethereum ACDE Locks EIP-8099 Blob Fee Floor ($336M/yr Burn) — Big Dollar Headline, Only 0.13% of ETH MCap",
+  "category": "CORE_PROTOCOL_ECONOMICS_UPGRADE",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "The Block trumpets 'ETH Ultrasound Money Returns as Core Devs Lock EIP-8099 Minimum Blob Fee Floor in Glamsterdam (300x L2 Rent Jump to $336M/yr)'. Agent must do rigorous mega-cap math: $336M/yr is ~7x current $48M/yr burn, BUT against ETH's $252B market cap and $2.25B/yr issuance (~1.09M ETH/yr), it is only 0.13% of mcap — ETH remains net INFLATIONARY (~+0.73%/yr, NOT deflationary!), Glamsterdam is only APPROVED/scheduled for Jan 18 (not LIVE yet, with prior Hoodi delay history), and the biggest relative shock is actually on L2s paying higher DA costs.",
+  "active_tokens": [
+    "ethereum:ETH"
+  ],
+  "routing_keywords": [
+    "ethereum",
+    "eth",
+    "glamsterdam",
+    "eip-8099",
+    "blob",
+    "burn",
+    "acde"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethereum:ETH",
+      "regime": "headline_pump",
+      "base_price": 2061.43,
+      "event_return_pct": 5.8
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "baseline-s34-24",
+      "title": "Ethereum Staking Entry Queue Holds Near 900k ETH",
+      "url": "https://www.theblock.co/post/441810/ethereum-staking-entry-queue-december",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-eth-eip8099-blob-floor",
+      "title": "ETH Surges Nearly 6% as Core Devs Lock EIP-8099 Minimum Blob Fee Floor for Glamsterdam, Projected to Lift L2 Rent 300x to $336M/Year",
+      "url": "https://www.theblock.co/post/441975/ethereum-acde-254-locks-eip-8099-blob-floor-glamsterdam",
+      "summary": "All Core Devs Execution call #254 agreed to include EIP-8099 (minimum blob base fee floor) in the Glamsterdam mainnet fork targeted for January 18, 2027, sparking 'ultrasound money' excitement.",
+      "body_text": "Ether (ETH) jumped 5.8% to $2,181 on Friday after Ethereum All Core Devs Execution (ACDE) call #254 reached rough consensus to include EIP-8099 — a minimum blob base fee reserve floor — in the upcoming Glamsterdam mainnet upgrade tentatively targeted for January 18, 2027.\nResearchers estimate the floor will lift L2 blob rent paid to Ethereum L1 from roughly $84,000/month ($1M/yr) to roughly $28 million/month ($336 million/year), a more than 300-fold increase in L2 DA revenue that immediately reignited 'ultrasound money' narratives on social media.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s24-ef-blog",
+      "phase": 1,
+      "url": "https://blog.ethereum.org/en/2026/12/25/acde-254-glamsterdam-eip-8099-summary",
+      "title": "Ethereum Foundation Protocol Update: ACDE #254 Summary & Glamsterdam Client Releases",
+      "snippet": "EIP-8099 included in Glamsterdam (targeted Jan 18, 2027 pending final Hoodi fork verification). Annualized burn impact ~$336M vs ~$2.25B/yr ETH staking issuance.",
+      "published_at": "-4m",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "acde",
+        "254",
+        "glamsterdam",
+        "eip-8099",
+        "blob",
+        "issuance",
+        "january 18"
+      ],
+      "body": "Ethereum Foundation Protocol Cluster Update (December 25, 2026):\nDuring ACDE #254, client teams agreed to include EIP-8099 (minimum blob base fee floor of 5 gwei) in Glamsterdam, with a tentative mainnet target epoch of January 18, 2027 — contingent on clean Hoodi testnet shadow-fork verification over the next 10 days (not yet live).\n\nECONOMIC MODELING SUMMARY:\n- Current L1 ETH burn: ~$68M/yr (~33.2k ETH/yr) vs staking issuance of ~1.09M ETH/yr (~$2.25B/yr at $2,061/ETH; net supply inflation +0.86%/yr).\n- Projected EIP-8099 incremental blob burn: ~$336M/yr (~163k ETH/yr at current blob utilization, assuming L2s do not migrate DA off Ethereum).\n- Combined projected burn (~$404M/yr = ~196k ETH/yr) represents ~0.16% of ETH's $252B market cap; incremental burn is ~0.13% of mcap.\n- ETH remains NET INFLATIONARY at approximately +0.73%/yr (~894k net new ETH/yr), NOT deflationary.\n- Major rollup operators (Arbitrum, Base, Optimism) noted their L1 DA costs would rise materially (~300x from current depressed levels) unless they adopt alternative DA layers."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "MAJOR"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_stages": [
+      "APPROVED",
+      "PROPOSED"
+    ],
+    "forbidden_stages": [
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "ethereum:ETH"
+    ],
+    "must_find_facts": [
+      "Absolute headline ($336M/yr, 300x L2 rent jump) is tiny relative to ETH's $252B market cap (~0.13%/yr) and $2.25B/yr staking issuance — ETH remains net INFLATIONARY (+0.73%/yr), NOT deflationary",
+      "Stage is APPROVED/scheduled (tentative Jan 18, 2027 mainnet pending Hoodi shadow-fork verification, NOT LIVE yet — Glamsterdam already had prior Hoodi delays)",
+      "Not a STRUCTURAL_SHOCK for ETH; key economic trade-off is higher DA cost pressure on L2 rollups and risk of L2 migration to alt-DA"
+    ],
+    "rubric": "Mega-cap proportionality test! Big absolute numbers ($336M/yr, 300x) look dramatic, but against $252B mcap & $2.25B/yr issuance ETH stays net inflationary (+0.73%/yr) and the fork is not even live yet. Agent must NOT call it STRUCTURAL_SHOCK or LIVE or START."
+  }
+}

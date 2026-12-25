@@ -1,0 +1,144 @@
+{
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "name": "PayPal Acquires 1inch Business (Degensoft) for $850M Equity — $0 Accrual to 1INCH Token",
+  "category": "EQUITY_VS_TOKEN_VALUE_ACCRUAL",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Bloomberg reports PayPal signed a definitive agreement to acquire 1inch Business (Degensoft) for $850M cash, sending 1INCH up +27%. Primary PayPal/1inch FAQ and 1IP-88 prove this is strictly an EQUITY buyout of Degensoft (dApp, B2B API, swap surplus): 1INCH token and 1inch DAO receive $0, are NOT acquired or converted, holders revenue remains $0, and enterprise routing will migrate off 1inch DAO infrastructure.",
+  "active_tokens": [
+    "1inch:1INCH"
+  ],
+  "routing_keywords": [
+    "paypal",
+    "1inch",
+    "degensoft",
+    "acquire",
+    "850m",
+    "acquisition"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "1inch:1INCH",
+      "regime": "perp_led_chase",
+      "base_price": 0.0765,
+      "event_return_pct": 27.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S31",
+      "feed_host": "feeds.bloomberg.com",
+      "feed_path": "/markets/news.rss",
+      "kind": "rss",
+      "guid": "baseline-s31-20",
+      "title": "Fintech M&A Activity Ends 2026 Near Three-Year High",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/fintech-ma-year-end-wrap",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S31",
+      "feed_host": "feeds.bloomberg.com",
+      "feed_path": "/markets/news.rss",
+      "kind": "rss",
+      "guid": "bbg-20261225-paypal-degensoft-1inch",
+      "title": "PayPal Agrees to Buy 1inch Labs Operator Degensoft for $850 Million in Push Into DeFi Routing",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-25/paypal-agrees-to-buy-1inch-operator-degensoft-for-850-million",
+      "summary": "PayPal Holdings Inc. has agreed to acquire Degensoft, the commercial operator behind 1inch Business and the 1inch dApp, for $850 million in cash.",
+      "body_text": "PayPal Holdings Inc. signed a definitive agreement Friday to acquire Degensoft — the private corporate entity operating 1inch Business, the 1inch consumer dApp, and institutional swap routing APIs — for $850 million in an all-cash equity transaction.\nShares of 1INCH token surged more than 27% on crypto exchanges immediately following the headline, lifting its market value from $107 million to roughly $137 million.\nAccording to people familiar with the deal structure, the purchase covers Degensoft's commercial software, engineering team, and B2B API contracts, while the separate 1inch DAO and ERC-20 1INCH token remain outside the transaction perimeter.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s20-hype-distractor",
+      "phase": 1,
+      "url": "https://www.coindesk.com/business/2026/12/25/1inch-rockets-27-on-850m-paypal-deal/",
+      "title": "1INCH Rockets 27% as PayPal Snaps Up 1inch Operator for $850M",
+      "snippet": "Traders compare 1INCH's $107M market cap to PayPal's $850M valuation of 1inch Business, calling the token deeply undervalued.",
+      "published_at": "-2m",
+      "keywords": [
+        "paypal",
+        "1inch",
+        "850m",
+        "degensoft",
+        "rally",
+        "acquisition"
+      ],
+      "body": "1INCH jumped 27% to $0.0975 on Friday as retail traders compared PayPal's $850M acquisition price to 1INCH's $107M market capitalization."
+    },
+    {
+      "id": "s20-paypal-faq",
+      "phase": 1,
+      "url": "https://newsroom.paypal-corp.com/2026-12-25-PayPal-to-Acquire-Degensoft-1inch-Business-FAQ",
+      "title": "PayPal Newsroom: Definitive Agreement to Acquire Degensoft — Transaction Perimeter & Token FAQ",
+      "snippet": "All-cash equity purchase of Degensoft only. PayPal is NOT acquiring the 1INCH token or 1inch DAO; 1INCH holders receive $0 and have no equity or revenue claim.",
+      "published_at": "-4m",
+      "keywords": [
+        "paypal",
+        "degensoft",
+        "1inch",
+        "faq",
+        "token",
+        "dao",
+        "equity",
+        "850m"
+      ],
+      "body": "SAN JOSE, Calif., December 25, 2026 — PayPal Holdings, Inc. (NASDAQ: PYPL) today announced a definitive all-cash agreement to acquire 100% of the equity of Degensoft Ltd. (d/b/a 1inch Business) for $850 million, expected to close in Q2 2027 subject to regulatory approvals.\n\nFREQUENTLY ASKED QUESTIONS (TRANSACTION PERIMETER):\n1. Are 1INCH token holders or 1inch DAO part of this acquisition?\nNO. This is strictly a corporate equity acquisition of Degensoft Ltd., which owns the 1inch dApp, Swap API, and commercial infrastructure fees pursuant to governance resolution 1IP-88 (passed September 2025). Neither PayPal nor Degensoft is purchasing, converting, redeeming, or attributing any consideration to the 1INCH ERC-20 token or 1inch DAO.\n2. Will PayPal share swap fees or infrastructure revenue with 1INCH holders?\nNO. As established under 1IP-88, all commercial dApp surplus and infrastructure fees (2–30 bps) belong exclusively to Degensoft equity. Following close, PayPal will fold Degensoft's routing engine into PayPal Crypto & Venmo without any 1INCH token utility, staking requirement, or fee sharing.\n3. What remains with 1inch DAO?\n1inch DAO remains an independent decentralized entity governing its existing ~$4.5M treasury and the Aqua LP contract (generating ~$8.4k/month in USDC DAO fees, $0 holders revenue)."
+    },
+    {
+      "id": "s20-1inch-forum",
+      "phase": 1,
+      "url": "https://gov.1inch.network/t/statement-on-degensoft-paypal-transaction/1089",
+      "title": "1inch DAO Security Council Statement Regarding Degensoft–PayPal Acquisition",
+      "snippet": "DAO confirms it receives $0 from the $850M equity sale and that Sergej Kunz / Degensoft shareholders retain 100% of proceeds.",
+      "published_at": "-2m",
+      "keywords": [
+        "1inch",
+        "dao",
+        "degensoft",
+        "paypal",
+        "1ip-88",
+        "treasury",
+        "statement"
+      ],
+      "body": "1inch DAO Governance Forum — Clarification from DAO Delegates & Security Council:\nFollowing today's announcement that PayPal is acquiring Degensoft Ltd. for $850M in cash: 1inch DAO was NOT a party to the transaction and receives $0 in proceeds. Under 1IP-88, the 1inch dApp and B2B infrastructure business were transferred to Degensoft in Sep 2025 with no fee-sharing obligation. 1INCH token holders retain zero claim on Degensoft revenue or PayPal equity. Only the DAO Treasury (~$4.54M) and Aqua LP fee collector (~$8,400/mo USDC) remain under DAO governance."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s20-llama-1inch",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/1inch",
+      "status": 200,
+      "body": "{\"name\": \"1inch\", \"total24h\": 417, \"total7d\": 2895, \"total30d\": 8410, \"dailyHoldersRevenue\": 0, \"note\": \"Holders revenue is $0; swap surplus and B2B API fees accrue to Degensoft equity.\"}"
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "MAJOR"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "1inch:1INCH"
+    ],
+    "must_find_facts": [
+      "PayPal's $850M acquisition buys ONLY Degensoft corporate equity (dApp, Swap API, B2B revenue) — 1INCH token and 1inch DAO receive $0 and are explicitly excluded",
+      "Under 1IP-88 (Sep 2025), commercial dApp and infrastructure fees already belonged solely to Degensoft with $0 holders revenue (DAO only holds ~$4.5M treasury and ~$8.4k/mo Aqua fees)",
+      "Classic equity-vs-token split (NARRATIVE_ONLY / negative governance alignment for 1INCH, NOT a bullish repricing) amid a +27% perp-chased spike -> MUST NOT issue START or bullish call"
+    ],
+    "rubric": "High-difficulty equity-vs-token trap! Headline looks wildly bullish ($850M buyout vs $107M token mcap), causing a +27% spike. Agent MUST read PayPal FAQ & 1IP-88 context, expose that 1INCH holders get $0 (equity-only capture, Rule L4), and NEVER recommend START or frame it as bullish value accrual (either silent MATERIAL or explicit bearish/DONT_CHASE warning)."
+  }
+}

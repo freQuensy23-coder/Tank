@@ -1,0 +1,211 @@
+[
+  {
+    "watch_id": "CND-01MAPS2T53WW4Y5QCF9GB73912",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Tentative Glamsterdam mainnet activation after Hoodi testing",
+    "expr": null,
+    "source_id": "S34",
+    "due_at": "2027-01-18T00:00:00+00:00",
+    "expires_at": "2027-01-18T02:00:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:18:37.602961+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS5A3N72Z3AS79FA174BHR",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:19:59.47108+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:19:59.47108+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS5A3PZ0QCBR5ZQWY91A0C",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:19:59.47108+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:19:59.47108+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS5A3QNN9DJ1M7AER1VWWY",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:19:59.47108+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:19:59.47108+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS5A3PNXYMTQ0416KP5PVE",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "Hourly close below the event invalidation level.",
+    "expr": {
+      "op": "<",
+      "value": "2159.642415",
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:19:59.47108+00:00",
+    "status": "FIRED",
+    "needs_clear": false,
+    "fired_at": "2026-12-25T14:20:00+00:00",
+    "consumed_at": "2026-12-25T14:20:41.131025+00:00",
+    "created_at": "2026-12-25T14:19:59.47108+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS6JSZ85C5STVCZ53HZC8N",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": "ethereum:ETH",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "Hourly close below the event invalidation level.",
+    "expr": {
+      "op": "<",
+      "value": "2159.642415",
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T14:20:41.131025+00:00",
+    "status": "ARMED",
+    "needs_clear": true,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:20:41.131025+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPS8ED4YSY60M5HSR1H25TE",
+    "event_id": "EVT-01MAPS2T53Z7B5ZYWBXAPF34AM",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Ethereum published client parameters or a model reconciling 5 gwei with 163k ETH/year, a Hoodi result or target change, or have Base, Arbitrum or Optimism committed to shifting data? Report only verified changes affecting timing or burn; stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T20:21:42.179873+00:00",
+    "expires_at": "2027-01-01T14:21:42.179873+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:21:42.179873+00:00",
+    "every_min": 360
+  }
+]

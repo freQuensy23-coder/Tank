@@ -1,0 +1,439 @@
+[
+  {
+    "event_id": "EVT-01MAPQH91D8XHHQW8GARRAD0F6",
+    "statement": "BlackRock and Ondo launched round-the-clock BUIDL and OUSG instant redemptions exclusively through CoW Protocol, with a 0.05% fee to CoW DAO.",
+    "token_ids": [
+      "cow:COW",
+      "ondo:ONDO"
+    ],
+    "entities": [
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "cow"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "ondo"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "blackrock"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "BlackRock confirms availability and exclusive settlement; CoW DAO independently reports executed CIP-74. Volume is a forecast.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T13:20:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T13:50:27.43483+00:00",
+    "last_news_at": "2026-12-25T13:51:34.445938+00:00",
+    "class": "STRUCTURAL_SHOCK",
+    "major_at": "2026-12-25T13:52:19.753303+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.7",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.2"
+          ],
+          "rationale": "CoW disclosed fees 28 minutes before BlackRock confirmed exclusivity. No earlier matching plan found in Tank or web history.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": 10,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.4",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.5"
+          ],
+          "rationale": "Projected $9M per year equals 117% of $7.7M annualized DAO revenue at launch, not observed receipts.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.2",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3"
+          ],
+          "rationale": "Signed exclusive settlement arrangement, duration undisclosed.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.7"
+          ],
+          "rationale": "Available on both networks; no realized volume confirmed.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3"
+          ],
+          "rationale": "Fees are mandatory per redemption but no minimum volume or token purchases are specified.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 10,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3"
+          ],
+          "rationale": "Every routed redemption earns a contractual fee for the DAO.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.2"
+          ],
+          "rationale": "CoW gains exclusive access to institutional redemptions including BUIDL with $4.2B under management at launch.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "RECURRING",
+        "dependencies": [
+          "Actual redemption volume",
+          "DAO decisions on use of fees"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Fees apply per redemption; time to projected volume unknown."
+      },
+      "assessed_at": "2026-12-25T13:52:19.753303Z",
+      "class_reasons": [
+        "BlackRock and Ondo require CoW for every instant redemption across both products, including a $4.2B fund. The projected annual treasury fees exceed current annualized revenue. Neither token is required to be purchased."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "cow:COW",
+          "conditional": true,
+          "caps_applied": [
+            "C3"
+          ],
+          "capture_class": "INDIRECT",
+          "capture_score": 4,
+          "effective_fees": {
+            "unit": "bps",
+            "value": 5,
+            "reason": null,
+            "window": "each redemption",
+            "coverage": null,
+            "precision": "contractual",
+            "observed_at": "2026-12-25T13:48:25Z"
+          },
+          "token_mechanism": {
+            "type": "UNKNOWN",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3"
+            ],
+            "conditional_on": "No allocation of treasury proceeds to COW holders established"
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": 9000000,
+            "reason": null,
+            "window": "annual forecast",
+            "coverage": null,
+            "precision": "forecast",
+            "observed_at": null
+          },
+          "capture_recipient": "CoW DAO treasury",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": 18000000000,
+            "reason": null,
+            "window": "annual forecast",
+            "coverage": null,
+            "precision": "forecast",
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD",
+            "value": 18000000000,
+            "reason": null,
+            "window": "annual forecast",
+            "coverage": null,
+            "precision": "forecast",
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        },
+        {
+          "token_id": "ondo:ONDO",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 2,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "NONE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.6"
+            ],
+            "conditional_on": "No direct fee share under current terms"
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "No direct ONDO share",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD",
+            "value": 18000000000,
+            "reason": null,
+            "window": "annual forecast",
+            "coverage": null,
+            "precision": "combined forecast",
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {
+        "kind": "USAGE_REVENUE",
+        "numerator": {
+          "unit": "USD",
+          "quote": "projected $18B annualized institutional redemption flow = ~$9.0M/year direct revenue to CoW DAO",
+          "value": 9000000,
+          "claim_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.4"
+        },
+        "denominator": {
+          "unit": "USD",
+          "quote": "~$7.7M annualized DAO revenue",
+          "value": 7700000,
+          "claim_id": "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.5"
+        },
+        "denominator_window": "ANNUALIZED"
+      }
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPQKCQZE1JH6F78RFCBG6WG",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.6"
+          ],
+          "token_id": "ondo:ONDO",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "ondo",
+          "causal_chain": "OUSG holders gain instant redemption, but the governance token earns no direct share.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 2,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.6"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MAPQKCQZY7EACW1JX549WX8Y",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1"
+          ],
+          "token_id": null,
+          "tradable": false,
+          "direction": "POSITIVE",
+          "entity_id": "blackrock",
+          "causal_chain": "BUIDL investors gain round-the-clock redemptions.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "capture": "INDIRECT",
+          "current": true,
+          "edge_id": "EDG-01MAPQKCQZ1VGXRAC6S820DBF9",
+          "credible": true,
+          "evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.2",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.7"
+          ],
+          "token_id": "cow:COW",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "cow",
+          "causal_chain": "All instant redemptions require CoW auctions. Each pays the DAO treasury 0.05%, with no dedicated holder distribution established.",
+          "capture_class": "INDIRECT",
+          "capture_score": 4,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 10,
+          "integration_state": "LIVE",
+          "mechanism_evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.3"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.1",
+            "OBS-01MAPQH91DVZENQ4THCF7SR6ZY.7"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No separate exchange selected beyond CoW execution.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No pricing provider named.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "Product access improves but no direct governance token distribution.",
+          "edges": [
+            "EDG-01MAPQKCQZE1JH6F78RFCBG6WG",
+            "EDG-01MAPQKCQZY7EACW1JX549WX8Y"
+          ],
+          "status": "UNKNOWN"
+        },
+        "INTEROPERABILITY": {
+          "note": "Two networks do not imply cross-chain transfers.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "Ethereum and Arbitrum host settlement. No transaction counts or incremental gas spend disclosed.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No new custody mandate identified.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No borrowing or collateral change.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "",
+          "edges": [
+            "EDG-01MAPQKCQZ1VGXRAC6S820DBF9"
+          ],
+          "status": "FOUND"
+        }
+      },
+      "mapped_at": "2026-12-25T13:52:43.775412Z",
+      "analysis_set": [
+        "ondo:ONDO",
+        "cow:COW"
+      ],
+      "least_repriced": {
+        "reason": "Lowest repricing band, event percentile, then highest exposure among credible NORMAL-liquidity beneficiaries",
+        "edge_id": "EDG-01MAPQKCQZ1VGXRAC6S820DBF9"
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": null
+    },
+    "reviews": []
+  }
+]

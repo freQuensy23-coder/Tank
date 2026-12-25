@@ -1,0 +1,119 @@
+[
+  {
+    "event_id": "EVT-01MAPQD1JC0JR623ZK20TSKZQQ",
+    "statement": "Binance will end legacy Litentry withdrawals and conversions on January 5, 2027 at 03:00 UTC and convert remaining Litentry balances to USDC.",
+    "token_ids": [
+      "UNRESOLVED:Litentry",
+      "UNRESOLVED:HEI"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "binance"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "UNRESOLVED:Litentry"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "UNRESOLVED:Heima"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "APPROVED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "Binance specifies its own cutoff, contract and treatment of residual balances.",
+    "freshness": "FRESH",
+    "event_time": "2027-01-05T03:00:00+00:00",
+    "public_at": "2026-12-25T13:46:29.461+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T13:48:31.036139+00:00",
+    "last_news_at": "2026-12-25T13:49:15.724593+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.1",
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.2"
+          ],
+          "rationale": "The rebrand was already public in October. The cutoff and USDC treatment add details to the existing swap.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Residual balance value and comparable trading volume are unavailable.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.1"
+          ],
+          "rationale": "Permanent end to legacy support on one exchange.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 6,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.1"
+          ],
+          "rationale": "Binance committed to a future cutoff.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.2"
+          ],
+          "rationale": "Conversion is automatic, but size and external market execution are unspecified.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.2"
+          ],
+          "rationale": "Binance will replace remaining legacy balances with USDC directly.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPQD1JC76093B4FRQJPCS44.1"
+          ],
+          "rationale": "Binance removes an existing withdrawal and conversion option.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "ONE_OFF",
+        "dependencies": [
+          "Legacy balances remaining on Binance at cutoff"
+        ],
+        "impact_start": "DAYS",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Support ends January 5; Binance did not specify when USDC will be credited."
+      },
+      "assessed_at": "2026-12-25T13:49:49.839881Z",
+      "class_reasons": [
+        "Only legacy Litentry holders on Binance face a cutoff and automatic USDC conversion. Binance excludes Lighter despite the shared ticker. No registered token has an identified economic exposure."
+      ],
+      "capture_chains": [],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

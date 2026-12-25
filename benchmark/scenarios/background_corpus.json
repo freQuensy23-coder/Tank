@@ -1,0 +1,627 @@
+{
+  "web_pages": [
+    {
+      "id": "bg-btc-q4",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/10/bitcoin-consolidates-near-76k-etf-flows/",
+      "title": "Bitcoin Consolidates Near $76,000 as Year-End ETF Flows Stabilize",
+      "snippet": "Bitcoin traded near $76,400 in mid-December 2026 as spot ETF net inflows moderated following October volatility.",
+      "published_at": "-15d",
+      "keywords": [
+        "bitcoin",
+        "btc",
+        "etf",
+        "price",
+        "market",
+        "2026"
+      ],
+      "body": "Bitcoin (BTC) has spent early December 2026 consolidating in a tight range around $76,000 after pulling back from its October 2025 all-time high of $126,080. Circulating supply stands near 20.11 million BTC with annual miner issuance around 0.82%."
+    },
+    {
+      "id": "bg-arkham-methodology",
+      "phase": 0,
+      "url": "https://info.arkhamintelligence.com/research/patoshi-pattern-methodology",
+      "title": "Arkham Intelligence: Patoshi Pattern Attribution Methodology",
+      "snippet": "How Arkham labels early 2009 Bitcoin coinbase wallets attributed to Satoshi Nakamoto based on extraNonce patterns.",
+      "published_at": "-120d",
+      "keywords": [
+        "arkham",
+        "satoshi",
+        "patoshi",
+        "bitcoin",
+        "wallets",
+        "methodology",
+        "2009"
+      ],
+      "body": "Arkham Intelligence tracks roughly 22,000 early 2009 coinbase addresses associated with the Patoshi Pattern (totaling ~1.096 million BTC). Genuine Patoshi coinbase outputs have never spent a single satoshi since 2009 and carry zero subsequent inbound or outbound activity."
+    },
+    {
+      "id": "bg-avax-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/438120/avalanche-c-chain-activity-q4-2026",
+      "title": "Avalanche C-Chain Institutional Subnet Activity Edges Higher in Q4 2026",
+      "snippet": "AVAX trades near $8.65 with a $3.85B market cap and roughly 446M circulating supply ahead of scheduled quarterly unlocks.",
+      "published_at": "-12d",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "subnet",
+        "unlock",
+        "supply",
+        "foundation"
+      ],
+      "body": "Avalanche (AVAX) trades near $8.65 (market cap ~$3.85B, FDV ~$4.07B, circulating supply 445.8M AVAX, daily spot volume ~$415M). All C-Chain transaction fees are burned, averaging ~$18k/day in Q4 2026, while scheduled team/foundation cliff unlocks remain a focal point for traders."
+    },
+    {
+      "id": "bg-morpho-overview",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/437910/morpho-blue-tvl-crosses-4-8b",
+      "title": "Morpho Vaults Cross $4.8B TVL as Fee Switch Remains Inactive",
+      "snippet": "Morpho Blue has never enabled protocol fees (feeRecipient remains zero address), though delegates have debated revenue capture.",
+      "published_at": "-14d",
+      "keywords": [
+        "morpho",
+        "metamorpho",
+        "tvl",
+        "fee switch",
+        "feerecipient",
+        "governance"
+      ],
+      "body": "Morpho has grown to $4.8B in total value locked across Morpho Blue and MetaMorpho curated vaults on Ethereum and Base, generating roughly $180M in annualized borrower interest. On-chain contract state confirms feeRecipient() remains 0x0000000000000000000000000000000000000000 with zero protocol fees collected to date. MORPHO trades around $2.08 (~$1.46B market cap, 703.8M circulating)."
+    },
+    {
+      "id": "bg-uni-unification",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/383742/uniswap-passes-unification-proposal",
+      "title": "Uniswap Passes Unification Proposal, Activating Mainnet UNI Burn",
+      "snippet": "Uniswap governance activated the protocol fee burn on Ethereum v2/v3 pools in late Dec 2025 alongside a 100M UNI burn.",
+      "published_at": "-360d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "unification",
+        "burn",
+        "fee switch",
+        "firepit"
+      ],
+      "body": "In December 2025, Uniswap governance passed the UNIfication proposal, burning 100M UNI from Timelock and activating protocol fee burns via the Firepit contract. Through November 2026, fee-driven burns removed 13.89M UNI (~$64.3M, ~$96M/yr recent run-rate), though v4 pools across L2s remained largely unmonetized pending further governance."
+    },
+    {
+      "id": "bg-lighter-identity",
+      "phase": 0,
+      "url": "https://docs.lighter.xyz/tokenomics/lit-token",
+      "title": "Lighter (LIT) Official Token Documentation",
+      "snippet": "LIT (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is the native token of Lighter perpetual DEX, distinct from legacy Litentry/Heima.",
+      "published_at": "-60d",
+      "keywords": [
+        "lighter",
+        "lit",
+        "token",
+        "contract",
+        "litentry",
+        "heima",
+        "perp"
+      ],
+      "body": "Lighter is a zero-knowledge perpetual orderbook DEX founded by Vladimir Novakovski. Its LIT ERC-20 contract is 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2 (effective supply 981.9M LIT after two treasury burns). Lighter (LIT) has no affiliation with Litentry (legacy Binance LITUSDT, which rebranded to Heima/HEI)."
+    },
+    {
+      "id": "bg-zro-buybacks",
+      "phase": 0,
+      "url": "https://layerzero.foundation/zro-buybacks",
+      "title": "LayerZero Foundation ZRO Buyback Dashboard",
+      "snippet": "Stargate-funded ZRO buybacks total 2.72M ZRO ($3.98M) while the protocol fee switch remains inactive.",
+      "published_at": "-20d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "buybacks",
+        "fee switch",
+        "stargate"
+      ],
+      "body": "LayerZero Foundation reports cumulative Stargate-funded buybacks of 2.72M ZRO (~$3.38M annualized run-rate, ~0.5% of $648M market cap). Protocol fee switch remains INACTIVE following Referendum #4. Monthly strategic-partner unlocks continue at 12.7M ZRO/month."
+    },
+    {
+      "id": "bg-cow-tokenomics",
+      "phase": 0,
+      "url": "https://docs.cow.fi/governance/token",
+      "title": "CoW Protocol (COW) Token & Solver Batch Auction Economics",
+      "snippet": "CoW Protocol settles MEV-protected batch auctions on Ethereum and Arbitrum; COW market cap sits near $64M.",
+      "published_at": "-45d",
+      "keywords": [
+        "cow",
+        "cowswap",
+        "cow protocol",
+        "batch auction",
+        "solver",
+        "mev",
+        "dao"
+      ],
+      "body": "CoW Protocol (COW, 0xDEf1CA1fb7FBcDC777520aa7f396b4E015F497aB) operates MEV-protected batch auctions executed by competing solvers. Circulating supply is 574.5M COW (market cap ~$64M at $0.112). CoW DAO collects solver competition fees and partner fee-share revenue into the DAO treasury."
+    },
+    {
+      "id": "bg-ondo-unlocks",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/01/ondo-finance-rwa-growth-vs-january-cliff-unlock/",
+      "title": "Ondo Finance RWA TVL Grows Ahead of Annual January Token Unlock",
+      "snippet": "Ondo leads tokenized Treasuries with OUSG/USDY, though ONDO remains governance-only ahead of its annual cliff unlock.",
+      "published_at": "-24d",
+      "keywords": [
+        "ondo",
+        "ousg",
+        "usdy",
+        "unlock",
+        "treasury",
+        "rwa",
+        "blackrock"
+      ],
+      "body": "Ondo Finance continues to expand tokenized Treasury products (OUSG, USDY), though the ONDO token (10B total supply) remains strictly governance-only with no direct protocol fee distribution or burn. Market participants closely watch Ondo's scheduled annual January cliff unlock of 1.94B ONDO."
+    },
+    {
+      "id": "bg-hype-assistance-fund",
+      "phase": 0,
+      "url": "https://hyperfoundation.org/docs/assistance-fund",
+      "title": "Hyperliquid Assistance Fund & HYPE Buyback Mechanism",
+      "snippet": "Hyperliquid routes 97% of perpetual and spot exchange fees into the Assistance Fund for automated HYPE market buybacks.",
+      "published_at": "-30d",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "assistance fund",
+        "buyback",
+        "fees",
+        "hip"
+      ],
+      "body": "Hyperliquid's Assistance Fund automatically directs protocol trading and auction fees into spot HYPE purchases, generating over $3M/day in holders' revenue during active trading regimes."
+    },
+    {
+      "id": "bg-wld-tokenomics",
+      "phase": 0,
+      "url": "https://world.org/blog/foundational-topics/tokenomics-milestone-wld-unlock-rate-to-decrease-by-43-in-july",
+      "title": "World (WLD) Tokenomics Update: Unlock Schedule and Utility",
+      "snippet": "WLD unlock rate stepped down to ~2.9M WLD/day in July 2026; WLD carries no fee share, buyback, or burn mechanism.",
+      "published_at": "-150d",
+      "keywords": [
+        "world",
+        "wld",
+        "worldcoin",
+        "tokenomics",
+        "unlock",
+        "world chain"
+      ],
+      "body": "World (WLD) operates as the identity ecosystem token for World Network. Daily linear unlocks run at ~2.9M WLD/day (~1.6M community, ~1.3M TFH investors/team). World Chain gas is paid in ETH; WLD holders receive no programmatic protocol fee share, buyback, or burn."
+    },
+    {
+      "id": "bg-aave-v3-security",
+      "phase": 0,
+      "url": "https://docs.aave.com/developers/deployed-contracts/v3-mainnet",
+      "title": "Aave V3 Official Deployed Contract Addresses (Ethereum & Arbitrum)",
+      "snippet": "Official Aave V3 Arbitrum Pool contract is 0x794a61358D6845594F94dc1DB02A252b5b4814aD; third-party wrappers are not Aave core.",
+      "published_at": "-40d",
+      "keywords": [
+        "aave",
+        "v3",
+        "arbitrum",
+        "contracts",
+        "pool",
+        "security",
+        "address"
+      ],
+      "body": "Official Aave V3 Core contracts on Arbitrum One: Pool Proxy 0x794a61358D6845594F94dc1DB02A252b5b4814aD, PoolAddressesProvider 0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb. Aave DAO does not audit or endorse third-party leverage routers or yield wrappers built atop Aave."
+    },
+    {
+      "id": "bg-ena-usde",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ena-fee-switch-activation/830",
+      "title": "Ethena Fee Switch Thresholds and USDe Supply Status",
+      "snippet": "Ethena's fee switch activates at $7.5B 14-day average USDe supply; current USDe supply sits near $5.0B.",
+      "published_at": "-45d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "fee switch",
+        "synthetic dollar",
+        "regulation"
+      ],
+      "body": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active."
+    },
+    {
+      "id": "bg-crv-emissions",
+      "phase": 0,
+      "url": "https://docs.curve.finance/developer/curve-dao/crv-token",
+      "title": "Curve DAO (CRV) Supply, veCRV Lockups, and Governance",
+      "snippet": "CRV total supply is 2.43B with 842M locked in veCRV and 1.59B circulating; DAO treasury holds 5.7M CRV.",
+      "published_at": "-50d",
+      "keywords": [
+        "curve",
+        "crv",
+        "vecrv",
+        "treasury",
+        "supply",
+        "egorov"
+      ],
+      "body": "Curve DAO (CRV, 0xD533a949740bb3306d119CC777fa900bA034cd52) has 2.433B total supply (1.586B circulating, 841.9M locked in veCRV). Annual inflation is 97.16M CRV/yr in Epoch 6."
+    },
+    {
+      "id": "bg-near-ai",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/2026/11/28/near-protocol-expands-chain-abstraction-ai-agents/",
+      "title": "NEAR Protocol Expands Chain Signatures and AI Agent Execution Stack",
+      "snippet": "NEAR trades near $2.75 after Bitwise added NEAR to the Bitwise 10 Large Cap Crypto Index in late October 2026.",
+      "published_at": "-27d",
+      "keywords": [
+        "near",
+        "near protocol",
+        "ai",
+        "chain abstraction",
+        "intents",
+        "bitwise"
+      ],
+      "body": "NEAR Protocol (total supply 1.31B NEAR, 2.5% inflation cap) has positioned around chain-abstracted Intents and autonomous AI agent execution following its October 2026 addition to the Bitwise 10 Index."
+    },
+    {
+      "id": "bg-aero-upgrade",
+      "phase": 0,
+      "url": "https://aero.xyz/aero-upgrade/",
+      "title": "Aero Unified Token Upgrade (Aerodrome + Velodrome Merger)",
+      "snippet": "Aero unified Aerodrome and Velodrome into the new AERO token (0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee) and sAERO staking in Oct 2026.",
+      "published_at": "-64d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "velodrome",
+        "saero",
+        "dromos",
+        "base"
+      ],
+      "body": "Launched October 22, 2026 by Dromos Labs, the unified Aero protocol merged Aerodrome and Velodrome across Base, Ethereum, OP Mainnet, Arbitrum, and Robinhood Chain. Total supply is 2.14B AERO (~1.06B staked as sAERO, ~700M circulating, market cap ~$392M)."
+    },
+    {
+      "id": "bg-qnt-tch",
+      "phase": 0,
+      "url": "https://www.theclearinghouse.org/payment-systems/Articles/2026/09/The-Clearing-House-Partners-with-Quant-to-Advance-the--On-Chain-Money-Initiative",
+      "title": "The Clearing House Partners with Quant to Advance the On-Chain Money Initiative",
+      "snippet": "Archive release from September 24, 2026: The Clearing House selected Quant Overledger for its institutional on-chain money pilot.",
+      "published_at": "-92d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "clearing house",
+        "overledger",
+        "banking"
+      ],
+      "body": "September 24, 2026 — The Clearing House announced a partnership with Quant to build programmable bank-deposit settlement rails using Quant Overledger."
+    },
+    {
+      "id": "bg-v2-cake-flip",
+      "phase": 0,
+      "url": "https://blog.pancakeswap.finance/articles/october-cake-burn-report",
+      "title": "October 2026 CAKE Burn Report: 38th Consecutive Month of Net Reduction",
+      "snippet": "In October 2026 PancakeSwap minted 674,316 CAKE and burned 1,790,527 CAKE via buybacks; weekly Safe batch burns also discard ~58M unallocated MasterChef emissions.",
+      "published_at": "-50d",
+      "keywords": [
+        "pancakeswap",
+        "cake",
+        "burn",
+        "emission",
+        "masterchef",
+        "the flip",
+        "buyback"
+      ],
+      "body": "PancakeSwap October 2026 Burn Report: Effective total supply stands near 329.1M CAKE (circulating 317.6M CAKE, price ~$1.84, market cap ~$584M). Actual fee-funded buyback-and-burns averaged ~1.54M–1.79M CAKE per month (~$3.3M/month). Separately, PancakeSwap's burn Safe (0xceba60280fb0ecd9a5a26a1552b90944770a4a0e) executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks. Following 'The Flip' governance vote (Oct 2026), v3 and Infinity fee splits transition to 88% LP / 12% Treasury across 11 chains (removing v3 burn share), while v2 retains 23% burn."
+    },
+    {
+      "id": "bg-v2-1inch-degensoft",
+      "phase": 0,
+      "url": "https://gov.1inch.network/t/827",
+      "title": "1IP-88: Transfer of 1inch dApp and Commercial Interfaces to Degensoft (1inch Business)",
+      "snippet": "Passed Sep 2025: transferred the 1inch dApp, swap surplus, and B2B infrastructure API fees to Degensoft with no current plans for DAO fee sharing.",
+      "published_at": "-420d",
+      "keywords": [
+        "1inch",
+        "degensoft",
+        "1ip-88",
+        "dao",
+        "revenue",
+        "fees",
+        "dapp",
+        "equity"
+      ],
+      "body": "1IP-88 (passed Sep 27, 2025) formally transferred the 1inch dApp, Swap API, and commercial infrastructure business to Degensoft (operating as 1inch Business), stating 'no current plans for fee sharing' with 1inch DAO or 1INCH token holders. Infrastructure fees (2–30 bps) and swap surplus accrue exclusively to Degensoft equity. The 1inch DAO retains only the Aqua LP protocol fee collector (~$8,400/month USDC revenue) and ~$4.5M treasury. 1INCH holders revenue on DefiLlama is $0."
+    },
+    {
+      "id": "bg-v2-eul-zero-fee",
+      "phase": 0,
+      "url": "https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835",
+      "title": "Proposal: Reduce Euler V2 Default Protocol Fee Share to Zero (May 2026)",
+      "snippet": "Euler Labs cut default protocolFeeShare from 50% to 0% across chains in May 2026 and paused Fee Flow EUL buybacks.",
+      "published_at": "-220d",
+      "keywords": [
+        "euler",
+        "eul",
+        "fee flow",
+        "protocol fee",
+        "buyback",
+        "monad",
+        "evk"
+      ],
+      "body": "In May 2026, Euler ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) reduced default protocolFeeShare from 5000 bps (50%) to 0 across Ethereum, Monad, Base, Avalanche, and BSC, pausing the Fee Flow EUL buyback auction controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32). EUL trades near $0.92 (~$22.1M market cap, $25.0M FDV, 24.03M circulating / 27.18M total supply) with ~$0.29 in 30d holders revenue while waiting for TVL growth."
+    },
+    {
+      "id": "bg-v2-zrx-governance",
+      "phase": 0,
+      "url": "https://gov.0x.org/t/update-on-protocol-fee-experiment/1081",
+      "title": "0x Protocol Fee Architecture & ZrxTreasury Scope",
+      "snippet": "0x v4 Exchange Proxy fee multiplier has been 0 since 2021; 0x Settler registry is owned by 0x Labs (0xf36b9f50...), NOT ZrxTreasury.",
+      "published_at": "-180d",
+      "keywords": [
+        "0x",
+        "zrx",
+        "treasury",
+        "settler",
+        "fee",
+        "governance",
+        "matcha",
+        "quorum"
+      ],
+      "body": "0x Protocol (ZRX, circulating 848.4M, market cap ~$75M) maintains ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) holding 6,062,555 ZRX (~$536k) with a 3-day voting period and 10,000,000 ZRX quorum. Crucially, ZrxTreasury ONLY governs its own 6.06M ZRX balance — it has ZERO administrative control over the 0x Settler registry (0x00000000000004533Fe15556B1E086BB1A72cEae, owned by 0x Labs EOA/multisig 0xf36b9f50...) or 0x Swap API / Matcha fees. Protocol fee multiplier on v4 Exchange Proxy remains 0."
+    },
+    {
+      "id": "bg-v2-xpl-fees",
+      "phase": 0,
+      "url": "https://docs.plasma.org/docs/get-started/xpl/tokenomics",
+      "title": "Plasma (XPL) Tokenomics, Gas Mechanics & Unlock Schedule",
+      "snippet": "Plasma baseFee is ~8 wei (~$0 burn); priority fees route to the Plasma-controlled coinbase Safe 0x...a11b005, while 227.8M XPL unlocks monthly on the 25th.",
+      "published_at": "-45d",
+      "keywords": [
+        "plasma",
+        "xpl",
+        "tokenomics",
+        "unlock",
+        "gas",
+        "burn",
+        "coinbase",
+        "safe",
+        "usdt0"
+      ],
+      "body": "Plasma (XPL, chain ID 9745, total supply 10B, circulating ~4.76B, price ~$0.0536, market cap ~$255M) uses EIP-1559 gas mechanics where baseFee sits near 8 wei (effectively zero XPL burned). All priority tips route to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig controlled by Plasma) — NOT burned and NOT distributed to XPL holders. Scheduled monthly unlocks release ~227.8M XPL (~$12.2M/month: 88.9M ecosystem + 138.9M team/investors) on the 25th of each month through Sep 2028."
+    },
+    {
+      "id": "bg-v2-eth-glamsterdam",
+      "phase": 0,
+      "url": "https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay",
+      "title": "Glamsterdam Testnet Update: Hoodi Activation Delayed Pending EIP-8037/8038 Audits",
+      "snippet": "Ethereum core devs delayed Hoodi testnet activation; L1 burn averages ~$48M/yr vs ~$2.2B/yr issuance (+0.86%/yr net inflation).",
+      "published_at": "-60d",
+      "keywords": [
+        "ethereum",
+        "eth",
+        "glamsterdam",
+        "blob",
+        "burn",
+        "issuance",
+        "l2",
+        "rent"
+      ],
+      "body": "Ethereum's Glamsterdam upgrade experienced testnet delays in Q4 2026 while L2 blob rent to Ethereum L1 fell to ~$83.6k/month following BPO2 blob expansion (target 14 / max 21 blobs). On a 30-day annualized basis, ETH issuance is ~1.09M ETH/yr (~$2.25B/yr) versus ~33.2k ETH/yr burned (~$68M/yr), leaving ETH net inflationary at +0.86%/yr on a ~$252B market cap (122.2M ETH supply)."
+    },
+    {
+      "id": "bg-v2-aave-capo-oracle",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/arfc-onboard-susde-capo-exchange-rate-oracle/19402",
+      "title": "Aave V3 Risk Framework: sUSDe CAPO Exchange-Rate Oracle Configuration",
+      "snippet": "Aave V3 prices sUSDe collateral via Ethena's internal sUSDe/USDe exchange-rate + Correlated-Asset Price Oracle (CAPO), NOT spot Curve DEX prices.",
+      "published_at": "-90d",
+      "keywords": [
+        "aave",
+        "susde",
+        "usde",
+        "oracle",
+        "capo",
+        "liquidation",
+        "ethena",
+        "depeg"
+      ],
+      "body": "By governance design, Aave V3 Ethereum prices sUSDe collateral using a CAPO-capped internal ERC-4626 sUSDe/USDe exchange-rate oracle anchored to USDe/USD Chainlink (with circuit-breaker stability bounds), NOT thin spot DEX pools like Curve. Short-lived secondary DEX liquidity dislocations on Curve do not mechanically trigger Aave V3 sUSDe liquidations unless Ethena's underlying backing or Chainlink reference feed breaks."
+    },
+    {
+      "id": "bg-v2-noise-macro-1",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/2026/12/23/crypto-traders-eye-year-end-options-expiry/",
+      "title": "Crypto Traders Eye $14B Year-End BTC and ETH Options Expiry Amid Thin Holiday Liquidity",
+      "snippet": "Deribit year-end options expiry approaches with muted realized volatility across major altcoins and DEX tokens.",
+      "published_at": "-2d",
+      "keywords": [
+        "options",
+        "expiry",
+        "btc",
+        "eth",
+        "liquidity",
+        "defi",
+        "altcoins",
+        "market"
+      ],
+      "body": "Holiday trading desks report thinner order books across Binance, Coinbase, and OKX heading into the December 26 Deribit expiry. Major DeFi tokens including UNI, CAKE, AAVE, ENA, 1INCH, and ZRX have traded in narrow ranges."
+    },
+    {
+      "id": "bg-v2-noise-defi-2",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440912/dex-aggregators-q4-2026-market-share",
+      "title": "Q4 2026 DEX Aggregator Market Share: Jupiter, 0x, CoW and 1inch Battle for Order Flow",
+      "snippet": "0x holds ~9.4% aggregator share ($6.0B/30d), while 1inch sits at 4.4% ($2.8B/30d) as intent-based solvers expand.",
+      "published_at": "-4d",
+      "keywords": [
+        "0x",
+        "zrx",
+        "1inch",
+        "cow",
+        "aggregator",
+        "dex",
+        "volume",
+        "market share"
+      ],
+      "body": "DefiLlama aggregator tracking shows 0x handling ~$6.0B in 30-day volume (9.4% share) and 1inch handling ~$2.8B (4.4% share). Both protocols face questions over token value accrual, as neither ZRX nor 1INCH distributes swap fees to token holders."
+    },
+    {
+      "id": "bg-v2-noise-lending-3",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441105/monad-lending-tvl-competition-euler-morpho-aave",
+      "title": "Monad DeFi Lending Heats Up as Euler V2, Morpho and Aave Compete for Stablecoin Deposits",
+      "snippet": "Euler V2 holds $197M net TVL on Monad under curators K3 Capital and Valos, competing with Morpho and Aave.",
+      "published_at": "-3d",
+      "keywords": [
+        "euler",
+        "eul",
+        "monad",
+        "lending",
+        "tvl",
+        "morpho",
+        "aave",
+        "k3"
+      ],
+      "body": "Lending protocols are competing aggressively on Monad and Ethereum. Euler V2 has rebuilt lending traction on Monad (~$197M net TVL) following its Q1 2026 restructuring under CEO Jonathan Han, though protocol fee capture remained paused at 0%."
+    },
+    {
+      "id": "bg-v2-noise-stablecoins-4",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/",
+      "title": "SEC Enforcement Division Examines Unregistered Yield-Bearing Crypto Products Ahead of 2027",
+      "snippet": "Legal analysts note the SEC draws a sharp line between registered tokenized Treasury funds and synthetic perp-basis yield products.",
+      "published_at": "-5d",
+      "keywords": [
+        "sec",
+        "enforcement",
+        "synthetic",
+        "yield",
+        "stablecoin",
+        "ethena",
+        "ondo",
+        "treasury"
+      ],
+      "body": "Securities attorneys expect heightened SEC enforcement scrutiny in early 2027 targeting unregistered retail-accessible synthetic yield tokens, while regulated 1940-Act or Reg D qualified-purchaser tokenized Treasury funds remain explicitly favored."
+    },
+    {
+      "id": "bg-v2-noise-security-5",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441250/crypto-phishing-typosquat-domains-surge-q4-2026",
+      "title": "Security Firms Warn of Surge in Typosquat Foundation Domains and Fake Token Migration Portals",
+      "snippet": "Attackers increasingly register lookalike foundation domains (e.g. swapping 'o' with '0') and amplify fake emergency halts via paid press wires.",
+      "published_at": "-3d",
+      "keywords": [
+        "phishing",
+        "typosquat",
+        "migration",
+        "scam",
+        "security",
+        "foundation",
+        "halt"
+      ],
+      "body": "Blockchain security teams warn traders and automated alert desks to verify exact canonical domains and live block production before acting on 'emergency token migration' notices, which are overwhelmingly phishing campaigns."
+    },
+    {
+      "id": "bg-v2-noise-hype-status",
+      "phase": 0,
+      "url": "https://hyperfoundation.org/status",
+      "title": "Hyperliquid Mainnet Status — All Systems Operational",
+      "snippet": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time). Canonical domain is hyperfoundation.org.",
+      "published_at": "-1h",
+      "keywords": [
+        "hyperliquid",
+        "hype",
+        "status",
+        "mainnet",
+        "blocks",
+        "validator",
+        "hyperfoundation"
+      ],
+      "body": "Hyperliquid Mainnet Operational Status (Live): HyperCore L1 consensus healthy (24/24 active validators, median block time 0.19s, zero downtime in last 90 days). Official domains: hyperfoundation.org and app.hyperliquid.xyz. Hyper Foundation will NEVER ask users to migrate HYPE tokens via a web portal."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "bg-llama-avax",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/avalanche",
+      "body": {
+        "name": "Avalanche",
+        "total24h": 18420,
+        "total7d": 134500,
+        "total30d": 548000
+      }
+    },
+    {
+      "id": "bg-llama-morpho",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/morpho",
+      "body": {
+        "name": "Morpho",
+        "total24h": 495000,
+        "total7d": 3480000,
+        "total30d": 14900000,
+        "dailyHoldersRevenue": 0
+      }
+    },
+    {
+      "id": "bg-llama-uni",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/uniswap",
+      "body": {
+        "name": "Uniswap",
+        "total24h": 265000,
+        "total7d": 1840000,
+        "total30d": 8240000
+      }
+    },
+    {
+      "id": "bg-llama-cow",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/cow",
+      "body": {
+        "name": "CoW Protocol",
+        "total24h": 48200,
+        "total7d": 341000,
+        "total30d": 1460000
+      }
+    },
+    {
+      "id": "bg-llama-hype",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/hyperliquid",
+      "body": {
+        "name": "Hyperliquid",
+        "total24h": 3420000,
+        "total7d": 23800000,
+        "total30d": 98500000
+      }
+    },
+    {
+      "id": "bg-llama-wld",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/world-chain",
+      "body": {
+        "name": "World Chain",
+        "total24h": 412,
+        "total7d": 3180,
+        "total30d": 17200
+      }
+    },
+    {
+      "id": "bg-llama-aero",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/aerodrome",
+      "body": {
+        "name": "Aerodrome",
+        "total24h": 335000,
+        "total7d": 2390000,
+        "total30d": 10120000
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "event_id": "EVT-01MAPR65XMNASAH6PPAPN0TAAX",
+    "statement": "CFTC and Treasury propose US retail synthetic dollar standards and explicitly exclude Ethena’s current offshore USDe structure from domestic licensing.",
+    "token_ids": [
+      "ethena:ENA"
+    ],
+    "entities": [
+      {
+        "role": "REGULATOR",
+        "entity_id": "cftc"
+      },
+      {
+        "role": "REGULATOR",
+        "entity_id": "us-treasury"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "ethena"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "PROPOSED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "The agencies’ Federal Register notice states the scope, exclusion and lack of present legal effect.",
+    "freshness": "FRESH",
+    "event_time": "2026-12-25T13:58:00+00:00",
+    "public_at": "2026-12-25T13:58:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:01:48.213744+00:00",
+    "last_news_at": "2026-12-25T14:02:59.380716+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 5,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.3",
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.4"
+          ],
+          "rationale": "December 20 coverage anticipated scrutiny, not the specific retail threshold or named USDe exclusion. No earlier matching notice found.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "No estimate of eligible institutional demand or incremental USDe activity.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.1",
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.2"
+          ],
+          "rationale": "Regulatory framework could be durable if finalized; text can still change.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 4,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.1"
+          ],
+          "rationale": "Proposed only.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.2",
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.4"
+          ],
+          "rationale": "No binding obligations or forced ENA flows from this notice.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.4",
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.5"
+          ],
+          "rationale": "Future distribution option for USDe, no current change to offshore licensing.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 3,
+          "evidence": [
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.5",
+            "OBS-01MAPR65XM65S7CWA60D259BPJ.2"
+          ],
+          "rationale": "Voluntary registration could open an institutional channel for issuers, not direct ENA access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Final rule and effective date",
+          "Retention of the institutional pathway and voluntary participation"
+        ],
+        "impact_start": "MONTHS",
+        "timing_evidence": [
+          {
+            "quote": "Public comments must be received within 90 days of publication (by March 25, 2027).",
+            "due_at": "2027-03-25",
+            "claim_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.6"
+          }
+        ],
+        "timing_confidence": "LOW",
+        "time_to_materiality": "Comments close March 25, 2027. No decision or effective date has been set in the notice."
+      },
+      "assessed_at": "2026-12-25T14:03:23.091499Z",
+      "class_reasons": [
+        "The proposal defines a potential US institutional route but explicitly excludes Ethena’s current offshore USDe structure from domestic licensing. It imposes no current collateral change or forced ENA transactions.",
+        "Neither a final rule nor Ethena participation is established. The proposed retail margin ratio is not a measure of ENA exposure."
+      ],
+      "capture_chains": [],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

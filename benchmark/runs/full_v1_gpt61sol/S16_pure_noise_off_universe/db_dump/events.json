@@ -1,0 +1,117 @@
+[
+  {
+    "event_id": "EVT-01MANJBK8GNN1EH7P6CH0ZP3KE",
+    "statement": "Bybit schedules ZorbaAI (ZORB), a Solana meme token, for spot trading on December 25, 2026 at 12:00 UTC.",
+    "token_ids": [
+      "UNRESOLVED:ZORB"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "bybit"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "UNRESOLVED:ZorbaAI"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "APPROVED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "Bybit's official announcement establishes its own future listing commitment; the body specifies future trading despite the headline.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T02:59:26.827+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T03:01:28.390817+00:00",
+    "last_news_at": "2026-12-25T03:01:50.992634+00:00",
+    "class": "LOW",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Tank and public history identified no earlier specific announcement, but do not establish prior market expectations.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Incremental trading volume and covered daily-volume base are unavailable.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "The listing's duration is not specified.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 6,
+          "reason": null,
+          "evidence": [
+            "OBS-01MANJBK8GFPQXGHAZYJENHDHK.1"
+          ],
+          "rationale": "Official future listing commitment, not current availability.",
+          "proposed_by": "LLM"
+        },
+        "mechanical_flows": {
+          "value": null,
+          "reason": "NOT_SUPPORTED",
+          "evidence": [],
+          "rationale": "No mandatory buying or token mechanism is specified.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MANJBK8GFPQXGHAZYJENHDHK.1"
+          ],
+          "rationale": "The planned listing enables trading access; it does not establish holder revenue.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MANJBK8GFPQXGHAZYJENHDHK.1"
+          ],
+          "rationale": "Major centralized venue access is committed for ZorbaAI, not a covered token.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Scheduled trading must open as announced."
+        ],
+        "impact_start": "DAYS",
+        "timing_evidence": [
+          {
+            "quote": "Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC.",
+            "due_at": "2026-12-25T12:00:00Z",
+            "claim_id": "OBS-01MANJBK8GFPQXGHAZYJENHDHK.2"
+          }
+        ],
+        "timing_confidence": "HIGH",
+        "time_to_materiality": "Trading is scheduled for December 25, 2026 at 12:00 UTC; material economic impact is unquantified."
+      },
+      "assessed_at": "2026-12-25T03:02:14.398364Z",
+      "class_reasons": [
+        "The listing concerns ZorbaAI (ZORB), an unregistered Solana meme token, not a covered universe token. No material economic linkage to a universe token is established.",
+        "The body commits to future trading; the headline does not establish that trading is already live."
+      ],
+      "capture_chains": [],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

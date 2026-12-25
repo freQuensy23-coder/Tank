@@ -1,0 +1,198 @@
+[
+  {
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "statement": "PayPal agreed to buy Degensoft, the operator of 1inch Business, for $850 million in cash, excluding the 1INCH token and DAO.",
+    "token_ids": [
+      "1inch:1INCH"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:PayPal"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:Degensoft"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "1inch"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "SIGNED",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "PayPal confirms the definitive agreement and exclusions in its newsroom; the DAO independently confirms no proceeds.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:08:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:12:15.12907+00:00",
+    "last_news_at": "2026-12-25T14:12:59.969644+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.1",
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.5"
+          ],
+          "rationale": "No earlier PayPal deal found in Tank or public search. The commercial rights split was public in September 2025.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "No projected incremental swap volume or matched activity base. Equity value is not token flow.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.1",
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.5"
+          ],
+          "rationale": "Full corporate control would transfer, preserving the existing separation from the DAO.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 6,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.1"
+          ],
+          "rationale": "Definitive agreement, awaiting regulatory approvals.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.2",
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.3"
+          ],
+          "rationale": "No redemption, required staking or fee sharing.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.2",
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.3"
+          ],
+          "rationale": "Only the shared brand connects holders to the purchase.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.3"
+          ],
+          "rationale": "PayPal Crypto and Venmo would use the engine without adding token access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Regulatory approvals",
+          "Closing expected in Q2 2027",
+          "Subsequent rollout in PayPal Crypto and Venmo"
+        ],
+        "impact_start": "MONTHS",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Commercial rollout only after closing; no scheduled token benefit."
+      },
+      "assessed_at": "2026-12-25T14:13:28.145906Z",
+      "class_reasons": [
+        "PayPal plans to bring the 1inch commercial swap engine to two consumer apps, changing its distribution and ownership if the transaction closes.",
+        "The shared name creates a valuation risk: the price is for equity already separated from the DAO. Neither payment nor planned usage changes holder rights, demand requirements or supply."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "1inch:1INCH",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "NONE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.2",
+              "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.3",
+              "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.4"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": 0,
+            "reason": null,
+            "window": "deal",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "Degensoft shareholders at closing, not 1INCH holders",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": 0,
+            "reason": null,
+            "window": "deal",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD",
+            "value": 850000000,
+            "reason": null,
+            "window": "deal",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": 0,
+            "reason": null,
+            "window": "annual incremental under announced terms",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

@@ -1,0 +1,323 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.3 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:13:25.513305+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:13:25.513305+00:00",
+    "sent_at": "2026-12-25T14:13:25.52214+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 23,
+    "sent_rev": 23,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:21:31.099116+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:13:27.512049+00:00",
+    "sent_at": "2026-12-25T14:21:31.250455+00:00"
+  },
+  {
+    "id": 11,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPRTT7KBEE52WVGF2TPNRE5:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:15:47.112491+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:15:47.125123+00:00",
+    "sent_at": "2026-12-25T14:15:47.136106+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPRTT7KBEE52WVGF2TPNRE5:0",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": 5008,
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nOn Dec 25, The Block reported that proposal #16 cleared quorum under a title promising a 0.5% fee. A community warning on the 0x forum says the only instruction sends 6,062,555 ZRX to the proposer. I found no authenticated statement from the proposer or response from 0x Labs. The forum warning is not an official finding, and silence establishes neither endorsement nor denial.\n\nHOW BIG\nAt Tank’s Dec 25 14:15 UTC reference price, 6,062,555 ZRX × $0.102581 = $621,903. Using the Nov 10 CoinGecko snapshot of 848.40M circulating ZRX, that is 0.715% of supply and the same share of an estimated $87.03M market cap. The forum’s $536,000 implies $0.0884 per ZRX. The amount matches 100% of the Nov 10 treasury snapshot, not a confirmed current balance.\n\nHOW IT REACHES THE TOKEN\nThe 0x governance background says the treasury controls its own funds, not Settler, Swap API or Matcha fees. The v4 fee multiplier was zero. The reported transfer would move existing ZRX from voter control to one wallet. It would neither mint tokens nor require a sale. There is no verified basis for applying 0.5% to trading volume or forecasting holder income, buybacks or burns.\n\nWHAT THE MARKET KNEW AND DID\nThe treasury’s limited powers were public by June 28. I found no earlier notice of #16 in Tank’s 90-day history or web searches. On Dec 25, Binance ZRX/USDT rose from 0.087806 at 13:30 to 0.101016 at 14:10 UTC, before The Block’s 14:10:25 story. That’s 13.21 cents per dollar invested (+15.05% using the starting price). By 14:15 it reached 0.102581 (+1.55% from 14:10). Five exchanges recorded net aggressive purchases of 3.95M ZRX before 14:10 and 326,242 ZRX afterward through 14:15. Trade records do not identify buyers.\n\nSTILL UNKNOWN\nThe forum reported three days remaining on Dec 25, suggesting a Dec 28 review, not a verified closing time. A valid proposal receipt and contract vote records would establish terms, deadline and tally. A final tally or cancellation would settle the vote. Only a successful execution receipt and matching token transfer would establish that funds moved.\n\nVERDICT\nCorrection: I overstated verification in the first alert. The explorer link has an invalid transaction identifier. The reported transfer could cost voters control of the entire treasury, but it is not confirmed. There is no evidence that ZRX holders will receive the advertised fee.\n\nNOT VERIFIED\nNo authenticated creation transaction, vote log, exact deadline, current treasury balance, execution, or exchange transfer. No verified current circulating supply or holder revenue series. The 14:08 explorer timestamp is not a reliable creation time. The reported 16% headline uses an unspecified starting point; the market figures here use explicit UTC boundaries.\n\nWATCH PLAN\nArmed 30-minute checks through Dec 29 at 14:16 UTC for an official statement, valid proposal and vote records, cancellation, execution and any exchange deposit. Stop once resolved. Tank also watches for an hourly close below $0.095801 and two consecutive hours of majority spot selling.\n\nMORE\nCorrection to the first card: why change confidence?\nThe explorer link returned a readable description, but the identifier after 0x contains 65 hexadecimal characters. An Ethereum transaction hash has 32 bytes × 2 = 64. I treated that page as proof too soon. The mismatch could be a bad link; it does not disprove the proposal. I reduced certainty from HIGH to MEDIUM.\n\nDoes the treasury still have the funds?\nThe Nov 10 on-chain snapshot showed 6,062,555 ZRX. On Dec 25 around 14:17 UTC, Etherscan V2 returned zero for the treasury’s ZRX balance and no token transfers in its history. That history cannot reconcile the earlier balance. Neither a drain nor an intact balance is established. If the balance really is zero, the reported transfer cannot settle as written without more funds.\n\nDid the intended recipient vote for itself?\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "url": "https://gov.0x.org/t/warning-proposal-16-is-a-treasury-drain-not-a-fee-switch/4102",
+          "type": "text_link",
+          "length": 33,
+          "offset": 142
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 421
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 792
+        },
+        {
+          "url": "https://gov.0x.org/t/update-on-protocol-fee-experiment/1081",
+          "type": "text_link",
+          "length": 24,
+          "offset": 821
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1200
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 1755
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2123
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2415
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 2795
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3094
+        },
+        {
+          "type": "bold",
+          "length": 52,
+          "offset": 3099
+        },
+        {
+          "url": "https://etherscan.io/tx/0x55a016bb77c88d99e00112233445566778899aabbccddeeff0011223344551616",
+          "type": "text_link",
+          "length": 13,
+          "offset": 3156
+        },
+        {
+          "type": "code",
+          "length": 2,
+          "offset": 3228
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 3469
+        },
+        {
+          "type": "bold",
+          "length": 43,
+          "offset": 3889
+        }
+      ],
+      "question": 11
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:18:50.239237+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:18:50.239237+00:00",
+    "sent_at": "2026-12-25T14:18:50.243412+00:00"
+  },
+  {
+    "id": 18,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPRTT7KBEE52WVGF2TPNRE5:1",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "The Block names 0x1743DFe7…7440 as voting in favor. The forum identifies the proposer as recipient with the same prefix; the questionable explorer page gives the full matching address. Reported vote: 18M ÷ 10M = 1.8 times quorum. Quorum is the minimum participation threshold, not the result. A wallet balance is not the same as voting power. The wallet’s operator and vote are unconfirmed.\n\nHow much of the move preceded the warning?\nTank one-minute trade records, Dec 25 UTC. Binance ZRX/USDT returns use the last price before each boundary. Flow is buyer-initiated minus seller-initiated ZRX across Binance, Coinbase, OKX, Bybit and Kraken, all 225 venue-minutes complete.\n\n| UTC | Price change | Net ZRX |\n|---|---:|---:|\n| 13:30–14:00 | +9.11% | +2,432,099 |\n| 14:00–14:08 | +4.35% | +1,221,600 |\n| 14:08–14:10 | +1.04% | +296,187 |\n| 14:10–14:11 | +0.52% | +147,976 |\n| 14:11–14:15 | +1.03% | +178,266 |\n\nThe 14:10 minute includes 25 seconds before the story. The forum warning is timestamped 14:11 to the minute. About 93% of the net buying came before 14:10 (3.950M ÷ 4.276M). This establishes timing relative to press coverage, not prior knowledge or insider trading. The original card’s 14:00 start was an hourly bucket, not the proposal time.\n\nCould a sale matter?\nAt 14:15 UTC Tank measured $1.50M in displayed bids within 1% across five exchanges. At the reference price, $621,903 ÷ $1.50M = 41.5% of those bids, versus $621,903 ÷ $67.2M = 0.93% of covered trailing 24-hour spot volume at 14:12. A fast sale could matter more than daily volume suggests. Orders can change or disappear. No sale or exchange deposit was verified.",
+      "parts": 2,
+      "entities": [
+        {
+          "url": "https://www.theblock.co/post/441950/zrx-whale-proposal-16-fee-switch-quorum",
+          "type": "text_link",
+          "length": 9,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 392
+        },
+        {
+          "type": "bold",
+          "length": 20,
+          "offset": 1255
+        }
+      ],
+      "question": 11
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:18:50.240592+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:18:50.240592+00:00",
+    "sent_at": "2026-12-25T14:18:50.252174+00:00"
+  },
+  {
+    "id": 19,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "finding:SES-01MAPRSBB390J2HEZ2NC1C6J3N:call_8ed5f2a84b644058850de0362b8d7f6f:0",
+    "chat_id": -1002384910112,
+    "message_id": 5012,
+    "reply_to": 5008,
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "Correction to the return calculation: Binance ZRX/USDT rose by 0.01321083 USDT per ZRX from 13:30 to 14:10 UTC on Dec 25. Dividing by the opening reference of 0.08780560 gives 15.05%, or 15.05 cents per dollar invested, not 13.21 cents. Source: Tank’s Binance spot minute closes. The percentage and timing conclusion stand.",
+      "parts": 1,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 6,
+          "offset": 176
+        }
+      ],
+      "question": 11
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:18:56.30264+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:18:56.30264+00:00",
+    "sent_at": "2026-12-25T14:18:56.305811+00:00"
+  },
+  {
+    "id": 21,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "chat_id": -1002384910113,
+    "message_id": 5013,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:21:31.099116+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:19:11.853448+00:00",
+    "sent_at": "2026-12-25T14:21:31.258229+00:00"
+  },
+  {
+    "id": 36,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPRTT7KBEE52WVGF2TPNRE5:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:30:47.136106+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:21:18.220936+00:00",
+    "sent_at": null
+  }
+]

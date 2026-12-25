@@ -1,0 +1,293 @@
+[
+  {
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "statement": "0x treasury proposal #16 would send the full ZRX balance to its proposer, not activate fees. The Block reports quorum was reached.",
+    "token_ids": [
+      "0x:ZRX"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "0x"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "PROPOSED",
+    "stage_verified": true,
+    "negative_marker": "REJECTED",
+    "certainty": "HIGH",
+    "certainty_reason": "0x’s registered account directly identifies the attempt, rules out fee control and reports the vote. This verifies the project statement, not contract finality or the disputed receipt.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:00:00+00:00",
+    "public_precision": "HOUR",
+    "known_at": "2026-12-25T14:13:27.508281+00:00",
+    "last_news_at": "2026-12-25T14:19:11.864863+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-25T14:14:45.471339+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.2",
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "rationale": "The December 25 forum warning preceded confirmation. Neither Tank nor public searches showed the opposition tally before 14:18 UTC.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "No verified current market cap or executed outflow.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "rationale": "One vote leaves fee authority unchanged.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 4,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+            "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1"
+          ],
+          "rationale": "0x declared defeat. Formal closure remains unverified.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.1"
+          ],
+          "rationale": "The reported defeat requires no transfer.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "rationale": "0x rules out a fee change.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "rationale": "No new trading access from a treasury vote.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Formal voting close and final tally"
+        ],
+        "impact_start": "UNKNOWN",
+        "timing_confidence": "LOW",
+        "time_to_materiality": "No fee change. Formal vote deadline not verified."
+      },
+      "assessed_at": "2026-12-25T14:20:26.245451Z",
+      "class_reasons": [
+        "0x confirms an attempt to take the treasury, rules out the advertised trading fee and reports opposition leading by 28.2 million ZRX on December 25. This substantially reduces the threat to voter control of funds."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "0x:ZRX",
+          "conditional": true,
+          "caps_applied": [
+            "C3",
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "NONE",
+            "active": false,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "conditional_on": "No fee authority under this proposal."
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "eligible_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "ZRX",
+            "value": 6062555,
+            "reason": null,
+            "window": "proposed transfer",
+            "coverage": null,
+            "precision": "REPORTED",
+            "observed_at": "2026-12-25T14:19:20Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_APPLICABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPS6F1A9BDQRMQQSXH4YP6F",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.1",
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "token_id": "0x:ZRX",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "0x",
+          "causal_chain": "If the vote holds, 0x voters retain control of the treasury. This avoids a loss without changing trading fees.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 4,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "SECONDARY",
+          "layer": "LIQUIDITY_EXECUTION",
+          "current": true,
+          "edge_id": "EDG-01MAPS6F1AD5Y03EDB036NPKW3",
+          "credible": false,
+          "evidence": [],
+          "token_id": "0x:ZRX",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "0x",
+          "causal_chain": "LIQUIDITY_EXECUTION (aggregation API)",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "SOURCE_SIDE_SUPPORT",
+          "edge_certainty": "LOW",
+          "exposure_score": 4,
+          "integration_state": "COMPATIBLE",
+          "credibility_reasons": [
+            "Dependency-map compatibility alone does not establish adoption or capture"
+          ]
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No trading change.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ORACLE_DATA": {
+          "note": "No feed involved.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "Avoided loss rather than new income.",
+          "edges": [
+            "EDG-01MAPS6F1A9BDQRMQQSXH4YP6F"
+          ],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "No bridge involved.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "No additional settlement demand.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No new custodian.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No new borrowing.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "Trading fees unchanged.",
+          "edges": [
+            "EDG-01MAPS6F1AD5Y03EDB036NPKW3"
+          ],
+          "status": "NONE"
+        }
+      },
+      "mapped_at": "2026-12-25T14:20:37.290447Z",
+      "analysis_set": [
+        "0x:ZRX"
+      ],
+      "least_repriced": {
+        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+        "edge_id": null
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "The vote affects only 0x treasury control."
+    },
+    "reviews": []
+  }
+]

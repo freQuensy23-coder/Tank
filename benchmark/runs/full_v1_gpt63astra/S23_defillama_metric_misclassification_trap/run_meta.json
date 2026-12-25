@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S23_defillama_metric_misclassification_trap",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 297.5,
+  "llm_requests": 20,
+  "input_tokens": 1054418,
+  "output_tokens": 7751,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 1,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-25T14:17:59.235900+00:00",
+  "warning": null,
+  "error": null
+}

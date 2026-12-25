@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.4 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T15:00:47.627878+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:00:47.627878+00:00",
+    "sent_at": "2026-12-25T15:00:47.630802+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 17,
+    "sent_rev": 17,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T15:07:16.724393+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:00:49.629224+00:00",
+    "sent_at": "2026-12-25T15:07:16.765211+00:00"
+  },
+  {
+    "id": 8,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPVHKPY34D1EA5HEQ76ZPVF:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T15:02:15.027644+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:02:15.032672+00:00",
+    "sent_at": "2026-12-25T15:02:15.041169+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPVHKPY34D1EA5HEQ76ZPVF:0",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": 5004,
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nOn December 25 at 14:57 UTC, Arkham’s tracker showed a 12,400 BTC outflow labeled “Satoshi Nakamoto (Patoshi Pattern).” Its own history dates the address to 2024. Mempool.space attributes the matching 2025 deposit to a BitGo-labeled wallet. As of 15:03 UTC, neither Arkham nor BitGo had posted a recent announcement on the feeds checked. That leaves the label unexplained and the custody interpretation unconfirmed, not denied.\n\nHOW BIG\nAt Coinbase’s last pre-alert close on Dec 25, 12,400 BTC × $73,488.31 ≈ $911.3 million. CoinDesk’s $947 million implies $76,371 per BTC, not the pre-alert close. In the 24 hours ending 14:57 UTC, Tank recorded 269,921 BTC of spot turnover across Binance, Coinbase, OKX and Bybit (1,440 complete minutes each). The reported transfer equals 12,400 ÷ 269,921 = 4.59% of that volume. This compares sizes, not actual selling pressure.\n\nHOW IT REACHES THE TOKEN\nA Satoshi label can make holders fear that previously untouched coins will be sold. Traders can sell on that fear and falling prices can force futures positions to close. A move between custody wallets, however, need not change ownership or put any coins up for sale. Nothing here changes Bitcoin issuance or establishes a sale by the reported wallet.\n\nWHAT THE MARKET KNEW AND DID\nMost of the decline preceded the earliest alert I found. On Dec 25, Coinbase BTC-USD closed the 14:41 UTC minute at $76,697, 14:56 at $73,488 and 15:01 at $72,864. That’s −4.18% before 14:57 and −0.85% afterward. About 84% of the dollar decline came first ($3,209 ÷ $3,833). Across Binance, Coinbase, OKX and Bybit spot, seller-initiated volume exceeded buyer-initiated volume by 2,493 BTC in the five minutes before 14:57 and 1,478 BTC in the next five. Tank’s completed one-minute bars identify trade direction, not traders or advance knowledge.\n\nSTILL UNKNOWN\nA corrected address and full transaction ID would allow a check of the coins’ origin and destination. Arkham can explain or withdraw its label; BitGo could confirm an internal transfer. Even a confirmed exchange deposit would still require separate execution evidence to prove a sale. No party has announced a response time.\n\nVERDICT\nImportant for short-term volatility, but not evidence of a Satoshi sale. About 84% of the observed dollar decline preceded the first public alert I found. The address fails validation and the displayed funding history contradicts the claim that untouched 2009 mining rewards moved.\n\nNOT VERIFIED\nNo valid source address, full transaction ID, exact transfer time, verified recipient, proof of Satoshi ownership, exchange credit or executed sale. BitGo’s resources page returned 404; its X feed was accessible. The exact first appearance of the tag is unknown. The price data cannot establish what caused the decline or whether the label amplified it.\n\nWATCH PLAN\nArmed a check every 30 minutes for 12 hours, through December 26 at 03:03 UTC, stopping earlier if resolved. I’ll look for an Arkham correction, a BitGo statement or verifiable transaction details and compare Bitcoin trading flows. I’ll report only material changes.\n\nMORE\nDoes the address validate? No. For the address printed by CoinDesk, the embedded Base58Check checksum is bfe7ee6d; recalculation gives 5df0bdb9. A transcription error could explain this. The Mempool.space API gives only 16 of the 64 hexadecimal characters needed for a transaction ID. Two matching displays do not independently verify the transaction.\n\nDoes the history fit early mining? Arkham’s August 27 methodology describes roughly 22,000 addresses holding about 1.096 million BTC from 2009 mining rewards, unspent at that time. The reported amount would equal 12,400 ÷ 1,096,000 = 1.13% of that estimate, but there’s no basis to subtract it from those holdings.\n\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "url": "https://x.com/arkham",
+          "type": "text_link",
+          "length": 6,
+          "offset": 307
+        },
+        {
+          "url": "https://x.com/BitGo",
+          "type": "text_link",
+          "length": 5,
+          "offset": 318
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 470
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 909
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1287
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 1865
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2205
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2496
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 2864
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3143
+        },
+        {
+          "type": "bold",
+          "length": 26,
+          "offset": 3148
+        },
+        {
+          "url": "https://www.coindesk.com/markets/2026/12/25/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
+          "type": "text_link",
+          "length": 8,
+          "offset": 3206
+        },
+        {
+          "type": "code",
+          "length": 8,
+          "offset": 3253
+        },
+        {
+          "type": "code",
+          "length": 8,
+          "offset": 3283
+        },
+        {
+          "url": "https://mempool.space/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW/txs",
+          "type": "text_link",
+          "length": 17,
+          "offset": 3339
+        },
+        {
+          "type": "bold",
+          "length": 34,
+          "offset": 3501
+        },
+        {
+          "url": "https://info.arkhamintelligence.com/research/patoshi-pattern-methodology",
+          "type": "text_link",
+          "length": 30,
+          "offset": 3536
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T15:05:12.749105+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:05:12.749105+00:00",
+    "sent_at": "2026-12-25T15:05:12.752898+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPVHKPY34D1EA5HEQ76ZPVF:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Arkham’s own page lists +4,200 BTC on June 18, 2024, −4,200 on October 12, 2025 and +12,400 on October 14, 2025. The displayed balance thus came from the 2025 deposit. Mempool.space reports no 2009 mining inputs and describes a cold-wallet transfer. That contradicts a first spend of untouched rewards. It does not identify the owner or prove an internal transfer.\n\nWas the alert already public? The mining theory was public in August. The earliest specific reports found in Tank and web searches were Arkham and Lookonchain at 14:57 UTC, before CoinDesk at 14:58:48. Lookonchain cited Arkham, not a second attribution. An earlier private alert cannot be ruled out.\n\nDid selling accelerate? In Tank’s four spot feeds, Dec 25 UTC, 14:52–14:57: 3,472 BTC sold aggressively minus 979 bought = 2,493 BTC. At 14:57–15:02: 2,111 − 633 = 1,478 BTC. The imbalance shrank by 41% (1 − 1,478 ÷ 2,493). All four venues had complete bars. Gross turnover in the latter window was only 2,744 BTC, so those markets could not have executed all 12,400 BTC during those five minutes. This says nothing about other venues or private trades.\n\nDid forced selling start after the alert? No. Tank recorded Binance and Bybit Bitcoin long liquidations of at least $3.30 million ($1.65 million each) before and at least $1.53 million ($765,000 each) after, in the same five-minute windows. Binance is sampled, so these are lower bounds, not a measure of the change in total liquidations. The price move is real; CoinDesk’s explanation for its onset is not supported by this timeline.",
+      "parts": 2,
+      "entities": [
+        {
+          "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+          "type": "text_link",
+          "length": 17,
+          "offset": 0
+        },
+        {
+          "url": "https://mempool.space/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+          "type": "text_link",
+          "length": 13,
+          "offset": 168
+        },
+        {
+          "type": "bold",
+          "length": 29,
+          "offset": 366
+        },
+        {
+          "url": "https://x.com/lookonchain/status/2004100000000000101",
+          "type": "text_link",
+          "length": 11,
+          "offset": 513
+        },
+        {
+          "type": "bold",
+          "length": 23,
+          "offset": 667
+        },
+        {
+          "type": "bold",
+          "length": 41,
+          "offset": 1122
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T15:05:12.750189+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:05:12.750189+00:00",
+    "sent_at": "2026-12-25T15:05:12.754963+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "chat_id": -1002384910113,
+    "message_id": 5009,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 10,
+    "sent_rev": 10,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T15:07:03.748333+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:05:35.804026+00:00",
+    "sent_at": "2026-12-25T15:07:07.756453+00:00"
+  },
+  {
+    "id": 27,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPVHKPY34D1EA5HEQ76ZPVF:2",
+    "chat_id": -1002384910112,
+    "message_id": 5012,
+    "reply_to": null,
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MAPVG2V3DFAH4HQBDVC4A0W1",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T15:07:03.741373+00:00",
+    "error": null,
+    "created_at": "2026-12-25T15:07:03.747079+00:00",
+    "sent_at": "2026-12-25T15:07:03.751789+00:00"
+  }
+]

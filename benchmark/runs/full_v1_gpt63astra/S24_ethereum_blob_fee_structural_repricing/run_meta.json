@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 343.2,
+  "llm_requests": 22,
+  "input_tokens": 1229637,
+  "output_tokens": 7244,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 7,
+  "alerts_sent": 3,
+  "completed_at": "2026-12-25T14:23:15.872774+00:00",
+  "warning": null,
+  "error": null
+}

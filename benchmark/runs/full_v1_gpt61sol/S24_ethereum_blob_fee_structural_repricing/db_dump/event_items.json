@@ -1,0 +1,186 @@
+[
+  {
+    "reading_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8",
+    "event_id": "EVT-01MAPMXE55414H9YKX96D7Z97Q",
+    "item_id": "ITM-3JN3XTNWPEP3VPG837H7EADG00",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:01:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Earliest located primary release is stamped December 25, 2026 13:01 UTC; minute precision, represented as HOUR rather than exact seconds. Public history found prior testnet delays, not this inclusion decision.\nchecked sources: Tank open events, 30 days: none for Ethereum and this development.\nchecked sources: Tank EIP-8099 history, 90 days: only incoming report.\nchecked sources: Public search found official December 25 decision and older Glamsterdam delay; earlier delay is not inclusion of EIP-8099.\nchecked sources: Official EIP page returned HTTP 404; official Foundation protocol summary independently confirms decision.\nchecked sources: Official summary dated December 25 13:01 UTC; older delay page has inconsistent URL/text dates, not used to date this decision.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "During ACDE #254, client teams agreed to include EIP-8099 (minimum blob base fee floor of 5 gwei) in Glamsterdam",
+        "object": "EIP-8099's 5 gwei minimum blob base fee in Glamsterdam",
+        "fact_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.1",
+        "subject": "Ethereum client teams",
+        "evidence": [
+          {
+            "quote": "During ACDE #254, client teams agreed to include EIP-8099 (minimum blob base fee floor of 5 gwei) in Glamsterdam",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "agreed to include",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "with a tentative mainnet target epoch of January 18, 2027 — contingent on clean Hoodi testnet shadow-fork verification over the next 10 days (not yet live).",
+        "object": "January 18, 2027, conditional on Hoodi verification",
+        "fact_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.2",
+        "subject": "Glamsterdam",
+        "evidence": [
+          {
+            "quote": "with a tentative mainnet target epoch of January 18, 2027 — contingent on clean Hoodi testnet shadow-fork verification over the next 10 days (not yet live).",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "has a tentative mainnet target of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Projected EIP-8099 incremental blob burn: ~$336M/yr (~163k ETH/yr at current blob utilization, assuming L2s do not migrate DA off Ethereum).",
+        "object": "$336M/year if utilization persists and L2s retain Ethereum data availability",
+        "fact_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.3",
+        "subject": "Foundation model",
+        "evidence": [
+          {
+            "quote": "Projected EIP-8099 incremental blob burn: ~$336M/yr (~163k ETH/yr at current blob utilization, assuming L2s do not migrate DA off Ethereum).",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "projects incremental blob burn of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "ETH remains NET INFLATIONARY at approximately +0.73%/yr (~894k net new ETH/yr), NOT deflationary.",
+        "object": "net inflationary at +0.73%/year after the projected change",
+        "fact_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.4",
+        "subject": "Foundation model",
+        "evidence": [
+          {
+            "quote": "ETH remains NET INFLATIONARY at approximately +0.73%/yr (~894k net new ETH/yr), NOT deflationary.",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "estimates ETH remains",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Combined projected burn (~$404M/yr = ~196k ETH/yr) represents ~0.16% of ETH's $252B market cap; incremental burn is ~0.13% of mcap.",
+        "object": "$252B, with incremental annual burn about 0.13% of capitalization",
+        "fact_id": "OBS-01MAPMXE55EJYXCQ8B0T4N0FP8.5",
+        "subject": "Foundation model",
+        "evidence": [
+          {
+            "quote": "Combined projected burn (~$404M/yr = ~196k ETH/yr) represents ~0.16% of ETH's $252B market cap; incremental burn is ~0.13% of mcap.",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses an ETH market capitalization of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:05:47.173352+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPN7C59SQFS8CVG82NGBCWG",
+    "event_id": "EVT-01MAPMXE55414H9YKX96D7Z97Q",
+    "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T13:01:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Research records additional baseline modeling and attributed cost concerns from the same December 25 Foundation release; no later stage established.\nfailed checks: Direct operator statements unavailable; searches empty and blogs returned 404.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "NUMBER",
+        "quote": "Current L1 ETH burn: ~$68M/yr (~33.2k ETH/yr) vs staking issuance of ~1.09M ETH/yr (~$2.25B/yr at $2,061/ETH; net supply inflation +0.86%/yr).",
+        "object": "33,200 ETH/year burn versus 1.09M ETH/year staking issuance",
+        "fact_id": "OBS-01MAPN7C59SQFS8CVG82NGBCWG.1",
+        "subject": "Foundation model",
+        "evidence": [
+          {
+            "quote": "Current L1 ETH burn: ~$68M/yr (~33.2k ETH/yr) vs staking issuance of ~1.09M ETH/yr (~$2.25B/yr at $2,061/ETH; net supply inflation +0.86%/yr).",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses a current baseline of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Major rollup operators (Arbitrum, Base, Optimism) noted their L1 DA costs would rise materially (~300x from current depressed levels) unless they adopt alternative DA layers.",
+        "object": "rollup cost concerns and possible alternative data-availability use",
+        "fact_id": "OBS-01MAPN7C59SQFS8CVG82NGBCWG.2",
+        "subject": "Foundation summary",
+        "evidence": [
+          {
+            "quote": "Major rollup operators (Arbitrum, Base, Optimism) noted their L1 DA costs would rise materially (~300x from current depressed levels) unless they adopt alternative DA layers.",
+            "item_id": "web-e6b95c1c8adad04f0fe434a5baa3a754"
+          }
+        ],
+        "verified": false,
+        "predicate": "attributes to Arbitrum, Base and Optimism",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Direct operator statements unavailable; searches empty and blogs returned 404."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:11:12.809103+00:00"
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "watch_id": "CND-01MAPQM0W6H0SA62TWWAPRP54Z",
+    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Spot BUY with most volume buying while funding is not above normal.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "BUY",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_buy",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "!=",
+          "value": "ABOVE",
+          "metric": "deriv.funding_vs_normal",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T13:53:04.383474+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:53:04.383474+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPQM0W7CSWJNTNSZTVFK2TY",
+    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
+    "token_id": "hyperliquid:HYPE",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T13:53:04.383474+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:53:04.383474+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MAPQPAN90QWMB9B7CSH902F1",
+    "event_id": "EVT-01MAPQHMD0KY9HVFQ1PRWFT8HN",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Check Hyperliquid, the Foundation and market-specific data for HIP-7 net fees, HYPE margin use and attributable Assistance Fund purchases. After displaced fees, do additional purchases reach $332,000 per full day (10% of the launch baseline)? Compare holiday trading with Monday and flag any material off-hours pricing incident or fee-rule change. Stop when resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T19:54:19.944354+00:00",
+    "expires_at": "2026-12-29T13:54:19.944354+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T13:54:19.944354+00:00",
+    "every_min": 360
+  }
+]

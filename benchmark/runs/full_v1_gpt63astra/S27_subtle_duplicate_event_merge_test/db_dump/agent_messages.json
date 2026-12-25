@@ -1,0 +1,745 @@
+[
+  {
+    "id": 2,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 1,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-9DGY85VTNKRR68JTP7D8R7EPCC",
+    "priority": 1,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "NEW_ITEM",
+        "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+      },
+      "text": "{\"item\":{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T14:18:21Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"kind\":\"NEW_ITEM\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:22.923847+00:00"
+  },
+  {
+    "id": 3,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 2,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_191a7c8f8d384169a2e8183d748186a2",
+            "name": "list_open_events",
+            "arguments": "{\"days\": 90, \"entity_id\": \"uniswap\", \"name\": null, \"offset\": null, \"query\": \"Unichain sequencer fees\", \"token_id\": \"uniswap:UNI\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c24d08887d2a8a67357d8a85888",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_4586b69be5ce4402a1e105d7fee3294b",
+            "name": "search_tank_items",
+            "arguments": "{\"days\": 90, \"query\": \"Unichain\", \"source_ids\": null}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c296f7487d2a9ab70ab37a24c29",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_5b8f5400a2f241b3b40c18e3ecb335ad",
+            "name": "web_search",
+            "arguments": "{\"query\": \"site:gov.uniswap.org Unichain \\\"10%\\\" sequencer net revenue UNI holders RFC fee sharing 27215\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c296f7487d2b7b06ff109876d44",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_74f6dc5701b74510bd703ef52ef66954",
+            "name": "fetch_page",
+            "arguments": "{\"url\": \"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\", \"timeout_s\": 8}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c296f7487d299e1b0179a83031f",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1bd2a95696e148b6bb8bdc763c3a57c4",
+            "name": "read",
+            "arguments": "{\"file_path\": \"/workspace/token-context/uniswap:UNI.md\", \"limit\": 1000, \"offset\": 1}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c296f7487d29f8f6619e6385652",
+            "openai-item-status": "completed"
+          }
+        },
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_01dac248315c470ba3635dbb1ded60ea",
+            "name": "bash",
+            "arguments": "{\"command\": \"head -100 /home/user/.skills/tank-data/references/DATA_GUIDE.md | cut -c1-180 \", \"timeout\": 10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c296f7487d2a5841ed55d072da3",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 27968,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 248,
+          "total_tokens": 28216,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c1fd0f487d29b8d39656a1ad694",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208544,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 27968,
+    "tokens_out": 248,
+    "created_at": "2026-12-25T14:22:33.597667+00:00"
+  },
+  {
+    "id": 4,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 3,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_191a7c8f8d384169a2e8183d748186a2",
+    "tool": "list_open_events",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"days\":90,\"events\":[],\"next_offset\":null,\"offset\":0,\"total\":0}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.60529+00:00"
+  },
+  {
+    "id": 5,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 4,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_4586b69be5ce4402a1e105d7fee3294b",
+    "tool": "search_tank_items",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"items\":[{\"author\":\"Governance forums\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T14:18:21Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"Governance forums · S23\",\"source_class\":\"PRIMARY\",\"source_name\":\"Governance forums\",\"subtype\":\"releases\",\"text\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.609641+00:00"
+  },
+  {
+    "id": 6,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 5,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_5b8f5400a2f241b3b40c18e3ecb335ad",
+    "tool": "web_search",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"attempts\":1,\"billing_basis\":\"FIRECRAWL_CREDITS\",\"items\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.617741Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:22:33.617741Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":454,\"source_class\":\"SECONDARY\",\"text\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.617741Z\",\"title\":\"Uniswap Accountability Committee Monthly Report\",\"url\":\"https://gov.uniswap.org/t/uac-monthly-report-december-2026/27100\"},\"evidence_kind\":\"SEARCH_RESULT\",\"observed_at\":\"2026-12-25T14:22:33.617741Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"application/json\",\"raw_size_bytes\":225,\"source_class\":\"SECONDARY\",\"text\":\"Routine end-of-week market & protocol update covering late December 2026 activity.\",\"title\":\"Uniswap Accountability Committee Monthly Report\",\"url\":\"https://gov.uniswap.org/t/uac-monthly-report-december-2026/27100\"}],\"provider\":\"firecrawl\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.62263+00:00"
+  },
+  {
+    "id": 7,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 6,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_74f6dc5701b74510bd703ef52ef66954",
+    "tool": "fetch_page",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"evidence_kind\":\"FETCHED_PAGE\",\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"published_at\":null,\"published_at_precision\":\"COLLECTION_ONLY\",\"raw_media_type\":\"text/html; charset=utf-8\",\"raw_size_bytes\":1232,\"source_class\":\"SECONDARY\",\"text\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI December 25, 2026 14:18 UTC GOVERNANCE FORUM — [RFC] NON-BINDING DISCUSSION THREAD (Posted December 25, 2026): Author: @BlockResearchDelegate (independent delegate, NOT Uniswap Labs or Uniswap Foundation). DISCLAIMER: This is an early-stage Request for Comment (RFC) strictly to gather community feedback. There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline. Summary: Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap). Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.629753+00:00"
+  },
+  {
+    "id": 8,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 7,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_01dac248315c470ba3635dbb1ded60ea",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "# Tank data guide\n\nTwo read-only databases hold everything Tank recorded: PostgreSQL, schema `tank` (news, events, analyses, cards, watches, supply), and ClickHouse, database `mkt` (exchange market d\n\n| Topic | Rule |\n|---|---|\n| IDs | Typed prefixes: `ITM-` item (`web-<hash>` for a page read with `fetch_page` or a `web_search` result), `EVT-` event, `OBS-` one reading of an item for an event (`reading_id\n| Time | UTC everywhere; stored with microsecond resolution. `published_precision` and `public_precision` say how exact a time is: `EXACT`, `HOUR`, `DAY`, `UNKNOWN`. The other time\n| Units | Native token quantity and USD notional are separate decimal fields. Returns are decimal fractions. Funding is stored as the rate of its interval with `interval_h`; the 8-\n| Missing data | Never 0. A missing value is `null`, with a reason next to it where the record has one: `NOT_SUPPORTED`, `SOURCE_FAILED`, `INCOMPLETE`, `NOT_APPLICABLE`, `NOT_ESTIM\n| Scores | 0–10 rubric levels (§4.1–4.2, §4.5, §4.7), or `null` with a reason. Scores are never averaged into one number. |\n| Normal range | For a per-token measure with base-tier history — BTC-adjusted return, volume, native and USD open-interest change, funding, exchange-inventory change, BTC realiz\n| Majority | \"Most\" means more than half — of volume, of net flow, of a USD change. |\n| Significant flow | A net flow counts as BUY or SELL only when `\\|CVD\\| ≥ 2·√Σq²` over its trades (q = native size of each trade): with random aggressor sides this happens \n| Versioning | An analysis and a card store `build`, the version of the code and the settings; a card also stores `model` and `prompt_version`. |\n\n---\n\n# Executable sandbox access\n\n- **PostgreSQL** (news, events, analyses, cards, watches, supply): `TANK_DB_URL`, also as `psql \"$TANK_DB_URL\"`. Read-only. Eight tables of the schema `tank` can be read: `items`, \n- **ClickHouse** (market data): database `mkt` at `http://clickhouse:8123`, user `tank_agent`, the same password as in `TANK_DB_URL`. Tables `klines_1m`, `flow_bars_1m`, `readings`\n  - Always `SELECT … FROM mkt.<table> FINAL`: a row can have been rewritten (a repair, a late print) and FINAL returns its last version.\n  - Always filter on `instrument_id` and the time column: only the partitions needed are read.\n  - Queries run read-only, at most 120 s and 1.5 GB each.\n- **Registry files**: `/home/user/.skills/tank-data/registry/registry.yaml`, `sources.yaml` and `exchange_addresses.yaml`.\n\nNever print `TANK_DB_URL` or its password. Results of own scripts inform the analysis and are not card numbers. Facts still require quotes stored through Tank tools.\n\n```python\nimport json, os, urllib.parse\nimport httpx, psycopg\nfrom psycopg.rows import dict_row\n\ndef q(sql, **params):\n    with psycopg.connect(os.environ[\"TANK_DB_URL\"], row_factory=dict_row) as connection:\n        return connection.execute(sql, params).fetchall()\n\ndef ch(sql, **params):\n    password = urllib.parse.unquote(urllib.parse.urlsplit(os.environ[\"TANK_DB_URL\"]).password)\n    answer = httpx.post(\n        \"http://clickhouse:8123/\", content=sql, timeout=130,\n        params={\"default_format\": \"JSONEachRow\", **{f\"param_{name}\": value for name, value in params.items()}},\n        headers={\"X-ClickHouse-User\": \"tank_agent\", \"X-ClickHouse-Key\": password},\n    )\n    if answer.is_error:\n        raise RuntimeError(answer.text)\n    return [json.loads(line) for line in answer.text.splitlines()]\n```\n\nA `%(name)s` placeholder is a parameter of `q`, a `{name:Type}` placeholder a parameter of `ch`: `q(sql, event_id=\"EVT-…\")`, `ch(sql, instrument=\"binance:spot:BTCUSDT\", start=\"20\n\nTank's filter and routing classifier is Microsoft-Decision-1 version 1 through Microsoft Foundry. The service uses `/providers/microsoft/v1/systemone`, the configured deployment na\n\nWeb search: use Tank's `web_search(query)`. It searches with Firecrawl, returns at most 10 results and stores titles, URLs and descriptions as durable evidence (`items`, source `WE\n\nEtherscan reads use `GET https://api.etherscan.io/v2/api` with `chainid`, `module=account`, `action=tokenbalance` or `tokentx`, token contract/wallet and `apikey=os.environ[\"ETHERS\n\nThe sandbox does not call exchange APIs or WebSockets. Exchange data is in the `mkt` tables, written only by tank-capture; read it there.\n\n\n# Finding record IDs for tool arguments\n\nTank's messages and tool results are text: they never show record IDs. Tool arguments name records only by ID, never by a description; Tank checks every ID (it exists, is of the ri\n\n- **Registry keys** (`token_id`, `entity_id`, `instrument_id`, `source_id`) are shown with every registry object as `Name · key`: `World (WLD) · world:WLD`, `Uniswap · uniswap`,\n- **Record IDs** (`item_id`, `event_id`, `claim_id`, `cond_id`) come from read-only SQL in the sandbox, keyed by what the messages show: a URL with its observation time, a quote, a\n- **Implicit records take no ID:** the current event (in every tool scoped to it) and the incoming source (`record_event`, `add_observation`, `get_item`). Pass an ID only for a dif\n- A claim quoted from the incoming source needs no `evidence`: Tank cites the incoming source.\n\n## Source document by URL\n\n```sql\nSELECT item_id, source_id, meta ->> 'evidence_kind' AS kind, observed_at, title\nFROM tank.items\nWHERE url = %(url)s\nORDER BY observed_at DESC;\n```\n\nA page read with `fetch_page` is its own document (`source_id = 'WEB'`, `kind = 'FETCHED_PAGE'`; a `web_search` result is `SEARCH_RESULT`), even when a collected item has the same \n\nA document by an excerpt of its text, when it has no URL. The first condition uses the index on whole words, the second checks the exact text:\n\n```sql\nSELECT item_id, source_id, observed_at, title\nFROM tank.items\nWHERE search @@ phraseto_tsquery('simple', %(excerpt)s)\n  AND strpos(coalesce(title, '') || ' ' || coalesce(body, ''), %(excerpt)s) > 0\nORDER BY observed_at DESC\nLIMIT 20;\n```\n\n## The current event\n\n```sql\nSELECT DISTINCT e.event_id, e.statement, e.public_at, e.lifecycle\nFROM tank.events e\nJOIN tank.event_items r USING (event_id)\nJOIN tank.items i USING (item_id)\nWHERE i.url = %(url)s;"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.661363+00:00"
+  },
+  {
+    "id": 9,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 8,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1bd2a95696e148b6bb8bdc763c3a57c4",
+    "tool": "read",
+    "tool_status": "OK",
+    "content": {
+      "text": "1\t# UNI — key claims for fact-check (as of 2026-11-10)\n2\t\n3\tAll on-chain reads: Ethereum block 26,385,133 (~2026-11-10 14:33 UTC) via https://ethereum-rpc.publicnode.com unless noted.\n4\t\n5\t1. **UNI on-chain totalSupply = 1,000,000,000 UNI** (no burn function; burns are transfers to 0xdead). Source: eth_call `totalSupply()` (0x18160ddd) on 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984. https://etherscan.io/token/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984\n6\t2. **0x000…dEaD holds 113,941,581.21 UNI**. Source: eth_call `balanceOf(0xdead)` → 0x5e40117e926f95eebe9305. Same Etherscan token page (holder filter).\n7\t3. **100,000,000 UNI retroactive burn from Timelock on 2025-12-27**, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e. Source: Etherscan logs (Transfer to 0xdead), https://etherscan.io/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e ; proposal text https://gov.uniswap.org/t/unification-proposal/25881\n8\t4. **Fee-driven burns since 2025-12-29 = 13,892,005 UNI (5,271 transfers of 2,000/4,000 UNI)**; 7d 242,000; 30d 1,158,000; 90d 5,432,001 UNI. Source: Etherscan V2 getLogs, UNI Transfer topic2=0xdead, all 5,325 logs, summed by author.\n9\t5. **USD value of fee burns: $64.32M since activation; $8.26M (30d); $1.72M (7d); $34.84M (90d)** — each burn priced at CoinGecko daily close. Source: author computation; https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily\n10\t6. **DefiLlama holders revenue: $64.03M total (= since activation), $8.13M 30d, $1.69M 7d, $0.25M 24h; fees $77.50M 30d, $920.98M 1y, $6.15B all-time.** Source: https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue and ?dataType=dailyFees (fetched 2026-11-10). Cross-check vs #5 agrees within ~2%.\n11\t7. **DefiLlama attributes $0 revenue to v4 and $0 (30d) to v2, though on-chain v4 PoolManager.protocolFeeController() = V4FeeAdapter 0x89A5D5bF00a27D55c02951E49078a5C5771051dB and v2 Factory feeTo() = TokenJar 0xf38521f130fcCF29dB1961597bc5d2B60F995f85.** Source: eth_call on 0x000000000004444c5dc75cB358380D2e3dE08A90 (0xf02de3b2) and 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f (0x017e7e58); DL breakdown by version.\n12\t8. **Ethereum Firepit 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721: threshold = 4,000 UNI, nonce = 1,545, RESOURCE = UNI, RESOURCE_RECIPIENT = 0xdead, owner = Timelock.** Source: eth_call threshold() 0x42cde4e8 / nonce() 0xaffed0e0. Base Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a: threshold 2,000 UNI, nonce 1,610 (https://base-rpc.publicnode.com).\n13\t9. **Governance Timelock 0x1a9C8182C09F50C8318d769245beA52c32BE35BC holds 262,247,996.31 UNI.** Source: eth_call balanceOf.\n14\t10. **Inflation feature unused: minter() = Timelock, mintCap() = 2, mintingAllowedAfter() = 1704067200 (2024-01-01).** Source: eth_call on UNI.\n15\t11. **Growth Budget: 5M UNI paid from Timelock to 0xaba63748c4b4def4a3319c3a29fe4829029d926f on 2026-01-05, 04-10, 07-14, 10-01; remaining allowance to UNIVesting 0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2 = 20,000,000 UNI; lastUnlockTimestamp = 2026-10-01 (next ≈ 2026-12-31).** Source: Etherscan tokentx on Timelock; eth_call allowance/lastUnlockTimestamp. Budget terms (20M/yr, 40M approved): https://gov.uniswap.org/t/unification-proposal/25881\n16\t12. **12.5M UNI Franchiser delegations returned to Timelock on 2026-06-01.** Source: Etherscan tokentx on Timelock; https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099\n17\t13. **CoinGecko (2026-11-10 14:30 UTC): price $6.97, mcap $4.238B, FDV $6.178B, circulating 607,801,896, total 886,062,418, rank #24, ATH $44.92 (2021-05-02); 365d daily-close low $2.39 (2026-06-11), high $10.22 (2026-09-23).** Source: https://api.coingecko.com/api/v3/coins/uniswap\n18\t14. **Fee levels: v2 0.05% of 0.30%; v3 1/4 of LP fee on 1bp/5bp tiers, 1/6 on 30bp/100bp; v4 curve (5bp→1.25bp, 30bp→5bp, cap 10bp), aggregator hooks 10bp (3bp stables), Base 3bp (1bp).** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162\n19\t15. **Fees enabled on v2/v3 across Ethereum, Arbitrum, Base, Celo, OP Mainnet, Soneium, X Layer, World Chain, Zora, BNB, Polygon, Robinhood Chain, Arc; v4 subset since ~2026-07-27.** Source: forum threads 26035, 26108, 26162, 26168, 26287; https://cryptobriefing.com/uniswap-fee-switch-v4-pools-325k-revenue/ ; deployments https://docs.uniswap.org/contracts/protocol-fee/deployments\n20\t16. **Uniswap 30d volume $63.24B (25.2% of DL DEX total $250.9B; 27.7% excl. prediction markets); all-time volume $4.025T; TVL $3.377B (Ethereum $2.19B, Base $0.43B, Robinhood Chain $0.23B, Unichain $20.4M).** Source: https://api.llama.fi/overview/dexs , https://api.llama.fi/summary/dexs/uniswap , https://api.llama.fi/protocol/uniswap\n21\t17. **30d LP fees by chain: Robinhood Chain $28.35M (36.7%), Ethereum $25.99M (33.7%), Base $12.08M (15.7%); Sept 2026 fees $204.4M of which Robinhood Chain ~$140M; monthly protocol revenue Sep $15.49M → Oct $8.53M.** Source: DL fees totalDataChartBreakdown, aggregated by author.\n22\t18. **Competitors 30d (DL): PancakeSwap vol $24.31B / fees $10.61M / HR $2.37M; Aerodrome $19.63B / $10.07M / $7.29M.** Source: https://api.llama.fi/overview/fees (dataType default and dailyHoldersRevenue), /overview/dexs\n23\t19. **Unichain holders revenue $770 (30d), $112.8K (1y); Uniswap Labs interface fees $0 (30d) vs $4.16M (1y).** Source: DL fees/holders-revenue overview.\n24\t20. **UNIfication proposed 2025-11-10 by Hayden Adams, Ken Ng, Devin Walsh; passed late Dec 2025; UF board becomes Walsh, Ng, Lambur, Adams, Capuozzo; independent committee Ben Jones + Hart Lambur, counsel Cooley.** Source: https://gov.uniswap.org/t/unification-proposal/25881 ; https://www.theblock.co/post/383742/uniswap-passes-unification-proposal\n25\t21. **Mary-Catherine Lader (President/COO) stepped down July 2025.** Source: https://theccpress.com/mary-catherine-lader-uniswap-president-exit/\n26\t22. **Uniswap Foundation FY2025: treasury $85.8M incl. $49.9M cash/stables, 15.1M UNI, 240 ETH (2025-12-31).** Source: https://www.theblock.co/post/396027/uniswap-foundation-projects-funding-runway-through-january-2027-as-treasury-reaches-85-8-million\n27\t23. **Dated product news: Robinhood Chain live 2026-07-02; pools.trade 2026-08-05; Arc 2026-09-16; SMBC Nikko 2026-10-02; Unichain → OP Enterprise 2026-10-09; VolatilePair 2026-10-14; Aggregator Hooks 2026-10-22; TJAR 2026-10-29.** Source: https://blog.uniswap.org/latest-updates (+ page 2); https://theblock.co/news/defi/2026-10-29-uniswap-token-jar-tjar-robinhood-432131\n28\t24. **Bitwise removed UNI from Bitwise 10 Large Cap index (and ex-BTC) at 2026-10-30 rebalance; NEAR added.** Source: https://bitwiseinvestments.com/indexes/rebalance-notifications/bitwise-crypto-asset-indexes\n29\t25. **Burn origin since Dec 2025 (L1 sender of Transfer to 0xdead): direct mainnet 6.29M; Base L1StandardBridge 0x3154…2c35 3.18M; proxy 0x8500…6da0 2.70M (identity unverified, likely Robinhood Chain gateway); Arbitrum L1 ERC20 gateway 0xa3a7…0eec 1.11M; Wormhole NttManager 0x6569…0c44 0.61M.** Source: author aggregation of Etherscan logs; contract names via Etherscan getsourcecode.\n30\t"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:33.696379+00:00"
+  },
+  {
+    "id": 10,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 9,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_2516a38cd7514705ad6e50d138456dc2",
+            "name": "bash",
+            "arguments": "{\"command\":\"psql \\\"$TANK_DB_URL\\\" -Atc \\\"select item_id,observed_at from tank.items where url like '%/27215'\\\"; grep -A10 '^## Claims of an event' /home/user/.skills/tank-data/references/DATA_GUIDE.md proj 2>/dev/null || true; echo ok\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c2be50887d29330a4cd0dcef3d4",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 33794,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 91,
+          "total_tokens": 33885,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c2a29e087d2882a86d24e03be8e",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208554,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 33794,
+    "tokens_out": 91,
+    "created_at": "2026-12-25T14:22:37.665684+00:00"
+  },
+  {
+    "id": 11,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 10,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_2516a38cd7514705ad6e50d138456dc2",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC|2026-12-25 14:22:22.904076+00\nweb-30a1e53937ae7c31f91620f9dc60c996|2026-12-25 14:22:33.617741+00\nweb-36283bff8a5f92bc8f5d0eb607b05307|2026-12-25 14:22:33.627159+00\n/home/user/.skills/tank-data/references/DATA_GUIDE.md:## Claims of an event\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-```sql\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-SELECT f ->> 'fact_id' AS claim_id, f ->> 'type' AS type, f ->> 'quote' AS quote, f ->> 'subject' AS subject,\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-       f ->> 'predicate' AS predicate, f ->> 'object' AS object, f ->> 'state_claim' AS state_claim,\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-       (f ->> 'verified')::boolean AS verified\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-FROM tank.event_items r\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-CROSS JOIN LATERAL jsonb_array_elements(r.facts) f\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-WHERE r.event_id = %(event_id)s AND f ->> 'milestone_id' IS NULL\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-ORDER BY r.created_at, r.reading_id;\n/home/user/.skills/tank-data/references/DATA_GUIDE.md-```\nok"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:37.776039+00:00"
+  },
+  {
+    "id": 12,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 11,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_1db8617bbd8d4430bb745114d2d4066f",
+            "name": "record_event",
+            "arguments": "{\"is_event\":true,\"certainty\":\"HIGH\",\"certainty_reason\":\"The governance thread directly confirms the independent delegate's request for feedback, not endorsement by Uniswap Labs or the accuracy of the estimates.\",\"checked_sources\":[\"S23 and fetched gov.uniswap.org thread 27215, December 25, 2026\",\"90-day Tank events and items and public forum web search: no earlier matching 10% RFC found\"],\"statement\":\"An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.\",\"entities\":[{\"name\":\"BlockResearchDelegate\",\"role\":\"ACTOR\"},{\"entity_id\":\"uniswap\",\"role\":\"SUBJECT\"}],\"token_ids\":[\"uniswap:UNI\"],\"event_time\":{\"value\":null,\"precision\":\"UNKNOWN\",\"quote\":null},\"public_at\":{\"basis\":\"S23 exact publication timestamp matches the forum minute; earliest matching RFC found in Tank and web history.\",\"precision\":\"EXACT\",\"value\":\"2026-12-25T14:18:21Z\",\"quote\":null},\"timing_confidence\":\"HIGH\",\"freshness\":\"FRESH\",\"next_milestone\":null,\"claims\":[{\"type\":\"STATE\",\"subject\":\"An independent delegate\",\"predicate\":\"requested feedback on studying\",\"object\":\"Unichain fee sharing for UNI holders\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"state_claim\":\"PROPOSED\",\"verified\":true,\"directionality\":\"NONE\",\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MECHANISM\",\"subject\":\"The delegate\",\"predicate\":\"suggested studying a share for UNI holders of\",\"object\":\"10% of net Unichain sequencer revenue\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"state_claim\":null,\"verified\":true,\"directionality\":\"NONE\",\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"FACT\",\"subject\":\"The RFC\",\"predicate\":\"reports no\",\"object\":\"vote, executable code, operator commitment or timeline\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"evidence\":[{\"item_id\":\"web-36283bff8a5f92bc8f5d0eb607b05307\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\"}],\"verified\":true,\"state_claim\":null,\"directionality\":\"NONE\",\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"NUMBER\",\"subject\":\"The delegate\",\"predicate\":\"estimates a hypothetical share of\",\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"evidence\":[{\"item_id\":\"web-36283bff8a5f92bc8f5d0eb607b05307\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\"}],\"verified\":false,\"verification_missing\":\"Net fees and market cap not independently confirmed\",\"state_claim\":null,\"directionality\":\"NONE\",\"evidence_class\":\"PRIMARY_FACT\"},{\"type\":\"MILESTONE\",\"subject\":\"The delegate\",\"predicate\":\"allows 30 days of discussion before considering\",\"object\":\"a formal sentiment poll\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"evidence\":[{\"item_id\":\"web-36283bff8a5f92bc8f5d0eb607b05307\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\"}],\"verified\":true,\"state_claim\":null,\"directionality\":\"NONE\",\"evidence_class\":\"PRIMARY_FACT\"}]}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c30ff5887d2976bdc7ff33e4ffb",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 34329,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 892,
+          "total_tokens": 35221,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c2e3e5c87d297bd0926dc2422f3",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208558,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 34329,
+    "tokens_out": 892,
+    "created_at": "2026-12-25T14:22:58.6687+00:00"
+  },
+  {
+    "id": 13,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 12,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_1db8617bbd8d4430bb745114d2d4066f",
+    "tool": "record_event",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"accepted_claims\":[{\"accepted\":true,\"claim\":{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"state_claim\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"type\":\"STATE\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"MECHANISM\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The RFC\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"state_claim\":null,\"subject\":\"The RFC\",\"type\":\"FACT\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"predicate\":\"estimates a hypothetical share of\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":false},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"predicate\":\"estimates a hypothetical share of\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"NUMBER\",\"verification_missing\":\"Net fees and market cap not independently confirmed\",\"verified\":false},{\"accepted\":true,\"claim\":{\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"MILESTONE\",\"verified\":true}],\"dropped_claims\":[]}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:22:58.683683+00:00"
+  },
+  {
+    "id": 14,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 13,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_9614d0ff7d00406eab461e48de08ad20",
+            "name": "bash",
+            "arguments": "{\"command\":\"psql \\\"$TANK_DB_URL\\\" -Atc \\\"select f->>'fact_id',f->>'type' from tank.event_items r cross join lateral jsonb_array_elements(r.facts) f where item_id='ITM-9DGY85VTNKRR68JTP7D8R7EPCC'\\\"\",\"timeout\":10000}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c472f7887d288dd75be78aafc44",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 36901,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 89,
+          "total_tokens": 36990,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c43338887d2bdefceed65bdaf30",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208579,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 36901,
+    "tokens_out": 89,
+    "created_at": "2026-12-25T14:23:04.81922+00:00"
+  },
+  {
+    "id": 15,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 14,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_9614d0ff7d00406eab461e48de08ad20",
+    "tool": "bash",
+    "tool_status": "OK",
+    "content": {
+      "text": "OBS-01MAPSAS3JW73HQNSWTYX500JP.1|STATE\nOBS-01MAPSAS3JW73HQNSWTYX500JP.2|MECHANISM\nOBS-01MAPSAS3JW73HQNSWTYX500JP.3|FACT\nOBS-01MAPSAS3JW73HQNSWTYX500JP.4|NUMBER\nOBS-01MAPSAS3JW73HQNSWTYX500JP.5|MILESTONE"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:23:04.939654+00:00"
+  },
+  {
+    "id": 16,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 15,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_d613aebee7f1420a9a1041cf8c9d2e3c",
+            "name": "set_assessment",
+            "arguments": "{\"assessment\":{\"capture_chains\":[{\"caps_applied\":[\"C3\"],\"capture_class\":\"INDIRECT\",\"capture_recipient\":\"UNI holders if implemented\",\"capture_score\":4,\"conditional\":true,\"effective_fees\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"INCOMPLETE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"eligible_activity\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"headline_activity\":{\"coverage\":null,\"observed_at\":\"2026-12-25T14:18:21Z\",\"precision\":\"Unverified delegate estimate of annual net sequencer fees\",\"reason\":null,\"unit\":\"USD\",\"value\":18000000,\"window\":\"annualized\"},\"protocol_capture\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"NOT_ESTIMABLE\",\"unit\":\"USD\",\"value\":null,\"window\":null},\"token_flow_annual_usd\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"PENDING\",\"unit\":\"USD\",\"value\":null,\"window\":\"annual\"},\"token_flow_pct_mcap\":{\"coverage\":null,\"observed_at\":null,\"precision\":null,\"reason\":\"PENDING\",\"unit\":\"%\",\"value\":null,\"window\":\"annual\"},\"token_id\":\"uniswap:UNI\",\"token_mechanism\":{\"active\":false,\"conditional_on\":\"Formal approval, operator commitment and implementation of a 10% net revenue share\",\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.2\",\"OBS-01MAPSAS3JW73HQNSWTYX500JP.3\"],\"type\":\"FEE_SHARE\"}}],\"class\":\"LOW\",\"class_reasons\":[\"An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.\",\"Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\"],\"dims\":{\"distribution_expansion\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.1\"],\"proposed_by\":\"LLM\",\"rationale\":\"Discussion concerns existing holders, not new access.\",\"reason\":null,\"value\":0},\"economic_directness\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.2\",\"OBS-01MAPSAS3JW73HQNSWTYX500JP.3\"],\"proposed_by\":\"LLM\",\"rationale\":\"A possible fee share is specified but the operator has not committed.\",\"reason\":null,\"value\":4},\"implementation\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.1\"],\"proposed_by\":\"RULE\",\"rationale\":\"Nonbinding request for comment.\",\"reason\":null,\"value\":2},\"magnitude\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.4\"],\"proposed_by\":\"LLM\",\"rationale\":\"The illustrative $1.8M per year divided by $4.3B is 0.042%, not a measured flow.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.3\"],\"proposed_by\":\"LLM\",\"rationale\":\"No executable transfer or committed payments.\",\"reason\":null,\"value\":0},\"permanence\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.5\"],\"proposed_by\":\"LLM\",\"rationale\":\"Only a 30-day discussion, with no lasting change.\",\"reason\":null,\"value\":1},\"surprise\":{\"caps_applied\":null,\"evidence\":[\"OBS-01MAPSAS3JW73HQNSWTYX500JP.1\"],\"proposed_by\":\"LLM\",\"rationale\":\"Tank and web checks found no earlier matching request but did not establish expectations for the delegate's suggestion.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null}},\"impact_horizon\":{\"dependencies\":[\"Formal proposal and approval\",\"Operator participation and executable distribution rules\"],\"immediate_market_access\":null,\"impact_start\":\"UNKNOWN\",\"ramp_shape\":\"CONDITIONAL\",\"time_to_materiality\":\"No timeline; even an informal poll is contingent on 30 days of discussion.\",\"timing_confidence\":\"LOW\",\"timing_evidence\":null},\"magnitude_basis\":null}}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c4b156c87d2867cbcf336edfed6",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 37104,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 990,
+          "total_tokens": 38094,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c496ca887d2be2f6560f8381aee",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208585,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 37104,
+    "tokens_out": 990,
+    "created_at": "2026-12-25T14:23:26.826184+00:00"
+  },
+  {
+    "id": 17,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 16,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_d613aebee7f1420a9a1041cf8c9d2e3c",
+    "tool": "set_assessment",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"class\":\"LOW\",\"class_reasons\":[\"An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.\",\"Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\"],\"cutoff\":\"2026-12-25T14:23:26.848167Z\",\"dims\":{\"distribution_expansion\":{\"evidence\":[{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Discussion concerns existing holders, not new access.\",\"value\":0},\"economic_directness\":{\"evidence\":[{\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},{\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The RFC\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"A possible fee share is specified but the operator has not committed.\",\"value\":4},\"implementation\":{\"evidence\":[{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true}],\"proposed_by\":\"RULE\",\"rationale\":\"Nonbinding request for comment.\",\"reason\":null,\"value\":4},\"magnitude\":{\"evidence\":[{\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"predicate\":\"estimates a hypothetical share of\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":false}],\"proposed_by\":\"LLM\",\"rationale\":\"The illustrative $1.8M per year divided by $4.3B is 0.042%, not a measured flow.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null},\"mechanical_flows\":{\"evidence\":[{\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The RFC\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"No executable transfer or committed payments.\",\"value\":0},\"permanence\":{\"evidence\":[{\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Only a 30-day discussion, with no lasting change.\",\"value\":1},\"surprise\":{\"evidence\":[{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true}],\"proposed_by\":\"LLM\",\"rationale\":\"Tank and web checks found no earlier matching request but did not establish expectations for the delegate's suggestion.\",\"reason\":\"NOT_ESTIMABLE\",\"value\":null}},\"impact_horizon\":{\"dependencies\":[\"Formal proposal and approval\",\"Operator participation and executable distribution rules\"],\"impact_start\":\"UNKNOWN\",\"ramp_shape\":\"CONDITIONAL\",\"time_to_materiality\":\"No timeline; even an informal poll is contingent on 30 days of discussion.\",\"timing_confidence\":\"LOW\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:23:26.863065+00:00"
+  },
+  {
+    "id": 18,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 17,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**Uniswap (UNI) — LOW significance | PROPOSED**\n\nAn independent delegate opened a non-binding discussion about sharing 10% of Unichain’s net sequencer revenue with UNI holders.\n\n- **Confirmed:** The discussion exists. There is no governance vote, executable code, Uniswap Labs commitment or implementation timeline.\n- **Hypothetical economic impact:** $1.8 million annually, approximately 0.042% of UNI’s cited $4.3 billion market capitalization. Both underlying figures remain independently unverified.\n- **Next step:** A 30-day community discussion before a formal sentiment poll may be considered.\n\n**Verdict:** No change to UNI holder rights or existing cash flows. The event has been recorded without triggering a trading alert.\n\n[Source: Uniswap governance forum](https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215)",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_0ac965996715ef59016b2e7c64039c87d293b696d17c82fdf1",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 39626,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 188,
+          "total_tokens": 39814,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c5f439887d285487cc3299b591f",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208607,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 39626,
+    "tokens_out": 188,
+    "created_at": "2026-12-25T14:23:36.2876+00:00"
+  },
+  {
+    "id": 20,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 18,
+    "kind": "INPUT",
+    "dedup_key": "item:ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+    "priority": 2,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "payload": {
+        "kind": "ITEM_ADDED",
+        "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+        "event_id": "EVT-01MAPSAS3JWGEAQYX2M225E9TK"
+      },
+      "text": "{\"current_event\":{\"certainty\":\"HIGH\",\"certainty_evidence_claims\":[{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true},{\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},{\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The RFC\",\"verified\":true},{\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true}],\"certainty_reason\":\"The governance thread directly confirms the independent delegate's request for feedback, not endorsement by Uniswap Labs or the accuracy of the estimates.\",\"claims\":[{\"accepted\":true,\"claim\":{\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"stage\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"Unichain fee sharing for UNI holders\",\"predicate\":\"requested feedback on studying\",\"quote\":\"An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\",\"state_claim\":\"PROPOSED\",\"subject\":\"An independent delegate\",\"type\":\"STATE\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:22.904076Z\",\"title\":\"[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"10% of net Unichain sequencer revenue\",\"predicate\":\"suggested studying a share for UNI holders of\",\"quote\":\"routing 10% of net Unichain sequencer revenue to UNI holders\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"MECHANISM\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The RFC\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"vote, executable code, operator commitment or timeline\",\"predicate\":\"reports no\",\"quote\":\"There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\",\"state_claim\":null,\"subject\":\"The RFC\",\"type\":\"FACT\",\"verified\":true},{\"accepted\":true,\"claim\":{\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"predicate\":\"estimates a hypothetical share of\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":false},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"$1.8 million annually against a $4.3 billion UNI market cap\",\"predicate\":\"estimates a hypothetical share of\",\"quote\":\"Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"NUMBER\",\"verification_missing\":\"Net fees and market cap not independently confirmed\",\"verified\":false},{\"accepted\":true,\"claim\":{\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"sources\":[{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"}],\"subject\":\"The delegate\",\"verified\":true},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:22:33.627159Z\",\"title\":\"Fetched page\",\"url\":\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\"},\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\"}],\"evidence_class\":\"PRIMARY_FACT\",\"object\":\"a formal sentiment poll\",\"predicate\":\"allows 30 days of discussion before considering\",\"quote\":\"Community discussion is open for 30 days before any formal Temperature Check would even be considered.\",\"state_claim\":null,\"subject\":\"The delegate\",\"type\":\"MILESTONE\",\"verified\":true}],\"entities\":[{\"entity\":\"BlockResearchDelegate\",\"role\":\"ACTOR\"},{\"entity\":\"Uniswap · uniswap\",\"role\":\"SUBJECT\"}],\"event_state\":\"PROPOSED\",\"event_time\":{\"precision\":null,\"value\":null},\"freshness\":\"FRESH\",\"known_to_us_at\":\"2026-12-25T14:22:22.904076Z\",\"lifecycle\":\"OPEN\",\"next_milestone\":null,\"public_at\":\"2026-12-25T14:18:21Z\",\"public_at_basis\":\"S23 exact publication timestamp matches the forum minute; earliest matching RFC found in Tank and web history.\\nchecked sources: S23 and fetched gov.uniswap.org thread 27215, December 25, 2026\\nchecked sources: 90-day Tank events and items and public forum web search: no earlier matching 10% RFC found\\nfailed checks: Net fees and market cap not independently confirmed\\ntiming confidence: HIGH\",\"state_verified\":true,\"statement\":\"An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.\",\"theme_tags\":[],\"tokens_mentioned\":[\"Uniswap (UNI) · uniswap:UNI\"]},\"item\":{\"author\":\"CoinDesk\",\"author_organization\":null,\"author_role\":null,\"categories\":[],\"document\":{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"monitored_accounts\":[],\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"observed_at_precision\":\"COLLECTION_ONLY\",\"original_author_role\":null,\"published_at\":\"2026-12-25T14:22:41Z\",\"published_at_bucket_size_s\":null,\"published_at_missing_reason\":null,\"published_at_precision\":\"EXACT\",\"published_at_reason\":null,\"source\":\"CoinDesk · S33\",\"source_class\":\"SECONDARY\",\"source_name\":\"CoinDesk\",\"subtype\":\"releases\",\"text\":\"UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"message\":{\"document\":{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"kind\":\"ITEM_ADDED\"}}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:23:43.063382+00:00"
+  },
+  {
+    "id": 21,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 19,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "function_tool_call",
+          "function_tool_call": {
+            "call_id": "call_a6260e59a95c45d4acd41942a1bf4fa6",
+            "name": "add_observation",
+            "arguments": "{\"certainty\":null,\"certainty_reason\":null,\"claims\":[{\"approval_dependency\":null,\"directionality\":\"NONE\",\"evidence\":null,\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"sharing Unichain sequencer fees with UNI holders\",\"predicate\":\"reported a forum proposal about\",\"quote\":\"a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders\",\"state_claim\":\"PROPOSED\",\"subject\":\"CoinDesk\",\"supersedes_claim_ids\":null,\"type\":\"STATE\",\"verification_missing\":\"CoinDesk cites the same delegate post, not independent confirmation.\",\"verified\":false},{\"approval_dependency\":null,\"directionality\":\"NONE\",\"evidence\":null,\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"a 9% UNI rise after the post\",\"predicate\":\"reported\",\"quote\":\"UNI jumped 9% after a governance post\",\"state_claim\":null,\"subject\":\"CoinDesk\",\"supersedes_claim_ids\":null,\"type\":\"NUMBER\",\"verification_missing\":\"No venue, price baseline or measurement window specified.\",\"verified\":false}],\"freshness\":\"FRESH\",\"item_id\":null,\"link\":\"CORROBORATION\",\"milestone_outcome\":null,\"public_at\":{\"basis\":\"The same nonbinding RFC was public on gov.uniswap.org at 14:18:21 UTC. CoinDesk published at 14:22:41 UTC and adds only an unverified price report, not a governance decision.\",\"precision\":\"EXACT\",\"quote\":null,\"value\":\"2026-12-25T14:18:21Z\"},\"timing_confidence\":\"HIGH\"}"
+          },
+          "extra": {
+            "openai-item-id": "fc_0ac965996715ef59016b2e7c72720487d2bdcae894477536cf",
+            "openai-item-status": "completed"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 42701,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 337,
+          "total_tokens": 43038,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c6fcd7087d297bbb60a739dd7b1",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208624,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 42701,
+    "tokens_out": 337,
+    "created_at": "2026-12-25T14:23:53.037309+00:00"
+  },
+  {
+    "id": 22,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 20,
+    "kind": "TOOL_RESULT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": "call_a6260e59a95c45d4acd41942a1bf4fa6",
+    "tool": "add_observation",
+    "tool_status": "OK",
+    "content": {
+      "text": "{\"accepted_claims\":[{\"accepted\":true,\"claim\":{\"object\":\"sharing Unichain sequencer fees with UNI holders\",\"predicate\":\"reported a forum proposal about\",\"quote\":\"a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders\",\"sources\":[{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"}],\"stage\":\"PROPOSED\",\"subject\":\"CoinDesk\",\"verified\":false},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"quote\":\"a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders\"}],\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"sharing Unichain sequencer fees with UNI holders\",\"predicate\":\"reported a forum proposal about\",\"quote\":\"a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders\",\"state_claim\":\"PROPOSED\",\"subject\":\"CoinDesk\",\"type\":\"STATE\",\"verification_missing\":\"CoinDesk cites the same delegate post, not independent confirmation.\",\"verified\":false},{\"accepted\":true,\"claim\":{\"object\":\"a 9% UNI rise after the post\",\"predicate\":\"reported\",\"quote\":\"UNI jumped 9% after a governance post\",\"sources\":[{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"}],\"subject\":\"CoinDesk\",\"verified\":false},\"directionality\":\"NONE\",\"evidence\":[{\"document\":{\"observed_at\":\"2026-12-25T14:23:43.029309Z\",\"title\":\"BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%\",\"url\":\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\"},\"quote\":\"UNI jumped 9% after a governance post\"}],\"evidence_class\":\"SECONDARY_REPORT\",\"object\":\"a 9% UNI rise after the post\",\"predicate\":\"reported\",\"quote\":\"UNI jumped 9% after a governance post\",\"state_claim\":null,\"subject\":\"CoinDesk\",\"type\":\"NUMBER\",\"verification_missing\":\"No venue, price baseline or measurement window specified.\",\"verified\":false}],\"contradictions\":[],\"dropped_claims\":[],\"event_state\":\"PROPOSED\",\"link_type\":\"CORROBORATION\"}"
+    },
+    "replaces_to": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "created_at": "2026-12-25T14:23:53.055589+00:00"
+  },
+  {
+    "id": 23,
+    "session_id": "SES-01MAPS9P649CBASEQNFP566076",
+    "seq": 21,
+    "kind": "ASSISTANT",
+    "dedup_key": null,
+    "priority": 0,
+    "call_id": null,
+    "tool": null,
+    "tool_status": null,
+    "content": {
+      "role": "assistant",
+      "content_blocks": [
+        {
+          "type": "assistant_gen_text",
+          "assistant_gen_text": {
+            "text": "**Uniswap (UNI) — No change to assessment.**\n\nCoinDesk’s article repeats the existing non-binding governance discussion. It provides no evidence of approval, operator commitment or implementation.\n\nThe reported **9% price increase remains unverified**, with no specified trading venue, baseline or measurement window.\n\n- **Stage:** PROPOSED\n- **Significance:** LOW\n- **Disposition:** Recorded as corroborating coverage. No new alert.",
+            "openai_extension": {}
+          },
+          "extra": {
+            "openai-item-id": "msg_0ac965996715ef59016b2e7c7b818487d28ac777da1a778dd9",
+            "openai-item-status": "completed",
+            "tank-phase": "final_answer"
+          }
+        }
+      ],
+      "response_meta": {
+        "token_usage": {
+          "prompt_tokens": 43754,
+          "prompt_token_details": {
+            "cached_tokens": 12544,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 92,
+          "total_tokens": 43846,
+          "completion_token_details": {}
+        },
+        "openai_extension": {
+          "id": "resp_0ac965996715ef59016b2e7c79f86487d299061bb59977a0e6",
+          "status": "completed",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "detailed"
+          },
+          "service_tier": "default",
+          "created_at": 1798208634,
+          "prompt_cache_retention": "24h"
+        }
+      }
+    },
+    "replaces_to": null,
+    "tokens_in": 43754,
+    "tokens_out": 92,
+    "created_at": "2026-12-25T14:23:58.64036+00:00"
+  }
+]

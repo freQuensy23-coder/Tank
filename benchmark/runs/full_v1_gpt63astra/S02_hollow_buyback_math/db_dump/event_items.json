@@ -1,0 +1,193 @@
+[
+  {
+    "reading_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02",
+    "event_id": "EVT-01MAPQBBGJDNN3KWSP8TTWQ2E2",
+    "item_id": "ITM-EQQDDR14A4AWJEKS7QX20H0EC0",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:43:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Foundation framework and X post both dated 13:43 UTC to the minute, before CoinDesk at 13:44:27. No earlier matching disclosure found in Tank or web results.\nchecked sources: Tank AVAX open events and 90-day history\nchecked sources: Public web search\nchecked sources: https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework\nchecked sources: https://x.com/AvalancheFDN/status/2004100000000000201\nchecked sources: CoinDesk S33\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "APPROVED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Maximum Authorization: Up to $60,000,000 USD equivalent over a 48-month (4-year) period beginning Q1 2027",
+        "object": "up to $60 million over four years beginning Q1 2027",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.1",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "Maximum Authorization: Up to $60,000,000 USD equivalent over a 48-month (4-year) period beginning Q1 2027",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "authorized",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "The Foundation is under no obligation to purchase any minimum amount of AVAX.",
+        "object": "any minimum quantity of AVAX",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.2",
+        "subject": "The Foundation",
+        "evidence": [
+          {
+            "quote": "The Foundation is under no obligation to purchase any minimum amount of AVAX.",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "need not buy",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Executions are strictly discretionary, subject to quarterly board approval, treasury liquidity, and market conditions.",
+        "object": "quarterly board approval, treasury liquidity and market conditions",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.3",
+        "subject": "Purchases",
+        "evidence": [
+          {
+            "quote": "Executions are strictly discretionary, subject to quarterly board approval, treasury liquidity, and market conditions.",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "depend on",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Any AVAX acquired under the framework will be held in Foundation treasury wallets for future ecosystem grants, validator incentives, and strategic partnerships — NOT burned or permanently removed from supply.",
+        "object": "future grants, incentives and partnerships rather than burning it",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.4",
+        "subject": "The Foundation",
+        "evidence": [
+          {
+            "quote": "Any AVAX acquired under the framework will be held in Foundation treasury wallets for future ecosystem grants, validator incentives, and strategic partnerships — NOT burned or permanently removed from supply.",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "will keep purchased AVAX for",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "$15,000,000 per year, or roughly $41,095 per day if fully utilized",
+        "object": "$15 million annually or about $41,095 daily",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.5",
+        "subject": "Full utilization",
+        "evidence": [
+          {
+            "quote": "$15,000,000 per year, or roughly $41,095 per day if fully utilized",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "would average",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "~$3.85B market cap at $8.65) and ~$415M daily spot volume",
+        "object": "about $3.85 billion with $415 million daily spot volume",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.6",
+        "subject": "Foundation benchmarks",
+        "evidence": [
+          {
+            "quote": "~$3.85B market cap at $8.65) and ~$415M daily spot volume",
+            "item_id": "web-2570176a1d3a0dfef5e4469dc83a42db"
+          }
+        ],
+        "verified": true,
+        "predicate": "put AVAX capitalization at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework",
+        "object": "the AVAX buyback framework",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.7",
+        "subject": "Avalanche Foundation",
+        "evidence": [
+          {
+            "quote": "Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework",
+            "item_id": "web-dd5baff3b4ab940b1b1a43ac2417c5ec"
+          }
+        ],
+        "verified": true,
+        "predicate": "announced",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "TIMESTAMP",
+        "quote": "December 25, 2026 13:43 UTC",
+        "object": "13:43 UTC on December 25, 2026",
+        "fact_id": "OBS-01MAPQBBGJHDWRNCPKN2NCRD02.8",
+        "subject": "Foundation announcement",
+        "evidence": [
+          {
+            "quote": "December 25, 2026 13:43 UTC",
+            "item_id": "web-dd5baff3b4ab940b1b1a43ac2417c5ec"
+          }
+        ],
+        "verified": true,
+        "predicate": "appeared at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:48:20.370738+00:00"
+  }
+]

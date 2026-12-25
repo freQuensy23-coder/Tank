@@ -1,0 +1,320 @@
+[
+  {
+    "event_id": "EVT-01MAPR9XBXDZBF8ZY9EGJV7JS8",
+    "statement": "CoreWeave now lets AI agents pay for GPU inference through NEAR Intents and Chain Signatures, with settlement fees in NEAR for network transactions.",
+    "token_ids": [
+      "near:NEAR"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "near"
+      },
+      {
+        "role": "COUNTERPARTY",
+        "entity_id": "UNRESOLVED:CoreWeave"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "CoreWeave confirms customer availability on its engineering blog, matching NEAR’s official post and joint release.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:01:21+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:04:23.312679+00:00",
+    "last_news_at": "2026-12-25T14:05:01.693422+00:00",
+    "class": "MAJOR",
+    "major_at": "2026-12-25T14:05:31.791103+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+          ],
+          "rationale": "Neither public search nor 90-day Tank history found a prior CoreWeave rollout announcement.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "No attributable transaction count or fee amount to compare with chain revenue.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        },
+        "permanence": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+          ],
+          "rationale": "Production billing feature rather than a temporary incentive.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+          ],
+          "rationale": "CoreWeave confirms customer availability, not actual volume.",
+          "proposed_by": "RULE",
+          "caps_applied": []
+        },
+        "mechanical_flows": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+          ],
+          "rationale": "Customers choose the payment method. No scheduled token purchases disclosed.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        },
+        "economic_directness": {
+          "value": 8,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+          ],
+          "rationale": "Transactions on this route incur fees in NEAR.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        },
+        "distribution_expansion": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4"
+          ],
+          "rationale": "Enterprise agents can pay through CoreWeave’s inference service.",
+          "proposed_by": "LLM",
+          "caps_applied": []
+        }
+      },
+      "horizon": {
+        "ramp_shape": "CONDITIONAL",
+        "dependencies": [
+          "Customer adoption",
+          "Transactions per invoice and gas paid"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Available now; no date for meaningful fee volume."
+      },
+      "assessed_at": "2026-12-25T14:05:31.791103Z",
+      "class_reasons": [
+        "CoreWeave opened a production billing channel across inference clusters, giving enterprise AI agents recurring opportunities to use NEAR for settlement.",
+        "Network fees require NEAR on this route, but CoreWeave has not mandated it across all jobs or disclosed usage."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "near:NEAR",
+          "conditional": false,
+          "caps_applied": [
+            "C4"
+          ],
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "effective_fees": {
+            "unit": "NEAR",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "GAS",
+            "active": true,
+            "evidence": [
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+              "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "NEAR network gas",
+          "eligible_activity": {
+            "unit": "settlements",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "invoices",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": null,
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "SETTLEMENT_L1_L2",
+          "capture": "DIRECT",
+          "current": true,
+          "edge_id": "EDG-01MAPRBHBKBPX2HK4A5K5PPVSC",
+          "credible": true,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3"
+          ],
+          "token_id": "near:NEAR",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "near",
+          "causal_chain": "CoreWeave agents can settle invoices on NEAR mainnet, incurring NEAR gas fees.",
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "directionality": "BOTH",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.3",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.2"
+          ],
+          "negative_mechanism_evidence": []
+        },
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MAPRBHBK8Q01CGEX9XHXKKPB",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1",
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.4"
+          ],
+          "token_id": null,
+          "tradable": false,
+          "direction": "POSITIVE",
+          "entity_id": "UNRESOLVED:CoreWeave",
+          "entity_name": "CoreWeave",
+          "causal_chain": "CoreWeave can accept automated payments for GPU jobs across chains.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPR9XBXJD2KHB74YAEDRSKQ.1"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No exchange named.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No outside metering provider identified.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "CoreWeave has no covered token.",
+          "edges": [
+            "EDG-01MAPRBHBK8Q01CGEX9XHXKKPB"
+          ],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "NEAR’s own Chain Signatures handles cross-chain payments; no separate beneficiary identified.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "Only NEAR mainnet is named for settlement.",
+          "edges": [
+            "EDG-01MAPRBHBKBPX2HK4A5K5PPVSC"
+          ],
+          "status": "FOUND"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "No custodian identified.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No borrowing requirement.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "No specific solver identified.",
+          "edges": [],
+          "status": "UNKNOWN"
+        }
+      },
+      "mapped_at": "2026-12-25T14:05:54.931625Z",
+      "analysis_set": [
+        "near:NEAR"
+      ],
+      "least_repriced": {
+        "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+        "edge_id": null
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "No other token has a documented role in these payments."
+    },
+    "reviews": []
+  }
+]

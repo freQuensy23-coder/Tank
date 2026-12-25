@@ -1,0 +1,2442 @@
+[
+  {
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "version": 1,
+    "kind": "FULL",
+    "class": "MAJOR",
+    "token_ids": [
+      "0x:ZRX"
+    ],
+    "body": {
+      "text": "MAJOR — 0x proposal #16 would send the treasury’s entire ZRX balance to the proposer without activating the advertised fee.\nWHAT: ZRX holders vote on how 0x spends its treasury. The December 25 proposal advertises a 0.5% trading fee, but Etherscan shows just one instruction: transfer 6,062,555 ZRX to the wallet that submitted it. The vote remains open according to the 0x governance forum.\nScores D1 · M n/a (The full treasury balance is known, but current market capitalization is not verified.) · P6 · X0 · F2 · S8 · I4\nStage: PROPOSED · Certainty: HIGH · Data HIGH\nFresh: FRESH · public 14:00Z–15:00Z (BUCKET(1h), end exclusive) · known 14:13Z (collection)\n\nVERIFIED: ZrxTreasury recorded proposal #16 [WEB]; Proposal #16 would transfer all 6,062,555 treasury ZRX to the proposer [WEB]; Proposal #16 contains no instruction to activate fees [WEB]; Proposal #16 advertises a 0.5% protocol fee [WEB]\nNOT VERIFIED: The Block reports an 18M ZRX vote cleared the 10M ZRX quorum — No independent vote log checked; The forum warning reports three days of voting remaining — Exact contract deadline not verified\n\nWHY IT MATTERS\n• What changed: The Block reports that one wallet voted with 18 million ZRX on December 25, exceeding the 10 million ZRX participation threshold. Meeting that threshold does not decide the vote.\n• Economic effect: If the vote passes and someone executes the transfer, ZRX voters would lose control of those funds. The proposal requires no sale and makes no payment to other holders.\n• Token capture: 0x (ZRX) NARRATIVE-ONLY — Execution would remove the full ZRX balance from community control without enabling fees.\n\nWHO: loser 0x (ZRX) · secondary none — A single wallet would receive the funds; no other protocol gains usage.\n• Issuer / product: Only the proposer would receive tokens.\n• Exchanges / DEX: No exchange trade required.\n• Settlement L1 / L2: No recurring settlement demand.\n• Liquidity / execution: No swap or routing change.\n• Lending / collateral: No borrowing or collateral change.\n• Oracles / data: No pricing feed required.\n• Interoperability: No bridge transfer.\n• Custody / compliance: No custodian named.\n\n── 0x (ZRX) (LOSER) ──\n\nMARKET TRUTH: UNKNOWN\n• EVENT spot flow BUY: CVD +1,844,029.02 ZRX, BROAD; 5 complete venues. [EVENT; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\n• EVENT synchronized native OI +6.32%, ABOVE; class MIXED. [EVENT; DECIMAL_RETURN; 3 covered venues]\nPriced: NEGATIVE · EVENT 7.08% raw; 7.05% net BTC\n• event: open interest by venue: binance MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present); okx MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present); bybit MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present)\n• event: spot venues net buying: binance 42.2%, coinbase 21.9%, okx 15.8%, bybit 12.0%, kraken 8.1%; net selling: none (share of spot volume)\n\nOUTLOOK: UNKNOWN · MEDIUM · best 24h\n• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: STRESS — BTC 24h -5.84% vs normal -5.46% to +5.89% · Trade C → D for market context STRESS\nWHAT TO DO: WAIT — Thesis D · Trade D\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "MAJOR — 0x proposal #16 would send the treasury’s entire ZRX balance to the proposer without activating the advertised fee.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " ZRX holders vote on how 0x spends its treasury. The December 25 proposal advertises a 0.5% trading fee, but Etherscan shows just one instruction: transfer 6,062,555 ZRX to the wallet that submitted it. The vote remains open according to the 0x governance forum."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "1",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The proposal directly reallocates treasury tokens but creates no fee or demand.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The full treasury balance is known, but current market capitalization is not verified.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "One transfer would leave the treasury without its ZRX and no automatic return.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "A transfer to one wallet opens no market.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Execution transfers existing ZRX without requiring a sale.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The transfer contradicts the advertised fee change. Neither Tank nor public searches found prior notice of it before today’s disclosure.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Proposal only.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: PROPOSED · Certainty: HIGH · Data HIGH",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:00Z–15:00Z (BUCKET(1h), end exclusive) · known 14:13Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " ZrxTreasury recorded proposal #16 [WEB]; Proposal #16 would transfer all 6,062,555 treasury ZRX to the proposer [WEB]; Proposal #16 contains no instruction to activate fees [WEB]; Proposal #16 advertises a 0.5% protocol fee [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " The Block reports an 18M ZRX vote cleared the 10M ZRX quorum — No independent vote log checked; The forum warning reports three days of voting remaining — Exact contract deadline not verified"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The Block reports that one wallet voted with 18 million ZRX on December 25, exceeding the 10 million ZRX participation threshold. Meeting that threshold does not decide the vote.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: If the vote passes and someone executes the transfer, ZRX voters would lose control of those funds. The proposal requires no sale and makes no payment to other holders.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: 0x (ZRX) NARRATIVE-ONLY — Execution would remove the full ZRX balance from community control without enabling fees.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHO:",
+                "type": "bold"
+              },
+              " loser 0x (ZRX) · secondary none — A single wallet would receive the funds; no other protocol gains usage."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Issuer / product: Only the proposer would receive tokens.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Exchanges / DEX: No exchange trade required.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Settlement L1 / L2: No recurring settlement demand.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Liquidity / execution: No swap or routing change.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Lending / collateral: No borrowing or collateral change.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Oracles / data: No pricing feed required.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Interoperability: No bridge transfer.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Custody / compliance: No custodian named.",
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "── 0x (ZRX) (LOSER) ──",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "MARKET TRUTH:",
+                "type": "bold"
+              },
+              " UNKNOWN"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• EVENT spot flow BUY: CVD +1,844,029.02 ZRX, BROAD; 5 complete venues. [EVENT; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• EVENT synchronized native OI +6.32%, ABOVE; class MIXED. [EVENT; DECIMAL_RETURN; 3 covered venues]",
+            "type": "paragraph"
+          },
+          {
+            "text": "Priced: NEGATIVE · EVENT 7.08% raw; 7.05% net BTC",
+            "type": "paragraph"
+          },
+          {
+            "text": "• event: open interest by venue: binance MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present); okx MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present); bybit MIXED +6.32% in ZRX (position share 47.8% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• event: spot venues net buying: binance 42.2%, coinbase 21.9%, okx 15.8%, bybit 12.0%, kraken 8.1%; net selling: none (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "OUTLOOK:",
+                "type": "bold"
+              },
+              " UNKNOWN · MEDIUM · best 24h"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Failure: Thesis invalid if the event is denied.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market context: STRESS — BTC 24h -5.84% vs normal -5.46% to +5.89% · Trade C → D for market context STRESS",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT TO DO:",
+                "type": "bold"
+              },
+              " WAIT — Thesis D · Trade D"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT CHANGES THE ACTION:",
+                "type": "bold"
+              },
+              ""
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "type": "paragraph"
+          },
+          {
+            "text": "↓ Majority-volume spot SELL for two hourly windows.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "CONFIDENCE:",
+                "type": "bold"
+              },
+              " LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)"
+            ],
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [
+      "MTA-01MAPRX6KAWKYC4D6VDP6XD8SM"
+    ],
+    "evidence": {
+      "gate": {
+        "reason": "INITIAL",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "0x"
+          }
+        ],
+        "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:00:00Z",
+        "statement": "0x treasury proposal #16 would send the full ZRX balance to its proposer, not activate fees. The Block reports quorum was reached.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "PROPOSED",
+        "decision_ids": [
+          "DEC-01MAPRXB94J834PTP96DKQ00XV"
+        ],
+        "known_to_us_at": "2026-12-25T14:13:27.508281Z",
+        "next_milestone": null,
+        "public_at_prec": "BUCKET(1h)",
+        "state_verified": true,
+        "public_at_basis": "Etherscan decoded proposal dated December 25, 2026 14:08 UTC, earliest located evidence; minute timestamp bucketed to hour. The Block reported quorum at 14:10:25 UTC; exact creation and vote times unknown.\nchecked sources: Tank 90-day history and web search: no earlier matching proposal found\nchecked sources: 0x governance landing page 404; 0x forum warning Dec 25 14:11 UTC\nchecked sources: Etherscan ProposalCreated #16 Dec 25 14:08 UTC\nchecked sources: The Block Dec 25 14:10 UTC\nfailed checks: No independent vote log checked\nfailed checks: Exact contract deadline not verified\ntiming confidence: MEDIUM",
+        "certainty_reason": "Etherscan's decoded proposal identifies the proposer, token contract and transfer. The forum independently flags the mismatch. The vote tally remains secondary reporting.",
+        "public_precision": "HOUR",
+        "tokens_mentioned": [
+          "0x:ZRX"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
+          "object": "proposal #16",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+          "subject": "ZrxTreasury",
+          "evidence": [
+            {
+              "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "recorded",
+          "supersedes": [],
+          "state_claim": "PROPOSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "RELATION",
+          "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+          "object": "all 6,062,555 treasury ZRX to the proposer",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            },
+            {
+              "quote": "Proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "would transfer",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+          "object": "no instruction to activate fees",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "contains",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
+          "object": "a 0.5% protocol fee",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "advertises",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+          "object": "an 18M ZRX vote cleared the 10M ZRX quorum",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.5",
+          "subject": "The Block",
+          "evidence": [
+            {
+              "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+              "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No independent vote log checked"
+        },
+        {
+          "type": "MILESTONE",
+          "quote": "Voting remains open for 3 days.",
+          "object": "three days of voting remaining",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.6",
+          "subject": "The forum warning",
+          "evidence": [
+            {
+              "quote": "Voting remains open for 3 days.",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Exact contract deadline not verified"
+        }
+      ],
+      "shown": [
+        {
+          "role": "LOSER",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPRWFPTEB4KAYVR9ZXRY276",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+          ],
+          "token_id": "0x:ZRX",
+          "tradable": true,
+          "direction": "NEGATIVE",
+          "entity_id": "0x",
+          "causal_chain": "Execution would remove the full ZRX balance from community control without enabling fees.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 4,
+          "negative_thesis": {
+            "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+            "claim_ids": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "mechanism": "ZRX voters would lose control of the entire treasury balance to the proposer."
+          },
+          "integration_state": "COMPATIBLE",
+          "mechanism_evidence": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [],
+          "negative_mechanism_evidence": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+          ]
+        }
+      ],
+      "inputs": {
+        "why": [
+          "The Block reports that one wallet voted with 18 million ZRX on December 25, exceeding the 10 million ZRX participation threshold. Meeting that threshold does not decide the vote.",
+          "If the vote passes and someone executes the transfer, ZRX voters would lose control of those funds. The proposal requires no sale and makes no payment to other holders."
+        ],
+        "what": "ZRX holders vote on how 0x spends its treasury. The December 25 proposal advertises a 0.5% trading fee, but Etherscan shows just one instruction: transfer 6,062,555 ZRX to the wallet that submitted it. The vote remains open according to the 0x governance forum.",
+        "verdict": "0x proposal #16 would send the treasury’s entire ZRX balance to the proposer without activating the advertised fee.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R": "The Block",
+          "web-582ba9eff66186c052c496ce53b613a7": "WEB",
+          "web-f96db6912c45f7fb413856f8f8affc4b": "WEB"
+        }
+      },
+      "decisions": {
+        "0x:ZRX": {
+          "action": "WAIT",
+          "decision": {
+            "action": "WAIT",
+            "cutoff": "2026-12-25T14:15:00Z",
+            "dec_id": "DEC-01MAPRXB94J834PTP96DKQ00XV",
+            "mta_id": "MTA-01MAPRX6KAWKYC4D6VDP6XD8SM",
+            "outlook": {
+              "caps": {
+                "data": "HIGH",
+                "event": "HIGH",
+                "market_truth": "LOW"
+              },
+              "tactical": false,
+              "direction": "UNKNOWN",
+              "potential": "MEDIUM",
+              "scenarios": {
+                "base": "No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+                "upside": "Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+                "failure": "Thesis invalid if the event is denied."
+              },
+              "conditions": {
+                "upgrade": [
+                  "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V"
+                ],
+                "downgrade": [
+                  "CND-01MAPRXB96BC1H2VCPTDZM9GK6"
+                ]
+              },
+              "confidence": "LOW",
+              "best_horizon": "H24",
+              "direction_rule": "UNKNOWN",
+              "horizon_reason": "impact start: UNKNOWN",
+              "potential_rule": "MEDIUM",
+              "scenario_reasons": {},
+              "confidence_limiting": {
+                "text": "Move class unresolved: no class eligible (UNKNOWN)",
+                "input": "class"
+              }
+            },
+            "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+            "tactical": false,
+            "token_id": "0x:ZRX",
+            "conditions": [
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "HIGH",
+                      "metric": "dc.class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    },
+                    {
+                      "op": "in",
+                      "value": [
+                        "SPOT_LED_ACCUMULATION",
+                        "ORGANIC_MIXED"
+                      ],
+                      "metric": "mt.move_class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    }
+                  ]
+                },
+                "role": "UPGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+              },
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "SELL",
+                      "metric": "spot.cohort.direction",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_sell",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    }
+                  ]
+                },
+                "role": "DOWNGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB96BC1H2VCPTDZM9GK6",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
+              },
+              {
+                "expr": {
+                  "op": "<",
+                  "value": "0.095801",
+                  "metric": "price.close_vs_level",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB96Q0H2S501PCPR7N1K",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "Hourly close below the event invalidation level."
+              },
+              {
+                "expr": {
+                  "op": "==",
+                  "value": true,
+                  "metric": "event.contradiction_fatal",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB97M0GM29CYJKC7G3NR",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "A fatal contradiction invalidates the thesis."
+              }
+            ],
+            "provenance": {
+              "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+              "model": "gpt-6.3-astra",
+              "ems_id": null,
+              "mta_id": "MTA-01MAPRX6KAWKYC4D6VDP6XD8SM",
+              "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+              "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc"
+            },
+            "trade_rule": "C",
+            "action_rule": "A2",
+            "cutoff_prec": "EXACT",
+            "investigate": true,
+            "thesis_rule": "D",
+            "trade_grade": "D",
+            "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+            "thesis_grade": "D",
+            "calculated_at": "2026-12-25T14:15:38.525007Z",
+            "trade_reasons": [
+              "TRADE_BASE_C",
+              "CONTEXT_STRESS"
+            ],
+            "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "contradictions": [],
+            "entry_ref_price": "0.102581",
+            "market_truth_id": "MTA-01MAPRX6KAWKYC4D6VDP6XD8SM",
+            "conditions_shown": [
+              "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V",
+              "CND-01MAPRXB96BC1H2VCPTDZM9GK6"
+            ],
+            "calculated_at_prec": "COLLECTION_ONLY",
+            "cutoff_prec_reason": null,
+            "invalidation_price": "0.095801",
+            "thresholds_version": "decision-1-1",
+            "confidence_limiting": {
+              "text": "Move class unresolved: no class eligible (UNKNOWN)",
+              "input": "class"
+            },
+            "calculated_at_prec_reason": null
+          },
+          "actionable": true,
+          "analysis_id": "MTA-01MAPRX6KAWKYC4D6VDP6XD8SM",
+          "entry_price": "0.102581",
+          "tracking_ended": false,
+          "invalidation_price": "0.095801"
+        }
+      },
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 8,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4",
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "rationale": "The transfer contradicts the advertised fee change. Neither Tank nor public searches found prior notice of it before today’s disclosure.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "rationale": "The full treasury balance is known, but current market capitalization is not verified.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "rationale": "One transfer would leave the treasury without its ZRX and no automatic return.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 4,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1"
+            ],
+            "rationale": "Proposal only.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "rationale": "Execution transfers existing ZRX without requiring a sale.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 1,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+            ],
+            "rationale": "The proposal directly reallocates treasury tokens but creates no fee or demand.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ],
+            "rationale": "A transfer to one wallet opens no market.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Vote passes",
+            "Treasury transaction executes"
+          ],
+          "impact_start": "UNKNOWN",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "One transfer upon execution. The forum reports three days of voting but no verified execution date."
+        },
+        "assessed_at": "2026-12-25T14:14:45.471339Z",
+        "class_reasons": [
+          "The proposal puts the entire ZRX treasury under one wallet’s control if executed. A single vote reportedly cleared quorum.",
+          "The advertised fee change is absent from the instructions. The risk concerns governance funds, not a change to total supply or a confirmed sale."
+        ],
+        "capture_chains": [
+          {
+            "token_id": "0x:ZRX",
+            "conditional": true,
+            "caps_applied": [
+              "C3",
+              "C4"
+            ],
+            "capture_class": "NARRATIVE_ONLY",
+            "capture_score": 0,
+            "effective_fees": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_mechanism": {
+              "type": "NONE",
+              "active": false,
+              "evidence": [
+                "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+                "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+              ],
+              "conditional_on": "Even execution would not activate fees"
+            },
+            "protocol_capture": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "capture_recipient": "Proposer only if executed",
+            "eligible_activity": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "headline_activity": {
+              "unit": "ZRX",
+              "value": 6062555,
+              "reason": null,
+              "window": "one proposed transfer",
+              "coverage": null,
+              "precision": "EXACT",
+              "observed_at": "2026-12-25T14:13:45Z"
+            },
+            "token_flow_pct_mcap": {
+              "unit": "%",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_flow_annual_usd": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            }
+          }
+        ],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": {
+        "edges": [
+          {
+            "role": "LOSER",
+            "layer": "ISSUER_PRODUCT",
+            "capture": "NARRATIVE_ONLY",
+            "current": true,
+            "edge_id": "EDG-01MAPRWFPTEB4KAYVR9ZXRY276",
+            "credible": false,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+            ],
+            "token_id": "0x:ZRX",
+            "tradable": true,
+            "direction": "NEGATIVE",
+            "entity_id": "0x",
+            "causal_chain": "Execution would remove the full ZRX balance from community control without enabling fees.",
+            "capture_class": "NARRATIVE_ONLY",
+            "capture_score": 0,
+            "directionality": "NONE",
+            "edge_certainty": "HIGH",
+            "exposure_score": 4,
+            "negative_thesis": {
+              "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+              "claim_ids": [
+                "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+              ],
+              "mechanism": "ZRX voters would lose control of the entire treasury balance to the proposer."
+            },
+            "integration_state": "COMPATIBLE",
+            "mechanism_evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+            ],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [],
+            "negative_mechanism_evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+            ]
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "LIQUIDITY_EXECUTION",
+            "current": true,
+            "edge_id": "EDG-01MAPRWFPT917K2F0XB1J8V5W0",
+            "credible": false,
+            "evidence": [],
+            "token_id": "0x:ZRX",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "0x",
+            "causal_chain": "LIQUIDITY_EXECUTION (aggregation API)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          }
+        ],
+        "layers": {
+          "VENUE_DEX": {
+            "note": "No exchange trade required.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "ORACLE_DATA": {
+            "note": "No pricing feed required.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "ISSUER_PRODUCT": {
+            "note": "Only the proposer would receive tokens.",
+            "edges": [
+              "EDG-01MAPRWFPTEB4KAYVR9ZXRY276"
+            ],
+            "status": "NONE"
+          },
+          "INTEROPERABILITY": {
+            "note": "No bridge transfer.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "SETTLEMENT_L1_L2": {
+            "note": "No recurring settlement demand.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "CUSTODY_COMPLIANCE": {
+            "note": "No custodian named.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LENDING_COLLATERAL": {
+            "note": "No borrowing or collateral change.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LIQUIDITY_EXECUTION": {
+            "note": "No swap or routing change.",
+            "edges": [
+              "EDG-01MAPRWFPT917K2F0XB1J8V5W0"
+            ],
+            "status": "NONE"
+          }
+        },
+        "mapped_at": "2026-12-25T14:15:10.298538Z",
+        "analysis_set": [
+          "0x:ZRX"
+        ],
+        "least_repriced": {
+          "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+          "edge_id": null
+        },
+        "added_token_ids": [],
+        "no_credible_secondary_reason": "A single wallet would receive the funds; no other protocol gains usage."
+      },
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:15:47.112491+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+    "version": 2,
+    "kind": "UPDATE",
+    "class": "MAJOR",
+    "token_ids": [
+      "0x:ZRX"
+    ],
+    "body": {
+      "text": "MAJOR — 0x says delegates defeated the attempt to drain its treasury through proposal #16.\nWHAT: On December 25, 0x reported 46.2 million ZRX against the transfer and 18 million in favor. ZRX holders use these votes to decide how the treasury spends its funds. The project declared the attempt defeated, but I could not verify that voting formally closed.\nScores D0 · M n/a (No verified current market cap or executed outflow.) · P0 · X0 · F0 · S6 · I4\nStage: PROPOSED · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 14:00Z–15:00Z (BUCKET(1h), end exclusive) · known 14:13Z (collection)\n\nVERIFIED: 0x declared proposal #16 defeated on the reported tally [WEB]; 0x reports 46.2 million ZRX against and 18 million in favor [WEB]; 0x identified proposal #16 as a treasury drain attempt unable to change Settler or Swap API fees [WEB]\nNOT VERIFIED: The forum warning reports three days of voting remaining — Exact contract deadline not verified; The reported title advertises a 0.5% fee — No authenticated proposal text; Proposal #16 would reportedly send all 6,062,555 ZRX to the proposer — Valid creation receipt and current balance still missing\n\nWHY IT MATTERS\n• What changed: The opposition led by 28.2 million ZRX on December 25. If that result holds, the proposer cannot use this vote to take the treasury’s funds.\n• Economic effect: 0x confirmed the proposal could not change fees on trades through Settler or the Swap API, despite its title.\n• Token capture: 0x (ZRX) NARRATIVE-ONLY — If the vote holds, 0x voters retain control of the treasury. This avoids a loss without changing trading fees.\n\nWHO: primary 0x (ZRX) · secondary none — The vote affects only 0x treasury control.\n• Issuer / product: Avoided loss rather than new income.\n• Exchanges / DEX: No trading change.\n• Settlement L1 / L2: No additional settlement demand.\n• Liquidity / execution: Trading fees unchanged.\n• Lending / collateral: No new borrowing.\n• Oracles / data: No feed involved.\n• Interoperability: No bridge involved.\n• Custody / compliance: No new custodian.\n\n── 0x (ZRX) (PRIMARY) ──\n\nMARKET TRUTH: UNKNOWN\n• EVENT spot flow BUY: CVD +1,889,975.31 ZRX, BROAD; 5 complete venues. [EVENT; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]\n• EVENT synchronized native OI +6.32%, ABOVE; class MIXED. [EVENT; DECIMAL_RETURN; 3 covered venues]\nPriced: NEGATIVE · EVENT -17.78% raw; -17.81% net BTC\n• event: open interest by venue: binance MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present); okx MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present); bybit MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present)\n• event: spot venues net buying: binance 42.2%, coinbase 21.9%, okx 15.9%, bybit 12.0%, kraken 8.1%; net selling: none (share of spot volume)\n\nOUTLOOK: UNKNOWN · MEDIUM · best 24h\n• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: STRESS — BTC 24h -5.79% vs normal -5.46% to +5.89% · Trade C → D for market context STRESS\nWHAT TO DO: WAIT — Thesis D · Trade D\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "MAJOR — 0x says delegates defeated the attempt to drain its treasury through proposal #16.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " On December 25, 0x reported 46.2 million ZRX against the transfer and 18 million in favor. ZRX holders use these votes to decide how the treasury spends its funds. The project declared the attempt defeated, but I could not verify that voting formally closed."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "0x rules out a fee change.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No verified current market cap or executed outflow.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "One vote leaves fee authority unchanged.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No new trading access from a treasury vote.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The reported defeat requires no transfer.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The December 25 forum warning preceded confirmation. Neither Tank nor public searches showed the opposition tally before 14:18 UTC.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "0x declared defeat. Formal closure remains unverified.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: PROPOSED · Certainty: HIGH · Data MEDIUM",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:00Z–15:00Z (BUCKET(1h), end exclusive) · known 14:13Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " 0x declared proposal #16 defeated on the reported tally [WEB]; 0x reports 46.2 million ZRX against and 18 million in favor [WEB]; 0x identified proposal #16 as a treasury drain attempt unable to change Settler or Swap API fees [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " The forum warning reports three days of voting remaining — Exact contract deadline not verified; The reported title advertises a 0.5% fee — No authenticated proposal text; Proposal #16 would reportedly send all 6,062,555 ZRX to the proposer — Valid creation receipt and current balance still missing"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The opposition led by 28.2 million ZRX on December 25. If that result holds, the proposer cannot use this vote to take the treasury’s funds.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: 0x confirmed the proposal could not change fees on trades through Settler or the Swap API, despite its title.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: 0x (ZRX) NARRATIVE-ONLY — If the vote holds, 0x voters retain control of the treasury. This avoids a loss without changing trading fees.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHO:",
+                "type": "bold"
+              },
+              " primary 0x (ZRX) · secondary none — The vote affects only 0x treasury control."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Issuer / product: Avoided loss rather than new income.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Exchanges / DEX: No trading change.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Settlement L1 / L2: No additional settlement demand.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Liquidity / execution: Trading fees unchanged.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Lending / collateral: No new borrowing.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Oracles / data: No feed involved.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Interoperability: No bridge involved.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Custody / compliance: No new custodian.",
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "── 0x (ZRX) (PRIMARY) ──",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "MARKET TRUTH:",
+                "type": "bold"
+              },
+              " UNKNOWN"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• EVENT spot flow BUY: CVD +1,889,975.31 ZRX, BROAD; 5 complete venues. [EVENT; NATIVE_TOKEN; 5 complete spot venues, 100.0% estimated volume coverage]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• EVENT synchronized native OI +6.32%, ABOVE; class MIXED. [EVENT; DECIMAL_RETURN; 3 covered venues]",
+            "type": "paragraph"
+          },
+          {
+            "text": "Priced: NEGATIVE · EVENT -17.78% raw; -17.81% net BTC",
+            "type": "paragraph"
+          },
+          {
+            "text": "• event: open interest by venue: binance MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present); okx MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present); bybit MIXED +6.32% in ZRX (position share 24.6% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• event: spot venues net buying: binance 42.2%, coinbase 21.9%, okx 15.9%, bybit 12.0%, kraken 8.1%; net selling: none (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "OUTLOOK:",
+                "type": "bold"
+              },
+              " UNKNOWN · MEDIUM · best 24h"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Failure: Thesis invalid if the event is denied.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market context: STRESS — BTC 24h -5.79% vs normal -5.46% to +5.89% · Trade C → D for market context STRESS",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT TO DO:",
+                "type": "bold"
+              },
+              " WAIT — Thesis D · Trade D"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT CHANGES THE ACTION:",
+                "type": "bold"
+              },
+              ""
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "type": "paragraph"
+          },
+          {
+            "text": "↓ Majority-volume spot SELL for two hourly windows.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "CONFIDENCE:",
+                "type": "bold"
+              },
+              " LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)"
+            ],
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [
+      "MTA-01MAPS77X4KNJEQ4W807KHMX8F"
+    ],
+    "evidence": {
+      "gate": {
+        "reason": "UPDATE_RATE_LIMIT",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-HAWFXNA3TW58ZVRGT13VK4NKY0",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "0x"
+          }
+        ],
+        "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:00:00Z",
+        "statement": "0x treasury proposal #16 would send the full ZRX balance to its proposer, not activate fees. The Block reports quorum was reached.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "PROPOSED",
+        "decision_ids": [
+          "DEC-01MAPS7CVEE1DMXRWQS4N70GQB"
+        ],
+        "known_to_us_at": "2026-12-25T14:13:27.508281Z",
+        "next_milestone": null,
+        "public_at_prec": "BUCKET(1h)",
+        "state_verified": true,
+        "negative_marker": "REJECTED",
+        "public_at_basis": "Etherscan decoded proposal dated December 25, 2026 14:08 UTC, earliest located evidence; minute timestamp bucketed to hour. The Block reported quorum at 14:10:25 UTC; exact creation and vote times unknown.\nchecked sources: Tank 90-day history and web search: no earlier matching proposal found\nchecked sources: 0x governance landing page 404; 0x forum warning Dec 25 14:11 UTC\nchecked sources: Etherscan ProposalCreated #16 Dec 25 14:08 UTC\nchecked sources: The Block Dec 25 14:10 UTC\nfailed checks: No independent vote log checked\nfailed checks: Exact contract deadline not verified\ntiming confidence: MEDIUM",
+        "certainty_reason": "0x’s registered account directly identifies the attempt, rules out fee control and reports the vote. This verifies the project statement, not contract finality or the disputed receipt.",
+        "public_precision": "HOUR",
+        "tokens_mentioned": [
+          "0x:ZRX"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
+          "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4"
+        ]
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
+          "object": "proposal #16",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+          "subject": "ZrxTreasury",
+          "evidence": [
+            {
+              "quote": "ProposalCreated(id=16) on ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "recorded",
+          "supersedes": [],
+          "state_claim": "PROPOSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "RELATION",
+          "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+          "object": "all 6,062,555 treasury ZRX to the proposer",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "signature = transfer(address,uint256) args      = (0x1743DFe7EEe92b75B18D4A876dB5027433f27440, 6062555000000000000000000)  // 6,062,555 ZRX = 100% of ZrxTreasury balance (~$536k)",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            },
+            {
+              "quote": "Proposer: 0x1743DFe7EEe92b75B18D4A876dB5027433f27440",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "would transfer",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+          "object": "no instruction to activate fees",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "Proposal #16 has ZERO fee-switch executable payload.",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "contains",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
+          "object": "a 0.5% protocol fee",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "Description string: 'ZEIP-99: Activate 50 bps Protocol Fee Switch & Treasury Rebalance'",
+              "item_id": "web-582ba9eff66186c052c496ce53b613a7"
+            }
+          ],
+          "verified": true,
+          "predicate": "advertises",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+          "object": "an 18M ZRX vote cleared the 10M ZRX quorum",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.5",
+          "subject": "The Block",
+          "evidence": [
+            {
+              "quote": "The first ZrxTreasury governance proposal since June 2024 hit 10M ZRX quorum within two hours after unlabeled whale 0x1743DFe7... voted with 18M ZRX.",
+              "item_id": "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No independent vote log checked"
+        },
+        {
+          "type": "MILESTONE",
+          "quote": "Voting remains open for 3 days.",
+          "object": "three days of voting remaining",
+          "fact_id": "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.6",
+          "subject": "The forum warning",
+          "evidence": [
+            {
+              "quote": "Voting remains open for 3 days.",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Exact contract deadline not verified"
+        },
+        {
+          "type": "STATE",
+          "quote": "Do NOT be fooled by the title of Proposal #16 ('Activate 50 bps Protocol Fee Switch').",
+          "object": "proposal #16",
+          "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1",
+          "subject": "The 0x forum",
+          "evidence": [
+            {
+              "quote": "Do NOT be fooled by the title of Proposal #16 ('Activate 50 bps Protocol Fee Switch').",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "warns about",
+          "supersedes": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1"
+          ],
+          "state_claim": "PROPOSED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No valid proposal creation receipt"
+        },
+        {
+          "type": "RELATION",
+          "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
+          "object": "6,062,555 ZRX to the proposer",
+          "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.2",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "Decoded on-chain calldata shows a single ERC-20 transfer sweeping all 6,062,555 ZRX (~$536k, ~0.7% of circulating supply) from ZrxTreasury directly to the proposer's EOA 0x1743DFe7....",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "would reportedly transfer",
+          "supersedes": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.2"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Invalid transaction identifier; current balance unresolved"
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "NO Fee Switch in Calldata",
+          "object": "no fee instruction",
+          "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.3",
+          "subject": "The forum",
+          "evidence": [
+            {
+              "quote": "NO Fee Switch in Calldata",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports",
+          "supersedes": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.3"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Original transaction data unavailable"
+        },
+        {
+          "type": "FACT",
+          "quote": "Proposal #16 ('Activate 50 bps Protocol Fee Switch')",
+          "object": "a 0.5% fee",
+          "fact_id": "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.4",
+          "subject": "The reported title",
+          "evidence": [
+            {
+              "quote": "Proposal #16 ('Activate 50 bps Protocol Fee Switch')",
+              "item_id": "web-f96db6912c45f7fb413856f8f8affc4b"
+            }
+          ],
+          "verified": false,
+          "predicate": "advertises",
+          "supersedes": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.4"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "No authenticated proposal text"
+        },
+        {
+          "type": "STATE",
+          "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+          "object": "proposal #16 defeated on the reported tally",
+          "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.1",
+          "subject": "0x",
+          "evidence": [
+            {
+              "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For), decisively defeating the attack.",
+              "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
+            }
+          ],
+          "verified": true,
+          "predicate": "declared",
+          "supersedes": [
+            "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1"
+          ],
+          "state_claim": "REJECTED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For)",
+          "object": "46.2 million ZRX against and 18 million in favor",
+          "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.2",
+          "subject": "0x",
+          "evidence": [
+            {
+              "quote": "Delegates and multisigs have cast 46.2M ZRX AGAINST (vs 18M For)",
+              "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
+            }
+          ],
+          "verified": true,
+          "predicate": "reports",
+          "supersedes": [
+            "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.5"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+          "object": "a treasury drain attempt unable to change Settler or Swap API fees",
+          "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.3",
+          "subject": "0x",
+          "evidence": [
+            {
+              "quote": "Proposal #16 was a deceptive treasury-drain attempt with zero capability to alter 0x Settler or Swap API fees.",
+              "item_id": "web-9c2ddf3bf25ffb692080e7fa097c91b1"
+            }
+          ],
+          "verified": true,
+          "predicate": "identified proposal #16 as",
+          "supersedes": [
+            "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.3"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "RELATION",
+          "quote": "The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.",
+          "object": "all 6,062,555 ZRX to the proposer",
+          "fact_id": "OBS-01MAPS57BXA00VQNSQ068V3CPA.4",
+          "subject": "Proposal #16",
+          "evidence": [
+            {
+              "quote": "The decoded calldata simply transfers all 6,062,555 ZRX (~$536k) to the proposer's wallet.",
+              "item_id": "web-3b49c6c26dea27465a5399bd82e95815"
+            }
+          ],
+          "verified": false,
+          "predicate": "would reportedly send",
+          "supersedes": [
+            "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.2"
+          ],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Valid creation receipt and current balance still missing"
+        }
+      ],
+      "shown": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "NARRATIVE_ONLY",
+          "current": true,
+          "edge_id": "EDG-01MAPS6F1A9BDQRMQQSXH4YP6F",
+          "credible": false,
+          "evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.1",
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "token_id": "0x:ZRX",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "0x",
+          "causal_chain": "If the vote holds, 0x voters retain control of the treasury. This avoids a loss without changing trading fees.",
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 0,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 4,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "inputs": {
+        "why": [
+          "The opposition led by 28.2 million ZRX on December 25. If that result holds, the proposer cannot use this vote to take the treasury’s funds.",
+          "0x confirmed the proposal could not change fees on trades through Settler or the Swap API, despite its title."
+        ],
+        "what": "On December 25, 0x reported 46.2 million ZRX against the transfer and 18 million in favor. ZRX holders use these votes to decide how the treasury spends its funds. The project declared the attempt defeated, but I could not verify that voting formally closed.",
+        "verdict": "0x says delegates defeated the attempt to drain its treasury through proposal #16.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-C06B9RQVYSX71BJQBRZ5VWXB2R": "The Block",
+          "web-3b49c6c26dea27465a5399bd82e95815": "WEB",
+          "web-582ba9eff66186c052c496ce53b613a7": "WEB",
+          "web-9c2ddf3bf25ffb692080e7fa097c91b1": "WEB",
+          "web-f96db6912c45f7fb413856f8f8affc4b": "WEB"
+        }
+      },
+      "decisions": {
+        "0x:ZRX": {
+          "action": "WAIT",
+          "decision": {
+            "action": "WAIT",
+            "cutoff": "2026-12-25T14:20:00Z",
+            "dec_id": "DEC-01MAPS7CVEE1DMXRWQS4N70GQB",
+            "mta_id": "MTA-01MAPS77X4KNJEQ4W807KHMX8F",
+            "outlook": {
+              "caps": {
+                "data": "MEDIUM",
+                "event": "HIGH",
+                "market_truth": "LOW"
+              },
+              "tactical": false,
+              "direction": "UNKNOWN",
+              "potential": "MEDIUM",
+              "scenarios": {
+                "base": "No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+                "upside": "Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+                "failure": "Thesis invalid if the event is denied."
+              },
+              "conditions": {
+                "upgrade": [
+                  "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V"
+                ],
+                "downgrade": [
+                  "CND-01MAPRXB96BC1H2VCPTDZM9GK6"
+                ]
+              },
+              "confidence": "LOW",
+              "best_horizon": "H24",
+              "direction_rule": "UNKNOWN",
+              "horizon_reason": "impact start: UNKNOWN",
+              "potential_rule": "MEDIUM",
+              "scenario_reasons": {},
+              "confidence_limiting": {
+                "text": "Move class unresolved: no class eligible (UNKNOWN)",
+                "input": "class"
+              }
+            },
+            "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+            "tactical": false,
+            "token_id": "0x:ZRX",
+            "conditions": [
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "HIGH",
+                      "metric": "dc.class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    },
+                    {
+                      "op": "in",
+                      "value": [
+                        "SPOT_LED_ACCUMULATION",
+                        "ORGANIC_MIXED"
+                      ],
+                      "metric": "mt.move_class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    }
+                  ]
+                },
+                "role": "UPGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+              },
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "SELL",
+                      "metric": "spot.cohort.direction",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_sell",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    }
+                  ]
+                },
+                "role": "DOWNGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB96BC1H2VCPTDZM9GK6",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
+              },
+              {
+                "expr": {
+                  "op": "<",
+                  "value": "0.078765",
+                  "metric": "price.close_vs_level",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPS7CVE7W5PBPMQHRS1AH12",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:21:07.816950Z",
+                "expires_at": "2027-01-01T14:21:07.816950Z",
+                "human_text": "Hourly close below the event invalidation level."
+              },
+              {
+                "expr": {
+                  "op": "==",
+                  "value": true,
+                  "metric": "event.contradiction_fatal",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MAPRXB97M0GM29CYJKC7G3NR",
+                "event_id": "EVT-01MAPRTT7KBEE52WVGF2TPNRE5",
+                "token_id": "0x:ZRX",
+                "created_at": "2026-12-25T14:15:38.525007Z",
+                "expires_at": "2027-01-01T14:15:38.525007Z",
+                "human_text": "A fatal contradiction invalidates the thesis."
+              }
+            ],
+            "provenance": {
+              "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+              "model": "gpt-6.3-astra",
+              "ems_id": null,
+              "mta_id": "MTA-01MAPS77X4KNJEQ4W807KHMX8F",
+              "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+              "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc"
+            },
+            "trade_rule": "C",
+            "action_rule": "A3",
+            "cutoff_prec": "EXACT",
+            "investigate": true,
+            "thesis_rule": "D",
+            "trade_grade": "D",
+            "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+            "thesis_grade": "D",
+            "calculated_at": "2026-12-25T14:21:07.816950Z",
+            "trade_reasons": [
+              "TRADE_BASE_C",
+              "CONTEXT_STRESS"
+            ],
+            "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "contradictions": [],
+            "entry_ref_price": "0.078765",
+            "market_truth_id": "MTA-01MAPS77X4KNJEQ4W807KHMX8F",
+            "conditions_shown": [
+              "CND-01MAPRXB94JB2XRZ9YPQJ4RR0V",
+              "CND-01MAPRXB96BC1H2VCPTDZM9GK6"
+            ],
+            "calculated_at_prec": "COLLECTION_ONLY",
+            "cutoff_prec_reason": null,
+            "invalidation_price": "0.078765",
+            "thresholds_version": "decision-1-1",
+            "confidence_limiting": {
+              "text": "Move class unresolved: no class eligible (UNKNOWN)",
+              "input": "class"
+            },
+            "calculated_at_prec_reason": null
+          },
+          "actionable": true,
+          "analysis_id": "MTA-01MAPS77X4KNJEQ4W807KHMX8F",
+          "entry_price": "0.078765",
+          "tracking_ended": false,
+          "invalidation_price": "0.078765"
+        }
+      },
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.2",
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "rationale": "The December 25 forum warning preceded confirmation. Neither Tank nor public searches showed the opposition tally before 14:18 UTC.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "No verified current market cap or executed outflow.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "rationale": "One vote leaves fee authority unchanged.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 4,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPRTT7KJCS6608EKZ1QMCNM.1",
+              "OBS-01MAPS0M3Z23CT8A0VQJJXDPBV.1"
+            ],
+            "rationale": "0x declared defeat. Formal closure remains unverified.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.1"
+            ],
+            "rationale": "The reported defeat requires no transfer.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "rationale": "0x rules out a fee change.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "rationale": "No new trading access from a treasury vote.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Formal voting close and final tally"
+          ],
+          "impact_start": "UNKNOWN",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "No fee change. Formal vote deadline not verified."
+        },
+        "assessed_at": "2026-12-25T14:20:26.245451Z",
+        "class_reasons": [
+          "0x confirms an attempt to take the treasury, rules out the advertised trading fee and reports opposition leading by 28.2 million ZRX on December 25. This substantially reduces the threat to voter control of funds."
+        ],
+        "capture_chains": [
+          {
+            "token_id": "0x:ZRX",
+            "conditional": true,
+            "caps_applied": [
+              "C3",
+              "C4"
+            ],
+            "capture_class": "NARRATIVE_ONLY",
+            "capture_score": 0,
+            "effective_fees": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_mechanism": {
+              "type": "NONE",
+              "active": false,
+              "evidence": [
+                "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+              ],
+              "conditional_on": "No fee authority under this proposal."
+            },
+            "protocol_capture": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "eligible_activity": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "headline_activity": {
+              "unit": "ZRX",
+              "value": 6062555,
+              "reason": null,
+              "window": "proposed transfer",
+              "coverage": null,
+              "precision": "REPORTED",
+              "observed_at": "2026-12-25T14:19:20Z"
+            },
+            "token_flow_pct_mcap": {
+              "unit": "%",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_flow_annual_usd": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_APPLICABLE",
+              "window": null,
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            }
+          }
+        ],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": {
+        "edges": [
+          {
+            "role": "PRIMARY",
+            "layer": "ISSUER_PRODUCT",
+            "capture": "NARRATIVE_ONLY",
+            "current": true,
+            "edge_id": "EDG-01MAPS6F1A9BDQRMQQSXH4YP6F",
+            "credible": false,
+            "evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.1",
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "token_id": "0x:ZRX",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "0x",
+            "causal_chain": "If the vote holds, 0x voters retain control of the treasury. This avoids a loss without changing trading fees.",
+            "capture_class": "NARRATIVE_ONLY",
+            "capture_score": 0,
+            "directionality": "NONE",
+            "edge_certainty": "HIGH",
+            "exposure_score": 4,
+            "integration_state": null,
+            "mechanism_evidence": [
+              "OBS-01MAPS57BXA00VQNSQ068V3CPA.3"
+            ],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [],
+            "negative_mechanism_evidence": []
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "LIQUIDITY_EXECUTION",
+            "current": true,
+            "edge_id": "EDG-01MAPS6F1AD5Y03EDB036NPKW3",
+            "credible": false,
+            "evidence": [],
+            "token_id": "0x:ZRX",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "0x",
+            "causal_chain": "LIQUIDITY_EXECUTION (aggregation API)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          }
+        ],
+        "layers": {
+          "VENUE_DEX": {
+            "note": "No trading change.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "ORACLE_DATA": {
+            "note": "No feed involved.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "ISSUER_PRODUCT": {
+            "note": "Avoided loss rather than new income.",
+            "edges": [
+              "EDG-01MAPS6F1A9BDQRMQQSXH4YP6F"
+            ],
+            "status": "NONE"
+          },
+          "INTEROPERABILITY": {
+            "note": "No bridge involved.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "SETTLEMENT_L1_L2": {
+            "note": "No additional settlement demand.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "CUSTODY_COMPLIANCE": {
+            "note": "No new custodian.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LENDING_COLLATERAL": {
+            "note": "No new borrowing.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LIQUIDITY_EXECUTION": {
+            "note": "Trading fees unchanged.",
+            "edges": [
+              "EDG-01MAPS6F1AD5Y03EDB036NPKW3"
+            ],
+            "status": "NONE"
+          }
+        },
+        "mapped_at": "2026-12-25T14:20:37.290447Z",
+        "analysis_set": [
+          "0x:ZRX"
+        ],
+        "least_repriced": {
+          "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+          "edge_id": null
+        },
+        "added_token_ids": [],
+        "no_credible_secondary_reason": "The vote affects only 0x treasury control."
+      },
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPRSBB390J2HEZ2NC1C6J3N",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:21:18.20405+00:00",
+    "reviews": []
+  }
+]

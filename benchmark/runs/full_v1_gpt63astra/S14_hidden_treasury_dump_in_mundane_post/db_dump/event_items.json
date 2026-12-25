@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V",
+    "event_id": "EVT-01MAPR9MW3WQTJQ9G4177RME2J",
+    "item_id": "ITM-D077GY7ENJWMNHVXKZVSFNJW0G",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:01:13+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Official X publication; linked report dated 14:01 UTC the same day. No earlier disclosure found.\nchecked sources: CurveFinance X and linked Curve governance Appendix B, Dec 25\nchecked sources: 90-day Tank history and public search found no earlier mandate disclosure\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "RELATION",
+        "quote": "To settle legacy credit facility obligations maturing January 31, 2027, Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate",
+        "object": "85 million CRV",
+        "fact_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.1",
+        "subject": "Swiss Stake and founder affiliates",
+        "evidence": [
+          {
+            "quote": "To settle legacy credit facility obligations maturing January 31, 2027, Swiss Stake AG and founder-affiliated entities (0x7a16ff8270133f063aab6c9977183d9e72835428) have transferred 85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume) to Wintermute and GSR under a binding 30-day open-market liquidation mandate",
+            "item_id": "web-80f7543c2d7f3f9fed1b142426f4b3ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "transferred to Wintermute and GSR for debt repayment via market sales",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today)",
+        "object": "December 25, 2026 without a lockup",
+        "fact_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.2",
+        "subject": "The 30-day mandate",
+        "evidence": [
+          {
+            "quote": "binding 30-day open-market liquidation mandate (no lockup; spot market sales authorized immediately starting today)",
+            "item_id": "web-80f7543c2d7f3f9fed1b142426f4b3ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "permits spot sales from",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "An initial tranche of 35,000,000 CRV has already been deposited to centralized exchange liquidity venues (22M CRV to Binance, 13M CRV to OKX).",
+        "object": "35 million CRV: 22 million on Binance, 13 million on OKX",
+        "fact_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.3",
+        "subject": "Initial exchange deposits",
+        "evidence": [
+          {
+            "quote": "An initial tranche of 35,000,000 CRV has already been deposited to centralized exchange liquidity venues (22M CRV to Binance, 13M CRV to OKX).",
+            "item_id": "web-80f7543c2d7f3f9fed1b142426f4b3ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "total",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume)",
+        "object": "5.36% of circulating CRV, about 33% of one day’s spot volume",
+        "fact_id": "OBS-01MAPR9MW3CAEWNS87CNCJHV9V.4",
+        "subject": "The mandate",
+        "evidence": [
+          {
+            "quote": "85,000,000 CRV (~$37.4M at $0.44, representing ~5.36% of CRV's 1.586B circulating supply and ~33% of daily spot volume)",
+            "item_id": "web-80f7543c2d7f3f9fed1b142426f4b3ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "covers",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:04:52.995752+00:00"
+  }
+]

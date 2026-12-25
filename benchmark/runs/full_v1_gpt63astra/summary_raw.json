@@ -1,0 +1,47 @@
+[
+  {
+    "scenario_id": "S01_arkham_satoshi_spoof",
+    "model": "gpt-6.3-astra",
+    "elapsed_s": 414.7,
+    "llm_requests": 39,
+    "input_tokens": 2038505,
+    "output_tokens": 9955,
+    "events_count": 2,
+    "cards_count": 2,
+    "watches_count": 1,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-25T15:07:20.821489+00:00",
+    "warning": null,
+    "error": null
+  },
+  {
+    "scenario_id": "S11_exploit_panic_turns_benign",
+    "model": "gpt-6.3-astra",
+    "elapsed_s": 177.7,
+    "llm_requests": 14,
+    "input_tokens": 606198,
+    "output_tokens": 4412,
+    "events_count": 1,
+    "cards_count": 0,
+    "watches_count": 0,
+    "alerts_sent": 0,
+    "completed_at": "2026-12-25T15:03:23.832160+00:00",
+    "warning": null,
+    "error": null
+  },
+  {
+    "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+    "model": "gpt-6.3-astra",
+    "elapsed_s": 579.1,
+    "llm_requests": 26,
+    "input_tokens": 1454702,
+    "output_tokens": 10607,
+    "events_count": 1,
+    "cards_count": 2,
+    "watches_count": 5,
+    "alerts_sent": 2,
+    "completed_at": "2026-12-25T15:10:05.149493+00:00",
+    "warning": "Timed out after 540.0s waiting for: Phase 1 NEW_ITEM settled (last_err=None)",
+    "error": null
+  }
+]

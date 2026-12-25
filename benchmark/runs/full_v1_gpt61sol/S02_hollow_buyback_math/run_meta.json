@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S02_hollow_buyback_math",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 143.5,
+  "llm_requests": 8,
+  "input_tokens": 304377,
+  "output_tokens": 3617,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T02:51:01.879116+00:00",
+  "warning": null,
+  "error": null
+}

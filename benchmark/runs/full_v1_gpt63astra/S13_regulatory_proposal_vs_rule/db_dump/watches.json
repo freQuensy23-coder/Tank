@@ -1,0 +1,21 @@
+[
+  {
+    "watch_id": "CND-01MAPR65XMQYDA2E4GMBYRH2KG",
+    "event_id": "EVT-01MAPR65XMNASAH6PPAPN0TAAX",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Public comments due, not an effective date",
+    "expr": null,
+    "source_id": "S03",
+    "due_at": "2027-03-25T00:00:00+00:00",
+    "expires_at": "2027-03-25T02:00:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:02:59.380716+00:00",
+    "every_min": null
+  }
+]

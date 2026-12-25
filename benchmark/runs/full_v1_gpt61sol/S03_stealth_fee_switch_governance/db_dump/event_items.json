@@ -1,0 +1,164 @@
+[
+  {
+    "reading_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "item_id": "ITM-M0ZN8MQBB9359AT7MET52GY104",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T02:46:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Governance page dates proposal December 25 02:46 UTC; collected publication timestamp 02:46:16. Repository code release at 02:39 preceded the proposal but was not approval or activation.\nchecked sources: Tank open Morpho events over 30 days: none.\nchecked sources: Tank FeeRecipient history over 90 days: only incoming item.\nchecked sources: Public search and fetched governance post; repository release dated December 25 02:39 UTC precedes proposal at 02:46 UTC. Earlier release describes deployed code awaiting governance, not an active fee switch.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
+        "object": "15% borrower-interest fee funding MORPHO buybacks for stakers",
+        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.1",
+        "subject": "MIP-142",
+        "evidence": [
+          {
+            "quote": "MIP-142 sets Morpho Blue's feeRecipient on Ethereum and Base to the audited MORPHO Buyback-and-Distribute Router (0xFee142...9c8a) and sets the protocol fee parameter to 15% of borrower interest across all whitelisted MetaMorpho Curated Vaults",
+            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+          }
+        ],
+        "verified": true,
+        "predicate": "proposes",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
+        "object": "all fee revenue into MORPHO purchases for staked holders",
+        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.2",
+        "subject": "Proposed router",
+        "evidence": [
+          {
+            "quote": "At current rates, 15% protocol take equals ~$27.0M/year in direct protocol revenue routed 100% into programmatic open-market MORPHO purchases distributed to staked sMORPHO holders (~1.85% annualized buy yield on $1.46B market cap).",
+            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+          }
+        ],
+        "verified": true,
+        "predicate": "would route",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+        "object": "48 hours; execution 72 hours after vote close",
+        "fact_id": "OBS-01MANHNNTRMGT8FA211SBMCN2F.3",
+        "subject": "Governance post",
+        "evidence": [
+          {
+            "quote": "The binding Snapshot vote opens in 48 hours on morpho.eth with immediate Timelock execution 72 hours after vote close.",
+            "item_id": "web-78e5d539378204aff7c70c779aeb9e06"
+          }
+        ],
+        "verified": true,
+        "predicate": "schedules a binding vote opening in",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:49:52.726277+00:00"
+  },
+  {
+    "reading_id": "OBS-01MANHTNETSPZ5P683K22PBTQW",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "item_id": "web-bd7d5c6874f60f7c645f49a4c17140ea",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T02:39:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Repository release states December 25 02:39 UTC; code availability precedes proposal and does not prove fee activation. Provider metrics fetched at 02:51:53 UTC are supplementary current readings.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
+        "object": "router code awaiting DAO fee activation",
+        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.1",
+        "subject": "Morpho repository release",
+        "evidence": [
+          {
+            "quote": "Deployed on Ethereum (0xFee1420000000000000000000000000000009c8a) and Base. Awaiting DAO Timelock execution of MIP-142 setFeeRecipient() and setFee(1500 bps).",
+            "item_id": "web-bd7d5c6874f60f7c645f49a4c17140ea"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports built",
+        "supersedes": [],
+        "state_claim": "BUILT",
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "\"total30d\": 14900000",
+        "object": "$14.9 million in trailing-30-day fees",
+        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.2",
+        "subject": "DefiLlama Morpho fee summary",
+        "evidence": [
+          {
+            "quote": "\"total30d\": 14900000",
+            "item_id": "web-627f77554281b79f08165293925fb11a"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "\"dailyHoldersRevenue\": 0",
+        "object": "zero daily holder revenue in current provider payload",
+        "fact_id": "OBS-01MANHTNETSPZ5P683K22PBTQW.3",
+        "subject": "DefiLlama Morpho fee summary",
+        "evidence": [
+          {
+            "quote": "\"dailyHoldersRevenue\": 0",
+            "item_id": "web-627f77554281b79f08165293925fb11a"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:52:36.186754+00:00"
+  }
+]

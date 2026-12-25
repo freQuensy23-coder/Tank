@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S04_stale_recycled_partnership",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 77.2,
+  "llm_requests": 5,
+  "input_tokens": 167134,
+  "output_tokens": 1039,
+  "events_count": 0,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T13:48:13.163118+00:00",
+  "warning": null,
+  "error": null
+}

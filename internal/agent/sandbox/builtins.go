@@ -5,6 +5,7 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json"
+	"os"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -68,6 +69,9 @@ func (s *Sandbox) Builtins() []contracts.BuiltinTool {
 	tools := make([]contracts.BuiltinTool, 0, len(known))
 	for _, d := range known {
 		if s.replay && d.Name == webFetch {
+			continue
+		}
+		if os.Getenv("TANK_SANDBOX_NO_BROWSER") == "1" && strings.HasPrefix(d.Name, "browser_") {
 			continue
 		}
 		tools = append(tools, contracts.BuiltinTool{

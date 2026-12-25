@@ -1,0 +1,193 @@
+[
+  {
+    "reading_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W",
+    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T02:30:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Public chain execution per Dec 25 report, earlier than explorer page at 14:56 and forum at 14:57 UTC. Earlier governance approval did not establish execution.\nchecked sources: Tank 90-day EIP-74 and Euler events: no earlier match\nchecked sources: https://forum.euler.finance/t/proposal-reduce-euler-protocol-fees-to-zero/1835 May 19 2026: pause\nchecked sources: https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948 Dec 25 execution\nchecked sources: https://euler.finance/blog/eip-74-fee-flow-reactivated Dec 25 confirmation\nchecked sources: https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074 Dec 25\nfailed checks: Missing vault fee rates and settled auction proceeds\ntiming confidence: MEDIUM",
+    "freshness": "POOR",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Fee Flow EUL Buybacks Live on Ethereum and Monad",
+        "object": "EUL buybacks on Ethereum and Monad",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "Fee Flow EUL Buybacks Live on Ethereum and Monad",
+            "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44"
+          }
+        ],
+        "verified": true,
+        "predicate": "reactivated",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+        "object": "from 0% to 20%",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.2",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.",
+            "item_id": "web-e484adc697c9831e35b976b0dce5cf08"
+          }
+        ],
+        "verified": true,
+        "predicate": "raised its default share of vault interest fees",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury",
+        "object": "EUL for the DAO treasury",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3",
+        "subject": "Weekly auctions",
+        "evidence": [
+          {
+            "quote": "unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury",
+            "item_id": "web-e484adc697c9831e35b976b0dce5cf08"
+          }
+        ],
+        "verified": true,
+        "predicate": "convert accrued protocol fees into",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
+        "object": "the inflation mint role",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.4",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled.",
+            "item_id": "web-70da05749c18ed7e3691235e953d189e"
+          }
+        ],
+        "verified": true,
+        "predicate": "permanently disabled",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "renouncing the 2.718%/yr mint option permanently",
+        "object": "the option to mint 2.718% annually",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.5",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "renouncing the 2.718%/yr mint option permanently",
+            "item_id": "web-e484adc697c9831e35b976b0dce5cf08"
+          }
+        ],
+        "verified": true,
+        "predicate": "relinquished",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026)",
+        "object": "$5.6 million in yearly EUL buybacks",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.6",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026)",
+            "item_id": "web-e484adc697c9831e35b976b0dce5cf08"
+          }
+        ],
+        "verified": false,
+        "predicate": "estimates",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": "Missing vault fee rates and settled auction proceeds"
+      },
+      {
+        "type": "TIMESTAMP",
+        "quote": "At 02:30 UTC today, the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet",
+        "object": "02:30 UTC on December 25",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.7",
+        "subject": "Euler",
+        "evidence": [
+          {
+            "quote": "At 02:30 UTC today, the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet",
+            "item_id": "web-e484adc697c9831e35b976b0dce5cf08"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports execution at",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain",
+        "object": "EIP-74 unanimously",
+        "fact_id": "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.8",
+        "subject": "Euler governance",
+        "evidence": [
+          {
+            "quote": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain",
+            "item_id": "ITM-XYTDYK2PXY7SYW0KB3WQ7NGW44"
+          }
+        ],
+        "verified": true,
+        "predicate": "had already approved",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T15:04:16.575975+00:00"
+  }
+]

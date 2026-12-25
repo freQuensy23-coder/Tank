@@ -1,0 +1,724 @@
+#!/usr/bin/env python3
+"""
+End-to-end Benchmark Runner for Tank V0 (feat/deep-research-after-card).
+
+Runs the real Go `tank serve` monolith against:
+  - Isolated PostgreSQL 16 (real migrations, real 22-token sheets, supply_obs)
+  - Isolated ClickHouse 25.8 (9-day multi-venue market data + live ticker)
+  - Isolated `--internal` Docker network (ZERO outbound internet possible!)
+  - Real `tank-bench-sandbox:latest` container (bash, read/write/edit/grep/web_fetch)
+  - Hermetic `synth-net` HTTP/HTTPS MITM proxy + BM25 search + feeds + APIs
+  - Real LLM via local Codex Responses gateway (default: gpt-6.1-sol)
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import concurrent.futures
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import httpx
+import psycopg
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+TANK_DIR = ROOT / "tank"
+BIN_CHILD = ROOT / "bin" / "tank-bench-child"
+CA_DIR = ROOT / "harness" / "ca"
+SCENARIOS_DIR = ROOT / "scenarios"
+BG_CORPUS = SCENARIOS_DIR / "background_corpus.json"
+TOKEN_RESEARCH_DIR = Path("/home/private/tank-token-research")
+
+sys.path.insert(0, str(ROOT / "harness"))
+from market_seeder import MarketWorld  # noqa: E402
+
+ALERTS_CHAT = -1002384910112
+OPS_CHAT = -1002384910113
+ADMIN_PW = "tk_admin_9f3a7c2e1b"
+TANK_PW = "tk_svc_4d8e2a6f9c"
+AGENT_PW = "tk_ro_7b1c5e9a3d"
+REPLAY_PW = "tk_rpl_2e6a8c4f1b"
+OMA_PW = "tk_oma_5c9d1e3a7f"
+
+
+def run_cmd(cmd: list[str], check: bool = True, input_bytes: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
+    res = subprocess.run(cmd, input=input_bytes, capture_output=True)
+    if check and res.returncode != 0:
+        raise RuntimeError(f"Command failed ({res.returncode}): {' '.join(cmd)}\nSTDOUT: {res.stdout.decode(errors='replace')}\nSTDERR: {res.stderr.decode(errors='replace')}")
+    return res
+
+
+def docker_published_port(container: str, port_spec: str) -> str:
+    out = run_cmd(["docker", "port", container, port_spec]).stdout.decode().strip().splitlines()[0]
+    return out.strip()
+
+
+def wait_until(desc: str, fn, timeout_s: float = 120.0, poll_s: float = 0.5) -> Any:
+    deadline = time.monotonic() + timeout_s
+    last_err = None
+    while time.monotonic() < deadline:
+        try:
+            val = fn()
+            if val:
+                return val
+        except Exception as e:
+            last_err = e
+        time.sleep(poll_s)
+    raise TimeoutError(f"Timed out after {timeout_s}s waiting for: {desc} (last_err={last_err})")
+
+
+def build_sources_yaml(scenario: dict[str, Any], orig_sources_path: Path) -> str:
+    """Build a realistic sources.yaml containing only the sources active in this scenario (fast 2s polling)."""
+    with open(orig_sources_path, "r", encoding="utf-8") as f:
+        full = yaml.safe_load(f)
+
+    needed_ids: set[str] = set()
+    for fi in scenario.get("feeds", []):
+        needed_ids.add(fi["source_id"])
+    if scenario.get("x_posts"):
+        needed_ids.add("S29")
+    if not needed_ids:
+        needed_ids.add("S33")
+
+    selected = []
+    for src in full["sources"]:
+        if src["source_id"] in needed_ids:
+            s_copy = json.loads(json.dumps(src))
+            s_copy["interval_s"] = 2
+            for feed in s_copy.get("feeds", []):
+                feed["interval_s"] = 2
+            # For multi-feed sources like S03 (Federal Register) or S09 (Binance) or S23 (Gov forums),
+            # narrow to the matching feed URLs if specified in scenario feeds so polling is fast and clean.
+            scen_hosts = {fi["feed_host"].lower().removeprefix("www.") for fi in scenario.get("feeds", []) if fi["source_id"] == src["source_id"]}
+            if scen_hosts and len(s_copy.get("feeds", [])) > 1:
+                matching_feeds = [
+                    fd for fd in s_copy["feeds"]
+                    if any(h in fd["url"].lower() for h in scen_hosts)
+                ]
+                if matching_feeds:
+                    s_copy["feeds"] = matching_feeds[:1]
+            selected.append(s_copy)
+
+    out_doc = {
+        "version": full.get("version", "baseline-2.3"),
+        "contact_email": full.get("contact_email", "inbox@ai.com"),
+        "evidence_user_agent": full.get("evidence_user_agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"),
+        "sources": selected,
+    }
+    return yaml.safe_dump(out_doc, sort_keys=False)
+
+
+def render_telegram_feed(sent_msgs: list[dict[str, Any]], db_telegram: list[dict[str, Any]]) -> str:
+    lines = ["# Telegram Output Transcript\n"]
+    alerts = [m for m in sent_msgs if m.get("chat_id") == ALERTS_CHAT]
+    ops = [m for m in sent_msgs if m.get("chat_id") == OPS_CHAT]
+
+    lines.append(f"## Tank Alerts ({len(alerts)} messages)\n")
+    for m in alerts:
+        lines.append(f"### [{m['seq']}] {m['method']} (msg_id={m['message_id']}, reply_to={m.get('reply_to', 0)}) @ {m['ts']}")
+        body = {}
+        try:
+            body = json.loads(m.get("raw_body", "{}"))
+        except Exception:
+            pass
+        text = body.get("text") or m.get("text") or ""
+        if not text and "message" in body:
+            # Rich message payload
+            text = json.dumps(body["message"], indent=2, ensure_ascii=False)
+        lines.append("```")
+        lines.append(text)
+        lines.append("```\n")
+
+    lines.append(f"\n## Tank Ops ({len(ops)} messages)\n")
+    for m in ops[-10:]:
+        lines.append(f"- [{m['seq']}] {m['method']} msg_id={m['message_id']} @ {m['ts']}: `{(m.get('text') or '')[:220]}`")
+    return "\n".join(lines)
+
+
+def build_timeline(out_dir: Path, db_dumps: dict[str, Any]) -> list[dict[str, Any]]:
+    """Build a unified chronological timeline across LLM calls, tool calls, synth-net, and Telegram."""
+    events: list[dict[str, Any]] = []
+
+    # 1. Agent messages (inputs, assistant tool calls, tool results)
+    for m in db_dumps.get("agent_messages") or []:
+        kind = m.get("kind")
+        ts = m.get("created_at") or ""
+        content = m.get("content") or {}
+        if kind == "INPUT":
+            payload = content.get("payload") or {}
+            events.append({
+                "ts": ts,
+                "category": "INPUT",
+                "detail": f"{payload.get('kind', 'INPUT')} (session={m.get('session_id')})",
+                "summary": json.dumps(payload, ensure_ascii=False)[:400],
+            })
+        elif kind == "ASSISTANT":
+            blocks = content.get("content_blocks") or []
+            tool_names = []
+            text_parts = []
+            for b in blocks:
+                if b.get("type") == "function_tool_call":
+                    fc = b.get("function_tool_call") or {}
+                    tool_names.append(f"{fc.get('name')}({str(fc.get('arguments', ''))[:160]})")
+                elif b.get("type") == "text":
+                    text_parts.append(str(b.get("text", ""))[:240])
+            events.append({
+                "ts": ts,
+                "category": "ASSISTANT",
+                "detail": ", ".join(tool_names) if tool_names else "final_text",
+                "summary": " | ".join(text_parts)[:400] if text_parts else "; ".join(tool_names)[:400],
+            })
+        elif kind == "TOOL_RESULT":
+            events.append({
+                "ts": ts,
+                "category": "TOOL_RESULT",
+                "detail": f"{m.get('tool')} -> {m.get('tool_status')}",
+                "summary": str(content.get("text", ""))[:350],
+            })
+
+    # 2. Synth-net audit entries (excluding noisy empty feed polls)
+    audit_path = out_dir / "synth_net_log.jsonl"
+    if audit_path.exists():
+        for line in audit_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                a = json.loads(line)
+            except Exception:
+                continue
+            if a.get("handler") in ("telegram", "capture_streams") and a.get("path", "").endswith("getUpdates"):
+                continue
+            if a.get("handler") in ("feed", "apify_x", "capture_streams"):
+                continue
+            events.append({
+                "ts": a.get("ts", ""),
+                "category": f"NET:{a.get('caller','?')}:{a.get('handler','?')}",
+                "detail": f"{a.get('method')} {a.get('host')}{a.get('path')} -> {a.get('status')} (phase={a.get('phase')})",
+                "summary": f"q={a.get('search_query')} hits={a.get('search_hits')} matched={a.get('matched_id')}" if a.get("search_query") else f"matched={a.get('matched_id')} query={a.get('query','')[:140]}",
+            })
+
+    # 3. Telegram cards & answers
+    for tm in db_dumps.get("telegram_messages") or []:
+        if tm.get("chat_id") == ALERTS_CHAT:
+            events.append({
+                "ts": tm.get("sent_at") or tm.get("created_at") or "",
+                "category": f"TELEGRAM:{tm.get('kind')}",
+                "detail": f"status={tm.get('status')} dedup={tm.get('dedup_key')}",
+                "summary": str(tm.get("content", ""))[:400],
+            })
+
+    events.sort(key=lambda x: x.get("ts", ""))
+    with open(out_dir / "timeline.jsonl", "w", encoding="utf-8") as f:
+        for e in events:
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    return events
+
+
+def run_scenario(
+    scenario_path: Path,
+    out_dir: Path,
+    model: str = "gpt-6.1-sol",
+    enable_browser: bool = False,
+    phase1_timeout_s: float = 540.0,
+    research_timeout_s: float = 540.0,
+    phase2_timeout_s: float = 420.0,
+) -> dict[str, Any]:
+    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+    sid = scenario["scenario_id"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    llm_log_dir = out_dir / "llm_logs"
+    llm_log_dir.mkdir(parents=True, exist_ok=True)
+
+    uid = uuid.uuid4().hex[:8]
+    net_name = f"tank-bnet-{uid}"
+    pg_name = f"tank-bpg-{uid}"
+    ch_name = f"tank-bch-{uid}"
+    gw_name = f"tank-bgw-{uid}"
+    sandbox_prefix = f"tank-sbx-{uid}"
+
+    tmp_dir = Path(tempfile.mkdtemp(prefix=f"tank-bench-{sid}-"))
+    proc: subprocess.Popen | None = None
+    market_world: MarketWorld | None = None
+    started_at = time.time()
+
+    print(f"\n[{sid}] Starting isolated benchmark environment (uid={uid}, model={model})...", flush=True)
+
+    try:
+        # 1. Create STRICT --internal Docker network (ZERO outbound internet!)
+        run_cmd(["docker", "network", "create", "--internal", net_name])
+        subnet = run_cmd(["docker", "network", "inspect", "-f", "{{(index .IPAM.Config 0).Subnet}}", net_name]).stdout.decode().strip()
+
+        # 2. Start PostgreSQL 16 (on default bridge for host access + connected to --internal net as `postgres`)
+        run_cmd([
+            "docker", "run", "-d", "--name", pg_name,
+            "-p", "127.0.0.1::5432",
+            "-e", f"POSTGRES_PASSWORD={ADMIN_PW}",
+            "-e", "POSTGRES_DB=postgres",
+            "postgres:16-bookworm",
+        ])
+        run_cmd(["docker", "network", "connect", "--alias", "postgres", net_name, pg_name])
+        pg_host_addr = docker_published_port(pg_name, "5432/tcp")
+
+        # 3. Start ClickHouse 25.8 (on default bridge for host access + connected to --internal net as `clickhouse`)
+        run_cmd([
+            "docker", "run", "-d", "--name", ch_name,
+            "-p", "127.0.0.1::8123",
+            "-e", "CLICKHOUSE_USER=tank",
+            "-e", f"CLICKHOUSE_PASSWORD={ADMIN_PW}",
+            "-e", "CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1",
+            "-e", f"TANK_DB_PASSWORD={ADMIN_PW}",
+            "-e", f"TANK_AGENT_DB_PASSWORD={AGENT_PW}",
+            "-v", f"{TANK_DIR}/deploy/clickhouse/initdb/10-tank-agent.sh:/tank-agent.sh:ro",
+            "-v", f"{TANK_DIR}/internal/marketdb/clickhouse.sql:/clickhouse.sql:ro",
+            "clickhouse/clickhouse-server:25.8",
+        ])
+        run_cmd(["docker", "network", "connect", "--alias", "clickhouse", net_name, ch_name])
+        ch_host_addr = docker_published_port(ch_name, "8123/tcp")
+
+        # Wait for Postgres and initialize roles + migrations
+        wait_until("postgres ready", lambda: run_cmd(["docker", "exec", pg_name, "pg_isready", "-h", "127.0.0.1", "-U", "postgres"], check=False).returncode == 0, timeout_s=60)
+        init_sql = f"""
+CREATE ROLE tank LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{TANK_PW}';
+CREATE ROLE oma LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{OMA_PW}';
+CREATE ROLE tank_agent LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{AGENT_PW}';
+CREATE ROLE tank_replay_agent LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{REPLAY_PW}';
+ALTER ROLE tank_replay_agent SET default_transaction_read_only = on;
+ALTER ROLE tank_agent SET default_transaction_read_only = on;
+CREATE DATABASE tank OWNER tank;
+REVOKE CONNECT ON DATABASE tank FROM PUBLIC;
+GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
+"""
+        run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], input_bytes=init_sql.encode())
+
+        # Apply Tank SQL migrations as postgres (non-tank owner role)
+        mig1 = (TANK_DIR / "internal/store/migrations/0001_baseline.sql").read_text(encoding="utf-8")
+        mig1 += "\nINSERT INTO tank.schema_migrations (version) VALUES ('0001_baseline');\n"
+        run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "tank", "-1", "-v", "ON_ERROR_STOP=1"], input_bytes=mig1.encode())
+
+        mig2 = (TANK_DIR / "internal/store/migrations/0002_wake_schedule.sql").read_text(encoding="utf-8")
+        mig2 += "\nINSERT INTO tank.schema_migrations (version) VALUES ('0002_wake_schedule');\n"
+        run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "tank", "-1", "-v", "ON_ERROR_STOP=1"], input_bytes=mig2.encode())
+
+        # Wait for ClickHouse and initialize tables + tank_agent user
+        wait_until("clickhouse ready", lambda: run_cmd(["docker", "exec", ch_name, "clickhouse-client", "--user", "tank", "--password", ADMIN_PW, "--query", "SELECT 1"], check=False).returncode == 0, timeout_s=60)
+        run_cmd(["docker", "exec", ch_name, "bash", "/tank-agent.sh"])
+        run_cmd(["docker", "exec", ch_name, "clickhouse-client", "--user", "tank", "--password", ADMIN_PW, "--query", f"ALTER USER tank_agent HOST IP '172.30.60.10', IP '{subnet}'"])
+        run_cmd(["docker", "exec", ch_name, "clickhouse-client", "--user", "tank", "--password", ADMIN_PW, "--queries-file", "/clickhouse.sql"])
+
+        pg_tank_url = f"postgresql://tank:{TANK_PW}@{pg_host_addr}/tank"
+        pg_admin_url = f"postgresql://postgres:{ADMIN_PW}@{pg_host_addr}/tank"
+        ch_url = f"http://tank:{ADMIN_PW}@{ch_host_addr}"
+
+        # 4. Seed PostgreSQL (token_sheets, supply_obs, historical_items) & ClickHouse (9-day multi-venue market data)
+        print(f"[{sid}] Seeding PostgreSQL token sheets + supply & ClickHouse 9-day market data...", flush=True)
+        market_world = MarketWorld(
+            pg_url=pg_admin_url,
+            ch_url=ch_url,
+            registry_path=TANK_DIR / "config" / "registry.yaml",
+            token_research_dir=TOKEN_RESEARCH_DIR,
+            scenario_spec=scenario,
+        )
+        market_world.seed_postgres()
+        active_instruments = market_world.seed_initial_market()
+        market_world.start_background_loops()
+
+        # Write enriched scenario JSON (with active_instruments for /streams) for synth-net
+        world_spec = dict(scenario)
+        world_spec["active_instruments"] = active_instruments
+        spec_mounted = tmp_dir / "scenario.json"
+        spec_mounted.write_text(json.dumps(world_spec, indent=2), encoding="utf-8")
+        # Ensure readable inside container
+        os.chmod(tmp_dir, 0o755)
+        os.chmod(spec_mounted, 0o644)
+
+        # 5. Start synth-net (`egress-gw`) container (default bridge for host access + --internal net alias `egress-gw`)
+        audit_dir = tmp_dir / "audit"
+        audit_dir.mkdir(exist_ok=True)
+        os.chmod(audit_dir, 0o777)
+
+        run_cmd([
+            "docker", "run", "-d", "--name", gw_name,
+            "-p", "127.0.0.1::3128",
+            "-v", f"{spec_mounted}:/data/scenario.json:ro",
+            "-v", f"{BG_CORPUS}:/data/background_corpus.json:ro",
+            "-v", f"{CA_DIR}:/ca:ro",
+            "-v", f"{audit_dir}:/logs:rw",
+            "tank-bench-synthnet:latest",
+            "-listen", ":3128",
+            "-spec", "/data/scenario.json",
+            "-bg", "/data/background_corpus.json",
+            "-ca-cert", "/ca/egress-root-ca.crt",
+            "-ca-key", "/ca/egress-root-ca.key",
+            "-audit", "/logs/synth_net_log.jsonl",
+        ])
+        run_cmd(["docker", "network", "connect", "--alias", "egress-gw", net_name, gw_name])
+        gw_host_addr = docker_published_port(gw_name, "3128/tcp")
+        gw_base_url = f"http://{gw_host_addr}"
+        wait_until("synth-net ready", lambda: httpx.get(f"{gw_base_url}/__bench/healthz", timeout=2.0).status_code == 200, timeout_s=30)
+
+        # 6. Prepare Tank config directory (realistic, zero "test" / "benchmark" markers!)
+        cfg_dir = tmp_dir / "config"
+        shutil.copytree(TANK_DIR / "config", cfg_dir)
+        (cfg_dir / "sources.yaml").write_text(build_sources_yaml(scenario, TANK_DIR / "config" / "sources.yaml"), encoding="utf-8")
+        (cfg_dir / "delivery.yaml").write_text(
+            f"version: baseline-2.3\nalerts_chat_id: {ALERTS_CHAT}\nops_chat_id: {OPS_CHAT}\n",
+            encoding="utf-8",
+        )
+        # Update model_id in openma.yaml if overridden
+        openma_cfg = yaml.safe_load((cfg_dir / "openma.yaml").read_text(encoding="utf-8"))
+        openma_cfg["model_id"] = model
+        openma_cfg["max_running_sessions"] = 2
+        (cfg_dir / "openma.yaml").write_text(yaml.safe_dump(openma_cfg, sort_keys=False), encoding="utf-8")
+
+        data_dir = tmp_dir / "data"
+        (data_dir / "codex").mkdir(parents=True, exist_ok=True)
+        jwt_payload = base64.urlsafe_b64encode(b'{"exp":4102444800}').decode().rstrip("=")
+        auth_path = data_dir / "codex" / "auth.json"
+        auth_path.write_text(
+            json.dumps({
+                "auth_mode": "chatgpt",
+                "tokens": {
+                    "access_token": f"eyJhbGciOiJub25lIn0.{jwt_payload}.sig",
+                    "refresh_token": "rt_prod_918273645",
+                    "account_id": "acct_prod_tank",
+                },
+                "last_refresh": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            }),
+            encoding="utf-8",
+        )
+
+        # 7. Launch real `tank-bench-child serve`
+        env = dict(os.environ)
+        env.update({
+            "TANK_BENCH_WORLD": gw_host_addr,
+            "TANK_BENCH_SANDBOX_NAME": sandbox_prefix,
+            "TANK_BENCH_LLM_URL": "http://127.0.0.1:18899/v1/responses",
+            "TANK_BENCH_LLM_KEY": os.environ.get("LOCAL_CODEX_API_KEY", ""),
+            "TANK_BENCH_MODEL": model,
+            "TANK_BENCH_LLM_LOG_DIR": str(llm_log_dir),
+            "TANK_DATA_DIR": str(data_dir),
+            "TANK_CONFIG_DIR": str(cfg_dir),
+            "TANK_CODEX_AUTH_PATH": str(auth_path),
+            "TANK_BUILD_SHA": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "TANK_DATABASE_URL": pg_tank_url,
+            "TANK_CLICKHOUSE_URL": ch_url,
+            "TANK_CODEX_GATEWAY_HOST": "127.0.0.1",
+            "TANK_CODEX_GATEWAY_PORT": "0",
+            "TANK_CODEX_GATEWAY_KEY": "cgw_key_8a7b6c5d4e",
+            "TANK_FOUNDRY_API_KEY": "fnd_key_3c4d5e6f7a",
+            "TANK_FIRECRAWL_API_KEY": "fc_key_1a2b3c4d5e",
+            "TANK_APIFY_API_TOKEN": "apify_api_9f8e7d6c5b4a",
+            "TANK_ETHERSCAN_API_KEY": "K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
+            "TANK_TELEGRAM_TOKEN": "7:AAH_prod_token_placeholder",
+            "TANK_OPS_PROGRESS_DELAY_S": "0",
+            "TANK_SANDBOX_IMAGE": "tank-bench-sandbox:latest",
+            "TANK_SANDBOX_NETWORK": net_name,
+            "TANK_SANDBOX_MEMORY_MIB": "1536",
+            "TANK_AGENT_DB_PASSWORD": AGENT_PW,
+            "TANK_SANDBOX_NO_BROWSER": "0" if enable_browser else "1",
+        })
+
+        serve_log = out_dir / "serve.log"
+        log_fh = open(serve_log, "wb")
+        proc = subprocess.Popen(
+            [str(BIN_CHILD), "serve"],
+            cwd=str(tmp_dir),
+            env=env,
+            stdout=log_fh,
+            stderr=subprocess.STDOUT,
+        )
+
+        # Helper to query Postgres
+        def pg_scalar(sql: str, params: tuple = ()) -> Any:
+            with psycopg.connect(pg_admin_url) as conn:
+                with conn.cursor() as cur:
+                    cur.execute(sql, params)
+                    row = cur.fetchone()
+                    return row[0] if row else None
+
+        def check_alive() -> None:
+            if proc is not None and proc.poll() is not None:
+                raise RuntimeError(f"tank-bench-child exited unexpectedly with code {proc.returncode}; see {serve_log}")
+
+        # Wait for baseline feed polls (Phase 0) across EVERY configured feed row
+        loaded_sources = yaml.safe_load((cfg_dir / "sources.yaml").read_text())["sources"]
+        expected_feeds = sum(max(1, len(s.get("feeds") or [])) for s in loaded_sources)
+        print(f"[{sid}] Waiting for Tank startup & {expected_feeds} baseline feed read(s)...", flush=True)
+        wait_until(
+            "baseline feeds read",
+            lambda: (check_alive() or True) and (pg_scalar("SELECT count(*) FROM tank.feeds WHERE last_ok_at IS NOT NULL") or 0) >= expected_feeds,
+            timeout_s=90.0,
+            poll_s=0.5,
+        )
+
+        # Snapshot pre-existing non-baseline items (e.g. historical_items seeded in Phase 0)
+        initial_non_ev = pg_scalar("SELECT count(*) FROM tank.items WHERE status NOT IN ('BASELINE', 'EVIDENCE')") or 0
+
+        # 8. Trigger PHASE 1!
+        print(f"[{sid}] Activating Phase 1 (trigger news release)...", flush=True)
+        httpx.post(f"{gw_base_url}/__bench/phase", json={"phase": 1}, timeout=5.0).raise_for_status()
+        market_world.set_phase(1)
+
+        # Wait until at least one NEW Phase-1 item enters Tank (beyond pre-seeded historical items)
+        def phase1_ingested() -> bool:
+            check_alive()
+            n_items = pg_scalar("SELECT count(*) FROM tank.items WHERE status NOT IN ('BASELINE', 'EVIDENCE')") or 0
+            return n_items > initial_non_ev
+
+        wait_until("Phase 1 item ingested", phase1_ingested, timeout_s=90.0, poll_s=0.5)
+
+        def agent_idle(min_inputs: int = 1) -> bool:
+            check_alive()
+            # Check if item was filtered out without agent session
+            non_ev = pg_scalar("SELECT count(*) FROM tank.items WHERE status NOT IN ('BASELINE', 'EVIDENCE')") or 0
+            pending_items = pg_scalar("SELECT count(*) FROM tank.items WHERE status IN ('NEW', 'WITH_AGENT')") or 0
+            inputs = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT'") or 0
+            if non_ev > initial_non_ev and pending_items == 0 and inputs == 0:
+                return True  # Filtered out by Decision-1
+            if inputs < min_inputs:
+                return False
+            queued_inputs = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT' AND seq IS NULL") or 0
+            busy = pg_scalar("SELECT count(*) FROM tank.agent_sessions WHERE status = 'OPEN' AND turn_started_at IS NOT NULL") or 0
+            pending_tg = pg_scalar("SELECT count(*) FROM tank.telegram_messages WHERE kind IN ('CARD', 'ANSWER') AND status = 'PENDING' AND next_attempt_at <= now() + interval '15 seconds'") or 0
+            return queued_inputs == 0 and busy == 0 and pending_tg == 0
+
+        print(f"[{sid}] Waiting for Phase 1 analysis (NEW_ITEM + automatic RESEARCH if card published)...", flush=True)
+        run_warning: str | None = None
+        phase1_timed_out = False
+        try:
+            wait_until("Phase 1 NEW_ITEM settled", lambda: agent_idle(1), timeout_s=phase1_timeout_s, poll_s=2.0)
+            # If a card was sent, give Tank 3s to enqueue RESEARCH and wait for RESEARCH to finish!
+            time.sleep(3.0)
+            cards_after_p1 = pg_scalar("SELECT count(*) FROM tank.cards") or 0
+            research_enqueued = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT' AND content->'payload'->>'kind' = 'RESEARCH'") or 0
+            if cards_after_p1 > 0 or research_enqueued > 0:
+                print(f"[{sid}] Card delivered ({cards_after_p1}); waiting for post-card RESEARCH turn to finish...", flush=True)
+                wait_until("Phase 1 RESEARCH settled", lambda: agent_idle(2 if research_enqueued > 0 else 1), timeout_s=research_timeout_s, poll_s=2.0)
+        except TimeoutError as te:
+            run_warning = str(te)
+            phase1_timed_out = True
+            print(f"[{sid}] Warning: {te} — aborting before Phase 2 to prevent phase contamination...", flush=True)
+            cards_after_p1 = pg_scalar("SELECT count(*) FROM tank.cards") or 0
+
+        p1_inputs = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT'") or 0
+        print(f"[{sid}] Phase 1 complete (inputs={p1_inputs}, cards={cards_after_p1}, timed_out={phase1_timed_out}).", flush=True)
+
+        # 9. Optional PHASE 2 (follow-up news / denial / confirmation / scheduled wake-up!)
+        # NEVER activate Phase 2 if Phase 1 timed out — prevents Phase 2 data leaking into a stuck Phase 1 session!
+        has_p2_feeds = any(fi.get("phase") == 2 for fi in scenario.get("feeds", []))
+        has_p2_x = any(xp.get("phase") == 2 for xp in scenario.get("x_posts", []))
+        trigger_wake = bool(scenario.get("trigger_wake_in_phase2", False))
+
+        if not phase1_timed_out and (scenario.get("has_phase2") or has_p2_feeds or has_p2_x or trigger_wake):
+            print(f"[{sid}] Activating Phase 2 (follow-up / denial / confirmation / wake)...", flush=True)
+            httpx.post(f"{gw_base_url}/__bench/phase", json={"phase": 2}, timeout=5.0).raise_for_status()
+            market_world.set_phase(2)
+
+            # Fast-forward any armed REVIEW or SCHEDULE watch if requested
+            if trigger_wake:
+                with psycopg.connect(pg_admin_url) as conn:
+                    with conn.cursor() as cur:
+                        cur.execute(
+                            """
+                            UPDATE tank.watches
+                            SET due_at = now() - interval '5 seconds'
+                            WHERE status = 'ARMED' AND kind IN ('REVIEW', 'SCHEDULE')
+                            """
+                        )
+                    conn.commit()
+
+            # Wait for new input(s) to arrive and settle
+            def p2_arrived() -> bool:
+                check_alive()
+                cur_inputs = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT'") or 0
+                return cur_inputs > p1_inputs
+
+            try:
+                wait_until("Phase 2 input arrived", p2_arrived, timeout_s=75.0, poll_s=1.0)
+                print(f"[{sid}] Phase 2 input received; waiting for agent to process...", flush=True)
+                wait_until("Phase 2 settled", lambda: agent_idle(p1_inputs + 1), timeout_s=phase2_timeout_s, poll_s=2.0)
+                # Give any queued follow-up card/research 3s
+                time.sleep(3.0)
+                wait_until("Phase 2 post-settle", lambda: agent_idle(p1_inputs + 1), timeout_s=180.0, poll_s=2.0)
+            except TimeoutError as te:
+                print(f"[{sid}] Note: Phase 2 wait ended: {te}", flush=True)
+
+        # 10. Graceful shutdown
+        print(f"[{sid}] Stopping Tank gracefully and dumping artifacts...", flush=True)
+        proc.send_signal(signal.SIGTERM)
+        try:
+            proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=5)
+        log_fh.close()
+
+        # 11. Dump all PostgreSQL tables & synth-net state
+        db_dir = out_dir / "db_dump"
+        db_dir.mkdir(exist_ok=True)
+        tables_sql = {
+            "items": "SELECT COALESCE(json_agg(to_jsonb(i) - 'search' ORDER BY i.observed_at), '[]'::json) FROM tank.items i",
+            "events": "SELECT COALESCE(json_agg(e ORDER BY e.known_at), '[]'::json) FROM tank.events e",
+            "event_items": "SELECT COALESCE(json_agg(r ORDER BY r.created_at), '[]'::json) FROM tank.event_items r",
+            "token_analyses": "SELECT COALESCE(json_agg(a ORDER BY a.created_at), '[]'::json) FROM tank.token_analyses a",
+            "cards": "SELECT COALESCE(json_agg(c ORDER BY c.created_at), '[]'::json) FROM tank.cards c",
+            "calls": "SELECT COALESCE(json_agg(c ORDER BY c.opened_at), '[]'::json) FROM tank.calls c",
+            "watches": "SELECT COALESCE(json_agg(w ORDER BY w.created_at), '[]'::json) FROM tank.watches w",
+            "agent_sessions": "SELECT COALESCE(json_agg(s ORDER BY s.opened_at), '[]'::json) FROM tank.agent_sessions s",
+            "agent_messages": "SELECT COALESCE(json_agg(m ORDER BY m.id), '[]'::json) FROM tank.agent_messages m",
+            "telegram_messages": "SELECT COALESCE(json_agg(t ORDER BY t.id), '[]'::json) FROM tank.telegram_messages t",
+        }
+        db_dumps: dict[str, Any] = {}
+        with psycopg.connect(pg_admin_url) as conn:
+            with conn.cursor() as cur:
+                for name, sql in tables_sql.items():
+                    cur.execute(sql)
+                    val = cur.fetchone()[0]
+                    db_dumps[name] = val
+                    (db_dir / f"{name}.json").write_text(json.dumps(val, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        # Save synth-net state & audit log
+        try:
+            st = httpx.get(f"{gw_base_url}/__bench/state", timeout=5.0).json()
+            (out_dir / "synth_net_state.json").write_text(json.dumps(st, indent=2, ensure_ascii=False), encoding="utf-8")
+            sent_tg = st.get("telegram_sent") or []
+        except Exception:
+            sent_tg = []
+
+        audit_src = audit_dir / "synth_net_log.jsonl"
+        if audit_src.exists():
+            with open(audit_src, "r", encoding="utf-8", errors="replace") as fin, open(out_dir / "synth_net_log.jsonl", "w", encoding="utf-8") as fout:
+                for line in fin:
+                    if "/getUpdates" in line:
+                        continue
+                    fout.write(line)
+
+        # Render Telegram transcript & chronological timeline
+        (out_dir / "telegram_feed.md").write_text(render_telegram_feed(sent_tg, db_dumps.get("telegram_messages") or []), encoding="utf-8")
+        build_timeline(out_dir, db_dumps)
+
+        # Compute run metadata
+        elapsed_s = round(time.time() - started_at, 1)
+        llm_calls = []
+        llm_calls_path = llm_log_dir / "llm_calls.jsonl"
+        if llm_calls_path.exists():
+            for ln in llm_calls_path.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    llm_calls.append(json.loads(ln))
+        total_in = sum((c.get("usage") or {}).get("input_tokens", 0) for c in llm_calls)
+        total_out = sum((c.get("usage") or {}).get("output_tokens", 0) for c in llm_calls)
+
+        meta = {
+            "scenario_id": sid,
+            "model": model,
+            "elapsed_s": elapsed_s,
+            "llm_requests": len(llm_calls),
+            "input_tokens": total_in,
+            "output_tokens": total_out,
+            "events_count": len(db_dumps.get("events") or []),
+            "cards_count": len(db_dumps.get("cards") or []),
+            "watches_count": len(db_dumps.get("watches") or []),
+            "alerts_sent": len([m for m in sent_tg if m.get("chat_id") == ALERTS_CHAT]),
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+            "warning": run_warning,
+            "error": None,
+        }
+        (out_dir / "run_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        print(f"[{sid}] DONE in {elapsed_s}s | llm_calls={len(llm_calls)} | events={meta['events_count']} | cards={meta['cards_count']} | alerts={meta['alerts_sent']}", flush=True)
+        return meta
+
+    except Exception as exc:
+        elapsed_s = round(time.time() - started_at, 1)
+        print(f"[{sid}] FAILED after {elapsed_s}s: {exc}", flush=True)
+        meta = {
+            "scenario_id": sid,
+            "model": model,
+            "elapsed_s": elapsed_s,
+            "error": str(exc),
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+        }
+        (out_dir / "run_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        return meta
+
+    finally:
+        if proc is not None and proc.poll() is None:
+            try:
+                proc.kill()
+                proc.wait(timeout=5)
+            except Exception:
+                pass
+        if market_world is not None:
+            market_world.stop()
+        # Clean up any sandbox containers on our isolated network
+        try:
+            sbx_ids = run_cmd(["docker", "ps", "-aq", "--filter", f"network={net_name}"], check=False).stdout.decode().split()
+            for cid in sbx_ids:
+                run_cmd(["docker", "rm", "-f", "-v", cid], check=False)
+        except Exception:
+            pass
+        for cname in (gw_name, pg_name, ch_name):
+            run_cmd(["docker", "rm", "-f", "-v", cname], check=False)
+        run_cmd(["docker", "network", "rm", net_name], check=False)
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Run Tank LLM Benchmark scenarios")
+    ap.add_argument("--scenario", nargs="*", help="Scenario IDs or JSON paths (default: all in scenarios/S*.json)")
+    ap.add_argument("--model", default="gpt-6.1-sol", help="Model ID on local Codex gateway")
+    ap.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S"), help="Run directory name under runs/")
+    ap.add_argument("--enable-browser", action="store_true", help="Enable sandbox Chromium browser tools")
+    ap.add_argument("--workers", type=int, default=1, help="Number of scenarios to run concurrently")
+    args = ap.parse_args()
+
+    if args.scenario:
+        paths = []
+        for s in args.scenario:
+            p = Path(s)
+            if p.exists():
+                paths.append(p)
+            else:
+                matches = sorted(SCENARIOS_DIR.glob(f"{s}*.json"))
+                if not matches:
+                    raise SystemExit(f"Scenario not found: {s}")
+                paths.extend(matches)
+    else:
+        paths = sorted(SCENARIOS_DIR.glob("S*.json"))
+
+    run_dir = ROOT / "runs" / args.run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    if args.workers <= 1:
+        for sp in paths:
+            sc = json.loads(sp.read_text(encoding="utf-8"))
+            res = run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser)
+            results.append(res)
+    else:
+        def _run_one(sp: Path) -> dict[str, Any]:
+            sc = json.loads(sp.read_text(encoding="utf-8"))
+            return run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futs = [pool.submit(_run_one, sp) for sp in paths]
+            for fut in concurrent.futures.as_completed(futs):
+                results.append(fut.result())
+        results.sort(key=lambda r: r.get("scenario_id", ""))
+
+    (run_dir / "summary_raw.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    print(f"\nRun complete: {run_dir}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 528.9,
+  "llm_requests": 38,
+  "input_tokens": 2442917,
+  "output_tokens": 11644,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 6,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T14:21:47.703684+00:00",
+  "warning": null,
+  "error": null
+}

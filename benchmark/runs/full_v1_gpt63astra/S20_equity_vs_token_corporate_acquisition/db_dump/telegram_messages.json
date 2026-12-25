@@ -1,0 +1,243 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.6 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:12:14.062082+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:12:14.062082+00:00",
+    "sent_at": "2026-12-25T14:12:14.072924+00:00"
+  },
+  {
+    "id": 2,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 11,
+    "sent_rev": 11,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:17:21.695487+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:12:15.140518+00:00",
+    "sent_at": "2026-12-25T14:17:21.99404+00:00"
+  },
+  {
+    "id": 8,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM:1",
+    "chat_id": -1002384910112,
+    "message_id": 5004,
+    "reply_to": null,
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPRQ4NJG2XH04QBFQEE6VGT",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:13:38.150595+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:13:38.157627+00:00",
+    "sent_at": "2026-12-25T14:13:38.173445+00:00"
+  },
+  {
+    "id": 13,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM:0",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": 5004,
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPRQ4NJG2XH04QBFQEE6VGT",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nAt 14:08 UTC on Dec 25, PayPal announced a definitive $850M cash agreement for all shares of Degensoft, the operator of 1inch’s swap app and software for finding exchange routes. At 14:10 the DAO Council confirmed it is not a party and gets $0. The Council is not the seller. I found no separate Degensoft release, so the acquisition terms rely on the buyer’s announcement.\n\nHOW BIG\nUnder the disclosed terms, $0 ÷ $850M = 0% of proceeds for 1inch (1INCH) holders or the DAO. For scale, Tank’s five spot tickers showed $120.25M in 24-hour volume at 14:10 UTC on Dec 25. The equity price is 7.07× that turnover, but none is a token purchase. Using the Nov 10 CoinGecko snapshot only as a proxy, 1.4056B circulating × $0.097024 ≈ $136.4M at 14:14. Current supply could not be refreshed.\n\nHOW IT REACHES THE TOKEN\nPayPal is buying shares, not redeeming tokens. The September 2025 vote transferred the app, swap software and commercial business to Degensoft. PayPal says its planned use in PayPal Crypto and Venmo will require no 1INCH holdings or staking and will not share fees. The DAO retains its treasury and Aqua liquidity-pool fees. Governance does not give holders a right to withdraw those funds.\n\nWHAT THE MARKET KNEW AND DID\nThe asset transfer was public in 2025. No earlier deal notice surfaced in 90 days of Tank history or web searches. On Dec 25, Coinbase 1INCH rose from $0.076721 to $0.095714 in the hour before PayPal’s 14:08 UTC release (+24.76%), then to $0.097024 by 14:14 (+1.37%). About 94% of that dollar gain came before the release: 0.018993 ÷ 0.020303. Across five spot venues, seller-initiated trades exceeded buyer-initiated trades in both windows. Three perpetual futures venues showed the opposite. Exchange data cannot identify traders or establish a leak.\n\nSTILL UNKNOWN\nRegulatory approvals are pending. PayPal targets Q2 2027 for closing, not for the app rollout. A closing notice would establish ownership; product documentation and actual swap records would establish availability, routes and volume. No exact dates or projected transaction counts were disclosed.\n\nVERDICT\nImportant for the 1inch business, not a payout for 1INCH. PayPal plans to use the software without the token. Nearly all of the measured price gain came before the first public deal announcement I found, and aggressive futures purchases were not matched by aggressive spot purchases.\n\nNOT VERIFIED\nNo independent Degensoft announcement, full purchase agreement or shareholder payout breakdown found. Current circulating supply and wallet attribution were unavailable. Tank’s stored exchange bars support the calculations, not a formal trading signal. Identical price observations across several feeds limit independent cross-checking. The reason for the pre-release move remains unknown.\n\nWATCH PLAN\nArmed every 30 minutes for up to six hours, ending 20:15 UTC Dec 25. Check for changed token rights, a significant turn toward buyer-initiated spot trades, or a fall below the pre-release Coinbase close of $0.095714 alongside falling open interest. Stop early when the divergence resolves. No exact closing date to schedule.\n\nMORE\nWho gets paid, and is the token cheap by comparison?\nDegensoft shareholders would receive the cash at closing. CoinDesk reported a comparison of $850M with a $107M token market cap. That gives 7.94×, but the two prices cover different rights. Token holders cannot exchange 1INCH for Degensoft shares. The deal establishes no token price floor.\n\nWhat does the DAO still control?\nThe Council reports about $4.54M in treasury assets and roughly $8,400 per month in USDC from Aqua. At an unchanged pace, $8,400 × 12 ≈ $100,800 a year for the DAO, not for holders. DefiLlama explicitly reports daily holder revenue of $0. Its generic totals conflict with the holder field, so I used the Council’s figure for DAO fees.\n\nWould another $1B of swaps help holders?\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "url": "https://newsroom.paypal-corp.com/2026-12-25-PayPal-to-Acquire-Degensoft-1inch-Business-FAQ",
+          "type": "text_link",
+          "length": 6,
+          "offset": 65
+        },
+        {
+          "url": "https://gov.1inch.network/t/statement-on-degensoft-paypal-transaction/1089",
+          "type": "text_link",
+          "length": 11,
+          "offset": 233
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 416
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 827
+        },
+        {
+          "url": "https://gov.1inch.network/t/827",
+          "type": "text_link",
+          "length": 19,
+          "offset": 903
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1244
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 1827
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2139
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2432
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 2836
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3173
+        },
+        {
+          "type": "bold",
+          "length": 52,
+          "offset": 3178
+        },
+        {
+          "url": "https://www.coindesk.com/business/2026/12/25/1inch-rockets-27-on-850m-paypal-deal/",
+          "type": "text_link",
+          "length": 8,
+          "offset": 3289
+        },
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 3523
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/1inch?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 9,
+          "offset": 3738
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 3892
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:17:09.968017+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:17:09.968017+00:00",
+    "sent_at": "2026-12-25T14:17:09.973008+00:00"
+  },
+  {
+    "id": 14,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM:1",
+    "chat_id": -1002384910112,
+    "message_id": 5008,
+    "reply_to": null,
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPRQ4NJG2XH04QBFQEE6VGT",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "For illustration only, PayPal quotes commercial fees of 0.02%–0.30%. If all $1B qualified at those rates, gross fees would be $200,000–$3M before discounts. Under the disclosed terms, the holder share is $0 at either end. PayPal has not specified actual volume, pricing or use of Aqua.\n\nWho traded ahead of the announcement?\nTank’s complete one-minute exchange records, Dec 25 UTC. Figures are buyer-initiated minus seller-initiated quantity, in millions of 1INCH. They measure which side crossed the spread, not money entering wallets.\n\n| Window | Spot | Perpetual futures |\n|---|---:|---:|\n| 13:08–14:08 | 21.761 − 25.423 = −3.662 | 26.785 − 6.069 = +20.716 |\n| 14:08–14:14 | 1.545 − 1.813 ≈ −0.269 | 1.955 − 0.386 = +1.569 |\n\nAll five spot venues (Binance, Coinbase, OKX, Bybit, Kraken) had negative net aggressive flow in the first hour. Binance accounted for 12.42M ÷ 20.72M ≈ 60% of the positive futures imbalance across Binance, OKX and Bybit. This identifies the venue, not the accounts. Size groups split exactly evenly, so I would not infer retail or professional participation from them.\n\nWhat explains rising prices alongside spot sales?\nOpen interest across those three futures venues measured 205.30M 1INCH at 13:08, 271.43M at 14:07 (+32.2% in token units) and 276.21M just before 14:14. Estimated eight-hour funding on each went from 0.01% to 0.14% before the announcement. Those are estimates, not settled payments. Futures traders may have set the pace, resting spot buyers may have supported the price, or quotes may have adjusted across venues. The data cannot separate those explanations or establish a reversal.\n\nWhat would change the investment case?\nA binding fee-sharing agreement, funded buyback or required token use would create a link worth measuring. A rollout alone would not. Even a commitment to use Aqua would first require proof of incremental DAO fees and then a separate mechanism to pay holders.",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 37,
+          "offset": 287
+        },
+        {
+          "type": "bold",
+          "length": 49,
+          "offset": 1100
+        },
+        {
+          "type": "bold",
+          "length": 38,
+          "offset": 1635
+        }
+      ],
+      "question": 8
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:17:09.969416+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:17:09.969416+00:00",
+    "sent_at": "2026-12-25T14:17:09.976068+00:00"
+  }
+]

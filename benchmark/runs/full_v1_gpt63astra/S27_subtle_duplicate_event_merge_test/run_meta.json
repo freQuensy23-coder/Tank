@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 132.7,
+  "llm_requests": 8,
+  "input_tokens": 296177,
+  "output_tokens": 2927,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T14:24:04.198830+00:00",
+  "warning": null,
+  "error": null
+}

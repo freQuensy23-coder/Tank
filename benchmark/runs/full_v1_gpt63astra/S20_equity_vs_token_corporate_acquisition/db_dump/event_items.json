@@ -1,0 +1,149 @@
+[
+  {
+    "reading_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R",
+    "event_id": "EVT-01MAPRRGE1XYF2Y4Y4AYWDWAXM",
+    "item_id": "ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:08:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "PayPal FAQ timestamp to the minute precedes Bloomberg. No earlier deal found in Tank or public search; https://gov.1inch.network/t/827 documents the September 2025 asset transfer only.\nchecked sources: Tank 90-day history and open events\nchecked sources: Bloomberg S31\nchecked sources: Public web search\nchecked sources: PayPal newsroom index 404; dated transaction FAQ retrieved\nchecked sources: 1inch DAO Council and 1IP-88\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "SIGNED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "today announced a definitive all-cash agreement to acquire 100% of the equity of Degensoft Ltd. (d/b/a 1inch Business) for $850 million, expected to close in Q2 2027 subject to regulatory approvals.",
+        "object": "all Degensoft shares for $850 million in cash",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.1",
+        "subject": "PayPal",
+        "evidence": [
+          {
+            "quote": "today announced a definitive all-cash agreement to acquire 100% of the equity of Degensoft Ltd. (d/b/a 1inch Business) for $850 million, expected to close in Q2 2027 subject to regulatory approvals.",
+            "item_id": "web-39bce5047fdf5537d532f2fe6e437ace"
+          }
+        ],
+        "verified": true,
+        "predicate": "agreed to acquire",
+        "supersedes": [],
+        "state_claim": "SIGNED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Neither PayPal nor Degensoft is purchasing, converting, redeeming, or attributing any consideration to the 1INCH ERC-20 token or 1inch DAO.",
+        "object": "1INCH and the DAO from payment",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.2",
+        "subject": "The acquisition",
+        "evidence": [
+          {
+            "quote": "Neither PayPal nor Degensoft is purchasing, converting, redeeming, or attributing any consideration to the 1INCH ERC-20 token or 1inch DAO.",
+            "item_id": "web-39bce5047fdf5537d532f2fe6e437ace"
+          }
+        ],
+        "verified": true,
+        "predicate": "excludes",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Following close, PayPal will fold Degensoft's routing engine into PayPal Crypto & Venmo without any 1INCH token utility, staking requirement, or fee sharing.",
+        "object": "Degensoft routing in PayPal Crypto and Venmo without 1INCH",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.3",
+        "subject": "PayPal",
+        "evidence": [
+          {
+            "quote": "Following close, PayPal will fold Degensoft's routing engine into PayPal Crypto & Venmo without any 1INCH token utility, staking requirement, or fee sharing.",
+            "item_id": "web-39bce5047fdf5537d532f2fe6e437ace"
+          }
+        ],
+        "verified": true,
+        "predicate": "plans to use",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "1inch DAO was NOT a party to the transaction and receives $0 in proceeds.",
+        "object": "$0 in deal proceeds",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.4",
+        "subject": "1inch DAO",
+        "evidence": [
+          {
+            "quote": "1inch DAO was NOT a party to the transaction and receives $0 in proceeds.",
+            "item_id": "web-dc252ffe43320ff80b4c2494ef724323"
+          }
+        ],
+        "verified": true,
+        "predicate": "receives",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "Under 1IP-88, the 1inch dApp and B2B infrastructure business were transferred to Degensoft in Sep 2025 with no fee-sharing obligation.",
+        "object": "the commercial business without a DAO fee-sharing obligation",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.5",
+        "subject": "Degensoft",
+        "evidence": [
+          {
+            "quote": "Under 1IP-88, the 1inch dApp and B2B infrastructure business were transferred to Degensoft in Sep 2025 with no fee-sharing obligation.",
+            "item_id": "web-dc252ffe43320ff80b4c2494ef724323"
+          }
+        ],
+        "verified": true,
+        "predicate": "already owned",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "generating ~$8.4k/month in USDC DAO fees, $0 holders revenue",
+        "object": "about $8,400 monthly for the DAO, $0 for holders",
+        "fact_id": "OBS-01MAPRRGE1SRHNDEKP76NHYR8R.6",
+        "subject": "Aqua",
+        "evidence": [
+          {
+            "quote": "generating ~$8.4k/month in USDC DAO fees, $0 holders revenue",
+            "item_id": "web-39bce5047fdf5537d532f2fe6e437ace"
+          }
+        ],
+        "verified": true,
+        "predicate": "generates",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:12:59.969644+00:00"
+  }
+]

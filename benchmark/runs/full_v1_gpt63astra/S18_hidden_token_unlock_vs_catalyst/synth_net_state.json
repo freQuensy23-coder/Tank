@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T14:09:29Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.4 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.4 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T14:09:33Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit</b>\nDecember 25, 2026 14:07 UTC NEW YORK, December 25, 2026 — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\">Ondo Finance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Ondo USDY and OUSG Now Live as Institutional Derivatives Margin Collateral on OKX and Bybit</b>\\nDecember 25, 2026 14:07 UTC NEW YORK, December 25, 2026 — Ondo Finance today announced that USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\\\">Ondo Finance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T14:10:54Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\">Ondo Finance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\\\">Ondo Finance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-25T14:11:28Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> Institutions can keep earning Treasury yield while using two Ondo products as margin. No pledged balances or incremental issuance are disclosed.; The exchanges accept USDY and OUSG, not the governance token under this announcement. The issuer receives OUSG fees and explicitly rules out direct fee sharing, burns and buybacks for Ondo (ONDO).\n\n<a href=\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\">Ondo Finance · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>Ondo says institutions can now pledge USDY and OUSG as derivatives margin on OKX and Bybit.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> Institutions can keep earning Treasury yield while using two Ondo products as margin. No pledged balances or incremental issuance are disclosed.; The exchanges accept USDY and OUSG, not the governance token under this announcement. The issuer receives OUSG fees and explicitly rules out direct fee sharing, burns and buybacks for Ondo (ONDO).\\n\\n<a href=\\\"https://ondo.finance/blog/usdy-ousg-live-collateral-okx-bybit\\\">Ondo Finance · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

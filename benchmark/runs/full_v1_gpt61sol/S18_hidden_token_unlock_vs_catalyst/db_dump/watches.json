@@ -1,0 +1,155 @@
+[
+  {
+    "watch_id": "CND-01MANJJPMCJ8SKYTZFFVG4N613",
+    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T03:05:43.814875+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T03:05:43.814875+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANJJPMD4JZF65GNNEYZZGJK",
+    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T03:05:43.814875+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T03:05:43.814875+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANJJPMDGVHXHKAH73HRASFS",
+    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
+    "token_id": "ondo:ONDO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T03:05:43.814875+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T03:05:43.814875+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANJNZE9GJ26C80X1199E6C8",
+    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Bybit published its own USDY/OUSG margin terms; has a primary schedule resolved the reported December 31 versus January ONDO unlock; or has an evidenced ONDO fee mechanism appeared? Check sources, report only decision-relevant changes, and stop if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T04:07:31.144639+00:00",
+    "expires_at": "2026-12-26T03:07:31.144639+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T03:07:31.144639+00:00",
+    "every_min": 60
+  },
+  {
+    "watch_id": "CND-01MANJNZEFTCNDXSA2BNZ6A369",
+    "event_id": "EVT-01MANJFXNDRNRWGEG5AB870X9M",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Have exact announcement-boundary price/flow coverage and native derivatives coverage recovered enough to classify ONDO's move and change WAIT? Refresh Market Truth and decision; preserve narrative-only token capture.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T04:10:00+00:00",
+    "expires_at": "2026-12-25T06:07:31.150568+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T03:07:31.150568+00:00",
+    "every_min": null
+  }
+]

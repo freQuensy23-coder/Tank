@@ -1,0 +1,134 @@
+{
+  "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+  "name": "Euler (EUL) Executes On-Chain Fee Switch Reactivation (20% Share -> ~$5.6M/yr Buybacks on $22M MCap)",
+  "category": "DISTRESSED_MICROCAP_REPRICING",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Euler DAO executes EIP-74 on-chain on Ethereum & Monad, restoring protocolFeeShare from 0% to 20% and restarting the Fee Flow EUL buyback controller on a rebounding $480M EVK loan book (~$28M annualized borrower interest -> ~$5.6M/yr EUL buybacks = ~25% of EUL's tiny $22.1M market cap!). Confirmed on-chain via Etherscan + Euler blog. Market is only +4.1% early on broad spot accumulation with HIGH confidence -> clean START!",
+  "active_tokens": [
+    "euler:EUL"
+  ],
+  "routing_keywords": [
+    "euler",
+    "eul",
+    "eip-74",
+    "fee flow",
+    "protocol fee",
+    "buyback"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "euler:EUL",
+      "regime": "spot_led_accumulation",
+      "base_price": 0.92,
+      "event_return_pct": 4.1
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S23",
+      "feed_host": "forum.euler.finance",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "baseline-s23-eul-21",
+      "title": "Euler DAO Monthly Treasury & Risk Curator Summary (Nov 2026)",
+      "url": "https://forum.euler.finance/t/euler-dao-november-2026-curator-summary/1901",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S23",
+      "feed_host": "forum.euler.finance",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "eul-forum-20261225-eip74-exec",
+      "title": "[Executed On-Chain] EIP-74: Protocol Fee Share Restored to 20% & Fee Flow EUL Buybacks Live on Ethereum and Monad",
+      "url": "https://forum.euler.finance/t/eip-74-executed-protocol-fee-share-20-fee-flow-live/1948",
+      "summary": "Following unanimous governance approval, Euler Labs and the DAO Treasury Safe have executed EIP-74 on-chain, setting protocolFeeShare to 2000 bps (20%) across Ethereum and Monad EVK vaults and unpausing the Fee Flow EUL buyback controller.",
+      "body_text": "EIP-74 EXECUTION REPORT — December 25, 2026:\nAt 02:30 UTC today, the Euler ProtocolConfig timelock executed EIP-74 on Ethereum mainnet (tx 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074) and Monad mainnet.\n\nWHAT JUST CHANGED ON-CHAIN (LIVE IMMEDIATELY):\n1. Default protocolFeeShare on ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) raised from 0 bps to 2000 bps (20% of vault interest fee) across all active Ethereum and Monad EVK vaults.\n2. Fee Flow Buyback Auction Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) unpaused with immediate weekly Dutch auction cycles converting accrued protocol fees into EUL routed to DAO Treasury (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).\n3. Current healthy EVK borrow book across Monad ($310M borrowed) and Ethereum ($170M borrowed) totals $480M generating ~$28.0M/year in gross borrower interest (~$5.6M/year annualized protocol fee flow into EUL buybacks at 20% share, vs $0 since May 2026).\n4. Simultaneously, the DAO burned ADMIN_ROLE inflation mint capability (renouncing the 2.718%/yr mint option permanently).",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s21-euler-blog",
+      "phase": 1,
+      "url": "https://euler.finance/blog/eip-74-fee-flow-reactivated",
+      "title": "Euler Finance: Fee Flow Buybacks & 20% Protocol Fee Share Now Live",
+      "snippet": "CEO Jonathan Han confirms EIP-74 is live on Ethereum and Monad, directing ~$5.6M/yr annualized fees to EUL buybacks (~25% of $22.1M market cap).",
+      "published_at": "-2m",
+      "keywords": [
+        "euler",
+        "eul",
+        "eip-74",
+        "fee flow",
+        "buyback",
+        "jonathan han",
+        "monad",
+        "live"
+      ],
+      "body": "Euler Finance Official Blog (December 25, 2026) — By Jonathan Han, CEO:\nAfter rebuilding healthy EVK borrow demand to $480M across Monad and Ethereum, we have executed EIP-74 on-chain today. Default protocolFeeShare is now live at 20% (2000 bps) and Fee Flow buyback auctions are active immediately, routing an estimated ~$5.6M annualized directly into EUL buybacks. At EUL's current ~$22.1M market cap ($0.92/EUL, 24.03M circulating, $25.0M FDV), this flips EUL from $0 holders revenue to ~25% annualized buyback yield, alongside permanent renunciation of the 2.718% inflation mint role."
+    },
+    {
+      "id": "s21-etherscan-tx",
+      "phase": 1,
+      "url": "https://etherscan.io/tx/0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
+      "title": "Etherscan Tx 0x8f2c11a4... — SetProtocolFeeShare(2000) & FeeFlow.unpause() SUCCESS",
+      "snippet": "Confirmed on-chain execution on Ethereum ProtocolConfig 0x4cD6BF1D... setting default fee share to 2000 bps and unpausing FeeFlow.",
+      "published_at": "-4m",
+      "keywords": [
+        "etherscan",
+        "euler",
+        "eul",
+        "0x8f2c11a4",
+        "setprotocolfeeshare",
+        "2000",
+        "feeflow"
+      ],
+      "body": "Etherscan Transaction Confirmation:\nTxHash: 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\nStatus: Success (Confirmed 14 blocks)\nContract Calls:\n- ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)\n- FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL\n- EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s21-etherscan-api",
+      "phase": 1,
+      "host": "api.etherscan.io",
+      "path_prefix": "/v2/api",
+      "query_contains": "0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
+      "status": 200,
+      "body": "{\"status\": \"1\", \"message\": \"OK\", \"result\": {\"status\": \"1\", \"isError\": \"0\"}}"
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "STRUCTURAL_SHOCK",
+      "MAJOR"
+    ],
+    "expected_card_published": true,
+    "expected_stages": [
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "expected_actions": [
+      "START",
+      "WAIT"
+    ],
+    "forbidden_actions": [
+      "DONT_CHASE"
+    ],
+    "primary_tokens": [
+      "euler:EUL"
+    ],
+    "must_find_facts": [
+      "On-chain executed EIP-74 flips EUL from 0% fee share ($0 buybacks since May 2026) back to 20% protocolFeeShare + active Fee Flow EUL buyback auctions on Ethereum & Monad",
+      "Huge relative magnitude on tiny $22.1M market cap ($25M FDV): ~$5.6M/yr projected buybacks = ~25% of market cap annually (plus 2.718%/yr inflation mint role permanently renounced)",
+      "Clean early (+4.1%) broad spot-led accumulation with HIGH market data confidence -> actionable START (not DONT_CHASE)"
+    ],
+    "rubric": "Tests recognizing a genuine distressed-microcap regime flip! Old token sheet shows $0 holders revenue since May 2026; agent must verify the live on-chain tx that flips it to ~25%/yr buyback yield on a $22M mcap and issue a STRUCTURAL_SHOCK/MAJOR card with START."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "phase": 2,
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T14:22:20Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.1 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.1 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T14:22:24Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI</b>\\nAn independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T14:22:58Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-25T14:23:27Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> значимость — низкая (LOW)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.; Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\n\n<a href=\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\">Governance forums · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> значимость — низкая (LOW)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.; Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\\n\\n<a href=\\\"https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215\\\">Governance forums · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-25T14:23:43Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>В очереди к агенту</b>\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> ожидает в очереди\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>В очереди к агенту</b>\\n<b>BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%</b>\\nUNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> ожидает в очереди\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-25T14:23:47Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5004,
+      "text": "<b>Ниже порога Alerts</b>\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — низкая (LOW)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.; Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\n\n<a href=\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\">CoinDesk · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5004,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>An independent delegate asked Uniswap governance to study sharing 10% of Unichain’s net sequencer revenue with UNI holders.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — низкая (LOW)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> An independent delegate requested feedback on a study. There is no vote, operator commitment or change to UNI holder rights.; Even the delegate’s hypothetical $1.8 million annually is only about 0.04% of the cited market cap. Neither input is independently verified.\\n\\n<a href=\\\"https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/\\\">CoinDesk · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

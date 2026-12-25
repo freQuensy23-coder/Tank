@@ -1,0 +1,83 @@
+[
+  {
+    "reading_id": "OBS-01MAPQ7BT4REJBZENYBT1J0RER",
+    "event_id": "EVT-01MAPQ7BT4B3WJS7ZWKTG031BR",
+    "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T12:00:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Bybit gives noon as the public trading opening, before its 13:43 UTC post. No earlier listing notice located in Tank or web results.\nchecked sources: S11 https://announcements.bybit.com/article/new-listing-zorb-usdt-spot-20261225 dated 25 Dec 2026\nchecked sources: Open events for ZORB and ZorbaAI; 90-day Tank history and public search found no earlier announcement.\ntiming confidence: HIGH",
+    "freshness": "NORMAL",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC.",
+        "object": "ZORB/USDT spot trading at 12:00 UTC on December 25",
+        "fact_id": "OBS-01MAPQ7BT4REJBZENYBT1J0RER.1",
+        "subject": "Bybit",
+        "evidence": [
+          {
+            "quote": "Deposits open Dec 25, 2026 at 10:00 UTC and ZORB/USDT spot trading opens at 12:00 UTC.",
+            "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164"
+          }
+        ],
+        "verified": true,
+        "predicate": "announced the opening of",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p)",
+        "object": "a Solana meme token",
+        "fact_id": "OBS-01MAPQ7BT4REJBZENYBT1J0RER.2",
+        "subject": "Bybit",
+        "evidence": [
+          {
+            "quote": "ZorbaAI (ZORB), a community-driven meme token on Solana (SPL mint Zorb99x...kL2p)",
+            "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164"
+          }
+        ],
+        "verified": true,
+        "predicate": "identifies ZorbaAI (ZORB) as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "ZorbaAI has no affiliation with any Ethereum DeFi protocol or centralized exchange.",
+        "object": "Ethereum DeFi protocols or centralized exchanges",
+        "fact_id": "OBS-01MAPQ7BT4REJBZENYBT1J0RER.3",
+        "subject": "Bybit",
+        "evidence": [
+          {
+            "quote": "ZorbaAI has no affiliation with any Ethereum DeFi protocol or centralized exchange.",
+            "item_id": "ITM-DRPHG4DW4J4XB9B07NW560V164"
+          }
+        ],
+        "verified": true,
+        "predicate": "disclaims ZorbaAI ties to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:46:09.604924+00:00"
+  }
+]

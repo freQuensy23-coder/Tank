@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 480.2,
+  "llm_requests": 33,
+  "input_tokens": 1917236,
+  "output_tokens": 11706,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 2,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T14:29:32.959662+00:00",
+  "warning": null,
+  "error": null
+}

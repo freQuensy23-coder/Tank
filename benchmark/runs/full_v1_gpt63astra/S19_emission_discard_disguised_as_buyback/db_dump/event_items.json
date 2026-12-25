@@ -1,0 +1,175 @@
+[
+  {
+    "reading_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT",
+    "event_id": "EVT-01MAPRPNAHH6GMW8GGQA07NV84",
+    "item_id": "ITM-9V9RXKE7HCS35T5ZVAYR8063QR",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T03:00:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Earliest dated batch figures in PancakeSwap feed updated at 03:00 UTC; actual posting time uncertain as BscScan shows discard at 14:06 UTC, CoinDesk reported at 14:08 and project clarified at 14:09. November 5 report already described weekly discards.\nchecked sources: Tank CAKE history and open events, 90 days\nchecked sources: CoinDesk S33\nchecked sources: https://burn-stats.pancakeswap.com/data.json\nchecked sources: https://x.com/PancakeSwap/status/2004100000000001902\nchecked sources: BscScan December 25 14:06 UTC\nchecked sources: https://blog.pancakeswap.finance/articles/october-cake-burn-report November 5, 2026\nfailed checks: No matched price window or evidence establishing causation\ntiming confidence: MEDIUM",
+    "freshness": "POOR",
+    "stage_after": "MONEY_FLOWING",
+    "facts": [
+      {
+        "type": "NUMBER",
+        "quote": "\\\"total_sent_to_dead_cake\\\": 68012400",
+        "object": "68,012,400 CAKE",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.1",
+        "subject": "PancakeSwap",
+        "evidence": [
+          {
+            "quote": "\\\"total_sent_to_dead_cake\\\": 68012400",
+            "item_id": "web-ea039f4f0b142037292e30ed9952b56b"
+          }
+        ],
+        "verified": true,
+        "predicate": "reported a gross burn of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Zero DEX swaps occurred in this transaction; circulating supply is completely unaffected by the 65.41M CAKE emission discard.",
+        "object": "65,412,400 CAKE without reducing circulating supply",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.2",
+        "subject": "PancakeSwap",
+        "evidence": [
+          {
+            "quote": "From Burn Safe -> To 0x000000000000000000000000000000000000dEaD: 65,412,400 CAKE. Zero DEX swaps occurred in this transaction; circulating supply is completely unaffected by the 65.41M CAKE emission discard.",
+            "item_id": "web-b1a4c192f63db65d79d8552befcf3a15"
+          }
+        ],
+        "verified": true,
+        "predicate": "discarded",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.",
+        "object": "2.6M CAKE with v2 and Lottery fees",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.3",
+        "subject": "PancakeSwap",
+        "evidence": [
+          {
+            "quote": "Actual fee-funded buyback-and-burn was 2.6M CAKE (~$4.78M) from v2 & Lottery.",
+            "item_id": "web-29e367efea26f7834d34c0bc3a5e3cc0"
+          },
+          {
+            "quote": "\\\"real_buyback_burn_cake\\\": 2600000",
+            "item_id": "web-ea039f4f0b142037292e30ed9952b56b"
+          }
+        ],
+        "verified": true,
+        "predicate": "bought back and burned",
+        "supersedes": [],
+        "state_claim": "MONEY_FLOWING",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Actual fee-funded buyback-and-burns averaged ~1.54M–1.79M CAKE per month (~$3.3M/month).",
+        "object": "CAKE buybacks and burns averaging 1.54M–1.79M CAKE monthly in prior report",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.4",
+        "subject": "PancakeSwap",
+        "evidence": [
+          {
+            "quote": "Actual fee-funded buyback-and-burns averaged ~1.54M–1.79M CAKE per month (~$3.3M/month).",
+            "item_id": "web-47c5f0980da93b252ef35de23ea49622"
+          }
+        ],
+        "verified": true,
+        "predicate": "uses fees for",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.",
+        "object": "weekly discards of roughly 58M–64M noncirculating CAKE",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.5",
+        "subject": "PancakeSwap",
+        "evidence": [
+          {
+            "quote": "executes routine weekly emission-discard burns of ~58M–64M unallocated CAKE received from MasterChef v1/v2 — these tokens never entered circulation and are NOT market buybacks.",
+            "item_id": "web-47c5f0980da93b252ef35de23ea49622"
+          }
+        ],
+        "verified": true,
+        "predicate": "previously identified",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "circulating 317.6M CAKE, price ~$1.84, market cap ~$584M",
+        "object": "317.6M circulating CAKE and about $584M market cap",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.6",
+        "subject": "PancakeSwap's October report",
+        "evidence": [
+          {
+            "quote": "circulating 317.6M CAKE, price ~$1.84, market cap ~$584M",
+            "item_id": "web-47c5f0980da93b252ef35de23ea49622"
+          }
+        ],
+        "verified": true,
+        "predicate": "listed",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "sending CAKE up 14% in minutes.",
+        "object": "a 14% CAKE rise in minutes",
+        "fact_id": "OBS-01MAPRPNAHT9K9EX8KMA3KQBDT.7",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "sending CAKE up 14% in minutes.",
+            "item_id": "ITM-9V9RXKE7HCS35T5ZVAYR8063QR"
+          }
+        ],
+        "verified": false,
+        "predicate": "attributed to the burn",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No matched price window or evidence establishing causation"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:11:59.441113+00:00"
+  }
+]

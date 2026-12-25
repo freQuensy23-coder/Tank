@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S16_pure_noise_off_universe",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 94.8,
+  "llm_requests": 8,
+  "input_tokens": 263066,
+  "output_tokens": 2939,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T13:46:54.289789+00:00",
+  "warning": null,
+  "error": null
+}

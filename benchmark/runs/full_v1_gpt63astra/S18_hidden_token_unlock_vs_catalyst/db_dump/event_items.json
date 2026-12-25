@@ -1,0 +1,127 @@
+[
+  {
+    "reading_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8",
+    "event_id": "EVT-01MAPRMP1CHXV80ZFX1ZN7G82X",
+    "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:07:30+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Ondo exact publication metadata for both venues; OKX dated to same minute. No earlier matching release found in Tank or web history.\nchecked sources: Tank open events and OUSG items, 90 days\nchecked sources: Web history: no earlier matching launch found\nchecked sources: https://www.okx.com/help/okx-institutional-ondo-usdy-ousg-collateral (Dec 25, 14:07 UTC)\nchecked sources: https://x.com/Ondo/status/2004100000000001801 (Dec 25, 14:08 UTC)\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.",
+        "object": "USDY and OUSG on OKX and Bybit",
+        "fact_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.1",
+        "subject": "Ondo",
+        "evidence": [
+          {
+            "quote": "USDY and OUSG are now LIVE as eligible yield-bearing margin collateral for institutional derivatives accounts on both OKX and Bybit.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "confirms live institutional margin eligibility for",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.",
+        "object": "USDY and OUSG at a 5% collateral discount",
+        "fact_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.2",
+        "subject": "OKX",
+        "evidence": [
+          {
+            "quote": "Effective immediately, qualified institutional accounts on OKX may pledge Ondo USDY and OUSG as margin collateral with a 5% haircut.",
+            "item_id": "web-c15a4989273d736c4fca5125da346edb"
+          }
+        ],
+        "verified": true,
+        "predicate": "accepts",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.",
+        "object": "about 4.6% Treasury yield on pledged assets",
+        "fact_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.3",
+        "subject": "Institutional traders",
+        "evidence": [
+          {
+            "quote": "Institutional trading firms can post OUSG/USDY held at custody partners to earn ~4.6% Treasury yield while trading perpetual futures on OKX and Bybit.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "can retain",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)",
+        "object": "Ondo Finance Inc.",
+        "fact_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.4",
+        "subject": "OUSG management fees",
+        "evidence": [
+          {
+            "quote": "OUSG management fees (0.15%–0.35%) accrue to Ondo Finance Inc. (the corporate issuer)",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "accrue to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.",
+        "object": "direct fee share, burn or buyback from collateral use",
+        "fact_id": "OBS-01MAPRMP1CYWSWHWRJ2T8PY2M8.5",
+        "subject": "Ondo (ONDO)",
+        "evidence": [
+          {
+            "quote": "the ONDO governance token receives no direct protocol fee share, burn, or buyback from collateral usage.",
+            "item_id": "ITM-EHEN62D0W3Y1S0PJ1ZD70M09E8"
+          }
+        ],
+        "verified": true,
+        "predicate": "receives no",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:10:54.63673+00:00"
+  }
+]

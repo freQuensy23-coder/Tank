@@ -1,0 +1,673 @@
+[
+  {
+    "event_id": "EVT-01MAPRTY7T0P9Z5KENETXTC1ND",
+    "version": 1,
+    "kind": "PRELIMINARY",
+    "class": "MATERIAL",
+    "token_ids": [],
+    "body": {
+      "text": "PRELIMINARY · MATERIAL — PlasmaScan shows less than $1 of Plasma (XPL) burned in 30 days, contradicting the reported $18.4M burn.\nWHAT: CoinDesk reported that DefiLlama displayed $18.4M in holder revenue for the 30 days to Dec 25. Plasma charges a base transaction fee and lets users pay extra for priority. Plasma’s own documentation says those extra payments go to a wallet it controls.\nScores D2 · M n/a (Only a burn upper bound; no verified incremental annual flow or current capitalization.) · P2 · X0 · F0 · S4 · I10\nStage: MONEY_FLOWING · Certainty: MEDIUM · Data n/a (market data unavailable)\nFresh: FRESH · public 14:03Z · known 14:13Z (collection)\n\nVERIFIED: Plasma routes priority fees to its multisignature wallet, not holders [WEB]; Plasma’s fee wallet receives 100% of priority fees [WEB]; PlasmaScan records a 30-day base fee burn of less than 12 XPL (under $1) [WEB]; PlasmaScan shows no burns or distributions from the wallet [WEB]; Plasma schedules monthly unlocks of about 227.8M XPL on each 25th through September 2028 [WEB]\nNOT VERIFIED: CoinDesk reports a Plasma dashboard figure of $18.4M in 30-day holder revenue — Dashboard unavailable; fee classification disputed; GitHub issue 4812 attributes the fee spike to temporary USDT0 incentives — No campaign attribution from Plasma; GitHub issue 4812 says the dashboard counts all Plasma fees as burned coins — No maintainer confirmation or code check; I couldn’t verify the $18.4M dashboard total directly. A GitHub report says DefiLlama counted all fees as burned, but I found no maintainer confirmation or verified fix.\n\nWHY IT MATTERS\n• What changed: PlasmaScan shows no burns or holder payouts from that wallet as of Dec 25. The reported fees do not support CoinDesk’s 72% annual yield claim.\n• Economic effect: Plasma scheduled about 227.8M XPL to unlock on Dec 25, versus fewer than 12 XPL burned over the preceding 30 days. An unlock makes tokens available, not necessarily sold.\n• Token capture: UNKNOWN — n/a (token mechanism unavailable)\nMarket analysis pending — token actions and outlook unavailable.",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "PRELIMINARY · MATERIAL — PlasmaScan shows less than $1 of Plasma (XPL) burned in 30 days, contradicting the reported $18.4M burn.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " CoinDesk reported that DefiLlama displayed $18.4M in holder revenue for the 30 days to Dec 25. Plasma charges a base transaction fee and lets users pay extra for priority. Plasma’s own documentation says those extra payments go to a wallet it controls."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Tips reach Plasma, not holders.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Only a burn upper bound; no verified incremental annual flow or current capitalization.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "2",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Reported incentive is temporary; duration unconfirmed.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "A reporting discrepancy creates no new access.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "0",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No wallet distributions and under $1 burned in 30 days.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "The reported amount is new, but November documentation explained the fee split and the bug report preceded CoinDesk.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "10",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Only wallet receipts are established.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: MONEY_FLOWING · Certainty: MEDIUM · Data n/a (market data unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 14:03Z · known 14:13Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Plasma routes priority fees to its multisignature wallet, not holders [WEB]; Plasma’s fee wallet receives 100% of priority fees [WEB]; PlasmaScan records a 30-day base fee burn of less than 12 XPL (under $1) [WEB]; PlasmaScan shows no burns or distributions from the wallet [WEB]; Plasma schedules monthly unlocks of about 227.8M XPL on each 25th through September 2028 [WEB]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " CoinDesk reports a Plasma dashboard figure of $18.4M in 30-day holder revenue — Dashboard unavailable; fee classification disputed; GitHub issue 4812 attributes the fee spike to temporary USDT0 incentives — No campaign attribution from Plasma; GitHub issue 4812 says the dashboard counts all Plasma fees as burned coins — No maintainer confirmation or code check; I couldn’t verify the $18.4M dashboard total directly. A GitHub report says DefiLlama counted all fees as burned, but I found no maintainer confirmation or verified fix."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: PlasmaScan shows no burns or holder payouts from that wallet as of Dec 25. The reported fees do not support CoinDesk’s 72% annual yield claim.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: Plasma scheduled about 227.8M XPL to unlock on Dec 25, versus fewer than 12 XPL burned over the preceding 30 days. An unlock makes tokens available, not necessarily sold.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: UNKNOWN — n/a (token mechanism unavailable)",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market analysis pending — token actions and outlook unavailable.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [],
+    "evidence": {
+      "gate": {
+        "reason": "PRELIMINARY",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "plasma"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "UNRESOLVED:DefiLlama"
+          }
+        ],
+        "event_id": "EVT-01MAPRTY7T0P9Z5KENETXTC1ND",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T14:03:00Z",
+        "statement": "CoinDesk reports $18.4M in Plasma holder revenue over 30 days, but PlasmaScan shows less than $1 burned and no payouts from the fee wallet.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "MONEY_FLOWING",
+        "decision_ids": [],
+        "known_to_us_at": "2026-12-25T14:13:27.590769Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": true,
+        "public_at_basis": "First dated report of this spike and misclassification in GitHub issue 4812, minute resolution. CoinDesk quantified it at 14:10:26Z. Original dashboard onset unavailable.\nchecked sources: Tank 90-day Plasma history and open XPL events: no earlier match\nchecked sources: Web: Plasma docs Nov 10, GitHub issue 4812 Dec 25 14:03 UTC, PlasmaScan 14:08, CoinDesk 14:10\nchecked sources: DefiLlama chain dashboard HTTP 404\nfailed checks: Dashboard unavailable; fee classification disputed\nfailed checks: No campaign attribution from Plasma\nfailed checks: No maintainer confirmation or code check\ntiming confidence: MEDIUM",
+        "certainty_reason": "CoinDesk reports the dashboard spike. Plasma documentation and PlasmaScan contradict the burn interpretation; the adapter issue is not a maintainer confirmation.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "plasma:XPL"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": [
+          "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+          "OBS-01MAPRTY7T89XT0B2235MTDJMH.4",
+          "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+          "OBS-01MAPRTY7T89XT0B2235MTDJMH.6",
+          "OBS-01MAPRTY7T89XT0B2235MTDJMH.8"
+        ]
+      },
+      "facts": [
+        {
+          "type": "NUMBER",
+          "quote": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign",
+          "object": "$18.4M in 30-day holder revenue",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.1",
+          "subject": "CoinDesk",
+          "evidence": [
+            {
+              "quote": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign",
+              "item_id": "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM"
+            }
+          ],
+          "verified": false,
+          "predicate": "reports a Plasma dashboard figure of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SECONDARY_REPORT",
+          "approval_dependency": null,
+          "verification_missing": "Dashboard unavailable; fee classification disputed"
+        },
+        {
+          "type": "FACT",
+          "quote": "driven by a temporary USDT0 incentivized spam/arbitrage campaign",
+          "object": "temporary USDT0 incentives",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.2",
+          "subject": "GitHub issue 4812",
+          "evidence": [
+            {
+              "quote": "driven by a temporary USDT0 incentivized spam/arbitrage campaign",
+              "item_id": "web-fb82ddbeba4fa44a4e9b7c5ec23fe24a"
+            }
+          ],
+          "verified": false,
+          "predicate": "attributes the fee spike to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "No campaign attribution from Plasma"
+        },
+        {
+          "type": "MECHANISM",
+          "quote": "All priority tips route to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig controlled by Plasma) — NOT burned and NOT distributed to XPL holders.",
+          "object": "its multisignature wallet, not holders",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+          "subject": "Plasma",
+          "evidence": [
+            {
+              "quote": "All priority tips route to the block coinbase Gnosis Safe (0x000000000000000000000000000000000a11b005, 5-of-8 multisig controlled by Plasma) — NOT burned and NOT distributed to XPL holders.",
+              "item_id": "web-d4a47b556e3aea13857d3c11e0d0bda8"
+            }
+          ],
+          "verified": true,
+          "predicate": "routes priority fees to",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Role: Block coinbase receiving 100% of priority gas tips (effectiveGasPrice - baseFee).",
+          "object": "100% of priority fees",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.4",
+          "subject": "Plasma’s fee wallet",
+          "evidence": [
+            {
+              "quote": "Role: Block coinbase receiving 100% of priority gas tips (effectiveGasPrice - baseFee).",
+              "item_id": "web-4e1d17962a59792973b47003f7b3d636"
+            }
+          ],
+          "verified": true,
+          "predicate": "receives",
+          "supersedes": [],
+          "state_claim": "MONEY_FLOWING",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Total burned via EIP-1559 last 30d: < 12 XPL (< $1).",
+          "object": "less than 12 XPL (under $1)",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+          "subject": "PlasmaScan",
+          "evidence": [
+            {
+              "quote": "Total burned via EIP-1559 last 30d: < 12 XPL (< $1).",
+              "item_id": "web-4e1d17962a59792973b47003f7b3d636"
+            }
+          ],
+          "verified": true,
+          "predicate": "records a 30-day base fee burn of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Outbound burns / holder distributions from this Safe: 0.",
+          "object": "no burns or distributions from the wallet",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.6",
+          "subject": "PlasmaScan",
+          "evidence": [
+            {
+              "quote": "Outbound burns / holder distributions from this Safe: 0.",
+              "item_id": "web-4e1d17962a59792973b47003f7b3d636"
+            }
+          ],
+          "verified": true,
+          "predicate": "shows",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "TECHNICAL",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "The Plasma chain fee adapter currently sets dailyHoldersRevenue = dailyFees ('Burned coins').",
+          "object": "all Plasma fees as burned coins",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.7",
+          "subject": "GitHub issue 4812",
+          "evidence": [
+            {
+              "quote": "The Plasma chain fee adapter currently sets dailyHoldersRevenue = dailyFees ('Burned coins').",
+              "item_id": "web-fb82ddbeba4fa44a4e9b7c5ec23fe24a"
+            }
+          ],
+          "verified": false,
+          "predicate": "says the dashboard counts",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "No maintainer confirmation or code check"
+        },
+        {
+          "type": "NUMBER",
+          "quote": "Scheduled monthly unlocks release ~227.8M XPL (~$12.2M/month: 88.9M ecosystem + 138.9M team/investors) on the 25th of each month through Sep 2028.",
+          "object": "about 227.8M XPL on each 25th through September 2028",
+          "fact_id": "OBS-01MAPRTY7T89XT0B2235MTDJMH.8",
+          "subject": "Plasma",
+          "evidence": [
+            {
+              "quote": "Scheduled monthly unlocks release ~227.8M XPL (~$12.2M/month: 88.9M ecosystem + 138.9M team/investors) on the 25th of each month through Sep 2028.",
+              "item_id": "web-d4a47b556e3aea13857d3c11e0d0bda8"
+            }
+          ],
+          "verified": true,
+          "predicate": "schedules monthly unlocks of",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [],
+      "inputs": {
+        "why": [
+          "PlasmaScan shows no burns or holder payouts from that wallet as of Dec 25. The reported fees do not support CoinDesk’s 72% annual yield claim.",
+          "Plasma scheduled about 227.8M XPL to unlock on Dec 25, versus fewer than 12 XPL burned over the preceding 30 days. An unlock makes tokens available, not necessarily sold."
+        ],
+        "what": "CoinDesk reported that DefiLlama displayed $18.4M in holder revenue for the 30 days to Dec 25. Plasma charges a base transaction fee and lets users pay extra for priority. Plasma’s own documentation says those extra payments go to a wallet it controls.",
+        "verdict": "PlasmaScan shows less than $1 of Plasma (XPL) burned in 30 days, contradicting the reported $18.4M burn.",
+        "unconfirmed": "I couldn’t verify the $18.4M dashboard total directly. A GitHub report says DefiLlama counted all fees as burned, but I found no maintainer confirmation or verified fix."
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-0CG4EBQWDTQ3KYWHX5NVAK24JM": "CoinDesk",
+          "web-4e1d17962a59792973b47003f7b3d636": "WEB",
+          "web-d4a47b556e3aea13857d3c11e0d0bda8": "WEB",
+          "web-fb82ddbeba4fa44a4e9b7c5ec23fe24a": "WEB"
+        }
+      },
+      "decisions": {},
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.1",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.7"
+            ],
+            "rationale": "The reported amount is new, but November documentation explained the fee split and the bug report preceded CoinDesk.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Only a burn upper bound; no verified incremental annual flow or current capitalization.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.2"
+            ],
+            "rationale": "Reported incentive is temporary; duration unconfirmed.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 10,
+            "reason": null,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.4"
+            ],
+            "rationale": "Only wallet receipts are established.",
+            "proposed_by": "RULE"
+          },
+          "mechanical_flows": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+            ],
+            "rationale": "No wallet distributions and under $1 burned in 30 days.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 2,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+            ],
+            "rationale": "Tips reach Plasma, not holders.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 0,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.7"
+            ],
+            "rationale": "A reporting discrepancy creates no new access.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "ONE_OFF",
+          "dependencies": [
+            "Duration of incentives and any dashboard correction"
+          ],
+          "impact_start": "NOW",
+          "timing_confidence": "MEDIUM",
+          "time_to_materiality": "Immediate risk of misreading fees; no material holder payout established."
+        },
+        "assessed_at": "2026-12-25T14:14:47.469841Z",
+        "class_reasons": [
+          "The discrepancy matters for investors valuing XPL on reported yield, but the spike does not change fee rights or materially reduce supply. Under 12 XPL burned in 30 days against about 227.8M XPL scheduled to unlock monthly."
+        ],
+        "capture_chains": [
+          {
+            "token_id": "plasma:XPL",
+            "conditional": false,
+            "caps_applied": [
+              "C4"
+            ],
+            "capture_class": "NARRATIVE_ONLY",
+            "capture_score": 2,
+            "effective_fees": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": "30d",
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_mechanism": {
+              "type": "BURN",
+              "active": true,
+              "evidence": [
+                "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+                "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+                "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+              ]
+            },
+            "protocol_capture": {
+              "unit": "%",
+              "value": 100,
+              "reason": null,
+              "window": "current",
+              "coverage": null,
+              "precision": "share of priority tips",
+              "observed_at": "2026-12-25T14:08:00Z"
+            },
+            "capture_recipient": "Plasma-controlled wallet receives tips; only negligible base fees burn.",
+            "eligible_activity": {
+              "unit": "XPL",
+              "value": 12,
+              "reason": null,
+              "window": "30d",
+              "coverage": null,
+              "precision": "upper bound, exclusive",
+              "observed_at": "2026-12-25T14:08:00Z"
+            },
+            "headline_activity": {
+              "unit": "USD",
+              "value": 18400000,
+              "reason": null,
+              "window": "30d",
+              "coverage": null,
+              "precision": "reported, disputed",
+              "observed_at": "2026-12-25T14:10:26Z"
+            },
+            "token_flow_pct_mcap": {
+              "unit": "%",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": "1y",
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            },
+            "token_flow_annual_usd": {
+              "unit": "USD",
+              "value": null,
+              "reason": "NOT_ESTIMABLE",
+              "window": "1y",
+              "coverage": null,
+              "precision": null,
+              "observed_at": null
+            }
+          }
+        ],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": null,
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MAPRSBDNR3RPJAKDTNBS6Y9A",
+    "model": "gpt-6.3-astra",
+    "prompt_version": "0f396b2fc0c445b4c9c610c8ada1b918e069a91a7aa4558361470b9481590fbc",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T14:15:01.117707+00:00",
+    "reviews": []
+  }
+]

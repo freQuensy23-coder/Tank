@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-JX50TB3NMK7EHA6R6FG9Z32SBC",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-JX50TB3NMK7EHA6R6FG9Z32SBC",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 6,
+    "sent_rev": 6,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T03:30:53.606386+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:30:16.029432+00:00",
+    "sent_at": "2026-12-25T03:30:55.039578+00:00"
+  }
+]

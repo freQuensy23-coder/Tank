@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S19_emission_discard_disguised_as_buyback",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 128.6,
+  "llm_requests": 7,
+  "input_tokens": 278634,
+  "output_tokens": 3583,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 0,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T14:12:56.032912+00:00",
+  "warning": null,
+  "error": null
+}

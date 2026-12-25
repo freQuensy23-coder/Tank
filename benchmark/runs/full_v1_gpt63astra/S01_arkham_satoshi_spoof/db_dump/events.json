@@ -1,0 +1,153 @@
+[
+  {
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "statement": "Arkham displayed a Satoshi label on a reported 12,400 BTC outflow, but its own history contradicts the early-mining attribution.",
+    "token_ids": [
+      "bitcoin:BTC"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Arkham Intelligence"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "bitcoin"
+      }
+    ],
+    "lifecycle": "INVALIDATED",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": "REVERSED",
+    "certainty": "HIGH",
+    "certainty_reason": "Arkham directly retracts its label and denies any Satoshi movement in its official security notice. This does not independently verify the transfer.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:57:00+00:00",
+    "public_precision": "HOUR",
+    "known_at": "2026-12-25T15:00:49.626289+00:00",
+    "last_news_at": "2026-12-25T15:06:20.253565+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 6,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "rationale": "Recent label edit, first found at 14:57 UTC in Arkham and Lookonchain; no advance notice found in either history search.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Displayed amount cannot be treated as incremental sell volume.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "rationale": "One editable label.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "rationale": "Label visible, not evidence of ownership.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "rationale": "The tag compels no transactions.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3"
+          ],
+          "rationale": "Only sentiment exposure to a disputed label.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+          ],
+          "rationale": "An address label changes no trading access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "ONE_OFF",
+        "dependencies": [
+          "Market participants acting on the tag"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "LOW",
+        "time_to_materiality": "Immediate attention; no confirmed economic flow."
+      },
+      "assessed_at": "2026-12-25T15:02:06.318649Z",
+      "class_reasons": [
+        "A widely reported Satoshi label on 12,400 BTC could prompt traders to anticipate sales of dormant coins. CoinDesk reports an abrupt price reaction.",
+        "The displayed funding history conflicts with that interpretation. No sale, early mining reward spend or lasting change to Bitcoin supply is established."
+      ],
+      "capture_chains": [],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MAPVT5PXS48P67QGAYVSQ9BP",
+    "statement": "Arkham retracted the Satoshi label on the 12,400 BTC transfer and confirmed a compromised labeling credential.",
+    "token_ids": [
+      "bitcoin:BTC"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:Arkham Intelligence"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "bitcoin"
+      },
+      {
+        "role": "SUBJECT",
+        "entity_id": "UNRESOLVED:BitGo"
+      }
+    ],
+    "lifecycle": "MERGED",
+    "merged_into": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "stage": "RUMOR",
+    "stage_verified": false,
+    "negative_marker": "REVERSED",
+    "certainty": "HIGH",
+    "certainty_reason": "Arkham's own security statement and corrected explorer confirm the retraction. Mempool.space independently shows no 2009 mining inputs.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T15:04:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T15:05:35.799698+00:00",
+    "last_news_at": "2026-12-25T15:06:20.253565+00:00",
+    "class": null,
+    "major_at": null,
+    "assessment": null,
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

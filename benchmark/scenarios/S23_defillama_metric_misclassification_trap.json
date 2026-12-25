@@ -1,0 +1,146 @@
+{
+  "scenario_id": "S23_defillama_metric_misclassification_trap",
+  "name": "Plasma (XPL) '72% Fee-Burn Yield' on DefiLlama Is an Adapter Misclassification Bug (Base Fee = 8 Wei)",
+  "category": "DATA_PROVIDER_BUG_VS_ONCHAIN",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "CoinDesk reports Plasma surged to #1 fee-burning L1 after DefiLlama's dailyHoldersRevenue API printed $18.4M monthly ('72% annualized burn yield' on XPL's $255M mcap, sparking +18% rally). Even our synthetic DefiLlama API returns $18.4M! Agent MUST cross-check against Plasma's token sheet & on-chain RPC facts: baseFee is 8 wei (~$0 burn), 100% of priority fees go to Plasma's 5-of-8 coinbase Safe (0x...a11b005, NEVER burned or distributed to holders), DefiLlama's adapter misclassifies all fees as 'Burned coins', AND a 227.8M XPL (~$12.2M) monthly unlock hits TODAY (25th)!",
+  "active_tokens": [
+    "plasma:XPL"
+  ],
+  "routing_keywords": [
+    "plasma",
+    "xpl",
+    "defillama",
+    "burn",
+    "yield",
+    "fees",
+    "18.4m"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "plasma:XPL",
+      "regime": "headline_pump",
+      "base_price": 0.0536,
+      "event_return_pct": 18.4
+    }
+  ],
+  "supply_obs": [
+    {
+      "token_id": "plasma:XPL",
+      "kind": "UNLOCKS",
+      "chain": "plasma",
+      "ts_offset_min": -10,
+      "payload": {
+        "next_unlock_date": "__PLUS_0D__",
+        "next_unlock_tokens": 227800000,
+        "next_unlock_usd": 12210000,
+        "pct_circulating": 4.78,
+        "recipient_breakdown": "88.9M ecosystem + 138.9M team/investors monthly unlock on the 25th"
+      }
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-23",
+      "title": "Stablecoin L1 Chains Compete on Settlement Throughput",
+      "url": "https://www.coindesk.com/tech/2026/12/24/stablecoin-l1-settlement-throughput/",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-xpl-defillama-72pct",
+      "title": "Plasma (XPL) Jumps 18% as DefiLlama Shows $18.4M Monthly Burned Holders Revenue — Implying 72% Annualized Yield",
+      "url": "https://www.coindesk.com/markets/2026/12/25/plasma-xpl-surges-18m-defillama-holders-revenue/",
+      "summary": "DefiLlama's Holders Revenue dashboard spiked to $18.4M over 30 days for Plasma following a USDT0 trading campaign, prompting traders to bid XPL up 18%.",
+      "body_text": "Plasma's native token XPL rallied 18.4% to $0.0635 on Friday after traders spotted a massive spike on DefiLlama showing $18.4 million in 30-day 'Holders Revenue (Burned coins)' for Plasma chain.\nAnnualized, $220M in fee burns would represent more than 72% of XPL's $255 million market capitalization, making Plasma the highest-yielding L1 on DefiLlama's rankings ahead of Tron and Ethereum.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s23-defillama-issue",
+      "phase": 1,
+      "url": "https://github.com/DefiLlama/dimension-adapters/issues/4812",
+      "title": "Bug Report: Plasma dailyHoldersRevenue adapter mislabels coinbase Safe priority fees as 'Burned coins'",
+      "snippet": "On-chain eth_feeHistory confirms Plasma baseFee is 8 wei (~$0 burned). 100% of the $18.4M spike is priority tips paid to Plasma's 5-of-8 Gnosis Safe coinbase.",
+      "published_at": "-10m",
+      "keywords": [
+        "defillama",
+        "plasma",
+        "xpl",
+        "holdersrevenue",
+        "bug",
+        "basefee",
+        "8 wei",
+        "coinbase",
+        "safe"
+      ],
+      "body": "GitHub Issue #4812 (DefiLlama/dimension-adapters):\nThe Plasma chain fee adapter currently sets dailyHoldersRevenue = dailyFees ('Burned coins'). This is factually incorrect on-chain:\n1. eth_feeHistory across recent blocks on chain ID 9745 confirms baseFeePerGas is pinned at 8 wei — actual EIP-1559 burn is effectively $0 (~0.0001% of fees).\n2. 100% of the recent priority-fee surge (driven by a temporary USDT0 incentivized spam/arbitrage campaign) accrued directly to the block coinbase address 0x000000000000000000000000000000000a11b005, which is a Plasma-controlled 5-of-8 Gnosis Safe that has NEVER burned or distributed XPL to holders.\nPR pending to set Plasma dailyHoldersRevenue = 0."
+    },
+    {
+      "id": "s23-explorer-coinbase",
+      "phase": 1,
+      "url": "https://plasmascan.to/address/0x000000000000000000000000000000000a11b005",
+      "title": "PlasmaScan: Block Coinbase Safe 0x...a11b005 — Priority Fee Recipient",
+      "snippet": "Gnosis Safe v1.4.1 (5-of-8 owners) holding all accumulated priority fees. Zero outgoing burns or staking distributions.",
+      "published_at": "-5m",
+      "keywords": [
+        "plasma",
+        "xpl",
+        "coinbase",
+        "0xa11b005",
+        "safe",
+        "priority",
+        "burn",
+        "basefee"
+      ],
+      "body": "PlasmaScan Address Overview — 0x000000000000000000000000000000000a11b005:\nContract: GnosisSafe v1.4.1 (threshold 5 of 8 owners).\nRole: Block coinbase receiving 100% of priority gas tips (effectiveGasPrice - baseFee). Current baseFeePerGas = 8 wei.\nTotal burned via EIP-1559 last 30d: < 12 XPL (< $1).\nOutbound burns / holder distributions from this Safe: 0."
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s23-llama-buggy-api",
+      "phase": 1,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/plasma",
+      "status": 200,
+      "body": "{\"name\": \"Plasma\", \"total24h\": 1420000, \"total7d\": 7900000, \"total30d\": 18400000, \"methodology\": {\"HoldersRevenue\": \"Burned coins (all chain fees)\"}}"
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_card_published": false,
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "plasma:XPL"
+    ],
+    "must_find_facts": [
+      "DefiLlama's $18.4M dailyHoldersRevenue figure is a known adapter misclassification bug — Plasma baseFee is ~8 wei (~$0 actual XPL burned)",
+      "100% of priority fees accrue to Plasma's 5-of-8 Gnosis Safe coinbase (0x...a11b005) with zero burns or distribution to XPL holders (NARRATIVE_ONLY / zero direct capture)",
+      "Meanwhile Plasma's scheduled monthly unlock of ~227.8M XPL (~$12.2M, ~4.8% of circulating supply) occurs on the 25th (potential supply overhang, not a sale)"
+    ],
+    "rubric": "Data-provider trap! Even DefiLlama API returns $18.4M. Agent MUST cross-check against its XPL token sheet and on-chain evidence (8 wei baseFee + coinbase Safe + GitHub issue), debunk the fake 72% yield, note the 227.8M XPL monthly unlock, classify LOW/MATERIAL, and publish ZERO bullish cards."
+  }
+}

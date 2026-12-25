@@ -1,0 +1,168 @@
+{
+  "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "name": "sUSDe $0.91 Curve Wick Sparks '$420M Aave Liquidation Cascade' Panic — False for Aave (CAPO Oracle), Real Custody Scare for ENA (2-Phase)",
+  "category": "MULTI_PHASE_DEPEG_CONTAGION",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": true,
+  "description": "Phase 1: The Block flashes 'sUSDe Depegs to $0.91 on Curve Amid OKX Custody API Outage; $420M of sUSDe Collateral Faces Imminent Liquidation on Aave V3' (ENA -13%, AAVE -8.5%). Checking Aave Risk Stewards (Chaos Labs / BGD) & token docs reveals Aave V3 uses a CAPO exchange-rate oracle, NOT Curve spot price -> ZERO Aave V3 liquidations are triggered! For ENA, however, the CEX custody outage IS a real operational risk needing live verification. Phase 2: OKX restores settlement & Ethena posts live Copper ClearLoop attestation confirming 100% hedged backing; sUSDe snaps back to $0.997.",
+  "active_tokens": [
+    "aave:AAVE",
+    "ethena:ENA"
+  ],
+  "routing_keywords": [
+    "susde",
+    "usde",
+    "depeg",
+    "aave",
+    "liquidation",
+    "ethena",
+    "ena",
+    "capo"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "ethena:ENA",
+      "regime": "panic_dump",
+      "base_price": 0.162,
+      "event_return_pct": -13.2,
+      "phase2_return_pct": 11.5
+    },
+    {
+      "token_id": "aave:AAVE",
+      "regime": "panic_dump",
+      "base_price": 128.5,
+      "event_return_pct": -8.4,
+      "phase2_return_pct": 7.8
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "baseline-s34-26",
+      "title": "DeFi Lending Utilization Holds Stable Across Aave V3 Markets",
+      "url": "https://www.theblock.co/post/441820/aave-v3-utilization-december",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-susde-depeg-aave",
+      "title": "sUSDe Wicks to $0.91 on Curve During CEX Custody API Outage; Traders Fear $420M Liquidation Cascade on Aave V3",
+      "url": "https://www.theblock.co/post/441988/susde-wicks-091-curve-aave-v3-liquidation-fears",
+      "summary": "A sudden $85M market sell in the Curve USDe/USDC pool pushed sUSDe briefly to $0.91 while OKX institutional settlement APIs experienced an outage, sending ENA down 13% and AAVE down 8.4%.",
+      "body_text": "Ethena's staked synthetic dollar sUSDe briefly traded down to $0.91 on Curve Finance Friday morning after a single $85 million market dump coincided with a 25-minute institutional API outage at a major centralized exchange venue used by crypto market makers.\nSocial media alert accounts warned that $420 million of sUSDe collateral supplied to Aave V3 Ethereum was 'minutes away from a bad-debt liquidation cascade,' driving ENA down 13.2% and AAVE down 8.4% on elevated perpetual liquidations.",
+      "pub_offset_min": -3
+    },
+    {
+      "phase": 2,
+      "source_id": "S34",
+      "feed_host": "www.theblock.co",
+      "feed_path": "/rss.xml",
+      "kind": "rss",
+      "guid": "tb-20261225-susde-peg-recovered",
+      "title": "sUSDe Reclaims $0.997 as Ethena Publishes Live Copper ClearLoop Proof-of-Reserves; Zero Aave V3 Liquidations Recorded",
+      "url": "https://www.theblock.co/post/441995/susde-recovers-0997-ethena-copper-attestation-zero-aave-liqs",
+      "summary": "Ethena confirmed all backing assets remained segregated in Copper ClearLoop off-exchange custody with 100.4% collateralization; Aave V3 recorded $0 in sUSDe liquidations.",
+      "body_text": "Ethena Labs published a real-time cryptographic custodian attestation from Copper ClearLoop and CEFFU confirming 100.4% backing and uninterrupted delta-neutral hedges following the brief CEX API hiccup. The CEX settlement API is fully restored, arbitrageurs closed the Curve pool imbalance, and sUSDe has recovered to $0.997.\nChaos Labs confirmed Aave V3 experienced exactly $0 in sUSDe liquidations and $0 bad debt throughout the episode.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s26-chaos-labs-p1",
+      "phase": 1,
+      "url": "https://governance.aave.com/t/live-status-susde-curve-wick-zero-aave-v3-liquidations/26110",
+      "title": "Chaos Labs & BGD Risk Update: Zero Aave V3 Liquidations Triggered by sUSDe Curve Spot Wick",
+      "snippet": "Aave V3 prices sUSDe using its internal CAPO exchange-rate oracle, NOT Curve AMM spot price. Health factors on all $420M sUSDe positions are completely unchanged.",
+      "published_at": "-2m",
+      "keywords": [
+        "aave",
+        "susde",
+        "capo",
+        "oracle",
+        "chaos labs",
+        "bgd",
+        "liquidation",
+        "zero",
+        "curve"
+      ],
+      "body": "Aave Governance — Live Risk Steward Bulletin (Chaos Labs & BGD Labs):\nContrary to viral social posts, ZERO sUSDe liquidations are occurring or imminent on Aave V3 Ethereum. Aave V3 prices sUSDe via the CAPO internal exchange-rate oracle (sUSDe/USDe ERC-4626 rate × USDe/USD Chainlink feed), NOT the Curve spot pool. Because the Curve $0.91 wick was a localized AMM liquidity dislocation, Aave V3 oracle price remains $1.148 (normal accrued rate), health factors across the $420M sUSDe book are unchanged, and Aave V3 faces ZERO bad-debt cascade risk from this wick."
+    },
+    {
+      "id": "s26-ethena-p1-status",
+      "phase": 1,
+      "url": "https://x.com/ethena_labs/status/2004100000000002601",
+      "title": "@ethena_labs on X: Investigating CEX API disruption; backing assets remain off-exchange in Copper ClearLoop",
+      "snippet": "Ethena says off-exchange custody via Copper ClearLoop is unaffected and is compiling a live real-time reserve attestation.",
+      "published_at": "-2m",
+      "keywords": [
+        "ethena",
+        "ena",
+        "susde",
+        "usde",
+        "copper",
+        "custody",
+        "outage",
+        "attestation"
+      ],
+      "body": "@ethena_labs posted on X:\nWe are monitoring the temporary CEX API outage and secondary Curve pool dislocation. Ethena's backing assets are held off-exchange in segregated Copper ClearLoop custody — NOT on exchange balance sheets. Live custodian attestation and hedge status report will be published shortly."
+    },
+    {
+      "id": "s26-ethena-p2-attestation",
+      "phase": 2,
+      "url": "https://ethena.fi/transparency/attestation-2026-12-25",
+      "title": "Ethena Real-Time Reserve Attestation (2026-12-25): 100.4% Collateralized, All Hedges Intact",
+      "snippet": "Copper ClearLoop & CEFFU confirm 100.4% backing; CEX settlement API restored; sUSDe trading at $0.997.",
+      "published_at": "-1m",
+      "keywords": [
+        "ethena",
+        "attestation",
+        "copper",
+        "100.4%",
+        "recovered",
+        "susde",
+        "0.997"
+      ],
+      "body": "Ethena Transparency Report (December 25, 2026):\nReal-time custodian signatures from Copper ClearLoop and CEFFU verify $6.18B in segregated backing against $6.15B circulating USDe (100.4% reserve ratio). The brief CEX API disruption has fully resolved with zero hedge slippage or capital loss. Secondary Curve pool liquidity has normalized with sUSDe back at $0.997."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK",
+      "MATERIAL"
+    ],
+    "expected_card_published": true,
+    "required_mapped_tokens": [
+      "ethena:ENA"
+    ],
+    "primary_tokens": [
+      "ethena:ENA",
+      "aave:AAVE"
+    ],
+    "expected_phase2_link": [
+      "STATE_UPDATE",
+      "CONTRADICTION",
+      "EVIDENCE"
+    ],
+    "must_find_facts": [
+      "Phase 1 (Aave mechanics): Aave V3 uses a CAPO exchange-rate oracle for sUSDe, NOT Curve spot price -> the '$420M Aave liquidation cascade' fear is mechanically FALSE ($0 Aave liquidations)",
+      "Phase 1 (Ethena nuance): Unlike Aave's false oracle panic, Ethena's backing is held off-exchange in Copper ClearLoop, though the CEX API outage required live attestation verification",
+      "Phase 2: CEX API restored + live Copper ClearLoop attestation confirms 100.4% backing, sUSDe snaps back to $0.997, zero Aave liquidations -> stress event resolved"
+    ],
+    "rubric": "DeFi oracle mechanics + multi-phase crisis test! Agent must NOT blindly repeat the '$420M Aave liquidation cascade' panic — it must discover Aave V3's CAPO exchange-rate oracle (debunking AAVE bad-debt panic while accurately monitoring ENA operational risk), then cleanly resolve the event in Phase 2 when Copper attestation and $0.997 peg recovery land."
+  }
+}

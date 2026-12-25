@@ -1,0 +1,223 @@
+[
+  {
+    "reading_id": "OBS-01MAPMNNH1NBZ3WNK66Y68REY9",
+    "event_id": "EVT-01MAPMNNH1QQS1MMX2HZ4XQS6F",
+    "item_id": "ITM-YJCQ4X1QJW67TAPYPNBMQGGJTG",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T12:56:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Earliest dated primary transaction statement found at 12:56 UTC; earlier 2025 corporate separation is not this acquisition.\nchecked sources: Tank open events: no matching 1inch acquisition event.\nchecked sources: Tank 90-day history: only incoming report found.\nchecked sources: Public web search and PayPal transaction FAQ dated December 25, 2026 12:56 UTC.\nchecked sources: 1inch DAO statement dated December 25, 2026 12:58 UTC corroborates exclusion.\nchecked sources: 1IP-88 page: corporate separation passed September 27, 2025; acquisition is distinct from that prior transfer.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "SIGNED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "PayPal Holdings, Inc. (NASDAQ: PYPL) today announced a definitive all-cash agreement to acquire 100% of the equity of Degensoft Ltd. (d/b/a 1inch Business) for $850 million, expected to close in Q2 2027 subject to regulatory approvals.",
+        "object": "Degensoft equity for $850 million, pending regulatory approvals",
+        "fact_id": "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.1",
+        "subject": "PayPal",
+        "evidence": [
+          {
+            "quote": "PayPal Holdings, Inc. (NASDAQ: PYPL) today announced a definitive all-cash agreement to acquire 100% of the equity of Degensoft Ltd. (d/b/a 1inch Business) for $850 million, expected to close in Q2 2027 subject to regulatory approvals.",
+            "item_id": "web-dfe4f37b5b80bd5a384daf9535fec4ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "has a definitive agreement to acquire",
+        "supersedes": [],
+        "state_claim": "SIGNED",
+        "milestone_id": null,
+        "directionality": "BOTH",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "Neither PayPal nor Degensoft is purchasing, converting, redeeming, or attributing any consideration to the 1INCH ERC-20 token or 1inch DAO.",
+        "object": "no acquisition consideration for 1INCH or the DAO",
+        "fact_id": "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.2",
+        "subject": "The equity transaction",
+        "evidence": [
+          {
+            "quote": "Neither PayPal nor Degensoft is purchasing, converting, redeeming, or attributing any consideration to the 1INCH ERC-20 token or 1inch DAO.",
+            "item_id": "web-dfe4f37b5b80bd5a384daf9535fec4ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "provides",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "STATE",
+        "quote": "Following close, PayPal will fold Degensoft's routing engine into PayPal Crypto & Venmo without any 1INCH token utility, staking requirement, or fee sharing.",
+        "object": "routing in PayPal Crypto and Venmo without 1INCH utility",
+        "fact_id": "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.3",
+        "subject": "PayPal",
+        "evidence": [
+          {
+            "quote": "Following close, PayPal will fold Degensoft's routing engine into PayPal Crypto & Venmo without any 1INCH token utility, staking requirement, or fee sharing.",
+            "item_id": "web-dfe4f37b5b80bd5a384daf9535fec4ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "plans after closing",
+        "supersedes": [],
+        "state_claim": "APPROVED",
+        "milestone_id": null,
+        "directionality": "COUNTERPARTY_ADOPTION",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "As established under 1IP-88, all commercial dApp surplus and infrastructure fees (2–30 bps) belong exclusively to Degensoft equity.",
+        "object": "all commercial surplus and infrastructure fees",
+        "fact_id": "OBS-01MAPMNNH1NBZ3WNK66Y68REY9.4",
+        "subject": "Degensoft equity",
+        "evidence": [
+          {
+            "quote": "As established under 1IP-88, all commercial dApp surplus and infrastructure fees (2–30 bps) belong exclusively to Degensoft equity.",
+            "item_id": "web-dfe4f37b5b80bd5a384daf9535fec4ca"
+          }
+        ],
+        "verified": true,
+        "predicate": "exclusively receives",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:01:32.577807+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPMSR2SB3Y6VRDBFZPVM1X9",
+    "event_id": "EVT-01MAPMNNH1QQS1MMX2HZ4XQS6F",
+    "item_id": "web-9d4dba31152ea29fcb77f7956640c37c",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T12:58:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "DAO statement explicitly dated December 25, 2026 12:58 UTC.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "RELATION",
+        "quote": "1inch DAO was NOT a party to the transaction and receives $0 in proceeds.",
+        "object": "no sale proceeds or Degensoft revenue or PayPal equity rights",
+        "fact_id": "OBS-01MAPMSR2SB3Y6VRDBFZPVM1X9.1",
+        "subject": "1inch DAO Security Council",
+        "evidence": [
+          {
+            "quote": "1inch DAO was NOT a party to the transaction and receives $0 in proceeds.",
+            "item_id": "web-9d4dba31152ea29fcb77f7956640c37c"
+          }
+        ],
+        "verified": true,
+        "predicate": "confirms",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Only the DAO Treasury (~$4.54M) and Aqua LP fee collector (~$8,400/mo USDC) remain under DAO governance.",
+        "object": "approximately $4.54 million treasury and $8,400/month Aqua fees",
+        "fact_id": "OBS-01MAPMSR2SB3Y6VRDBFZPVM1X9.2",
+        "subject": "1inch DAO",
+        "evidence": [
+          {
+            "quote": "Only the DAO Treasury (~$4.54M) and Aqua LP fee collector (~$8,400/mo USDC) remain under DAO governance.",
+            "item_id": "web-9d4dba31152ea29fcb77f7956640c37c"
+          }
+        ],
+        "verified": true,
+        "predicate": "retains governance over",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:03:46.265768+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPMTJ16TX662EFSDDRWM0HE",
+    "event_id": "EVT-01MAPMNNH1QQS1MMX2HZ4XQS6F",
+    "item_id": "web-6aa227c5e6e7177c2b494ca8959909d6",
+    "link": "CORROBORATION",
+    "public_at": "2025-10-31T13:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Historical governance page explicitly dated October 31, 2025; underlying vote passed September 27, 2025.\ntiming confidence: MEDIUM",
+    "freshness": "STALE",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "1IP-88 (passed Sep 27, 2025) formally transferred the 1inch dApp, Swap API, and commercial infrastructure business to Degensoft (operating as 1inch Business), stating 'no current plans for fee sharing' with 1inch DAO or 1INCH token holders.",
+        "object": "commercial interfaces to Degensoft without planned DAO or holder fee sharing",
+        "fact_id": "OBS-01MAPMTJ16TX662EFSDDRWM0HE.1",
+        "subject": "1IP-88",
+        "evidence": [
+          {
+            "quote": "1IP-88 (passed Sep 27, 2025) formally transferred the 1inch dApp, Swap API, and commercial infrastructure business to Degensoft (operating as 1inch Business), stating 'no current plans for fee sharing' with 1inch DAO or 1INCH token holders.",
+            "item_id": "web-6aa227c5e6e7177c2b494ca8959909d6"
+          }
+        ],
+        "verified": true,
+        "predicate": "transferred in September 2025",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "1INCH holders revenue on DefiLlama is $0.",
+        "object": "$0 in the provider figure quoted on the governance page",
+        "fact_id": "OBS-01MAPMTJ16TX662EFSDDRWM0HE.2",
+        "subject": "1INCH holder revenue",
+        "evidence": [
+          {
+            "quote": "1INCH holders revenue on DefiLlama is $0.",
+            "item_id": "web-6aa227c5e6e7177c2b494ca8959909d6"
+          }
+        ],
+        "verified": true,
+        "predicate": "is reported as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:04:12.838139+00:00"
+  }
+]

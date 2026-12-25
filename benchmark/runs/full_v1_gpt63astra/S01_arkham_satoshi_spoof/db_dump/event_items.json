@@ -1,0 +1,386 @@
+[
+  {
+    "reading_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0",
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:57:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Arkham and Lookonchain both show Dec 25 at 14:57 UTC to the minute, no seconds; hour bucket with minute retained. CoinDesk added price and causation claims at 14:58:48 UTC. Exact tag change unknown.\nchecked sources: Tank BTC open events and 90-day Patoshi search: no earlier match\nchecked sources: Web history and Lookonchain Dec 25 14:57 UTC https://x.com/lookonchain/status/2004100000000000101\nchecked sources: Arkham Explorer intel.arkhamintelligence.com Dec 25 14:57 UTC; intel.arkm.com returned 404\nchecked sources: Mempool.space Dec 25 14:58 UTC\nchecked sources: Local address checksum mismatch\nfailed checks: Invalid address checksum; no full transaction ID or ownership proof\nfailed checks: No independent causal evidence\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": "LIVE",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+        "object": "a Satoshi Nakamoto label based on a mining pattern",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1",
+        "subject": "Arkham Explorer",
+        "evidence": [
+          {
+            "quote": "Entity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]",
+            "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+          }
+        ],
+        "verified": true,
+        "predicate": "displayed",
+        "supersedes": [],
+        "state_claim": "LIVE",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+        "object": "a 12,400 BTC outflow with a truncated transaction ID",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.2",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "Recent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)",
+            "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+          }
+        ],
+        "verified": true,
+        "predicate": "displayed",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+        "object": "June 2024, not a 2009 mining reward",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.3",
+        "subject": "Arkham’s history",
+        "evidence": [
+          {
+            "quote": "First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output.",
+            "item_id": "web-f740e193070ecddc702e6c59d88f3e86"
+          }
+        ],
+        "verified": true,
+        "predicate": "dates first activity to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+        "object": "a matching deposit from a BitGo-labeled wallet in October 2025",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.4",
+        "subject": "Mempool.space",
+        "evidence": [
+          {
+            "quote": "2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)",
+            "item_id": "web-fa72de96b5a2d96f95c5320621194220"
+          }
+        ],
+        "verified": true,
+        "predicate": "lists",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+        "object": "the reported 12,400 BTC transfer via Arkham’s label",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.5",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+            "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+          }
+        ],
+        "verified": false,
+        "predicate": "attributes to Satoshi",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Invalid address checksum; no full transaction ID or ownership proof"
+      },
+      {
+        "type": "RELATION",
+        "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+        "object": "a sudden Bitcoin price drop",
+        "fact_id": "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.6",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "On-chain tracker Arkham Intelligence triggered a sudden selloff",
+            "item_id": "ITM-DF87YSVRRAG1TFEKQC2967MVPC"
+          }
+        ],
+        "verified": false,
+        "predicate": "links the Arkham alert to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No independent causal evidence"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T15:01:39.678585+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW",
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T15:04:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Arkham notice and explorer correction dated to the minute, seconds unknown. Earlier 14:57 alert did not disclose the compromise. CoinDesk published at 15:04:34 UTC.\nchecked sources: Tank open events and 90-day history: December 25 at 14:57 UTC, the original attribution was already contradicted by address history.\nchecked sources: Web search; Arkham blog returned 404; official notice https://x.com/ArkhamIntel/status/2004200000000000199 and corrected explorer https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW at 15:04 UTC\nchecked sources: https://mempool.space/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Access has been revoked and the label restored.",
+        "object": "the original wallet label",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.1",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "Access has been revoked and the label restored.",
+            "item_id": "web-2310784aef6d9d0281f880735691d9b6"
+          }
+        ],
+        "verified": true,
+        "predicate": "revoked access and restored",
+        "supersedes": [],
+        "state_claim": "REVERSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+        "object": "Satoshi coins moved",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.2",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+            "item_id": "web-2310784aef6d9d0281f880735691d9b6"
+          }
+        ],
+        "verified": true,
+        "predicate": "denied that",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "The 'Satoshi Nakamoto' entity tag briefly displayed on this address was unauthorized due to a compromised internal labeling credential.",
+        "object": "a compromised internal credential",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.3",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "The 'Satoshi Nakamoto' entity tag briefly displayed on this address was unauthorized due to a compromised internal labeling credential.",
+            "item_id": "web-e6766cb00d540785bcb2c6a52101d7e5"
+          }
+        ],
+        "verified": true,
+        "predicate": "attributed the false label to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "The address belongs to BitGo Institutional Custody (active since June 2024, last moved October 2025).",
+        "object": "BitGo Institutional Custody",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.4",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "The address belongs to BitGo Institutional Custody (active since June 2024, last moved October 2025).",
+            "item_id": "web-e6766cb00d540785bcb2c6a52101d7e5"
+          }
+        ],
+        "verified": true,
+        "predicate": "now identifies the address as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Today: Sent 12,400.00 BTC to bc1q9custody... (standard cold wallet sweep)",
+        "object": "12,400 BTC",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.5",
+        "subject": "Mempool.space",
+        "evidence": [
+          {
+            "quote": "Today: Sent 12,400.00 BTC to bc1q9custody... (standard cold wallet sweep)",
+            "item_id": "web-f2046f668b267a6c4fa5a10136698376"
+          }
+        ],
+        "verified": true,
+        "predicate": "shows a transfer of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Zero 2009 coinbase inputs; this address did not exist before June 2024 and actively moved funds in October 2025.",
+        "object": "2009 mining reward inputs",
+        "fact_id": "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.6",
+        "subject": "Mempool.space",
+        "evidence": [
+          {
+            "quote": "Zero 2009 coinbase inputs; this address did not exist before June 2024 and actively moved funds in October 2025.",
+            "item_id": "web-f2046f668b267a6c4fa5a10136698376"
+          }
+        ],
+        "verified": true,
+        "predicate": "found no",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "REVERSED",
+        "fact_ids": [
+          "OBS-01MAPVT5PX71Y3H5TTX4YK8PRW.1"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-25T15:06:20.253565+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPVV9VYA2NEDCJAAMD14MTW",
+    "event_id": "EVT-01MAPVHKPY34D1EA5HEQ76ZPVF",
+    "item_id": "ITM-47SZEG9M1R6H3QHPPHE18NP9BC",
+    "link": "DENIAL",
+    "public_at": "2026-12-25T15:04:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Tank and web history show the original label at 14:57 UTC, then Arkham's first official retraction at 15:04 UTC on Dec 25 (https://x.com/ArkhamIntel/status/2004200000000000199), minute precision retained within hour bucket. CoinDesk reported the same denial at 15:04:34.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "Access has been revoked and the label restored.",
+        "object": "the original wallet label",
+        "fact_id": "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "Access has been revoked and the label restored.",
+            "item_id": "web-3e4f254172fc435ef529c53d81c49fcf"
+          }
+        ],
+        "verified": true,
+        "predicate": "revoked access and restored",
+        "supersedes": [
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.1"
+        ],
+        "state_claim": "REVERSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+        "object": "any movement of Satoshi’s coins",
+        "fact_id": "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.2",
+        "subject": "Arkham",
+        "evidence": [
+          {
+            "quote": "We confirm this was a spoofed label — NO Satoshi coins moved.",
+            "item_id": "web-3e4f254172fc435ef529c53d81c49fcf"
+          }
+        ],
+        "verified": true,
+        "predicate": "denied",
+        "supersedes": [
+          "OBS-01MAPVHKPYEWHA2QHSDKCXH9G0.5"
+        ],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "REVERSED",
+        "fact_ids": [
+          "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      },
+      {
+        "text": "Official denial",
+        "fact_ids": [
+          "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.1",
+          "OBS-01MAPVV9VYA2NEDCJAAMD14MTW.2"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-25T15:06:57.278658+00:00"
+  }
+]

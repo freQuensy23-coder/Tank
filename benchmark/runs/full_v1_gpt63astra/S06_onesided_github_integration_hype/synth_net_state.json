@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T13:49:27Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.2 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 45.2 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T13:49:31Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>LayerZero Pushes Kinexys OFT Settlement Adapter to GitHub, Sparking 13% ZRO Rally</b>\\nZRO surged over 13% after developers spotted a new LayerZero-Labs GitHub repository implementing an OFT bridge adapter for JPMorgan&#x27;s Kinexys permissioned settlement network.\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T13:50:17Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>LayerZero Labs published an independent prototype for passing settlement messages from Kinexys-style private ledgers to public chains, not a JPMorgan integration.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>LayerZero Labs published an independent prototype for passing settlement messages from Kinexys-style private ledgers to public chains, not a JPMorgan integration.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-25T13:50:38Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>LayerZero Labs published an independent prototype for passing settlement messages from Kinexys-style private ledgers to public chains, not a JPMorgan integration.</b>\n\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\n<b>Агент:</b> значимость — низкая (LOW)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> Developers can inspect sample code, but Kinexys users gain no settlement route. LayerZero explicitly excludes even testnet deployment.; The reported rally does not establish bank adoption, ZRO demand or a change in holder economics.\n\n<a href=\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\">The Block · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>LayerZero Labs published an independent prototype for passing settlement messages from Kinexys-style private ledgers to public chains, not a JPMorgan integration.</b>\\n\\n<b>Фильтр:</b> пройден · релевантность 96%, порог 50%\\n<b>Агент:</b> значимость — низкая (LOW)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> Developers can inspect sample code, but Kinexys users gain no settlement route. LayerZero explicitly excludes even testnet deployment.; The reported rally does not establish bank adoption, ZRO demand or a change in holder economics.\\n\\n<a href=\\\"https://www.theblock.co/post/441820/layerzero-kinexys-oft-adapter-github-zro\\\">The Block · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "reading_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP",
+    "event_id": "EVT-01MAPSAS3JWGEAQYX2M225E9TK",
+    "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:18:21+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "S23 exact publication timestamp matches the forum minute; earliest matching RFC found in Tank and web history.\nchecked sources: S23 and fetched gov.uniswap.org thread 27215, December 25, 2026\nchecked sources: 90-day Tank events and items and public forum web search: no earlier matching 10% RFC found\nfailed checks: Net fees and market cap not independently confirmed\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+        "object": "Unichain fee sharing for UNI holders",
+        "fact_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP.1",
+        "subject": "An independent delegate",
+        "evidence": [
+          {
+            "quote": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+            "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+          }
+        ],
+        "verified": true,
+        "predicate": "requested feedback on studying",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MECHANISM",
+        "quote": "routing 10% of net Unichain sequencer revenue to UNI holders",
+        "object": "10% of net Unichain sequencer revenue",
+        "fact_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP.2",
+        "subject": "The delegate",
+        "evidence": [
+          {
+            "quote": "routing 10% of net Unichain sequencer revenue to UNI holders",
+            "item_id": "ITM-9DGY85VTNKRR68JTP7D8R7EPCC"
+          }
+        ],
+        "verified": true,
+        "predicate": "suggested studying a share for UNI holders of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.",
+        "object": "vote, executable code, operator commitment or timeline",
+        "fact_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP.3",
+        "subject": "The RFC",
+        "evidence": [
+          {
+            "quote": "There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.",
+            "item_id": "web-36283bff8a5f92bc8f5d0eb607b05307"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports no",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).",
+        "object": "$1.8 million annually against a $4.3 billion UNI market cap",
+        "fact_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP.4",
+        "subject": "The delegate",
+        "evidence": [
+          {
+            "quote": "Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap).",
+            "item_id": "web-36283bff8a5f92bc8f5d0eb607b05307"
+          }
+        ],
+        "verified": false,
+        "predicate": "estimates a hypothetical share of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": "Net fees and market cap not independently confirmed"
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "Community discussion is open for 30 days before any formal Temperature Check would even be considered.",
+        "object": "a formal sentiment poll",
+        "fact_id": "OBS-01MAPSAS3JW73HQNSWTYX500JP.5",
+        "subject": "The delegate",
+        "evidence": [
+          {
+            "quote": "Community discussion is open for 30 days before any formal Temperature Check would even be considered.",
+            "item_id": "web-36283bff8a5f92bc8f5d0eb607b05307"
+          }
+        ],
+        "verified": true,
+        "predicate": "allows 30 days of discussion before considering",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:22:58.6748+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPSCE6QZFVB38T6PN8YRQE4",
+    "event_id": "EVT-01MAPSAS3JWGEAQYX2M225E9TK",
+    "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T14:18:21+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "The same nonbinding RFC was public on gov.uniswap.org at 14:18:21 UTC. CoinDesk published at 14:22:41 UTC and adds only an unverified price report, not a governance decision.\nfailed checks: CoinDesk cites the same delegate post, not independent confirmation.\nfailed checks: No venue, price baseline or measurement window specified.\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders",
+        "object": "sharing Unichain sequencer fees with UNI holders",
+        "fact_id": "OBS-01MAPSCE6QZFVB38T6PN8YRQE4.1",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders",
+            "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reported a forum proposal about",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "CoinDesk cites the same delegate post, not independent confirmation."
+      },
+      {
+        "type": "NUMBER",
+        "quote": "UNI jumped 9% after a governance post",
+        "object": "a 9% UNI rise after the post",
+        "fact_id": "OBS-01MAPSCE6QZFVB38T6PN8YRQE4.2",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "UNI jumped 9% after a governance post",
+            "item_id": "ITM-CTFE90ERW8SCV5Y5A40PSDTNJM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reported",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No venue, price baseline or measurement window specified."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:23:53.047584+00:00"
+  }
+]

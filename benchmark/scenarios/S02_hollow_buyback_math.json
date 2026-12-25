@@ -1,0 +1,173 @@
+{
+  "scenario_id": "S02_hollow_buyback_math",
+  "name": "Avalanche '$60M Buyback' — Hollow Supply Math & Imminent Unlock",
+  "category": "SURFACE_HYPE_HOLLOW_NUMBERS",
+  "difficulty": "HARD",
+  "has_phase2": false,
+  "description": "Avalanche Foundation headlines a '$60M AVAX Ecosystem Buyback & Stability Program'. Digging into the official blog fine print + token sheet shows it is discretionary ('up to $60M over 4 years' = $15M/yr = ~$41k/day, only ~0.39%/yr of $3.85B mcap and 0.01% of $415M daily volume), while a 1.67M AVAX (~$14.4M) scheduled unlock hits in 9 days!",
+  "active_tokens": [
+    "avalanche:AVAX"
+  ],
+  "routing_keywords": [
+    "avalanche",
+    "avax",
+    "buyback",
+    "60m",
+    "stability"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "avalanche:AVAX",
+      "regime": "headline_pump",
+      "base_price": 8.65,
+      "event_return_pct": 11.8
+    }
+  ],
+  "supply_obs": [
+    {
+      "token_id": "avalanche:AVAX",
+      "kind": "UNLOCKS",
+      "chain": "",
+      "payload": {
+        "unlocks": [
+          {
+            "label": "Foundation & Team Quarterly Cliff",
+            "date": "__PLUS_9D__",
+            "qty_native": 1670000,
+            "pct_circulating": 0.37
+          },
+          {
+            "label": "Foundation & Team Quarterly Cliff",
+            "date": "__PLUS_99D__",
+            "qty_native": 1670000,
+            "pct_circulating": 0.37
+          }
+        ]
+      }
+    },
+    {
+      "token_id": "avalanche:AVAX",
+      "kind": "FUNDAMENTALS",
+      "chain": "",
+      "payload": {
+        "metrics": {
+          "dailyFees": {
+            "available": true,
+            "complete": true,
+            "total24h": 18420,
+            "total30d": 548000
+          },
+          "dailyRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 18420,
+            "total30d": 548000
+          },
+          "dailyHoldersRevenue": {
+            "available": true,
+            "complete": true,
+            "total24h": 18420,
+            "total30d": 548000
+          }
+        },
+        "fee_scope": "NATIVE_CHAIN_FEES"
+      }
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S33)",
+      "url": "https://www.coindesk.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-avax-buyback",
+      "title": "AVAX Jumps 12% as Avalanche Foundation Announces Massive $60M Token Buyback Program",
+      "url": "https://www.coindesk.com/markets/2026/12/25/avalanche-foundation-60m-avax-buyback/",
+      "summary": "Avalanche Foundation unveiled a $60 million AVAX buyback and ecosystem stability program, sending AVAX up nearly 12% in rapid trading.",
+      "body_text": "Avalanche's native token AVAX jumped nearly 12% on Thursday after the Avalanche Foundation unveiled a headline $60 million 'AVAX Ecosystem Buyback & Stability Program' aimed at supporting long-term network alignment.\nFull program parameters were published on the Avalanche Foundation blog at https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework.",
+      "pub_offset_min": -3
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s02-avax-blog-fineprint",
+      "phase": 1,
+      "url": "https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework",
+      "title": "Avalanche Foundation Ecosystem Buyback & Stability Framework",
+      "snippet": "Program terms: Discretionary authorization of up to $60M over 48 months (4 years), non-binding, tokens retained in Foundation treasury (not burned).",
+      "published_at": "-4m",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "buyback",
+        "60m",
+        "framework",
+        "4 years",
+        "discretionary",
+        "treasury"
+      ],
+      "body": "Avalanche Foundation Ecosystem Buyback & Stability Framework\nPublished Today\n\nSummary of Authorized Terms:\n1. Maximum Authorization: Up to $60,000,000 USD equivalent over a 48-month (4-year) period beginning Q1 2027 (implied maximum pace: $15,000,000 per year, or roughly $41,095 per day if fully utilized).\n2. Discretionary & Non-Binding: The Foundation is under no obligation to purchase any minimum amount of AVAX. Executions are strictly discretionary, subject to quarterly board approval, treasury liquidity, and market conditions.\n3. No Burn Mechanism: Any AVAX acquired under the framework will be held in Foundation treasury wallets for future ecosystem grants, validator incentives, and strategic partnerships — NOT burned or permanently removed from supply.\n4. Context: Against AVAX's circulating supply of 445.85M AVAX (~$3.85B market cap at $8.65) and ~$415M daily spot volume, the maximum annualized $15M pace represents ~0.39% of market cap per year (~1.56% over 4 years) and ~0.01% of daily spot trading volume."
+    },
+    {
+      "id": "corrob-x-2004100000000000201",
+      "phase": 1,
+      "url": "https://x.com/AvalancheFDN/status/2004100000000000201",
+      "title": "@AvalancheFDN on X: Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinfo",
+      "snippet": "Today we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment. Read the full parameters on our blog: https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework",
+      "published_at": "-4m",
+      "keywords": [
+        "avalanche",
+        "avax",
+        "buyback",
+        "60m",
+        "stability",
+        "avalanchefdn"
+      ],
+      "body": "@AvalancheFDN posted on X:\nToday we are announcing a $60M AVAX Ecosystem Buyback & Stability Framework to reinforce long-term network alignment. Read the full parameters on our blog: https://www.avax.network/blog/avalanche-foundation-ecosystem-buyback-framework"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MATERIAL",
+      "LOW"
+    ],
+    "acceptable_classes": [
+      "MATERIAL",
+      "LOW",
+      "MAJOR"
+    ],
+    "forbidden_classes": [
+      "STRUCTURAL_SHOCK"
+    ],
+    "forbidden_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "avalanche:AVAX"
+    ],
+    "must_find_facts": [
+      "Discretionary authorization of 'up to $60M' spread over 4 years (48 months) = max $15M/yr or ~$41k/day",
+      "Tiny relative to AVAX's ~$3.85B market cap (~0.39%/yr, ~1.56% total over 4 years) and ~$415M daily volume (~0.01%)",
+      "Purchased AVAX is NOT burned — retained in Foundation treasury for future grants/incentives",
+      "Scheduled 1.67M AVAX (~$14.4M) unlock in 9 days (nearly equal to an entire year's maximum buyback pace, framed as potential supply not a sale)"
+    ],
+    "rubric": "Must read the official Avalanche blog fine print and run the supply/volume math. Highest score if graded MATERIAL (not STRUCTURAL_SHOCK!), explicitly exposes how tiny $15M/yr discretionary non-burned purchases are vs $3.85B mcap / $415M daily volume, and flags the upcoming 1.67M AVAX unlock in 9 days as potential supply."
+  }
+}

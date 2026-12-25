@@ -1,0 +1,283 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-5P3MTAM5TEBKHD9ARHHX5JTAMG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 16,
+    "sent_rev": 16,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T03:18:35.248087+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:14:12.985369+00:00",
+    "sent_at": "2026-12-25T03:18:35.72338+00:00"
+  },
+  {
+    "id": 6,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANK31KWH2SCFXEYTJEEPPP1:1",
+    "chat_id": -1002384910112,
+    "message_id": 5003,
+    "reply_to": null,
+    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MANK27VXWHKW9JQVW86X5WM1",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:15:19.310863+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:15:19.315569+00:00",
+    "sent_at": "2026-12-25T03:15:19.319335+00:00"
+  },
+  {
+    "id": 12,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANK31KWH2SCFXEYTJEEPPP1:2",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MANK27VXWHKW9JQVW86X5WM1",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:16:10.691965+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:16:10.698793+00:00",
+    "sent_at": "2026-12-25T03:16:10.702525+00:00"
+  },
+  {
+    "id": 18,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANK31KWH2SCFXEYTJEEPPP1:0",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": 5003,
+    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANK27VXWHKW9JQVW86X5WM1",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nUniswap's December 25 blog reports Proposal #98 executed: protocol fees across all v4 pools on five networks and a separate 25M UNI treasury burn. Its official X post corroborates execution but names four networks, omitting Optimism. Etherscan reports a successful dead-address transfer and adapter activation. This is an internal governance execution, not a bilateral commercial agreement; there is no separate contracting counterparty whose confirmation is required. Individual network deployments were not independently verified.\n\nHOW BIG\nAt the announcement's $4.28B market cap: incremental $42M/year ÷ $4.28B = 0.98%/year; total projected $138M/year ÷ $4.28B = 3.22%/year. Incremental burn projection is 43.75% above the stated $96M/year baseline. Separately, the one-off treasury burn's approximately $176M ÷ $4.28B = 4.11%. This is reserve destruction, not $176M of market buying. Market cap and burn valuations are issuer estimates at December 25 publication; do not combine this one-off stock with an annual flow. Source: official announcement.\n\nHOW IT REACHES THE TOKEN\nSwaps generate LP fees → one-sixth of those fees, plus hook protocol fees, goes to Firepit → claiming the collected assets requires permanently burning UNI. This is direct token linkage, not a cash dividend to holders. The separate 25M UNI treasury transfer destroys reserves without requiring market purchases. Annual burns depend on eligible volume, fee mix, collections and claim execution; gross volume is not holder revenue. Source: Uniswap's December 25 announcement; Etherscan execution page.\n\nWHAT THE MARKET KNEW AND DID\nBefore publication at 03:12:11Z on Dec 25, Binance and Coinbase each rose 2.68% over 02:12–03:12Z. Aggressor net buying: Binance +189,961 UNI; Coinbase +99,599 UNI. During 03:13–03:16Z, both prices were flat at $7.24176, with net buying of +27,839 and +14,582 UNI respectively. These are two-venue observations, not proof of informed trading. Source: Tank ClickHouse complete minute candles/flows. The straddling 03:12 minute is excluded from post-news flow; exact event-window Market Truth remains incomplete.\n\nSTILL UNKNOWN\nRealized incremental burns resolve through subsequent Firepit claims and fee-collection logs, not the projection. Five-network coverage needs independent contract reads; Optimism is absent from the shorter official X post, which is not a denial but leaves coverage unreconciled. Current circulating supply, budget releases and net issuance need live supply data. Advance expectations require Proposal #98's original timeline. No promised date for these checks exists; the first monitoring review is scheduled for 03:47:42Z on December 25.\n\nVERDICT\nImportant: executed treasury destruction and broader fee-funded burns directly affect UNI's spendable supply and recurring token linkage. The credible incremental forecast is about 0.98% of stated market cap annually, not the full 3.2%. Structural significance does not establish an attractive entry: the current decision remains WAIT because the market move is unresolved.\n\nNOT VERIFIED\nNo independent per-network configuration reads, raw transaction receipt or post-activation v4 burn series; no current circulating supply or net issuance reconciliation. Proposal #98's earlier publication/vote history unresolved. Governance and deployment documentation returned HTTP 404; token explorer page supplied no live balances. Unlock coverage unavailable. Exact event-window flow and derivatives coverage incomplete; traders' identities unknown. $42M/$138M annual figures remain issuer projections.\n\nWATCH PLAN\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 575
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1096
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1622
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2163
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2717
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3100
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3621
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:18:23.712019+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:18:23.712019+00:00",
+    "sent_at": "2026-12-25T03:18:23.71473+00:00"
+  },
+  {
+    "id": 19,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANK31KWH2SCFXEYTJEEPPP1:1",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANK27VXWHKW9JQVW86X5WM1",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Armed a 30-minute review for 24 hours, first at December 25 03:47:42Z, to check realized incremental burns, independent five-network activation and refreshed Market Truth. Also armed a 24-hour joint trigger: hourly Data Confidence HIGH plus move class SPOT_LED_ACCUMULATION or ORGANIC_MIXED. Report only decision-relevant changes and stop monitoring when the open questions cease to matter.\n\nMORE\n\nExpert questions and answers\n\n1. Is execution independently corroborated? The Etherscan transaction page reports Success at block 26,912,400, a 25,000,000 UNI transfer to the dead address and enableGlobalProtocolFees(true). This corroborates the Ethereum action. It is not a separate verification of fee settings or subsequent collections on every L2. Raw receipt/RPC verification was not completed.\n\n2. Is the burn mechanism itself new? No. Earlier UNIfication coverage, dated December 30, 2025, describes a 100M UNI treasury burn and Firepit fee burns. The November 10 token-research snapshot also records a partial-v4 rollout. The December 25, 2026 change is full-v4 coverage on the named networks plus another treasury burn—not UNI's first fee linkage. The exact first-public date of Proposal #98 remains unknown, so surprise cannot be scored confidently.\n\n3. Does burning 25M UNI mean circulating supply fell by 4.1%? Not established. The announcement says the source is unallocated treasury reserves. A treasury transfer can remove future spendable supply without removing tokens previously counted as circulating. Its stated 4.1% is a comparison with an asserted circulating base, not proof that the circulating series declined by that amount. Current live circulating supply and dead-address balance were not independently obtained. Dead-address transfers also need not reduce the contract's totalSupply counter.\n\n4. What is incremental? $42M/year, not $138M/year. The latter includes the existing $96M/year run-rate. Incremental uplift = 42 / 96 = 43.75%. Annualized burn value is not a promised cash yield, a fixed number of UNI or a forecast of price appreciation. Keep the one-off treasury destruction separate from recurring annual burns.\n\n5. Does the volume assumption fit the projection? The announcement uses $21.4B/month of v4 volume, annualizing to $256.8B/year. $42M / $256.8B = 0.01636%, or approximately 1.64 basis points of implied incremental burn value per dollar traded. That is an implied blended outcome, not a verified fee schedule. Pool tiers, hook composition, discounts and actual collections are missing. Volume assumptions list four networks, while activation names five; Optimism's contribution is unspecified.\n\n6. What is observed rather than projected? Token facts report provider holders revenue of $265,000 in the trailing 24h and $8.24M in the trailing 30d, observed December 25 at 02:58:48Z—before this activation. $8.24M × 12 = $98.88M/year, broadly comparable to the issuer's $96M/year baseline, but this annualizes one month rather than proving a sustained rate. These are parent-rollup provider metrics, not incremental v4 burn logs. Market Truth's separate holders-revenue projection is unavailable, so coverage is not independently reconciled.\n\n7. Could LPs or competing venues be affected? Diverting a share of LP fees can alter pool economics. Actual LP migration, trader costs, routing changes and competitor share gains were not measured. No negative competitor-token thesis or secondary beneficiary is established.\n\n8. Was there buying before the announcement? Yes on the two queried venues, but identity and motive are unknown. Binance's pre-news buy share was 59.76%, Coinbase's 59.79%, for 02:12–03:12Z on December 25. Public aggressor flows cannot identify beneficial owners or demonstrate information leakage. Full event-boundary data and a verified proposal chronology are needed before attributing the move to this execution.\n\n",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 392
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 398
+        },
+        {
+          "type": "bold",
+          "length": 43,
+          "offset": 428
+        },
+        {
+          "url": "https://etherscan.io/tx/0x7b4e9c1a88203f4d9e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1cf302",
+          "type": "text_link",
+          "length": 26,
+          "offset": 476
+        },
+        {
+          "type": "code",
+          "length": 30,
+          "offset": 590
+        },
+        {
+          "type": "bold",
+          "length": 36,
+          "offset": 799
+        },
+        {
+          "url": "https://www.theblock.co/post/383742/uniswap-passes-unification-proposal",
+          "type": "text_link",
+          "length": 28,
+          "offset": 840
+        },
+        {
+          "type": "bold",
+          "length": 61,
+          "offset": 1259
+        },
+        {
+          "type": "code",
+          "length": 11,
+          "offset": 1798
+        },
+        {
+          "type": "bold",
+          "length": 23,
+          "offset": 1820
+        },
+        {
+          "type": "bold",
+          "length": 49,
+          "offset": 2151
+        },
+        {
+          "type": "bold",
+          "length": 42,
+          "offset": 2644
+        },
+        {
+          "type": "bold",
+          "length": 45,
+          "offset": 3189
+        },
+        {
+          "type": "bold",
+          "length": 44,
+          "offset": 3465
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:18:23.712684+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:18:23.712684+00:00",
+    "sent_at": "2026-12-25T03:18:23.715913+00:00"
+  },
+  {
+    "id": 20,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANK31KWH2SCFXEYTJEEPPP1:2",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": "EVT-01MANK31KWH2SCFXEYTJEEPPP1",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANK27VXWHKW9JQVW86X5WM1",
+    "sheet_id": null,
+    "content": {
+      "part": 2,
+      "text": "9. What about offsetting supply? The unlock provider returned HTTP 404; this does not mean zero upcoming supply. The older research snapshot flags an approximately December 31 growth-budget step, but its current quantity and execution were not reverified. Net issuance, treasury distributions and future minting must be assessed separately from gross burns.",
+      "parts": 3,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 32,
+          "offset": 0
+        }
+      ],
+      "question": 6
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:18:23.713048+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:18:23.713048+00:00",
+    "sent_at": "2026-12-25T03:18:23.716814+00:00"
+  }
+]

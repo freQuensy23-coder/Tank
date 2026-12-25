@@ -1,0 +1,306 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 22,
+    "sent_rev": 22,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:06:45.585335+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:59:07.369406+00:00",
+    "sent_at": "2026-12-25T14:06:45.590757+00:00"
+  },
+  {
+    "id": 5,
+    "direction": "OUT",
+    "kind": "NOTICE",
+    "dedup_key": "heartbeat:2026-12-25",
+    "chat_id": -1002384910113,
+    "message_id": 5001,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": null,
+    "session_id": null,
+    "sheet_id": null,
+    "content": {
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=1; filter calls=1, tokens=120/2; data disk free 44.5 of 60.7 GiB; ClickHouse deletion check failed"
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T13:59:14.028799+00:00",
+    "error": null,
+    "created_at": "2026-12-25T13:59:14.028799+00:00",
+    "sent_at": "2026-12-25T13:59:14.032835+00:00"
+  },
+  {
+    "id": 11,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPQZYHG9WEM5Y71316FCJ29:1",
+    "chat_id": -1002384910112,
+    "message_id": 5007,
+    "reply_to": null,
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MAPQZ3BJCDP64G69M4H9YVK3",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:00:51.54957+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:00:51.562821+00:00",
+    "sent_at": "2026-12-25T14:00:51.593929+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPQZYHG9WEM5Y71316FCJ29:0",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": 5007,
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPQZ3BJCDP64G69M4H9YVK3",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nAt 13:57:05 UTC on December 25, Tier10k cited unnamed people saying Robinhood could offer Lighter (LIT) spot trading to US customers that day. By 14:02 UTC, I found no confirmation in Robinhood’s newsroom, Robinhood Crypto, Robinhood’s main account or Lighter’s account. The newsroom snapshot was dated December 23; the accounts showed no announcements in the past 24 hours. Silence neither confirms nor rules out the listing.\n\nHOW BIG\nAt 13:57 UTC on December 25, trailing 24-hour spot volume was $48.64M on OKX + $36.48M on Bybit + $24.32M on Kraken = $109.44M (Tank venue tickers). Adding 5% to that base would take $5.472M in genuinely new daily turnover; 10% would take $10.944M. These are benchmarks, not forecasts. Robinhood volume and the share diverted from existing venues are unknown.\n\nHOW IT REACHES THE TOKEN\nUS customers could buy or sell LIT itself. Only additional demand, rather than orders shifted from other exchanges, would strengthen the demand case. No source establishes that Robinhood would route orders to Lighter, pay it fees or fund LIT purchases. DefiLlama via Tank reported $125,000 in Lighter holder revenue over 24 hours and $3.75M over 30 days as of December 25. Neither figure measures this listing’s contribution.\n\nWHAT THE MARKET KNEW AND DID\nThe move started before Tier10k’s post. On December 25, 13:45–13:57 UTC, LIT rose 4.25% ($2.001664 ÷ $1.92 − 1). Buyers initiating trades exceeded sellers by 238,003 LIT. From 13:58 to 14:02, LIT stayed at $2.009088 despite another +45,394 LIT imbalance. Tank’s complete one-minute bars cover OKX, Bybit and Kraken. I excluded the minute containing the post. Neither Tank’s 90-day history nor public search turned up an earlier US spot report. The timing alone cannot establish what buyers knew.\n\nSTILL UNKNOWN\nRobinhood needs to specify US eligibility, timing and whether customers can place spot orders. A dated commitment would confirm plans; an available order screen or executed trade would establish access. December 25 is the earliest date the report suggests, not a deadline. After opening, compare the first full day of trading with existing venues and check any disclosed fee terms.\n\nVERDICT\nWAIT. A Robinhood listing could materially expand US retail access to Lighter (LIT), but neither side has confirmed it. The strongest buying came before the report, and the next four complete minutes showed no further price rise. There is no demonstrated new income for holders.\n\nNOT VERIFIED\nI could not confirm US orders, the exact five-second price reaction, trader identities, current circulating supply or vesting. Checks of the Robinhood LIT page, CoinGecko, DefiLlama unlocks and historical deal and allocation articles returned “Source request failed (HTTP 404)”. Current working links or issuer disclosures are needed. The derivatives and vesting background comes from the November 10 research snapshot, not fresh verification.\n\nWATCH PLAN\nEvery 30 minutes for 24 hours starting December 25 at 14:01 UTC, check Robinhood and Lighter for confirmation, denial or US spot availability. Stop once resolved. A separate 24-hour alert checks for a 5% rise from the event reference using the 15-minute window. Existing decision alerts also monitor spot-led demand, two consecutive hours of majority selling and a decisive contradiction.\n\nMORE\nWas trading unusual before the post?\nOn December 25, 13:33–13:45 UTC, the three exchanges recorded $354,813 in spot trades and a +4,635 LIT imbalance. In the next 12 minutes, volume reached $897,249, or 2.53 times as much. The +238,003 LIT imbalance exceeded Tank’s statistical threshold of 14,459 LIT (twice the square root of summed squared trade sizes). The earlier imbalance was below its 5,998 LIT threshold. Source: Tank spot flow bars, all 36 venue-minutes complete per interval.\n\nDid the report bring another wave of orders?\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "url": "https://robinhood.com/us/en/newsroom/",
+          "type": "text_link",
+          "length": 20,
+          "offset": 225
+        },
+        {
+          "url": "https://x.com/RobinhoodCrypto",
+          "type": "text_link",
+          "length": 16,
+          "offset": 247
+        },
+        {
+          "url": "https://x.com/RobinhoodApp",
+          "type": "text_link",
+          "length": 24,
+          "offset": 265
+        },
+        {
+          "url": "https://x.com/Lighter_xyz",
+          "type": "text_link",
+          "length": 17,
+          "offset": 293
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 469
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 838
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/lighter?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 9,
+          "offset": 1116
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1290
+        },
+        {
+          "url": "https://x.com/tier10k/status/2004100000000001201",
+          "type": "text_link",
+          "length": 14,
+          "offset": 1343
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 1816
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2213
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 2501
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 2959
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3360
+        },
+        {
+          "type": "bold",
+          "length": 36,
+          "offset": 3365
+        },
+        {
+          "type": "bold",
+          "length": 44,
+          "offset": 3853
+        }
+      ],
+      "question": 11
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:03:44.297804+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:03:44.297804+00:00",
+    "sent_at": "2026-12-25T14:03:44.304732+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MAPQZYHG9WEM5Y71316FCJ29:1",
+    "chat_id": -1002384910112,
+    "message_id": 5011,
+    "reply_to": null,
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MAPQZ3BJCDP64G69M4H9YVK3",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "The first four complete minutes after the post showed less activity than the last four complete minutes before it. On the same three venues, 13:53–13:57 UTC recorded $300,907 and +78,616 LIT versus $190,000 and +45,394 LIT at 13:58–14:02. Volume fell 36.9% ($190,000 ÷ $300,907 − 1). The 13:57 minute opened and closed at $2.009088, but the post came five seconds into it. These bars cannot isolate the immediate effect.\n\nWho traded first?\nTank’s individual records show 20 buyer-initiated trades from 13:38 through 13:57 UTC, five each at $15,000, $23,500, $32,000 and $40,500, totaling $555,000. The repeating sizes are worth noting, but some trade prices conflict with minute bars. At 13:54–13:57 the individual records cover only $70,500 of $223,027 in bar volume (32%). They have no account identifiers. The records cannot establish a common buyer, insider activity or Robinhood involvement.\n\nHow much liquidity was visible?\nAt 14:00 UTC, Tank measured $540,000 in offers and $540,000 in bids within 1% of the market across covered books. The $1.08M combined total matched the pre-report reference. Resting orders can change; this is not a forecast of the price impact of a day’s trading.\n\nIs this the existing Robinhood derivatives business?\nNo. Tank’s November 10 Lighter research recorded Robinhood perpetual-contract activity. Those contracts give exposure to price changes. This report specifically concerns US customers trading the token itself. Existing derivatives turnover is not an estimate of potential LIT spot orders.\n\nWhich LIT, and what about supply?\nLighter’s October 26 documentation identifies the Ethereum token at 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2, distinct from the former Litentry ticker. Its 981.9M effective supply after burns is not circulating supply. Multiplying it by the December 25 price would overstate circulating market value.\n\nTank’s November 10 research flagged disagreement over December 27–30 vesting dates. Under the historical allocation assumptions, (26% team + 24% investors) × 1 billion LIT ÷ 36 months ≈ 13.89M LIT per month on average. This is a sensitivity calculation, not a confirmed December tranche or evidence of sales. An issuer schedule and identified wallet movements would help resolve it.",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 17,
+          "offset": 422
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 898
+        },
+        {
+          "type": "bold",
+          "length": 52,
+          "offset": 1195
+        },
+        {
+          "type": "bold",
+          "length": 33,
+          "offset": 1537
+        },
+        {
+          "url": "https://docs.lighter.xyz/tokenomics/lit-token",
+          "type": "text_link",
+          "length": 34,
+          "offset": 1571
+        },
+        {
+          "type": "code",
+          "length": 42,
+          "offset": 1639
+        }
+      ],
+      "question": 11
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T14:03:44.299546+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:03:44.299546+00:00",
+    "sent_at": "2026-12-25T14:03:44.309308+00:00"
+  },
+  {
+    "id": 19,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-0X715EXABAEYFZM87C5F8HZAEM",
+    "chat_id": -1002384910113,
+    "message_id": 5012,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 10,
+    "sent_rev": 10,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:06:45.585335+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:04:01.460859+00:00",
+    "sent_at": "2026-12-25T14:06:45.596717+00:00"
+  },
+  {
+    "id": 33,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MAPQZYHG9WEM5Y71316FCJ29:2",
+    "chat_id": -1002384910112,
+    "message_id": null,
+    "reply_to": null,
+    "event_id": "EVT-01MAPQZYHG9WEM5Y71316FCJ29",
+    "card_version": 2,
+    "item_id": null,
+    "session_id": "SES-01MAPQZ3BJCDP64G69M4H9YVK3",
+    "sheet_id": null,
+    "content": null,
+    "status": "PENDING",
+    "wanted_rev": 1,
+    "sent_rev": 0,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T14:15:51.593929+00:00",
+    "error": null,
+    "created_at": "2026-12-25T14:06:35.56727+00:00",
+    "sent_at": null
+  }
+]

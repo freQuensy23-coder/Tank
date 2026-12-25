@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 109.4,
+  "llm_requests": 9,
+  "input_tokens": 357070,
+  "output_tokens": 3174,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 1,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T03:22:19.837538+00:00",
+  "warning": null,
+  "error": null
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "reading_id": "OBS-01MAPQEXZGCYTXEWAQ209BB5PA",
+    "event_id": "EVT-01MAPQEXZGFD4HKF4P394VJZRJ",
+    "item_id": "ITM-06SMCWMYM73VNW9M2SHSER2DVM",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:34:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Earliest located timestamp on the LayerZero Labs repository, minute resolution, before The Block report.\nchecked sources: 90-day Tank history and public search: no earlier matching release found\nchecked sources: https://github.com/LayerZero-Labs/kinexys-oft-adapter (Dec 25)\nchecked sources: https://www.jpmorgan.com/kinexys/news (Dec 20 snapshot predates release)\nchecked sources: The Block Dec 25 13:46 UTC adds a reported price move\nfailed checks: No trading venue, measurement window or independent price check.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "This repository provides an experimental, open-source OFT v2 reference adapter demonstrating how ISO-20022 settlement messages from permissioned bank ledgers (such as Kinexys-style private EVM chains) could theoretically bridge to public chains via LayerZero DVNs.",
+        "object": "an experimental adapter for private bank settlement messages",
+        "fact_id": "OBS-01MAPQEXZGCYTXEWAQ209BB5PA.1",
+        "subject": "LayerZero Labs",
+        "evidence": [
+          {
+            "quote": "This repository provides an experimental, open-source OFT v2 reference adapter demonstrating how ISO-20022 settlement messages from permissioned bank ledgers (such as Kinexys-style private EVM chains) could theoretically bridge to public chains via LayerZero DVNs.",
+            "item_id": "web-994b5c7070deea74fea1b5cc64a38165"
+          }
+        ],
+        "verified": true,
+        "predicate": "built",
+        "supersedes": [],
+        "state_claim": "BUILT",
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "It is NOT an official integration, partnership, or commercial deployment with JPMorgan Chase or Kinexys, and has NOT been submitted to, approved by, or deployed on any Kinexys production or testnet environment.",
+        "object": "a JPMorgan partnership or submission to Kinexys",
+        "fact_id": "OBS-01MAPQEXZGCYTXEWAQ209BB5PA.2",
+        "subject": "LayerZero Labs",
+        "evidence": [
+          {
+            "quote": "It is NOT an official integration, partnership, or commercial deployment with JPMorgan Chase or Kinexys, and has NOT been submitted to, approved by, or deployed on any Kinexys production or testnet environment.",
+            "item_id": "web-994b5c7070deea74fea1b5cc64a38165"
+          }
+        ],
+        "verified": true,
+        "predicate": "explicitly rules out",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "TIMESTAMP",
+        "quote": "December 25, 2026 13:34 UTC",
+        "object": "December 25, 2026 13:34 UTC",
+        "fact_id": "OBS-01MAPQEXZGCYTXEWAQ209BB5PA.3",
+        "subject": "The repository",
+        "evidence": [
+          {
+            "quote": "December 25, 2026 13:34 UTC",
+            "item_id": "web-994b5c7070deea74fea1b5cc64a38165"
+          }
+        ],
+        "verified": true,
+        "predicate": "shows",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "ZRO surged over 13%",
+        "object": "a ZRO rise exceeding 13%",
+        "fact_id": "OBS-01MAPQEXZGCYTXEWAQ209BB5PA.4",
+        "subject": "The Block",
+        "evidence": [
+          {
+            "quote": "ZRO surged over 13%",
+            "item_id": "ITM-06SMCWMYM73VNW9M2SHSER2DVM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No trading venue, measurement window or independent price check."
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T13:50:17.584532+00:00"
+  }
+]

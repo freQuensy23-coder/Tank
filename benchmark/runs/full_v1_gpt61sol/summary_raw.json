@@ -1,0 +1,17 @@
+[
+  {
+    "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
+    "model": "gpt-6.1-sol",
+    "elapsed_s": 569.4,
+    "llm_requests": 33,
+    "input_tokens": 3123963,
+    "output_tokens": 15626,
+    "events_count": 1,
+    "cards_count": 1,
+    "watches_count": 7,
+    "alerts_sent": 4,
+    "completed_at": "2026-12-25T13:25:44.942265+00:00",
+    "warning": null,
+    "error": null
+  }
+]

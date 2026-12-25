@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "telegram_sent": [
+    {
+      "seq": 1,
+      "ts": "2026-12-25T14:01:46Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5000,
+      "text": "Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.4 of 60.7 GiB; ClickHouse deletion check failed",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"Tank 24h: alerts=0; hot tokens=0; queue lag=0s; analysis backlog queued=0, running=0; filter calls=0, tokens=0/0; data disk free 44.4 of 60.7 GiB; ClickHouse deletion check failed\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-25T14:01:50Z",
+      "method": "sendMessage",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает решения агента</b>\n<b>Notice of Proposed Rulemaking: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments</b>\nAGENCY: Commodity Futures Trading Commission (CFTC) and Department of the Treasury.\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> материал передан, решение ещё не получено\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\">Federal Register · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"text\":\"<b>Ожидает решения агента</b>\\n<b>Notice of Proposed Rulemaking: Margin, Custody, and Reserve Disclosure Standards for Yield-Bearing Synthetic Dollar Instruments</b>\\nAGENCY: Commodity Futures Trading Commission (CFTC) and Department of the Treasury.\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> материал передан, решение ещё не получено\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\\\">Federal Register · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true},\"disable_notification\":true}\n"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-25T14:03:00Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ожидает оценки значимости</b>\n<b>CFTC and Treasury propose US retail synthetic dollar standards and explicitly exclude Ethena’s current offshore USDe structure from domestic licensing.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> событие выделено; оценивает значимость\n<b>Alerts:</b> публикация не запрошена\n\n<a href=\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\">Federal Register · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ожидает оценки значимости</b>\\n<b>CFTC and Treasury propose US retail synthetic dollar standards and explicitly exclude Ethena’s current offshore USDe structure from domestic licensing.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> событие выделено; оценивает значимость\\n<b>Alerts:</b> публикация не запрошена\\n\\n<a href=\\\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\\\">Federal Register · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-25T14:03:23Z",
+      "method": "editMessageText",
+      "chat_id": -1002384910113,
+      "message_id": 5001,
+      "text": "<b>Ниже порога Alerts</b>\n<b>CFTC and Treasury propose US retail synthetic dollar standards and explicitly exclude Ethena’s current offshore USDe structure from domestic licensing.</b>\n\n<b>Фильтр:</b> пропущен\n<b>Агент:</b> значимость — существенная (MATERIAL)\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\n<b>Причина:</b> The proposal defines a potential US institutional route but explicitly excludes Ethena’s current offshore USDe structure from domestic licensing. It imposes no current collateral change or forced ENA transactions.; Neither a final rule nor Ethena participation is established. The proposed retail margin ratio is not a measure of ENA exposure.\n\n<a href=\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\">Federal Register · источник</a>",
+      "raw_body": "{\"chat_id\":-1002384910113,\"message_id\":5001,\"text\":\"<b>Ниже порога Alerts</b>\\n<b>CFTC and Treasury propose US retail synthetic dollar standards and explicitly exclude Ethena’s current offshore USDe structure from domestic licensing.</b>\\n\\n<b>Фильтр:</b> пропущен\\n<b>Агент:</b> значимость — существенная (MATERIAL)\\n<b>Alerts:</b> не отправлено — ниже порога MAJOR\\n<b>Причина:</b> The proposal defines a potential US institutional route but explicitly excludes Ethena’s current offshore USDe structure from domestic licensing. It imposes no current collateral change or forced ENA transactions.; Neither a final rule nor Ethena participation is established. The proposed retail margin ratio is not a measure of ENA exposure.\\n\\n<a href=\\\"https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards\\\">Federal Register · источник</a>\",\"parse_mode\":\"HTML\",\"link_preview_options\":{\"is_disabled\":true}}\n"
+    }
+  ],
+  "x_polls": 0
+}

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 312.0,
+  "llm_requests": 21,
+  "input_tokens": 1276307,
+  "output_tokens": 8557,
+  "events_count": 1,
+  "cards_count": 1,
+  "watches_count": 5,
+  "alerts_sent": 4,
+  "completed_at": "2026-12-25T13:05:23.557801+00:00",
+  "warning": null,
+  "error": null
+}

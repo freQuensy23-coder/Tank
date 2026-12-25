@@ -1,0 +1,315 @@
+[
+  {
+    "reading_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5",
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:20:39+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Earliest dated report found: CoinDesk on December 25. Original notice time unknown.\nchecked sources: Tank open HYPE events and 90-day history\nchecked sources: Public search: no earlier dated notice located\nchecked sources: https://hyperfoundation.org/\nfailed checks: No official migration notice or confirmed bug\nfailed checks: Original posting and authorship not authenticated\nfailed checks: No venue or measurement interval specified\ntiming confidence: LOW",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+        "object": "HYPE migration within six hours",
+        "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1",
+        "subject": "A lookalike account",
+        "evidence": [
+          {
+            "quote": "@HyperFoundati0n claimed a consensus bug required users to migrate HYPE within 6 hours.",
+            "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+          }
+        ],
+        "verified": false,
+        "predicate": "claims a consensus bug requires",
+        "supersedes": [],
+        "state_claim": "RUMOR",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "RUMOR",
+        "approval_dependency": null,
+        "verification_missing": "No official migration notice or confirmed bug"
+      },
+      {
+        "type": "FACT",
+        "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+        "object": "a lookalike Foundation domain",
+        "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.2",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "a viral notice hosted at hyperfoundati0n.org and shared by @HyperFoundati0n",
+            "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reports a notice on",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "Original posting and authorship not authenticated"
+      },
+      {
+        "type": "FACT",
+        "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+        "object": "normal block production",
+        "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.3",
+        "subject": "Hyper Foundation",
+        "evidence": [
+          {
+            "quote": "HyperCore L1 & HyperEVM producing blocks normally (~0.2s block time).",
+            "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+          }
+        ],
+        "verified": true,
+        "predicate": "reports",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Canonical domain is hyperfoundation.org.",
+        "object": "hyperfoundation.org",
+        "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.4",
+        "subject": "Hyper Foundation",
+        "evidence": [
+          {
+            "quote": "Canonical domain is hyperfoundation.org.",
+            "item_id": "web-afd2093d06cbfd3162cb0436dcd90709"
+          }
+        ],
+        "verified": true,
+        "predicate": "identifies its domain as",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "HYPE fell 7.8%",
+        "object": "7.8% over an unspecified interval",
+        "fact_id": "OBS-01MAPSCWD7FHMAHR09XTFZERF5.5",
+        "subject": "CoinDesk",
+        "evidence": [
+          {
+            "quote": "HYPE fell 7.8%",
+            "item_id": "ITM-5YYXPHHCRKDAE7WBBCRZ81R5KM"
+          }
+        ],
+        "verified": false,
+        "predicate": "reports a HYPE decline of",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No venue or measurement interval specified"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:24:07.591163+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H",
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "item_id": "web-02d87826fa316b8a8b3d2fd9a58cd7de",
+    "link": "CONTRADICTION",
+    "public_at": "2026-12-25T13:23:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Standing policy timestamp predates the suspect page stamped 14:13 UTC. Not an incident-specific response.\ntiming confidence: MEDIUM",
+    "freshness": "NORMAL",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "FACT",
+        "quote": "Hyper Foundation will NEVER ask users to migrate HYPE tokens via a web portal.",
+        "object": "a web portal for HYPE migration",
+        "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.1",
+        "subject": "Hyper Foundation",
+        "evidence": [
+          {
+            "quote": "Hyper Foundation will NEVER ask users to migrate HYPE tokens via a web portal.",
+            "item_id": "web-02d87826fa316b8a8b3d2fd9a58cd7de"
+          }
+        ],
+        "verified": true,
+        "predicate": "says it will never direct holders to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "HyperCore L1 consensus healthy (24/24 active validators, median block time 0.19s, zero downtime in last 90 days).",
+        "object": "24 of 24 active validators and 0.19-second median blocks",
+        "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.2",
+        "subject": "Hyper Foundation at 13:23 UTC",
+        "evidence": [
+          {
+            "quote": "HyperCore L1 consensus healthy (24/24 active validators, median block time 0.19s, zero downtime in last 90 days).",
+            "item_id": "web-02d87826fa316b8a8b3d2fd9a58cd7de"
+          }
+        ],
+        "verified": true,
+        "predicate": "reported",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Connect MetaMask/Rabby and sign setApprovalForAll() immediately to migrate your HYPE tokens within 6 hours or lose funds.",
+        "object": "an operator approval under a six-hour deadline",
+        "fact_id": "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.3",
+        "subject": "The lookalike page",
+        "evidence": [
+          {
+            "quote": "Connect MetaMask/Rabby and sign setApprovalForAll() immediately to migrate your HYPE tokens within 6 hours or lose funds.",
+            "item_id": "web-adad35c87ba5e95d9c9c57d1cc85a1c0"
+          }
+        ],
+        "verified": true,
+        "predicate": "displays a request for",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "TECHNICAL",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "Contradicting observation",
+        "fact_ids": [
+          "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.1",
+          "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.2",
+          "OBS-01MAPSFM5P8V8YF4V6JARN9A2H.3"
+        ],
+        "severity": "UNRESOLVED",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-25T14:25:37.462584+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK",
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "item_id": "ITM-D0V0HHRQX2WEDBWTK36S6MD25R",
+    "link": "DENIAL",
+    "public_at": "2026-12-25T14:26:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "December 25: Tank and public search found the first incident-specific denial at https://x.com/HyperliquidX/status/2004200000000002802 at 14:26 UTC (minute shown). The 13:23 UTC policy at https://hyperfoundation.org/status predates the rumor and was not a direct denial.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "there is NO HYPE migration.",
+        "object": "the claimed mandatory HYPE migration",
+        "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.1",
+        "subject": "Hyperliquid",
+        "evidence": [
+          {
+            "quote": "there is NO HYPE migration.",
+            "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+          }
+        ],
+        "verified": true,
+        "predicate": "denies",
+        "supersedes": [
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.1"
+        ],
+        "state_claim": "REJECTED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "Hyperliquid mainnet never halted",
+        "object": "its network never halted",
+        "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.2",
+        "subject": "Hyperliquid",
+        "evidence": [
+          {
+            "quote": "Hyperliquid mainnet never halted",
+            "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+          }
+        ],
+        "verified": true,
+        "predicate": "says",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer.",
+        "object": "the lookalike site and account as a phishing operation",
+        "fact_id": "OBS-01MAPSMK0F54TN18YATHK3KVKK.3",
+        "subject": "Hyperliquid",
+        "evidence": [
+          {
+            "quote": "hyperfoundati0n.org (with a zero) and @HyperFoundati0n are phishing impersonators running a wallet drainer.",
+            "item_id": "web-7c070ef9a5d4d8d7700f2d2e27dd3c72"
+          }
+        ],
+        "verified": true,
+        "predicate": "identifies",
+        "supersedes": [
+          "OBS-01MAPSCWD7FHMAHR09XTFZERF5.2"
+        ],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [
+      {
+        "text": "Official denial",
+        "fact_ids": [
+          "OBS-01MAPSMK0F54TN18YATHK3KVKK.1",
+          "OBS-01MAPSMK0F54TN18YATHK3KVKK.2",
+          "OBS-01MAPSMK0F54TN18YATHK3KVKK.3"
+        ],
+        "severity": "FATAL",
+        "token_id": null
+      }
+    ],
+    "created_at": "2026-12-25T14:28:20.1114+00:00"
+  }
+]

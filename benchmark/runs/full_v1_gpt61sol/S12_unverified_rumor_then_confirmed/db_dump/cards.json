@@ -1,0 +1,1921 @@
+[
+  {
+    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "version": 1,
+    "kind": "FULL",
+    "class": "MAJOR",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "body": {
+      "text": "MAJOR — tier10k reports Robinhood plans US spot trading for Lighter (LIT); Robinhood confirmation is unavailable.\nWHAT: Robinhood reportedly plans to let US customers buy and sell Lighter (LIT) directly, potentially on December 25. LIT is the token of Lighter, a derivatives exchange; this report concerns access to the token, not US access to Lighter's derivatives. The listing and trading start remain unverified.\nScores D4 · M n/a (No forecast or observation of Robinhood LIT volume to compare with covered daily volume.) · P n/a (No listing duration or binding terms available.) · X4 · F n/a (No mandatory purchases or scheduled token flows established.) · S n/a (Tank and web checks located no earlier dated confirmation, but prior expectations remain unresolved.) · I6\nStage: unverified APPROVED · Certainty: MEDIUM · Data HIGH\nFresh: FRESH · public 02:55Z · known 02:57Z (collection)\n\nVERIFIED: n/a (no verified claims)\nNOT VERIFIED: Robinhood reportedly plans to list Lighter spot trading for US customers — Robinhood announcement and trading availability\n\nWHY IT MATTERS\n• What changed: A Robinhood spot listing would add a US retail purchase channel for Lighter (LIT); the report cites unnamed sources, not Robinhood.\n• Economic effect: The report establishes no required purchases, protocol revenue or additional buybacks. The size of incremental token demand is unknown.\n• Token capture: Lighter (LIT) UNKNOWN — Reported US spot listing would provide another purchase channel for LIT; actual demand and holder cash flows unknown. · DefiLlama reports holders revenue: lighter 125000 USD/24h (observed 2026-12-25 02:57Z) — Unlock data is unavailable because the provider request failed; no verified near-term supply schedule is available in this assessment.\n\nWHO: primary Lighter (LIT) · secondary none — No additional token has an evidenced economic link to this reported listing.\n• Issuer / product: Only primary Lighter is named; no secondary issuer benefit established.\n• Exchanges / DEX: Robinhood is the reported venue; listing is unverified and no venue token benefit is established.\n• Settlement L1 / L2: No settlement network specified for the reported spot market.\n• Liquidity / execution: No market maker or execution provider identified.\n• Lending / collateral: No borrowing or collateral change reported.\n• Oracles / data: No oracle or data provider identified.\n• Interoperability: No bridge or messaging provider identified.\n• Custody / compliance: Custody and compliance arrangements not disclosed.\n\n── Lighter (LIT) (PRIMARY) ──\n\nMARKET TRUTH: UNKNOWN\n• W4H spot flow BUY: CVD +256,774.91 LIT, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\n• W4H synchronized native OI +1.15%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\n• 4h: open interest by venue: binance MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); okx MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); bybit MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); hyperliquid MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: okx 44.3%, bybit 33.3%, kraken 22.4%; net selling: none (share of spot volume)\n\nOUTLOOK: UNKNOWN · MEDIUM · best 24h\n• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: NEUTRAL — BTC 24h +1.78% vs normal -5.93% to +6.12%\nWHAT TO DO: WAIT — Thesis D · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "MAJOR — tier10k reports Robinhood plans US spot trading for Lighter (LIT); Robinhood confirmation is unavailable.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " Robinhood reportedly plans to let US customers buy and sell Lighter (LIT) directly, potentially on December 25. LIT is the token of Lighter, a derivatives exchange; this report concerns access to the token, not US access to Lighter's derivatives. The listing and trading start remain unverified."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Enables potential token trading demand, not guaranteed purchases or protocol revenue.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No forecast or observation of Robinhood LIT volume to compare with covered daily volume.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No listing duration or binding terms available.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Reported access to Robinhood's US retail customers, contingent on confirmation.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No mandatory purchases or scheduled token flows established.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Tank and web checks located no earlier dated confirmation, but prior expectations remain unresolved.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Reported future listing commitment; unverified and not trading availability.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: unverified APPROVED · Certainty: MEDIUM · Data HIGH",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 02:55Z · known 02:57Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " n/a (no verified claims)"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " Robinhood reportedly plans to list Lighter spot trading for US customers — Robinhood announcement and trading availability"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: A Robinhood spot listing would add a US retail purchase channel for Lighter (LIT); the report cites unnamed sources, not Robinhood.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: The report establishes no required purchases, protocol revenue or additional buybacks. The size of incremental token demand is unknown.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: Lighter (LIT) UNKNOWN — Reported US spot listing would provide another purchase channel for LIT; actual demand and holder cash flows unknown. · DefiLlama reports holders revenue: lighter 125000 USD/24h (observed 2026-12-25 02:57Z) — Unlock data is unavailable because the provider request failed; no verified near-term supply schedule is available in this assessment.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHO:",
+                "type": "bold"
+              },
+              " primary Lighter (LIT) · secondary none — No additional token has an evidenced economic link to this reported listing."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Issuer / product: Only primary Lighter is named; no secondary issuer benefit established.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Exchanges / DEX: Robinhood is the reported venue; listing is unverified and no venue token benefit is established.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Settlement L1 / L2: No settlement network specified for the reported spot market.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Liquidity / execution: No market maker or execution provider identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Lending / collateral: No borrowing or collateral change reported.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Oracles / data: No oracle or data provider identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Interoperability: No bridge or messaging provider identified.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Custody / compliance: Custody and compliance arrangements not disclosed.",
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "── Lighter (LIT) (PRIMARY) ──",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "MARKET TRUTH:",
+                "type": "bold"
+              },
+              " UNKNOWN"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• W4H spot flow BUY: CVD +256,774.91 LIT, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• W4H synchronized native OI +1.15%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: open interest by venue: binance MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); okx MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); bybit MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present); hyperliquid MIXED +1.15% in LIT (position share 20.2% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: spot venues net buying: okx 44.3%, bybit 33.3%, kraken 22.4%; net selling: none (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "OUTLOOK:",
+                "type": "bold"
+              },
+              " UNKNOWN · MEDIUM · best 24h"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Failure: Thesis invalid if the event is denied.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market context: NEUTRAL — BTC 24h +1.78% vs normal -5.93% to +6.12%",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT TO DO:",
+                "type": "bold"
+              },
+              " WAIT — Thesis D · Trade C"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT CHANGES THE ACTION:",
+                "type": "bold"
+              },
+              ""
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "type": "paragraph"
+          },
+          {
+            "text": "↓ Majority-volume spot SELL for two hourly windows.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "CONFIDENCE:",
+                "type": "bold"
+              },
+              " LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)"
+            ],
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [
+      "MTA-01MANJ6NA1ND1SFBZ9MKYM6EGA"
+    ],
+    "evidence": {
+      "gate": {
+        "reason": "INITIAL",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG",
+        "compared_version": null,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "lighter"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "robinhood"
+          }
+        ],
+        "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+        "certainty": "MEDIUM",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T02:55:51Z",
+        "statement": "tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "APPROVED",
+        "decision_ids": [
+          "DEC-01MANJ6QHRCYS1N1DD8ANNBW97"
+        ],
+        "known_to_us_at": "2026-12-25T02:57:53.336986Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": false,
+        "public_at_basis": "Earliest located report is incoming post timestamp; Tank and public search found no earlier dated source. Official page unavailable.\nchecked sources: Tank 90-day search: only incoming report found\nchecked sources: Open events name search: none found; Lighter name initially unresolved\nchecked sources: Public web history search: incoming report found, no earlier dated confirmation established\nchecked sources: Robinhood crypto availability page: HTTP 404; official confirmation unavailable\nfailed checks: Robinhood announcement and trading availability\ntiming confidence: HIGH",
+        "certainty_reason": "tier10k reports unnamed people familiar with the matter; Robinhood confirmation check returned HTTP 404.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "lighter:LIT"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+          "object": "Lighter spot trading for US customers",
+          "fact_id": "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
+          "subject": "Robinhood",
+          "evidence": [
+            {
+              "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+              "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG"
+            }
+          ],
+          "verified": false,
+          "predicate": "reportedly plans to list",
+          "supersedes": [],
+          "state_claim": "APPROVED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "Robinhood announcement and trading availability"
+        }
+      ],
+      "shown": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MANJ60Z39JYWRC18GT8MYNDW",
+          "credible": false,
+          "evidence": [
+            "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+          ],
+          "token_id": "lighter:LIT",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "lighter",
+          "causal_chain": "Reported US spot listing would provide another purchase channel for LIT; actual demand and holder cash flows unknown.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "NONE",
+          "edge_certainty": "MEDIUM",
+          "exposure_score": 6,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "inputs": {
+        "why": [
+          "A Robinhood spot listing would add a US retail purchase channel for Lighter (LIT); the report cites unnamed sources, not Robinhood.",
+          "The report establishes no required purchases, protocol revenue or additional buybacks. The size of incremental token demand is unknown.",
+          "Unlock data is unavailable because the provider request failed; no verified near-term supply schedule is available in this assessment."
+        ],
+        "what": "Robinhood reportedly plans to let US customers buy and sell Lighter (LIT) directly, potentially on December 25. LIT is the token of Lighter, a derivatives exchange; this report concerns access to the token, not US access to Lighter's derivatives. The listing and trading start remain unverified.",
+        "verdict": "tier10k reports Robinhood plans US spot trading for Lighter (LIT); Robinhood confirmation is unavailable.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG": "X"
+        }
+      },
+      "decisions": {
+        "lighter:LIT": {
+          "action": "WAIT",
+          "decision": {
+            "action": "WAIT",
+            "cutoff": "2026-12-25T02:58:00Z",
+            "dec_id": "DEC-01MANJ6QHRCYS1N1DD8ANNBW97",
+            "mta_id": "MTA-01MANJ6NA1ND1SFBZ9MKYM6EGA",
+            "outlook": {
+              "caps": {
+                "data": "HIGH",
+                "event": "MEDIUM",
+                "market_truth": "LOW"
+              },
+              "tactical": false,
+              "direction": "UNKNOWN",
+              "potential": "MEDIUM",
+              "scenarios": {
+                "base": "No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+                "upside": "Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+                "failure": "Thesis invalid if the event is denied."
+              },
+              "conditions": {
+                "upgrade": [
+                  "CND-01MANJ6QHRW416PFGY8YYR4RKT"
+                ],
+                "downgrade": [
+                  "CND-01MANJ6QHSQ85JNB14D9E0C6FR"
+                ]
+              },
+              "confidence": "LOW",
+              "best_horizon": "H24",
+              "direction_rule": "UNKNOWN",
+              "horizon_reason": "impact start: UNKNOWN",
+              "potential_rule": "MEDIUM",
+              "scenario_reasons": {},
+              "confidence_limiting": {
+                "text": "Move class unresolved: no class eligible (UNKNOWN)",
+                "input": "class"
+              }
+            },
+            "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+            "tactical": false,
+            "token_id": "lighter:LIT",
+            "conditions": [
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "HIGH",
+                      "metric": "dc.class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    },
+                    {
+                      "op": "in",
+                      "value": [
+                        "SPOT_LED_ACCUMULATION",
+                        "ORGANIC_MIXED"
+                      ],
+                      "metric": "mt.move_class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    }
+                  ]
+                },
+                "role": "UPGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHRW416PFGY8YYR4RKT",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+              },
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "SELL",
+                      "metric": "spot.cohort.direction",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_sell",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    }
+                  ]
+                },
+                "role": "DOWNGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHSQ85JNB14D9E0C6FR",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
+              },
+              {
+                "expr": {
+                  "op": "==",
+                  "value": true,
+                  "metric": "event.contradiction_fatal",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHTZP9X7JT9MY6NS0RF",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "A fatal contradiction invalidates the thesis."
+              }
+            ],
+            "provenance": {
+              "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+              "model": "gpt-6.1-sol",
+              "ems_id": null,
+              "mta_id": "MTA-01MANJ6NA1ND1SFBZ9MKYM6EGA",
+              "session_id": "SES-01MANJ4B6MW60JW47HQBTR6ANK",
+              "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
+            },
+            "trade_rule": "C",
+            "action_rule": "A3",
+            "cutoff_prec": "EXACT",
+            "investigate": true,
+            "thesis_rule": "D",
+            "trade_grade": "C",
+            "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+            "thesis_grade": "D",
+            "calculated_at": "2026-12-25T02:59:11.539533Z",
+            "trade_reasons": [
+              "TRADE_BASE_C"
+            ],
+            "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "contradictions": [],
+            "market_truth_id": "MTA-01MANJ6NA1ND1SFBZ9MKYM6EGA",
+            "conditions_shown": [
+              "CND-01MANJ6QHRW416PFGY8YYR4RKT",
+              "CND-01MANJ6QHSQ85JNB14D9E0C6FR"
+            ],
+            "calculated_at_prec": "COLLECTION_ONLY",
+            "cutoff_prec_reason": null,
+            "thresholds_version": "decision-1-1",
+            "confidence_limiting": {
+              "text": "Move class unresolved: no class eligible (UNKNOWN)",
+              "input": "class"
+            },
+            "calculated_at_prec_reason": null
+          },
+          "actionable": true,
+          "analysis_id": "MTA-01MANJ6NA1ND1SFBZ9MKYM6EGA",
+          "entry_price": null,
+          "tracking_ended": false,
+          "invalidation_price": null
+        }
+      },
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "evidence": [],
+            "rationale": "Tank and web checks located no earlier dated confirmation, but prior expectations remain unresolved.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "No forecast or observation of Robinhood LIT volume to compare with covered daily volume.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "evidence": [],
+            "rationale": "No listing duration or binding terms available.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 6,
+            "reason": null,
+            "evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+            ],
+            "rationale": "Reported future listing commitment; unverified and not trading availability.",
+            "proposed_by": "LLM"
+          },
+          "mechanical_flows": {
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "evidence": [],
+            "rationale": "No mandatory purchases or scheduled token flows established.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+            ],
+            "rationale": "Enables potential token trading demand, not guaranteed purchases or protocol revenue.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+            ],
+            "rationale": "Reported access to Robinhood's US retail customers, contingent on confirmation.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "CONDITIONAL",
+          "dependencies": [
+            "Robinhood official confirmation",
+            "US spot trading availability"
+          ],
+          "impact_start": "UNKNOWN",
+          "timing_confidence": "LOW",
+          "time_to_materiality": "Report says potentially December 25; effective trading time and uptake unknown."
+        },
+        "assessed_at": "2026-12-25T02:58:31.752704Z",
+        "class_reasons": [
+          "Reported US spot listing on Robinhood would materially expand access to Lighter (LIT); confirmation and start time remain unverified.",
+          "A listing enables token purchases but does not establish protocol fee income or mechanical buying."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": {
+        "edges": [
+          {
+            "role": "PRIMARY",
+            "layer": "ISSUER_PRODUCT",
+            "capture": "UNKNOWN",
+            "current": true,
+            "edge_id": "EDG-01MANJ60Z39JYWRC18GT8MYNDW",
+            "credible": false,
+            "evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+            ],
+            "token_id": "lighter:LIT",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "lighter",
+            "causal_chain": "Reported US spot listing would provide another purchase channel for LIT; actual demand and holder cash flows unknown.",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "NONE",
+            "edge_certainty": "MEDIUM",
+            "exposure_score": 6,
+            "integration_state": null,
+            "mechanism_evidence": [],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1"
+            ],
+            "negative_mechanism_evidence": []
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "VENUE_DEX",
+            "current": true,
+            "edge_id": "EDG-01MANJ60Z3PSQXW5ZV7A8QJP6D",
+            "credible": false,
+            "evidence": [],
+            "token_id": "lighter:LIT",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "lighter",
+            "causal_chain": "VENUE_DEX (perps)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "VENUE_DEX",
+            "current": true,
+            "edge_id": "EDG-01MANJ60Z3XNZXF908F2VQT0B9",
+            "credible": false,
+            "evidence": [],
+            "token_id": null,
+            "tradable": false,
+            "direction": "POSITIVE",
+            "entity_id": "robinhood",
+            "causal_chain": "VENUE_DEX (centralized venues)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          }
+        ],
+        "layers": {
+          "VENUE_DEX": {
+            "note": "Robinhood is the reported venue; listing is unverified and no venue token benefit is established.",
+            "edges": [
+              "EDG-01MANJ60Z3PSQXW5ZV7A8QJP6D",
+              "EDG-01MANJ60Z3XNZXF908F2VQT0B9"
+            ],
+            "status": "UNKNOWN"
+          },
+          "ORACLE_DATA": {
+            "note": "No oracle or data provider identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "ISSUER_PRODUCT": {
+            "note": "Only primary Lighter is named; no secondary issuer benefit established.",
+            "edges": [
+              "EDG-01MANJ60Z39JYWRC18GT8MYNDW"
+            ],
+            "status": "NONE"
+          },
+          "INTEROPERABILITY": {
+            "note": "No bridge or messaging provider identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "SETTLEMENT_L1_L2": {
+            "note": "No settlement network specified for the reported spot market.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "CUSTODY_COMPLIANCE": {
+            "note": "Custody and compliance arrangements not disclosed.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "LENDING_COLLATERAL": {
+            "note": "No borrowing or collateral change reported.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LIQUIDITY_EXECUTION": {
+            "note": "No market maker or execution provider identified.",
+            "edges": [],
+            "status": "UNKNOWN"
+          }
+        },
+        "mapped_at": "2026-12-25T02:58:48.419375Z",
+        "analysis_set": [
+          "lighter:LIT"
+        ],
+        "least_repriced": {
+          "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+          "edge_id": null
+        },
+        "added_token_ids": [],
+        "no_credible_secondary_reason": "No additional token has an evidenced economic link to this reported listing."
+      },
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MANJ4B6MW60JW47HQBTR6ANK",
+    "model": "gpt-6.1-sol",
+    "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T02:59:23.631344+00:00",
+    "reviews": []
+  },
+  {
+    "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+    "version": 2,
+    "kind": "UPDATE",
+    "class": "MAJOR",
+    "token_ids": [
+      "lighter:LIT"
+    ],
+    "body": {
+      "text": "MAJOR — Robinhood confirms Lighter (LIT) spot trading and transfers are live for eligible customers in 48 US states.\nWHAT: Robinhood has launched buying and selling of Lighter (LIT), the token of the Lighter derivatives exchange, for eligible US retail customers. Its December 25 announcement confirms immediate deposits, withdrawals and commission-free spot order routing across 48 states. This confirms token access, not US access to Lighter's derivatives.\nScores D6 · M n/a (Robinhood LIT turnover and incremental demand unavailable; no measured ratio to covered daily volume.) · P6 · X4 · F n/a (No mandatory buying or defined token-economic flow established.) · S4 · I8\nStage: LIVE · Certainty: HIGH · Data MEDIUM\nFresh: FRESH · public 02:55Z · known 02:57Z (collection)\n\nVERIFIED: Robinhood has launched Lighter spot trading for eligible US retail customers [Robinhood]; Robinhood provides live deposits, withdrawals and commission-free spot routing in 48 US states [Robinhood]\nNOT VERIFIED: none recorded\n\nWHY IT MATTERS\n• What changed: The official launch replaces the earlier unconfirmed report: US customers can now trade and transfer Lighter (LIT) through Robinhood.\n• Economic effect: A live retail channel expands access, but incremental purchases and any link to Lighter revenue or buybacks remain unmeasured.\n• Token capture: Lighter (LIT) UNKNOWN — Verified US spot trading and transfers give eligible Robinhood customers a purchase channel for LIT; incremental demand is not measured. · DefiLlama reports holders revenue: lighter 125000 USD/24h (observed 2026-12-25 02:57Z) — The action remains WAIT because the overall market-move classification is unresolved. Current unlock data remains unavailable, not zero.\n\nWHO: primary Lighter (LIT) · secondary none — No secondary token has a verified material economic link to this spot listing.\n• Issuer / product: Primary Lighter benefits from access; no secondary issuer benefit established.\n• Exchanges / DEX: Robinhood operates the confirmed market; no additional covered venue-token economic link established.\n• Settlement L1 / L2: Ethereum ERC-20 identity is confirmed, but incremental settlement or gas demand is not measured.\n• Liquidity / execution: Routing is available, but no execution provider is named.\n• Lending / collateral: No borrowing or collateral change announced.\n• Oracles / data: No oracle provider named.\n• Interoperability: No bridge or messaging provider named.\n• Custody / compliance: Transfers are available, but no separate custody provider named.\n\n── Lighter (LIT) (PRIMARY) ──\n\nMARKET TRUTH: UNKNOWN\n• W4H spot flow BUY: CVD +315,591.26 LIT, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]\n• W4H synchronized native OI +1.15%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]\n• 4h: open interest by venue: binance MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); okx MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); bybit MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); hyperliquid MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present)\n• 4h: spot venues net buying: okx 44.3%, bybit 33.3%, kraken 22.4%; net selling: none (share of spot volume)\n\nOUTLOOK: UNKNOWN · MEDIUM · best 4h\n• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.\n• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).\n• Failure: Thesis invalid if the event is denied.\n\nMarket context: NEUTRAL — BTC 24h +1.68% vs normal -5.93% to +6.12%\nWHAT TO DO: WAIT — Thesis D · Trade C\nWHAT CHANGES THE ACTION:\n↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.\n↓ Majority-volume spot SELL for two hourly windows.\n\nCONFIDENCE: LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)",
+      "rich_message": {
+        "blocks": [
+          {
+            "text": {
+              "text": "MAJOR — Robinhood confirms Lighter (LIT) spot trading and transfers are live for eligible customers in 48 US states.",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT:",
+                "type": "bold"
+              },
+              " Robinhood has launched buying and selling of Lighter (LIT), the token of the Lighter derivatives exchange, for eligible US retail customers. Its December 25 announcement confirms immediate deposits, withdrawals and commission-free spot order routing across 48 states. This confirms token access, not US access to Lighter's derivatives."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "type": "table",
+            "cells": [
+              [
+                {
+                  "text": "Dimension",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Score / 10",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                },
+                {
+                  "text": "Reason",
+                  "align": "left",
+                  "valign": "top",
+                  "is_header": true
+                }
+              ],
+              [
+                {
+                  "text": "Economic directness",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Customers can trade LIT now; demand is discretionary, and no protocol fee linkage is stated.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Magnitude",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Robinhood LIT turnover and incremental demand unavailable; no measured ratio to covered daily volume.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Permanence",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "6",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Operational trading and transfer functionality constitute a durable product expansion, not a temporary promotion.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Distribution expansion",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Live access to Robinhood's eligible retail customers in 48 US states.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Mechanical flows",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "Not assessed",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "No mandatory buying or defined token-economic flow established.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Surprise",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "4",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Launch follows an already public same-day listing report; incremental news is official confirmation and immediate availability.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ],
+              [
+                {
+                  "text": "Implementation",
+                  "align": "left",
+                  "valign": "top"
+                },
+                {
+                  "text": "8",
+                  "align": "center",
+                  "valign": "top"
+                },
+                {
+                  "text": "Official source explicitly confirms launched spot trading and immediate availability.",
+                  "align": "left",
+                  "valign": "top"
+                }
+              ]
+            ],
+            "is_compact": true,
+            "is_striped": true,
+            "is_bordered": true
+          },
+          {
+            "text": "Stage: LIVE · Certainty: HIGH · Data MEDIUM",
+            "type": "paragraph"
+          },
+          {
+            "text": "Fresh: FRESH · public 02:55Z · known 02:57Z (collection)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "VERIFIED:",
+                "type": "bold"
+              },
+              " Robinhood has launched Lighter spot trading for eligible US retail customers [Robinhood]; Robinhood provides live deposits, withdrawals and commission-free spot routing in 48 US states [Robinhood]"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "NOT VERIFIED:",
+                "type": "bold"
+              },
+              " none recorded"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "WHY IT MATTERS",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": "• What changed: The official launch replaces the earlier unconfirmed report: US customers can now trade and transfer Lighter (LIT) through Robinhood.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Economic effect: A live retail channel expands access, but incremental purchases and any link to Lighter revenue or buybacks remain unmeasured.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Token capture: Lighter (LIT) UNKNOWN — Verified US spot trading and transfers give eligible Robinhood customers a purchase channel for LIT; incremental demand is not measured. · DefiLlama reports holders revenue: lighter 125000 USD/24h (observed 2026-12-25 02:57Z) — The action remains WAIT because the overall market-move classification is unresolved. Current unlock data remains unavailable, not zero.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHO:",
+                "type": "bold"
+              },
+              " primary Lighter (LIT) · secondary none — No secondary token has a verified material economic link to this spot listing."
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Issuer / product: Primary Lighter benefits from access; no secondary issuer benefit established.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Exchanges / DEX: Robinhood operates the confirmed market; no additional covered venue-token economic link established.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Settlement L1 / L2: Ethereum ERC-20 identity is confirmed, but incremental settlement or gas demand is not measured.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Liquidity / execution: Routing is available, but no execution provider is named.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Lending / collateral: No borrowing or collateral change announced.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Oracles / data: No oracle provider named.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Interoperability: No bridge or messaging provider named.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Custody / compliance: Transfers are available, but no separate custody provider named.",
+            "type": "paragraph"
+          },
+          {
+            "text": {
+              "text": "── Lighter (LIT) (PRIMARY) ──",
+              "type": "bold"
+            },
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "MARKET TRUTH:",
+                "type": "bold"
+              },
+              " UNKNOWN"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• W4H spot flow BUY: CVD +315,591.26 LIT, BROAD; 3 complete venues. [W4H; NATIVE_TOKEN; 3 complete spot venues, 100.0% estimated volume coverage]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• W4H synchronized native OI +1.15%, ABOVE; class MIXED. [W4H; DECIMAL_RETURN; 3 covered venues]",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: open interest by venue: binance MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); okx MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); bybit MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present); hyperliquid MIXED +1.15% in LIT (position share 19.9% of the OI value change; price-markup component present)",
+            "type": "paragraph"
+          },
+          {
+            "text": "• 4h: spot venues net buying: okx 44.3%, bybit 33.3%, kraken 22.4%; net selling: none (share of spot volume)",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "OUTLOOK:",
+                "type": "bold"
+              },
+              " UNKNOWN · MEDIUM · best 4h"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "• Base: No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Upside: Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+            "type": "paragraph"
+          },
+          {
+            "text": "• Failure: Thesis invalid if the event is denied.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Market context: NEUTRAL — BTC 24h +1.68% vs normal -5.93% to +6.12%",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT TO DO:",
+                "type": "bold"
+              },
+              " WAIT — Thesis D · Trade C"
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "WHAT CHANGES THE ACTION:",
+                "type": "bold"
+              },
+              ""
+            ],
+            "type": "paragraph"
+          },
+          {
+            "text": "↑ Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+            "type": "paragraph"
+          },
+          {
+            "text": "↓ Majority-volume spot SELL for two hourly windows.",
+            "type": "paragraph"
+          },
+          {
+            "text": [
+              {
+                "text": "CONFIDENCE:",
+                "type": "bold"
+              },
+              " LOW — main unknown: Move class unresolved: no class eligible (UNKNOWN)"
+            ],
+            "type": "paragraph"
+          }
+        ]
+      }
+    },
+    "analysis_ids": [
+      "MTA-01MANJF65YY36V1K4FK9ZF0VT5"
+    ],
+    "evidence": {
+      "gate": {
+        "reason": "UPDATE_RATE_LIMIT",
+        "thresholds": {
+          "update_rate_limit_s": 900
+        },
+        "trigger_item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM",
+        "compared_version": 1,
+        "trigger_freshness": "FRESH"
+      },
+      "event": {
+        "entities": [
+          {
+            "role": "SUBJECT",
+            "entity_id": "lighter"
+          },
+          {
+            "role": "ACTOR",
+            "entity_id": "robinhood"
+          }
+        ],
+        "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+        "certainty": "HIGH",
+        "freshness": "FRESH",
+        "lifecycle": "OPEN",
+        "public_at": "2026-12-25T02:55:51Z",
+        "statement": "tier10k reports Robinhood plans US spot trading for Lighter, potentially on December 25; official confirmation unavailable.",
+        "event_time": {
+          "value": null,
+          "precision": null
+        },
+        "theme_tags": [],
+        "event_state": "LIVE",
+        "decision_ids": [
+          "DEC-01MANJF8A5JDQYY9CR0JV2QK3Q"
+        ],
+        "known_to_us_at": "2026-12-25T02:57:53.336986Z",
+        "next_milestone": null,
+        "public_at_prec": "EXACT",
+        "state_verified": true,
+        "public_at_basis": "Earliest located report is incoming post timestamp; Tank and public search found no earlier dated source. Official page unavailable.\nchecked sources: Tank 90-day search: only incoming report found\nchecked sources: Open events name search: none found; Lighter name initially unresolved\nchecked sources: Public web history search: incoming report found, no earlier dated confirmation established\nchecked sources: Robinhood crypto availability page: HTTP 404; official confirmation unavailable\nfailed checks: Robinhood announcement and trading availability\ntiming confidence: HIGH",
+        "certainty_reason": "Robinhood's official announcement explicitly states trading, deposits and withdrawals are live for eligible US customers and identifies the registered Lighter ERC-20 contract.",
+        "public_precision": "EXACT",
+        "tokens_mentioned": [
+          "lighter:LIT"
+        ],
+        "known_to_us_at_prec": "COLLECTION_ONLY",
+        "certainty_evidence_claims": []
+      },
+      "facts": [
+        {
+          "type": "STATE",
+          "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+          "object": "Lighter spot trading for US customers",
+          "fact_id": "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
+          "subject": "Robinhood",
+          "evidence": [
+            {
+              "quote": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+              "item_id": "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG"
+            }
+          ],
+          "verified": false,
+          "predicate": "reportedly plans to list",
+          "supersedes": [],
+          "state_claim": "APPROVED",
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "SOCIAL_LEAD",
+          "approval_dependency": null,
+          "verification_missing": "Robinhood announcement and trading availability"
+        },
+        {
+          "type": "FACT",
+          "quote": "No listing announcement for Lighter (LIT) has been published.",
+          "object": "no Lighter listing announcement on its checked newsroom page",
+          "fact_id": "OBS-01MANJA0SF8B6BR2HHD58YNYQA.1",
+          "subject": "Robinhood",
+          "evidence": [
+            {
+              "quote": "No listing announcement for Lighter (LIT) has been published.",
+              "item_id": "web-a5e8dfcbbdded547ce724c372f65f4d7"
+            }
+          ],
+          "verified": true,
+          "predicate": "shows",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "@Lighter_xyz No recent announcements posted in the last 24 hours.",
+          "object": "no recent announcement in the fetched account view",
+          "fact_id": "OBS-01MANJA0SF8B6BR2HHD58YNYQA.2",
+          "subject": "Lighter",
+          "evidence": [
+            {
+              "quote": "@Lighter_xyz No recent announcements posted in the last 24 hours.",
+              "item_id": "web-fb3e665be2908e33529d421b7b7140cc"
+            }
+          ],
+          "verified": true,
+          "predicate": "shows",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "NONE",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "STATE",
+          "quote": "Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
+          "object": "Lighter spot trading for eligible US retail customers",
+          "fact_id": "OBS-01MANJCZBEEBNSA3R318RSMB9A.1",
+          "subject": "Robinhood",
+          "evidence": [
+            {
+              "quote": "Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.",
+              "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM"
+            }
+          ],
+          "verified": true,
+          "predicate": "has launched",
+          "supersedes": [
+            "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
+            "OBS-01MANJA0SF8B6BR2HHD58YNYQA.1",
+            "OBS-01MANJA0SF8B6BR2HHD58YNYQA.2"
+          ],
+          "state_claim": "LIVE",
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        },
+        {
+          "type": "FACT",
+          "quote": "Deposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
+          "object": "live deposits, withdrawals and commission-free spot routing in 48 US states",
+          "fact_id": "OBS-01MANJCZBEEBNSA3R318RSMB9A.2",
+          "subject": "Robinhood",
+          "evidence": [
+            {
+              "quote": "Deposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
+              "item_id": "ITM-0X715EXABAEYFZM87C5F8HZAEM"
+            }
+          ],
+          "verified": true,
+          "predicate": "provides",
+          "supersedes": [],
+          "state_claim": null,
+          "milestone_id": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "evidence_class": "PRIMARY_FACT",
+          "approval_dependency": null,
+          "verification_missing": null
+        }
+      ],
+      "shown": [
+        {
+          "role": "PRIMARY",
+          "layer": "ISSUER_PRODUCT",
+          "capture": "UNKNOWN",
+          "current": true,
+          "edge_id": "EDG-01MANJEHB11TD1BJVPT2EVBQ1R",
+          "credible": false,
+          "evidence": [
+            "OBS-01MANJCZBEEBNSA3R318RSMB9A.1",
+            "OBS-01MANJCZBEEBNSA3R318RSMB9A.2"
+          ],
+          "token_id": "lighter:LIT",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "lighter",
+          "causal_chain": "Verified US spot trading and transfers give eligible Robinhood customers a purchase channel for LIT; incremental demand is not measured.",
+          "capture_class": "UNKNOWN",
+          "capture_score": null,
+          "directionality": "COUNTERPARTY_ADOPTION",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MANJCZBEEBNSA3R318RSMB9A.1"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "inputs": {
+        "why": [
+          "The official launch replaces the earlier unconfirmed report: US customers can now trade and transfer Lighter (LIT) through Robinhood.",
+          "A live retail channel expands access, but incremental purchases and any link to Lighter revenue or buybacks remain unmeasured.",
+          "The action remains WAIT because the overall market-move classification is unresolved. Current unlock data remains unavailable, not zero."
+        ],
+        "what": "Robinhood has launched buying and selling of Lighter (LIT), the token of the Lighter derivatives exchange, for eligible US retail customers. Its December 25 announcement confirms immediate deposits, withdrawals and commission-free spot order routing across 48 states. This confirms token access, not US access to Lighter's derivatives.",
+        "verdict": "Robinhood confirms Lighter (LIT) spot trading and transfers are live for eligible customers in 48 US states.",
+        "unconfirmed": null
+      },
+      "labels": {
+        "token_labels": {
+          "0x:ZRX": "0x (ZRX)",
+          "cow:COW": "CoW Protocol (COW)",
+          "aave:AAVE": "Aave (AAVE)",
+          "curve:CRV": "Curve (CRV)",
+          "euler:EUL": "Euler (EUL)",
+          "near:NEAR": "NEAR (NEAR)",
+          "ondo:ONDO": "Ondo (ONDO)",
+          "quant:QNT": "Quant (QNT)",
+          "world:WLD": "World (WLD)",
+          "ethena:ENA": "Ethena (ENA)",
+          "plasma:XPL": "Plasma (XPL)",
+          "1inch:1INCH": "1inch (1INCH)",
+          "bitcoin:BTC": "Bitcoin (BTC)",
+          "lighter:LIT": "Lighter (LIT)",
+          "uniswap:UNI": "Uniswap (UNI)",
+          "ethereum:ETH": "Ethereum (ETH)",
+          "layerzero:ZRO": "LayerZero (ZRO)",
+          "morpho:MORPHO": "Morpho (MORPHO)",
+          "aerodrome:AERO": "Aerodrome (AERO)",
+          "avalanche:AVAX": "Avalanche (AVAX)",
+          "hyperliquid:HYPE": "Hyperliquid (HYPE)",
+          "pancakeswap:CAKE": "PancakeSwap (CAKE)"
+        },
+        "evidence_labels": {
+          "ITM-0X715EXABAEYFZM87C5F8HZAEM": "Robinhood",
+          "ITM-M78Y2DEVMJ65EEBHYW19BMXSFG": "X",
+          "web-a5e8dfcbbdded547ce724c372f65f4d7": "WEB",
+          "web-fb3e665be2908e33529d421b7b7140cc": "WEB"
+        }
+      },
+      "decisions": {
+        "lighter:LIT": {
+          "action": "WAIT",
+          "decision": {
+            "action": "WAIT",
+            "cutoff": "2026-12-25T03:03:00Z",
+            "dec_id": "DEC-01MANJF8A5JDQYY9CR0JV2QK3Q",
+            "mta_id": "MTA-01MANJF65YY36V1K4FK9ZF0VT5",
+            "outlook": {
+              "caps": {
+                "data": "MEDIUM",
+                "event": "HIGH",
+                "market_truth": "LOW"
+              },
+              "tactical": false,
+              "direction": "UNKNOWN",
+              "potential": "MEDIUM",
+              "scenarios": {
+                "base": "No classifiable move yet: spot flow BUY and BROAD in the primary window on complete venues.",
+                "upside": "Upgrade if spot turns BUY and BROAD with native OI within its normal range (spot-led buying).",
+                "failure": "Thesis invalid if the event is denied."
+              },
+              "conditions": {
+                "upgrade": [
+                  "CND-01MANJ6QHRW416PFGY8YYR4RKT"
+                ],
+                "downgrade": [
+                  "CND-01MANJ6QHSQ85JNB14D9E0C6FR"
+                ]
+              },
+              "confidence": "LOW",
+              "best_horizon": "H4",
+              "direction_rule": "UNKNOWN",
+              "horizon_reason": "impact start: NOW",
+              "potential_rule": "MEDIUM",
+              "scenario_reasons": {},
+              "confidence_limiting": {
+                "text": "Move class unresolved: no class eligible (UNKNOWN)",
+                "input": "class"
+              }
+            },
+            "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+            "tactical": false,
+            "token_id": "lighter:LIT",
+            "conditions": [
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "HIGH",
+                      "metric": "dc.class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    },
+                    {
+                      "op": "in",
+                      "value": [
+                        "SPOT_LED_ACCUMULATION",
+                        "ORGANIC_MIXED"
+                      ],
+                      "metric": "mt.move_class",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 1
+                      }
+                    }
+                  ]
+                },
+                "role": "UPGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHRW416PFGY8YYR4RKT",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed."
+              },
+              {
+                "expr": {
+                  "all": [
+                    {
+                      "op": "==",
+                      "value": "SELL",
+                      "metric": "spot.cohort.direction",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    },
+                    {
+                      "op": ">",
+                      "value": 0.5,
+                      "metric": "spot.cohort.cwb_sell",
+                      "window": "W1H",
+                      "persist": {
+                        "unit": "consecutive_windows",
+                        "count": 2
+                      }
+                    }
+                  ]
+                },
+                "role": "DOWNGRADE",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHSQ85JNB14D9E0C6FR",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "Spot SELL with most volume selling for two consecutive hourly windows."
+              },
+              {
+                "expr": {
+                  "op": "==",
+                  "value": true,
+                  "metric": "event.contradiction_fatal",
+                  "window": "W1H",
+                  "persist": {
+                    "unit": "consecutive_windows",
+                    "count": 1
+                  }
+                },
+                "role": "INVALIDATION",
+                "status": "ARMED",
+                "cond_id": "CND-01MANJ6QHTZP9X7JT9MY6NS0RF",
+                "event_id": "EVT-01MANJ4W000Y9NSSYKDBKXR6C1",
+                "token_id": "lighter:LIT",
+                "created_at": "2026-12-25T02:59:11.539533Z",
+                "expires_at": "2027-01-01T02:59:11.539533Z",
+                "human_text": "A fatal contradiction invalidates the thesis."
+              }
+            ],
+            "provenance": {
+              "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+              "model": "gpt-6.1-sol",
+              "ems_id": null,
+              "mta_id": "MTA-01MANJF65YY36V1K4FK9ZF0VT5",
+              "session_id": "SES-01MANJ4B6MW60JW47HQBTR6ANK",
+              "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5"
+            },
+            "trade_rule": "C",
+            "action_rule": "A3",
+            "cutoff_prec": "EXACT",
+            "investigate": true,
+            "thesis_rule": "D",
+            "trade_grade": "C",
+            "code_version": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+            "thesis_grade": "D",
+            "calculated_at": "2026-12-25T03:03:50.848693Z",
+            "trade_reasons": [
+              "TRADE_BASE_C"
+            ],
+            "config_version": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "contradictions": [],
+            "market_truth_id": "MTA-01MANJF65YY36V1K4FK9ZF0VT5",
+            "conditions_shown": [
+              "CND-01MANJ6QHRW416PFGY8YYR4RKT",
+              "CND-01MANJ6QHSQ85JNB14D9E0C6FR"
+            ],
+            "calculated_at_prec": "COLLECTION_ONLY",
+            "cutoff_prec_reason": null,
+            "thresholds_version": "decision-1-1",
+            "confidence_limiting": {
+              "text": "Move class unresolved: no class eligible (UNKNOWN)",
+              "input": "class"
+            },
+            "calculated_at_prec_reason": null
+          },
+          "actionable": true,
+          "analysis_id": "MTA-01MANJF65YY36V1K4FK9ZF0VT5",
+          "entry_price": null,
+          "tracking_ended": false,
+          "invalidation_price": null
+        }
+      },
+      "assessment": {
+        "dims": {
+          "surprise": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MANJ4W007705Q7AX14YXGRJK.1",
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.1"
+            ],
+            "rationale": "Launch follows an already public same-day listing report; incremental news is official confirmation and immediate availability.",
+            "proposed_by": "LLM"
+          },
+          "magnitude": {
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "evidence": [],
+            "rationale": "Robinhood LIT turnover and incremental demand unavailable; no measured ratio to covered daily volume.",
+            "proposed_by": "LLM"
+          },
+          "permanence": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.2"
+            ],
+            "rationale": "Operational trading and transfer functionality constitute a durable product expansion, not a temporary promotion.",
+            "proposed_by": "LLM"
+          },
+          "implementation": {
+            "value": 8,
+            "reason": null,
+            "evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.1"
+            ],
+            "rationale": "Official source explicitly confirms launched spot trading and immediate availability.",
+            "proposed_by": "LLM"
+          },
+          "mechanical_flows": {
+            "value": null,
+            "reason": "NOT_SUPPORTED",
+            "evidence": [],
+            "rationale": "No mandatory buying or defined token-economic flow established.",
+            "proposed_by": "LLM"
+          },
+          "economic_directness": {
+            "value": 6,
+            "evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.1"
+            ],
+            "rationale": "Customers can trade LIT now; demand is discretionary, and no protocol fee linkage is stated.",
+            "proposed_by": "LLM"
+          },
+          "distribution_expansion": {
+            "value": 4,
+            "evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.2"
+            ],
+            "rationale": "Live access to Robinhood's eligible retail customers in 48 US states.",
+            "proposed_by": "LLM"
+          }
+        },
+        "horizon": {
+          "ramp_shape": "GRADUAL",
+          "dependencies": [],
+          "impact_start": "NOW",
+          "timing_confidence": "MEDIUM",
+          "time_to_materiality": "Access starts immediately per official release; material demand depends on discretionary uptake and its timing is unknown."
+        },
+        "assessed_at": "2026-12-25T03:03:17.205077Z",
+        "class_reasons": [
+          "Robinhood confirms immediate US spot trading, deposits and withdrawals for Lighter (LIT), materially expanding retail access across 48 states.",
+          "This is a live access expansion, not evidence of mandated purchases or additional protocol revenue; actual demand remains unmeasured."
+        ],
+        "capture_chains": [],
+        "added_token_ids": [],
+        "magnitude_basis": {}
+      },
+      "beneficiaries": {
+        "edges": [
+          {
+            "role": "PRIMARY",
+            "layer": "ISSUER_PRODUCT",
+            "capture": "UNKNOWN",
+            "current": true,
+            "edge_id": "EDG-01MANJEHB11TD1BJVPT2EVBQ1R",
+            "credible": false,
+            "evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.1",
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.2"
+            ],
+            "token_id": "lighter:LIT",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "lighter",
+            "causal_chain": "Verified US spot trading and transfers give eligible Robinhood customers a purchase channel for LIT; incremental demand is not measured.",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "COUNTERPARTY_ADOPTION",
+            "edge_certainty": "HIGH",
+            "exposure_score": 8,
+            "integration_state": null,
+            "mechanism_evidence": [],
+            "thesis_link_credible": false,
+            "integration_state_evidence": [
+              "OBS-01MANJCZBEEBNSA3R318RSMB9A.1"
+            ],
+            "negative_mechanism_evidence": []
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "VENUE_DEX",
+            "current": true,
+            "edge_id": "EDG-01MANJEHB1RBCEZSHKFJ0W7EPH",
+            "credible": false,
+            "evidence": [],
+            "token_id": "lighter:LIT",
+            "tradable": true,
+            "direction": "POSITIVE",
+            "entity_id": "lighter",
+            "causal_chain": "VENUE_DEX (perps)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          },
+          {
+            "role": "SECONDARY",
+            "layer": "VENUE_DEX",
+            "current": true,
+            "edge_id": "EDG-01MANJEHB1HAQRADM6C89BPGNE",
+            "credible": false,
+            "evidence": [],
+            "token_id": null,
+            "tradable": false,
+            "direction": "POSITIVE",
+            "entity_id": "robinhood",
+            "causal_chain": "VENUE_DEX (centralized venues)",
+            "capture_class": "UNKNOWN",
+            "capture_score": null,
+            "directionality": "SOURCE_SIDE_SUPPORT",
+            "edge_certainty": "LOW",
+            "exposure_score": 4,
+            "integration_state": "COMPATIBLE",
+            "credibility_reasons": [
+              "Dependency-map compatibility alone does not establish adoption or capture"
+            ]
+          }
+        ],
+        "layers": {
+          "VENUE_DEX": {
+            "note": "Robinhood operates the confirmed market; no additional covered venue-token economic link established.",
+            "edges": [
+              "EDG-01MANJEHB1RBCEZSHKFJ0W7EPH",
+              "EDG-01MANJEHB1HAQRADM6C89BPGNE"
+            ],
+            "status": "UNKNOWN"
+          },
+          "ORACLE_DATA": {
+            "note": "No oracle provider named.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "ISSUER_PRODUCT": {
+            "note": "Primary Lighter benefits from access; no secondary issuer benefit established.",
+            "edges": [
+              "EDG-01MANJEHB11TD1BJVPT2EVBQ1R"
+            ],
+            "status": "NONE"
+          },
+          "INTEROPERABILITY": {
+            "note": "No bridge or messaging provider named.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "SETTLEMENT_L1_L2": {
+            "note": "Ethereum ERC-20 identity is confirmed, but incremental settlement or gas demand is not measured.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "CUSTODY_COMPLIANCE": {
+            "note": "Transfers are available, but no separate custody provider named.",
+            "edges": [],
+            "status": "UNKNOWN"
+          },
+          "LENDING_COLLATERAL": {
+            "note": "No borrowing or collateral change announced.",
+            "edges": [],
+            "status": "NONE"
+          },
+          "LIQUIDITY_EXECUTION": {
+            "note": "Routing is available, but no execution provider is named.",
+            "edges": [],
+            "status": "UNKNOWN"
+          }
+        },
+        "mapped_at": "2026-12-25T03:03:27.329042Z",
+        "analysis_set": [
+          "lighter:LIT"
+        ],
+        "least_repriced": {
+          "reason": "No credible beneficiary has complete repricing and NORMAL liquidity evidence",
+          "edge_id": null
+        },
+        "added_token_ids": [],
+        "no_credible_secondary_reason": "No secondary token has a verified material economic link to this spot listing."
+      },
+      "contradictions": [],
+      "expired_call_ids": [],
+      "milestone_watch_ids": [],
+      "terminal_correction": false
+    },
+    "immediate": false,
+    "session_id": "SES-01MANJ4B6MW60JW47HQBTR6ANK",
+    "model": "gpt-6.1-sol",
+    "prompt_version": "73334914b63ae3e5b489b5548e83964e75ad5b1b90ee46dfc474a6e6035cd7a5",
+    "build": "tank/376e603ccde7fa36e7859d4cc5e247f912bbc19c-dirty",
+    "created_at": "2026-12-25T03:04:04.313993+00:00",
+    "reviews": []
+  }
+]

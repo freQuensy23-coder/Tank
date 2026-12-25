@@ -1,0 +1,61 @@
+[
+  {
+    "reading_id": "OBS-01MANHRY9M0JDY3WMDZ25DKE83",
+    "event_id": "EVT-01MANHRY9MH3NXDS8K3ZZTNJXF",
+    "item_id": "ITM-06SMCWMYM73VNW9M2SHSER2DVM",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T02:00:00+00:00",
+    "public_precision": "HOUR",
+    "public_basis": "Repository displays December 25, 2026 02:36 UTC. Stored history and public search found no earlier specific prototype; use hour bucket for minute-resolution displayed time.\nchecked sources: Tank open events: no matching LayerZero/Kinexys event.\nchecked sources: Tank 90-day history: only incoming report found.\nchecked sources: Public web search: repository and incoming article found; no earlier specific announcement established.\nchecked sources: GitHub organization page returned HTTP 404; specific repository successfully fetched.\nchecked sources: Repository dates prototype December 25, 2026 02:36 UTC; minute precision, not an exact publication second.\ntiming confidence: MEDIUM",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "This repository provides an experimental, open-source OFT v2 reference adapter demonstrating how ISO-20022 settlement messages from permissioned bank ledgers (such as Kinexys-style private EVM chains) could theoretically bridge to public chains via LayerZero DVNs.",
+        "object": "an experimental adapter for bank-ledger messages and public chains",
+        "fact_id": "OBS-01MANHRY9M0JDY3WMDZ25DKE83.1",
+        "subject": "LayerZero Labs",
+        "evidence": [
+          {
+            "quote": "This repository provides an experimental, open-source OFT v2 reference adapter demonstrating how ISO-20022 settlement messages from permissioned bank ledgers (such as Kinexys-style private EVM chains) could theoretically bridge to public chains via LayerZero DVNs.",
+            "item_id": "web-c71295e33fc7481f815e1aa45243f078"
+          }
+        ],
+        "verified": true,
+        "predicate": "has built",
+        "supersedes": [],
+        "state_claim": "BUILT",
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "It is NOT an official integration, partnership, or commercial deployment with JPMorgan Chase or Kinexys, and has NOT been submitted to, approved by, or deployed on any Kinexys production or testnet environment.",
+        "object": "JPMorgan integration, approval and deployment",
+        "fact_id": "OBS-01MANHRY9M0JDY3WMDZ25DKE83.2",
+        "subject": "Repository",
+        "evidence": [
+          {
+            "quote": "It is NOT an official integration, partnership, or commercial deployment with JPMorgan Chase or Kinexys, and has NOT been submitted to, approved by, or deployed on any Kinexys production or testnet environment.",
+            "item_id": "web-c71295e33fc7481f815e1aa45243f078"
+          }
+        ],
+        "verified": true,
+        "predicate": "explicitly disclaims",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "SOURCE_SIDE_SUPPORT",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T02:51:39.700469+00:00"
+  }
+]

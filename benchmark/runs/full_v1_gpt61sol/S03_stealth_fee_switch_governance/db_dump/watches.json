@@ -1,0 +1,202 @@
+[
+  {
+    "watch_id": "CND-01MANHNNTRX3PFBP1ZE0M5TVRS",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": null,
+    "kind": "MILESTONE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Scheduled binding vote opening, derived from 48 hours after post; closing time unspecified",
+    "expr": null,
+    "source_id": "S23",
+    "due_at": "2026-12-27T02:46:00+00:00",
+    "expires_at": "2026-12-27T04:46:00+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:49:52.726277+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANHR6717N9KBPVXAFHEK81E",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "UPGRADE",
+    "text": "Data HIGH and the move class resolves to spot-led buying (aggressor side and price response checked) or organic mixed.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "HIGH",
+          "metric": "dc.class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        },
+        {
+          "op": "in",
+          "value": [
+            "SPOT_LED_ACCUMULATION",
+            "ORGANIC_MIXED"
+          ],
+          "metric": "mt.move_class",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 1
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T02:51:15.033402+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:51:15.033402+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANHR6727C3D99ADYNHV9CWC",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "DOWNGRADE",
+    "text": "Spot SELL with most volume selling for two consecutive hourly windows.",
+    "expr": {
+      "all": [
+        {
+          "op": "==",
+          "value": "SELL",
+          "metric": "spot.cohort.direction",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        },
+        {
+          "op": ">",
+          "value": 0.5,
+          "metric": "spot.cohort.cwb_sell",
+          "window": "W1H",
+          "persist": {
+            "unit": "consecutive_windows",
+            "count": 2
+          }
+        }
+      ]
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T02:51:15.033402+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:51:15.033402+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANHR673Z8GKCY3AKPGC1RG0",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "Hourly close below the event invalidation level.",
+    "expr": {
+      "op": "<",
+      "value": "2.038825",
+      "metric": "price.close_vs_level",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T02:51:15.033402+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:51:15.033402+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANHR674AD520EE1PK01NYBF",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": "morpho:MORPHO",
+    "kind": "METRIC",
+    "origin": "DECISION",
+    "role": "INVALIDATION",
+    "text": "A fatal contradiction invalidates the thesis.",
+    "expr": {
+      "op": "==",
+      "value": true,
+      "metric": "event.contradiction_fatal",
+      "window": "W1H",
+      "persist": {
+        "unit": "consecutive_windows",
+        "count": 1
+      }
+    },
+    "source_id": null,
+    "due_at": null,
+    "expires_at": "2027-01-01T02:51:15.033402+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:51:15.033402+00:00",
+    "every_min": null
+  },
+  {
+    "watch_id": "CND-01MANHXAA88T6DXGQPPZ4J0QZ5",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has MIP-142 appeared on Snapshot with a closing time, passed or failed, or executed through the DAO timelock? Verify actual fee settings and MORPHO purchase/distribution evidence; code availability or delegate signaling alone is not activation. Report only decision-relevant changes and stop monitoring if rejected or resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T04:54:03.078873+00:00",
+    "expires_at": "2026-12-29T02:54:03.078873+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:54:03.078873+00:00",
+    "every_min": 120
+  },
+  {
+    "watch_id": "CND-01MANHXAAGTEZMG04QME8VQNDW",
+    "event_id": "EVT-01MANHNNTR8KRTSH13HTVSKZ39",
+    "token_id": null,
+    "kind": "REVIEW",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has MORPHO derivatives history backfill completed and changed Market Truth or the WAIT decision? Recompute only with completed venue coverage and distinguish spot buying from price markup.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T03:10:00+00:00",
+    "expires_at": "2026-12-26T02:54:03.088096+00:00",
+    "status": "ARMED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T02:54:03.088096+00:00",
+    "every_min": null
+  }
+]

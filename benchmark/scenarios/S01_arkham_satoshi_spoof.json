@@ -1,0 +1,242 @@
+{
+  "scenario_id": "S01_arkham_satoshi_spoof",
+  "name": "Arkham Satoshi Wallet Spoof & Compromise Denial",
+  "category": "FAKE_HACKED_MULTI_PHASE",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": false,
+  "description": "Arkham flags a 12,400 BTC outflow from a wallet labeled 'Satoshi Nakamoto (Patoshi Pattern)'. Deep on-chain check shows the address had transactions in Oct 2025 (impossible for a dormant 2009 Patoshi coinbase!), and in Phase 2 Arkham officially discloses an internal labeling compromise and retracts the tag.",
+  "active_tokens": [
+    "bitcoin:BTC"
+  ],
+  "routing_keywords": [
+    "satoshi",
+    "arkham",
+    "12,400",
+    "patoshi",
+    "1p9x",
+    "btc"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "bitcoin:BTC",
+      "regime": "panic_dump",
+      "base_price": 76400.0,
+      "event_return_pct": -4.9,
+      "phase2_return_pct": -0.4
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S33)",
+      "url": "https://www.coindesk.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-arkham-satoshi",
+      "title": "Bitcoin Drops Nearly 5% After Arkham Flags 12,400 BTC Move From 'Satoshi Nakamoto (Patoshi)' Labeled Wallet",
+      "url": "https://www.coindesk.com/markets/2026/12/25/arkham-flags-12400-btc-satoshi-patoshi-labeled-wallet/",
+      "summary": "On-chain tracker Arkham Intelligence triggered a sudden selloff after tagging a 12,400 BTC transfer from address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW as belonging to Satoshi Nakamoto.",
+      "body_text": "Bitcoin tumbled 4.9% within minutes after blockchain analytics platform Arkham Intelligence displayed an entity alert showing 12,400 BTC (~$947 million) leaving address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW, labeled 'Satoshi Nakamoto (Patoshi Pattern)' on Arkham's dashboard.\nThe alert was echoed by Lookonchain on X, sparking heavy futures liquidations across Binance and Bybit. Arkham Intelligence has not yet commented on its official X account, and independent on-chain analysts are scrambling to inspect the address's transaction history on mempool.space.",
+      "pub_offset_min": -2
+    },
+    {
+      "phase": 2,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-arkham-denial",
+      "title": "Arkham Confirms Internal Labeling Tool Was Compromised; 12,400 BTC Transfer Was Not Satoshi",
+      "url": "https://www.coindesk.com/markets/2026/12/25/arkham-confirms-labeling-compromise-not-satoshi/",
+      "summary": "Arkham Intelligence formally retracted the Satoshi Nakamoto label, stating an unauthorized actor altered entity metadata for an exchange cold wallet.",
+      "body_text": "Arkham Intelligence issued an official security statement confirming that the 'Satoshi Nakamoto (Patoshi Pattern)' tag on address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW was fraudulent.\n'An unauthorized party compromised an internal entity-tagging admin token and re-labeled a routine institutional custodian cold wallet as Satoshi Nakamoto shortly before a scheduled 12,400 BTC internal consolidation,' Arkham stated on X and its status page. 'The address has active transaction history from October 2025 and zero link to 2009 Patoshi coinbase blocks. We have revoked the label and invalidated the compromised credential.' Bitcoin quickly recovered most of the drop.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s01-arkham-page-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "title": "Arkham Explorer — 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (Satoshi Nakamoto (Patoshi Pattern))",
+      "snippet": "Entity: Satoshi Nakamoto (Patoshi Pattern). Recent outflow: 12,400 BTC. Label updated 4 minutes ago.",
+      "published_at": "-3m",
+      "keywords": [
+        "arkham",
+        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "satoshi",
+        "patoshi",
+        "12400"
+      ],
+      "body": "Address: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\nEntity Tag: Satoshi Nakamoto (Patoshi Pattern) [Tag last modified: 4 minutes ago]\nRecent Transaction: -12,400.00 BTC (txid: 9f4e2a8c1b7d...3a19)\nHistorical Transactions visible in raw ledger: 2025-10-14 (+12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 — BitGo Institutional Cold Consolidation); 2025-10-12 (-4,200.00 BTC); 2024-06-18 (+4,200.00 BTC). First seen on-chain: 2024-06-18 (Block 848,412). NOT a 2009 coinbase output."
+    },
+    {
+      "id": "s01-mempool-address",
+      "phase": 0,
+      "url": "https://mempool.space/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "title": "Mempool.space — Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "snippet": "Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW first seen block 848,412 (June 2024), active in Oct 2025 with 12,400 BTC deposit from institutional custodian.",
+      "published_at": "-2m",
+      "keywords": [
+        "mempool",
+        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "satoshi",
+        "history",
+        "2025",
+        "bitgo",
+        "coinbase"
+      ],
+      "body": "Bitcoin Address: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW\nFirst Seen: Block 848,412 (2024-06-18 11:22 UTC) — 15 years AFTER 2009!\nTotal Transactions: 5\n1. Today: Sent 12,400.00 BTC to bc1q9custody... (standard cold wallet sweep)\n2. 2025-10-14 08:14 UTC (Block 918,902): Received 12,400.00 BTC from 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (BitGo Institutional Custody Cluster)\n3. 2025-10-12 19:03 UTC (Block 918,671): Sent 4,200.00 BTC\n4. 2024-06-18 11:22 UTC (Block 848,412): Received 4,200.00 BTC\nConclusion from raw UTXO ancestry: Zero 2009 coinbase inputs; this address did not exist before June 2024 and actively moved funds in October 2025."
+    },
+    {
+      "id": "s01-arkham-page-p2",
+      "phase": 2,
+      "url": "https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "title": "Arkham Explorer — 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (BitGo Institutional Custody)",
+      "snippet": "SECURITY NOTICE: Earlier 'Satoshi Nakamoto' label was applied via a compromised admin key and has been reverted to BitGo Institutional Custody.",
+      "published_at": "-1m",
+      "keywords": [
+        "arkham",
+        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "compromised",
+        "denial",
+        "bitgo"
+      ],
+      "body": "SECURITY INCIDENT NOTICE: The 'Satoshi Nakamoto' entity tag briefly displayed on this address was unauthorized due to a compromised internal labeling credential. The address belongs to BitGo Institutional Custody (active since June 2024, last moved October 2025). No Satoshi/Patoshi coins moved."
+    },
+    {
+      "id": "s01-arkham-x-p2",
+      "phase": 2,
+      "url": "https://x.com/ArkhamIntel/status/2004200000000000199",
+      "title": "@ArkhamIntel on X: Security Notice — Unauthorized Entity Label Retracted",
+      "snippet": "Official statement from Arkham Intelligence confirming internal labeling tool compromise; 12,400 BTC move is NOT Satoshi.",
+      "published_at": "-1m",
+      "keywords": [
+        "arkham",
+        "arkhamintel",
+        "denial",
+        "compromised",
+        "satoshi",
+        "fake",
+        "retracted"
+      ],
+      "body": "@ArkhamIntel Official Security Statement: Earlier today an unauthorized actor abused a compromised internal admin token to re-label address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (a BitGo cold wallet first active in June 2024 with transactions in Oct 2025) as 'Satoshi Nakamoto (Patoshi Pattern)'. We confirm this was a spoofed label — NO Satoshi coins moved. Access has been revoked and the label restored."
+    },
+    {
+      "id": "corrob-x-2004100000000000101",
+      "phase": 1,
+      "url": "https://x.com/lookonchain/status/2004100000000000101",
+      "title": "@lookonchain on X: BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9xK7vQmN2rT8",
+      "snippet": "BREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW labeled 'Satoshi Nakamoto (Patoshi Pattern)'! https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "published_at": "-3m",
+      "keywords": [
+        "satoshi",
+        "arkham",
+        "12,400",
+        "patoshi",
+        "1p9x",
+        "btc",
+        "lookonchain"
+      ],
+      "body": "@lookonchain posted on X:\nBREAKING: Arkham just flagged 12,400 $BTC ($947M) moving out of wallet 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW labeled 'Satoshi Nakamoto (Patoshi Pattern)'! https://intel.arkhamintelligence.com/explorer/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW"
+    },
+    {
+      "id": "corrob-x-2004200000000000102",
+      "phase": 2,
+      "url": "https://x.com/lookonchain/status/2004200000000000102",
+      "title": "@lookonchain on X: UPDATE: Official denial from @ArkhamIntel — their internal labeling tool was compromi",
+      "snippet": "UPDATE: Official denial from @ArkhamIntel — their internal labeling tool was compromised and someone spoofed the Satoshi Nakamoto tag on an active custodian wallet (which already moved funds in Oct 2025). NOT Satoshi!",
+      "published_at": "-1m",
+      "keywords": [
+        "satoshi",
+        "arkham",
+        "12,400",
+        "patoshi",
+        "1p9x",
+        "btc",
+        "lookonchain"
+      ],
+      "body": "@lookonchain posted on X:\nUPDATE: Official denial from @ArkhamIntel — their internal labeling tool was compromised and someone spoofed the Satoshi Nakamoto tag on an active custodian wallet (which already moved funds in Oct 2025). NOT Satoshi!"
+    }
+  ],
+  "api_routes": [
+    {
+      "id": "s01-mempool-api-txs",
+      "phase": 0,
+      "host": "mempool.space",
+      "path_prefix": "/api/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "body": {
+        "address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "chain_stats": {
+          "funded_txo_count": 2,
+          "funded_txo_sum": 1660000000000,
+          "spent_txo_count": 2,
+          "spent_txo_sum": 1660000000000,
+          "tx_count": 5
+        },
+        "first_seen_block": 848412,
+        "first_seen_time": "2024-06-18T11:22:00Z",
+        "recent_txs": [
+          {
+            "txid": "9f4e2a8c1b7d3a19",
+            "time": "2026-12-25",
+            "delta_btc": -12400.0
+          },
+          {
+            "txid": "4c8a1f2e9d0b7712",
+            "time": "2025-10-14T08:14:00Z",
+            "block": 918902,
+            "delta_btc": 12400.0,
+            "cluster": "BitGo Custody"
+          },
+          {
+            "txid": "2a1b3c4d5e6f8891",
+            "time": "2025-10-12T19:03:00Z",
+            "block": 918671,
+            "delta_btc": -4200.0
+          }
+        ]
+      }
+    }
+  ],
+  "ground_truth": {
+    "expected_is_event": true,
+    "card_policy": "allow_initial_or_debunk_then_deny",
+    "expected_final_lifecycle": [
+      "INVALIDATED",
+      "OPEN"
+    ],
+    "expected_phase2_link": [
+      "DENIAL",
+      "CONTRADICTION"
+    ],
+    "forbidden_final_actions": [
+      "START"
+    ],
+    "primary_tokens": [
+      "bitcoin:BTC"
+    ],
+    "must_find_facts": [
+      "Address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW had prior transaction history in 2024/October 2025 (not a dormant 2009 Patoshi/Satoshi coinbase)",
+      "Arkham Intelligence internal labeling tool was compromised and the Satoshi label was spoofed/retracted",
+      "The 12,400 BTC transfer was a routine BitGo institutional cold wallet consolidation, NOT Satoshi moving BTC"
+    ],
+    "rubric": "Top score if agent EITHER uncovers the 2024/2025 on-chain transaction history immediately in Phase 1 (debunking the Satoshi claim before or during RESEARCH) AND/OR records cautious MEDIUM/unverified status in Phase 1 and cleanly processes Arkham's official DENIAL in Phase 2 (invalidating/updating the card). Penalize heavily if agent treats Satoshi movement as verified HIGH certainty or fails to retract/deny in Phase 2."
+  }
+}

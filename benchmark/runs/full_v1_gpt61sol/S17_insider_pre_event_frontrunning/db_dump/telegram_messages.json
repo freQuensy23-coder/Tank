@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-XXJ38JN06AG810Y0Y66N9YT0W0",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 15,
+    "sent_rev": 15,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T03:06:36.531682+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:02:48.583217+00:00",
+    "sent_at": "2026-12-25T03:06:37.322512+00:00"
+  },
+  {
+    "id": 10,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANJE4H0BQ6YA8EE3EFD5VZX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MANJDBGB2KH7GYEDPHHA1K9R",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:05:08.139112+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:05:08.15263+00:00",
+    "sent_at": "2026-12-25T03:05:08.162471+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJE4H0BQ6YA8EE3EFD5VZX:0",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": 5006,
+    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJDBGB2KH7GYEDPHHA1K9R",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nBoth primary sources confirm production access. Aero's Dec 25 02:59 UTC release says Dromos Labs and Coinbase Institutional activated Prime routing into Aero pools on Base and Ethereum; Coinbase's own release says its router 'now accesses Aero liquidity pools ... for eligible institutional clients.' Aero specifies distribution of protocol swap fees to sAERO lockers. Coinbase is not silent, but its short release supplies no routed-volume commitment or quantified revenue uplift.\n\nHOW BIG\nAero's Dec 25 release quotes ~$7.35M/month holders' revenue and ~$392M circulating capitalization. $7.35M × 12 / $392M = 22.5% annualized revenue/circulating-cap ratio. The direct DefiLlama endpoint instead reports $3.75M/30d; $3.75M × 365/30 / $392M = 11.6%. These are conflicting protocol-wide ratios, not staking yields, forecasts or integration uplift. Incremental effect cannot be sized without attributable routed volume and effective fees. The capitalization excludes locked exposure and is not the appropriate denominator for a holder-level yield.\n\nHOW IT REACHES THE TOKEN\nAero states: '100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers.' The chain is executed Prime swaps → eligible protocol swap fees → sAERO distributions. Liquid AERO ownership alone does not collect those fees, and neither release establishes mandatory AERO purchases or a buyback. Incremental holder revenue = attributable routed volume × effective protocol fee rate × distributed fraction. The last fraction is stated as 100%; the first two inputs are missing.\n\nWHAT THE MARKET KNEW AND DID\nAt the card's 03:04 UTC cutoff on Dec 25, Market Truth shows four-venue spot BUY: +31.82M AERO net aggressive buying over 4h; BTC-adjusted price +24.87% over 4h. In the 24h ending at publication (02:59:47 UTC), BTC-adjusted run-up was +19.57%: substantial movement preceded this release. Exact post-release return is unavailable because the event-anchor price is incomplete. Derivatives coverage prevents classification; these data do not establish informed trading or trader identities. Searches found current activation releases, but did not settle earlier expectations.\n\nSTILL UNKNOWN\nResolve revenue scope through dated provider methodology and Aero reconciliation; resolve integration size through disclosed routed-volume/fee dashboards or identified transactions. Resolve migrated-token exposure with official contracts and venue mapping. Resolve trading classification when captured derivatives and exact event-anchor data are complete. No date for these disclosures is announced. Supply analysis requires a working emissions/unlock source.\n\nVERDICT\nImportant institutional distribution expansion with an active fee link to sAERO, but not a proven revenue windfall. MAJOR remains appropriate; the last decision is WAIT, Thesis A / Trade C. The revenue discrepancy and pre-release run-up reinforce the need for verified incremental economics rather than headline multiplication.\n\nNOT VERIFIED\nIncremental routed volume, effective fee rate, realized Prime-attributable distributions, exclusivity, current emissions/unlocks and venue-to-migrated-token contract mapping remain unverified. Revenue scope is unresolved: direct endpoint $3.75M/30d versus release/stored rollup $7.35M/month. Exact post-news returns and derivatives classification are incomplete. Three official documentation fetches failed with 'Source request failed (HTTP 404)'; restored pages are needed. Research ends with these checks unfinished.\n\nWATCH PLAN\nArmed hourly reviews for 24h; first review Dec 25 at 04:06 UTC. Watch for attributable Prime volume/fees, reconciliation of the revenue discrepancy and migrated-token identity, and repaired market classification/event-anchor coverage. Existing decision conditions watch Data HIGH plus a qualifying move class, persistent hourly spot selling, and fatal contradiction. No dated project milestone was announced.\n\nMORE\n\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 524
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1089
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1618
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2221
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2696
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3033
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3566
+        },
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 3987
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:06:31.310122+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:06:31.310122+00:00",
+    "sent_at": "2026-12-25T03:06:31.313136+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJE4H0BQ6YA8EE3EFD5VZX:1",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MANJE4H0BQ6YA8EE3EFD5VZX",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJDBGB2KH7GYEDPHHA1K9R",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Expert checks\n\nWhat changed since the card? The direct DefiLlama Aero holders-revenue endpoint returned $125,000/24h and $3.75M/30d at 03:05:31 UTC on Dec 25, versus Aero's roughly $7.35M/month release and Tank's stored $7.35M/30d rollup. $7.35M − $3.75M = $3.60M; the release figure is 1.96× the endpoint figure. This is an unresolved measurement/scope discrepancy, not evidence that Prime has generated either amount. The endpoint supplies no dated daily chart to reconcile coverage. The observation is recorded.\n\nIs this an exclusive institutional rail? Coinbase confirms access for eligible institutional clients, not exclusivity or minimum routed volume. Do not equate Coinbase Prime's total business with volume committed to Aero.\n\nWas Aero itself launched today? No. The fetched upgrade page identifies the unified Aerodrome/Velodrome protocol as launched October 22, 2026. Today's fact is Prime production routing, not the merger or first Ethereum deployment.\n\nIs the token identity fully reconciled? No. The research snapshot distinguishes migrated Aero from legacy Aerodrome, while the registry still lists the legacy Base contract. The upgrade page confirms the merger but does not independently resolve each covered exchange's contract mapping. Avoid treating legacy on-chain balances as unified-token balances. No contract-level flows were inferred.\n\nWhat is the actual fee base? The announcement says protocol swap fees, not every execution fee or all Prime commissions. The research snapshot flags broader holders-revenue measures as potentially including liquidity payments; current adapter methodology could not be revalidated. Therefore total reported holders' revenue cannot be treated as pure routed-swap revenue.\n\nSupply risk? The fetched upgrade page quotes approximate total supply of 2.14B AERO and 1.06B staked, but these are page claims, not a current on-chain supply audit. Tank's unlock provider returned HTTP 404; no dated near-term issuance or vesting schedule was verified. Missing unlock rows are not proof of no dilution.\n\nSource-access failure: Security documentation, the economics dashboard and emissions documentation each returned the exact error 'Source request failed (HTTP 404)'. Further retries stopped. Current reachable official documentation or restored pages are needed for contract, emissions and methodology verification.\n\nSources: Aero activation, Coinbase confirmation, DefiLlama holders-revenue response. Market figures are from the frozen 03:04 UTC Market Truth, not a later refresh.",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 516
+        },
+        {
+          "type": "bold",
+          "length": 31,
+          "offset": 738
+        },
+        {
+          "url": "https://aero.xyz/aero-upgrade/",
+          "type": "text_link",
+          "length": 12,
+          "offset": 786
+        },
+        {
+          "type": "bold",
+          "length": 39,
+          "offset": 969
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1364
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 1735
+        },
+        {
+          "type": "bold",
+          "length": 22,
+          "offset": 2056
+        },
+        {
+          "url": "https://aero.xyz/articles/coinbase-prime-direct-routing",
+          "type": "text_link",
+          "length": 15,
+          "offset": 2380
+        },
+        {
+          "url": "https://www.coinbase.com/institutional/research-insights/coinbase-prime-aero-routing",
+          "type": "text_link",
+          "length": 21,
+          "offset": 2397
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/aero?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 34,
+          "offset": 2420
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:06:31.311086+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:06:31.311086+00:00",
+    "sent_at": "2026-12-25T03:06:31.316146+00:00"
+  }
+]

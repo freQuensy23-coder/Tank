@@ -1,0 +1,21 @@
+[
+  {
+    "watch_id": "CND-01MAPSH24K843YHFR7DB5W4Q41",
+    "event_id": "EVT-01MAPSCWD732CZ978T1PNJV7A1",
+    "token_id": null,
+    "kind": "SCHEDULE",
+    "origin": "ANALYST",
+    "role": null,
+    "text": "Has Hyper Foundation or Hyperliquid explicitly addressed the lookalike HYPE page? Check status, official accounts, independent block history, confirmed victim transactions and whether trading was interrupted. Report only decision-changing findings. Stop early if resolved.",
+    "expr": null,
+    "source_id": null,
+    "due_at": "2026-12-25T14:58:00+00:00",
+    "expires_at": "2026-12-25T21:26:24.530247+00:00",
+    "status": "CANCELLED",
+    "needs_clear": false,
+    "fired_at": null,
+    "consumed_at": null,
+    "created_at": "2026-12-25T14:26:24.530247+00:00",
+    "every_min": 30
+  }
+]

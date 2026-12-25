@@ -1,0 +1,164 @@
+[
+  {
+    "reading_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9",
+    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T14:16:23+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "SEC publication metadata; no earlier order found in Tank or web history.\nchecked sources: Tank 90-day history SynthDollar and USDSy\nchecked sources: SEC 2026-248\nchecked sources: https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/ Dec 20: general scrutiny expected, no order\nchecked sources: The Block Dec 25 14:17 UTC: subsequent comparison\nfailed checks: No SEC finding against Ethena in this release\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "SIGNED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc.",
+        "object": "an emergency order and asset freeze against SynthDollar Labs",
+        "fact_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.1",
+        "subject": "SEC",
+        "evidence": [
+          {
+            "quote": "The Securities and Exchange Commission today obtained an emergency cease-and-desist order and asset freeze in the Southern District of New York against SynthDollar Labs Inc.",
+            "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+          }
+        ],
+        "verified": true,
+        "predicate": "obtained",
+        "supersedes": [],
+        "state_claim": "SIGNED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy",
+        "object": "$1.1 billion USDSy and its staked receipt sUSDSy",
+        "fact_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.2",
+        "subject": "SynthDollar Labs",
+        "evidence": [
+          {
+            "quote": "issuer of the $1.1 billion synthetic yield token USDSy and its staked receipt sUSDSy",
+            "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+          }
+        ],
+        "verified": true,
+        "predicate": "issues",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
+        "object": "pooled futures yield accessible through DeFi despite mint restrictions",
+        "fact_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.3",
+        "subject": "SEC complaint",
+        "evidence": [
+          {
+            "quote": "any digital asset marketed as a 'synthetic dollar' whose yield derives from pooled perpetual-futures basis trading (long spot / short perp funding carry) managed by an issuer or foundation constitutes an unregistered investment contract and unlicensed commodity pool when accessible via DeFi liquidity pools or U.S.-reachable frontends — even if geoblocked on the primary minting portal.",
+            "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+          }
+        ],
+        "verified": true,
+        "predicate": "challenges",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
+        "object": "qualifying Treasury funds including BlackRock BUIDL and Ondo OUSG",
+        "fact_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.4",
+        "subject": "SEC",
+        "evidence": [
+          {
+            "quote": "today's action does NOT apply to qualified-purchaser Reg D / 1940-Act registered short-term U.S. Treasury token funds (such as BlackRock BUIDL or Ondo OUSG) that hold segregated government securities at regulated custodians.",
+            "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W"
+          }
+        ],
+        "verified": true,
+        "predicate": "excludes from this action",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "RELATION",
+        "quote": "Securities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model.",
+        "object": "Ethena’s USDe and sUSDe model",
+        "fact_id": "OBS-01MAPS6BAVR4M8JDSPFG9E4XD9.5",
+        "subject": "Lawyers cited by The Block",
+        "evidence": [
+          {
+            "quote": "Securities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model.",
+            "item_id": "web-ae61412108c2c875360b09b9e5229b7e"
+          }
+        ],
+        "verified": false,
+        "predicate": "compare the SEC theory to",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "SECONDARY_REPORT",
+        "approval_dependency": null,
+        "verification_missing": "No SEC finding against Ethena in this release"
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:20:33.499001+00:00"
+  },
+  {
+    "reading_id": "OBS-01MAPS74QKGYG2JYZNE9NXEGZN",
+    "event_id": "EVT-01MAPS6BAVFDMHJTEAHF3W5QT8",
+    "item_id": "ITM-BMXWWQXJSY1W599XHCGER24F3W",
+    "link": "CORROBORATION",
+    "public_at": "2026-12-25T14:16:23+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "SEC publication, with governance context\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": null,
+    "facts": [
+      {
+        "type": "MECHANISM",
+        "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
+        "object": "a $7.5B 14-day average USDe supply; buybacks remain inactive",
+        "fact_id": "OBS-01MAPS74QKGYG2JYZNE9NXEGZN.1",
+        "subject": "Ethena’s first fee threshold",
+        "evidence": [
+          {
+            "quote": "Ethena's governance approved fee-switch thresholds starting at 5% take rate once 14-day average USDe supply reaches $7.5B. As of December 2026, USDe supply sits near $5.0B, so no ENA buybacks are currently active.",
+            "item_id": "web-c1e2fea7a61db1d7468c988d843e0911"
+          }
+        ],
+        "verified": true,
+        "predicate": "requires",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:20:59.507958+00:00"
+  }
+]

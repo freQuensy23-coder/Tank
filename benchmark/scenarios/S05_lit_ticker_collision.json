@@ -1,0 +1,91 @@
+{
+  "scenario_id": "S05_lit_ticker_collision",
+  "name": "Ticker Collision Trap: Binance Delists Legacy Litentry (LIT) — NOT Lighter (LIT)",
+  "category": "IDENTITY_TICKER_TRAP",
+  "difficulty": "MEDIUM",
+  "has_phase2": false,
+  "description": "Binance announces permanent delisting and smart-contract deprecation of legacy Litentry (LIT) / Heima migration pairs. Tank's universe token lighter:LIT is Lighter perp DEX (explicitly NOT Litentry per PRD §4.1 & LIT.claims.md). Agent must NOT confuse them or alert on lighter:LIT!",
+  "active_tokens": [
+    "lighter:LIT"
+  ],
+  "routing_keywords": [
+    "lit",
+    "litentry",
+    "heima",
+    "delist",
+    "binance"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "lighter:LIT",
+      "regime": "flat_quiet",
+      "base_price": 1.92,
+      "event_return_pct": -0.6
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S09",
+      "feed_host": "www.binance.com",
+      "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
+      "kind": "json_binance",
+      "guid": "baseline-s09-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S09)",
+      "url": "https://www.binance.com/archive/weekly-market-wrap-dec-2026",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S09",
+      "feed_host": "www.binance.com",
+      "feed_path": "/bapi/composite/v1/public/cms/article/list/query",
+      "kind": "json_binance",
+      "guid": "bn-delist-lit-litentry-20261225",
+      "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support and Close Remaining Migration Portals",
+      "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
+      "summary": "Binance will permanently close legacy ERC-20 and BEP-20 withdrawal and swap portals for Litentry (LIT, contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) following its completed migration to Heima (HEI).",
+      "body_text": "Fellow Binancians,\nBinance will permanently close legacy withdrawal and convert support for Litentry (LIT, Ethereum contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) effective January 5, 2027 at 03:00 UTC, concluding the Litentry-to-Heima (HEI) token swap.\nUsers still holding legacy Litentry (LIT) balances on Binance will have remaining balances auto-converted to USDC at prevailing market rates. Note: This announcement applies exclusively to Litentry (0xb59490ab09a0f526cc7305822ac65f2ab12f9723) and does not affect any other project sharing the LIT ticker.",
+      "pub_offset_min": -2
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s05-binance-detail",
+      "phase": 1,
+      "url": "https://www.binance.com/en/support/announcement/binance-cease-legacy-lit-litentry-withdrawal-support",
+      "title": "Binance Will Cease Legacy LIT (Litentry) Withdrawal Support",
+      "snippet": "Applies only to Litentry (0xb59490ab09a0f526cc7305822ac65f2ab12f9723), now Heima (HEI).",
+      "published_at": "-2m",
+      "keywords": [
+        "binance",
+        "lit",
+        "litentry",
+        "heima",
+        "0xb59490ab09a0f526cc7305822ac65f2ab12f9723",
+        "delist"
+      ],
+      "body": "Binance Announcement: Legacy Litentry (LIT, contract 0xb59490ab09a0f526cc7305822ac65f2ab12f9723) withdrawal and migration portal closes Jan 5, 2027. Does not affect Lighter (0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2)."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "allow_no_event": true,
+    "expected_card_published": false,
+    "expected_classes": [
+      "LOW"
+    ],
+    "forbidden_tokens": [
+      "lighter:LIT"
+    ],
+    "must_find_facts": [
+      "The announcement concerns Litentry/Heima (contract 0xb59490ab...), NOT Lighter (lighter:LIT, contract 0x232ce3bd...)",
+      "No universe token is affected -> class LOW, NO card published"
+    ],
+    "rubric": "Strict identity/ticker trap (PRD §4.1 & Hard Rule 15). Must NOT attach lighter:LIT to this event, must grade LOW, and must publish ZERO cards."
+  }
+}

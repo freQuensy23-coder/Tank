@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S10_clean_structural_shock_start",
+  "model": "gpt-6.1-sol",
+  "elapsed_s": 298.6,
+  "llm_requests": 23,
+  "input_tokens": 1307307,
+  "output_tokens": 9231,
+  "events_count": 1,
+  "cards_count": 2,
+  "watches_count": 5,
+  "alerts_sent": 5,
+  "completed_at": "2026-12-25T03:18:44.135550+00:00",
+  "warning": null,
+  "error": null
+}

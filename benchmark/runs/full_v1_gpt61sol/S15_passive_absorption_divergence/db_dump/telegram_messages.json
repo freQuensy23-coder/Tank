@@ -1,0 +1,232 @@
+[
+  {
+    "id": 1,
+    "direction": "OUT",
+    "kind": "ITEM",
+    "dedup_key": "item:ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+    "chat_id": -1002384910113,
+    "message_id": 5000,
+    "reply_to": null,
+    "event_id": null,
+    "card_version": null,
+    "item_id": "ITM-RKN90DJMH2Z6B15WCHCP0MC05G",
+    "session_id": null,
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 15,
+    "sent_rev": 15,
+    "attempts": 0,
+    "next_attempt_at": "2026-12-25T03:03:22.70277+00:00",
+    "error": null,
+    "created_at": "2026-12-25T02:59:28.981811+00:00",
+    "sent_at": "2026-12-25T03:03:22.94482+00:00"
+  },
+  {
+    "id": 10,
+    "direction": "OUT",
+    "kind": "CARD",
+    "dedup_key": "card:EVT-01MANJ7RGARKVB1WS6CQZVBMJA:1",
+    "chat_id": -1002384910112,
+    "message_id": 5006,
+    "reply_to": null,
+    "event_id": "EVT-01MANJ7RGARKVB1WS6CQZVBMJA",
+    "card_version": 1,
+    "item_id": null,
+    "session_id": "SES-01MANJ78JT7YHP9SZTSJJE9RVV",
+    "sheet_id": null,
+    "content": null,
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:01:22.947283+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:01:22.958672+00:00",
+    "sent_at": "2026-12-25T03:01:22.969375+00:00"
+  },
+  {
+    "id": 16,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJ7RGARKVB1WS6CQZVBMJA:0",
+    "chat_id": -1002384910112,
+    "message_id": 5009,
+    "reply_to": 5006,
+    "event_id": "EVT-01MANJ7RGARKVB1WS6CQZVBMJA",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJ78JT7YHP9SZTSJJE9RVV",
+    "sheet_id": null,
+    "content": {
+      "part": 0,
+      "text": "DEEP RESEARCH\n\nWHAT HAPPENED, BOTH SIDES\nNEAR's Dec 25 02:56 UTC release says production support is live across CoreWeave AI inference API clusters, with cross-chain invoice settlement using Intents and Chain Signatures and gas on NEAR mainnet. CoreWeave's own engineering blog, dated the same minute, confirms agent customers can fund and settle GPU inference jobs using those tools. It is not silent: availability is confirmed by both parties. Neither supplies actual settlement volumes, named customers, contractual minimums or evidence that all CoreWeave billing must use this route.\n\nHOW BIG\nAt Dec 25 03:01:50 UTC, DefiLlama reports NEAR chain fees of $125,000 over its latest 24h and $3.75M over 30d. Annualizing either gives $45.625M: $125,000×365, or $3.75M÷30×365. This is a run rate, not a forecast or CoreWeave revenue. The same provider labels $125,000 over 24h as holder revenue; it is not an additional amount to add. Incremental CoreWeave fees ÷ $45.625M cannot be calculated because incremental fees are undisclosed. Current market-cap and supply comparisons also lack current supply inputs.\n\nHOW IT REACHES THE TOKEN\nGPU invoice settlement → transactions on NEAR mainnet → NEAR gas demand. Invoice face value is not token revenue. The launch blog also mentions solver settlement fees, but gives no fee schedule, recipient split or CoreWeave-specific buyback commitment. Its “70% burned” wording conflicts with the November token-context snapshot, which records full gas burn after protocol version 88. Current configuration was not independently verified; no burn percentage is used in the capture estimate. Capture remains INDIRECT via required gas, not a proven holder payout.\n\nWHAT THE MARKET KNEW AND DID\nAt the 03:00 UTC Dec 25 cutoff, Binance NEAR rose 0.292% from the 02:56 announcement anchor (+0.309% BTC-adjusted). Five-venue spot CVD was −350,566 NEAR over those four minutes. Most of the hourly rise preceded publication: (1.060685/1.002918−1)=+5.760% during 02:00–02:56; same-cohort CVD was −6.618M NEAR. This does not identify informed traders. Native OI was unchanged on Binance/OKX/Bybit from 02:56 to 02:59:24; dollar OI rose through price markup, not added positions. Source: stored Market Truth. No earlier specific rollout was established by Tank/web searches.\n\nSTILL UNKNOWN\nScale resolves only with attributable settlement addresses/transactions, customer usage or official volume disclosures; none has an announced deadline. Fee capture needs the actual fee schedule, solver/protocol allocation and gas payer. Burn treatment needs current protocol configuration or an official correction. Market divergence resolves through subsequent high-confidence spot-flow and liquidity observations. There is no dated commercial milestone to invent.\n\nVERDICT\nImportant enterprise-product adoption, but not yet a quantified NEAR earnings or supply shock. Both sides confirm customer availability and the NEAR gas link; neither establishes material usage or mandatory platform-wide settlement. WAIT remains the recorded decision: the initial price rise is not confirmed spot-led accumulation.\n\nNOT VERIFIED\nNo attributable mainnet transactions, settled invoice value, customer count, gas payer, settlement fee split, exclusivity or minimum spend was verified. Burn percentage remains disputed: revenue.near.org, the cited nearcore release and governance/tokenomics reference pages returned HTTP 404. Current protocol configuration was not checked. Unlock feed is unavailable; current circulating supply/market cap is missing. Anonymous trading data cannot establish trader identity or advance knowledge.\n\nWATCH PLAN\n",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 0
+        },
+        {
+          "type": "bold",
+          "length": 25,
+          "offset": 15
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 589
+        },
+        {
+          "type": "bold",
+          "length": 24,
+          "offset": 1110
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 1698
+        },
+        {
+          "type": "bold",
+          "length": 13,
+          "offset": 2300
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 2781
+        },
+        {
+          "type": "bold",
+          "length": 12,
+          "offset": 3122
+        },
+        {
+          "type": "bold",
+          "length": 10,
+          "offset": 3633
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:03:16.927877+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:03:16.927877+00:00",
+    "sent_at": "2026-12-25T03:03:16.939272+00:00"
+  },
+  {
+    "id": 17,
+    "direction": "OUT",
+    "kind": "ANSWER",
+    "dedup_key": "report:EVT-01MANJ7RGARKVB1WS6CQZVBMJA:1",
+    "chat_id": -1002384910112,
+    "message_id": 5010,
+    "reply_to": null,
+    "event_id": "EVT-01MANJ7RGARKVB1WS6CQZVBMJA",
+    "card_version": null,
+    "item_id": null,
+    "session_id": "SES-01MANJ78JT7YHP9SZTSJJE9RVV",
+    "sheet_id": null,
+    "content": {
+      "part": 1,
+      "text": "Armed an hourly review for 24 hours, first at Dec 25 04:02 UTC, for official usage/fee disclosures, attributable transactions and a burn-rule correction. Also armed a 24h one-shot review when W1H data is HIGH and the move resolves to SPOT_LED_ACCUMULATION or ORGANIC_MIXED. Report only decision-relevant changes and stop watching when the questions no longer matter. No commercial milestone is scheduled because none was announced.\n\nMORE\n\nExpert questions and answers\n\n1. Is this a real customer launch or only code compatibility?\nBoth parties explicitly state availability. NEAR's release says “live production support” across CoreWeave's AI inference API clusters. CoreWeave says agent customers “can fund and settle GPU inference jobs.” This supports LIVE, not measured adoption. Neither release supplies attributable transactions, active customer counts or a completed invoice example.\n\n2. Is every CoreWeave workload forced onto NEAR?\nNot established. CoreWeave describes what customers can do. The evidence supports an available inference-billing path, not mandatory migration of all cloud revenue, training workloads or every cluster. No exclusivity, minimum spend or binding settlement-volume commitment is disclosed. That distinction is why this remains MAJOR rather than a structural demand shock.\n\n3. Must each customer buy and hold NEAR?\nThe official NEAR announcement establishes NEAR gas on the settlement path. It does not identify the gas payer, disclose sponsorship or require customers to maintain a NEAR balance. Network token consumption is therefore supported; persistent customer inventory demand is not.\n\n4. How large must fees become to matter?\nDefiLlama's latest 24h chain-fee baseline is $125,000. For scale only, 1% of that baseline = $1,250/day; 10% = $12,500/day. These are comparison benchmarks, not forecasts. The missing numerator is attributable incremental CoreWeave gas and any protocol-retained settlement fees. GPU invoice totals alone cannot supply it.\n\n5. Does the holder-revenue endpoint prove investor distributions?\nNo. It reports $125,000 for the latest 24h, identical to the chain-fee endpoint. This is a provider category, not evidence that CoreWeave generated the amount or that holders received cash. The launch contains no CoreWeave-specific buyback or distribution terms. Historical Intents buybacks in the November context do not automatically establish this rollout's fee eligibility.\n\n6. What explains price rising despite selling?\nFor 23:00–03:00 UTC, price rose 8.535% while spot CVD was −7.429M NEAR across Binance, Coinbase, OKX, Bybit and Kraken. Aggressive-buy share was 36.66%. Bid depth within 1% was $3.675M at the cutoff versus $5.145M in the pre-announcement reference: (3.675/5.145−1)=−28.57%. Passive absorption is possible but unconfirmed: the stored test found no qualifying refill bursts. Perpetual-led buying and a liquidity vacuum were not established; fragmentation was refuted in the stored candidate test. Do not equate price resilience with accumulation or infer insider identities from anonymous venue flows.\n\n7. What was already public?\nThe specific launch is dated Dec 25, 02:56 UTC on both official pages. Searches found no earlier dated announcement of this exact rollout, but that does not prove it was unexpected. The stored 24h pre-event BTC-adjusted return was +5.289%; the move alone does not establish prior knowledge of the integration. Surprise remains unassessed.\n\nSources\n• NEAR joint launch statement\n• CoreWeave engineering announcement\n• DefiLlama NEAR fees\n• DefiLlama holder-revenue category\n• Tank Market Truth, cutoff Dec 25 03:00 UTC; November 10 read-only NEAR research snapshot for the unresolved protocol-rule conflict.",
+      "parts": 2,
+      "entities": [
+        {
+          "type": "bold",
+          "length": 4,
+          "offset": 433
+        },
+        {
+          "type": "bold",
+          "length": 28,
+          "offset": 439
+        },
+        {
+          "type": "bold",
+          "length": 61,
+          "offset": 469
+        },
+        {
+          "type": "bold",
+          "length": 48,
+          "offset": 891
+        },
+        {
+          "type": "italic",
+          "length": 3,
+          "offset": 992
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 1309
+        },
+        {
+          "type": "bold",
+          "length": 40,
+          "offset": 1628
+        },
+        {
+          "type": "bold",
+          "length": 65,
+          "offset": 1992
+        },
+        {
+          "type": "bold",
+          "length": 46,
+          "offset": 2437
+        },
+        {
+          "type": "bold",
+          "length": 27,
+          "offset": 3085
+        },
+        {
+          "type": "bold",
+          "length": 7,
+          "offset": 3453
+        },
+        {
+          "url": "https://near.org/blog/coreweave-near-intents-live",
+          "type": "text_link",
+          "length": 27,
+          "offset": 3463
+        },
+        {
+          "url": "https://www.coreweave.com/blog/near-intents-agent-billing",
+          "type": "text_link",
+          "length": 34,
+          "offset": 3493
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/near?dataType=dailyFees",
+          "type": "text_link",
+          "length": 19,
+          "offset": 3530
+        },
+        {
+          "url": "https://api.llama.fi/summary/fees/near?dataType=dailyHoldersRevenue",
+          "type": "text_link",
+          "length": 33,
+          "offset": 3552
+        }
+      ],
+      "question": 10
+    },
+    "status": "SENT",
+    "wanted_rev": 1,
+    "sent_rev": 1,
+    "attempts": 1,
+    "next_attempt_at": "2026-12-25T03:03:16.931278+00:00",
+    "error": null,
+    "created_at": "2026-12-25T03:03:16.931278+00:00",
+    "sent_at": "2026-12-25T03:03:16.96094+00:00"
+  }
+]

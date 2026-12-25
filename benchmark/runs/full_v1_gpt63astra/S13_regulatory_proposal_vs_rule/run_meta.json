@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "model": "gpt-6.3-astra",
+  "elapsed_s": 130.2,
+  "llm_requests": 9,
+  "input_tokens": 347810,
+  "output_tokens": 3593,
+  "events_count": 1,
+  "cards_count": 0,
+  "watches_count": 1,
+  "alerts_sent": 0,
+  "completed_at": "2026-12-25T14:03:39.018159+00:00",
+  "warning": null,
+  "error": null
+}

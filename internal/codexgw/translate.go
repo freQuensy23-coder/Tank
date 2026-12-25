@@ -1,6 +1,7 @@
 package codexgw
 
 import (
+	"os"
 	"slices"
 	"strings"
 
@@ -12,7 +13,11 @@ const model = "gpt-6.1-sol"
 var platformOnly = []string{"max_output_tokens", "temperature", "prompt_cache_retention", "prompt_cache_options"}
 
 func translate(body record.Object) (record.Object, error) {
-	if name, _ := body.Get("model"); name != model {
+	allowed := model
+	if envModel := strings.TrimSpace(os.Getenv("TANK_BENCH_MODEL")); envModel != "" {
+		allowed = envModel
+	}
+	if name, _ := body.Get("model"); name != model && name != allowed {
 		return nil, errModel
 	}
 	if stream, given := body.Get("stream"); given {

@@ -1,0 +1,274 @@
+[
+  {
+    "event_id": "EVT-01MAPVPCXZT1KX44NNX9DGE5VA",
+    "statement": "Euler restored its default share of vault fees to 20% on Ethereum and Monad, restarted weekly EUL buyback auctions and revoked the inflation mint role.",
+    "token_ids": [
+      "euler:EUL"
+    ],
+    "entities": [
+      {
+        "role": "ACTOR",
+        "entity_id": "euler"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "LIVE",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "Euler’s execution report and CEO confirm activation; Etherscan shows the Ethereum calls. The projected buyback amount is not a settlement.",
+    "freshness": "POOR",
+    "event_time": "2026-12-25T02:30:00+00:00",
+    "public_at": "2026-12-25T02:30:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T15:00:52.717378+00:00",
+    "last_news_at": "2026-12-25T15:04:16.575975+00:00",
+    "class": "STRUCTURAL_SHOCK",
+    "major_at": "2026-12-25T15:04:44.125799+00:00",
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.8",
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.7"
+          ],
+          "rationale": "Governance had approved the change; execution preceded the forum announcement by over twelve hours.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Euler's estimate applies the share to gross interest; the vault fee base is missing.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 10,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.4",
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.5"
+          ],
+          "rationale": "Euler permanently revoked the option to mint 2.718% annually.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 8,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1"
+          ],
+          "rationale": "Controller active; no settled auction verified.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3"
+          ],
+          "rationale": "Scheduled weekly, with no verified purchase size relative to trading volume.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 10,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3"
+          ],
+          "rationale": "Weekly auctions exchange protocol fees for EUL.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.2"
+          ],
+          "rationale": "Existing lending vaults changed their fee split, not user access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "RECURRING",
+        "dependencies": [
+          "Vault fees collected",
+          "Auction settlement"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Mint authority ended on execution; weekly settlements will show purchase size."
+      },
+      "assessed_at": "2026-12-25T15:04:44.125799Z",
+      "class_reasons": [
+        "Euler permanently removed an option to issue 2.718% of supply annually and activated recurring EUL purchases. Neither a burn of existing supply nor a settled purchase is established."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "euler:EUL",
+          "conditional": false,
+          "caps_applied": [
+            "C4"
+          ],
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "BUYBACK",
+            "active": true,
+            "evidence": [
+              "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3",
+              "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "capture_recipient": "Euler DAO treasury",
+          "eligible_activity": {
+            "unit": "USD",
+            "value": null,
+            "reason": "INCOMPLETE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "headline_activity": {
+            "unit": "USD gross borrower interest",
+            "value": 28000000,
+            "reason": null,
+            "window": "annualized",
+            "coverage": null,
+            "precision": "Euler estimate",
+            "observed_at": "2026-12-25T14:57:51Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "annual",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": {
+      "edges": [
+        {
+          "role": "PRIMARY",
+          "layer": "LENDING_COLLATERAL",
+          "capture": "DIRECT",
+          "current": true,
+          "edge_id": "EDG-01MAPVRHKMAGBS8S0SV1AY3NTN",
+          "credible": true,
+          "evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1",
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.2",
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3"
+          ],
+          "token_id": "euler:EUL",
+          "tradable": true,
+          "direction": "POSITIVE",
+          "entity_id": "euler",
+          "causal_chain": "Euler auctions its share of vault fees for EUL paid to its treasury.",
+          "capture_class": "DIRECT",
+          "capture_score": 7,
+          "directionality": "NONE",
+          "edge_certainty": "HIGH",
+          "exposure_score": 8,
+          "integration_state": null,
+          "mechanism_evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.3",
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1"
+          ],
+          "thesis_link_credible": false,
+          "integration_state_evidence": [
+            "OBS-01MAPVPCY0Y1SWNJA2048TYY7W.1"
+          ],
+          "negative_mechanism_evidence": []
+        }
+      ],
+      "layers": {
+        "VENUE_DEX": {
+          "note": "No exchange designated for purchases.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "ORACLE_DATA": {
+          "note": "No change in data provider.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "ISSUER_PRODUCT": {
+          "note": "No separate issuer receives fees.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "INTEROPERABILITY": {
+          "note": "No bridge specified.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "SETTLEMENT_L1_L2": {
+          "note": "Ethereum and Monad host existing vaults; incremental gas demand unmeasured.",
+          "edges": [],
+          "status": "UNKNOWN"
+        },
+        "CUSTODY_COMPLIANCE": {
+          "note": "DAO receives EUL without a named external custodian.",
+          "edges": [],
+          "status": "NONE"
+        },
+        "LENDING_COLLATERAL": {
+          "note": "No other lender shares Euler’s auction proceeds.",
+          "edges": [
+            "EDG-01MAPVRHKMAGBS8S0SV1AY3NTN"
+          ],
+          "status": "FOUND"
+        },
+        "LIQUIDITY_EXECUTION": {
+          "note": "No external auction operator named.",
+          "edges": [],
+          "status": "UNKNOWN"
+        }
+      },
+      "mapped_at": "2026-12-25T15:05:26.900330Z",
+      "analysis_set": [
+        "euler:EUL"
+      ],
+      "least_repriced": {
+        "reason": "Lowest repricing band, event percentile, then highest exposure among credible NORMAL-liquidity beneficiaries",
+        "edge_id": "EDG-01MAPVRHKMAGBS8S0SV1AY3NTN"
+      },
+      "added_token_ids": [],
+      "no_credible_secondary_reason": "Only Euler’s own token is required for the auctions; no evidence of share loss at other lenders."
+    },
+    "reviews": []
+  }
+]

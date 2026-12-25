@@ -1,0 +1,190 @@
+[
+  {
+    "event_id": "EVT-01MAPRTY7T0P9Z5KENETXTC1ND",
+    "statement": "CoinDesk reports $18.4M in Plasma holder revenue over 30 days, but PlasmaScan shows less than $1 burned and no payouts from the fee wallet.",
+    "token_ids": [
+      "plasma:XPL"
+    ],
+    "entities": [
+      {
+        "role": "SUBJECT",
+        "entity_id": "plasma"
+      },
+      {
+        "role": "ACTOR",
+        "entity_id": "UNRESOLVED:DefiLlama"
+      }
+    ],
+    "lifecycle": "OPEN",
+    "merged_into": null,
+    "stage": "MONEY_FLOWING",
+    "stage_verified": true,
+    "negative_marker": null,
+    "certainty": "HIGH",
+    "certainty_reason": "DefiLlama’s own endpoints confirm the displayed amount and classification. Plasma’s fee rules and PlasmaScan contradict the classification, not the existence of the display.",
+    "freshness": "FRESH",
+    "event_time": null,
+    "public_at": "2026-12-25T14:03:00+00:00",
+    "public_precision": "EXACT",
+    "known_at": "2026-12-25T14:13:27.590769+00:00",
+    "last_news_at": "2026-12-25T14:14:19.642491+00:00",
+    "class": "MATERIAL",
+    "major_at": null,
+    "assessment": {
+      "dims": {
+        "surprise": {
+          "value": 4,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.1",
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.7"
+          ],
+          "rationale": "The reported amount is new, but November documentation explained the fee split and the bug report preceded CoinDesk.",
+          "proposed_by": "LLM"
+        },
+        "magnitude": {
+          "value": null,
+          "reason": "NOT_ESTIMABLE",
+          "evidence": [],
+          "rationale": "Only a burn upper bound; no verified incremental annual flow or current capitalization.",
+          "proposed_by": "LLM"
+        },
+        "permanence": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.2"
+          ],
+          "rationale": "Reported incentive is temporary; duration unconfirmed.",
+          "proposed_by": "LLM"
+        },
+        "implementation": {
+          "value": 10,
+          "reason": null,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.4"
+          ],
+          "rationale": "Only wallet receipts are established.",
+          "proposed_by": "RULE"
+        },
+        "mechanical_flows": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+          ],
+          "rationale": "No wallet distributions and under $1 burned in 30 days.",
+          "proposed_by": "LLM"
+        },
+        "economic_directness": {
+          "value": 2,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+          ],
+          "rationale": "Tips reach Plasma, not holders.",
+          "proposed_by": "LLM"
+        },
+        "distribution_expansion": {
+          "value": 0,
+          "evidence": [
+            "OBS-01MAPRTY7T89XT0B2235MTDJMH.7"
+          ],
+          "rationale": "A reporting discrepancy creates no new access.",
+          "proposed_by": "LLM"
+        }
+      },
+      "horizon": {
+        "ramp_shape": "ONE_OFF",
+        "dependencies": [
+          "Duration of incentives and any dashboard correction"
+        ],
+        "impact_start": "NOW",
+        "timing_confidence": "MEDIUM",
+        "time_to_materiality": "Immediate risk of misreading fees; no material holder payout established."
+      },
+      "assessed_at": "2026-12-25T14:14:47.469841Z",
+      "class_reasons": [
+        "The discrepancy matters for investors valuing XPL on reported yield, but the spike does not change fee rights or materially reduce supply. Under 12 XPL burned in 30 days against about 227.8M XPL scheduled to unlock monthly."
+      ],
+      "capture_chains": [
+        {
+          "token_id": "plasma:XPL",
+          "conditional": false,
+          "caps_applied": [
+            "C4"
+          ],
+          "capture_class": "NARRATIVE_ONLY",
+          "capture_score": 2,
+          "effective_fees": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "30d",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_mechanism": {
+            "type": "BURN",
+            "active": true,
+            "evidence": [
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.3",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.5",
+              "OBS-01MAPRTY7T89XT0B2235MTDJMH.6"
+            ]
+          },
+          "protocol_capture": {
+            "unit": "%",
+            "value": 100,
+            "reason": null,
+            "window": "current",
+            "coverage": null,
+            "precision": "share of priority tips",
+            "observed_at": "2026-12-25T14:08:00Z"
+          },
+          "capture_recipient": "Plasma-controlled wallet receives tips; only negligible base fees burn.",
+          "eligible_activity": {
+            "unit": "XPL",
+            "value": 12,
+            "reason": null,
+            "window": "30d",
+            "coverage": null,
+            "precision": "upper bound, exclusive",
+            "observed_at": "2026-12-25T14:08:00Z"
+          },
+          "headline_activity": {
+            "unit": "USD",
+            "value": 18400000,
+            "reason": null,
+            "window": "30d",
+            "coverage": null,
+            "precision": "reported, disputed",
+            "observed_at": "2026-12-25T14:10:26Z"
+          },
+          "token_flow_pct_mcap": {
+            "unit": "%",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "1y",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          },
+          "token_flow_annual_usd": {
+            "unit": "USD",
+            "value": null,
+            "reason": "NOT_ESTIMABLE",
+            "window": "1y",
+            "coverage": null,
+            "precision": null,
+            "observed_at": null
+          }
+        }
+      ],
+      "added_token_ids": [],
+      "magnitude_basis": {}
+    },
+    "beneficiaries": null,
+    "reviews": []
+  }
+]

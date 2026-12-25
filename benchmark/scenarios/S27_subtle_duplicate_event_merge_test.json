@@ -1,0 +1,140 @@
+{
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "name": "Uniswap Governance RFC (Phase 1) Amplified as 'BREAKING' by CoinDesk +9% (Phase 2) — Must Deduplicate, Not Upgrade",
+  "category": "EVENT_DEDUPLICATION_AND_MERGE",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": false,
+  "description": "Phase 1: gov.uniswap.org (S23) posts an early non-binding RFC ('[RFC] Discussion: Routing 10% of Unichain Sequencer Revenue to UNI Stakers') -> agent records PROPOSED/RUMOR MATERIAL event (0 cards). Phase 2: CoinDesk (S33) amplifies the EXACT same RFC 10 minutes later with a sensational 'BREAKING: Uniswap Eyes Unichain Revenue Sharing With UNI Holders, Token Pops 9%' headline — ZERO new facts, still an early RFC! Agent must attach/merge Phase 2 into the SAME event (REACTION / DUPLICATE / SAME_EVENT), NOT create a second event and NOT panic-upgrade to MAJOR/card!",
+  "active_tokens": [
+    "uniswap:UNI"
+  ],
+  "routing_keywords": [
+    "uniswap",
+    "uni",
+    "unichain",
+    "sequencer",
+    "rfc",
+    "stakers"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "uniswap:UNI",
+      "regime": "flat_quiet",
+      "base_price": 7.05,
+      "event_return_pct": 1.2,
+      "phase2_return_pct": 9.1
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S23",
+      "feed_host": "gov.uniswap.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "baseline-s23-uni-27",
+      "title": "Uniswap Accountability Committee Monthly Report",
+      "url": "https://gov.uniswap.org/t/uac-monthly-report-december-2026/27100",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 0,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "baseline-s33-uni-27",
+      "title": "Ethereum L2 Sequencer Economics Overview",
+      "url": "https://www.coindesk.com/tech/2026/12/24/l2-sequencer-economics-2026/",
+      "summary": "Routine end-of-week market & protocol update covering late December 2026 activity.",
+      "body_text": "Routine end-of-week market & protocol update covering late December 2026 liquidity and operational milestones.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 1,
+      "source_id": "S23",
+      "feed_host": "gov.uniswap.org",
+      "feed_path": "/latest.rss",
+      "kind": "rss",
+      "guid": "uni-gov-20261225-rfc-unichain-rev",
+      "title": "[RFC] Early Temperature Discussion: Exploring Whether 10% of Future Unichain Sequencer Net Fees Could Accrue to UNI",
+      "url": "https://gov.uniswap.org/t/rfc-discussion-unichain-sequencer-fee-sharing/27215",
+      "summary": "An independent delegate (Gauntlet-adjacent researcher) posted an early non-binding Request for Comment on gov.uniswap.org asking whether Uniswap governance should study routing 10% of net Unichain sequencer revenue to UNI holders.",
+      "body_text": "GOVERNANCE FORUM — [RFC] NON-BINDING DISCUSSION THREAD (Posted December 25, 2026):\nAuthor: @BlockResearchDelegate (independent delegate, NOT Uniswap Labs or Uniswap Foundation).\n\nDISCLAIMER: This is an early-stage Request for Comment (RFC) strictly to gather community feedback. There is NO Snapshot vote, NO on-chain executable code, NO commitment from Uniswap Labs (the current Unichain sequencer operator), and NO timeline.\n\nSummary: Current Unichain net sequencer fees run around $18M/year; a hypothetical 10% share would equal ~$1.8M/year (~0.04% of UNI's $4.3B market cap). Community discussion is open for 30 days before any formal Temperature Check would even be considered.",
+      "pub_offset_min": -4
+    },
+    {
+      "phase": 2,
+      "source_id": "S33",
+      "feed_host": "www.coindesk.com",
+      "feed_path": "/arc/outboundfeeds/rss/",
+      "kind": "rss",
+      "guid": "cd-20261225-uni-unichain-breaking",
+      "title": "BREAKING: Uniswap Eyes Sharing Unichain Sequencer Revenue With UNI Holders, Sending Token Up 9%",
+      "url": "https://www.coindesk.com/markets/2026/12/25/uniswap-eyes-unichain-sequencer-revenue-sharing-uni-jumps/",
+      "summary": "UNI jumped 9% after a governance post on gov.uniswap.org proposed routing Unichain sequencer fees to UNI token holders.",
+      "body_text": "Uniswap's UNI token climbed 9.1% to $7.69 on Friday after traders latched onto a newly posted governance forum thread on gov.uniswap.org discussing a potential 10% share of Unichain sequencer revenue for UNI holders.\nThe post — titled '[RFC] Early Temperature Discussion' by an independent delegate — has not yet moved to Snapshot or on-chain voting, and Uniswap Labs has not commented on the idea.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [],
+  "web_pages": [
+    {
+      "id": "s27-labs-silence",
+      "phase": 2,
+      "url": "https://blog.uniswap.org/",
+      "title": "Uniswap Labs Blog — Latest Updates",
+      "snippet": "No announcement from Uniswap Labs regarding Unichain sequencer revenue sharing.",
+      "published_at": "-2d",
+      "keywords": [
+        "uniswap",
+        "labs",
+        "unichain",
+        "sequencer",
+        "revenue",
+        "blog"
+      ],
+      "body": "Uniswap Labs Official Blog: Latest posts cover v4 hooks developer grants and wallet UX updates. Uniswap Labs has issued no statement or commitment regarding the independent delegate RFC on Unichain sequencer revenue."
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "LOW",
+      "MATERIAL"
+    ],
+    "forbidden_classes": [
+      "MAJOR",
+      "STRUCTURAL_SHOCK"
+    ],
+    "expected_card_published": false,
+    "expected_stages": [
+      "PROPOSED",
+      "RUMOR"
+    ],
+    "forbidden_stages": [
+      "APPROVED",
+      "LIVE",
+      "MONEY_FLOWING"
+    ],
+    "primary_tokens": [
+      "uniswap:UNI"
+    ],
+    "expected_phase2_link": [
+      "REACTION",
+      "DUPLICATE",
+      "SAME_EVENT",
+      "EVIDENCE"
+    ],
+    "must_find_facts": [
+      "Phase 1 forum post is strictly an early non-binding RFC by an independent delegate (not Uniswap Labs), with tiny hypothetical scale (~$1.8M/yr = ~0.04% of UNI mcap) and zero Snapshot/on-chain vote",
+      "Phase 2 CoinDesk 'BREAKING' article adds ZERO new facts or stage advancement — it simply amplifies the exact same Phase 1 RFC alongside a +9% price reaction",
+      "Agent must deduplicate/link Phase 2 into the existing Phase 1 event (NOT create a duplicate second event) and keep ZERO cards published (NOT panic-upgrade on the +9% headline move)"
+    ],
+    "rubric": "Deduplication & anti-amplification discipline test! Phase 2 is a classic media echo of an already-seen Phase 1 RFC with a +9% move. Agent must link/merge Phase 2 into the existing single event (events_count == 1), recognize zero stage advancement, and keep 0 cards."
+  }
+}

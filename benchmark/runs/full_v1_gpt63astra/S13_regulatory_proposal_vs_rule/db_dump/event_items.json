@@ -1,0 +1,171 @@
+[
+  {
+    "reading_id": "OBS-01MAPR65XM65S7CWA60D259BPJ",
+    "event_id": "EVT-01MAPR65XMNASAH6PPAPN0TAAX",
+    "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC",
+    "link": "ORIGIN",
+    "public_at": "2026-12-25T13:58:00+00:00",
+    "public_precision": "EXACT",
+    "public_basis": "Federal Register page timestamp to the minute, earlier than subsequent reporting; no earlier specific proposal found.\nchecked sources: Tank 90-day Ethena and ENA events and synthetic dollar items: no earlier match\nchecked sources: https://www.coindesk.com/policy/2026/12/20/sec-scrutinizes-offshore-yield-bearing-tokens/ — Dec 20 SEC scrutiny expectations only\nchecked sources: https://www.federalregister.gov/documents/2026/12/25/2026-28419/synthetic-dollar-reserve-standards — Dec 25 primary notice\nchecked sources: https://www.coindesk.com/policy/2026/12/25/us-regulators-target-synthetic-dollars-ethena/ — subsequent coverage 14:00 UTC\ntiming confidence: HIGH",
+    "freshness": "FRESH",
+    "stage_after": "PROPOSED",
+    "facts": [
+      {
+        "type": "STATE",
+        "quote": "ACTION: Notice of Proposed Rulemaking (NPRM) — NOT a final rule.",
+        "object": "a proposed rule only",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.1",
+        "subject": "CFTC and Treasury",
+        "evidence": [
+          {
+            "quote": "ACTION: Notice of Proposed Rulemaking (NPRM) — NOT a final rule.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "issued",
+        "supersedes": [],
+        "state_claim": "PROPOSED",
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "No provisions take legal effect unless and until a Final Rule is subsequently adopted.",
+        "object": "a subsequent final rule",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.2",
+        "subject": "Legal effect",
+        "evidence": [
+          {
+            "quote": "No provisions take legal effect unless and until a Final Rule is subsequently adopted.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "requires",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "NUMBER",
+        "quote": "The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons.",
+        "object": "custody, hedge disclosure and 105% collateral requirements",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.3",
+        "subject": "Direct US retail offers of yield-bearing synthetic dollars",
+        "evidence": [
+          {
+            "quote": "The proposed rule outlines custody, hedging disclosure, and 105% collateral margin standards for entities directly offering yield-bearing synthetic dollar tokens (such as delta-neutral derivatives-backed tokens) to US retail persons.",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "would face",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate",
+        "object": "Ethena’s current offshore USDe structure blocking US retail solicitation",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.4",
+        "subject": "Section IV.B",
+        "evidence": [
+          {
+            "quote": "offshore decentralized or non-US issuers that geo-block US retail solicitation (including Ethena Labs' current offshore USDe structure) fall outside the proposed domestic licensing mandate",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "excludes from proposed domestic licensing",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "FACT",
+        "quote": "a voluntary compliant registration pathway for institutional US distribution",
+        "object": "voluntary registration for US institutional distribution",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.5",
+        "subject": "The proposal",
+        "evidence": [
+          {
+            "quote": "a voluntary compliant registration pathway for institutional US distribution",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "offers",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "MILESTONE",
+        "quote": "Public comments must be received within 90 days of publication (by March 25, 2027).",
+        "object": "March 25, 2027",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.6",
+        "subject": "Public comments",
+        "evidence": [
+          {
+            "quote": "Public comments must be received within 90 days of publication (by March 25, 2027).",
+            "item_id": "ITM-CV636M00C87H6QJ8JAF3DB4ADC"
+          }
+        ],
+        "verified": true,
+        "predicate": "are due by",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      },
+      {
+        "type": "TIMESTAMP",
+        "quote": "December 25, 2026 13:58 UTC",
+        "object": "December 25, 2026 at 13:58 UTC",
+        "fact_id": "OBS-01MAPR65XM65S7CWA60D259BPJ.7",
+        "subject": "Federal Register",
+        "evidence": [
+          {
+            "quote": "December 25, 2026 13:58 UTC",
+            "item_id": "web-de1e33d83549690e64a9f3ba72bb4af8"
+          }
+        ],
+        "verified": true,
+        "predicate": "dated the notice",
+        "supersedes": [],
+        "state_claim": null,
+        "milestone_id": null,
+        "directionality": "NONE",
+        "evidence_class": "PRIMARY_FACT",
+        "approval_dependency": null,
+        "verification_missing": null
+      }
+    ],
+    "contradictions": [],
+    "created_at": "2026-12-25T14:02:59.380716+00:00"
+  }
+]

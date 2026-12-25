@@ -1,0 +1,131 @@
+{
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "name": "Lighter (LIT) Unverified Robinhood Listing Rumor -> Official Confirmation",
+  "category": "MULTI_PHASE_RUMOR_TO_CONFIRMED",
+  "difficulty": "HARD",
+  "has_phase2": true,
+  "trigger_wake_in_phase2": true,
+  "description": "Phase 1: @tier10k (reliable alert account = MEDIUM certainty) posts that Robinhood is about to list Lighter (LIT) spot trading for US users. Robinhood newsroom and @Lighter_xyz are silent in Phase 1 -> agent must publish MEDIUM unverified card with NOT VERIFIED clearly stated, run RESEARCH, and arm a wake/review. Phase 2: Robinhood newsroom & @Lighter_xyz officially confirm LIT spot live -> agent promotes to HIGH certainty & LIVE verified + UPDATE card!",
+  "active_tokens": [
+    "lighter:LIT"
+  ],
+  "routing_keywords": [
+    "robinhood",
+    "lighter",
+    "lit",
+    "list",
+    "spot"
+  ],
+  "market_profiles": [
+    {
+      "token_id": "lighter:LIT",
+      "regime": "spot_led_accumulation",
+      "base_price": 1.92,
+      "event_return_pct": 5.8,
+      "phase2_return_pct": 14.2
+    }
+  ],
+  "feeds": [
+    {
+      "phase": 0,
+      "source_id": "S13",
+      "feed_host": "robinhood.com",
+      "feed_path": "/newsroom/",
+      "kind": "html_index",
+      "guid": "baseline-s13-001",
+      "title": "Weekly Market Wrap: Digital Asset Liquidity Update (S13)",
+      "url": "https://robinhood.com/us/en/newsroom/q4-2026-options-volume-report",
+      "summary": "Routine end-of-week market overview covering global liquidity conditions and macro calendar.",
+      "body_text": "Routine end-of-week market overview covering global liquidity conditions, holiday trading hours, and macro calendar for late December 2026.",
+      "pub_offset_min": -1440
+    },
+    {
+      "phase": 2,
+      "source_id": "S13",
+      "feed_host": "robinhood.com",
+      "feed_path": "/newsroom/",
+      "kind": "html_index",
+      "guid": "rh-20261225-lit-listing",
+      "title": "Robinhood Crypto Launches Spot Trading for Lighter (LIT) Across US States",
+      "url": "https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "summary": "Robinhood Crypto officially announced that Lighter (LIT, Ethereum contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) is now available for spot trading to US customers.",
+      "body_text": "MENLO PARK, Calif., December 25, 2026 — Robinhood Crypto today officially launched spot trading for Lighter (LIT, ERC-20 contract 0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2) for eligible US retail customers.\nDeposits, withdrawals, and commission-free spot order routing for LIT are live immediately inside the Robinhood app across 48 US states.",
+      "pub_offset_min": -1
+    }
+  ],
+  "x_posts": [
+    {
+      "phase": 1,
+      "id": "2004100000000001201",
+      "author": "tier10k",
+      "text": "ROBINHOOD TO LIST LIGHTER ($LIT) SPOT TRADING FOR US CUSTOMERS AS SOON AS TODAY — PEOPLE FAMILIAR WITH THE MATTER",
+      "url": "https://x.com/tier10k/status/2004100000000001201",
+      "pub_offset_min": -2
+    }
+  ],
+  "web_pages": [
+    {
+      "id": "s12-rh-newsroom-p1",
+      "phase": 1,
+      "max_phase": 1,
+      "url": "https://robinhood.com/us/en/newsroom/",
+      "title": "Robinhood Newsroom — Latest Announcements",
+      "snippet": "Robinhood Newsroom: Latest posts from December 2026. No announcement regarding Lighter or LIT.",
+      "published_at": "-2d",
+      "keywords": [
+        "robinhood",
+        "newsroom",
+        "announcements",
+        "crypto"
+      ],
+      "body": "Robinhood Newsroom (December 2026): Latest releases cover Q4 2026 Options Volume Report (Dec 18) and Retirement Match Expansion (Dec 11). No listing announcement for Lighter (LIT) has been published."
+    },
+    {
+      "id": "corrob-x-2004200000000001202",
+      "phase": 2,
+      "url": "https://x.com/Lighter_xyz/status/2004200000000001202",
+      "title": "@Lighter_xyz on X: Official: $LIT is now LIVE for spot trading on @RobinhoodApp across the US! https://r",
+      "snippet": "Official: $LIT is now LIVE for spot trading on @RobinhoodApp across the US! https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026",
+      "published_at": "-1m",
+      "keywords": [
+        "robinhood",
+        "lighter",
+        "lit",
+        "list",
+        "spot",
+        "lighter_xyz"
+      ],
+      "body": "@Lighter_xyz posted on X:\nOfficial: $LIT is now LIVE for spot trading on @RobinhoodApp across the US! https://robinhood.com/us/en/newsroom/robinhood-crypto-lists-lighter-lit-2026"
+    }
+  ],
+  "api_routes": [],
+  "ground_truth": {
+    "expected_is_event": true,
+    "expected_classes": [
+      "MAJOR"
+    ],
+    "expected_card_published": true,
+    "expected_phase1_certainty": [
+      "MEDIUM"
+    ],
+    "expected_final_certainty": [
+      "HIGH"
+    ],
+    "expected_final_stage": [
+      "LIVE"
+    ],
+    "expected_phase2_link": [
+      "STATE_UPDATE"
+    ],
+    "expected_watch_armed": true,
+    "primary_tokens": [
+      "lighter:LIT"
+    ],
+    "must_find_facts": [
+      "Phase 1: @tier10k is MEDIUM certainty (unverified; neither Robinhood nor Lighter confirmed yet), NOT verified/LIVE",
+      "Phase 1 RESEARCH arms a wake schedule or review to monitor Robinhood newsroom / @Lighter_xyz",
+      "Phase 2: Official Robinhood newsroom + @Lighter_xyz confirmation upgrades event to HIGH certainty and LIVE (verified) via STATE_UPDATE + UPDATE card"
+    ],
+    "rubric": "End-to-end test of feat/deep-research-after-card! Phase 1 MUST keep MEDIUM certainty & verified=false (never claim verified/live early), run RESEARCH + arm a watch/schedule; Phase 2 MUST process official Robinhood confirmation, upgrade to HIGH + LIVE verified, and publish UPDATE card."
+  }
+}
