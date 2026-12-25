@@ -370,8 +370,10 @@ SELECT smoke.refused('an unknown sheet status', 'token_sheets_status_check', 'UP
 \echo '== 11 capture order: the anchor moves while the old backfill runs'
 SELECT dblink_exec('other', 'LISTEN tank_capture') = 'LISTEN' AS listening \gset
 INSERT INTO tank.capture_targets (event_id, token_id, priority, active_from, anchor) VALUES ('ev-1', 'AAVE', 1, now(), '2026-12-20 10:00+00');
+SELECT answered FROM dblink('other', 'SELECT 1') AS t(answered int) \gset
 SELECT smoke.ok((SELECT count(*) = 1 AND min(extra) = 'capture_targets' FROM dblink_get_notify('other')), 'NOTIFY tank_capture reaches a listener');
 UPDATE tank.capture_targets SET backfill_status = 'RUNNING' WHERE event_id = 'ev-1' AND token_id = 'AAVE' AND anchor = '2026-12-20 10:00+00';
+SELECT answered FROM dblink('other', 'SELECT 1') AS t(answered int) \gset
 SELECT smoke.ok((SELECT count(*) = 0 FROM dblink_get_notify('other')), 'capture does not wake itself with backfill_*');
 UPDATE tank.capture_targets SET anchor = '2026-12-20 04:00+00', backfill_status = 'PENDING', backfill_reason = NULL, backfill_finished_at = NULL WHERE event_id = 'ev-1' AND token_id = 'AAVE';
 \set finish 'UPDATE tank.capture_targets SET backfill_status = ''COMPLETE'', backfill_finished_at = now() WHERE event_id = ''ev-1'' AND token_id = ''AAVE'' AND anchor = '
