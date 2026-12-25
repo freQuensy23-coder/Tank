@@ -32,7 +32,7 @@ Tank V0 never places orders. All decisions stay with the operator.
 
 ![Tank V0 — product view](diagrams/tank_v0_product_view.svg)
 
-*Product view: what Tank watches, how it filters and routes each new item, the steps of the one analysis it runs per event, where it stays silent, and what the operator receives.*
+*Product view: the path of a news item. What Tank watches, how each item is filtered and routed, who decides at every step (code, the filter model or the agent), where the path ends without a card, and what the operator receives. Drawn by `scripts/render_product_diagram.py` from `diagrams/tank_v0_product_view.json`.*
 
 ### 1.1 Terms
 

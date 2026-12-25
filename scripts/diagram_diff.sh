@@ -6,14 +6,17 @@ if [ "$#" -ne 3 ]; then
   echo "and <name>.diff.png (the new version faded, changed content in red on a pink wash). Run from the repository root." >&2
   echo "For diagrams/tank_postgres_schema.svg the diff comes from scripts/render_db_schema.py --diff: the same layout," >&2
   echo "removed tables and columns struck through in red, added or altered ones in red, unchanged tables faded." >&2
+  echo "For diagrams/tank_v0_product_view.svg it comes from scripts/render_product_diagram.py --diff in the same way." >&2
   exit 2
 fi
 ref=$1
 diagram=$2
 out=$3
-for tool in git rsvg-convert magick; do
-  command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 2; }
-done
+need() {
+  command -v "$1" >/dev/null || { echo "$1 is required" >&2; exit 2; }
+}
+need git
+need rsvg-convert
 name=$(basename "$diagram" .svg)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -31,6 +34,12 @@ if [ "$diagram" = "diagrams/tank_postgres_schema.svg" ]; then
   printf '%s\n' "$out/$name.before.png" "$out/$name.after.png" "$out/$name.diff.png"
   exit 0
 fi
+if [ "$diagram" = "diagrams/tank_v0_product_view.svg" ] && git cat-file -e "$ref:${diagram%.svg}.json" 2>/dev/null; then
+  python3 scripts/render_product_diagram.py --diff "$ref" "$out" >/dev/null
+  printf '%s\n' "$out/$name.before.png" "$out/$name.after.png" "$out/$name.diff.png"
+  exit 0
+fi
+need magick
 size=$(magick "$out/$name.before.png" "$out/$name.after.png" -format '%w %h\n' info: |
   awk '$1 > w { w = $1 } $2 > h { h = $2 } END { print w "x" h }')
 magick "$out/$name.before.png" -background white -gravity northwest -extent "$size" "$work/before.png"
