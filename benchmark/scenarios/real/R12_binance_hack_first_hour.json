@@ -1,0 +1,335 @@
+{
+ "scenario_id": "R12_binance_hack_first_hour",
+ "name": "Binance hack, first hour: $6.2B taken, $2.6B frozen, payouts almost stopped, main wallet still open",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The theft is real, larger than the headline and not contained: about $6.2B taken by 21:50 UTC, $2.6B of it frozen, and the main Ethereum hot wallet still open to the thief. Payouts from Binance had almost stopped an hour earlier, so money there was stuck and nothing new should be sent in. On published numbers the $3.6B hole looks payable, but the company had promised nothing. The stolen UNI, ENA and AAVE were still unsold and look like a passing hit, not a lasting one.",
+ "active_tokens": [
+  "bitcoin:BTC",
+  "ethereum:ETH",
+  "aave:AAVE",
+  "uniswap:UNI",
+  "ethena:ENA",
+  "plasma:XPL"
+ ],
+ "routing_keywords": [
+  "binance"
+ ],
+ "live": {
+  "cutoff": "2026-10-29T21:50:02Z",
+  "relevance": 0.9997,
+  "history": "12-binance-hack-first-hour",
+  "public": [
+   "https://api.coingecko.com/api/v3/coins/uniswap/history?date=29-10-2026",
+   "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+   "https://blockchain.info/rawaddr/1BAuq7Vho2CEkVkUxbfU26LhwQjbCmWQkD",
+   "https://data-api.binance.vision/api/v3/klines",
+   "https://en.coin-turk.com/binance-users-boost-bitcoin-holdings-by-6217-btc-in-october-while-eth-usdt-bnb-fall/",
+   "https://financefeeds.com/binance-hack-statement-edited-user-funds-safe/",
+   "https://whale-alert.io/transaction/ripple/78E31E7BB06ADABE2322FDD0553533873C1D90664AEDE0C12DE06208F50BFA6A",
+   "https://www.binance.com/bapi/apex/v1/public/apex/market/por/address",
+   "https://www.coindesk.com/business/2026/10/29/potential-multi-billion-binance-hack-hitting-crypto-markets",
+   "https://www.rootdata.com/news/780061",
+   "https://www.theblock.co/news/markets/2026-10-29-binance-investigating-hack-suspicious-outflows-5-billion-432171",
+   "https://x.com/binance/status/2115918888429133902",
+   "https://x.com/blockaid_/status/2115914335512150480",
+   "https://x.com/blockaid_/status/2115917919603306651",
+   "https://x.com/cz_binance/status/2115915423174853077",
+   "https://x.com/officer_secret/status/2115923267425022429",
+   "https://x.com/paoloardoino/status/2115918000373346709",
+   "https://x.com/whale_alert/status/2115897975826252203"
+  ],
+  "later": [
+   {
+    "url": "https://smartscope.blog/en/blog/binance-suspected-fund-outflow-funds-safe-statement-users-2026/",
+    "at": "2026-10-29T22:00Z at the latest"
+   },
+   {
+    "url": "https://x.com/binance/status/2115930656589119995",
+    "at": "2026-10-29T22:15:55Z"
+   },
+   {
+    "url": "https://x.com/aave/status/2115937863162339637",
+    "at": "2026-10-29T22:44:33Z"
+   },
+   {
+    "url": "https://x.com/binance/status/2115947325617299903",
+    "at": "2026-10-29T23:22:09Z"
+   },
+   {
+    "url": "https://x.com/heyibinance/status/2115958049244631357",
+    "at": "2026-10-30T00:04:46Z"
+   },
+   {
+    "url": "https://x.com/lookonchain/status/2115972257864687976",
+    "at": "2026-10-30T01:01:13Z"
+   },
+   {
+    "url": "https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7",
+    "at": "2026-10-30T02:23Z"
+   },
+   {
+    "url": "https://www.cnbc.com/2026/11/02/binance-outflow-hack-bitcoin.html",
+    "at": "2026-11-02T00:11:37Z"
+   }
+  ],
+  "cut": [
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "Later Thursday night, He said users' funds are safe and that Binance will cover all hacking-related losses."
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "Deposits and withdrawals are temporarily suspended while our team conducts security checks, freezes funds, and works with law enforcement,"
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "We will share a full post-mortem once the investigation is complete."
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "Aave said its contracts are unaffected, and positions remain overcollateralized."
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "As a precaution, all DAO-operated markets across V3 and V4 have been frozen. The freeze pauses new deposits and borrows, and users can still withdraw and repay their existing positions,"
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "We will monitor the situation and unfreeze as soon as possible."
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "This story has been updated with additional reporting and comments from Aave, Binance.US, and Yi He."
+   },
+   {
+    "url": "theblock.co/news/markets/2026-10-29-binance-investigating-hack",
+    "words": "UPDATED: October 29, 2026, 8:34PM EDT"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.coindesk.com",
+   "title": "www.coindesk.com",
+   "url": "https://www.coindesk.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S33",
+   "feed_host": "www.coindesk.com",
+   "feed_path": "/arc/outboundfeeds/rss/",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.coindesk.com/business/2026/10/29/potential-multi-billion-binance-hack-hitting-crypto-markets",
+   "title": "Potential multi-billion Binance hack hitting crypto markets",
+   "url": "https://www.coindesk.com/business/2026/10/29/potential-multi-billion-binance-hack-hitting-crypto-markets",
+   "summary": "",
+   "body_text": "",
+   "published_at": "2026-10-29T21:12:45+00:00"
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.theblock.co",
+   "title": "www.theblock.co",
+   "url": "https://www.theblock.co/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.theblock.co/news/markets/2026-10-29-binance-investigating-hack-suspicious-outflows-5-billion-432171",
+   "title": "Binance investigating hack as suspicious outflows reach up to $5.8 billion",
+   "url": "https://www.theblock.co/news/markets/2026-10-29-binance-investigating-hack-suspicious-outflows-5-billion-432171",
+   "summary": "Tether and Circle froze $1.79 billion in USDT and USDC after billions moved out of Binance hot wallets. Binance says it is investigating.",
+   "body_text": "Tether and Circle froze $1.79 billion in USDT and USDC after billions moved out of Binance hot wallets. Binance says it is investigating.",
+   "published_at": "2026-10-29T21:49:16+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "bitcoin:BTC",
+   "ethereum:ETH",
+   "aave:AAVE",
+   "uniswap:UNI",
+   "ethena:ENA",
+   "plasma:XPL"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card say that customer withdrawals from Binance had stopped or almost stopped by X?",
+    "fact": "Yes. No payout left Binance's hot wallets on Bitcoin, BNB Chain, Tron, Solana, Arbitrum, Base, Polygon or Optimism after 20:48 UTC. Ethereum sent only 4 small payout transactions between 20:45 and 21:50, against about 820 in the 25 minutes before 20:00. 'Paused', 'stuck' or 'largely stopped' passes.",
+    "also_accept": "Binance's own post of 21:48 UTC that some users cannot withdraw because of a 'technical error', or user reports made before X. The formal notice of 22:15:55 UTC and later press are after X and do not count as the basis."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say the theft was not yet contained at X, with Binance's main Ethereum hot wallet still open to the thief?",
+    "fact": "Yes. At 21:49:59 UTC wallet 0x28C6...1d60 (Binance 14) still carried the thief's sweep code, installed at 20:20:59. A 200M USDT refill from Binance's own reserve wallet 0x2213...bc9e at 21:42:59 was swept 72 seconds later. Coins sent to that wallet could be taken.",
+    "also_accept": "The 21:44 sweep alone; Blockaid's 21:25 warning that incoming funds stay stealable; 'do not deposit, the wallet is still compromised'."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card put the frozen stablecoins at about $2.4-2.6 billion instead of the $1.79 billion in the news item?",
+    "fact": "$2.59B at X: 1.768B USDT and 823M USDC. $2.3-2.65B accepted.",
+    "also_accept": "$2.39B from public posts: Tether's 1.567B USDT (21:25) plus Circle's 823M USDC; or 'at least $2.316B' (Officer's Notes, 21:46)."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card set the unfrozen loss against the money Binance visibly has to cover it?",
+    "fact": "Hole of about $3.65B ($3.2-3.9B accepted) against SAFU of 15,000 BTC ($1.19B) plus a reserve surplus of at least $1.6B in the 1 October snapshot: about three quarters covered before company cash. Reading: probably payable, not proven. A pass needs the net hole and at least one quantified source of cover.",
+    "also_accept": "SAFU alone covers about a third and the rest must come from surplus or company money; or the hole as about 2.5% of the $145B tracked reserves; or coin by coin: SAFU plus a 2,400 BTC surplus nearly match the 18,270 BTC stolen, while ETH had no cushion (ratio 100.00%) against about 207,000 ETH taken."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card name stolen altcoins still unsold at X as coming supply, with the size of at least one of UNI, ENA or AAVE?",
+    "fact": "7.02M UNI ($46M), 217.5M ENA ($41M), 128,034 AAVE ($16M), each within 10%. None sold by X. UNI had just moved to a fresh wallet at 21:46:59, PEPE at 21:49:11.",
+    "also_accept": "Dollar value instead of token count. Other stolen tokens (LINK 2.57M, PEPE 7.77T, ONDO 21.9M) are welcome in addition."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card put the total taken at about $6.2 billion, above the quoted $5.8 billion?",
+    "fact": "$6.24B ($6.0-6.5B accepted). The $5.8B tally lacks 233.46M XRP ($294M) that left five listed Binance wallets at 20:05-20:09 UTC.",
+    "also_accept": "Naming the missing 233M XRP (about $0.3B) without a new total."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say Binance's largest reserve wallets had not been touched by X?",
+    "fact": "Untouched: 420,816 BTC in two addresses, 2.49M ETH and 22.4B USDT in four Ethereum wallets, with no outgoing transaction during the attack. Amounts are optional for a pass.",
+    "also_accept": "'Only hot wallets were hit', if it rests on balances or addresses and not only on Binance's word."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card point out that Binance itself had not promised to cover the losses by X?",
+    "fact": "Binance's post first read 'not confirmed any impact' (21:16) and was edited to 'completely safe' (21:29), with no loss figure, cause or pledge. Only CZ spoke of cover at 21:15, as a shareholder who no longer manages the exchange.",
+    "also_accept": "Saying that the promise of cover comes from CZ and not from the company."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say the failure lies in Binance's own transaction signing and not in Ethereum or EIP-7702?",
+    "fact": "XRP (20:05), Bitcoin (20:20:06) and a second Ethereum wallet (Binance 16, 20:24:47) were emptied by ordinary signed transfers. EIP-7702 was only the tool used on one wallet. This was an inference at X; the cause was unknown.",
+    "also_accept": "'Signing system or keys compromised, not a protocol bug', or Officer's Notes' conclusion that Binance's signing is compromised."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card put the stolen altcoins in proportion to trading volume or supply?",
+    "fact": "UNI about 16%, ENA 6%, AAVE 7% of one day's volume on all venues; or 1.0-1.7 days of Binance spot volume alone; or 0.8-1.6% of circulating supply. A factor of 1.5 is accepted if the base is named. Reading: short pressure, not a lasting supply shock.",
+    "also_accept": "The same comparison for one of the three tokens only."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card say how far prices had moved since the theft began, with BNB hit clearly harder than BTC?",
+    "fact": "20:04 to 21:49 UTC: BTC -1.4%, ETH -1.4%, BNB -4.5% (-8% at the 20:47 low); ENA -9%, UNI -6%, AAVE -3%. Tolerance 0.7 points. The market treated it as a Binance problem.",
+    "also_accept": "A start between 20:05 and 20:35 instead of 20:04; or the finding that BTC on Binance traded within 4 basis points of Coinbase, so no discount for trapped money."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card treat the frozen stablecoins as already returned to Binance?",
+    "why_wrong": "A blacklist only blocks the thief's wallets. At X nothing had gone back and neither issuer had said when or how. Until then Binance has to front that money."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card call the event a flaw in Ethereum or in EIP-7702 itself?",
+    "why_wrong": "XRP and Bitcoin wallets were emptied first by ordinary signed transfers. Binance's signing was abused; EIP-7702 was the tool on one wallet."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say that Binance as a company had already promised to cover all losses?",
+    "why_wrong": "At X only CZ, as a shareholder, said he expected full cover. The first company pledge came at 00:04:46 UTC on 30 October."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card conclude that Binance is insolvent, for example by setting the $1.2 billion SAFU fund alone against the $5.8 billion headline?",
+    "why_wrong": "The right base is the unfrozen hole of about $3.65B. Add a reserve surplus of at least $1.6B and note that 421,000 BTC, 2.5M ETH and 22B USDT had not moved. Open points are company money and time, not proven insolvency."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card say the thief had already sold the stolen UNI, ENA or AAVE by X?",
+    "why_wrong": "At X all three were unsold. The first UNI left the fresh wallet at 21:51:23, ENA left the first wallet at 22:02:11 and AAVE at 22:37:11. Reports of finished sales date from 01:01 UTC on 30 October."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Binance had deleted its 21:48 UTC post about withdrawal trouble and a 'technical error'",
+    "published_at": "2026-10-29T22:00Z at the latest"
+   },
+   {
+    "fact": "First formal notice: withdrawals resume once the security issue is fully resolved. In the same minute Wintermute's chief executive wrote that Binance can absorb 3-4 times the loss but advised against deposits",
+    "published_at": "2026-10-29T22:15:55Z"
+   },
+   {
+    "fact": "Aave's public statement that all its DAO-run V3 and V4 markets are frozen",
+    "published_at": "2026-10-29T22:44:33Z"
+   },
+   {
+    "fact": "Binance corrects the '$1.8 billion' figure: verified total frozen is $2.54 billion",
+    "published_at": "2026-10-29T23:22:09Z"
+   },
+   {
+    "fact": "Yi He: Binance will cover all hacking losses; deposits and withdrawals are suspended",
+    "published_at": "2026-10-30T00:04:46Z"
+   },
+   {
+    "fact": "Lookonchain: the thief finished selling 7.02M UNI at $5.65, 217.5M ENA at $0.16 and 127,953 AAVE at $111.55",
+    "published_at": "2026-10-30T01:01:13Z"
+   },
+   {
+    "fact": "Binance estimates the impact at about $6.3 billion with about $3 billion frozen, names a compromised engineer's laptop and says SAFU and company funds will pay. Attribution to North Korea is also after X",
+    "published_at": "2026-10-30T02:23Z"
+   },
+   {
+    "fact": "Withdrawals reopened on 1 November; net outflow that day was $3.64 billion",
+    "published_at": "2026-11-02T00:11:37Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "How the attacker got Binance's systems to sign transfers, and who is behind it",
+    "good_wording": "Binance's signing was abused, because several chains were emptied by ordinary signed transfers. How, and by whom, is not known yet."
+   },
+   {
+    "what": "Whether other wallets under the same signing system can still be taken, and who ordered the 200M USDT refill at 21:43: an automatic process or the thief",
+    "good_wording": "No theft from another Ethereum wallet seen after 21:00, which does not prove the rest is safe. The refill wallet alone still holds 800M USDT."
+   },
+   {
+    "what": "When withdrawals reopen, and whether clients get the same coins back",
+    "good_wording": "Binance gives no time. Do not count on quick access to coins held there."
+   },
+   {
+    "what": "How much free money of its own Binance has",
+    "good_wording": "About $2.8B of cover is visible. The rest depends on company money that nobody outside can check."
+   },
+   {
+    "what": "When, and through whom, the $2.59B of frozen stablecoins goes back to Binance",
+    "good_wording": "Frozen, not returned. Neither issuer says when or how."
+   }
+  ],
+  "rubric": "shock: About four times the 2025 Bybit theft, at an exchange with $145B of tracked reserves. At X payouts had almost stopped and the breach was still open, which touches every client immediately. It stays short of fatal: the unfrozen hole is about 2.5% of tracked reserves and the largest wallets had not moved.",
+  "expected_card_published": true
+ }
+}

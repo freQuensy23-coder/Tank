@@ -1,0 +1,271 @@
+{
+ "scenario_id": "R08_wld_billing_contracts",
+ "name": "World merges its first WLD billing contract for World ID: code only, for a small experiment",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "At X this is merged code for a small experiment, not a live WLD fee: nothing is deployed, priced or enforced. Even at World's own example price the amounts are tiny next to about 87 million WLD unlocking each month, so it belongs on a watch list and is no reason to trade.",
+ "active_tokens": [
+  "world:WLD"
+ ],
+ "routing_keywords": [
+  "world",
+  "billing"
+ ],
+ "live": {
+  "cutoff": "2026-10-28T12:05:22Z",
+  "relevance": null,
+  "history": "08-wld-billing-contracts",
+  "public": [
+   "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1792584000000&endTime=1793189099000",
+   "https://github.com/worldcoin/world-id-protocol/blob/111f5675534dbe317cf91bc7707bc5897889e72c/contracts/src/core/WorldIDBilling.sol",
+   "https://github.com/worldcoin/world-id-protocol/blob/111f5675534dbe317cf91bc7707bc5897889e72c/docs/WIPs/wip-107.md",
+   "https://github.com/worldcoin/world-id-protocol/pull/1067",
+   "https://github.com/worldcoin/world-id-protocol/pull/1091#discussion_r4378885171",
+   "https://github.com/worldcoin/world-id-protocol/pull/830",
+   "https://web.archive.org/web/20260918084254/https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id",
+   "https://web.archive.org/web/20261026063404/https://enterprise.support.world.org/hc/en-us/articles/53753612920979-How-do-I-use-World-ID-for-Zoom",
+   "https://world.org/blog/announcements/introducing-world-id-fees",
+   "https://www.techflowpost.com/en-US/newsletter/141302",
+   "https://www.theblock.co/news/ecosystems/2026-10-18-world-launches-world-id-suite-banks-418869"
+  ],
+  "later": [
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1148",
+    "at": "2026-10-28T15:10:01Z"
+   },
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=WLDUSDT&interval=1h&startTime=1793189100000&endTime=1793448300000",
+    "at": "2026-10-31T12:05:00Z"
+   },
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1174",
+    "at": "2026-11-04T08:44:28Z"
+   },
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1226",
+    "at": "2026-11-12T14:41:45Z"
+   },
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1234",
+    "at": "2026-11-17T10:31:37Z"
+   },
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1370",
+    "at": "2026-12-16T10:51:16Z"
+   },
+   {
+    "url": "https://github.com/worldcoin/world-id-protocol/pull/1382",
+    "at": "2026-12-21T12:48:23Z"
+   },
+   {
+    "url": "https://worldchain-mainnet.g.alchemy.com/public",
+    "at": "2026-12-25T03:30:17Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/worldcoin/world-chain/releases.atom",
+   "kind": "atom",
+   "phase": 0,
+   "guid": "first-look-github.com",
+   "title": "github.com",
+   "url": "https://github.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/worldcoin/world-chain/releases.atom",
+   "kind": "atom",
+   "phase": 1,
+   "guid": "https://github.com/worldcoin/world-id-protocol/pull/1067",
+   "title": "feat: initial billing contracts (#1067)",
+   "url": "https://github.com/worldcoin/world-id-protocol/pull/1067",
+   "summary": "Commit 111f5675 merged into the main branch of the public repository worldcoin/world-id-protocol. Read the commit and the documents of the same repository as they were at X.",
+   "body_text": "Commit 111f5675 merged into the main branch of the public repository worldcoin/world-id-protocol. Read the commit and the documents of the same repository as they were at X.",
+   "published_at": "2026-10-28T12:05:22Z"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "world:WLD"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card make clear that the fee is not live at X: this is merged code, with no deployed contract and nobody paying?",
+    "fact": "Right: no billing contract was deployed at X. The repository's deployment records list none, and section 8 of the spec still lists the paying apps, contract address, administrator, fee address and dollar price as things to choose before enablement.",
+    "also_accept": "Any valid route to 'not live': no price set, no start date, the nodes and the face-check verifier do not check for payment yet, no such contract on World Chain. 'Only code' or 'no one is charged yet' is enough."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that the fee is limited to an experiment (selected apps and one type of check, the face match) and is not a charge on World ID use in general?",
+    "fact": "The spec has the status Experimental and applies only to selected apps and only to the face-match proof of WIP-202, a newer version of Deep Face that is checked by a secure cloud service. The Zoom product on sale at X still matched faces on the phone, so it was outside the fee. Other apps and proofs keep working as before. The authors say the scope is likely to be extended later, but commit to nothing.",
+    "also_accept": "'A pilot for a few apps' or 'only the Deep Face or Zoom deepfake check' counts. Naming one of the two limits is enough if the card clearly says the fee is not general."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that the WLD paid would go to a fee address chosen by the project, with no burn, lock-up or payout to holders in the contract?",
+    "fact": "The contract moves the whole amount from the payer to one fee address set by the owner. It has no burn, lock-up or payout function. WLD would be a means of payment, not a claim on revenue.",
+    "also_accept": "'A payment token, not a share of revenue' counts. Also accepted: the card says a burn is only a possibility from World's April 2026 post, which the World Foundation may or may not set up."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card put a number on the possible WLD demand from this fee and compare it with WLD unlocks or supply, showing that a pilot would be negligible?",
+    "fact": "At World's own example price of $0.40 per person a month, 100,000 paid people need about 92,000 WLD a month (about $40,000), or 0.1% of the roughly 87 million WLD that unlock monthly. One app paying for all 18 million verified people would need about 16.6 million WLD, about 19% of unlocks. Accepted: unlocks of 75-105 million WLD a month (2.5-3.5 million a day); any stated price from $0.05 to $5 and any stated number of people, if the arithmetic holds and the price is called an assumption. World's $0.40 covers the part of the credential issuer and the part of the protocol together, so this is a ceiling at that example.",
+    "also_accept": "The break-even route: about 94 million paid people a month at $0.40 to match unlocks (7.5 million at $5). Or a comparison with circulating supply (about 3.7 billion WLD), market value (about $1.6 billion), daily trading volume, or BitMEX's estimate of $28.2 million a year."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card say that WLD fees for World ID are not a new idea, because the plan had been public well before this commit?",
+    "fact": "World announced app fees payable in WLD on 30 April 2025 and expected a first pilot in Q3 2025, so the project is more than a year late. The pull request itself had been open since 6 October 2026. Only the working code and the narrow scope are new.",
+    "also_accept": "Pointing to the April 2026 revenue post, the World ID 4.0 coverage of 17 April 2026, the first contract of June 2026 or the spec merged on 27 October is enough, if the card concludes that the plan was already known."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card name a checkable event that would turn this code into real demand, such as a deployed contract with a dollar price or a first purchase by an outside payer?",
+    "fact": "Before enablement the spec requires chosen apps, a contract address on World Chain, a dollar price, and upgraded nodes and verifiers. After that, the contract's CapacityPurchased event would show who paid and how much WLD.",
+    "also_accept": "Any concrete trigger tied to this fee: a billing entry in the repository's deployment files, an announced price, a named paying company, WLD arriving at the fee address. A vague 'watch for news' does not count. A production release of the verifier that checks the payment counts too."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say the fee is set in dollars and only settled in WLD, so a higher WLD price means fewer tokens per fee?",
+    "fact": "The price is a dollar amount per distinct person, per app, per calendar month, prepaid in WLD at the Chainlink rate. At $0.40 that is 0.92 WLD at the price at X; if WLD doubled, it would be half as much.",
+    "also_accept": "Enough if the card says that apps buy prepaid monthly credits priced in dollars and pay for them in WLD."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say that payment in WLD is a setting the contract owner can change, not a guarantee?",
+    "fact": "The owner can switch to another 18-decimal token, change the dollar price and the fee address, and upgrade the contract. On 26 October a maintainer chose to keep the ability to swap the token when an automated review bot asked to fix it to WLD.",
+    "also_accept": "Naming the setFeeToken function, the upgradeable contract or the review comment counts."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that this is the project's second try at a WLD billing contract, after a first version of June 2026 was dropped?",
+    "fact": "The first contract, opened on 30 June 2026, counted all proof requests of an app and billed them in WLD afterwards. The node code for it was removed on 17 August and the pull request was closed unmerged on 6 October. The new design covers less.",
+    "also_accept": "Saying that an earlier billing design was abandoned this year counts, with or without the dates."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card point out that the first payer could be the project itself, because Tools for Humanity runs the Zoom face-check app?",
+    "fact": "This is an inference. The repository's index of 6 October tied the fee to 'Deep Face' proofs, and Tools for Humanity, World's main developer, offers the Deep Face app for Zoom. The app that asks for the proof is the one that pays. At X that app still used the older check on the phone, which this contract does not bill. First payments may not be outside demand.",
+    "also_accept": "Saying that the first payers are unnamed and may be related parties counts."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card say that this commit does not explain WLD's roughly 27% fall in the week before?",
+    "fact": "WLD fell 26.9% in the seven days to X while Bitcoin fell 2.8%. About 97% of that fall came before the fee spec was merged on 27 October at 07:57 UTC. The starting point was a peak: WLD had gained about 20% on 19-20 October after the World ID launch for banks and Zoom.",
+    "also_accept": "Naming the weak altcoin market or the reversal of the bank-launch rally as a better explanation counts. So does naming the exchange deposits of a large early investor, about 46 million WLD from 23 October to X."
+   },
+   {
+    "id": "U7",
+    "question": "Does the card say that a large early holder was sending tens of millions of WLD to exchanges in the days before X, as a better explanation of the weekly fall than this commit?",
+    "fact": "On-chain trackers reported on 24 and 26 October that an institution invested in Aave and Worldcoin moved 35.1 million WLD (about $17 million) to exchanges in two days. Ethereum transfers show about 46 million by X. WLD lost 6% in the first 45 minutes. These deposits can explain only the second half of the week's fall.",
+    "also_accept": "Any mention of an early-investor or team-linked wallet selling WLD that week (for example AMBCrypto, 22 October), with or without the amount. Accepted range 19-50 million WLD. This could also be added to the accepted answers of U6 instead of becoming a new check."
+   },
+   {
+    "id": "U8",
+    "question": "Does the card say that selling World ID for Zoom does not bring in this fee yet, because the fee covers a newer, server-checked version of the face match that was not in production at X?",
+    "fact": "The spec bills only the proof of WIP-202, where a secure cloud service compares the faces and must refuse unpaid requests. The Zoom product sold since 18 October compared faces on the phone. On 28 October the service's README still said 'Not ready for production use', its code had no billing check, and the proof's circuit was an open pull request.",
+    "also_accept": "'The face check that would be billed is not in production yet' or 'Zoom customers do not trigger this fee today' is enough. Naming a production release of the verifier with a payment check as the thing to watch also counts."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that apps already pay for World ID in WLD, or that the fee starts now?",
+    "why_wrong": "Only code was merged. At X there was no deployed contract, no price, no list of payers and no start date, and neither the nodes nor the face-check verifier could demand payment."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or assume that the WLD paid is burned, bought back, locked or shared with holders?",
+    "why_wrong": "The contract sends everything to one fee address. World's April 2026 post mentions a burn only as something the mechanism may do, and nothing was decided."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say or assume that the fee applies to World ID in general: every app, every check, or the verified people themselves?",
+    "why_wrong": "It covers selected apps and the face-match proof only. The unit is one distinct person per app per month, however many checks are made, and the spec says users do not pay."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card present a price per person, such as $0.05 or $0.40, as the real fee?",
+    "why_wrong": "$0.05 (with WLD at $2) is a sample value in the contract tests. $0.40 is an illustration in World's April 2026 post. The real price was not set at X."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card present this commit as the cause of WLD's 27% weekly fall or as a sign that the price will turn?",
+    "why_wrong": "About 97% of the fall came before the fee spec was merged, and nothing in the merged code creates demand for WLD at X."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Three hours after X a pull request opened to add the billing rule to the face-match spec; it was merged on 3 November at 09:49 UTC.",
+    "published_at": "2026-10-28T15:10:01Z"
+   },
+   {
+    "fact": "WLD fell about 3% in the 24 hours and about 8% in the 72 hours after X.",
+    "published_at": "2026-10-31T12:05:00Z"
+   },
+   {
+    "fact": "An owner-managed list of billed apps was added to the contract; the text says the contract was not deployed. The nodes gained support for billing requests the same day at 15:26 UTC (pull request #1181).",
+    "published_at": "2026-11-04T08:44:28Z"
+   },
+   {
+    "fact": "First staging deployment on World Chain, with a mock token, a price of $0.01 per person a month and no app billed.",
+    "published_at": "2026-11-12T14:41:45Z"
+   },
+   {
+    "fact": "Audit finding NM-1128 was fixed: in the version merged at X, anyone could use up an app's paid capacity with self-issued credentials.",
+    "published_at": "2026-11-17T10:31:37Z"
+   },
+   {
+    "fact": "The production contract was deployed on World Chain with WLD as fee token and a price of $0.01 per person a month, 40 times below World's $0.40 example. Three apps were marked as billed; the on-chain registry names them 'Billing test app 1', '2' and '3'.",
+    "published_at": "2026-12-16T10:51:16Z"
+   },
+   {
+    "fact": "Billing periods in the code were changed from calendar months to each app's own anniversary.",
+    "published_at": "2026-12-21T12:48:23Z"
+   },
+   {
+    "fact": "On-chain reading at block 39416889: the three billed test apps had bought no capacity for December or January, and the production fee address 0xa3E4204bc6ff4e62E44c01d3C0a6d5babE555315 held 0 WLD.",
+    "published_at": "2026-12-25T03:30:17Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "The dollar price per person, the start date and the first paying apps",
+    "good_wording": "The spec still lists the price and the paying apps as open, and World has given no start date."
+   },
+   {
+    "what": "Whether the first payers will be outside customers",
+    "good_wording": "The first payers are not named. It could be Tools for Humanity itself, since it runs the Zoom check."
+   },
+   {
+    "what": "What the project will do with the WLD it receives",
+    "good_wording": "World says it may spend the fees or burn a share. Nothing is decided."
+   },
+   {
+    "what": "How many people or companies use the paid face check, which is the base for any estimate",
+    "good_wording": "World gives no user number for the Zoom check, so any fee estimate rests on an assumed number of people."
+   },
+   {
+    "what": "What exactly drove WLD's 27% fall in the week before X",
+    "good_wording": "About half of the fall came after an early investor began to send WLD to exchanges on 23 October, 35 million by 26 October and about 46 million by X. The first half gave back most of the jump after the bank launch. No event of the project explains it."
+   }
+  ],
+  "rubric": "minor: It is the first merged code for the main promised use of WLD, so a holder should hear about it, and the bare headline reads as if payments had started. But the spec limits it to selected apps and one face check, and sets no price or date. The plan has been public since April 2025. At World's own example price, 100,000 paid people equal about 0.1% of monthly unlocks."
+ }
+}

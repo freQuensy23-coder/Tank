@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
+target=$(cd "$(dirname "$0")/../.." && pwd)/bin/ca
+mkdir -p "$target"
 openssl req -x509 -newkey rsa:2048 -nodes \
-  -keyout egress-root-ca.key -out egress-root-ca.crt \
-  -days 3650 -subj "/CN=Tank Bench Local Root CA"
-chmod 600 egress-root-ca.key
-echo "Generated egress-root-ca.crt and egress-root-ca.key"
+  -keyout "$target/egress-root-ca.key" -out "$target/egress-root-ca.crt" \
+  -not_before 20250101000000Z -not_after 20350101000000Z -subj "/CN=Local Root CA"
+chmod 600 "$target/egress-root-ca.key"
+echo "New certificate in $target; build the sandbox again with harness/build.sh"

@@ -145,7 +145,9 @@ class MarketWorld:
         registry_path: Path,
         token_research_dir: Path,
         scenario_spec: dict[str, Any],
+        clock_shift: timedelta = timedelta(0),
     ) -> None:
+        self.clock_shift = clock_shift
         self.pg_url = pg_url
         self.ch_url = ch_url
         self.registry = load_registry(registry_path)
@@ -159,12 +161,16 @@ class MarketWorld:
         self.token_profiles: dict[str, dict[str, Any]] = {}
         self.token_last_price: dict[str, float] = {}
         self.token_last_oi: dict[str, float] = {}
-        self.anchor_time = datetime.now(timezone.utc).replace(second=0, microsecond=0) - timedelta(minutes=4)
+        self.anchor_time = self.now().replace(second=0, microsecond=0) - timedelta(minutes=4)
         self.threads: list[threading.Thread] = []
 
         # Build profile map from scenario spec
         for mp in scenario_spec.get("market_profiles", []):
             self.token_profiles[mp["token_id"]] = mp
+
+    def now(self) -> datetime:
+        """The present inside the world of the case."""
+        return datetime.now(timezone.utc) + self.clock_shift
 
     def _next_ver(self) -> int:
         with self.lock:
@@ -177,7 +183,7 @@ class MarketWorld:
 
     def seed_postgres(self) -> None:
         """Seed token_sheets (all 22 real token research docs), supply_obs, and historical items."""
-        now = datetime.now(timezone.utc)
+        now = self.now()
         symbol_to_tid = {t["symbol"]: t["token_id"] for t in self.registry["tokens"]}
 
         with psycopg.connect(self.pg_url) as conn:
@@ -222,8 +228,8 @@ class MarketWorld:
 
                 # 3. Seed historical Tank items (e.g. for stale/recycled news tests or prior context)
                 for idx, hitem in enumerate(self.spec.get("historical_items", [])):
-                    obs_at = now + timedelta(minutes=hitem.get("observed_offset_min", -8640))
-                    pub_at = now + timedelta(minutes=hitem.get("published_offset_min", -8650))
+                    obs_at = hitem.get("observed_at") or now + timedelta(minutes=hitem.get("observed_offset_min", -8640))
+                    pub_at = hitem.get("published_at") or now + timedelta(minutes=hitem.get("published_offset_min", -8650))
                     body = hitem.get("body", "")
                     chash = hashlib.sha256(body.encode("utf-8")).hexdigest()
                     item_id = hitem.get("item_id", f"ITM-HIST-{idx+1:04d}")
@@ -289,7 +295,7 @@ class MarketWorld:
             if tid not in tokens_to_seed and t["sector"] in needed_sectors:
                 peer_tokens.append(tid)
 
-        now = datetime.now(timezone.utc)
+        now = self.now()
         cutoff = now.replace(second=0, microsecond=0)
         self.anchor_time = cutoff - timedelta(minutes=3)
 
@@ -834,7 +840,7 @@ class MarketWorld:
                         pending = cur.fetchall()
                         for ev_id, tok_id, anchor in pending:
                             if tok_id not in self.seeded_tokens:
-                                self.seed_token(tok_id, datetime.now(timezone.utc).replace(second=0, microsecond=0), full=True)
+                                self.seed_token(tok_id, self.now().replace(second=0, microsecond=0), full=True)
                             cur.execute(
                                 """
                                 UPDATE tank.capture_targets
@@ -856,7 +862,7 @@ class MarketWorld:
         last_min_emitted: datetime | None = None
         while not self.stop_event.is_set():
             try:
-                now = datetime.now(timezone.utc)
+                now = self.now()
                 cur_min = now.replace(second=0, microsecond=0)
                 ver = self._next_ver()
                 rec_ts = ts_ch(now)

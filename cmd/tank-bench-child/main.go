@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -19,6 +20,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/app"
 	"github.com/freQuensy23-coder/Tank/internal/captureclient"
 	"github.com/freQuensy23-coder/Tank/internal/cli"
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 )
 
@@ -30,6 +32,7 @@ const (
 	llmKeyEnv   = "TANK_BENCH_LLM_KEY"
 	llmModelEnv = "TANK_BENCH_MODEL"
 	llmLogEnv   = "TANK_BENCH_LLM_LOG_DIR"
+	shiftEnv    = "TANK_BENCH_CLOCK_SHIFT_S"
 	hostHeader  = "X-Tank-Target-Host"
 	codexHost   = "chatgpt.com"
 	loginHost   = "auth.openai.com"
@@ -231,6 +234,22 @@ func extractLastSSEResponse(body []byte) map[string]any {
 	return found
 }
 
+type shiftedClock struct {
+	clock.System
+	shift time.Duration
+}
+
+func (c shiftedClock) Now() time.Time { return c.System.Now().Add(c.shift) }
+
+func worldClock() (clock.Clock, error) {
+	given := os.Getenv(shiftEnv)
+	if given == "" {
+		return clock.System{}, nil
+	}
+	seconds, err := strconv.ParseInt(given, 10, 64)
+	return shiftedClock{shift: time.Duration(seconds) * time.Second}, err
+}
+
 type stubResolver struct{}
 
 func (stubResolver) LookupHost(context.Context, string) ([]string, error) {
@@ -241,6 +260,11 @@ func main() {
 	addr := os.Getenv(worldEnv)
 	if addr == "" {
 		os.Stderr.WriteString("TANK_BENCH_WORLD must be set\n")
+		os.Exit(2)
+	}
+	world, err := worldClock()
+	if err != nil {
+		os.Stderr.WriteString(shiftEnv + " must be a number of seconds\n")
 		os.Exit(2)
 	}
 	llmLog := os.Getenv(llmLogEnv)
@@ -261,6 +285,7 @@ func main() {
 	}
 	options := app.Options{
 		Environment:    config.Environ(),
+		Clock:          world,
 		Transport:      transport,
 		MarketDatabase: os.Getenv(marketEnv),
 		SandboxName:    sandboxName,

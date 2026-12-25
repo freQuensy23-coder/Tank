@@ -1,6 +1,7 @@
 FROM tankgo-agent-sandbox-test:latest
 
 USER root
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends libfaketime >/dev/null && rm -rf /var/lib/apt/lists/*
 COPY egress-root-ca.crt /usr/local/share/ca-certificates/egress-root-ca.crt
 RUN update-ca-certificates
 

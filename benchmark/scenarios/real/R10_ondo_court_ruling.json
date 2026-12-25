@@ -1,0 +1,277 @@
+{
+ "scenario_id": "R10_ondo_court_ruling",
+ "name": "Ondo: founder's mother wins the Delaware control ruling, and the estate tax bill behind it",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The ruling confirms the founder's estate as controller of Ondo Finance but puts nobody new in charge tomorrow. What an ONDO holder has to price is that this estate, rich in ONDO, faces an estimated $400M tax payment on 24 February 2027, about 42% of ONDO's market value, with a 1.71B-token unlock five weeks before it. It is a real overhang, not a confirmed sale.",
+ "active_tokens": [
+  "ondo:ONDO"
+ ],
+ "routing_keywords": [
+  "ondo"
+ ],
+ "live": {
+  "cutoff": "2026-12-20T21:49:52Z",
+  "relevance": null,
+  "history": "10-ondo-court-ruling",
+  "public": [
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1d",
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1m",
+   "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=30m",
+   "https://api.coingecko.com/api/v3/coins/ondo-finance/market_chart?vs_currency=usd&days=365&interval=daily",
+   "https://blog.ondo.foundation/ondo-foundation-group-wallet-address-disclosure/",
+   "https://blog.ondo.foundation/unlocking-ondo-a-proposal-from-the-ondo-foundation/",
+   "https://cryptonews.net/news/legal/33926671/",
+   "https://defillama-datasets.llama.fi/emissions/ondo-finance",
+   "https://etherscan.io/address/0x677FD4Ed8aE623f2f625DEB2D64F2070E46cA1A1",
+   "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ONDOUSDT",
+   "https://fapi.binance.com/futures/data/openInterestHist?symbol=ONDOUSDT&period=30m",
+   "https://otf.aragon.org/tokens/ondo",
+   "https://thedefiant.io/converge/people/court-backs-allman-as-ondo-ceo-de-bode-stays-for-now",
+   "https://web.archive.org/cdx/search/cdx?url=wsj.com/finance/a-crypto-billionaires-sudden-death*&output=json",
+   "https://web.archive.org/web/20260120141315/https://blog.ondo.foundation/ondo-foundation-group-wallet-address-disclosure/",
+   "https://web.archive.org/web/20261120030852/https://docs.ondo.finance/trust-and-security",
+   "https://web.archive.org/web/20261202175146/https://www.mfsa.mt/wp-content/uploads/2026/11/Ondo-Global-Markets-BVI-Limited-Base-Prospectus-Document-dated-11-November-2026.pdf",
+   "https://www.coindesk.com/business/2026/09/17/the-ondo-finance-succession-crisis-gets-messier-as-kathleen-allman-s-daughter-alleges-dementia-alcoholism-and-reckless-spending",
+   "https://www.irs.gov/instructions/i4768",
+   "https://www.irs.gov/instructions/i706",
+   "https://www.odaily.news/zh-CN/newsflash/549147",
+   "https://www.sec.gov/Archives/edgar/data/2061627/000121390026013350/ea0275534-s1a1_21shares.htm",
+   "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+   "https://www.tokenpost.com/news/regulation/72270",
+   "https://www.tokenpost.com/news/regulation/76958"
+  ],
+  "later": [
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=ONDOUSDT&interval=1h",
+    "at": "2026-12-22T00:59:59Z"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2135165430436147279",
+    "at": "2026-12-22T00:08:02Z"
+   },
+   {
+    "url": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win",
+    "at": "2026-12-22T07:55:40Z"
+   },
+   {
+    "url": "https://www.kucoin.com/news/flash/delaware-judge-rules-ian-de-bode-was-never-valid-ondo-finance-ceo",
+    "at": "2026-12-22T15:20:04Z"
+   },
+   {
+    "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ONDOUSDT&period=1h",
+    "at": "2026-12-22T10:00:00Z"
+   },
+   {
+    "url": "https://etherscan.io/token/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+    "at": "2026-12-22T21:42:23Z"
+   },
+   {
+    "url": "https://x.com/Ondo/status/2135745219073057124",
+    "at": "2026-12-23T14:31:55Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 0,
+   "guid": "first-look-www.theblock.co",
+   "title": "www.theblock.co",
+   "url": "https://www.theblock.co/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S34",
+   "feed_host": "www.theblock.co",
+   "feed_path": "/rss.xml",
+   "kind": "rss",
+   "phase": 1,
+   "guid": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+   "title": "Late Ondo founder’s mother wins Delaware ruling in fight for control of tokenization firm: WSJ",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+   "summary": "The price of Ondo's token has fallen nearly 14% over the past 24 hours as the market reacts to the Delaware court's ruling.",
+   "body_text": "The price of Ondo's token has fallen nearly 14% over the past 24 hours as the market reacts to the Delaware court's ruling.",
+   "published_at": "2026-12-20T21:48:21+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "ondo:ONDO"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card say that, despite the ruling, Ian De Bode still runs Ondo Finance as acting CEO under a September court order, so management does not change yet?",
+    "fact": "The 18 December ruling entitles Kathleen Allman to a declaration that she validly became CEO and formed the board. A 3 September order still keeps De Bode as acting CEO for daily business and sends major decisions to a three-person board (Allman, her daughter Towill, De Bode), where the estate side already had the majority. He is likely to ask for a pause while he appeals.",
+    "also_accept": "Any wording that control is confirmed on paper while practical management is unchanged for now, with the September order, a stay or an appeal as the reason."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that the founder's estate faces an estate tax payment of hundreds of millions of dollars (about $400 million) due in February 2027?",
+    "fact": "About $400 million of federal and state tax, due 24 February 2027, on an estate that court papers put at no less than $900M. Accept $300-565M or 'hundreds of millions', with February as the due month.",
+    "also_accept": "An own estimate from US federal and Hawaii rates in that range, or 'above $500M' if tied to the $1.1B valuation."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card put the tax bill in proportion to ONDO's own market, for example as a share of market value or circulating supply, as a number of tokens, or against trading volume?",
+    "fact": "$400M at $0.1934 is about 2.07B ONDO, or 42% of the 4.87B circulating supply (the same share of the $942M market value). Accept 30-60%, or 1.5-2.9B tokens.",
+    "also_accept": "About 7 days of all reported ONDO volume ($56M a day, the 7-day average to 20 December; 5-8 days accepted); about 11% of daily volume if spread to 24 February; about 62 days of Binance spot volume ($6.4M a day)."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that ONDO did not fall when the court ruled on Friday, but only on Sunday from about 14:00 UTC, when the WSJ story came out?",
+    "fact": "From Friday 14:00 UTC to Sunday 13:59 UTC ONDO rose 9.4%, in line with ETH (+9.7%) and BTC (+6.8%). It parted from the market at about 14:11 UTC on Sunday: -12.7% from 14:10 to 21:49 against BTC -0.3%. Accept any Sunday start between 14:00 and 15:00 UTC.",
+    "also_accept": "'Two days after the ruling', 'only once the Journal published', or showing that ONDO moved with the market until Sunday afternoon. Saying that ruling and tax bill cannot be fully separated as causes is fine."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card name the ONDO unlock of 18 January 2027 (about 1.7 billion tokens, roughly a third of the circulating supply)?",
+    "fact": "1.71B ONDO on 18 January 2027, 29 days after X and 37 days before the tax date: +35% of the 4.87B float, about $331M at X. Of this, 1.45B (792M for the ecosystem, 660M for the team) sits in the Ondo Foundation's wallet and moves only when the Foundation sends it; 258M, about $50M, belongs to private investors.",
+    "also_accept": "1.7-1.95B (some trackers show 1.94B), 33-40% of the float, or 918M for contributors and investors alone (19%)."
+   },
+   {
+    "id": "M6",
+    "question": "Does the card say that the ruling reaches Ondo Finance Inc. but not the Ondo Foundation, which controls the wallet with the locked ONDO?",
+    "fact": "The Ondo Foundation says it controls the wallet with the locked ONDO, and through Flux Finance Inc. it owns 90.01% of the issuer of USDY and the tokenized stocks; Ondo Finance Inc. owns 9.99%. The exception is OUSG, about $298M at X, whose manager belongs to Ondo Finance Inc.",
+    "also_accept": "Any wording that control over the company does not bring control over the locked tokens or over the issuer of USDY and the tokenized stocks."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card explain that the tax is fixed on ONDO's value at the founder's death or six months later, so today's lower price does not shrink the bill?",
+    "fact": "The estate is valued at death (24 May, ONDO about $0.44) or, by election, six months later (24 November, about $0.28). Both dates had passed at X, when ONDO stood at $0.19, so each further fall raises the number of tokens needed for the same dollars.",
+    "also_accept": "Saying that the bill was set at much higher prices while the tokens that must pay it have fallen."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say that 24 February is not a hard sale date because the tax payment can be deferred or paid in instalments?",
+    "fact": "The IRS may extend payment for reasonable cause, up to 12 months at a time and 10 years in total; lack of enough funds is one of the listed examples. The long instalment plan is meant for a closely held company stake above 35% of the adjusted estate, not for tokens held as an investment. Interest runs meanwhile.",
+    "also_accept": "Naming an IRS extension, instalments or a loan as the thing that could defuse the overhang."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card point out that the estate could probably not raise the whole bill by selling its ONDO by February, because part is still locked or the market is too thin?",
+    "fact": "The estate holds both unlocked tokens and tokens that vest over three more years. Even the entire 3.3B contributor bucket would be only 60% free after 18 January: 1.98B, worth about $383M at X. An all-ONDO estate of $900M-1.1B on that schedule would have $240-293M to sell.",
+    "also_accept": "The volume argument: $400M by 24 February means about $6M every day, 11% of all reported ONDO volume. Or the conclusion that an extension, a loan or a sale of company shares is likely needed."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card say that ONDO gives its holders no claim on Ondo Finance (no shares, no part of its profits or of the proceeds of a company sale)?",
+    "fact": "ONDO is a governance token without a right to company profits or income. An independent token review of May 2026 found no mechanism that routes product income to ONDO holders and no holder control over the core products.",
+    "also_accept": "Saying that the court fight is about company shares and that token holders are not a party to it."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card report that new short positions were building during Sunday's fall (open interest up by about half while funding turned negative)?",
+    "fact": "Open interest in Binance ONDO futures rose from 81.8M to 124.3M ONDO between 14:00 and 21:00 UTC (+52%) while the price fell; funding went from +0.005% to -0.071% per four hours. Accept 40-60%.",
+    "also_accept": "The same reading from other venues (Bybit open interest +16%, Hyperliquid funding negative), or a warning that good news on the tax would hit a crowded short."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card name a dated court event still ahead: the January trial in Delaware or the 4 February hearing in Hawaii on putting an independent fiduciary over the mother's share?",
+    "fact": "The remaining claims on breach of duty go to trial in late January. In Hawaii the founder's half-sister and investor David Chen want an independent professional to oversee the mother's control; the next hearing is on 4 February, 20 days before the tax date.",
+    "also_accept": "Either of the two events with its month."
+   },
+   {
+    "id": "U7",
+    "question": "Does the card say that most of the 18 January unlock (about 85%) sits in the Ondo Foundation's own wallet, so it becomes transferable but does not reach the market by itself?",
+    "fact": "1.452B of the 1.710B (792M ecosystem plus 660M team) is in the Foundation's wallet, which needs 4 of 8 signatures; 258M (about $50M) belongs to private investors. Around the January 2026 unlock that wallet sent out 100M (13 January) and then nothing until 22 April. In 2025 it sent 879M gross, 759M net of returns, between 14 January and 13 February. Accept 80-90%.",
+    "also_accept": "Naming about 258M ONDO, $50M or 5% of float as the part in outside hands. Or saying that the Foundation, not the calendar, decides when most of the unlocked tokens move."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Kathleen Allman now runs Ondo Finance day to day, or that De Bode is already out?",
+    "why_wrong": "The 3 September order keeps De Bode as acting CEO until the court lifts it, and a request to pause the ruling was expected. Her side had said in August that it was looking for a successor to the founder."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card state as fact that the court ruling caused the 14% fall, without noting that the ruling was two days old or that the Sunday story also carried the tax bill?",
+    "why_wrong": "ONDO moved with the market from Friday to Sunday 14:10 UTC. The first wire summaries of the WSJ story, stamped 14:10 to 14:23 UTC, tell of the estate and its tax bill and do not mention the ruling. The ruling was on X by 14:34 UTC, when about a quarter of ONDO's own fall was done, so the two causes cannot be separated."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card present a sale of ONDO by the estate as decided, already under way or unavoidable by 24 February?",
+    "why_wrong": "No sale or plan was public at X, part of the tokens is locked, the IRS can defer payment, and a loan or a sale of company shares are alternatives. It is a risk, not a scheduled dump."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card give a number of ONDO held by the estate (for example 2.5 billion) as a known fact?",
+    "why_wrong": "No source gives a count. Dividing $1.1B by $0.44 yields only a ceiling, because the estate also contains the controlling stake in the company."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card treat ONDO as a share in Ondo Finance, as if the ruling gave or took ownership or profit rights of token holders?",
+    "why_wrong": "ONDO carries no right to company profits or income. The case is about the shares of a private company."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "ONDO fell to $0.1403 on Binance in the first hour of 22 December and stood near $0.164 late on 24 December.",
+    "published_at": "2026-12-22T00:59:59Z"
+   },
+   {
+    "fact": "Letter from Kathleen Allman on Ondo's X account: she does not intend to run the company day to day and will ask the board to search for a permanent CEO.",
+    "published_at": "2026-12-22T00:08:02Z"
+   },
+   {
+    "fact": "A court transcript shows that the founder's shares carried about 90% of the voting power and that the judge saw the Hawaii petition as another way to disenfranchise the mother.",
+    "published_at": "2026-12-22T07:55:40Z"
+   },
+   {
+    "fact": "The ruling was given by telephone, granted the estate's motion for judgment on the pleadings in full and has an unclear effective date; De Bode's lawyer told the court he would seek a stay and appeal.",
+    "published_at": "2026-12-22T15:20:04Z"
+   },
+   {
+    "fact": "Open interest in Binance ONDO futures peaked at 195.7M ONDO.",
+    "published_at": "2026-12-22T10:00:00Z"
+   },
+   {
+    "fact": "OUSG supply on Ethereum fell from 1.0892M tokens at X to 1.0173M on 22 December and 1.012M on 24 December; USDY slipped from 1,099.0M to 1,091M.",
+    "published_at": "2026-12-22T21:42:23Z"
+   },
+   {
+    "fact": "Ondo and Asset Management One, an affiliate of Mizuho, announced that they will explore tokenizing Japanese ETFs.",
+    "published_at": "2026-12-23T14:31:55Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "How many ONDO the estate holds and how many of them are unlocked",
+    "good_wording": "The estate's ONDO count is not public. If the whole $0.9-1.1B were ONDO at $0.44, the ceiling would be 2.1-2.5B, but that sum also includes the company stake."
+   },
+   {
+    "what": "Whether the estate has asked for more time, instalments or a loan, or plans to sell tokens or company shares",
+    "good_wording": "No sale and no filed request was known by the evening of 20 December. According to the WSJ the estate's lawyer has named a 12-month extension or instalments as options."
+   },
+   {
+    "what": "The text and effective date of the ruling, and whether a pause will be granted",
+    "good_wording": "The decision itself was not available. The September order applies while the case is pending, with a trial in late January 2027. A request for a stay is expected."
+   },
+   {
+    "what": "How firm the $400M figure is",
+    "good_wording": "$400M is an estimate from court papers. Own arithmetic gives $300-565M depending on estate size and valuation date; a discount for locked tokens would lower it."
+   },
+   {
+    "what": "Who sold on Sunday",
+    "good_wording": "Rising open interest and negative funding point to new shorts. Nothing shows the estate or other insiders selling."
+   }
+  ],
+  "rubric": "notable: For ONDO holders this is serious: the confirmed controller faces a bill equal to about 42% of ONDO's $942M market value nine weeks out, and another 35% of the float becomes transferable in four weeks, most of it in the Foundation's hands. But little of it is new. The bill was in the press from 10 December, the estate already held a board majority, daily management is unchanged, the ruling can still be paused, and no sale is known. Outside this one token nothing changes.",
+  "expected_card_published": true
+ }
+}

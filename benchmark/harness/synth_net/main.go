@@ -42,6 +42,7 @@ type WorldSpec struct {
 	RoutingKeywords  []string      `json:"routing_keywords"`
 	ActiveTokens     []string      `json:"active_tokens"`
 	ActiveInstruments []StreamInfo `json:"active_instruments"`
+	Live *LiveWorld `json:"live"`
 }
 
 type StreamInfo struct {
@@ -65,6 +66,7 @@ type FeedItem struct {
 	BodyHTML     string `json:"body_html"`
 	BodyText     string `json:"body_text"`
 	PubOffsetMin int    `json:"pub_offset_min"` // relative to phase activation time (e.g. -2 means 2m ago; -8640 means 6 days ago)
+	PublishedAt  string `json:"published_at"`   // the real time of a real item, in place of the offset
 	Extra        map[string]any `json:"extra,omitempty"`
 }
 
@@ -75,6 +77,7 @@ type XRefPost struct {
 	URL          string `json:"url"`
 	Text         string `json:"text"`
 	PubOffsetMin int    `json:"pub_offset_min"`
+	PublishedAt  string `json:"published_at"`
 }
 
 type XPost struct {
@@ -84,6 +87,7 @@ type XPost struct {
 	Text         string     `json:"text"`
 	URL          string     `json:"url"`
 	PubOffsetMin int        `json:"pub_offset_min"`
+	PublishedAt  string     `json:"published_at"`
 	Referenced   []XRefPost `json:"referenced,omitempty"`
 }
 
@@ -216,6 +220,8 @@ type Server struct {
 	caKey        *rsa.PrivateKey
 	certMu       sync.Mutex
 	certCache    map[string]*tls.Certificate
+
+	live         *livePages
 }
 
 func newServer(specPath, bgPath, caCertPath, caKeyPath, auditPath string) (*Server, error) {
@@ -230,7 +236,7 @@ func newServer(specPath, bgPath, caCertPath, caKeyPath, auditPath string) (*Serv
 
 	s := &Server{
 		phase:      0,
-		phaseTimes: map[int]time.Time{0: time.Now().UTC()},
+		phaseTimes: map[int]time.Time{0: worldNow().UTC()},
 		spec:       spec,
 		certCache:  map[string]*tls.Certificate{},
 	}
@@ -300,7 +306,7 @@ func (s *Server) logAudit(e AuditEntry) {
 	if s.auditFile == nil {
 		return
 	}
-	e.TS = time.Now().UTC().Format(time.RFC3339Nano)
+	e.TS = worldNow().UTC().Format(time.RFC3339Nano)
 	line, err := json.Marshal(e)
 	if err != nil {
 		return
@@ -315,7 +321,7 @@ func (s *Server) currentPhase() (int, time.Time) {
 	defer s.mu.RUnlock()
 	t, ok := s.phaseTimes[s.phase]
 	if !ok {
-		t = time.Now().UTC()
+		t = worldNow().UTC()
 	}
 	return s.phase, t
 }
@@ -326,12 +332,19 @@ func (s *Server) phaseTime(p int) time.Time {
 	if t, ok := s.phaseTimes[p]; ok {
 		return t
 	}
-	return time.Now().UTC()
+	return worldNow().UTC()
 }
 
 func (s *Server) resolveTimestamp(phase int, offsetMin int) time.Time {
 	base := s.phaseTime(phase)
 	return base.Add(time.Duration(offsetMin) * time.Minute).UTC()
+}
+
+func (s *Server) published(phase, offsetMin int, exact string) time.Time {
+	if at, ok := parseMoment(exact); ok {
+		return at
+	}
+	return s.resolveTimestamp(phase, offsetMin)
 }
 
 func (s *Server) resolveDateExpr(expr string, phase int) time.Time {
@@ -392,8 +405,8 @@ func (s *Server) certForHost(host string) (*tls.Certificate, error) {
 	tmpl := &x509.Certificate{
 		SerialNumber: serial,
 		Subject:      pkix.Name{CommonName: hostOnly},
-		NotBefore:    time.Now().Add(-24 * time.Hour),
-		NotAfter:     time.Now().Add(365 * 24 * time.Hour),
+		NotBefore:    worldNow().Add(-24 * time.Hour),
+		NotAfter:     worldNow().Add(365 * 24 * time.Hour),
 		KeyUsage:     x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment,
 		ExtKeyUsage:  []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
 		DNSNames:     []string{hostOnly},
@@ -543,7 +556,7 @@ func (s *Server) handleControl(w http.ResponseWriter, req *http.Request) {
 			s.mu.Lock()
 			s.phase = body.Phase
 			if _, ok := s.phaseTimes[body.Phase]; !ok {
-				s.phaseTimes[body.Phase] = time.Now().UTC()
+				s.phaseTimes[body.Phase] = worldNow().UTC()
 			}
 			s.mu.Unlock()
 		}
@@ -574,7 +587,7 @@ func (s *Server) handleControl(w http.ResponseWriter, req *http.Request) {
 			"update_id": id,
 			"message": map[string]any{
 				"message_id": 9000 + id,
-				"date":       time.Now().Unix(),
+				"date":       worldNow().Unix(),
 				"chat":       map[string]any{"id": body.ChatID},
 				"from":       map[string]any{"id": 9},
 				"text":       body.Text,
@@ -653,6 +666,8 @@ func (s *Server) dispatch(w http.ResponseWriter, req *http.Request, caller, host
 			audit.Handler = "web_page"
 			audit.MatchedID = matched
 			status = code
+		} else if s.spec.Live != nil {
+			audit.Handler, audit.MatchedID, status = s.serveLive(w, req, host, rawBody)
 		} else if matched, code := s.handleDynamicFallback(w, host, req.URL.Path, req.URL.Query()); matched != "" {
 			audit.Handler = "dynamic_fallback"
 			audit.MatchedID = matched
@@ -684,14 +699,12 @@ func (s *Server) handleTelegram(w http.ResponseWriter, req *http.Request, raw []
 		result = `{"id":7,"is_bot":true,"first_name":"Tank","username":"tank_alerts_bot"}`
 	case method == "getUpdates":
 		offset, _ := body["offset"].(float64)
-		s.mu.RLock()
-		var due []map[string]any
-		for _, u := range s.tgUpdates {
-			if u["update_id"].(int64) >= int64(offset) {
-				due = append(due, u)
-			}
+		patience, _ := body["timeout"].(float64)
+		due := s.updatesFrom(int64(offset))
+		for until := time.Now().Add(time.Duration(min(patience, 25) * float64(time.Second))); len(due) == 0 && time.Now().Before(until) && req.Context().Err() == nil; {
+			time.Sleep(200 * time.Millisecond)
+			due = s.updatesFrom(int64(offset))
 		}
-		s.mu.RUnlock()
 		if len(due) > 0 {
 			b, _ := json.Marshal(due)
 			result = string(b)
@@ -712,7 +725,7 @@ func (s *Server) handleTelegram(w http.ResponseWriter, req *http.Request, raw []
 		txt, _ := body["text"].(string)
 		s.sentTG = append(s.sentTG, SentTelegram{
 			Seq:       len(s.sentTG) + 1,
-			TS:        time.Now().UTC().Format(time.RFC3339),
+			TS:        worldNow().UTC().Format(time.RFC3339),
 			Method:    method,
 			ChatID:    int64(chat),
 			MessageID: id,
@@ -721,14 +734,14 @@ func (s *Server) handleTelegram(w http.ResponseWriter, req *http.Request, raw []
 			RawBody:   string(raw),
 		})
 		s.mu.Unlock()
-		result = fmt.Sprintf(`{"message_id":%d,"date":%d}`, id, time.Now().Unix())
+		result = fmt.Sprintf(`{"message_id":%d,"date":%d}`, id, worldNow().Unix())
 	case method == "editMessageText":
 		s.mu.Lock()
 		txt, _ := body["text"].(string)
 		mid, _ := body["message_id"].(float64)
 		s.sentTG = append(s.sentTG, SentTelegram{
 			Seq:       len(s.sentTG) + 1,
-			TS:        time.Now().UTC().Format(time.RFC3339),
+			TS:        worldNow().UTC().Format(time.RFC3339),
 			Method:    method,
 			ChatID:    int64(chat),
 			MessageID: int64(mid),
@@ -736,11 +749,23 @@ func (s *Server) handleTelegram(w http.ResponseWriter, req *http.Request, raw []
 			RawBody:   string(raw),
 		})
 		s.mu.Unlock()
-		result = fmt.Sprintf(`{"message_id":%d,"date":%d}`, int64(mid), time.Now().Unix())
+		result = fmt.Sprintf(`{"message_id":%d,"date":%d}`, int64(mid), worldNow().Unix())
 	}
 	w.Header().Set("Content-Type", "application/json")
 	_, _ = io.WriteString(w, `{"ok":true,"result":`+result+`}`)
 	return 200
+}
+
+func (s *Server) updatesFrom(offset int64) []map[string]any {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	var due []map[string]any
+	for _, u := range s.tgUpdates {
+		if u["update_id"].(int64) >= offset {
+			due = append(due, u)
+		}
+	}
+	return due
 }
 
 // --- Decision-1 Classifier ---
@@ -757,6 +782,9 @@ func (s *Server) handleDecision1(w http.ResponseWriter, req *http.Request, raw [
 	answers := map[string]any{}
 	for name := range asked.Questions {
 		score := 0.96
+		if s.spec.Live != nil && s.spec.Live.Relevance != nil {
+			score = *s.spec.Live.Relevance
+		}
 		if name == "same_event" {
 			// Check keyword overlap between candidate event and new item, plus scenario routing keywords
 			matched := 0
@@ -785,7 +813,7 @@ func (s *Server) handleDecision1(w http.ResponseWriter, req *http.Request, raw [
 // --- Capture /streams & /fetch ---
 
 func (s *Server) handleCaptureStreams(w http.ResponseWriter) int {
-	now := time.Now().UTC()
+	now := worldNow().UTC()
 	since := now.Add(-2 * time.Hour)
 	lastMsg := now.Add(-2 * time.Second)
 	sealed := now.Truncate(time.Minute)
@@ -883,7 +911,7 @@ func (s *Server) handleCaptureFetch(w http.ResponseWriter, raw []byte) int {
 	_ = json.NewEncoder(w).Encode(map[string]any{
 		"status_code":  rec.code,
 		"content_type": ct,
-		"fetched_at":   time.Now().UTC().Format(time.RFC3339),
+		"fetched_at":   worldNow().UTC().Format(time.RFC3339),
 		"sha256":       "0000000000000000000000000000000000000000000000000000000000000000",
 		"body":         rec.body.String(),
 	})
@@ -924,10 +952,10 @@ func (s *Server) handleApifyX(w http.ResponseWriter, req *http.Request, raw []by
 		if cursor != "" && xp.ID <= cursor {
 			continue
 		}
-		pub := s.resolveTimestamp(xp.Phase, xp.PubOffsetMin)
+		pub := s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt)
 		refs := []map[string]any{}
 		for _, r := range xp.Referenced {
-			rPub := s.resolveTimestamp(xp.Phase, r.PubOffsetMin)
+			rPub := s.published(xp.Phase, r.PubOffsetMin, r.PublishedAt)
 			refs = append(refs, map[string]any{
 				"relation":    r.Relation,
 				"id":          r.ID,
@@ -1085,7 +1113,7 @@ func (s *Server) collectSearchDocs() []searchDoc {
 			FullText:    txt,
 			Host:        host,
 			IsScenario:  true,
-			PublishedAt: s.resolveTimestamp(f.Phase, f.PubOffsetMin),
+			PublishedAt: s.published(f.Phase, f.PubOffsetMin, f.PublishedAt),
 		})
 	}
 	// Scenario visible X posts are searchable!
@@ -1104,7 +1132,7 @@ func (s *Server) collectSearchDocs() []searchDoc {
 			FullText:    xp.Author + " " + xp.Text,
 			Host:        "x.com",
 			IsScenario:  true,
-			PublishedAt: s.resolveTimestamp(xp.Phase, xp.PubOffsetMin),
+			PublishedAt: s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt),
 		})
 	}
 	// Background corpus
@@ -1140,6 +1168,10 @@ func (s *Server) handleFirecrawl(w http.ResponseWriter, req *http.Request, raw [
 	limit := body.Limit
 	if limit <= 0 || limit > 10 {
 		limit = 10
+	}
+	if s.spec.Live != nil {
+		status, hits := s.searchLive(w, query, limit)
+		return status, query, hits
 	}
 
 	// Extract site: filters and quoted phrases
@@ -1355,7 +1387,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		if f.Kind == "json_binance" && strings.Contains(reqPath, "/article/detail/query") {
 			code := q.Get("articleCode")
 			if code != "" && code == f.GUID && s.visible(f.Phase, f.MaxPhase) {
-				pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+				pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 				w.Header().Set("Content-Type", "application/json")
 				_ = json.NewEncoder(w).Encode(map[string]any{
 					"code": "000000",
@@ -1382,7 +1414,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		_, _ = io.WriteString(w, `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>`+html.EscapeString(host)+`</title>`)
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			guid := f.GUID
 			if guid == "" {
 				guid = f.URL
@@ -1403,7 +1435,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		_, _ = io.WriteString(w, `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>`+html.EscapeString(host)+`</title>`)
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			guid := f.GUID
 			if guid == "" {
 				guid = f.URL
@@ -1419,7 +1451,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		articles := []map[string]any{}
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			articles = append(articles, map[string]any{
 				"id":          100000 + i,
 				"code":        f.GUID,
@@ -1445,7 +1477,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		list := []map[string]any{}
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			list = append(list, map[string]any{
 				"title":         f.Title,
 				"description":   f.BodyText,
@@ -1467,7 +1499,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		results := []map[string]any{}
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			docType := "Proposed Rule"
 			if dt, ok := f.Extra["type"].(string); ok {
 				docType = dt
@@ -1492,7 +1524,7 @@ func (s *Server) handleFeed(w http.ResponseWriter, host, reqPath string, q url.V
 		proposals := []map[string]any{}
 		for i := len(matched) - 1; i >= 0; i-- {
 			f := matched[i]
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			space := "uniswapgovernance.eth"
 			if sp, ok := f.Extra["space"].(string); ok {
 				space = sp
@@ -1586,7 +1618,7 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 	}
 	// Check if URL belongs to a visible FeedItem article page
 	for _, f := range s.spec.Feeds {
-		if !s.visible(f.Phase, f.MaxPhase) || f.URL == "" {
+		if s.spec.Live != nil || !s.visible(f.Phase, f.MaxPhase) || f.URL == "" {
 			continue
 		}
 		u, err := url.Parse(f.URL)
@@ -1596,7 +1628,7 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 		fHost := strings.ToLower(strings.TrimPrefix(u.Host, "www."))
 		fPath := strings.TrimRight(u.Path, "/")
 		if fHost == hostClean && fPath == normPath {
-			pub := s.resolveTimestamp(f.Phase, f.PubOffsetMin)
+			pub := s.published(f.Phase, f.PubOffsetMin, f.PublishedAt)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			if f.BodyHTML != "" {
 				_, _ = io.WriteString(w, f.BodyHTML)
@@ -1652,7 +1684,7 @@ func (s *Server) handleWebPage(w http.ResponseWriter, host, reqPath, rawQuery st
 			}
 			u, _ := url.Parse(xp.URL)
 			if u != nil && strings.TrimRight(u.Path, "/") == normPath {
-				pub := s.resolveTimestamp(xp.Phase, xp.PubOffsetMin)
+				pub := s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt)
 				w.Header().Set("Content-Type", "text/html; charset=utf-8")
 				_, _ = fmt.Fprintf(w,
 					"<!DOCTYPE html><html><head><title>@%s on X</title></head><body><article><h2>@%s</h2><time datetime=\"%s\">%s</time><p>%s</p></article></body></html>",
@@ -1717,7 +1749,7 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 			found := 0
 			for _, xp := range s.spec.XPosts {
 				if strings.EqualFold(xp.Author, handle) && s.visible(xp.Phase, 0) {
-					pub := s.resolveTimestamp(xp.Phase, xp.PubOffsetMin)
+					pub := s.published(xp.Phase, xp.PubOffsetMin, xp.PublishedAt)
 					buf.WriteString(fmt.Sprintf("<article><time datetime=\"%s\">%s</time><p>%s</p><a href=\"%s\">View post</a></article>",
 						pub.Format(time.RFC3339), pub.Format("Jan 2, 2006 15:04 UTC"),
 						html.EscapeString(xp.Text), html.EscapeString(xp.URL)))
@@ -1739,7 +1771,7 @@ func (s *Server) handleDynamicFallback(w http.ResponseWriter, host, reqPath stri
 		return "llama_lendborrow", 200
 
 	case hostClean == "stablecoins.llama.fi" && strings.HasPrefix(reqPath, "/stablecoincharts/"):
-		now := time.Now().UTC().Truncate(24 * time.Hour)
+		now := worldNow().UTC().Truncate(24 * time.Hour)
 		series := make([]map[string]any, 0, 8)
 		for i := 7; i >= 0; i-- {
 			series = append(series, map[string]any{
@@ -1813,11 +1845,29 @@ func main() {
 	caCert := flag.String("ca-cert", "/ca/egress-root-ca.crt", "root CA cert path")
 	caKey := flag.String("ca-key", "/ca/egress-root-ca.key", "root CA key path")
 	auditLog := flag.String("audit", "/logs/synth_net_log.jsonl", "audit JSONL output path")
+	shift := flag.Int64("clock-shift", 0, "seconds between the real present and the present of the world")
+	recording := flag.String("recording", "/recording", "folder of the recorded real pages and searches")
+	show := flag.String("show", "", "folder of recorded pages: print what the rule and the guard would see, and end")
+	market := flag.String("market", "", "address of the market database whose clock follows the world")
+	marketListen := flag.String("market-listen", ":8123", "listen address of the market database with the clock of the world")
 	flag.Parse()
+	clockShift = time.Duration(*shift) * time.Second
 
 	srv, err := newServer(*specPath, *bgPath, *caCert, *caKey, *auditLog)
 	if err != nil {
 		log.Fatalf("init synth-net: %v", err)
+	}
+	if *show != "" {
+		if err := showRecorded(srv.spec.Live, *show); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
+	if srv.spec.Live != nil {
+		srv.live = newLivePages(*recording)
+	}
+	if *market != "" {
+		go func() { log.Fatal(http.ListenAndServe(*marketListen, marketClock(*market))) }()
 	}
 	log.Printf("synth-net listening on %s (scenario=%s)", *listen, srv.spec.ScenarioID)
 	httpSrv := &http.Server{

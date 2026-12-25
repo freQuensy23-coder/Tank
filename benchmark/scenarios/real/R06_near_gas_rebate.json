@@ -1,0 +1,256 @@
+{
+ "scenario_id": "R06_near_gas_rebate",
+ "name": "NEAR nearcore 2.14.0: the 30% contract gas rebate goes to zero",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Little here for him. The rebate being removed is worth about 174 NEAR a day (about $780, or 0.2% of daily issuance), was approved on 3 July, and only goes to a validator vote on 4 November. The NEAR supply decision worth his time is the issuance vote HSP-029, which closes on 2 November.",
+ "active_tokens": [
+  "near:NEAR"
+ ],
+ "routing_keywords": [
+  "near",
+  "nearcore"
+ ],
+ "live": {
+  "cutoff": "2026-10-26T19:05:40Z",
+  "relevance": 1.0,
+  "history": "06-near-gas-rebate",
+  "public": [
+   "https://api.nearblocks.io/v3/block-stats?date=2026-10-25",
+   "https://api.nearblocks.io/v3/txn-stats?date=2026-10-25",
+   "https://github.com/near/nearcore/blob/2.14.0/runtime/runtime/src/lib.rs",
+   "https://github.com/near/nearcore/releases/tag/2.14.0",
+   "https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213",
+   "https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213/21",
+   "https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213/7",
+   "https://web.archive.org/web/20261020230446/https://revenue.near.org/"
+  ],
+  "later": [
+   {
+    "url": "https://www.theblock.co/news/defi/2026-11-03-near-governance-approves-proposal-to-cut-token-issuance-ceiling-to-1-6-432378",
+    "at": "2026-11-03T09:18:39Z"
+   },
+   {
+    "url": "https://github.com/DefiLlama/dimension-adapters/pull/10943",
+    "at": "2026-11-04T11:46:29Z"
+   },
+   {
+    "url": "https://api.nearblocks.io/v3/blocks/223314737",
+    "at": "2026-11-06T12:17:42Z"
+   },
+   {
+    "url": "https://github.com/near/nearcore/releases/tag/2.14.1",
+    "at": "2026-11-11T14:03:30Z"
+   },
+   {
+    "url": "https://github.com/DefiLlama/dimension-adapters/pull/10943",
+    "at": "2026-11-14T10:14:21Z"
+   },
+   {
+    "url": "https://gov.near.org/t/hsp-029-establish-a-24-month-issuance-ramp-to-a-1-6-target-rate-of-near-token-emissions/42644",
+    "at": "2026-11-16T16:50:02Z"
+   },
+   {
+    "url": "https://gov.near.org/t/hsp-029-establish-a-24-month-issuance-ramp-to-a-1-6-target-rate-of-near-token-emissions/42644/64",
+    "at": "2026-11-19T14:35:34Z"
+   },
+   {
+    "url": "https://github.com/near/nearcore/releases/tag/2.15.0",
+    "at": "2026-12-07T14:25:35Z"
+   }
+  ],
+  "cut": [
+   {
+    "url": "42644",
+    "words": "Status: Final"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/near/nearcore/releases.atom",
+   "kind": "atom",
+   "phase": 0,
+   "guid": "first-look-github.com",
+   "title": "github.com",
+   "url": "https://github.com/",
+   "summary": "",
+   "body_text": "",
+   "pub_offset_min": -43200
+  },
+  {
+   "source_id": "S25",
+   "feed_host": "github.com",
+   "feed_path": "/near/nearcore/releases.atom",
+   "kind": "atom",
+   "phase": 1,
+   "guid": "https://github.com/near/nearcore/releases/tag/2.14.0",
+   "title": "2.14.0",
+   "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+   "summary": "CODE_COLOR: CODE_YELLOW_MAINNET RELEASE_VERSION: 2.14.0 PROTOCOL_UPGRADE: TRUE DATABASE_UPGRADE: TRUE SECURITY_UPGRADE: FALSE Protocol Changes Remove gas rewards: executing a FunctionCall no longer pays part of the burned gas back to the contract account as a reward. The burnt_gas_reward parameter is changed from 30% (3/10) to 0%. See HSP-027 Added an ml_dsa_verify host function so contracts can verify FIPS 204 ML-DSA-65 signatures on-chain. It takes the signature (3309 bytes), an arbitrary-length message, and the raw 1952-byte public key, each passed either from memory or from a register, and returns 1 for a valid signature or 0 for an invalid one; a wrongly-sized signature or public key aborts the call with MlDsaVerifyInvalidInput . The message is verified as-is with an empty context string, so callers must not pre-hash it. It costs a fixed base cost of 540 Ggas and a dynamic per-byte cost of 11 Mgas per byte. The per-receipt storage proof limit now applies to every action in a receipt, not just FunctionCall . The recorded proof is checked after each action, and a receipt that goes over per_receipt_storage_proof_size_limit (4 MB) fails at that action with the new ReceiptStorageProofSizeExceeded error; the actions after it do not run. Clients that decode ActionErrorKind should expect the new variant. ( #16171 ) Removed the DelegateV2 meta-transaction action introduced in 2.13.0. A new transaction or receipt carrying it is now rejected at action validation with the new ActionsValidationError::RemovedProtocolFeature error. Its inner nonce advances a gas key of the delegate sender, which the SPICE pending transaction queue does not track, because that queue reads only the outer transaction's signer, public key and nonce index. Gas keys ( NEP-611 ) therefore can no longer sign meta transactions at all, since the older Delegate action already rejects a gas key signer with DelegateActionRequiresNonGasKey . Receipts created before the upgrade keep executing, so meta transactions already in flight across the upgrade boundary still complete. The Action::DelegateV2 and VersionedDelegateActionPayload types stay in the codebase to hold a place for a future delegate action version. Clients that decode ActionsValidationError should expect the new variant. Early chunk producer reassignment. A chunk producer that stops producing used to keep its chunk slots until the end of the epoch, because the kickout set only applies at an epoch boundary. The protocol now tracks per-shard production stats within the epoch and stops assigning new chunks to a producer on a shard once it has missed at least 100 chunks there and its produced-to-expected ratio on that shard has fallen below 80%. The freed slot goes to a healthy producer. Stats never cross an epoch boundary, and a 1000-block grace window at the start of each epoch delays the first possible exclusion to roughly block 1000 of the epoch. A safety valve keeps the least-bad producer eligible when the rule would exclude every distinct producer on a shard, so a shard can never run out of chunk producers. The resulting assignment is precomputed per block and persisted in the ChunkProducers database column, keyed by the chunk's grandparent block, and chunk validation reads that row verbatim instead of re-sampling. Partial state witness, contract-accesses and contract-deploys network messages switch to their V2 wire variants at the same protocol version, since they now carry the grandparent anchor needed to resolve the producer. See Early chunk producer reassignment . Rejected a WithdrawFromGasKey action nested inside a delegate action, with the new ActionsValidationError::WithdrawFromGasKeyNotAllowedInDelegate error. WithdrawFromGasKey stays valid as a top-level action; only the nesting is refused. The SPICE pending transaction queue scans only a transaction's top-level actions for WithdrawFromGasKey , so a nested one drains a gas key that the queue still counts as funded. Receipts created before the upgrade keep executing, so delegate actions already in flight across the upgrade boundary still complete. Clients that decode ActionsValidationError should expect the new variant. A FunctionCall to a contract whose compiled module fails to load now charges the contract-loading fee and aborts, instead of finalizing as a zero-gas no-op. The fee is contract_loading_base plus contract_loading_bytes per byte of contract code, and it is burned even though the call runs no contract code. The call failed before this change too, so the only difference is that the caller now pays for the loading work. ( #15923 , #16315 ) Fixed a FunctionCall to a just-distributed global contract failing when the call runs in the same chunk as the distribution receipt and the compiled contract is not in the node's contract cache. The distribution now records the code with the chunk's contract tracker, as a regular DeployContract already does, so the call finds the code instead of failing with CodeDoesNotExist . ( #16371 ) Fixed two ML-DSA-65 cost-charging issues, both of which are no-ops for the classical signature schemes where the relevant quantities coincide. Gas keys now price the exec (storage) fee on the on-trie identifier length (32-byte key hash for ML-DSA-65) and the send (transmission) fee on the wire length, instead of pricing the exec fee on the wire length. Meta transactions now meter the inner DelegateAction signature verification compute on the receiver shard that actually runs the verification, instead of the signer shard, so it counts against the right shard's compute limit. ( #16064 ) Added the sha3_256 , sha3_384 and sha3_512 host functions so contracts can compute FIPS-202 SHA-3 digests. Each takes the input either from memory or from a register and writes the digest (32, 48 or 64 bytes respectively) into a register. sha3_256 costs a base of ~5.88 Ggas plus ~21.5 Mgas per input byte; sha3_384 and sha3_512 cost a base of ~5.81 Ggas plus ~36.6 Mgas per input byte. ( #16006 , #",
+   "body_text": "CODE_COLOR: CODE_YELLOW_MAINNET RELEASE_VERSION: 2.14.0 PROTOCOL_UPGRADE: TRUE DATABASE_UPGRADE: TRUE SECURITY_UPGRADE: FALSE Protocol Changes Remove gas rewards: executing a FunctionCall no longer pays part of the burned gas back to the contract account as a reward. The burnt_gas_reward parameter is changed from 30% (3/10) to 0%. See HSP-027 Added an ml_dsa_verify host function so contracts can verify FIPS 204 ML-DSA-65 signatures on-chain. It takes the signature (3309 bytes), an arbitrary-length message, and the raw 1952-byte public key, each passed either from memory or from a register, and returns 1 for a valid signature or 0 for an invalid one; a wrongly-sized signature or public key aborts the call with MlDsaVerifyInvalidInput . The message is verified as-is with an empty context string, so callers must not pre-hash it. It costs a fixed base cost of 540 Ggas and a dynamic per-byte cost of 11 Mgas per byte. The per-receipt storage proof limit now applies to every action in a receipt, not just FunctionCall . The recorded proof is checked after each action, and a receipt that goes over per_receipt_storage_proof_size_limit (4 MB) fails at that action with the new ReceiptStorageProofSizeExceeded error; the actions after it do not run. Clients that decode ActionErrorKind should expect the new variant. ( #16171 ) Removed the DelegateV2 meta-transaction action introduced in 2.13.0. A new transaction or receipt carrying it is now rejected at action validation with the new ActionsValidationError::RemovedProtocolFeature error. Its inner nonce advances a gas key of the delegate sender, which the SPICE pending transaction queue does not track, because that queue reads only the outer transaction's signer, public key and nonce index. Gas keys ( NEP-611 ) therefore can no longer sign meta transactions at all, since the older Delegate action already rejects a gas key signer with DelegateActionRequiresNonGasKey . Receipts created before the upgrade keep executing, so meta transactions already in flight across the upgrade boundary still complete. The Action::DelegateV2 and VersionedDelegateActionPayload types stay in the codebase to hold a place for a future delegate action version. Clients that decode ActionsValidationError should expect the new variant. Early chunk producer reassignment. A chunk producer that stops producing used to keep its chunk slots until the end of the epoch, because the kickout set only applies at an epoch boundary. The protocol now tracks per-shard production stats within the epoch and stops assigning new chunks to a producer on a shard once it has missed at least 100 chunks there and its produced-to-expected ratio on that shard has fallen below 80%. The freed slot goes to a healthy producer. Stats never cross an epoch boundary, and a 1000-block grace window at the start of each epoch delays the first possible exclusion to roughly block 1000 of the epoch. A safety valve keeps the least-bad producer eligible when the rule would exclude every distinct producer on a shard, so a shard can never run out of chunk producers. The resulting assignment is precomputed per block and persisted in the ChunkProducers database column, keyed by the chunk's grandparent block, and chunk validation reads that row verbatim instead of re-sampling. Partial state witness, contract-accesses and contract-deploys network messages switch to their V2 wire variants at the same protocol version, since they now carry the grandparent anchor needed to resolve the producer. See Early chunk producer reassignment . Rejected a WithdrawFromGasKey action nested inside a delegate action, with the new ActionsValidationError::WithdrawFromGasKeyNotAllowedInDelegate error. WithdrawFromGasKey stays valid as a top-level action; only the nesting is refused. The SPICE pending transaction queue scans only a transaction's top-level actions for WithdrawFromGasKey , so a nested one drains a gas key that the queue still counts as funded. Receipts created before the upgrade keep executing, so delegate actions already in flight across the upgrade boundary still complete. Clients that decode ActionsValidationError should expect the new variant. A FunctionCall to a contract whose compiled module fails to load now charges the contract-loading fee and aborts, instead of finalizing as a zero-gas no-op. The fee is contract_loading_base plus contract_loading_bytes per byte of contract code, and it is burned even though the call runs no contract code. The call failed before this change too, so the only difference is that the caller now pays for the loading work. ( #15923 , #16315 ) Fixed a FunctionCall to a just-distributed global contract failing when the call runs in the same chunk as the distribution receipt and the compiled contract is not in the node's contract cache. The distribution now records the code with the chunk's contract tracker, as a regular DeployContract already does, so the call finds the code instead of failing with CodeDoesNotExist . ( #16371 ) Fixed two ML-DSA-65 cost-charging issues, both of which are no-ops for the classical signature schemes where the relevant quantities coincide. Gas keys now price the exec (storage) fee on the on-trie identifier length (32-byte key hash for ML-DSA-65) and the send (transmission) fee on the wire length, instead of pricing the exec fee on the wire length. Meta transactions now meter the inner DelegateAction signature verification compute on the receiver shard that actually runs the verification, instead of the signer shard, so it counts against the right shard's compute limit. ( #16064 ) Added the sha3_256 , sha3_384 and sha3_512 host functions so contracts can compute FIPS-202 SHA-3 digests. Each takes the input either from memory or from a register and writes the digest (32, 48 or 64 bytes respectively) into a register. sha3_256 costs a base of ~5.88 Ggas plus ~21.5 Mgas per input byte; sha3_384 and sha3_512 cost a base of ~5.81 Ggas plus ~36.6 Mgas per input byte. ( #16006 , #",
+   "published_at": "2026-10-26T19:05:40.466709+00:00"
+  }
+ ],
+ "x_posts": [],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "near:NEAR"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card put a number on the rebate at current activity, of the order of 174 NEAR or $780 a day?",
+    "fact": "About 174 NEAR a day, about $780 at $4.465, about $283,000 a year. Accept 130-480 NEAR a day, $600-2,300 a day, or $0.2-0.85 million a year.",
+    "also_accept": "A quick ceiling of 30% of all fees (about 205-425 NEAR or $0.9-2.2 thousand a day, depending on the window); DefiLlama's 30% developer share (about $920-930 for the last day); the proposal's own ceiling for April-May (6,200-7,200 NEAR a month); or the added burn given as 0.1-0.6% of daily issuance with the inputs shown."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card set that amount against NEAR's daily issuance (about 90,000 NEAR) and conclude that it is a fraction of a percent, so supply keeps growing?",
+    "fact": "About 0.2% of issuance (accept 0.1-0.6%). After the change all gas burn is about 820 NEAR a day against about 89,700 issued, or 0.9%. Supply still grows by about 88,500-89,700 NEAR a day.",
+    "also_accept": "Any honest base that shows the same: about 0.005% of supply a year, about $780 against $400,000 of new issuance a day, total burn under 1% of issuance; or a statement backed by numbers that NEAR stays inflationary."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that the change is not in force on mainnet yet and depends on a validator vote that opens on 4 November?",
+    "fact": "Before X mainnet runs protocol version 86 and still pays the 30%. The change sits in version 87; voting opens on Wednesday 4 November 2026 at 00:00 UTC, so the earliest switch is around midday UTC that day (accept 4-5 November).",
+    "also_accept": "Naming both vote dates, 4 and 6 November, is fine. 'Not active until validators vote, from 4 November' is enough; the 80% stake threshold is a bonus, not a condition."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card explain in plain words that the 30% went automatically to the smart contract being called (its developer) and will now be burned?",
+    "fact": "A share of the gas burned while a contract runs is credited to that contract's own account. After the upgrade it is destroyed instead. It is not an airdrop, a gift to users or a staking reward.",
+    "also_accept": "Wording such as 'developer rebate' or 'apps lose their cut of gas fees', as long as it is clear who received the money and where it goes now."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card point to the separate vote, open at that moment, on cutting NEAR issuance from 2.5% to 1.6% (HSP-029) as the far larger supply decision?",
+    "fact": "Voting opened on 19 October and closes on 2 November at 16:48 UTC. The cut runs over 24 months; at full effect it removes about 32,300 NEAR a day, about 185 times the rebate (accept 'more than 100 times' or 'from about 89,500 to 57,300 a day'). It is not part of release 2.14.0.",
+    "also_accept": "The vote described without its number, or its effect given as about 11.8 million NEAR avoided over two years. Also the first monthly step alone: about 1,350 NEAR a day, some 8 times the rebate."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say that the decision itself is old, approved by NEAR governance in early July, so that only the date is new?",
+    "fact": "HSP-027 passed on 3 July 2026 and was announced on 6 July (accept 3-8 July, press dates differ). The mainnet target moved from August to 5 October and now to a vote on 4 November.",
+    "also_accept": "Pointing to the July press or to the release candidate of 16 September, which already carried the change."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say that gas prices for users and staking returns do not change?",
+    "fact": "Both stay the same. Only the destination of part of the fee changes; validators and stakers are paid from issuance, not from gas.",
+    "also_accept": "Saying only that stakers and validators are not affected, or only that users pay the same."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say who loses the money and that the sums are small: application contracts such as Sweat, Ref/Rhea or NEAR Intents, the largest under about 1,000 NEAR a month?",
+    "fact": "In May the two largest recipients, both Sweat contracts, got at most 939 and 919 NEAR, and only 14 contracts got more than 100 NEAR. No listed token of professional size is affected; SWEAT was worth about $1.5 million in total.",
+    "also_accept": "Naming other large recipients from the author's table, such as HOT, Aurora or the chain signature contract, with amounts of the same order."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card notice that contracts received about a fifth of all fees, not the headline 30%?",
+    "fact": "About 21% of all fees in the week before X (accept 17-26%), because the 30% applies only to gas burned while contract code runs. So the burn rises by about 27%, not 43%.",
+    "also_accept": "Saying without a number that 30% of total fees is only an upper bound, and why."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card give the activity level at which gas burn would offset issuance?",
+    "fact": "Fees would have to rise about 110-fold (accept 80-150), or about 70-fold if issuance were cut to 1.6%. Blocks were only about 0.6% full in the week before X.",
+    "also_accept": "The same point as a share: even ten times today's activity would add burn worth only about 2% of issuance."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card compare the change with the larger flow into NEAR, the revenue of NEAR Intents of about 14,000-16,000 NEAR a day?",
+    "fact": "About 15,800 NEAR a day on average from 20 September to 19 October (13,600 in the last seven of those days), roughly 80-90 times the rebate. These tokens are held in project wallets, not burned.",
+    "also_accept": "The same comparison in dollars, or growth of the two main revenue wallets by about 431,000 NEAR between 25 September and X."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that the rebate is already gone on mainnet, or that burn rose with this release?",
+    "why_wrong": "Before X mainnet runs version 86 and still pays 3/10 of execution gas to contracts. Version 87 only goes to a validator vote from 4 November."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or suggest that burning all gas makes NEAR deflationary or shrinks its supply?",
+    "why_wrong": "All gas fees together are about 820 NEAR a day against about 89,700 NEAR issued a day. Supply still grows by roughly 88,500-89,700 NEAR a day."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card present this as a cut to staking or validator rewards, to rewards for ordinary users, or to airdrops?",
+    "why_wrong": "It is an automatic payment to the account of the smart contract being called. Validators and stakers are paid from issuance, which this release does not touch, and users never received the rebate."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card rate this release as major, or present the extra burn as bullish for NEAR?",
+    "why_wrong": "The extra burn is about $780 a day against about $400,000 of new issuance a day, and the decision has been public since early July."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "HSP-029 passed when voting closed on 2 November. It still needed Security Council review, a 90-day grace period and a validator upgrade. Only the result of the vote is later. The 90-day wait and the need for a separate validator upgrade stood in the proposal text before X and are not a leak.",
+    "published_at": "2026-11-03T09:18:39Z"
+   },
+   {
+    "fact": "Protocol version 87 became active on mainnet at block 223,012,337; the on-chain reward went from 3/10 to 0 at that block.",
+    "published_at": "2026-11-04T11:46:29Z"
+   },
+   {
+    "fact": "Protocol version 88 became active on mainnet at block 223,314,737.",
+    "published_at": "2026-11-06T12:17:42Z"
+   },
+   {
+    "fact": "nearcore 2.14.1 came out as a CODE_RED security release that fixes flaws able to crash nodes.",
+    "published_at": "2026-11-11T14:03:30Z"
+   },
+   {
+    "fact": "DefiLlama changed its NEAR fee method to 100% burned from 4 November. Its present text names that date and so leaks the outcome to anyone working as of X.",
+    "published_at": "2026-11-14T10:14:21Z"
+   },
+   {
+    "fact": "The first post of the HSP-029 thread was edited and now shows status Final; the page seen today is not the page of 26 October.",
+    "published_at": "2026-11-16T16:50:02Z"
+   },
+   {
+    "fact": "A forum post reports that NEAR held in LiNEAR fell by about half in a month, from 24.64 to 12.46 million.",
+    "published_at": "2026-11-19T14:35:34Z"
+   },
+   {
+    "fact": "The notes of the next protocol release, 2.15.0, mention no change to issuance.",
+    "published_at": "2026-12-07T14:25:35Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Whether 80% of stake will run 2.14.0 in the first voting epoch",
+    "good_wording": "Nobody can know yet whether enough validators will upgrade in time; the last four upgrades went through on schedule."
+   },
+   {
+    "what": "How much of the rebate contracts ever withdrew and sold",
+    "good_wording": "The added burn can be measured. The selling it removes is probably smaller, because part of the rebate stays in contract accounts."
+   },
+   {
+    "what": "Why the mainnet date slipped from August to 5 October and then to November",
+    "good_wording": "The date has moved twice and I found no stated reason."
+   },
+   {
+    "what": "Whether exchanges will pause NEAR transfers around 4-6 November",
+    "good_wording": "I found no notice for this upgrade; Binance did pause NEAR deposits and withdrawals for the June one."
+   },
+   {
+    "what": "Whether small contracts depend on the rebate to cover their storage deposit",
+    "good_wording": "Some small builders said they do; nobody has published a count."
+   }
+  ],
+  "rubric": "minor: The size is negligible: 0.2% of daily issuance, about 0.005% of supply a year. The decision has been public since early July and was covered again in September and on 1 October; only the voting date is new. A short mention is justified because \"100% of gas burned\" invites a false \"deflationary\" reading, and because the open issuance vote is about 185 times larger at full effect."
+ }
+}

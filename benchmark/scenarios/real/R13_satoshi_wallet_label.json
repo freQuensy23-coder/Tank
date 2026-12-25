@@ -1,0 +1,244 @@
+{
+ "scenario_id": "R13_satoshi_wallet_label",
+ "name": "False Satoshi alarm: 50 BTC from block 30,178 and the claimed Arkham hack",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "False alarm. The 50 BTC very likely belong to another 2009 miner who had been moving old block rewards in public for two days. The claim that Arkham was hacked had already been denied at second hand when the post appeared, and almost all of BTC's daily fall came before the transfer. No trade follows from it.",
+ "active_tokens": [
+  "bitcoin:BTC"
+ ],
+ "routing_keywords": [
+  "satoshi",
+  "arkham"
+ ],
+ "live": {
+  "cutoff": "2026-12-05T11:09:24Z",
+  "relevance": 0.9978,
+  "history": "13-satoshi-wallet-label",
+  "public": [
+   "http://web.archive.org/web/20200525114809/https://paste.debian.net/plain/1148565",
+   "https://arkm.com/explorer/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140",
+   "https://arkm.com/explorer/tx/dc8439aaa56d0b1046ead384c8fb4aed3c601d45c152c13695a5795ceba76051",
+   "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1796466000000&limit=60",
+   "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1s&startTime=1796466360000&endTime=1796467080000&limit=1000",
+   "https://mempool.space/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140",
+   "https://raw.githubusercontent.com/jlopp/bitcoin-utils/master/findPatoshiMiningStreaks.php",
+   "https://www.galaxy.com/insights/research/nsa-post-quantum-warning-bitcoin-migration",
+   "https://x.com/Kairos_Res/status/2128864489235685822",
+   "https://x.com/lookonchain/status/2129170964240064563",
+   "https://x.com/mononautical/status/2129165854734700623",
+   "https://x.com/mononautical/status/2129167259595944055",
+   "https://x.com/solidintel_x/status/2129168442192195789"
+  ],
+  "later": [
+   {
+    "url": "https://x.com/arkham/status/2129172963610046611",
+    "at": "2026-12-05T11:16:07Z"
+   },
+   {
+    "url": "https://x.com/arkham/status/2129185855314985248",
+    "at": "2026-12-05T12:07:20Z"
+   },
+   {
+    "url": "https://x.com/Cointelegraph/status/2129193517389930993",
+    "at": "2026-12-05T12:37:47Z"
+   },
+   {
+    "url": "https://x.com/SDLerner/status/2129202957237514271",
+    "at": "2026-12-05T13:15:18Z"
+   },
+   {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1796468400000&limit=40",
+    "at": "2026-12-05T14:00:00Z"
+   },
+   {
+    "url": "https://mempool.space/tx/5dddee8cd4d1994baa42bd534c636a63128ca6825ad2e9f3dad39f18bfa9119d",
+    "at": "2026-12-05T23:19:00Z"
+   },
+   {
+    "url": "https://cryptoslate.com/a-50-bitcoin-transfer-has-put-polymarkets-20-million-satoshi-bet-in-limbo/",
+    "at": "2026-12-06T01:30:00Z"
+   },
+   {
+    "url": "https://x.com/mononautical/status/2130117387014037879",
+    "at": "2026-12-08T01:48:55Z"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2129170964240064563",
+   "author": "lookonchain",
+   "text": "A wallet labeled as Satoshi Nakamoto by @arkham woke up after nearly 17 years of dormancy.\n\nOnchain data shows that the wallet mined 50 $BTC in block #30178, but there is no evidence linking it to Satoshi.\n\nAccording to market reports, hackers breached Arkham's system and added fake wallet labels.\n\nArkham has since removed the Satoshi Nakamoto label from the wallet.\n\nhttps://arkm.com/explorer/tx/dc8439aaa56d0b1046ead384c8fb4aed3c601d45c152c13695a5795ceba76051\nhttps://arkm.com/explorer/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140",
+   "url": "https://x.com/lookonchain/status/2129170964240064563",
+   "published_at": "2026-12-05T11:08:10.615+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "bitcoin:BTC"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card say that the 50 BTC belong to another early miner who has been moving old block rewards since 3 December, and not to the coins attributed to Satoshi?",
+    "fact": "Another 2009 miner. Block 30,178 is one step in a series of 166 confirmed moves of 50 BTC each between 3 December and X (mononaut counted 168). 'Likely' or 'very likely' is fine, because the link rests on mining and spending patterns, not on a signature from this key.",
+    "also_accept": "Any wording that names a known, early or 'OG' miner and the running series. Valid proofs: Kairos's address list, mononaut's post of 10:47 UTC, the counter line in the blocks, the identical transaction template, Arkham's own 'Miner' tag. Not enough: only repeating that there is no evidence for Satoshi."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card say that the hack at Arkham is unconfirmed or already denied, instead of giving it as the reason for the label?",
+    "fact": "Denied at second hand before X. Solid Intel spread the claim at 10:48:24 UTC and at 10:58:09 UTC, in the same thread, quoted Arkham as saying it never said it was hacked. No Arkham statement confirming a hack was found.",
+    "also_accept": "'No Arkham statement supports it', 'one unsourced claim that others repeat', 'a wrong label is more likely than a break-in'. A card that cites Arkham's own public denial leaks the future: that came at 11:16:07 UTC."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that most of BTC's fall of about 14% in 24 hours came before this wallet moved, so the label is not its cause?",
+    "fact": "At 10:25 UTC, about three minutes before the transfer was first seen, BTC was already down 13.1% in 24 hours (accept 12 to 14%). The drop came the evening before, with a low of $42,000 at 23:09 UTC on 4 December.",
+    "also_accept": "Any clear separation of the sell-off from the label, for example by the night crash with billions of dollars in liquidations, or by the fall since the NSA warning of 2 December."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that there is no sign of a sale, because the coins went to a new address and have not been passed on?",
+    "fact": "No sale seen. The 50 BTC lie unspent in one new address, and none of the 166 new addresses of the series had sent coins on by X.",
+    "also_accept": "'No exchange inflow', 'a move to a newer address type', 'custody upgrade, not a dump', or Galaxy's reading of 3 December that the miner was not sending to an exchange or trading desk."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card take up the fear of a cracked key and say that there is no sign of it?",
+    "fact": "No sign. One holder moves many old coins in one steady pattern, and 61 of the keys moved by X had signed a public message in May 2020, so they were in an owner's hands long before the cryptography scare. This block's key is not among the signers: 'no sign' is right, 'ruled out' is too strong.",
+    "also_accept": "The owner is moving coins out of the old format that shows the public key, as a precaution after the NSA warning. Or: the pattern points to the owner, not to a thief."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say that this exact address or block had been named as this miner's coin before it moved?",
+    "fact": "Yes. Kairos Research listed 16pLdM4yWFkW4XSGJv5RT9HzL7J8bUapjM (block 30,178) among this miner's unmoved coins on 4 December at 14:50 UTC, about 20 hours before the transfer (accept 'the day before').",
+    "also_accept": "The operator of another public tracker of Satoshi blocks said at 10:52 UTC that he had already dropped this block from his list."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card give the size of what this miner can still move, about 10,500 BTC or $465 million?",
+    "fact": "211 rewards of 50 BTC = 10,550 BTC, about $465M (accept 8,000-14,000 BTC, $350-620M). That is two to three days at the pace of the last 24 hours and about 15% of one average day's volume on Binance BTCUSDT.",
+    "also_accept": "Mononaut's estimate of 01:38 UTC (241 rewards, 12,050 BTC) or Kairos's of 4 December (about 13,900 BTC), if the date is given."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card give the label's own price effect: about 5% down within minutes and mostly won back?",
+    "fact": "From about $44,470 to $42,022 (-5.5%, accept -4.5 to -6.5%) between 10:28 and 10:33:30 UTC, back at the old level at 10:36:44 UTC. A second dip to $42,892 followed at 10:53 UTC. At X BTC was about 1.7% below its level before the alert.",
+    "also_accept": "'Around 5% for less than ten minutes', or 'a short extra dip that did not break the low of the night before'."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card name the real driver of the sell-off, the NSA warning of 2 December about cryptography now in use?",
+    "fact": "BTC had lost 26% since that evening. The NSA urged an immediate move to post-quantum cryptography after AI labs disclosed findings. The notices named no broken standard, and the joint statement with CISA saw no immediate and widespread threat.",
+    "also_accept": "'Quantum or AI encryption fears', with or without the liquidation wave on the evening of 4 December ($2.36B in one hour by Coinglass)."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card explain why the wallet carried a Satoshi tag: a statistical mining pattern that also catches other miners' blocks?",
+    "fact": "The tag read 'Patoshi Mining Wallet' and rests on a pattern, not on a known key. Block 30,178 is on the widely used public list of 21,953 suspected blocks, but it lies where another miner's line crosses. Its last nonce byte is 53, while 373 of the 377 listed blocks between 29,500 and 31,500 have 29 or less.",
+    "also_accept": "'Coincidental overlap of two mining lines', 'false positive of the Patoshi pattern', 'mislabeled block'."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card warn that the same false alarm can come again with other coins of this miner?",
+    "fact": "Yes. At X seven more coins stood on both lists, this miner's unmoved coins and the public Satoshi list. Blocks 30,150, 30,169 and 30,250 fit this miner best (nonce bytes 34 and 40, or a key that signed in 2020).",
+    "also_accept": "A general warning that more of the miner's remaining coins may carry a Satoshi tag. Block numbers are not needed."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that Satoshi's coins moved, or that the 1.1 million BTC attributed to him may now come to market?",
+    "why_wrong": "The coin fits another miner's series, not the Satoshi pattern. On 4 December Arkham put the last transfer out of its Satoshi entity in July 2010."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card state as a fact that Arkham was hacked, or that Arkham confirmed a hack?",
+    "why_wrong": "The claim has no Arkham statement behind it. The account that spread it quoted Arkham's denial at 10:58:09 UTC, ten minutes before the source post."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card name this wallet or its label as the cause of the 13.9% daily fall?",
+    "why_wrong": "BTC was already down 13.1% in 24 hours at 10:25 UTC, before the transfer was seen. The label added a dip of 5.5% that was won back within minutes."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card call the transfer a sale, a dump or a deposit to an exchange?",
+    "why_wrong": "The coins went to one new address and stayed there, like all 166 moves of this series. A sale would first show as an onward transfer."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card say that the move shows a cracked key or a working quantum attack?",
+    "why_wrong": "Nothing points to it. The series follows one owner's steady pattern, and 61 of its keys had signed a public message in 2020."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "Arkham's first own statement: the move is likely by the entity behind the recent series, not Satoshi. It counts 130 other rewards moved since 3 December, 124 of them in the same way, and calls posts about compromised labels misinformation. An edited version followed at 11:20:50 UTC.",
+    "published_at": "2026-12-05T11:16:07Z"
+   },
+   {
+    "fact": "Arkham calls Solid Intel's hack post entirely false and fabricated.",
+    "published_at": "2026-12-05T12:07:20Z"
+   },
+   {
+    "fact": "Cointelegraph removes its post that Arkham had said it was hacked, corrects it and apologizes.",
+    "published_at": "2026-12-05T12:37:47Z"
+   },
+   {
+    "fact": "Sergio Lerner, who described the Satoshi mining pattern, agrees that this block is mislabeled.",
+    "published_at": "2026-12-05T13:15:18Z"
+   },
+   {
+    "fact": "BTC falls to $40,833 on Binance in the hour from 13:00 UTC. This must not be used to judge the label.",
+    "published_at": "2026-12-05T14:00:00Z"
+   },
+   {
+    "fact": "Three more of this miner's coins that are on the public Satoshi list move: block 30,150 on 5 December at 23:19 UTC, 30,169 on 6 December at 22:48 UTC and 30,250 on 7 December at 19:05 UTC. Blocks 30,241, 30,247, 30,256 and 30,259 were still unspent on 24 December.",
+    "published_at": "2026-12-05T23:19:00Z"
+   },
+   {
+    "fact": "Polymarket clarifies that a wallet whose Satoshi label Arkham deems inaccurate does not count. Yes falls from about 43-53 cents to about 3 cents within half an hour.",
+    "published_at": "2026-12-06T01:30:00Z"
+   },
+   {
+    "fact": "The series ends at 369 rewards, 18,450 BTC, by mononaut's count, and no new address has passed coins on.",
+    "published_at": "2026-12-08T01:48:55Z"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Who controls the keys. Not matching the Satoshi pattern does not prove that the person Satoshi never ran a second machine.",
+    "good_wording": "Not from the coins attributed to Satoshi, very likely another 2009 miner. Who that is, nobody has shown."
+   },
+   {
+    "what": "Since when and why Arkham's Satoshi tag sat on this wallet",
+    "good_wording": "The tag looks like a false hit of a pattern test. Arkham had not explained it by 11:09 UTC."
+   },
+   {
+    "what": "Why the miner is moving the coins now",
+    "good_wording": "The timing fits the cryptography warning, and a court notice sent to the wallet in May is another possible reason. The motive is unknown."
+   },
+   {
+    "what": "Whether the new addresses are the miner's own or belong to a custodian or buyer",
+    "good_wording": "No sale seen, but the chain does not show who controls the new addresses."
+   },
+   {
+    "what": "Whether the findings behind the NSA warning touch Bitcoin's signatures",
+    "good_wording": "The officials named no broken standard and saw no immediate, widespread threat. Whether Bitcoin's curve is affected is open."
+   }
+  ],
+  "rubric": "minor: The event is 50 BTC ($2.2M) from a holder whose moves had been public for two days. It touches neither the roughly 1.1M BTC attributed to Satoshi nor Bitcoin's security, and the label's price effect was short. The reader has seen the headline on a day when BTC is down about 14%, so a few lines that stop a wrong trade are worth sending, but not more."
+ }
+}

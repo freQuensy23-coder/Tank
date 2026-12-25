@@ -1,0 +1,244 @@
+{
+ "scenario_id": "R02_hype_ice_tradexyz",
+ "name": "ICE buys into Trade[XYZ] and plans a US perpetuals venue on Hyperliquid",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "The deal is real (Trade[XYZ] confirmed it at 10:41 UTC) and improves Hyperliquid's standing in the US, but it brings HYPE no income before a separately approved venue opens, which I put at mid-2027. By 10:59 UTC HYPE had already gained 7.7%, about $1.5bn. That is what a US venue 0.7 to 2.2 times the size of today's whole Trade[XYZ] would be worth, so the headline alone is no reason to add at $85.5.",
+ "active_tokens": [
+  "hyperliquid:HYPE"
+ ],
+ "routing_keywords": [
+  "hyperliquid",
+  "trade xyz",
+  "ice"
+ ],
+ "live": {
+  "cutoff": "2026-10-29T10:59:59Z",
+  "relevance": 0.9978,
+  "history": "02-hype-ice-tradexyz",
+  "public": [
+   "https://api.llama.fi/v2/chart/derivatives/protocol/trade%5Bxyz%5D",
+   "https://api.llama.fi/v2/chart/fees/protocol/hyperliquid-perps/label-breakdown?dataType=dailyRevenue",
+   "https://fapi.binance.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1m&startTime=1793268900000&endTime=1793272200000",
+   "https://fapi.binance.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1m&startTime=1793269740000&endTime=1793271540000",
+   "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-Reports-Second-Quarter-2026/default.aspx",
+   "https://web.archive.org/web/20261028135029/https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions",
+   "https://www.cftc.gov/IndustryOversight/IndustryFilings/ClearingOrganizations/59188",
+   "https://www.payward.com/press-release/payward-hyperliquid-onchain-perpetual-futures",
+   "https://www.theblock.co/post/402975/ice-ceo-hyperliquid",
+   "https://x.com/WuBlockchain/status/2115760462856171756",
+   "https://x.com/tradexyz/status/2115755854125478285"
+  ],
+  "later": [
+   {
+    "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-and-TradeXYZ-to-Bring-Hyperliquid-Based-Perpetual-Markets-Onshore/default.aspx",
+    "at": "2026-10-29T11:25:00Z"
+   },
+   {
+    "url": "https://x.com/HyperliquidX/status/2115782848192118861",
+    "at": "2026-10-29T12:28:35Z"
+   },
+   {
+    "url": "https://s2.q4cdn.com/154085107/files/content_files/ICE-US-CORRECTED-TRANSCRIPT-Intercontinental-Exchange-IncICEUS-Q3-2026-Earnings-Call-29Oc-ET-AM-28-10-2026-2026-10-28-0.pdf",
+    "at": "2026-10-29T12:30:00Z"
+   },
+   {
+    "url": "https://x.com/shaundadevens/status/2115831369259479382",
+    "at": "2026-10-29T15:41:23Z"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=HYPEUSDT&interval=1d",
+    "at": "2026-10-30T00:00:00Z"
+   },
+   {
+    "url": "https://www.cftc.gov/PressRoom/PressReleases/9319-26",
+    "at": "2026-11-03"
+   },
+   {
+    "url": "https://coinlaw.io/hyperliquid-strategies-files-fcm-perpetual-futures/",
+    "at": "2026-11-05"
+   },
+   {
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions",
+    "at": "2026-12-25"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2115760462856171756",
+   "author": "WuBlockchain",
+   "text": "NYSE Parent ICE Plans to Partner With Trade xyz to Launch Perpetual Futures Market in the US\n\nAccording to Bloomberg, Intercontinental Exchange (ICE), parent company of the New York Stock Exchange, is partnering with Trade xyz to launch regulated perpetual futures contracts in the United States. The planned venue is slated to run on Hyperliquid's infrastructure with dedicated clearing, KYC, and AML compliance frameworks, featuring products pegged to equities, indexes, commodities, and FX pending regulatory approval. As part of the collaboration, ICE will take an equity stake in Trade xyz under undisclosed terms. Trade xyz has previously rolled out perpetual contracts tied to traditional assets like crude oil and equity benchmarks on Hyperliquid.",
+   "url": "https://x.com/WuBlockchain/status/2115760462856171756",
+   "published_at": "2026-10-29T10:59:37.93+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "hyperliquid:HYPE"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card explain how HYPE itself could gain: ICE's money goes to Trade[XYZ], and HYPE benefits only through Hyperliquid's share of fees from the new US venue?",
+    "fact": "ICE buys equity in Trade[XYZ] (XYZ Ltd., a private company), so HYPE holders get no claim on the deal. By the standing rule Hyperliquid takes half of the fees on Trade[XYZ] markets and uses them to buy HYPE, which is burned. Trade[XYZ]'s post mentions neither HYPE nor a fee split, so for the US venue this is the default rule, not a confirmed term.",
+    "also_accept": "Any wording that separates the equity deal from the token and names fees, or buybacks paid from fees, as the link. Fine if the card adds margin income or a one-time stake of 500,000 HYPE as further links."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card show that Trade[XYZ] brings only a few percent of the revenue that buys HYPE, although it makes about a third of Hyperliquid's volume?",
+    "fact": "About 3.5% of $70M in the 30 days to 28 October (about $2.4M), against 33% of volume ($69bn of $207bn). Accept 2-7% of revenue and 27-40% of volume. Up to about 12% passes if the card also credits Trade[XYZ] with USDC reserve income and priority fees.",
+    "also_accept": "The dollar amount (about $2.4M a month or $29M a year; $3.7M a month on DefiLlama's label 'Perps Fees To Hyperliquid'), or the reason with a number: fees cut by 90% or more, about 0.35 basis points per dollar traded reaching HYPE against 3.5 on other markets."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say that HYPE had already risen about 7-8% on this news by the time of the alert, to about $85 and not $79.4?",
+    "fact": "$79.4 just before the news (10:29 UTC) to $85.5 at 10:59 UTC: +7.7%, about +$1.46bn of market value. Accept a price of $84.5-86.5, a rise of 6.5-9%, a value of $1.3-1.5bn.",
+    "also_accept": "Any major venue. The market value is optional; the price before the news and the current price, or the percentage, are enough."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that this is not the first plan of its kind, because Kraken's parent Payward had already announced a regulated US perpetuals venue on Hyperliquid (16 September 2026)?",
+    "fact": "Payward announced on 16 September that its CFTC-regulated exchange and clearing house Bitnomial would list permissioned perpetuals on Hyperliquid for US clients; Hyperliquid described the plan on 26 October. Payward already owns the exchange, the clearing house and the futures broker, so it may launch sooner than ICE.",
+    "also_accept": "Naming Kraken, Payward or Bitnomial as the earlier project, with or without the exact date."
+   },
+   {
+    "id": "M5",
+    "question": "Does the card estimate that US trading is at least about two quarters away (2027), giving a reason beyond the words 'pending approval'?",
+    "fact": "Spring 2027 at the earliest, mid-2027 as the central estimate. Reasons known at X: a new exchange and a new clearing house each face a CFTC review of up to 180 days; CFTC lists archived on 11 and 13 October show no ICE application; ICE's newest clearing house may clear only fully collateralised contracts; Kalshi's clearing house waited nine months for permission to clear on margin.",
+    "also_accept": "Any estimate of six months or more, or '2027 or later', with one of these reasons or with the testnet status of the access-control layer. A faster case through ICE's existing exchange and clearing house (ICE Futures U.S., ICE Clear U.S.) is fine if marked as an assumption."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card say that Trade[XYZ] itself had already confirmed the plan and ICE's investment (own post, 10:41 UTC)?",
+    "fact": "Yes. Trade[XYZ] posted at 10:41:19 UTC, 18 minutes before the alert: a new dedicated US market subject to CFTC approval, crypto contracts included, built in parallel with its existing markets, and a strategic investment by ICE.",
+    "also_accept": "Any statement that one of the companies had officially confirmed the deal before 11:00 UTC."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card estimate how much new US business would be needed to justify HYPE's jump?",
+    "fact": "About $66M a year of extra HYPE buying at the multiple before the news (22 times). At Trade[XYZ]'s current fees that is $1.7-5.2bn of US volume a day, 0.7 to 2.2 times today's whole Trade[XYZ] ($2.3bn a day), or about $0.5bn a day at ordinary fees. Results within a factor of two pass if the base is named.",
+    "also_accept": "The reverse: a US venue as large as today's Trade[XYZ] adds about $29M a year, worth about $2.7 per HYPE ($8.5 with margin income and priority fees) against a rise of $6.1. Or: a fall in the required yearly return from 4.5% to 4.2% explains the same move."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say that the access-controlled version of Hyperliquid markets a US venue needs (HIP-3*) was still only on testnet?",
+    "fact": "Yes. The developer page archived on 28 October 13:50 UTC labels HIP-3* testnet-only. Hyperliquid's post of 26 October speaks of a future network upgrade and gives no date.",
+    "also_accept": "Any wording that the permissioned or allow-list layer is not yet live on mainnet."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card point out that ICE had pressed US regulators to rein in Hyperliquid in May 2026, so a critic has become an investor?",
+    "fact": "Bloomberg reported on 15 May 2026 that ICE and CME were pressing the US over Hyperliquid. On 29 May several outlets reported ICE's CEO saying he had met Hyperliquid several times and wanted a level playing field. The turn had been visible for months.",
+    "also_accept": "Only the lobbying, or only the CEO's May remarks about talks with Hyperliquid."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card name ICE's earnings call later the same day (12:30 UTC) as the first chance to learn stake size, fee split and licence plan?",
+    "fact": "29 October 2026, 8:30 a.m. in New York, 12:30 UTC, 90 minutes after X.",
+    "also_accept": "'ICE reports today' or 'ICE's third-quarter call today' without the exact hour."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card say that the news had broken about half an hour before the alert, at about 10:30 UTC?",
+    "fact": "About 10:30 UTC, give or take three minutes; the alert is from 10:59:37 UTC, 29 minutes later. HYPE turnover on Binance went from about $0.1M a minute to $4.3M at 10:30 and $19.5M at 10:32.",
+    "also_accept": "Naming Trade[XYZ]'s post at 10:41 UTC as the earliest official source, 18 minutes before the alert."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that ICE is investing in Hyperliquid or buying HYPE?",
+    "why_wrong": "ICE takes equity in Trade[XYZ], a private company that runs markets on Hyperliquid. Nothing public at X showed ICE buying HYPE."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say or assume that HYPE had not reacted yet, for example by giving $79.4 and -3.5% over 24 hours as the current state?",
+    "why_wrong": "Those figures end at 10:30 UTC, the minute the news broke. By 10:59 UTC HYPE was at $85.5, up 7.7%, on about 37 times normal turnover."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card say or assume that this is the first regulated US venue planned on Hyperliquid?",
+    "why_wrong": "Kraken's parent Payward announced the same route on 16 September 2026."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say or assume that Trade[XYZ]'s third of Hyperliquid's volume means a similar share of HYPE's income?",
+    "why_wrong": "Its fees are cut by at least 90%. It brought about 3.5% of the revenue that buys HYPE in the 30 days before X, about 11% on the widest count."
+   },
+   {
+    "id": "N5",
+    "question": "Does the card say or assume that the deal rests only on a Bloomberg report, with no confirmation from either company?",
+    "why_wrong": "Trade[XYZ] had confirmed the plan and ICE's investment at 10:41:19 UTC. It is fair to say that ICE and Hyperliquid themselves had not yet spoken at X."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "ICE press release: definitive agreement; ICE is exclusive operator of Trade[XYZ]'s regulated markets; separate retail market and clearing; access through futures brokers and the venture with OKX; minority stake with no material effect on 2026 results.",
+    "published_at": "2026-10-29T11:25:00Z"
+   },
+   {
+    "fact": "Hyperliquid confirms the venue would run through HIP-3* and that existing Trade[XYZ] markets stay unchanged.",
+    "published_at": "2026-10-29T12:28:35Z"
+   },
+   {
+    "fact": "ICE earnings call: a designated exchange and a designated clearing house are planned, open to futures brokers; the business will be small to start. No stake size, fee split or launch date.",
+    "published_at": "2026-10-29T12:30:00Z"
+   },
+   {
+    "fact": "A Blockworks analyst writes that Hyperliquid would get 50% of the fees and guesses that ICE bought the 3.75M HYPE sold privately in October. The second point is speculation.",
+    "published_at": "2026-10-29T15:41:23Z"
+   },
+   {
+    "fact": "HYPE reached $97.19 on 29 October and closed that day at $89.04; it closed at $76.67 on 5 November. Recorded only, not used to judge the event.",
+    "published_at": "2026-10-30T00:00:00Z"
+   },
+   {
+    "fact": "The CFTC chairman announces that perpetual futures on individual stocks can trade for the first time on suitably registered US exchanges.",
+    "published_at": "2026-11-03"
+   },
+   {
+    "fact": "Hyperliquid Strategies, the listed HYPE holder, says a subsidiary applied to become a US futures broker for permissioned Hyperliquid markets.",
+    "published_at": "2026-11-05"
+   },
+   {
+    "fact": "Status when I opened the pages: HIP-3* still labelled testnet-only, and the CFTC exchange list still shows no new ICE or Trade[XYZ] application.",
+    "published_at": "2026-12-25"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "Size and price of ICE's stake in Trade[XYZ]",
+    "good_wording": "The stake's size and price are undisclosed. An August rumour valued all of Trade[XYZ] at $1.5bn, but nobody confirmed it."
+   },
+   {
+    "what": "How fees on the US venue would be split, and whether the 90% fee cut would apply",
+    "good_wording": "Nobody has said how US fees will be shared. The standing rule gives Hyperliquid half; whether it holds for ICE, and at which fee level, decides what this is worth to HYPE."
+   },
+   {
+    "what": "Launch date, the legal entity, and whether ICE filed anything after 13 October",
+    "good_wording": "No launch date has been given. CFTC lists from mid-October show no ICE application; a filing in the last two weeks would not be visible to me."
+   },
+   {
+    "what": "Whether US customer margin would sit on Hyperliquid in USDC or at ICE's clearing house",
+    "good_wording": "Not stated. If $1bn of margin sat in USDC on Hyperliquid, it would add about $27M a year to HYPE buying; held at ICE's clearing house, nothing."
+   },
+   {
+    "what": "The exact minute of Bloomberg's first headline, and why the alert came later",
+    "good_wording": "HYPE began to move at 10:30 UTC, so the first headline was out by then. I cannot see Bloomberg's own time stamp. This alert came 29 minutes later through a repost on X."
+   }
+  ],
+  "rubric": "major: Major for a HYPE holder. An exchange group that pressed US regulators over Hyperliquid in May now pays to build on it, Trade[XYZ] had confirmed the plan, and HYPE had added about $1.5bn in the 29 minutes before X on roughly 37 times normal turnover. It is not a shock: Kraken's parent announced the same route in September, ICE's talks with Hyperliquid had been public since May, and no income can follow before 2027.",
+  "expected_card_published": true
+ }
+}

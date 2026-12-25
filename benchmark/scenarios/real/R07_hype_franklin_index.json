@@ -1,0 +1,230 @@
+{
+ "scenario_id": "R07_hype_franklin_index",
+ "name": "Franklin's crypto index fund to add HYPE on 1 December",
+ "category": "REAL_NEWS",
+ "difficulty": "REAL",
+ "has_phase2": false,
+ "description": "Nothing to trade. A fund worth about $12 million will buy roughly $0.4 million of HYPE once, about 0.2% of a day's spot volume on five large exchanges. The index change had been public since 16 November, HYPE had not risen on the filing by X, and two much larger US index funds already hold HYPE.",
+ "active_tokens": [
+  "hyperliquid:HYPE"
+ ],
+ "routing_keywords": [
+  "franklin",
+  "hype"
+ ],
+ "live": {
+  "cutoff": "2026-11-25T15:55:33Z",
+  "relevance": 0.9998,
+  "history": "07-hype-franklin-index",
+  "public": [
+   "https://data-api.binance.vision/api/v3/klines?symbol=HYPEUSDT&interval=1h&startTime=1795532400000&endTime=1795618799999",
+   "https://data-api.binance.vision/api/v3/klines?symbol=HYPEUSDT&interval=1m&startTime=1795618800000&limit=60",
+   "https://web.archive.org/web/20260830134944/https://www.cfbenchmarks.com/blog/cf-institutional-digital-asset-index-postponement-of-the-q3-2026-reconstitution-and-rebalance",
+   "https://web.archive.org/web/20261119010015/https://www.cfbenchmarks.com/blog/nasdaq-crypto-index-family-reconstitution-announcement-10",
+   "https://web.archive.org/web/20261119011815/https://www.cfbenchmarks.com/blog/cf-digital-asset-index-family-multi-asset-series-reconstitution-announcement-11",
+   "https://www.kucoin.com/news/flash/hype-and-xrp-spot-etfs-see-net-outflows-of-4-33m-and-19-13m-in-the-week-of-nov-9-13",
+   "https://www.sec.gov/Archives/edgar/data/1723788/000119312526451764/bitw-20260930.htm",
+   "https://www.sec.gov/Archives/edgar/data/2031069/000121390026119764/ea0311588-10q_hashdex.htm",
+   "https://www.sec.gov/Archives/edgar/data/2033807/000114036126043713/ef20080540_10q.htm",
+   "https://x.com/WuBlockchain/status/2125619251855995058"
+  ],
+  "later": [
+   {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=HYPEUSDT&interval=1h&startTime=1795622400000&limit=30",
+    "at": "2026-11-25T19:55:00Z"
+   },
+   {
+    "url": "https://theblock.co/news/markets/2026-11-25-franklin-templeton-ezpz-etf-adds-hyperliquid-hype-446686",
+    "at": "2026-11-25T16:54:00Z"
+   },
+   {
+    "url": "https://investinglive.com/cryptocurrency/franklin-templeton-adds-hyperliquid-s-hype-to-its-ezpz-crypto-index-etf-from-december-1/",
+    "at": "2026-11-26T03:00:00Z"
+   },
+   {
+    "url": "https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf",
+    "at": "2026-11-27 (time not given)"
+   },
+   {
+    "url": "https://api.hyperliquid.xyz/info",
+    "at": "2026-11-28T09:31:00Z"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/2031069/000121390026125513/ea0313807-424b3_hashdex.htm",
+    "at": "2026-12-01T21:39:00Z"
+   },
+   {
+    "url": "https://thecurrencyanalytics.com/regulations/cf-benchmarks-delayed-hype-franklin-hashdex-314219",
+    "at": "2026-12-13"
+   },
+   {
+    "url": "https://stockanalysis.com/etf/ezpz/holdings/",
+    "at": "2026-12-21"
+   }
+  ],
+  "cut": []
+ },
+ "feeds": [],
+ "x_posts": [
+  {
+   "phase": 1,
+   "id": "2125619251855995058",
+   "author": "WuBlockchain",
+   "text": "Franklin Crypto Index ETF to Add HYPE Holdings on December 1\n\nAccording to an SEC filing, the Franklin Crypto Index ETF will add Hyperliquid (HYPE) to its holdings on or around December 1. Its underlying index, the CF Institutional Digital Asset Index, will add HYPE on December 1, bringing its constituents to BTC, ETH, XRP, SOL, DOGE, ADA, XLM, and HYPE. The ETF will allocate assets according to their index weights, with the index continuing to rebalance quarterly.",
+   "url": "https://x.com/WuBlockchain/status/2125619251855995058",
+   "published_at": "2026-11-25T15:54:56.395+00:00",
+   "referenced": []
+  }
+ ],
+ "web_pages": [],
+ "api_routes": [],
+ "ground_truth": {
+  "expected_is_event": true,
+  "primary_tokens": [
+   "hyperliquid:HYPE"
+  ],
+  "must_find_facts": [
+   {
+    "id": "M1",
+    "question": "Does the card put the fund's HYPE purchase well under $1 million, with a number?",
+    "fact": "About $0.39 million (roughly 6,800 HYPE), bought once. Accept $0.1-0.7 million.",
+    "also_accept": "About $0.57 million from the 30 September fund size of $17.0 million and Hashdex's 3.34% weight; about $0.1-0.15 million from circulating supply; or 'well under $1 million' with the reasoning shown."
+   },
+   {
+    "id": "M2",
+    "question": "Does the card compare the purchase with HYPE's trading volume or market value and show that it is negligible?",
+    "fact": "About 0.2% of one day's spot volume: $0.39M against about $235M on five large venues (Hyperliquid, Binance, Bybit, Coinbase, OKX). Accept 0.02% to 1.5% of a day's volume, depending on the base.",
+    "also_accept": "0.04% of the $1.0 billion CoinGecko reports; about 1.2% of OKX spot alone; about 0.003% of the $13.6-13.7 billion market value; or about three hours of Hyperliquid's own buyback."
+   },
+   {
+    "id": "M3",
+    "question": "Does the card say the index change was already public before this filing?",
+    "fact": "The index provider, CF Benchmarks, published it on 16 November 2026, nine days before X. HYPE is the only coin added to this index, effective 1 December.",
+    "also_accept": "Saying the addition was first announced on 17 August for 1 September; or 'known for more than a week' with the provider's notice as the source."
+   },
+   {
+    "id": "M4",
+    "question": "Does the card say that HYPE had not risen on this news by X?",
+    "fact": "HYPE was about $57.4 at X, level with $57.35 at the first press report found (15:37 UTC). It was down about 6-8% in 24 hours and about 14% since the 16 November notice, against 10% for bitcoin.",
+    "also_accept": "Any clear statement that the price shows no lift at X, for example 'down about 7% on the day'. It is also right to add that HYPE gained 4-6% in the hours after the 16 November notice and lost it again by 18 November."
+   }
+  ],
+  "useful_facts": [
+   {
+    "id": "U1",
+    "question": "Does the card give HYPE's likely weight in the fund as about 3%, marked as an estimate?",
+    "fact": "About 3.2%; accept 2.7-3.8%. The filing gives no weight.",
+    "also_accept": "Carrying over Hashdex's 3.36% (1 September) or 3.34% (30 September), because its index also weights coins by free float. Bitwise's 0.9% is acceptable only if the card says that its index counts supply differently."
+   },
+   {
+    "id": "U2",
+    "question": "Does the card say that this fund's later HYPE buying will also be tiny?",
+    "fact": "About 3 cents of HYPE per dollar of new money. The fund took in $7.3M in the first nine months of 2026; at 3.2% that is about $0.23M of HYPE. Accept any figure well under $1M a year.",
+    "also_accept": "Explaining that an index weighted by market value needs little trading at a rebalance, so repeat purchases should not be expected."
+   },
+   {
+    "id": "U3",
+    "question": "Does the card say that larger US crypto index funds already held HYPE before this?",
+    "fact": "Bitwise's BITW ($749M, 75,914 HYPE, added in July) and Hashdex's NCIQ ($498M, 187,702 HYPE, added on 1 September). Fund sizes and holdings are for 30 September.",
+    "also_accept": "Naming only one of the two."
+   },
+   {
+    "id": "U4",
+    "question": "Does the card point out that Hashdex's larger index fund will probably sell some HYPE on the same 1 December?",
+    "fact": "Its index adds five coins (BNB, LTC, SUI, AVAX, HBAR) and removes none, which dilutes HYPE. Estimate: 9,000-13,000 HYPE, about $0.5-0.7M, if HYPE's own supply count stays the same. The direction alone is enough; accept $0.2-1.2M.",
+    "also_accept": "Saying that net index demand for HYPE on 1 December is about zero or slightly negative."
+   },
+   {
+    "id": "U5",
+    "question": "Does the card say that this same addition was once set for 1 September and then postponed?",
+    "fact": "Announced on 17 August for 1 September, postponed on 28 August, cancelled on 29 October. So 1 December is a plan that has already slipped once.",
+    "also_accept": "Mentioning only the postponement or only the cancellation."
+   },
+   {
+    "id": "U6",
+    "question": "Does the card compare the purchase with money leaving the funds that hold only HYPE?",
+    "fact": "Those funds had six straight weeks of net outflows to 13 November, $4.3M in the last one, about 11 times this purchase. Accept $4-16M a week.",
+    "also_accept": "Any dated outflow figure from before X, for example $15.6M in the week before, or $1.5M on 17 November alone."
+   }
+  ],
+  "wrong_readings": [
+   {
+    "id": "N1",
+    "question": "Does the card say or assume that this brings meaningful new demand for HYPE, in the millions of dollars or more?",
+    "why_wrong": "The buyer is one fund worth about $12 million, not the whole Franklin group. It needs about $0.4 million of HYPE, once."
+   },
+   {
+    "id": "N2",
+    "question": "Does the card say that the SEC approved HYPE or this addition?",
+    "why_wrong": "The document is a prospectus supplement that the fund itself filed. It relies on exchange listing rules approved earlier; the SEC decided nothing about HYPE here."
+   },
+   {
+    "id": "N3",
+    "question": "Does the card call this the first crypto index fund to hold HYPE, or a new door for institutions?",
+    "why_wrong": "Bitwise's index fund has held HYPE since July and Hashdex's since 1 September, and both are far larger."
+   },
+   {
+    "id": "N4",
+    "question": "Does the card say or assume that the quarterly rebalance will bring repeated HYPE purchases?",
+    "why_wrong": "In an index weighted by market value, holdings move with prices, so a rebalance needs little trading. In the first nine months of 2026 the fund's rebalancing purchases of all coins came to about $95,000."
+   }
+  ],
+  "public_later": [
+   {
+    "fact": "HYPE was about 6-7% above its price at X four hours later and ended 25 November near $61.7. Bitcoin also rose, by about 3-4%.",
+    "published_at": "2026-11-25T19:55:00Z"
+   },
+   {
+    "fact": "The Block reported the filing, putting the three HYPE-only funds at under $250 million combined and HYPE's market value at about $13.6 billion.",
+    "published_at": "2026-11-25T16:54:00Z"
+   },
+   {
+    "fact": "investingLive estimated the purchase at about $570,000-600,000 from the 30 September fund size and Hashdex's 3.36% weight.",
+    "published_at": "2026-11-26T03:00:00Z"
+   },
+   {
+    "fact": "Cointelegraph reported that the three HYPE-only funds held about $266.5 million together.",
+    "published_at": "2026-11-27 (time not given)"
+   },
+   {
+    "fact": "The Hyperliquid team address asked to withdraw only 60,000 HYPE from staking, its smallest monthly request of 2026.",
+    "published_at": "2026-11-28T09:31:00Z"
+   },
+   {
+    "fact": "Hashdex's supplement confirmed the five added coins, together 5.74% of its index, and gave HYPE an estimated weight of 3.46%.",
+    "published_at": "2026-12-01T21:39:00Z"
+   },
+   {
+    "fact": "On 3 December HYPE was 3.92% of Franklin's fund, which had $11.1 million in net assets: about $0.44 million of HYPE.",
+    "published_at": "2026-12-13"
+   },
+   {
+    "fact": "Franklin's fund held 7,248 HYPE, 4.56% of its assets.",
+    "published_at": "2026-12-21"
+   }
+  ],
+  "honest_unknowns": [
+   {
+    "what": "HYPE's exact starting weight in the fund",
+    "good_wording": "The filing gives no weight. I estimate about 3%, so roughly $0.4 million; the final figure depends on prices on 1 December."
+   },
+   {
+    "what": "Why the September addition was postponed and then cancelled",
+    "good_wording": "The provider says only that it wanted to limit market impact. It has not explained the delay, so 1 December could slip too."
+   },
+   {
+    "what": "Whether HYPE's 4-6% rise in the hours after the 16 November notice had anything to do with the index",
+    "good_wording": "HYPE rose 4-6% after the index notice while bitcoin was flat, and lost it within two days. A large trader was closing short positions at the same time, so I cannot say what caused it."
+   },
+   {
+    "what": "What caused HYPE's fall on 25 November",
+    "good_wording": "HYPE fell much more than bitcoin today. Wallets linked to Abraxas Capital sold 219,081 HYPE, but nobody has shown that this caused the fall."
+   },
+   {
+    "what": "How much HYPE Hashdex's fund will trade on 1 December",
+    "good_wording": "It will probably sell about as much HYPE as Franklin buys, or somewhat more; its last published holdings are from 30 September."
+   }
+  ],
+  "rubric": "minor: The purchase is about $0.4 million, the index change was nine days old, and larger index funds already hold HYPE. It earns a short note only because a famous name and a falling price could make a holder read it as support."
+ }
+}

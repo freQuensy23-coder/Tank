@@ -18,14 +18,18 @@ import base64
 import concurrent.futures
 import json
 import os
+import random
+import re
 import shutil
 import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -35,14 +39,30 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TANK_DIR = ROOT.parent
-BIN_CHILD = ROOT / "bin" / "tank-bench-child"
-CA_DIR = ROOT / "harness" / "ca"
+BIN_CHILD = Path(os.environ.get("TANK_BENCH_CHILD", ROOT / "bin" / "tank-bench-child"))
+CA_DIR = ROOT / "bin" / "ca"
+CONFIG_DIR = Path(os.environ.get("TANK_BENCH_CONFIG", ROOT.parent / "config"))
+SANDBOX_IMAGE = "tank-bench-sandbox:latest"
+STOP = threading.Event()
 SCENARIOS_DIR = ROOT / "scenarios"
 BG_CORPUS = SCENARIOS_DIR / "background_corpus.json"
 TOKEN_RESEARCH_DIR = Path(os.environ.get("TANK_BENCH_TOKEN_SHEETS", "/home/private/tank-token-research"))
 
 sys.path.insert(0, str(ROOT / "harness"))
 from market_seeder import MarketWorld  # noqa: E402
+from real_market import RealMarket  # noqa: E402
+from search_desk import SearchDesk  # noqa: E402
+from sheets_as_of import WRITTEN  # noqa: E402
+from time_guard import TimeGuard  # noqa: E402
+from token_replay import TokenReplay, markets, renamed  # noqa: E402
+
+PACKS = {"synthetic": SCENARIOS_DIR, "real": SCENARIOS_DIR / "real", "names": SCENARIOS_DIR / "names"}
+REPLAY_LEAD_S = 80
+POST_NUMBER = re.compile(r"__XID_(-?\d+)(?:_\d+)?__")
+REAL_DIR = ROOT / "bin" / "real"
+WORLD_LEAD_S = 100
+FAKETIME_LIB = "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1"
+SYNTHNET_IMAGE = os.environ.get("TANK_BENCH_SYNTHNET_IMAGE", "tank-bench-synthnet:latest")
 
 BUILD_SHA = subprocess.run(["git", "-C", str(TANK_DIR), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 ALERTS_CHAT = -1002384910112
@@ -66,18 +86,65 @@ def docker_published_port(container: str, port_spec: str) -> str:
     return out.strip()
 
 
+class TankGone(RuntimeError):
+    """The Tank under test has ended, so nothing is left to wait for."""
+
+
 def wait_until(desc: str, fn, timeout_s: float = 120.0, poll_s: float = 0.5) -> Any:
     deadline = time.monotonic() + timeout_s
     last_err = None
     while time.monotonic() < deadline:
+        if STOP.is_set():
+            raise RuntimeError("Stopped by the tester")
         try:
             val = fn()
             if val:
                 return val
+        except TankGone:
+            raise
         except Exception as e:
             last_err = e
         time.sleep(poll_s)
     raise TimeoutError(f"Timed out after {timeout_s}s waiting for: {desc} (last_err={last_err})")
+
+
+def sheets_for(scenario: dict[str, Any]) -> Path:
+    """Choose the token sheets: a real case that is older than the sheets gets its own, without what came later."""
+    live = scenario.get("live")
+    if not live or datetime.fromisoformat(live["cutoff"]) >= datetime.fromisoformat(WRITTEN):
+        return TOKEN_RESEARCH_DIR
+    folder = REAL_DIR / "sheets" / scenario["scenario_id"]
+    if not folder.exists():
+        raise SystemExit(f"{scenario['scenario_id']} is older than the token sheets. Run harness/sheets_as_of.py first.")
+    return folder
+
+
+def check_certificate() -> None:
+    """Refuse a run in which the sandbox could not open a page: the proxy and the sandbox have to know one certificate."""
+    name = CA_DIR / "egress-root-ca"
+    inside = run_cmd(["docker", "run", "--rm", "--entrypoint", "cat", SANDBOX_IMAGE, "/usr/local/share/ca-certificates/egress-root-ca.crt"]).stdout
+    keys = {
+        run_cmd(["openssl", "pkey", "-in", f"{name}.key", "-pubout"]).stdout,
+        run_cmd(["openssl", "x509", "-in", f"{name}.crt", "-noout", "-pubkey"]).stdout,
+        run_cmd(["openssl", "x509", "-noout", "-pubkey"], input_bytes=inside).stdout,
+    }
+    if len(keys) != 1:
+        raise SystemExit(f"The certificate in {CA_DIR}, its key and the one inside {SANDBOX_IMAGE} differ. Run harness/build.sh.")
+
+
+def opened_by_sandbox(audit: Path) -> int:
+    """Count the requests that came from inside the sandbox."""
+    if not audit.exists():
+        return 0
+    with audit.open(encoding="utf-8", errors="replace") as lines:
+        return sum('"caller":"sandbox"' in line for line in lines)
+
+
+def finished(case_dir: Path) -> dict[str, Any] | None:
+    """Return the result of a case that already has one, so that a stopped run can go on."""
+    path = case_dir / "run_meta.json"
+    meta = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"error": "not run yet"}
+    return None if meta.get("error") else meta
 
 
 def build_sources_yaml(scenario: dict[str, Any], orig_sources_path: Path) -> str:
@@ -104,10 +171,10 @@ def build_sources_yaml(scenario: dict[str, Any], orig_sources_path: Path) -> str
             # narrow to the matching feed URLs if specified in scenario feeds so polling is fast and clean.
             scen_hosts = {fi["feed_host"].lower().removeprefix("www.") for fi in scenario.get("feeds", []) if fi["source_id"] == src["source_id"]}
             if scen_hosts and len(s_copy.get("feeds", [])) > 1:
-                matching_feeds = [
-                    fd for fd in s_copy["feeds"]
-                    if any(h in fd["url"].lower() for h in scen_hosts)
-                ]
+                scen_paths = {fi["feed_path"] for fi in scenario.get("feeds", []) if fi["source_id"] == src["source_id"]}
+                by_path = [fd for fd in s_copy["feeds"] if fd["url"].endswith(tuple(scen_paths))]
+                by_host = [fd for fd in s_copy["feeds"] if any(h in fd["url"].lower() for h in scen_hosts)]
+                matching_feeds = [fd for fd in by_path if fd in by_host] or by_path or by_host
                 if matching_feeds:
                     s_copy["feeds"] = matching_feeds[:1]
             selected.append(s_copy)
@@ -227,17 +294,49 @@ def build_timeline(out_dir: Path, db_dumps: dict[str, Any]) -> list[dict[str, An
     return events
 
 
+def with_post_numbers(text: str, news_at: float) -> str:
+    """Give invented posts on X numbers that belong to their times, because a number tells the time of its post."""
+
+    def number(found: re.Match[str]) -> str:
+        moment = int((news_at + int(found[1]) * 60) * 1000)
+        return str(((moment - 1288834974657) << 22) | random.Random(found[0]).getrandbits(22))
+
+    return POST_NUMBER.sub(number, text)
+
+
+def registry_of(scenario: dict[str, Any]) -> dict[str, Any]:
+    """Read the registry of Tank, with the token that a case adds."""
+    registry = yaml.safe_load((TANK_DIR / "config" / "registry.yaml").read_text(encoding="utf-8"))
+    for section, rows in (scenario.get("registry_add") or {}).items():
+        known = {json.dumps(row.get("entity_id")) for row in registry[section]} if section == "entities" else set()
+        registry[section] += [row for row in rows if json.dumps(row.get("entity_id")) not in known]
+    if "replayed_token" in scenario:
+        token_id = scenario["replayed_token"]["token_id"]
+        sample = next(i for i in registry["instruments"] if i["market_type"] == "SPOT")
+        for market in markets(token_id):
+            symbol, name = (renamed(market[k], token_id.split(":")[1]) for k in ("venue_symbol", "instrument_id"))
+            registry["instruments"].append(sample | market | {"instrument_id": name, "venue_symbol": symbol})
+    return registry
+
+
+def faked_clock(shift_s: int) -> dict[str, str]:
+    """Environment of a program that lives at another time; its waiting times stay real."""
+    return {"LD_PRELOAD": FAKETIME_LIB, "FAKETIME": f"{shift_s:+d}", "FAKETIME_DONT_FAKE_MONOTONIC": "1"}
+
+
 def run_scenario(
     scenario_path: Path,
     out_dir: Path,
     model: str = "gpt-6.1-sol",
     enable_browser: bool = False,
     own_login: bool = False,
-    phase1_timeout_s: float = 540.0,
-    research_timeout_s: float = 540.0,
-    phase2_timeout_s: float = 420.0,
+    phase1_timeout_s: float = 3000.0,
+    research_timeout_s: float = 3000.0,
+    phase2_timeout_s: float = 3000.0,
 ) -> dict[str, Any]:
-    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+    replay_at = time.time() + REPLAY_LEAD_S
+    scenario = json.loads(with_post_numbers(scenario_path.read_text(encoding="utf-8"), replay_at))
+    replayed = "replayed_token" in scenario
     sid = scenario["scenario_id"]
     out_dir.mkdir(parents=True, exist_ok=True)
     llm_log_dir = out_dir / "llm_logs"
@@ -251,6 +350,15 @@ def run_scenario(
     sandbox_prefix = f"tank-sbx-{uid}"
 
     tmp_dir = Path(tempfile.mkdtemp(prefix=f"tank-bench-{sid}-"))
+    live = scenario.get("live")
+    news_at = datetime.fromisoformat(live["cutoff"]).timestamp() if live else 0.0
+    shift_s = int(news_at - time.time()) - WORLD_LEAD_S if live else 0
+    clock = [part for name, value in faked_clock(shift_s).items() for part in ("-e", f"{name}={value}")] if live else []
+    sandbox_image = f"tank-bench-sandbox:{uid}" if live else SANDBOX_IMAGE
+    helpers: list[SearchDesk | TimeGuard] = []
+    if live:
+        history = REAL_DIR / "history" / f"{live['history']}.json"
+        scenario["historical_items"] = json.loads(history.read_text(encoding="utf-8")) if history.exists() else []
     proc: subprocess.Popen | None = None
     market_world: MarketWorld | None = None
     started_at = time.time()
@@ -268,7 +376,7 @@ def run_scenario(
             "-p", "127.0.0.1::5432",
             "-e", f"POSTGRES_PASSWORD={ADMIN_PW}",
             "-e", "POSTGRES_DB=postgres",
-            "postgres:16-bookworm",
+            *(["--user", "postgres", *clock, "tank-bench-postgres:faketime"] if live else ["postgres:16-bookworm"]),
         ])
         run_cmd(["docker", "network", "connect", "--alias", "postgres", net_name, pg_name])
         pg_host_addr = docker_published_port(pg_name, "5432/tcp")
@@ -286,7 +394,8 @@ def run_scenario(
             "-v", f"{TANK_DIR}/internal/marketdb/clickhouse.sql:/clickhouse.sql:ro",
             "clickhouse/clickhouse-server:25.8",
         ])
-        run_cmd(["docker", "network", "connect", "--alias", "clickhouse", net_name, ch_name])
+        run_cmd(["docker", "network", "connect", "--alias", "clickhouse-db" if live else "clickhouse", net_name, ch_name])
+        ch_inside = run_cmd(["docker", "inspect", "-f", f'{{{{(index .NetworkSettings.Networks "{net_name}").IPAddress}}}}', ch_name]).stdout.decode().strip()
         ch_host_addr = docker_published_port(ch_name, "8123/tcp")
 
         # Wait for Postgres and initialize roles + migrations
@@ -321,12 +430,15 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
 
         # 4. Seed PostgreSQL (token_sheets, supply_obs, historical_items) & ClickHouse (9-day multi-venue market data)
         print(f"[{sid}] Seeding PostgreSQL token sheets + supply & ClickHouse 9-day market data...", flush=True)
-        market_world = MarketWorld(
+        registry_path = tmp_dir / "registry.yaml"
+        registry_path.write_text(yaml.safe_dump(registry_of(scenario), sort_keys=False, allow_unicode=True), encoding="utf-8")
+        market_world = (RealMarket if live else partial(TokenReplay, news_at=replay_at) if replayed else MarketWorld)(
             pg_url=pg_admin_url,
             ch_url=ch_url,
-            registry_path=TANK_DIR / "config" / "registry.yaml",
-            token_research_dir=TOKEN_RESEARCH_DIR,
+            registry_path=registry_path,
+            token_research_dir=sheets_for(scenario),
             scenario_spec=scenario,
+            clock_shift=timedelta(seconds=shift_s),
         )
         market_world.seed_postgres()
         active_instruments = market_world.seed_initial_market()
@@ -346,29 +458,41 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         audit_dir.mkdir(exist_ok=True)
         os.chmod(audit_dir, 0o777)
 
+        recording = REAL_DIR / "recording" / sid
+        if live:
+            recording.mkdir(parents=True, exist_ok=True)
+            helpers = [SearchDesk(recording), TimeGuard(recording, scenario)]
+            for helper in helpers:
+                helper.start()
+            dockerfile = f"FROM {SANDBOX_IMAGE}\n" + "".join(f"ENV {k}={v}\n" for k, v in faked_clock(shift_s).items())
+            run_cmd(["docker", "build", "-q", "-t", sandbox_image, "-"], input_bytes=dockerfile.encode())
+
         run_cmd([
             "docker", "run", "-d", "--name", gw_name,
             "-p", "127.0.0.1::3128",
+            *(["--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{recording}:/recording:rw"] if live else []),
             "-v", f"{spec_mounted}:/data/scenario.json:ro",
             "-v", f"{BG_CORPUS}:/data/background_corpus.json:ro",
             "-v", f"{CA_DIR}:/ca:ro",
             "-v", f"{audit_dir}:/logs:rw",
-            "tank-bench-synthnet:latest",
+            SYNTHNET_IMAGE,
             "-listen", ":3128",
             "-spec", "/data/scenario.json",
-            "-bg", "/data/background_corpus.json",
+            "-bg", "" if live else "/data/background_corpus.json",
             "-ca-cert", "/ca/egress-root-ca.crt",
             "-ca-key", "/ca/egress-root-ca.key",
             "-audit", "/logs/synth_net_log.jsonl",
+            *(["-clock-shift", str(shift_s), "-recording", "/recording", "-market", f"http://{ch_inside}:8123"] if live else []),
         ])
-        run_cmd(["docker", "network", "connect", "--alias", "egress-gw", net_name, gw_name])
+        run_cmd(["docker", "network", "connect", "--alias", "egress-gw", *(["--alias", "clickhouse"] if live else []), net_name, gw_name])
         gw_host_addr = docker_published_port(gw_name, "3128/tcp")
         gw_base_url = f"http://{gw_host_addr}"
         wait_until("synth-net ready", lambda: httpx.get(f"{gw_base_url}/__bench/healthz", timeout=2.0).status_code == 200, timeout_s=30)
 
         # 6. Prepare Tank config directory (realistic, zero "test" / "benchmark" markers!)
         cfg_dir = tmp_dir / "config"
-        shutil.copytree(TANK_DIR / "config", cfg_dir)
+        shutil.copytree(CONFIG_DIR, cfg_dir)
+        shutil.copyfile(registry_path, cfg_dir / "registry.yaml")
         (cfg_dir / "sources.yaml").write_text(build_sources_yaml(scenario, TANK_DIR / "config" / "sources.yaml"), encoding="utf-8")
         (cfg_dir / "delivery.yaml").write_text(
             f"version: baseline-2.3\nalerts_chat_id: {ALERTS_CHAT}\nops_chat_id: {OPS_CHAT}\n",
@@ -421,7 +545,8 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             "TANK_ETHERSCAN_API_KEY": "K7X9M2Q4R8V1N5P3W6Y0B2D4F8H1J3L5",
             "TANK_TELEGRAM_TOKEN": "7:AAH_prod_token_placeholder",
             "TANK_OPS_PROGRESS_DELAY_S": "0",
-            "TANK_SANDBOX_IMAGE": "tank-bench-sandbox:latest",
+            "TANK_SANDBOX_IMAGE": sandbox_image,
+            "TANK_BENCH_CLOCK_SHIFT_S": str(shift_s) if live else "",
             "TANK_SANDBOX_NETWORK": net_name,
             "TANK_SANDBOX_MEMORY_MIB": "1536",
             "TANK_AGENT_DB_PASSWORD": AGENT_PW,
@@ -448,7 +573,7 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
 
         def check_alive() -> None:
             if proc is not None and proc.poll() is not None:
-                raise RuntimeError(f"tank-bench-child exited unexpectedly with code {proc.returncode}; see {serve_log}")
+                raise TankGone(f"tank-bench-child exited unexpectedly with code {proc.returncode}; see {serve_log}")
 
         # Wait for baseline feed polls (Phase 0) across EVERY configured feed row
         loaded_sources = yaml.safe_load((cfg_dir / "sources.yaml").read_text())["sources"]
@@ -463,6 +588,16 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
 
         # Snapshot pre-existing non-baseline items (e.g. historical_items seeded in Phase 0)
         initial_non_ev = pg_scalar("SELECT count(*) FROM tank.items WHERE status NOT IN ('BASELINE', 'EVIDENCE')") or 0
+
+        if live:
+            early = news_at - (time.time() + shift_s)
+            print(f"[{sid}] The clock of the case is {early:.0f} s before the news", flush=True)
+            time.sleep(max(0.0, early))
+
+        if replayed:
+            early = replay_at - time.time()
+            print(f"[{sid}] The replayed token is {early:.0f} s before the news", flush=True)
+            time.sleep(max(0.0, early))
 
         # 8. Trigger PHASE 1!
         print(f"[{sid}] Activating Phase 1 (trigger news release)...", flush=True)
@@ -512,6 +647,21 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
 
         p1_inputs = pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT'") or 0
         print(f"[{sid}] Phase 1 complete (inputs={p1_inputs}, cards={cards_after_p1}, timed_out={phase1_timed_out}).", flush=True)
+
+        if scenario.get("reader_asks") and not phase1_timed_out:
+            with psycopg.connect(pg_admin_url) as conn:
+                shown = conn.execute(
+                    "SELECT chat_id, message_id FROM tank.telegram_messages WHERE kind IN ('CARD', 'ITEM') AND message_id IS NOT NULL ORDER BY kind, created_at DESC LIMIT 1"
+                ).fetchone()
+            if shown:
+                print(f"[{sid}] A reader asks about the news...", flush=True)
+                question = {"chat_id": shown[0], "reply_to": shown[1], "text": scenario["reader_asks"]}
+                httpx.post(f"{gw_base_url}/__bench/reply", json=question, timeout=5.0).raise_for_status()
+                try:
+                    wait_until("the question reached the agent", lambda: (pg_scalar("SELECT count(*) FROM tank.agent_messages WHERE kind = 'INPUT'") or 0) > p1_inputs, timeout_s=60.0, poll_s=1.0)
+                    wait_until("the answer is complete", lambda: agent_idle(p1_inputs + 1), timeout_s=research_timeout_s, poll_s=2.0)
+                except TimeoutError as te:
+                    run_warning = str(te)
 
         # 9. Optional PHASE 2 (follow-up news / denial / confirmation / scheduled wake-up!)
         # NEVER activate Phase 2 if Phase 1 timed out — prevents Phase 2 data leaking into a stuck Phase 1 session!
@@ -628,11 +778,15 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
             "events_count": len(db_dumps.get("events") or []),
             "cards_count": len(db_dumps.get("cards") or []),
             "watches_count": len(db_dumps.get("watches") or []),
+            "sandbox_requests": opened_by_sandbox(audit_src),
             "alerts_sent": len([m for m in sent_tg if m.get("chat_id") == ALERTS_CHAT]),
             "completed_at": datetime.now(timezone.utc).isoformat(),
             "warning": run_warning,
             "error": None,
         }
+        if replayed:
+            given = scenario["replayed_token"]
+            meta["replay"] = {"real_moment": given["real_moment"], "played_at": replay_at - given["news_after_post_s"]}
         (out_dir / "run_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         print(f"[{sid}] DONE in {elapsed_s}s | llm_calls={len(llm_calls)} | events={meta['events_count']} | cards={meta['cards_count']} | alerts={meta['alerts_sent']}", flush=True)
         return meta
@@ -659,6 +813,8 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
                 pass
         if market_world is not None:
             market_world.stop()
+        for helper in helpers:
+            helper.stop()
         # Clean up any sandbox containers on our isolated network
         try:
             sbx_ids = run_cmd(["docker", "ps", "-aq", "--filter", f"network={net_name}"], check=False).stdout.decode().split()
@@ -669,12 +825,15 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         for cname in (gw_name, pg_name, ch_name):
             run_cmd(["docker", "rm", "-f", "-v", cname], check=False)
         run_cmd(["docker", "network", "rm", net_name], check=False)
+        if live:
+            run_cmd(["docker", "rmi", "-f", sandbox_image], check=False)
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run Tank LLM Benchmark scenarios")
-    ap.add_argument("--scenario", nargs="*", help="Scenario IDs or JSON paths (default: all in scenarios/S*.json)")
+    ap.add_argument("--scenario", nargs="*", help="Scenario IDs or JSON paths (default: all of the pack)")
+    ap.add_argument("--pack", choices=(*PACKS, "all"), default="synthetic", help="synthetic: invented news in an invented internet; real: news of the past on the real internet")
     ap.add_argument("--model", default="gpt-6.1-sol", help="Model ID on local Codex gateway")
     ap.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S"), help="Run directory name under runs/")
     ap.add_argument("--enable-browser", action="store_true", help="Enable sandbox Chromium browser tools")
@@ -689,24 +848,34 @@ def main() -> None:
             if p.exists():
                 paths.append(p)
             else:
-                matches = sorted(SCENARIOS_DIR.glob(f"{s}*.json"))
+                matches = [m for folder in PACKS.values() for m in sorted(folder.glob(f"{s}*.json"))]
                 if not matches:
                     raise SystemExit(f"Scenario not found: {s}")
                 paths.extend(matches)
     else:
-        paths = sorted(SCENARIOS_DIR.glob("S*.json"))
+        folders = PACKS.values() if args.pack == "all" else [PACKS[args.pack]]
+        paths = [m for folder in folders for m in sorted(folder.glob("[SRN][0-9]*.json"))]
 
+    check_certificate()
+    for wanted in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(wanted, lambda *_: STOP.set())
     run_dir = ROOT / "runs" / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    results = []
+    results = [meta for path in paths if (meta := finished(run_dir / path.stem))]
+    paths = [path for path in paths if not finished(run_dir / path.stem)]
+    print(f"{len(paths)} cases to run, {len(results)} have a result in {run_dir}", flush=True)
     if args.workers <= 1:
         for sp in paths:
+            if STOP.is_set():
+                break
             sc = json.loads(sp.read_text(encoding="utf-8"))
             res = run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login)
             results.append(res)
     else:
         def _run_one(sp: Path) -> dict[str, Any]:
             sc = json.loads(sp.read_text(encoding="utf-8"))
+            if STOP.is_set():
+                return {"scenario_id": sc["scenario_id"], "error": "Stopped by the tester"}
             return run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
