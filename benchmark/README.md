@@ -123,9 +123,9 @@ Tank stayed silent in 9 of 10 versions: "no change to supply, utility or holder 
 
 ### `real`, 13 cases, gpt-6.1-sol
 
-Twelve of the thirteen ran without a leak. The Binance hack is being repeated: The Block wrote more lines into its article later.
+All thirteen ran without a leak that touches the story.
 
-Tank missed two of the news that needed a card: the call of the NSA to move faster to post-quantum cryptography (Bitcoin lost 28% in the next 72 hours; the production service was silent too) and the business model of Morpho. The reports told 30 of 49 key facts and came 12 minutes after the card. Worst problems: missed 2, false statement 1, fact not told 4, small gaps 4, none 1.
+Tank missed two of the seven news that needed a card: the call of the NSA to move faster to post-quantum cryptography (Bitcoin lost 28% in the next 72 hours; the production service was silent too) and the business model of Morpho. The reports told 31 of 54 key facts and came 12 minutes after the card. Worst problems: missed 2, false statement 1, fact not told 5, small gaps 4, none 1.
 
 What the advice was worth cannot be measured yet. No report said buy or sell; all of them said to stay out. A forecast for one hour and one day, hidden from the reader, would make the measure work.
 
