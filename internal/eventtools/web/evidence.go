@@ -86,7 +86,7 @@ func (e evidence) store(ctx context.Context, tx store.Tx, sessionID string) (rec
 	}
 	view := items.View(*stored)
 	if checked := e.observedAt.Truncate(time.Microsecond); stored.ObservedAt.Before(checked) {
-		view["checked_at"], view["unchanged_since"] = timeprec.ISO(checked), view["observed_at"]
+		view["checked_at"] = timeprec.ISO(checked)
 	}
 	return view, nil
 }

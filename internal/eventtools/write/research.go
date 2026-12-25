@@ -25,7 +25,8 @@ const (
 
 var (
 	sentenceEnd   = regexp.MustCompile("[^\\d\\s][.!?…][)\\]\"'»*_`]*\\s*$")
-	sentenceBreak = regexp.MustCompile("[^\\d\\s][.!?…][)\\]\"'»*_`]*\\s")
+	sentenceBreak = regexp.MustCompile("\\S[.!?…][)\\]\"'»*_`]*\\s")
+	listNumber    = regexp.MustCompile(`(?:^|\n)\s*\d+[.]\s$`)
 )
 
 func (s *Set) publishResearch(
@@ -100,8 +101,11 @@ func (s *Set) withoutBrokenEnds(report record.Record) (cut []any) {
 
 func finished(text string) string {
 	end := strings.LastIndexByte(text, '\n')
-	if ends := sentenceBreak.FindAllStringIndex(text, -1); len(ends) > 0 {
-		end = max(end, ends[len(ends)-1][1])
+	for _, found := range slices.Backward(sentenceBreak.FindAllStringIndex(text, -1)) {
+		if !listNumber.MatchString(text[:found[1]]) {
+			end = max(end, found[1])
+			break
+		}
 	}
 	if end < len(text)/2 {
 		return text + "…"

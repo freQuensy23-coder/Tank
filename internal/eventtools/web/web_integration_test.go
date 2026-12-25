@@ -204,12 +204,12 @@ func TestAnUnchangedPageSaysThatItWasReadAgain(t *testing.T) {
 			shown, err = again.store(ctx, tx, "SES-1")
 			return err
 		}))
-		return fmt.Sprint(shown["observed_at"], " ", shown["checked_at"], " ", shown["unchanged_since"])
+		return fmt.Sprint(shown["observed_at"], " ", shown["checked_at"])
 	}
-	if got := read(0); got != "2026-12-24T00:00:00Z <nil> <nil>" {
+	if got := read(0); got != "2026-12-24T00:00:00Z <nil>" {
 		t.Fatal(got)
 	}
-	if got := read(20 * time.Minute); got != "2026-12-24T00:00:00Z 2026-12-24T00:20:00Z 2026-12-24T00:00:00Z" {
+	if got := read(20 * time.Minute); got != "2026-12-24T00:00:00Z 2026-12-24T00:20:00Z" {
 		t.Fatal(got)
 	}
 }
