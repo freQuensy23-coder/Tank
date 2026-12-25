@@ -1,6 +1,8 @@
 package toolargs
 
 import (
+	"slices"
+
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
@@ -12,7 +14,16 @@ const (
 	toolFile    = "skills/tank-event-analyst/tools.json"
 	removedTool = "propose_pattern"
 	lookupGuide = "tank-data data guide, «Finding record IDs for tool arguments»"
+
+	retiredText = "%s no longer exists. report_event records the source, the class and the first card in one call; " +
+		"scores, beneficiary maps, decisions and calls are gone, and the recommendation goes into publish_research"
 )
+
+func retiredTools() []string {
+	return []string{
+		"record_event", "add_observation", "set_assessment", "set_beneficiaries", "get_decision", "publish_card",
+	}
+}
 
 type Deps struct {
 	Gen      *config.Generation
@@ -83,6 +94,9 @@ func (c *Contract) Schemas() ([]contracts.ToolSchema, error) {
 
 func (c *Contract) schema(tool string) (*toolschema.Schema, error) {
 	schema := c.parsed[tool]
+	if schema == nil && slices.Contains(retiredTools(), tool) {
+		return nil, fault.Value(retiredText, tool)
+	}
 	if schema == nil {
 		return nil, fault.Value("%s is not a tool of this agent", tool)
 	}

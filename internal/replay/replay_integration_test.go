@@ -72,14 +72,12 @@ func (s *stage) analyst(refusals *[]string) {
 		switch turn.Kind {
 		case contracts.NewItem:
 			note(ask("fetch_page", record.Record{"url": "https://x.io"}))
-			note(ask("record_event", extraction()))
-			note(ask("set_assessment", assessment("MATERIAL")))
+			note(ask("report_event", reported()))
 			note(ask("set_watch_condition", review()))
 			note(ask("set_watch_condition", record.Record{"action": "DISARM", "cond_id": "CND-UNKNOWN"}))
-			note(ask("publish_card", early()))
 		case contracts.ItemAdded:
-			note(ask("add_observation", object(`{"link": "CORROBORATION", "claims": [], "freshness": "FRESH",
-"public_at": {"value": "2020-03-01T12:10:00Z", "precision": "EXACT", "quote": null, "basis": "Post"}}`)))
+			note(ask("report_event", reported(`"relation": "SAME_FACT", "lead": null, "sources": [
+{"url": "https://example.org/b", "quote": "Media looks at the Uniswap launch.", "verified": false}]`)))
 		}
 		return nil
 	}
@@ -151,7 +149,7 @@ func TestAFreshSessionIn2020LeaksNoPresentTime(t *testing.T) {
 	}
 	same(t, []any{report.Turns, report.EvidenceMode, len(s.closed)}, []any{3, ModeHistorical, 1})
 	same(t, report.UnavailableEvidence, []any{record.Record{"kind": "MARKET_TRADES", "rows": 1}})
-	same(t, []any{len(report.Output.Events), len(report.Output.Cards), len(report.Output.ToolResults)}, []any{1, 1, 7})
+	same(t, []any{len(report.Output.Events), len(report.Output.Cards), len(report.Output.ToolResults)}, []any{1, 1, 5})
 	s.absent(s.database)
 }
 
@@ -195,26 +193,12 @@ func TestASecondRunNeedsAnEmptyDatabase(t *testing.T) {
 	}
 }
 
-func edges(evidence string) record.Record {
-	layers := []string{}
-	for _, name := range []string{
-		"ISSUER_PRODUCT", "VENUE_DEX", "SETTLEMENT_L1_L2", "LIQUIDITY_EXECUTION", "LENDING_COLLATERAL", "ORACLE_DATA",
-		"INTEROPERABILITY", "CUSTODY_COMPLIANCE",
-	} {
-		layers = append(layers, `"`+name+`": "None found"`)
-	}
-	return object(`{"layer_reasons": {` + strings.Join(layers, ", ") + `},
-"edges": [{"entity_id": "uniswap", "token_id": "uniswap:UNI", "role": "PRIMARY", "layer": "VENUE_DEX",
-"direction": "POSITIVE", "causal_chain": "More fees", "directionality": "BOTH", "exposure_score": 4,
-"edge_certainty": "HIGH", "evidence": ["` + evidence + `"]}]}`)
-}
-
 func (s *stage) captured() *Case {
-	event, fact := "EVT-00000000000000000000000001", "CLM-00000000000000000000000002"
+	event := "EVT-00000000000000000000000001"
 	return s.given(record.Record{"calls": []any{
 		record.Record{
-			"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "record_event", "arguments": extraction(), "status": "OK",
-			"result": record.Record{"event_id": event, "accepted_claims": []any{record.Record{"claim_id": fact}}},
+			"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "report_event", "arguments": reported(), "status": "OK",
+			"result": record.Record{"event_id": event},
 		},
 		record.Record{"n": 2, "at": "2020-03-01T12:01:20Z", "tool": "get_event", "arguments": record.Record{"event_id": event}},
 		record.Record{
@@ -224,11 +208,7 @@ func (s *stage) captured() *Case {
 			}},
 		},
 		record.Record{"n": 4, "at": "2020-03-01T12:02:10Z", "tool": "fetch_page", "arguments": record.Record{"url": "https://x.io"}},
-		record.Record{"n": 5, "at": "2020-03-01T12:02:20Z", "tool": "set_assessment", "arguments": assessment("MAJOR")},
-		record.Record{"n": 6, "at": "2020-03-01T12:02:30Z", "tool": "set_beneficiaries", "arguments": edges(fact)},
-		record.Record{"n": 7, "at": "2020-03-01T12:02:40Z", "tool": "get_market_truth", "arguments": record.Record{"token_ids": []any{uniswap}}},
-		record.Record{"n": 8, "at": "2020-03-01T12:02:50Z", "tool": "set_assessment", "arguments": assessment("MATERIAL")},
-		record.Record{"n": 9, "at": "2020-03-01T12:03:00Z", "tool": "publish_card", "arguments": early()},
+		record.Record{"n": 5, "at": "2020-03-01T12:02:40Z", "tool": "get_market_truth", "arguments": record.Record{"token_ids": []any{uniswap}}},
 	}})
 }
 
@@ -249,8 +229,7 @@ func TestPort_replays_mutation_and_remaps_captured_generated_ids(t *testing.T) {
 		statuses = append(statuses, record.Str(row, "tool")+" "+record.Str(row, "status"))
 	}
 	same(t, statuses, []any{
-		"record_event OK", "get_event OK", "fetch_page ERROR", "fetch_page OK", "set_assessment OK", "set_beneficiaries OK",
-		"get_market_truth OK", "set_assessment OK", "publish_card OK",
+		"report_event OK", "get_event OK", "fetch_page ERROR", "fetch_page OK", "get_market_truth OK",
 	})
 	same(t, []any{len(report.Output.Events), len(report.Output.Cards), len(report.Output.Analyses)}, []any{1, 1, 1})
 	s.absent(s.database)
@@ -294,7 +273,7 @@ func TestATimerThatDoesNotFireDiverges(t *testing.T) {
 	s := newStage(t)
 	s.think = func(_ context.Context, turn contracts.Turn, ask ask) error {
 		if turn.Kind == contracts.NewItem {
-			ask("record_event", extraction())
+			ask("report_event", reported())
 		}
 		return nil
 	}

@@ -82,13 +82,6 @@ func TestMergeEndsTheWakeScheduleOfTheAbsorbedEvent(t *testing.T) {
 	mergeInto(t, s, "EVT-1", "EVT-2")
 	expect(t, "schedules", text(t, s, `SELECT concat_ws(' ', watch_id, event_id, status) FROM tank.watches ORDER BY watch_id COLLATE "C"`),
 		"CND-ended EVT-2 CANCELLED, CND-kept EVT-1 ARMED, CND-old EVT-2 EXPIRED")
-	kept, err := eventsdb.Schedule(testkit.Context(t), s, "EVT-1")
-	must(t, err)
-	gone, err := eventsdb.Schedule(testkit.Context(t), s, "EVT-2")
-	must(t, err)
-	if kept == nil || kept.WatchID != "CND-kept" || *kept.EveryMin != 30 || gone != nil {
-		t.Fatalf("%+v %+v", kept, gone)
-	}
 }
 
 func TestMergeKnownAtTakesTheEarlierTime(t *testing.T) {
@@ -123,13 +116,13 @@ func TestMergeIsRefused(t *testing.T) {
 	addEvents(t, s, "EVT-1", "EVT-2", "EVT-3", "EVT-4", "EVT-5")
 	addCard(t, s, card("EVT-2", 1, rows.CardFull, at), "PENDING")
 	addCard(t, s, card("EVT-3", 2, rows.CardFull, at), "SENT")
-	expect(t, "call opened", startCall(t, s, call("CAL-1", "EVT-3", "AAVE", 2, at)), true)
+	expect(t, "a call of the past, which holds nothing", startCall(t, s, call("CAL-1", "EVT-3", "AAVE", 2, at)), true)
 	mergeInto(t, s, "EVT-1", "EVT-4")
 	for _, c := range []struct {
 		survivor, absorbed string
 		want               error
 	}{
-		{"EVT-1", "EVT-2", eventsdb.ErrMergeBlocked}, {"EVT-1", "EVT-3", eventsdb.ErrMergeBlocked},
+		{"EVT-1", "EVT-2", eventsdb.ErrMergeBlocked},
 		{"EVT-1", "EVT-4", eventsdb.ErrMerged}, {"EVT-5", "EVT-4", eventsdb.ErrMerged}, {"EVT-4", "EVT-5", eventsdb.ErrMerged},
 		{"EVT-1", "EVT-9", eventsdb.ErrNotFound}, {"EVT-9", "EVT-5", eventsdb.ErrNotFound},
 	} {
@@ -147,7 +140,6 @@ func TestMergeIsRefused(t *testing.T) {
 	})
 	refusedBy(t, itself, "events_merged_check")
 
-	endCall(t, s, "EVT-3", "AAVE", "EXIT", at)
 	mergeInto(t, s, "EVT-1", "EVT-3")
 	exec(t, s, "UPDATE tank.telegram_messages SET status = 'SENT' WHERE event_id = 'EVT-2'")
 	mergeInto(t, s, "EVT-1", "EVT-2")

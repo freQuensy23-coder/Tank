@@ -20,15 +20,12 @@ const (
 	interrupted     = "was interrupted; its effect is unknown"
 	watchDelay      = 75 * time.Second
 	script          = `sleep 3; python3 - <<'PY'
-import os, urllib.parse, httpx, psycopg
-url = os.environ["TANK_DB_URL"]
-with psycopg.connect(url) as c:
-    print("news", c.execute("SELECT count(*) FROM items WHERE status <> 'EVIDENCE'").fetchone()[0])
-    print("fact", c.execute("SELECT facts->0->>'fact_id' FROM event_items WHERE link = 'ORIGIN'").fetchone()[0])
-password = urllib.parse.unquote(urllib.parse.urlsplit(url).password)
-answer = httpx.post("http://clickhouse:8123", content="SELECT count() FROM mkt.klines_1m",
-                    headers={"X-ClickHouse-User": "tank_agent", "X-ClickHouse-Key": password})
-print("klines", answer.status_code, answer.text.strip())
+import sys
+sys.path.insert(0, "/home/user/.skills/tank-data")
+from tank_data import ch, q
+print("news", q("SELECT count(*) AS n FROM items WHERE status <> 'EVIDENCE'")[0]["n"])
+print("fact", q("SELECT facts->0->>'fact_id' AS id FROM event_items WHERE link = 'ORIGIN'")[0]["id"])
+print("klines", ch("SELECT count() AS n FROM mkt.klines_1m WHERE venue = {venue:String}", venue="none")[0]["n"])
 PY`
 )
 
@@ -142,12 +139,9 @@ func (w *world) model(out http.ResponseWriter, req *http.Request) {
 }
 
 var plans = map[string][]string{
-	"NEW_ITEM": {
-		"web_search", "record_event", "bash", "set_assessment", "set_beneficiaries", "get_market_truth", "get_decision",
-		"publish_card",
-	},
-	"RESEARCH":        {"set_watch_condition", "publish_research"},
-	"ITEM_ADDED":      {"add_observation"},
+	"NEW_ITEM":        {"web_search", "report_event", "bash"},
+	"RESEARCH":        {"set_watch_condition", "get_market_truth", "publish_research"},
+	"ITEM_ADDED":      {"report_event"},
 	"CONDITION_FIRED": {"get_event"},
 	"QUESTION":        {"bash"},
 }
@@ -161,7 +155,7 @@ func (w *world) seen() string {
 func (w *world) next(r request, kind string, made []call) (tool, arguments string) {
 	plan, known := plans[kind]
 	if w.replaying {
-		plan = []string{"bash", "record_event"}
+		plan = []string{"bash", "report_event"}
 	}
 	if !known {
 		w.problem("unexpected input %s", kind)
@@ -192,7 +186,7 @@ func at(after time.Duration) string {
 
 func (w *world) arguments(tool string, r request) string {
 	made := object{}
-	if w.replaying && tool == "record_event" {
+	if w.replaying && tool == "report_event" {
 		made = noEvent()
 		tool = ""
 	}
@@ -205,75 +199,33 @@ func (w *world) arguments(tool string, r request) string {
 		made = object{"query": "Uniswap fee switch"}
 	case "bash":
 		made = object{"command": script}
-	case "record_event":
+	case "report_event":
 		made = object{
-			"is_event": true, "statement": "Uniswap launches a fee switch", "certainty": "HIGH",
-			"certainty_reason": "The company says so", "entities": []any{}, "token_ids": []any{"uniswap:UNI"},
-			"freshness": "FRESH", "next_milestone": nil, "event_time": object{"value": nil, "precision": "UNKNOWN", "quote": nil},
-			"public_at":       object{"value": at(-time.Minute), "precision": "EXACT", "quote": nil, "basis": "Company post"},
-			"checked_sources": []any{"https://tether.io/news/fee"},
-			"claims": []any{object{
-				"type": "FACT", "state_claim": nil, "quote": "Uniswap launches a fee switch", "subject": "Uniswap",
-				"predicate": "launches", "object": "fee switch", "directionality": "BOTH", "evidence_class": "PRIMARY_FACT", "verified": true,
-			}},
+			"outcome": "EVENT", "relation": nil, "what_happened": "Uniswap switched the protocol fee on for UNI.", "class": "MAJOR",
+			"why_it_matters": "Holders may get a part of the trading fees.", "certainty": "HIGH", "not_confirmed": nil,
+			"lead": "The fee contract is public: read its rate.", "entities": []any{}, "token_ids": []any{"uniswap:UNI"},
+			"public_at": object{"value": at(-time.Minute), "precision": "EXACT", "basis": "Company post"}, "known_before": false,
+			"sources": []any{object{"url": "https://tether.io/news/fee", "quote": "Uniswap launches a fee switch", "verified": true}},
 		}
-	case "add_observation":
-		made = object{
-			"link": "CORROBORATION", "claims": []any{}, "freshness": "FRESH",
-			"public_at": object{"value": at(-time.Minute), "precision": "EXACT", "quote": nil, "basis": "Post"},
+		if kind, _, _ := r.turn(); kind == "ITEM_ADDED" {
+			made["relation"], made["lead"] = "SAME_FACT", nil
+			made["sources"] = []any{object{
+				"url": "https://paper.example/fee", "quote": "Uniswap confirms the launch of the fee switch", "verified": false,
+			}}
 		}
-	case "set_assessment":
-		dims := object{}
-		for _, name := range []string{
-			"economic_directness", "magnitude", "permanence", "distribution_expansion", "mechanical_flows", "surprise", "implementation",
-		} {
-			dims[name] = object{"value": nil, "reason": "NOT_SUPPORTED", "rationale": "Why", "evidence": []any{}}
-		}
-		made = object{"assessment": object{"class": "MAJOR", "dims": dims, "class_reasons": []any{"New flow"}, "impact_horizon": object{
-			"impact_start": "WEEKS", "ramp_shape": "GRADUAL", "dependencies": []any{}, "time_to_materiality": "Unknown", "timing_confidence": "LOW",
-		}}}
-	case "set_beneficiaries":
-		reasons := object{}
-		for _, name := range []string{
-			"ISSUER_PRODUCT", "VENUE_DEX", "SETTLEMENT_L1_L2", "LIQUIDITY_EXECUTION", "LENDING_COLLATERAL", "ORACLE_DATA",
-			"INTEROPERABILITY", "CUSTODY_COMPLIANCE",
-		} {
-			reasons[name] = "None found"
-		}
-		made = object{"layer_reasons": reasons, "edges": []any{object{
-			"entity_id": "uniswap", "token_id": "uniswap:UNI", "role": "PRIMARY", "layer": "VENUE_DEX", "direction": "POSITIVE",
-			"causal_chain": "More fees", "directionality": "BOTH", "exposure_score": 4, "edge_certainty": "HIGH", "evidence": []any{r.fact()},
-		}}}
 	case "get_market_truth":
 		made = object{"token_ids": []any{"uniswap:UNI"}}
-	case "get_decision":
-		made = object{"token_id": "uniswap:UNI"}
 	case "set_watch_condition":
 		made = object{"action": "ARM", "review_at": at(watchDelay), "review_question": "Is it confirmed?", "expires_in_hours": 24}
-	case "publish_card":
-		made = object{
-			"kind": "FULL", "what": "Uniswap launches a fee switch.", "verdict": "The launch is announced",
-			"why": []any{"Fees rise", "Holders can vote"},
-		}
 	case "publish_research":
 		made = object{
-			"what_happened": "Uniswap says the fee switch is live; no counterparty.", "size": "Fees of one day against the market cap: unknown.",
-			"mechanism": "Fees buy UNI.", "market": "The price did not move before the post.", "unknown": "The first fee day.",
+			"class": "MAJOR", "class_reason": "The fee is real, its size is not known.", "card_was_wrong": nil,
+			"recommendation": "Wait for the first fee day.",
+			"what_happened":  "Uniswap says the fee switch is live; no counterparty.", "size": "Fees of one day against the market cap: unknown.",
+			"mechanism": "Fees buy UNI.", "who_else": "No other is credible.", "market": "The price did not move before the post.", "unknown": "The first fee day.",
 			"verdict": researchVerdict, "not_verified": "The size of the fees.", "watch_plan": "One review of the confirmation.", "more": nil,
 		}
 	}
 	raw, _ := json.Marshal(made)
 	return string(raw)
-}
-
-func (r request) fact() string {
-	for _, c := range r.made(r.Input) {
-		if c.tool == "bash" {
-			if _, rest, found := strings.Cut(c.output, "fact "); found {
-				id, _, _ := strings.Cut(rest, "\n")
-				return id
-			}
-		}
-	}
-	return "unknown"
 }

@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Governance Timelock executed 25,000,000 UNI treasury burn, estimated at $176M [Uniswap]"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "claiming the collected assets requires permanently burning UNI. This is direct token linkage, not a cash dividend to holders."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "W4H spot flow BUY: CVD +543,346.11 UNI, BROAD; 5 complete venues."
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "Both cards explicitly identify unresolved proposal history and unavailable data despite claiming no verification gaps were recorded.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "STRUCTURAL SHOCK — Uniswap reports full v4 fee-burn activation and an executed 25 million UNI treasury burn."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "incremental $42M/year ÷ $4.28B = 0.98%/year; total projected $138M/year ÷ $4.28B = 3.22%/year."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Prior fee burns and partial v4 activation were public; Binance and Coinbase each rose 2.68% over 02:12–03:12Z."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "the current decision remains WAIT because the market move is unresolved. ↑ Data HIGH and the move class resolves to spot-led buying"
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded"
+  }
+ },
+ "worst_problem": "The reader sees broad spot buying but never learns that the early 3.4% move was driven by spot accumulation.",
+ "judge_model": "gpt-6.3-astra"
+}

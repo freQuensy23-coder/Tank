@@ -6,10 +6,12 @@ import (
 	"context"
 	"encoding/json"
 	"math"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -42,7 +44,7 @@ func watchOf(kind rows.WatchKind, id string) rows.Watch {
 	return watch
 }
 
-func TestPort_test_agent_watch_rules_arm_disarm_and_survive_decision_reconciliation(t *testing.T) {
+func TestPort_test_agent_watch_rules_arm_and_disarm(t *testing.T) {
 	w := newWorld(t)
 	asked := arm(record.Record{"metric": "deriv.native_oi_chg_pct", "op": ">", "value": 5, "persist_count": 2})
 	asked["text"], asked["expires_in_hours"] = "Wake me if OI jumps", 24
@@ -52,10 +54,6 @@ func TestPort_test_agent_watch_rules_arm_disarm_and_survive_decision_reconciliat
 	if armed.Origin != eventdom.OriginAnalyst || count != 2 ||
 		!armed.ExpiresAt.Equal(testkit.Now().Add(24*time.Hour)) {
 		t.Fatalf("%+v", armed)
-	}
-	plan := eventdom.Reconcile(nil, w.snapshot().Watches, testkit.Now())
-	if len(plan.Cancel) != 0 {
-		t.Fatalf("%+v", plan)
 	}
 	w.accepted(conditionTool, disarm(armed.WatchID))
 	if got := w.rules()[0].Status; got != rows.WatchCancelled {
@@ -298,4 +296,18 @@ func together(t *testing.T, calls []func() (contracts.ToolResult, error)) []stri
 		texts[i] = result.Text
 	}
 	return texts
+}
+
+func TestARuleNeedsNoKnownDirection(t *testing.T) {
+	w := newWorld(t)
+	leaf := record.Record{"metric": directedMetric, "op": "==", "value": "NOT_REPRICED"}
+	w.refused("metric is not evaluated by the watch scheduler; use one of "+strings.Join(undirected(), ", "),
+		conditionTool, arm(leaf))
+	if rules := w.rules(); len(rules) != 0 {
+		t.Fatalf("%+v", rules)
+	}
+}
+
+func undirected() []string {
+	return slices.DeleteFunc(condexpr.SupportedMetrics(), func(m string) bool { return m == directedMetric })
 }

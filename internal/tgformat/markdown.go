@@ -14,12 +14,14 @@ import (
 const maxEntities = 100
 
 func MarkdownChunks(markdown string, limit int) []Chunk {
-	return markdownChunks(markdown, limit, convert)
+	return markdownChunks(markdown, limit, convert, headingPoint)
 }
 
 type converter func(markdown string) (text []uint16, entities []Entity, ok bool)
 
-func markdownChunks(markdown string, limit int, convert converter) (parts []Chunk) {
+type splitter func(text []uint16, entities []Entity, window int) (end int)
+
+func markdownChunks(markdown string, limit int, convert converter, point splitter) (parts []Chunk) {
 	defer func() {
 		if recover() != nil {
 			parts = PlainChunks(markdown, limit)
@@ -29,7 +31,7 @@ func markdownChunks(markdown string, limit int, convert converter) (parts []Chun
 	if !ok || pytext.Strip(string(utf16.Decode(text))) == "" {
 		return PlainChunks(markdown, limit)
 	}
-	return split(text, entities, limit)
+	return split(text, entities, limit, point)
 }
 
 func convert(markdown string) (text []uint16, entities []Entity, ok bool) {
@@ -196,7 +198,7 @@ func (b *builder) finish() (text []uint16, entities []Entity) {
 	return b.text[:size], entities
 }
 
-func split(text []uint16, entities []Entity, limit int) []Chunk {
+func split(text []uint16, entities []Entity, limit int, point splitter) []Chunk {
 	var parts []Chunk
 	for {
 		window := limit
@@ -206,7 +208,7 @@ func split(text []uint16, entities []Entity, limit int) []Chunk {
 		}
 		end := 0
 		if len(text) > window {
-			end = splitPoint(text, window)
+			end = point(text, entities, window)
 		}
 		if end == 0 {
 			return append(parts, Chunk{Text: string(utf16.Decode(text)), Entities: entities})
@@ -217,7 +219,7 @@ func split(text []uint16, entities []Entity, limit int) []Chunk {
 	}
 }
 
-func splitPoint(text []uint16, window int) int {
+func plainPoint(text []uint16, _ []Entity, window int) int {
 	for _, separates := range [...]func(at int) bool{
 		func(at int) bool { return text[at] == '\n' },
 		func(at int) bool { return spaceUnit(text[at]) },
@@ -230,6 +232,37 @@ func splitPoint(text []uint16, window int) int {
 		}
 	}
 	return 0
+}
+
+func headingPoint(text []uint16, entities []Entity, window int) int {
+	end := plainPoint(text, entities, window)
+	from := end
+	for {
+		stop := from
+		for stop > 0 && spaceUnit(text[stop-1]) {
+			stop--
+		}
+		line := stop
+		for line > 0 && text[line-1] != '\n' {
+			line--
+		}
+		heading := slices.ContainsFunc(entities, func(entity Entity) bool {
+			return entity.Type == "bold" && entity.Offset == line && entity.Offset+entity.Length == stop
+		})
+		if !heading {
+			break
+		}
+		from = line
+	}
+	if from > 0 {
+		return from
+	}
+	for at := window - 1; at > end; at-- {
+		if spaceUnit(text[at]) {
+			return at + 1
+		}
+	}
+	return end
 }
 
 func splitEntities(entities []Entity, end int) (left, right []Entity) {

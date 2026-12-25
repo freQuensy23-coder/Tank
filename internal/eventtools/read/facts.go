@@ -5,8 +5,6 @@ import (
 	"context"
 	"slices"
 
-	"github.com/jackc/pgx/v5"
-
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -16,26 +14,11 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-const (
-	seriesKeep = 7
-
-	newestChains = `SELECT e.event_id, c.v AS chain
-FROM tank.events e
-CROSS JOIN LATERAL jsonb_array_elements(e.assessment -> 'capture_chains') AS c(v)
-WHERE e.assessment -> 'capture_chains' @> jsonb_build_array(jsonb_build_object('token_id', @token::text))
-	AND c.v ->> 'token_id' = @token::text
-ORDER BY e.known_at DESC, e.event_id COLLATE "C" DESC LIMIT 5`
-)
-
-type captureChain struct {
-	EventID string
-	Chain   record.Record
-}
+const seriesKeep = 7
 
 type stored struct {
 	newest    []rows.SupplyObs
 	available []rows.SupplyObs
-	chains    []captureChain
 }
 
 func (s *Set) readVolume(ctx context.Context, _ contracts.ToolCall, args record.Record) (any, error) {
@@ -64,10 +47,6 @@ func (s *Set) getTokenFacts(
 	if found.available, err = capturedb.NewestAvailableSupply(ctx, tx, token, volume.cutoff); err != nil {
 		return nil, err
 	}
-	found.chains, err = store.Collect[captureChain](ctx, tx, newestChains, pgx.NamedArgs{"token": token})
-	if err != nil {
-		return nil, err
-	}
 	return s.registry.facts(token, found, volume)
 }
 
@@ -81,16 +60,10 @@ func (r registry) facts(token string, found stored, volume volumeAt) (record.Rec
 	if err != nil {
 		return nil, err
 	}
-	chains := []any{}
-	for _, row := range found.chains {
-		view := record.CloneRecord(row.Chain)
-		view["event_id"] = row.EventID
-		chains = append(chains, compactSeries(view))
-	}
 	return record.Record{
 		"registry": r.view(record.Record{"token_id": token}), "analysis_cutoff": timeprec.ISO(volume.cutoff),
 		"supply_obs": supplyViews(found.newest), "covered_daily_volume": volume.view,
-		"unlock_summary": summary, "unlocks": unlocks, "capture_chains": chains,
+		"unlock_summary": summary, "unlocks": unlocks,
 	}, nil
 }
 

@@ -1,0 +1,227 @@
+{
+ "statements": [
+  {
+   "words": "BlackRock and Ondo's round-the-clock BUIDL/OUSG instant redemption service is live on Ethereum mainnet and Arbitrum.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The joint release explicitly announces availability on both networks."
+  },
+  {
+   "words": "BlackRock and Ondo designated CoW Protocol as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    19
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The joint release specifies exclusivity, and CoW's official post confirms it."
+  },
+  {
+   "words": "CoW uses competing batch-auction execution offers to limit transaction manipulation and price slippage.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "BlackRock describes the intended MEV and slippage protection. CoW documentation confirms competing solvers."
+  },
+  {
+   "words": "A mandatory 5 bps settlement fee on all routed redemption volume flows directly to the CoW DAO treasury.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    6,
+    19
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The release specifies the mandatory rate and recipient. CoW confirms the contractual fee."
+  },
+  {
+   "words": "The ONDO governance token receives no direct fee share or revenue distribution from this rail.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The joint release expressly attributes this exclusion to Ondo Finance."
+  },
+  {
+   "words": "CoW's December 25 executed notice independently confirms live exclusivity and the DAO fee.",
+   "status": "not_found",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The notice confirms live execution and fees on auctions routed through GPv2Settlement. It does not say routing is exclusive. Pieces 5 and 19 establish exclusivity separately."
+  },
+  {
+   "words": "CoW published its executed notice at 02:21 UTC on December 25, BlackRock published at 02:49:29, and CoW confirmed on X at 02:50.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    19
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The three publication times appear in the respective records."
+  },
+  {
+   "words": "BlackRock projects $18B annual redemption volume and $9M annual CoW DAO revenue.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$18B × 0.0005 = $9M. Both sources describe projections."
+  },
+  {
+   "words": "Projected incremental revenue equals 116.9% of cited annualized DAO revenue of $7.7M and 14.1% of cited COW market capitalization of $64M.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "9 ÷ 7.7 = 116.88% and 9 ÷ 64 = 14.0625%."
+  },
+  {
+   "words": "Adding projected revenue to the cited baseline gives $16.7M annually, or 2.17 times existing DAO revenue.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$7.7M + $9M = $16.7M and 16.7 ÷ 7.7 = 2.169."
+  },
+  {
+   "words": "The forecast implies approximately $49.32M daily volume, $24,658 daily DAO revenue and annual flow equal to 4.29 times BUIDL's $4.2B AUM.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "$18B ÷ 365 = $49.315M, $9M ÷ 365 = $24,657.53 and 18 ÷ 4.2 = 4.286."
+  },
+  {
+   "words": "At December 25 02:36 UTC, provider data showed CoW revenue of $21,500 over 24 hours and $645,000 over 30 days, with zero holder revenue in both periods.",
+   "status": "backed",
+   "pieces": [
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "All four figures appear in the fundamentals observation. $645,000 × 365 ÷ 30 also gives the reported $7.8475M annualized."
+  },
+  {
+   "words": "From 02:21 to 02:53, COW moved −0.16% raw and +0.21% BTC-adjusted, within a normal range of −1.12% to +1.13%.",
+   "status": "backed",
+   "pieces": [
+    13,
+    16
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The event-window returns and normal bounds match after rounding."
+  },
+  {
+   "words": "Event spot CVD was +434,403.16 COW across three complete venues with 100% estimated volume coverage.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Market Truth reports these figures directly."
+  },
+  {
+   "words": "COW event spot net buying represented 58.5% of volume on Binance, 30.4% on Coinbase and 11.2% on Kraken, with no net-selling venue.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The visible event summary gives aggregate CVD and coverage. Piece 33 covers different time intervals, and the trailing-day venue volumes do not establish these event shares."
+  },
+  {
+   "words": "Market Truth showed ONDO up 15.53% BTC-adjusted with approximately +6,749,055 ONDO spot CVD across five complete venues at 02:53.",
+   "status": "backed",
+   "pieces": [
+    13
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The reported CVD of 6,749,054.63 rounds to 6,749,055."
+  },
+  {
+   "words": "Binance spot returns for COW and ONDO were respectively +0.030% and +0.171% before CoW's notice, −0.302% and +14.476% from 02:21 to 02:49, and +0.073% and +0.456% from 02:49 to 02:55.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The six returns match the first-open to last-close calculations. All intervals have the expected complete bars. Most ONDO repricing occurred between the two announcements."
+  },
+  {
+   "words": "During 02:21–02:49, aggregate spot CVD was approximately +348,463 COW across three venues and +6,480,321 ONDO across five, with 28 complete minute bars per venue.",
+   "status": "backed",
+   "pieces": [
+    33
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Summing venue CVD gives 348,463.49 COW and 6,480,321.19 ONDO. Every relevant row reports 28 bars and zero incomplete bars."
+  },
+  {
+   "words": "The 02:55 ONDO hourly-close alert evaluated $0.6104106 against $0.611618 while the stored reference price was approximately $0.706689.",
+   "status": "backed",
+   "pieces": [
+    29,
+    30,
+    34
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The fired condition supplies the close and threshold. The refreshed decision and final Binance candle corroborate the separate reference price."
+  },
+  {
+   "words": "Historical token context identifies a different CIP-74 title from the new institutional settlement notice.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The historical reference names a retrospective on aligning rewards with revenue, while the new notice concerns institutional settlement and fee capture."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

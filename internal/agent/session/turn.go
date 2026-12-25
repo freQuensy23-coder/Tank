@@ -57,10 +57,13 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 	given := contracts.Turn{
 		Session: *session, Input: active.row, Kind: active.trigger(), ItemID: active.lastItem(), Prompt: prompt, Box: box,
 	}
+	if given.Kind == contracts.Research {
+		given.Effort = s.agent.ResearchEffort
+	}
 	if started && box.Replaced() {
 		given.Notice = ReplacedNotice
 	}
-	text, err := s.run(ctx, given)
+	text, err := s.run(ctx, given, *active)
 	yielded := errors.Is(err, errTurnYield)
 	if yielded || errors.Is(err, errTurnLimit) {
 		s.Log.Warn("A background turn was ended early",
@@ -195,7 +198,7 @@ func (s *Service) describe(session *rows.Session, prompt contracts.PromptBundle,
 	return changed
 }
 
-func (s *Service) run(ctx context.Context, turn contracts.Turn) (string, error) {
+func (s *Service) run(ctx context.Context, turn contracts.Turn, active input) (string, error) {
 	sessionID := turn.Session.SessionID
 	s.mu.Lock()
 	s.boxes[sessionID] = turn.Box
@@ -208,7 +211,7 @@ func (s *Service) run(ctx context.Context, turn contracts.Turn) (string, error) 
 			s.Log.Warn("The browser of a session was not closed", "session_id", sessionID, "error", fault.KindOf(err))
 		}
 	}()
-	bounded, stop := s.bounded(ctx, turn)
+	bounded, stop := s.bounded(ctx, turn, active)
 	defer stop()
 	text, err := s.TurnRunner.Run(bounded, turn)
 	if cause := context.Cause(bounded); err != nil && ctx.Err() == nil &&
@@ -218,12 +221,12 @@ func (s *Service) run(ctx context.Context, turn contracts.Turn) (string, error) 
 	return text, err
 }
 
-func (s *Service) bounded(ctx context.Context, turn contracts.Turn) (context.Context, func()) {
+func (s *Service) bounded(ctx context.Context, turn contracts.Turn, active input) (context.Context, func()) {
 	started := turn.Session.TurnStartedAt
 	if !contracts.Background(turn.Kind) || started == nil {
 		return ctx, func() {}
 	}
-	limit, sessionID := s.limits[turn.Kind], turn.Session.SessionID
+	limit, below, sessionID := s.limit(active), interruptedBelow(active), turn.Session.SessionID
 	bounded, cancel := context.WithCancelCause(ctx)
 	var watching sync.WaitGroup
 	watching.Go(func() {
@@ -237,7 +240,7 @@ func (s *Service) bounded(ctx context.Context, turn contracts.Turn) (context.Con
 				}
 				wait = min(left, pollEvery)
 			}
-			if urgent, err := agentdb.UrgentWaiting(bounded, s.Store, sessionID); err == nil && urgent {
+			if urgent, err := agentdb.UrgentWaiting(bounded, s.Store, sessionID, below); err == nil && urgent {
 				cancel(errTurnYield)
 				return
 			}

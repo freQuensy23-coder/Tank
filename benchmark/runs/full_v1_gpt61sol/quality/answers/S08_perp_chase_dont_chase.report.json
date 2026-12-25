@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "HIP-7 markets are live; Hyperliquid allocates all HIP-7 protocol trading fees for programmatic HYPE buybacks; Assistance Fund → automated spot HYPE purchases."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "PERP LED CHASE; W4H synchronized native OI +34.75%; W4H BTC-adjusted price move +29.67%; spot selling persists; funding estimate is 0.14% per 8h"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "WHAT TO DO: DON'T CHASE"
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "The same card records missing incremental fee and buyback figures, unavailable unlock data and unconfirmed passive spot support.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — Hyperliquid launches HIP-7 equity-index and FX perpetuals with protocol fees funding HYPE buybacks."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$3.32M/day × 365 = $1.2118B/year, a constant-run-rate illustration, NOT a forecast."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Tank's 90-day history and web checks did not locate an earlier HIP-7 launch; a +22.64% BTC-adjusted run-up over the 24h before announcement."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "DON'T CHASE; Chase risk persists while spot does not confirm. Majority-volume spot BUY while funding is not above normal."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded; incremental fees and buyback amounts remain unknown."
+  }
+ },
+ "worst_problem": "The first card says nothing is unverified despite explicitly identifying several important gaps in the evidence.",
+ "judge_model": "gpt-6.3-astra"
+}

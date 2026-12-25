@@ -1,0 +1,57 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Both parties explicitly state availability. NEAR's release says “live production support” across CoreWeave's AI inference API clusters."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "For 23:00–03:00 UTC, price rose 8.535% while spot CVD was −7.429M NEAR across Binance, Coinbase, OKX, Bybit and Kraken."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": ""
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "The same card identifies undisclosed settlement volumes, conflicting gas-burn information and unconfirmed passive absorption.",
+   "misleads_about": "nothing",
+   "corrected": false
+  },
+  {
+   "words": "CONFIDENCE: HIGH — main unknown: none recorded",
+   "why": "The card explicitly says incremental token demand is unquantified and the explanation for the price-flow divergence remains unresolved.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — CoreWeave confirms live NEAR-powered GPU invoice settlement; incremental token demand is not yet quantified."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Annualizing either gives $45.625M: $125,000×365, or $3.75M÷30×365."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Searches found no earlier dated announcement of this exact rollout, but that does not prove it was unexpected. The stored 24h pre-event BTC-adjusted return was +5.289%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WAIT remains the recorded decision: the initial price rise is not confirmed spot-led accumulation. ↑ Data HIGH and the move class resolves to spot-led buying"
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded"
+  }
+ },
+ "worst_problem": "The first card claims there are no outstanding unknowns despite explicitly identifying unresolved questions about token demand and market buying.",
+ "judge_model": "gpt-6.3-astra"
+}

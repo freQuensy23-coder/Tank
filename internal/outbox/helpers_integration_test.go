@@ -26,6 +26,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/redact"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
@@ -215,7 +216,7 @@ func (w *world) restart(wrap func(contracts.TelegramClient) contracts.TelegramCl
 	}
 	w.lost = make(chan struct{})
 	sender, err := NewSender(SenderDeps{
-		Store: w.store, Gen: generation(w.t), Clock: w.clock, IDs: clock.SystemIDs{Clock: clock.System{}}, Lost: w.lost,
+		Store: w.store, Gen: generation(w.t), Clock: w.clock, Lost: w.lost,
 		Log:    slog.New(redact.NewHandler(w.logs, redact.NewSet(), slog.LevelInfo)),
 		Outbox: w.box, Client: client, OpsCards: cards{w: w}, Notices: notices{w: w}, TokenSheets: joinedPreview{},
 		Sessions: sessions{w: w},
@@ -361,6 +362,7 @@ type cardSpec struct {
 	immediate bool
 	evidence  string
 	after     time.Duration
+	linked    bool
 }
 
 func (w *world) publish(c cardSpec) (id int64) {
@@ -371,7 +373,12 @@ func (w *world) publish(c cardSpec) (id int64) {
 	if c.evidence == "" {
 		c.evidence = "{}"
 	}
-	body, err := json.Marshal(rows.CardBody{Text: fmt.Sprintf("%s v%d", c.kind, c.version)})
+	card := rows.CardBody{Text: fmt.Sprintf("%s v%d", c.kind, c.version)}
+	if c.linked {
+		card.Text += "\na.test · 14:30 UTC"
+		card.Source = &rows.CardLink{Text: "a.test", URL: "https://a.test/1"}
+	}
+	body, err := json.Marshal(card)
 	must(w.t, err)
 	w.inTx(func(ctx context.Context, tx store.Tx) error {
 		if _, err := tx.Exec(ctx, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
@@ -425,31 +432,36 @@ func (w *world) until(id int64, status string) {
 	w.eventually(func() bool { got = w.status(id); return got == status })
 }
 
-func (w *world) openCalls() string {
+func (w *world) milestones(ids ...string) (evidence string) {
 	w.t.Helper()
-	return w.query(`SELECT event_id || '/' || token_id || '/' || card_version || '/' || coalesce(trim_scale(entry_price)::text, '-') || '/'
-  || coalesce(trim_scale(invalidation_price)::text, '-') || '/' || coalesce(closed_by, 'OPEN') FROM tank.calls ORDER BY opened_at, token_id`)
+	due := w.clock.Now()
+	w.inTx(func(ctx context.Context, tx store.Tx) error {
+		for _, id := range ids {
+			if err := eventsdb.AddWatch(ctx, tx, rows.Watch{
+				WatchID: id, EventID: "E1", Kind: "MILESTONE", Origin: "ANALYST", Text: id, DueAt: &due,
+				ExpiresAt: due.Add(time.Hour), Status: "CONFIRMED", FiredAt: &due, CreatedAt: due,
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	return told(ids...)
+}
+
+func told(watchIDs ...string) (evidence string) {
+	raw, _ := json.Marshal(map[string]any{"milestone_watch_ids": watchIDs})
+	return string(raw)
+}
+
+func (w *world) consumed() string {
+	w.t.Helper()
+	return w.query(`SELECT watch_id FROM tank.watches WHERE consumed_at IS NOT NULL ORDER BY watch_id`)
 }
 
 func (w *world) touches(event string) string {
 	w.t.Helper()
 	return w.query(`SELECT jsonb_array_length(entities)::text FROM tank.events WHERE event_id = '` + event + `'`)
 }
-
-func decisions(byToken map[string]string, milestones ...string) string {
-	evidence := map[string]any{"milestone_watch_ids": milestones}
-	made := map[string]json.RawMessage{}
-	for token, decision := range byToken {
-		made[token] = json.RawMessage(decision)
-	}
-	evidence["decisions"] = made
-	raw, _ := json.Marshal(evidence)
-	return string(raw)
-}
-
-const (
-	start = `{"action":"START","entry_price":"100.5","invalidation_price":"90","actionable":true}`
-	exit  = `{"action":"EXIT","actionable":true}`
-)
 
 func refuse(status int) (int, string) { return status, `{"ok":false,"description":"secret text"}` }

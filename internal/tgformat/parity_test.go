@@ -39,7 +39,7 @@ func handlers() map[string]func(golden.Case) (any, error) {
 	return map[string]func(golden.Case) (any, error){
 		"formatted_chunks": func(c golden.Case) (any, error) {
 			markdown, limit, err := input(c)
-			return pairs(MarkdownChunks(markdown, limit)), err
+			return pairs(markdownChunks(markdown, limit, convert, plainPoint)), err
 		},
 		"chunks": func(c golden.Case) (any, error) {
 			markdown, limit, err := input(c)

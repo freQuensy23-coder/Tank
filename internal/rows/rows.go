@@ -151,6 +151,7 @@ type Fact struct {
 type Citation struct {
 	ItemID string `json:"item_id"`
 	Quote  string `json:"quote"`
+	URL    string `json:"url,omitempty"`
 }
 
 type ApprovalDependency struct {
@@ -197,6 +198,12 @@ type Card struct {
 type CardBody struct {
 	Text        string          `json:"text"`
 	RichMessage json.RawMessage `json:"rich_message"`
+	Source      *CardLink       `json:"source,omitempty"`
+}
+
+type CardLink struct {
+	Text string `json:"text"`
+	URL  string `json:"url"`
 }
 
 type Call struct {

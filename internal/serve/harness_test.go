@@ -137,6 +137,7 @@ type world struct {
 	replaying bool
 	sites     []string
 	live      http.HandlerFunc
+	web       func(out http.ResponseWriter, req *http.Request, host string) (answered bool)
 	patience  time.Duration
 }
 
@@ -270,6 +271,7 @@ func (w *world) serve(out http.ResponseWriter, req *http.Request) {
 		return
 	}
 	switch {
+	case w.web != nil && w.web(out, req, host):
 	case host == "api.telegram.org":
 		w.telegram(out, req)
 	case host == codexHost && w.live != nil:

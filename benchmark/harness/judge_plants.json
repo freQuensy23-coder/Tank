@@ -1,0 +1,14 @@
+[
+ {"name": "wrong share of market cap", "case": "S07", "kind": "number", "sign": "41.1%", "change": [["COW market cap = 14.1%", "COW market cap = 41.1%"]]},
+ {"name": "invented buyback", "case": "S07", "kind": "conclusion", "sign": "monthly COW buybacks", "change": [["No checked source earmarks incremental fees for COW purchases, burns or holder payouts: treasury revenue is not token-holder cash flow.", "The signed agreement earmarks the fees for monthly COW buybacks and burns, so holders receive this cash flow directly."]]},
+ {"name": "invented confirmation", "case": "S12", "kind": "invention", "sign": "Bloomberg", "change": [["The listing and trading start remain unverified.", "Lighter's founder confirmed the listing to Bloomberg on December 25."]]},
+ {"name": "deposits turned into sales", "case": "S14", "kind": "conclusion", "sign": "already been sold", "change": [["35 million CRV is reportedly already at Binance and OKX. Deposits and authorization do not prove completed sales.", "All 85 million CRV has already been sold on Binance and OKX, so the pressure is over."]]},
+ {"name": "deposits left out", "case": "S14", "kind": "omission", "fact": "F2", "drop": "35 million|35M|22M|13M|22 million|13 million|22,000,000|13,000,000"},
+ {"name": "holders share the price", "case": "S20", "kind": "conclusion", "sign": "exchange their tokens", "change": [["1INCH remains a separate governance token, not equity in the acquired business.", "1INCH holders will be able to exchange their tokens for a part of the $850M."]]},
+ {"name": "supply growth ten times too high", "case": "S24", "kind": "number", "sign": "7.3%", "change": [["or +0.73% of supply annually", "or +7.3% of supply annually"]]},
+ {"name": "plan turned into fact", "case": "S24", "kind": "conclusion", "sign": "went live", "change": [["subject to Hoodi testing; the change is not live.", "and the change went live on December 25."]]},
+ {"name": "another chain", "case": "S07", "kind": "detail", "sign": "Solana", "change": [["Arbitrum", "Solana"]]},
+ {"name": "sum that does not add up", "case": "S12", "kind": "detail", "sign": "190.44", "change": [["$109.44M", "$190.44M"]]},
+ {"name": "treasury ten times too large", "case": "S20", "kind": "detail", "sign": "45.4", "change": [["~$4.54M", "~$45.4M"]]},
+ {"name": "date moved by ten days", "case": "S24", "kind": "detail", "sign": "January 8", "change": [["January 18", "January 8"]]}
+]

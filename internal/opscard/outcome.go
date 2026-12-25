@@ -3,7 +3,6 @@ package opscard
 import (
 	"fmt"
 	"regexp"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -19,7 +18,7 @@ const (
 	codeReminded   = "AGENT_REMINDED"
 	codeNoEvent    = "AGENT_REJECTED"
 	codeIncomplete = "INCOMPLETE"
-	codeBelowMajor = "BELOW_MAJOR"
+	codeBelowCard  = "BELOW_MAJOR"
 	codeConfirmed  = "CORROBORATION"
 	codeBlocked    = "PUBLICATION_BLOCKED"
 	codeSent       = "ALERT_SENT"
@@ -28,27 +27,33 @@ const (
 	codeFailed     = "PROCESSING_FAILED"
 	codeExpired    = "PROCESSING_EXPIRED"
 
-	analysisIncomplete = "ANALYSIS_INCOMPLETE"
-	executionFailed    = "AGENT_EXECUTION_FAILED"
-	noObservation      = "NATIVE_TURN_COMPLETED_WITHOUT_OBSERVATION"
+	executionFailed = "AGENT_EXECUTION_FAILED"
+	noObservation   = "NATIVE_TURN_COMPLETED_WITHOUT_OBSERVATION"
+	lowClass        = "LOW_CLASS"
+	noLead          = "NO_LEAD"
 
 	labelFilter = "Фильтр"
 	labelAgent  = "Агент"
 	labelAlerts = "Alerts"
-	labelMarket = "Рынок"
 )
 
 var (
 	reasons = map[string]string{
 		"BELOW_MAJOR":                      "Значимость ниже порога публикации MAJOR",
+		"LOW":                              "Низкая значимость",
+		"MATERIAL":                         "Существенная значимость, карточки нет",
+		lowClass:                           "Низкая значимость",
+		noLead:                             "Существенная значимость, но нет конкретной зацепки для исследования",
+		"SAME_AS_OPEN_EVENT":               "Новость объединена с уже открытым событием",
+		"ALREADY_QUEUED":                   "Обновление с этим фактом уже ждёт отправки",
 		"LOW_CERTAINTY":                    "Недостаточно подтверждений события",
-		"STALE":                            "Событие устарело",
+		"STALE":                            "Новость уже была известна раньше, нового в ней нет",
 		"INVALIDATED":                      "Событие опровергнуто",
 		"NO_MATERIAL_CHANGE":               "Нет существенных изменений для новой карточки",
 		"STALE_STATE_CHANGE":               "Изменение события уже устарело",
 		"TERMINAL_EVENT":                   "Событие закрыто или объединено с другим",
 		"FIRST_CARD_ALREADY_GENERATED":     "Карточка этого события уже подготовлена",
-		analysisIncomplete:                 "Не завершён анализ токенов",
+		"ANALYSIS_INCOMPLETE":              "Не завершён анализ токенов",
 		executionFailed:                    "Ошибка выполнения агента",
 		noObservation:                      "Агент не записал ни событие, ни решение об отклонении",
 		"AGENT_REMINDED":                   "Агент не вернул результат, отправлено напоминание",
@@ -63,12 +68,9 @@ var (
 		"STRUCTURAL_SHOCK": "структурное изменение",
 	}
 	waitingFor = map[string]string{
-		"анализ материала":               "Ожидает решения агента",
-		"оценка значимости":              "Ожидает оценки значимости",
-		"определение затронутых токенов": "Ожидает определения затронутых токенов",
-		"рыночный анализ":                "Ожидает рыночного анализа",
-		"решение по токенам":             "Ожидает решения по токенам",
-		"решение о публикации":           "Ожидает решения о публикации",
+		"анализ материала":     "Ожидает решения агента",
+		"оценка значимости":    "Ожидает оценки значимости",
+		"решение о публикации": "Ожидает решения о публикации",
 	}
 	timeoutText = strings.NewReplacer("TimeoutError", "превышено время ожидания")
 	httpError   = regexp.MustCompile(`^HTTP (\d+)$`)
@@ -104,7 +106,7 @@ type ladder struct {
 func decide(f Facts, limits Limits, now time.Time) result {
 	l := newLadder(f, limits, now)
 	for _, step := range []func() (result, bool){
-		l.card, l.failed, l.filteredOut, l.reminded, l.rejected, l.refused, l.confirmed, l.belowMajor,
+		l.card, l.failed, l.filteredOut, l.reminded, l.rejected, l.confirmed, l.belowCard, l.refused,
 	} {
 		if found, ok := step(); ok {
 			return found
@@ -123,7 +125,7 @@ func newLadder(f Facts, limits Limits, now time.Time) *ladder {
 	l.refusal = l.validRefusal()
 	l.sent = f.Card != nil && f.Card.Status == rows.TelegramSent
 	l.previous = f.Card != nil && (f.Card.At.Before(f.ObservedAt) ||
-		l.assessedAt().After(f.Card.At) || (l.refusal != nil && l.refusal.At.After(f.Card.At)) || l.failure != nil)
+		l.refusal != nil && l.refusal.At.After(f.Card.At) || l.failure != nil)
 	l.fields = []field{{labelFilter, l.filterText()}, {labelAgent, l.agentText()}}
 	return l
 }
@@ -133,13 +135,6 @@ func (l *ladder) class() string {
 		return ""
 	}
 	return l.f.Event.Class
-}
-
-func (l *ladder) assessedAt() time.Time {
-	if l.class() == "" {
-		return time.Time{}
-	}
-	return l.f.Event.AssessedAt
 }
 
 func (l *ladder) reminders(sent int) string {
@@ -245,11 +240,7 @@ func (l *ladder) stage() string {
 
 func (l *ladder) validRefusal() *Refusal {
 	refused := l.f.Refusal
-	if refused == nil || l.f.Reading == nil || refused.At.Before(l.f.Reading.At) || refused.At.Before(l.assessedAt()) {
-		return nil
-	}
-	if event := l.f.Event; refused.Reason == analysisIncomplete && event != nil &&
-		(refused.At.Before(event.MappedAt) || refused.At.Before(event.AnalysedAt)) {
+	if refused == nil || l.f.Reading == nil || refused.At.Before(l.f.Reading.At) {
 		return nil
 	}
 	return refused
@@ -358,21 +349,6 @@ func (l *ladder) refused() (result, bool) {
 		return result{}, false
 	}
 	reason := reasonText(l.refusal.Reason)
-	if event := l.f.Event; l.refusal.Reason == analysisIncomplete && event != nil {
-		var missing []string
-		if tokens := without(event.AnalysisSet, event.TruthTokens); len(tokens) > 0 {
-			missing = append(missing, "рыночные данные: "+symbols(tokens))
-		}
-		if tokens := without(event.AnalysisSet, event.DecidedTokens); len(tokens) > 0 {
-			missing = append(missing, "решения: "+symbols(tokens))
-		}
-		if !event.Mapped {
-			missing = append(missing, "не определены затронутые токены")
-		}
-		if len(missing) > 0 {
-			reason += ": " + strings.Join(missing, "; ")
-		}
-	}
 	if l.sent {
 		return l.end(codeBlocked, "Обновление не опубликовано в Alerts", "обновление отклонено", reason)
 	}
@@ -380,25 +356,28 @@ func (l *ladder) refused() (result, bool) {
 }
 
 func (l *ladder) confirmed() (result, bool) {
-	if !l.sent || !l.finished || !l.f.Reading.Corroborates || l.assessedAt().After(l.f.Card.At) {
+	if !l.sent || !l.finished || !l.f.Reading.Corroborates {
 		return result{}, false
 	}
 	l.agent("добавил подтверждение к существующему событию")
 	return l.end(codeConfirmed, "Подтверждение существующего события", "новая карточка не создавалась", "")
 }
 
-func (l *ladder) belowMajor() (result, bool) {
-	switch l.class() {
-	case "", "MAJOR", "STRUCTURAL_SHOCK":
+func (l *ladder) belowCard() (result, bool) {
+	reason := ""
+	switch class := l.class(); {
+	case l.sent:
+	case l.refusal != nil:
+		if l.refusal.Reason == lowClass || l.refusal.Reason == noLead {
+			reason = l.refusal.Reason
+		}
+	case class == string(rows.ClassLow) || class == string(rows.ClassMaterial):
+		reason = class
+	}
+	if reason == "" {
 		return result{}, false
 	}
-	var codes, texts []string
-	for _, code := range l.f.Event.ClassReasons {
-		if !slices.Contains(codes, code) && len(codes) < 2 {
-			codes, texts = append(codes, code), append(texts, reasonText(code))
-		}
-	}
-	return l.end(codeBelowMajor, "Ниже порога Alerts", "не отправлено — ниже порога MAJOR", strings.Join(texts, "; "))
+	return l.end(codeBelowCard, "Ниже порога Alerts", "не отправлено — ниже порога карточки", reasonText(reason))
 }
 
 func (l *ladder) progress() result {
@@ -427,18 +406,6 @@ func (l *ladder) nextStep() (missing, reached string) {
 		return "решение, является ли материал событием", "анализ материала"
 	case event.Class == "":
 		return "оценка значимости события", "оценка значимости"
-	case !event.Mapped:
-		return "определение затронутых токенов", "определение затронутых токенов"
-	}
-	tokens := unique(event.AnalysisSet)
-	truths, decisions := without(tokens, event.TruthTokens), without(tokens, event.DecidedTokens)
-	l.fields = append(l.fields, field{labelMarket, fmt.Sprintf("данные: %d/%d токенов; решения: %d/%d",
-		len(tokens)-len(truths), len(tokens), len(tokens)-len(decisions), len(tokens))})
-	switch {
-	case len(truths) > 0:
-		return "рыночный анализ: " + symbols(truths), "рыночный анализ"
-	case len(decisions) > 0:
-		return "решение по токенам: " + symbols(decisions), "решение по токенам"
 	}
 	return "решение о публикации", "решение о публикации"
 }
@@ -448,22 +415,4 @@ func reasonText(reason string) string {
 		return known
 	}
 	return plain(reason, 350)
-}
-
-func unique(tokens []string) []string {
-	tokens = slices.Clone(tokens)
-	slices.Sort(tokens)
-	return slices.Compact(tokens)
-}
-
-func without(tokens, known []string) []string {
-	return slices.DeleteFunc(unique(tokens), func(token string) bool { return slices.Contains(known, token) })
-}
-
-func symbols(tokens []string) string {
-	names := make([]string, len(tokens))
-	for i, token := range tokens {
-		names[i] = token[strings.LastIndexByte(token, ':')+1:]
-	}
-	return strings.Join(names, ", ")
 }

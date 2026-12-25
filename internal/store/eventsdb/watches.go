@@ -44,11 +44,11 @@ WHERE watch_id = ANY(@ids::text[]) AND consumed_at IS NULL
 WHERE event_id = @event_id AND kind = 'MILESTONE' AND status = 'CONFIRMED' AND consumed_at IS NULL
 ORDER BY created_at, watch_id COLLATE "C"`
 
-	scheduleOfEvent = `SELECT ` + watchColumns + ` FROM tank.watches
-WHERE event_id = @event_id AND kind = 'SCHEDULE' AND status = 'ARMED'`
-
 	nextTick = `UPDATE tank.watches SET due_at = @due_at::timestamptz
 WHERE watch_id = @id AND kind = 'SCHEDULE' AND status = 'ARMED'`
+
+	cancelObsolete = `UPDATE tank.watches SET status = 'CANCELLED'
+WHERE status = 'ARMED' AND (origin = 'DECISION' OR kind = 'METRIC' AND strpos(expr::text, '"price.repricing_band"') > 0)`
 
 	fastSources = `SELECT source_id FROM tank.watches
 WHERE (status = 'ARMED' OR (status = 'FIRED' AND kind = 'MILESTONE')) AND kind = 'MILESTONE' AND source_id IS NOT NULL
@@ -101,12 +101,12 @@ func ConsumeWatches(ctx context.Context, tx store.Tx, watchIDs []string, now tim
 	return err
 }
 
-func UntoldMilestones(ctx context.Context, q store.Querier, eventID string) ([]rows.Watch, error) {
-	return store.Collect[rows.Watch](ctx, q, untoldMilestones, pgx.NamedArgs{"event_id": eventID})
+func CancelObsoleteWatches(ctx context.Context, q store.Querier) (cancelled int64, err error) {
+	return store.Affected(ctx, q, cancelObsolete, nil)
 }
 
-func Schedule(ctx context.Context, q store.Querier, eventID string) (*rows.Watch, error) {
-	return optional[rows.Watch](ctx, q, scheduleOfEvent, pgx.NamedArgs{"event_id": eventID})
+func UntoldMilestones(ctx context.Context, q store.Querier, eventID string) ([]rows.Watch, error) {
+	return store.Collect[rows.Watch](ctx, q, untoldMilestones, pgx.NamedArgs{"event_id": eventID})
 }
 
 func NextTick(ctx context.Context, tx store.Tx, watchID string, dueAt time.Time) error {

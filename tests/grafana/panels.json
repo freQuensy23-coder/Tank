@@ -117,6 +117,7 @@
   "Outcome": [
    "All publication calls",
    "NOT PUBLISHED",
+   "NOT PUBLISHED",
    "PUBLISHED",
    "REFUSED",
    "Unknown"
@@ -124,12 +125,14 @@
   "Recorded reason": [
    null,
    "BELOW_MAJOR",
+   "LOW_CLASS",
    "FIRST_CARD",
    "Unknown / unclassified",
    "Unknown / unclassified"
   ],
   "Calls": [
-   4,
+   5,
+   1,
    1,
    1,
    1,
@@ -159,14 +162,10 @@
    1
   ]
  },
- "tank-pipeline 7 Fired watches of the analyst · used by a decision": {
+ "tank-pipeline 7 Fired watches of the analyst · by kind": {
   "Kind": [
    "METRIC",
    "REVIEW"
-  ],
-  "Used by a decision": [
-   true,
-   false
   ],
   "Fired watches": [
    1,

@@ -18,7 +18,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
-func TestAnExitCannotOvertakeItsStart(t *testing.T) {
+func TestAnImmediateUpdateCannotOvertakeTheCardBeforeIt(t *testing.T) {
 	w := newWorld(t)
 	w.answers(func(_ call, n int) (int, string) {
 		if n == 1 {
@@ -26,68 +26,50 @@ func TestAnExitCannotOvertakeItsStart(t *testing.T) {
 		}
 		return 0, ""
 	})
-	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
-	second := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true, evidence: decisions(map[string]string{"a:A": exit})})
+	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
+	second := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true, evidence: w.milestones("W2")})
 	other := w.publish(cardSpec{event: "E2", version: 1, kind: rows.CardFull})
 	w.run()
 	w.until(first, "PENDING/1/HTTP 503")
 	w.until(other, "SENT/1")
 	w.quiet()
 	same(t, w.texts(), []string{"<b>FULL v1</b>", "<b>FULL v1</b>"})
-	same(t, w.openCalls(), "")
+	same(t, w.consumed(), "")
 	w.rest(time.Second)
 	w.until(second, "SENT/1")
 	same(t, w.texts()[2:], []string{"<b>FULL v1</b>", "<b>UPDATE v2</b>"})
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/EXIT")
+	same(t, w.consumed(), "W1 W2")
 	calls := w.requests()
 	same(t, calls[2].body["reply_parameters"], nil)
 	same(t, calls[3].body["reply_parameters"], map[string]any{"message_id": 503})
 	same(t, w.touches("E1"), "3")
 }
 
-func TestOnlyDecisionsToFollowOpenCalls(t *testing.T) {
+func TestAnOldQueuedCardOpensAndClosesNoCall(t *testing.T) {
 	w := newWorld(t)
-	id := w.publish(cardSpec{version: 1, kind: rows.CardPartial, evidence: decisions(map[string]string{
-		"a:NOPRICE": `{"action":"START","entry_price":null,"invalidation_price":null,"actionable":true}`,
-		"b:ENDED":   `{"action":"START","entry_price":"1","invalidation_price":"1","actionable":true,"tracking_ended":true}`,
-		"c:IDLE":    `{"action":"START","entry_price":"1","invalidation_price":"1","actionable":false}`,
-		"d:HOLD":    `{"action":"HOLD","actionable":true}`,
-		"e:ABSENT":  `{"action":"START","entry_price":"0.00000001","invalidation_price":"1"}`,
-		"f:EXIT":    exit,
-	})})
+	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: `{"milestone_watch_ids": [], "decisions": {
+		"a:A": {"action": "START", "entry_price": "100.5", "invalidation_price": "90", "actionable": true}}}`})
 	w.run()
-	w.until(id, "SENT/1")
-	same(t, w.openCalls(), "E1/a:NOPRICE/1/-/-/OPEN E1/e:ABSENT/1/0.00000001/1/OPEN")
-	again := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true, evidence: decisions(map[string]string{"a:NOPRICE": start})})
-	w.until(again, "SENT/1")
-	same(t, w.openCalls(), "E1/a:NOPRICE/1/-/-/OPEN E1/e:ABSENT/1/0.00000001/1/OPEN")
+	w.until(first, "SENT/1")
+	calls := `SELECT token_id || ' ' || coalesce(closed_by, 'OPEN') FROM tank.calls`
+	same(t, w.query(calls), "")
+	w.execute(`INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at) VALUES ('C1', 'E1', 'b:B', 1, now())`)
+	second := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true,
+		evidence: `{"milestone_watch_ids": [], "decisions": {"b:B": {"action": "EXIT", "actionable": true}}}`})
+	w.until(second, "SENT/1")
+	same(t, w.query(calls), "b:B OPEN")
 }
 
 func TestASentCardMarksItsMilestonesAndAPreliminaryOneDoesNot(t *testing.T) {
 	w := newWorld(t)
-	w.inTx(func(ctx context.Context, tx store.Tx) error {
-		for _, id := range []string{"W1", "W2"} {
-			due := w.clock.Now()
-			if err := eventsdb.AddWatch(ctx, tx, rows.Watch{
-				WatchID: id, EventID: "E1", Kind: "MILESTONE", Origin: "ANALYST", Text: id, DueAt: &due,
-				ExpiresAt: due.Add(time.Hour), Status: "CONFIRMED", FiredAt: &due, CreatedAt: due,
-			}); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-	consumed := `SELECT watch_id FROM tank.watches WHERE consumed_at IS NOT NULL`
-	evidence := decisions(map[string]string{"a:A": start}, "W1")
-	first := w.publish(cardSpec{version: 1, kind: rows.CardPreliminary, evidence: evidence})
+	w.milestones("W1", "W2")
+	first := w.publish(cardSpec{version: 1, kind: rows.CardPreliminary, evidence: told("W1")})
 	w.run()
 	w.until(first, "SENT/1")
-	same(t, w.query(consumed), "")
-	same(t, w.openCalls(), "")
-	second := w.publish(cardSpec{version: 2, kind: rows.CardFull, evidence: evidence})
+	same(t, w.consumed(), "")
+	second := w.publish(cardSpec{version: 2, kind: rows.CardFirst, evidence: told("W1")})
 	w.until(second, "SENT/1")
-	same(t, w.query(consumed), "W1")
-	same(t, w.openCalls(), "E1/a:A/2/100.5/90/OPEN")
+	same(t, w.consumed(), "W1")
 }
 
 func TestAnOrdinaryUpdateWaitsFifteenMinutesAfterTheLastCard(t *testing.T) {
@@ -129,10 +111,10 @@ func TestACardReplacedOnTheWireIsSentWithItsEffects(t *testing.T) {
 		}
 		return 0, ""
 	})
-	id := w.publish(cardSpec{version: 1, kind: rows.CardUpdate, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardUpdate, evidence: w.milestones("W1")})
 	w.run()
 	w.until(id, "SENT/1")
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/OPEN")
+	same(t, w.consumed(), "W1")
 	w.until(newer.Load(), "SENT/1")
 	same(t, w.requests()[1].body["reply_parameters"], map[string]any{"message_id": 501})
 }
@@ -166,37 +148,38 @@ func TestAFailedRecordIsRepeatedAndTheSendIsNot(t *testing.T) {
 		}
 		return nil
 	})
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	w.run()
 	w.until(id, "SENT/1")
 	same(t, len(w.requests()), 1)
 	same(t, tries.Load(), 7)
 	same(t, w.touches("E1"), "1")
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/OPEN")
+	same(t, w.consumed(), "W1")
 	same(t, w.clock.longWaits(), []time.Duration{2 * time.Second, 4 * time.Second, 8 * time.Second, 15 * time.Second, 15 * time.Second})
 	if logs := w.logs.String(); strings.Contains(logs, "the database is away") || strings.Contains(logs, "fake") {
 		t.Fatal(logs)
 	}
 }
 
-func TestARepeatedRecordOpensNoSecondCall(t *testing.T) {
+func TestARepeatedRecordHasNoSecondEffect(t *testing.T) {
 	w := newWorld(t)
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	row, lane, ctx := w.row(id), w.lanes[0], testkit.Context(t)
 	sent, err := lane.deliver(ctx, row)
 	must(t, err)
 	must(t, lane.record(ctx, row, sent, w.clock.Now()))
-	w.execute(`UPDATE tank.calls SET closed_at = now(), closed_by = 'EXPIRED'`)
+	consumed := `SELECT consumed_at::text FROM tank.watches`
+	before := w.query(consumed)
 	sent.messageID = 999
 	must(t, lane.record(ctx, row, sent, w.clock.Now().Add(time.Hour)))
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/EXPIRED")
+	same(t, w.query(consumed), before)
 	same(t, *w.row(id).MessageID, 501)
 	same(t, w.touches("E1"), "1")
 }
 
 func TestRecordingWaitsForTheEventLock(t *testing.T) {
 	w := newWorld(t)
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	w.inTx(func(ctx context.Context, tx store.Tx) error {
 		if _, err := eventsdb.Lock(ctx, tx, "E1"); err != nil {
 			return err
@@ -231,14 +214,14 @@ func TestASendThatReturnedIsRecordedAfterTheLockIsLostOrTheServiceStops(t *testi
 				}
 				return nil
 			})
-			id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+			id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 			later := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true})
 			err := w.Run(ctx)
 			if (err == nil) != (name == "drain") {
 				t.Fatalf("%v", err)
 			}
 			same(t, w.status(id), "SENT/1")
-			same(t, w.openCalls(), "E1/a:A/1/100.5/90/OPEN")
+			same(t, w.consumed(), "W1")
 			same(t, w.status(later), "PENDING/0")
 			same(t, len(w.requests()), 1)
 		})
@@ -263,7 +246,7 @@ func TestAKillBetweenSendAndRecordSendsOnceMore(t *testing.T) {
 	w := newWorld(t)
 	accepted := make(chan struct{})
 	w.restart(func(c contracts.TelegramClient) contracts.TelegramClient { return killed{c, accepted} })
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	stop := w.run()
 	<-accepted
 	_ = stop()
@@ -272,10 +255,10 @@ func TestAKillBetweenSendAndRecordSendsOnceMore(t *testing.T) {
 	w.run()
 	w.until(id, "SENT/1")
 	same(t, w.texts(), []string{"<b>FULL v1</b>", "<b>FULL v1</b>"})
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/OPEN")
+	same(t, w.consumed(), "W1")
 }
 
-func TestFiveFailuresGiveOneNoticeAndNoCall(t *testing.T) {
+func TestFiveFailuresGiveOneNoticeAndNoEffect(t *testing.T) {
 	w := newWorld(t)
 	w.answers(func(c call, n int) (int, string) {
 		switch {
@@ -286,7 +269,7 @@ func TestFiveFailuresGiveOneNoticeAndNoCall(t *testing.T) {
 		}
 		return refuse(400)
 	})
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start}, "W1")})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	w.run()
 	for n, c := range []struct {
 		status string
@@ -306,7 +289,7 @@ func TestFiveFailuresGiveOneNoticeAndNoCall(t *testing.T) {
 	w.eventually(func() bool { return len(w.requests()) == 6 })
 	same(t, w.requests()[5].text(), "Delivery failed: E1:1")
 	same(t, w.touches("E1"), "2")
-	same(t, w.openCalls(), "")
+	same(t, w.consumed(), "")
 	w.rest(time.Hour)
 	same(t, len(w.requests()), 6)
 	if logs := w.logs.String(); strings.Contains(logs, "secret text") || strings.Contains(logs, "FULL v1") || strings.Contains(logs, "fake") {
@@ -339,7 +322,7 @@ VALUES ('E1', 1, 'FULL', 'MAJOR', '{}', '{"text": "t", "rich_message": {"blocks"
 
 func TestTwoRecordsOfOneSendAtTheSameTimeHaveOneEffect(t *testing.T) {
 	w := newWorld(t)
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start, "b:B": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1", "W2")})
 	row, lane, ctx := w.row(id), w.lanes[0], testkit.Context(t)
 	sent, err := lane.deliver(ctx, row)
 	must(t, err)
@@ -352,7 +335,7 @@ func TestTwoRecordsOfOneSendAtTheSameTimeHaveOneEffect(t *testing.T) {
 	}
 	same(t, w.status(id), "SENT/1")
 	same(t, w.touches("E1"), "1")
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/OPEN E1/b:B/1/100.5/90/OPEN")
+	same(t, w.consumed(), "W1 W2")
 }
 
 func TestARecordThatNeverSucceedsEndsTenSecondsAfterTheStop(t *testing.T) {
@@ -370,18 +353,18 @@ func TestARecordThatNeverSucceedsEndsTenSecondsAfterTheStop(t *testing.T) {
 	same(t, len(w.requests()), 1)
 }
 
-func TestAHeldUpdateIsNotSentAfterANewerExit(t *testing.T) {
+func TestAHeldUpdateIsNotSentAfterANewerImmediateOne(t *testing.T) {
 	w := newWorld(t)
-	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	first := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	w.run()
 	w.until(first, "SENT/1")
 	held := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, after: 15 * time.Minute})
-	last := w.publish(cardSpec{version: 3, kind: rows.CardUpdate, immediate: true, evidence: decisions(map[string]string{"a:A": exit})})
+	last := w.publish(cardSpec{version: 3, kind: rows.CardUpdate, immediate: true, evidence: w.milestones("W2")})
 	w.until(last, "SENT/1")
 	w.rest(time.Hour)
 	same(t, w.status(held), "SUPERSEDED/0")
 	same(t, w.texts(), []string{"<b>FULL v1</b>", "<b>UPDATE v3</b>"})
-	same(t, w.openCalls(), "E1/a:A/1/100.5/90/EXIT")
+	same(t, w.consumed(), "W1 W2")
 }
 
 func TestItemsAreLockedBeforeTheMessageRow(t *testing.T) {

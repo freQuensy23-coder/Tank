@@ -17,9 +17,11 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
+	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
+	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
 
 func anchorOf(cutoff time.Time) time.Time { return cutoff.Add(-4 * time.Hour) }
@@ -61,7 +63,7 @@ func TestAnAnalysisIsCalculatedStoredAndReturned(t *testing.T) {
 	if got := record.Path(found.Truth, "relative", "anchor", "type"); got != "T1" {
 		t.Fatalf("anchor %v", got)
 	}
-	stored, err := eventsdb.NewestAnalysis(ctx, w.store, eventID, uni)
+	stored, err := eventsdb.Analysis(ctx, w.store, found.AnalysisID)
 	if err != nil || stored == nil {
 		t.Fatalf("%v %v", stored, err)
 	}
@@ -121,7 +123,8 @@ func TestABackfillThatEndsDuringTheCalculationLeadsToARepeat(t *testing.T) {
 	if err := w.Refresh(ctx, due[0].EventID, due[0].TokenID, due[0].Cutoff); err != nil {
 		t.Fatal(err)
 	}
-	second, err := eventsdb.NewestAnalysis(ctx, w.store, eventID, uni)
+	second, _, err := store.One[rows.Analysis](ctx, w.store,
+		"SELECT * FROM tank.token_analyses ORDER BY created_at DESC LIMIT 1", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -212,7 +215,7 @@ func TestAnAnalysisNeedsAnEventAndItsCaptureOrder(t *testing.T) {
 func TestAnUnapprovedContextRuleIsRefused(t *testing.T) {
 	w := newWorld(t, config.Settings{}, record.Record{"market_context_rule": "largest_move"})
 	cutoff := testkit.Now()
-	_, err := w.Window(testkit.Context(t), uni, anchorOf(cutoff), cutoff, w.databaseTime())
+	_, err := w.window(testkit.Context(t), uni, anchorOf(cutoff), cutoff, w.databaseTime())
 	refusal(t, err, "Only the approved §5.7 normal_range market context rule is supported")
 }
 
@@ -276,8 +279,12 @@ func TestConditionsReadOnlyWhatTheyAskForAndStoreNothing(t *testing.T) {
 	if values["divergence"] == nil || values["move_class"] != *whole.MoveClass || !reflect.DeepEqual(values["divergence"], whole.Truth["divergence"]) {
 		t.Fatalf("%v %v", values["move_class"], values["divergence"])
 	}
-	if got, want := record.Path(values, "relative", "repricing_band"), record.Path(whole.Truth, "relative", "repricing_band"); got == nil || !reflect.DeepEqual(got, want) {
-		t.Fatalf("repricing band %v, want %v", got, want)
+	for _, found := range []record.Record{values, whole.Truth} {
+		for _, field := range []string{"expected_direction", "repricing_sign", "repricing_band"} {
+			if got, given := record.Map(found, "relative")[field]; !given || got != nil {
+				t.Fatalf("an old map still gives %s = %v", field, got)
+			}
+		}
 	}
 	if raw, ok := record.Path(values, "relative", "windows", "EVENT", "r_raw").(float64); !ok || raw <= 0 {
 		t.Fatalf("return %v", raw)
@@ -287,33 +294,6 @@ func TestConditionsReadOnlyWhatTheyAskForAndStoreNothing(t *testing.T) {
 	}
 	if n := w.count("tank.token_analyses"); n != 1 {
 		t.Fatalf("%d analyses", n)
-	}
-}
-
-func TestTheNewestCurrentEdgeGivesTheExpectedDirection(t *testing.T) {
-	edge := func(id, role string, current bool) record.Record {
-		return record.Record{"edge_id": id, "token_id": uni, "role": role, "current": current}
-	}
-	for name, c := range map[string]struct {
-		edges []record.Record
-		want  any
-	}{
-		"none":                            {nil, nil},
-		"another token":                   {[]record.Record{{"edge_id": "E9", "token_id": btc, "role": loser}}, nil},
-		"loser":                           {[]record.Record{edge("E1", loser, true)}, loser},
-		"the largest identifier":          {[]record.Record{edge("E2", loser, true), edge("E1", "DIRECT", true)}, loser},
-		"a current edge wins":             {[]record.Record{edge("E2", loser, false), edge("E1", "DIRECT", true)}, "BULLISH"},
-		"an old edge is better than none": {[]record.Record{edge("E2", loser, false)}, loser},
-	} {
-		about := subject{}
-		if c.edges != nil {
-			about.event.Beneficiaries = &rows.Beneficiaries{Edges: c.edges}
-		}
-		snapshot := record.Record{}
-		about.direct(snapshot, uni)
-		if snapshot["expected_direction"] != c.want {
-			t.Errorf("%s: %v", name, snapshot["expected_direction"])
-		}
 	}
 }
 
@@ -416,7 +396,7 @@ func TestAWindowReadsOnlyWhatWasKnown(t *testing.T) {
 	w.fill(cutoff, anchorOf(cutoff))
 	raw := func(knownBy time.Time) any {
 		t.Helper()
-		found, err := w.Window(ctx, uni, anchorOf(cutoff), cutoff, knownBy)
+		found, err := w.window(ctx, uni, anchorOf(cutoff), cutoff, knownBy)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -431,7 +411,7 @@ func TestAWindowReadsOnlyWhatWasKnown(t *testing.T) {
 	if n := w.count("tank.token_analyses"); n != 0 {
 		t.Fatalf("%d analyses", n)
 	}
-	_, err := w.Window(ctx, uni, cutoff, cutoff, cutoff)
+	_, err := w.window(ctx, uni, cutoff, cutoff, cutoff)
 	refusal(t, err, "anchor must precede cutoff")
 }
 
@@ -489,4 +469,13 @@ func TestAWaitingCallerLeavesWithoutStoppingTheCalculation(t *testing.T) {
 	}
 	close(release)
 	testkit.Eventually(t, time.Minute, func() bool { return w.count("tank.token_analyses") == 1 })
+}
+
+func (w *world) window(ctx context.Context, tokenID string, from, cutoff, knownBy time.Time) (record.Record, error) {
+	anchor := contracts.Anchor{At: from, Kind: model.KnownAt, Exact: true}
+	snapshot, err := w.market.Snapshot(ctx, "", tokenID, contracts.Moment{Cutoff: cutoff, Assembled: knownBy}, &anchor)
+	if err != nil {
+		return nil, err
+	}
+	return w.measure(ctx, snapshot)
 }

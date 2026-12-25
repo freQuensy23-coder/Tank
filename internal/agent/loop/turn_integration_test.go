@@ -321,3 +321,20 @@ func TestCredentialsOfATankCallAreNotStored(t *testing.T) {
 	same(t, "built-in", sent["c3"], `{"command": "echo [REDACTED]", "password": "kept"}`)
 	same(t, "untouched", sent["c4"], `{"name":"z", "n":1.10}`)
 }
+
+func TestTheEffortOfTheTurnGoesWithEveryRequest(t *testing.T) {
+	w := newWorld(t, inOrder(
+		complete(calls("c1", "save", `{"name":"a"}`)), complete(says("m1", "done")), complete(says("m2", "ordinary")),
+	))
+	deep := w.turn(w.input("research"))
+	deep.Effort = "high"
+	_, err := w.runner().Run(testkit.Context(t), deep)
+	must(t, err)
+	_, err = w.run(testkit.Context(t), w.input("question"))
+	must(t, err)
+	var efforts []string
+	for _, request := range w.wire.requests() {
+		efforts = append(efforts, request.Reasoning.Effort)
+	}
+	same(t, "efforts", strings.Join(efforts, " "), "high high medium")
+}

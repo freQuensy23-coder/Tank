@@ -2,7 +2,6 @@ package compute
 
 import (
 	"context"
-	"slices"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -13,6 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
@@ -21,6 +21,7 @@ const (
 	minuteBucket    = "BUCKET(1m)"
 	cutoffPrec      = "cutoff_prec"
 	bucketSize      = "cutoff_bucket_size_s"
+	mostTokens      = 5
 )
 
 type preparedTruth struct {
@@ -66,28 +67,18 @@ func boundary(args record.Record, called time.Time) (timeprec.Timestamp, error) 
 }
 
 func (s *Set) allowTruth(ctx context.Context, event rows.Event, tokens []string) error {
-	assessment, err := AssessmentView(event, marketTruthTool)
+	if len(tokens) > mostTokens {
+		return fault.Value("Ask for at most %d tokens in one call", mostTokens)
+	}
+	if event.Class != nil && *event.Class != rows.ClassLow {
+		return nil
+	}
+	sent, err := telegramdb.ThreadCard(ctx, s.Store, event.EventID)
 	if err != nil {
 		return err
 	}
-	managed, err := ManagedTokens(ctx, s.Store, event.EventID)
-	if err != nil {
-		return err
-	}
-	class := assessment["class"]
-	outside := func(allowed func(token string) bool) bool {
-		return slices.ContainsFunc(tokens, func(token string) bool { return !managed[token] && !allowed(token) })
-	}
-	if class != string(rows.ClassMajor) && class != string(rows.ClassShock) &&
-		outside(func(string) bool { return false }) {
-		return fault.Value("Market escalation requires MAJOR+ or existing call/shown-token management")
-	}
-	analysed := eventdom.Mentioned(event)
-	if event.Beneficiaries != nil {
-		analysed = event.Beneficiaries.AnalysisSet
-	}
-	if outside(func(token string) bool { return slices.Contains(analysed, token) }) {
-		return fault.Value("token_ids outside analysis set")
+	if sent == nil {
+		return fault.Value("Market data needs an event of class MATERIAL or higher, or one with a delivered card")
 	}
 	return nil
 }
@@ -173,57 +164,5 @@ func (s *Set) showTruth(
 	ready := prepared.(preparedTruth)
 	result := record.CloneRecord(ready.fields)
 	result["market_truth"] = ready.shown
-	event, err := eventsdb.Get(ctx, tx, call.EventID)
-	if err != nil {
-		return nil, err
-	}
-	if event != nil && event.Beneficiaries != nil && !terminal(*event) {
-		least, err := s.rank(ctx, tx, *event, ready.analyses)
-		if err != nil {
-			return nil, err
-		}
-		result["least_repriced_edge"] = least
-	}
 	return result, s.OpsCards.Event(ctx, tx, call.EventID)
-}
-
-func terminal(event rows.Event) bool {
-	return event.Lifecycle == rows.LifecycleClosed || event.Lifecycle == rows.LifecycleMerged
-}
-
-func (s *Set) rank(ctx context.Context, tx store.Tx, event rows.Event, returned []rows.Analysis) (any, error) {
-	mapped, now := *event.Beneficiaries, s.Clock.Now()
-	newest := map[string]rows.Analysis{}
-	for _, analysis := range returned {
-		newest[analysis.TokenID] = analysis
-	}
-	read := map[string]bool{}
-	for _, edge := range mapped.Edges {
-		token := record.Str(edge, "token_id")
-		if read[token] || token == "" || !eventdom.IsCurrent(edge) || !record.Truthy(edge["credible"]) {
-			continue
-		}
-		read[token] = true
-		analysis, err := NewestAnalysis(ctx, tx, event.EventID, token, now)
-		if err != nil {
-			return nil, err
-		}
-		if answered, asked := newest[token]; analysis != nil && (!asked || !analysis.Cutoff.Before(answered.Cutoff)) {
-			newest[token] = *analysis
-		}
-	}
-	least := eventdom.LeastRepriced(mapped, newest)
-	mapped.LeastRepriced = &least
-	event.Beneficiaries = &mapped
-	if err := eventsdb.Save(ctx, tx, event); err != nil {
-		return nil, err
-	}
-	for _, edge := range mapped.Edges {
-		if least.EdgeID != nil && eventdom.IsCurrent(edge) && record.Str(edge, "edge_id") == *least.EdgeID {
-			return record.Record{
-				"edge_id": edge["edge_id"], "token_id": edge["token_id"], "role": edge["role"], "layer": edge["layer"],
-			}, nil
-		}
-	}
-	return nil, nil
 }

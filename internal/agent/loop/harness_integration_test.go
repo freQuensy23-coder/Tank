@@ -64,6 +64,10 @@ type request struct {
 	Input    []item          `json:"input"`
 	Tools    json.RawMessage `json:"tools"`
 	CacheKey string          `json:"prompt_cache_key"`
+
+	Reasoning struct {
+		Effort string `json:"effort"`
+	} `json:"reasoning"`
 }
 
 func (r request) compaction() bool { return strings.HasSuffix(r.CacheKey, ":compaction") }

@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -31,6 +32,8 @@ const (
 	llmLogEnv   = "TANK_BENCH_LLM_LOG_DIR"
 	hostHeader  = "X-Tank-Target-Host"
 	codexHost   = "chatgpt.com"
+	loginHost   = "auth.openai.com"
+	ownLogin    = "codex"
 )
 
 type worldTransport struct {
@@ -46,6 +49,9 @@ type worldTransport struct {
 func (r *worldTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if req.URL.Host == codexHost {
 		return r.forwardLLM(req)
+	}
+	if req.URL.Host == loginHost {
+		return nil, errors.New("the bench never renews a Codex login: run codex once and start again")
 	}
 	routed := req.Clone(req.Context())
 	routed.Header.Set(hostHeader, req.URL.Host)
@@ -86,6 +92,9 @@ func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
 	}
 
 	target := r.llmURL
+	if target == ownLogin {
+		target = req.URL.String()
+	}
 	if target == "" {
 		target = "http://127.0.0.1:18899/v1/responses"
 	}
@@ -94,7 +103,7 @@ func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
 	var body []byte
 	var lastErr error
 	for attempt := 1; attempt <= 2; attempt++ {
-		callCtx, cancel := context.WithTimeout(req.Context(), 150*time.Second)
+		callCtx, cancel := context.WithTimeout(req.Context(), 300*time.Second)
 		fwd, err := http.NewRequestWithContext(callCtx, http.MethodPost, target, bytes.NewReader(raw))
 		if err != nil {
 			cancel()
@@ -102,7 +111,9 @@ func (r *worldTransport) forwardLLM(req *http.Request) (*http.Response, error) {
 		}
 		fwd.Header.Set("Content-Type", "application/json")
 		fwd.Header.Set("Accept", "text/event-stream")
-		if r.llmKey != "" {
+		if r.llmURL == ownLogin {
+			fwd.Header = req.Header.Clone()
+		} else if r.llmKey != "" {
 			fwd.Header.Set("Authorization", "Bearer "+r.llmKey)
 		}
 
@@ -156,12 +167,12 @@ func (r *worldTransport) recordLLMResponse(seq int64, status int, elapsed time.D
 			_ = os.WriteFile(filepath.Join(r.llmLog, fmt.Sprintf("%03d-response.json", seq)), pretty, 0o600)
 		}
 		summary := map[string]any{
-			"seq":        seq,
-			"ts":         time.Now().UTC().Format(time.RFC3339Nano),
-			"status":     status,
-			"elapsed_ms": elapsed.Milliseconds(),
-			"model":      parsed["model"],
-			"usage":      parsed["usage"],
+			"seq":         seq,
+			"ts":          time.Now().UTC().Format(time.RFC3339Nano),
+			"status":      status,
+			"elapsed_ms":  elapsed.Milliseconds(),
+			"model":       parsed["model"],
+			"usage":       parsed["usage"],
 			"resp_status": parsed["status"],
 		}
 		var tools []string

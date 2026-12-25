@@ -4,6 +4,8 @@ package attack_test
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -37,7 +39,8 @@ func TestTenSessionsWithSharedNewsNeverDeadlock(t *testing.T) {
 	const count = 10
 	var items []string
 	for n := range count {
-		w.session(fmt.Sprint("S", n), "")
+		id := w.session(fmt.Sprint("S", n), "")
+		must(t, os.MkdirAll(filepath.Join(w.work.Folder(id), "workspace"), 0o755))
 		items = append(items, w.item(100+n, fmt.Sprint("S", n)))
 	}
 	var events []string
@@ -47,15 +50,15 @@ func TestTenSessionsWithSharedNewsNeverDeadlock(t *testing.T) {
 		w.linked(events[n], items[n], items[(n*7+3)%count], items[(n*3+5)%count])
 	}
 	tools := []func(n int) (string, string){
-		func(int) (string, string) { return "set_assessment", assessment("MAJOR") },
-		func(int) (string, string) { return "set_beneficiaries", beneficiaries() },
-		func(int) (string, string) { return "add_observation", observation("CORROBORATION") },
+		func(int) (string, string) { return "report_event", repeated() },
+		func(n int) (string, string) {
+			return "report_event", report(`"NEW_FACT"`, []string{"MATERIAL", "MAJOR", "SHOCK"}[n%3], fmt.Sprint("Step ", n))
+		},
 		func(n int) (string, string) { return "set_watch_condition", metric(n) },
 		func(n int) (string, string) {
 			return "schedule_milestone", milestone(fmt.Sprint("Vote ", n), testkit.Now().Add(6*time.Hour))
 		},
-		func(int) (string, string) { return "get_decision", `{"token_id": "` + token + `"}` },
-		func(int) (string, string) { return "publish_card", publication("FULL") },
+		func(int) (string, string) { return "get_market_truth", every()["get_market_truth"] },
 		func(n int) (string, string) { return "merge_into", merge(events[(n*3+1)%count]) },
 	}
 	for round := range 24 {
@@ -112,7 +115,7 @@ WHERE r.event_id = ANY($1)`, []string{first, second}), "2/1")
 	same(t, w.deadlocks(), "0")
 }
 
-func TestMergesAndAssessmentsOfSharedNewsNeverDeadlock(t *testing.T) {
+func TestMergesAndReportsOfSharedNewsNeverDeadlock(t *testing.T) {
 	w := newWorld(t)
 	for round := range 8 {
 		var calls []contracts.ToolCall
@@ -130,7 +133,7 @@ func TestMergesAndAssessmentsOfSharedNewsNeverDeadlock(t *testing.T) {
 		for n := range 5 {
 			event := w.event(base + 20 + n)
 			w.linked(event, items...)
-			calls = append(calls, w.call(w.session(fmt.Sprint("Z", base+n), event), "set_assessment", assessment("MAJOR"), items[0]))
+			calls = append(calls, w.call(w.session(fmt.Sprint("Z", base+n), event), "report_event", repeated(), items[0]))
 		}
 		for i, result := range w.together(calls...) {
 			if result.Status != rows.ToolOK {
@@ -149,12 +152,13 @@ func ten(w *world, session, tool, item string, raw func(n int) string) []contrac
 	return calls
 }
 
-func TestTenRecordsOfOneSessionMakeOneEvent(t *testing.T) {
+func TestTenReportsOfOneSessionMakeOneEvent(t *testing.T) {
 	w := newWorld(t)
 	item := w.item(50, w.session("SES-2", ""))
+	w.exec(`UPDATE tank.agent_sessions SET opened_at = opened_at + interval '1 second' WHERE session_id = 'SES-2'`)
 	accepted := 0
-	for _, result := range w.together(ten(w, "SES-2", "record_event", item, func(n int) string {
-		return extraction(fmt.Sprint("Launch ", n))
+	for _, result := range w.together(ten(w, "SES-2", "report_event", item, func(n int) string {
+		return report("null", "MAJOR", fmt.Sprint("Launch ", n))
 	})...) {
 		if !strings.Contains(result.Text, `"EVENT_ALREADY_BOUND"`) {
 			accepted++
@@ -168,9 +172,9 @@ func TestTenRecordsOfOneSessionMakeOneEvent(t *testing.T) {
 
 func TestTenCardsAtOncePublishOne(t *testing.T) {
 	w := newWorld(t)
-	w.dispatch(w.call("SES-1", "get_decision", every()["get_decision"]))
+	item := w.item(50, "SES-1")
 	published := 0
-	for _, result := range w.together(ten(w, "SES-1", "publish_card", "", func(int) string { return publication("FULL") })...) {
+	for _, result := range w.together(ten(w, "SES-1", "report_event", item, func(int) string { return repeated() })...) {
 		if strings.Contains(result.Text, `"published":true`) {
 			published++
 		} else if !strings.Contains(result.Text, `"NO_MATERIAL_CHANGE"`) {
@@ -194,21 +198,23 @@ func TestTheLimitOfRulesAndTheNameOfAMilestoneHoldAtOnce(t *testing.T) {
 	same(t, w.list(`SELECT count(DISTINCT expr)::text FROM tank.watches WHERE kind = 'METRIC'`), "10")
 }
 
-func TestObservationsDuringAMergeAreNotLost(t *testing.T) {
+func TestReportsDuringAMergeAreNotLost(t *testing.T) {
 	w := newWorld(t)
 	for round := range 8 {
 		first, second := w.event(300+2*round), w.event(301+2*round)
 		a, b := w.session(fmt.Sprint("A", round), first), w.session(fmt.Sprint("B", round), second)
 		var calls []contracts.ToolCall
 		for n := range 4 {
-			calls = append(calls, w.call(b, "add_observation", observation("CORROBORATION"), w.item(300+10*round+n, b)),
-				w.call(a, "add_observation", observation("CORROBORATION"), w.item(305+10*round+n, a)))
+			calls = append(calls, w.call(b, "report_event", report(`"SAME_FACT"`, "LOW", "Protocol launches"), w.item(300+10*round+n, b)),
+				w.call(a, "report_event", report(`"SAME_FACT"`, "LOW", "Protocol launches"), w.item(305+10*round+n, a)))
 		}
 		calls = append(calls, w.call(b, "merge_into", merge(first)))
 		accepted := 0
 		for i, result := range w.together(calls...) {
-			same(t, result.Status, rows.ToolOK)
-			if calls[i].Tool == "add_observation" && !strings.Contains(result.Text, `"EVENT_SCOPE"`) {
+			if result.Status != rows.ToolOK {
+				t.Fatal(result.Text)
+			}
+			if calls[i].Tool == "report_event" && !strings.Contains(result.Text, `"EVENT_SCOPE"`) {
 				accepted++
 			}
 		}

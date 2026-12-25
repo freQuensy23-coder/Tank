@@ -325,32 +325,8 @@ func newStorm(t *testing.T, seed uint64, speed int64) *storm {
 	must(t, err)
 	must(t, os.WriteFile(filepath.Join(s.settings["TANK_CONFIG_DIR"], "sources.yaml"),
 		[]byte(strings.ReplaceAll(string(feeds), "interval_s: 1", "interval_s: 300")), 0o600))
-	agent := filepath.Join(s.settings["TANK_CONFIG_DIR"], "openma.yaml")
-	limits, err := os.ReadFile(agent)
-	must(t, err)
-	must(t, os.WriteFile(agent, []byte(strings.Replace(string(limits), "max_running_sessions: 2", "max_running_sessions: 4", 1)), 0o600))
-	admin, err := pgx.Connect(testkit.Context(t), strings.Replace(os.Getenv("TANK_TEST_DATABASE_URL"), "/tank_test_admin", "/tank", 1))
-	must(t, err)
-	_, err = admin.Exec(testkit.Context(t), callsTrigger)
-	must(t, err)
-	must(t, admin.Close(testkit.Context(t)))
 	return s
 }
-
-const callsTrigger = `CREATE FUNCTION public.planted_calls() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE token text; action text;
-BEGIN
-  IF NEW.kind = 'PRELIMINARY' THEN RETURN NEW; END IF;
-  FOREACH token IN ARRAY NEW.token_ids LOOP
-    action := CASE WHEN NEW.version % 3 = 0 THEN 'EXIT' ELSE 'START' END;
-    NEW.evidence := jsonb_set(NEW.evidence::jsonb, ARRAY['decisions'], coalesce(NEW.evidence::jsonb->'decisions', '{}') ||
-      jsonb_build_object(token, coalesce(NEW.evidence::jsonb->'decisions'->token, '{}') ||
-        jsonb_build_object('action', action, 'entry_price', '10', 'invalidation_price', '9', 'actionable', true, 'tracking_ended', false)));
-  END LOOP;
-  RETURN NEW;
-END $$;
-GRANT EXECUTE ON FUNCTION public.planted_calls() TO tank;
-CREATE TRIGGER planted_calls BEFORE INSERT ON tank.cards FOR EACH ROW EXECUTE FUNCTION public.planted_calls();`
 
 func (s *storm) chance(p float64) bool {
 	s.lock.Lock()
@@ -654,7 +630,6 @@ type rule struct{ name, sql string }
 
 var always = []rule{
 	{"two open sessions of an event", `SELECT event_id FROM agent_sessions WHERE status = 'OPEN' AND event_id IS NOT NULL GROUP BY 1 HAVING count(*) > 1`},
-	{"two open calls of an event and token", `SELECT event_id || ' ' || token_id FROM calls WHERE closed_at IS NULL GROUP BY event_id, token_id HAVING count(*) > 1`},
 	{"two results of a call", `SELECT session_id || ' ' || call_id FROM agent_messages WHERE kind = 'TOOL_RESULT' GROUP BY session_id, call_id HAVING count(*) > 1`},
 	{"an article twice", `SELECT external_id FROM items WHERE status NOT IN ('EVIDENCE') GROUP BY source_id, external_id HAVING count(*) > 1`},
 	{"an item of the analyst without an open session", `SELECT i.item_id FROM items i LEFT JOIN agent_sessions s USING (session_id) WHERE i.status = 'WITH_AGENT' AND s.status IS DISTINCT FROM 'OPEN'`},
@@ -663,8 +638,7 @@ var always = []rule{
 	{"a failed message without a reason", `SELECT id::text FROM telegram_messages WHERE direction = 'OUT' AND status = 'FAILED' AND coalesce(error, '') = ''`},
 	{"a card without its message", `SELECT event_id || ':' || version FROM cards c WHERE NOT EXISTS (SELECT 1 FROM telegram_messages m WHERE m.dedup_key = 'card:' || c.event_id || ':' || c.version)`},
 	{"a fired watch without its input", `SELECT w.watch_id FROM watches w WHERE w.fired_at IS NOT NULL AND w.status IN ('FIRED') AND w.kind <> 'MILESTONE' AND w.fired_at > (SELECT max(sent_at) - interval '60 days' FROM telegram_messages) AND NOT EXISTS (SELECT 1 FROM agent_messages m WHERE m.dedup_key = 'watch:' || w.watch_id)`},
-	{"an expired call without its input", `SELECT call_id FROM calls WHERE closed_by = 'EXPIRED' AND closed_at > (SELECT max(sent_at) - interval '60 days' FROM telegram_messages) AND NOT EXISTS (SELECT 1 FROM agent_messages m WHERE m.dedup_key = 'call-expired:' || calls.call_id)`},
-	{"a call opened by a card that was never sent", `SELECT c.call_id FROM calls c WHERE NOT EXISTS (SELECT 1 FROM telegram_messages m WHERE m.dedup_key = 'card:' || c.event_id || ':' || c.card_version AND m.status = 'SENT')`},
+	{"a call that was opened", `SELECT call_id FROM calls`},
 	{"two inputs of an item", `SELECT session_id || dedup_key FROM agent_messages WHERE dedup_key IS NOT NULL GROUP BY session_id, dedup_key HAVING count(*) > 1`},
 	{"two answers to one question", `SELECT content->>'question' FROM telegram_messages WHERE kind = 'ANSWER' AND content->>'part' = '0' GROUP BY 1 HAVING count(*) > 1`},
 	{"a finished item without a result", `SELECT item_id FROM items i WHERE status = 'DONE' AND coalesce(outcome, '') NOT LIKE 'NO_EVENT%' AND NOT EXISTS (SELECT 1 FROM event_items e WHERE e.item_id = i.item_id)`},

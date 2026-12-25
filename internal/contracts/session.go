@@ -27,6 +27,7 @@ const (
 )
 
 const (
+	QuestionPriority   = rows.QuestionPriority
 	BackgroundPriority = rows.BackgroundPriority
 	WakePriority       = rows.WakePriority
 	ResearchPriority   = rows.ResearchPriority
@@ -117,8 +118,8 @@ func KeyQuestion(telegramID int64) string    { return "telegram:" + strconv.Form
 func KeyCallExpired(callID string) string    { return "call-expired:" + callID }
 func KeyReminder(n int) string               { return "reminder:" + strconv.Itoa(n) }
 func KeyResearch(eventID string) string      { return "research:" + eventID }
-func KeyResearchResumed(eventID string, interruptedSeq int32) string {
-	return KeyResearch(eventID) + ":" + strconv.Itoa(int(interruptedSeq))
+func KeyResearchResumed(eventID string, endedInput int64) string {
+	return KeyResearch(eventID) + ":" + strconv.FormatInt(endedInput, 10)
 }
 func KeyScheduleWakes(watchID string) string { return "wake:" + watchID + ":" }
 func KeyScheduleWake(watchID string, tick time.Time) string {

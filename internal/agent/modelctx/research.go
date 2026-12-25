@@ -2,6 +2,7 @@ package modelctx
 
 import (
 	"context"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -30,22 +31,37 @@ const (
 		"established in this conversation and do not repeat finished work. The times in turn count from this turn. " +
 		"The task is repeated below."
 
+	researchFinal = "RESEARCH, final turn. The research of this event ended without its report, and the first card " +
+		"promised one. Publish now what you have: call publish_research with what you established so far, and say in " +
+		"not_verified what was not verified. Start no new investigation. Tank ends this turn {limit} minutes after it " +
+		"started, at turn.ends_at, and opens no other research turn: a report that is not published now reaches nobody."
+
+	researchLevel = "Judge the level of the event anew from what you found, and give it in the report with a short " +
+		"reason. If the first card was wrong or misleading in anything, say so plainly in card_was_wrong. End with " +
+		"your recommendation for the investor in your own words: what to do, at what risk, and what would change " +
+		"your mind; Tank takes no action of its own."
+
 	researchOwn = "First write your own list of the questions an expert on this token and this kind of event " +
 		"would ask about this specific event. Then answer them, and answer each mandatory question below, " +
 		"with numbers, the calculation and the sources:"
 
+	researchPages = "When fetch_page fails or returns only navigation, go on another way: web_fetch, then the browser, " +
+		"then the site's own public API or another primary source; an exchange is read only with fetch_page. " +
+		"A failed page is no reason to publish early while time remains."
+
 	researchDelivery = "Publish the report with publish_research: one short answer per mandatory question, " +
 		"the verdict, what is not verified, the watch plan, and your own questions with their answers in the " +
-		"free-form field. It reaches the reader once, as one reply to the card. Publish it no later than " +
+		"free-form field. It reaches the reader once, as a reply to the card. Publish it no later than " +
 		"{report} minutes after this turn started, by turn.publish_by, even if the work is not complete, and name in " +
 		"not_verified what you could not check: Tank ends this turn {limit} minutes after it started, at turn.ends_at, " +
 		"and a report that was not published reaches nobody. What you establish after the report goes to the reader " +
-		"with post_finding. Neither is a card: the rules for UPDATE cards stay as they are."
+		"with post_finding."
 
 	researchClock = "The times of this message are UTC. You do not feel time passing: read the clock with `date -u` " +
 		"in the sandbox before every long step and compare it with turn.publish_by. Tank also ends this turn early " +
-		"when a more urgent input of this event arrives, such as a new source, a fired condition or a reader's " +
-		"question; the research then continues in a later turn, unless the report is already published."
+		"when a more urgent input of this event arrives, such as a reader's question or, at most twice in one " +
+		"research, news of the event; the research then continues in a later turn, unless the report is already " +
+		"published. All its turns together have a limit too, so a later turn may be shorter."
 
 	researchWatch = "Decide explicitly whether this event must be watched, and arm the watching before you publish. " +
 		"If it must, set a recurring wake schedule with set_wake_schedule, one-shot conditions with " +
@@ -62,8 +78,8 @@ const (
 
 	wakeDelivery = "If you found something new that matters for a decision, send it with post_finding, short and " +
 		"to the point, with its numbers and sources. If nothing changed, end the turn without sending anything: " +
-		"silence is the right answer then. A change of the event itself follows the ordinary rules " +
-		"(add_observation, then an UPDATE card when they require one)."
+		"silence is the right answer then. A new fact about the event itself goes to report_event: Tank records it " +
+		"and decides whether the reader gets an update card."
 
 	wakeUpkeep = "Switch the schedule off with set_wake_schedule OFF as soon as watching is no longer needed; " +
 		"SET it again when a better question or interval is due. A tick that finds this session busy is skipped, " +
@@ -78,22 +94,28 @@ var researchQuestions = []string{
 	"(b) How big is it in numbers, against the token's market cap, revenue, volume or supply? Show the calculation. " +
 		"If a number cannot be obtained, say exactly which input is missing.",
 	"(c) By what mechanism does it reach the token and its holders?",
-	"(d) What did the market already know, and how did price and flows move before and after the news? " +
+	"(d) Who else wins or loses? Suppliers, partners, competitors, execution venues: name them and their tokens, each with " +
+		"the mechanism, or say that no other is credible. The token of the headline is not always the main one. " +
+		"get_registry gives a start.",
+	"(e) What did the market already know, and how did price and flows move before and after the news? " +
 		"When the data allows, say who traded before the news.",
-	"(e) What is still unknown, and how and when will it be resolved?",
-	"(f) A plain verdict: is this important or not, and why?",
+	"(f) What is still unknown, and how and when will it be resolved?",
+	"(g) A plain verdict: is this important or not, and why?",
 }
 
-func minutes(n float64) string { return strconv.FormatFloat(n, 'f', -1, 64) }
+func minutes(n float64) string { return strconv.FormatFloat(math.Round(10*n)/10, 'f', -1, 64) }
 
-func researchText(limit, report float64, resumed bool) string {
+func researchText(limit, report float64, resumed, final bool) string {
 	filled := strings.NewReplacer("{limit}", minutes(limit), "{report}", minutes(report))
+	if final {
+		return filled.Replace(researchFinal)
+	}
 	lines := []string{researchOpening, researchOwn}
 	if resumed {
 		lines = []string{researchResumed, researchOpening, researchOwn}
 	}
 	lines = append(lines, researchQuestions...)
-	return filled.Replace(strings.Join(append(lines, researchDelivery, researchClock, researchWatch), "\n"))
+	return filled.Replace(strings.Join(append(lines, researchPages, researchLevel, researchDelivery, researchClock, researchWatch), "\n"))
 }
 
 func wakeText(limit float64) string {
@@ -105,11 +127,18 @@ func after(start time.Time, n float64) string {
 }
 
 func (c *Context) research(ctx context.Context, q store.Querier, s rows.Session, message record.Record) (record.Record, error) {
-	text := researchText(c.researchMinutes, c.reportMinutes, record.Truthy(message["resumed"]))
+	limit := c.researchMinutes
+	if own, given := record.Float(message, "turn_minutes"); given && own > 0 {
+		limit = own
+	}
+	report := math.Floor(limit * c.reportMinutes / c.researchMinutes)
+	text := researchText(limit, report, record.Truthy(message["resumed"]), record.Truthy(message["final"]))
+	for _, key := range []string{"turn_minutes", "spent_minutes", "interruptions", "undisturbed"} {
+		delete(message, key)
+	}
 	return c.background(ctx, q, s, message, "research", text, func(start time.Time) record.Record {
 		return record.Record{
-			"started_at": timeprec.ISO(start), "publish_by": after(start, c.reportMinutes),
-			"ends_at": after(start, c.researchMinutes),
+			"started_at": timeprec.ISO(start), "publish_by": after(start, report), "ends_at": after(start, limit),
 		}
 	})
 }

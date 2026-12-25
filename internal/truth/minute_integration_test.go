@@ -54,7 +54,7 @@ func TestTheRunningTimerSeesTheBarsOfTheMinuteItChecks(t *testing.T) {
 	w.put(minute.Add(2*time.Second), bars...)
 	tokenID := uni
 	watchtest.AddWatches(t, w.store, rows.Watch{
-		WatchID: "w", EventID: eventID, TokenID: &tokenID, Kind: rows.WatchMetric, Origin: eventdom.OriginDecision, Text: "below 10",
+		WatchID: "w", EventID: eventID, TokenID: &tokenID, Kind: rows.WatchMetric, Origin: eventdom.OriginAnalyst, Text: "below 10",
 		Expr:      record.Record{"metric": "price.close_vs_level", "window": "W1H", "op": "<", "value": 10.0},
 		ExpiresAt: minute.Add(time.Hour), Status: rows.WatchArmed, CreatedAt: minute.Add(-time.Hour),
 	})

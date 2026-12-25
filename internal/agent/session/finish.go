@@ -2,7 +2,6 @@ package session
 
 import (
 	"context"
-	"encoding/json"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -12,7 +11,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
-	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 )
 
 const reminderPriority = 1
@@ -26,10 +24,11 @@ func (s *Service) finish(ctx context.Context, sessionID string, active input, te
 		if err != nil || session == nil || session.TurnStartedAt == nil {
 			return err
 		}
+		started := *session.TurnStartedAt
 		endTurn(session)
 		session.LastInputAt = later(session.LastInputAt, s.Clock.Now())
-		if yielded && active.Kind == contracts.Research {
-			if err := s.resume(ctx, tx, session, active); err != nil {
+		if active.Kind == contracts.Research {
+			if err := s.continueResearch(ctx, tx, session, active, started, yielded); err != nil {
 				return err
 			}
 		}
@@ -53,21 +52,6 @@ func (s *Service) finish(ctx context.Context, sessionID string, active input, te
 	defer s.mu.Unlock()
 	s.last = sessionID
 	return nil
-}
-
-func (s *Service) resume(ctx context.Context, tx store.Tx, session *rows.Session, active input) error {
-	var research rows.ResearchPayload
-	if err := json.Unmarshal(active.raw, &research); err != nil {
-		return err
-	}
-	report, err := telegramdb.ByKey(ctx, tx, rows.TelegramKeyReport(research.EventID, 0))
-	if err != nil || report != nil {
-		return err
-	}
-	research.Resumed = true
-	_, err = s.add(ctx, tx, *session, contracts.KeyResearchResumed(research.EventID, *active.row.Seq),
-		contracts.ResearchPriority, research)
-	return err
 }
 
 func endTurn(session *rows.Session) {

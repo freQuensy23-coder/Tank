@@ -58,7 +58,7 @@ func TestHostileArgumentsAreRefusedAndNeverAnError(t *testing.T) {
 			if result.Status == rows.ToolError {
 				t.Errorf("%s\n%s", raw[:min(len(raw), 600)], result.Text)
 			}
-			if tool == "record_event" {
+			if tool == "report_event" {
 				w.exec(`UPDATE tank.agent_sessions SET event_id = NULL WHERE session_id = $1`, first.SessionID)
 			}
 		}

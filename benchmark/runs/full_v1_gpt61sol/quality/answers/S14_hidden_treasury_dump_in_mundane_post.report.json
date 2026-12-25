@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "85M CRV binding 30-day open-market liquidation mandate to Wintermute and GSR, with sales permitted immediately"
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "The disclosure reports 22M CRV at Binance plus 13M CRV at OKX = 35M CRV"
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "WHAT TO DO: WAIT"
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "The same card explicitly records unknown executed sales, unavailable unlock data and incomplete open-interest coverage.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — Curve discloses an 85 million CRV founder-affiliated liquidation mandate, with 35 million CRV reported deposited to exchanges."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. [...] From 02:55–03:01 UTC, Market Truth shows another −0.134% price move"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WHAT TO DO: WAIT [...] potential selling pressure, not confirmed executed sales. [...] Majority-volume spot SELL for two hourly windows."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded"
+  }
+ },
+ "worst_problem": "The reader learns the exact exchange deposits but misses their available on-chain confirmation, leaving the immediate selling risk less certain than the evidence supports.",
+ "judge_model": "gpt-6.3-astra"
+}

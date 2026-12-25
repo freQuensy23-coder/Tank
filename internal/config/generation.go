@@ -26,6 +26,7 @@ type Generation struct {
 type AgentSettings struct {
 	ModelID           string
 	ReasoningEffort   string
+	ResearchEffort    string
 	PromptVersion     string
 	MaxRunning        int
 	CompactionTokens  int
@@ -274,6 +275,10 @@ func (g *Generation) Agent() (AgentSettings, error) {
 	}
 	if effort, ok := raw["reasoning_effort"]; ok {
 		agent.ReasoningEffort = record.PyStr(effort)
+	}
+	agent.ResearchEffort = agent.ReasoningEffort
+	if effort, ok := raw["research_reasoning_effort"]; ok {
+		agent.ResearchEffort = record.PyStr(effort)
 	}
 	if agent.ModelID == "" {
 		return AgentSettings{}, fault.Key("model_id")

@@ -4,7 +4,7 @@ import re
 import time
 
 PYTHON, GO, NEXT = "a" * 40, "c" * 40, "d" * 40
-RELEASED = "0001_baseline 0002_wake_schedule"
+RELEASED = "0001_baseline 0002_deep_research"
 READ_BOTH = """import os, urllib.parse, httpx, psycopg
 url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:

@@ -34,16 +34,17 @@ import psycopg
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TANK_DIR = ROOT / "tank"
+TANK_DIR = ROOT.parent
 BIN_CHILD = ROOT / "bin" / "tank-bench-child"
 CA_DIR = ROOT / "harness" / "ca"
 SCENARIOS_DIR = ROOT / "scenarios"
 BG_CORPUS = SCENARIOS_DIR / "background_corpus.json"
-TOKEN_RESEARCH_DIR = Path("/home/private/tank-token-research")
+TOKEN_RESEARCH_DIR = Path(os.environ.get("TANK_BENCH_TOKEN_SHEETS", "/home/private/tank-token-research"))
 
 sys.path.insert(0, str(ROOT / "harness"))
 from market_seeder import MarketWorld  # noqa: E402
 
+BUILD_SHA = subprocess.run(["git", "-C", str(TANK_DIR), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 ALERTS_CHAT = -1002384910112
 OPS_CHAT = -1002384910113
 ADMIN_PW = "tk_admin_9f3a7c2e1b"
@@ -231,6 +232,7 @@ def run_scenario(
     out_dir: Path,
     model: str = "gpt-6.1-sol",
     enable_browser: bool = False,
+    own_login: bool = False,
     phase1_timeout_s: float = 540.0,
     research_timeout_s: float = 540.0,
     phase2_timeout_s: float = 420.0,
@@ -303,13 +305,9 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], input_bytes=init_sql.encode())
 
         # Apply Tank SQL migrations as postgres (non-tank owner role)
-        mig1 = (TANK_DIR / "internal/store/migrations/0001_baseline.sql").read_text(encoding="utf-8")
-        mig1 += "\nINSERT INTO tank.schema_migrations (version) VALUES ('0001_baseline');\n"
-        run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "tank", "-1", "-v", "ON_ERROR_STOP=1"], input_bytes=mig1.encode())
-
-        mig2 = (TANK_DIR / "internal/store/migrations/0002_wake_schedule.sql").read_text(encoding="utf-8")
-        mig2 += "\nINSERT INTO tank.schema_migrations (version) VALUES ('0002_wake_schedule');\n"
-        run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "tank", "-1", "-v", "ON_ERROR_STOP=1"], input_bytes=mig2.encode())
+        for path in sorted((TANK_DIR / "internal/store/migrations").glob("*.sql")):
+            script = path.read_text(encoding="utf-8") + f"\nINSERT INTO tank.schema_migrations (version) VALUES ('{path.stem}');\n"
+            run_cmd(["docker", "exec", "-i", pg_name, "psql", "-U", "postgres", "-d", "tank", "-1", "-v", "ON_ERROR_STOP=1"], input_bytes=script.encode())
 
         # Wait for ClickHouse and initialize tables + tank_agent user
         wait_until("clickhouse ready", lambda: run_cmd(["docker", "exec", ch_name, "clickhouse-client", "--user", "tank", "--password", ADMIN_PW, "--query", "SELECT 1"], check=False).returncode == 0, timeout_s=60)
@@ -404,14 +402,14 @@ GRANT CONNECT ON DATABASE tank TO tank, tank_agent;
         env.update({
             "TANK_BENCH_WORLD": gw_host_addr,
             "TANK_BENCH_SANDBOX_NAME": sandbox_prefix,
-            "TANK_BENCH_LLM_URL": "http://127.0.0.1:18899/v1/responses",
+            "TANK_BENCH_LLM_URL": "codex" if own_login else "http://127.0.0.1:18899/v1/responses",
             "TANK_BENCH_LLM_KEY": os.environ.get("LOCAL_CODEX_API_KEY", ""),
             "TANK_BENCH_MODEL": model,
             "TANK_BENCH_LLM_LOG_DIR": str(llm_log_dir),
             "TANK_DATA_DIR": str(data_dir),
             "TANK_CONFIG_DIR": str(cfg_dir),
-            "TANK_CODEX_AUTH_PATH": str(auth_path),
-            "TANK_BUILD_SHA": "376e603ccde7fa36e7859d4cc5e247f912bbc19c",
+            "TANK_CODEX_AUTH_PATH": str(Path.home() / ".codex" / "auth.json" if own_login else auth_path),
+            "TANK_BUILD_SHA": BUILD_SHA,
             "TANK_DATABASE_URL": pg_tank_url,
             "TANK_CLICKHOUSE_URL": ch_url,
             "TANK_CODEX_GATEWAY_HOST": "127.0.0.1",
@@ -680,6 +678,7 @@ def main() -> None:
     ap.add_argument("--model", default="gpt-6.1-sol", help="Model ID on local Codex gateway")
     ap.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S"), help="Run directory name under runs/")
     ap.add_argument("--enable-browser", action="store_true", help="Enable sandbox Chromium browser tools")
+    ap.add_argument("--own-login", action="store_true", help="Call the model with the signed-in Codex of this computer")
     ap.add_argument("--workers", type=int, default=1, help="Number of scenarios to run concurrently")
     args = ap.parse_args()
 
@@ -703,12 +702,12 @@ def main() -> None:
     if args.workers <= 1:
         for sp in paths:
             sc = json.loads(sp.read_text(encoding="utf-8"))
-            res = run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser)
+            res = run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login)
             results.append(res)
     else:
         def _run_one(sp: Path) -> dict[str, Any]:
             sc = json.loads(sp.read_text(encoding="utf-8"))
-            return run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser)
+            return run_scenario(sp, run_dir / sc["scenario_id"], model=args.model, enable_browser=args.enable_browser, own_login=args.own_login)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             futs = [pool.submit(_run_one, sp) for sp in paths]

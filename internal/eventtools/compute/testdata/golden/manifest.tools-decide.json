@@ -1,0 +1,13 @@
+{
+  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
+  "python_source_modified": false,
+  "python": "3.13.13",
+  "unicode": "15.1.0",
+  "now": "2026-12-24T00:00:00Z",
+  "files": {
+    "markets.jsonl.gz": {
+      "cases": 46,
+      "sha256": "79fdb643372363674597ac2d59ac99472577c8da55d2871d3426a5a894676a59"
+    }
+  }
+}

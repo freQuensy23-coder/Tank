@@ -2,7 +2,6 @@ package eventdom
 
 import (
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -10,8 +9,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
-
-const firstCardTime = 3 * time.Minute
 
 func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 	e := s.Event
@@ -44,8 +41,8 @@ func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 	if e.MergedInto != nil {
 		view["merged_into"] = *e.MergedInto
 	}
-	if e.Class != nil && *e.Class == rows.ClassShock {
-		view["first_card_deadline"] = timeprec.ISO(e.KnownAt.Add(firstCardTime))
+	if e.Class != nil {
+		view["class"] = e.Class.Name()
 	}
 	if live := LiveMilestones(s); len(live) > 0 {
 		view["next_milestone"] = milestoneView(live[0])
@@ -59,14 +56,6 @@ func EventView(s eventsdb.Snapshot, d Derived) record.Record {
 	}
 	if len(d.UntoldMilestones) > 0 {
 		view["milestone_resolved"] = true
-	}
-	if len(d.UntoldCalls) > 0 {
-		ids := make([]string, len(d.UntoldCalls))
-		for i, call := range d.UntoldCalls {
-			ids[i] = call.CallID
-		}
-		slices.Sort(ids)
-		view["call_expired"], view["call_expired_ids"] = true, ids
 	}
 	return view
 }
@@ -134,7 +123,11 @@ func entityViews(entities []rows.Entity) []any {
 func FactView(eventID, readingID string, f rows.Fact) record.Record {
 	evidence := make([]any, len(f.Evidence))
 	for i, citation := range f.Evidence {
-		evidence[i] = record.Record{"item_id": citation.ItemID, "quote": citation.Quote}
+		cited := record.Record{"item_id": citation.ItemID, "quote": citation.Quote}
+		if citation.URL != "" {
+			cited["url"] = citation.URL
+		}
+		evidence[i] = cited
 	}
 	view := record.Record{
 		"claim_id":       f.ID,
@@ -196,30 +189,6 @@ func ReadingView(r rows.Reading) record.Record {
 	}
 }
 
-func ContradictionViews(r rows.Reading, shown []rows.Contradiction) []any {
-	views := make([]any, len(shown))
-	first := len(r.Contradictions) - len(shown)
-	for i, c := range shown {
-		view := record.Record{
-			"contradiction_id": ContradictionID(r.ReadingID, first+i+1),
-			"event_id":         r.EventID,
-			"type":             c.Severity,
-			"description":      c.Text,
-			"evidence":         slices.Clone(c.FactIDs),
-			"detected_at":      timeprec.ISO(r.CreatedAt),
-		}
-		if c.TokenID != nil {
-			view["token_id"] = *c.TokenID
-		}
-		views[i] = view
-	}
-	return views
-}
-
-func ContradictionID(readingID string, n int) string {
-	return strings.Replace(FactID(readingID, n), ".", ".c", 1)
-}
-
 func StageChangeViews(s eventsdb.Snapshot) []any {
 	views, from := []any{}, "RUMOR"
 	for _, change := range StageHistory(s) {
@@ -277,12 +246,6 @@ func WatchView(w rows.Watch) record.Record {
 	}
 	view["expr"] = record.Clone(w.Expr)
 	return view
-}
-
-func Provenance(build string, s rows.Session) record.Record {
-	return record.Record{
-		"build": build, "session_id": s.SessionID, "model": s.Model, "prompt_version": s.PromptVersion,
-	}
 }
 
 func eventTimeView(at *time.Time) record.Record {

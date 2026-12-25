@@ -1,23 +1,16 @@
 package modelctx
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/config"
-	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/identity"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/toolargs"
-)
-
-const (
-	remindersFile = "testdata/golden/reminders.jsonl.gz"
-	turnSeq       = 10
 )
 
 func must(t testing.TB, err error) {
@@ -29,81 +22,83 @@ func must(t testing.TB, err error) {
 
 func build(t testing.TB) *Context {
 	t.Helper()
-	files := map[string][]byte{}
-	for _, name := range []string{"registry.yaml", "sources.yaml", "skills/tank-event-analyst/tools.json"} {
+	current := testkit.Generation(t)
+	const contract = "skills/tank-event-analyst/tools.json"
+	tools, err := current.Bytes(contract)
+	must(t, err)
+	files := map[string][]byte{contract: tools}
+	for _, name := range []string{"registry.yaml", "sources.yaml"} {
 		raw, err := os.ReadFile(filepath.Join("../../toolargs/testdata/config", name))
 		must(t, err)
 		files[name] = raw
 	}
-	gen, err := config.NewTestGeneration(testkit.Generation(t).Settings(), files, "test", "test")
+	gen, err := config.NewTestGeneration(current.Settings(), files, "test", "test")
 	must(t, err)
 	names, err := identity.New(identity.Deps{Gen: gen})
 	must(t, err)
-	contract, err := toolargs.New(toolargs.Deps{Gen: gen, Identity: names})
+	declared, err := toolargs.New(toolargs.Deps{Gen: gen, Identity: names})
 	must(t, err)
-	c, err := New(Deps{Gen: gen, ToolContract: contract})
+	c, err := New(Deps{Gen: gen, ToolContract: declared})
 	must(t, err)
 	return c
 }
 
-func recordedReason(call any) (tool, status, reason string) {
-	parts, _ := call.([]any)
-	return record.PyStr(parts[0]), record.PyStr(parts[1]), record.Str(record.Record{"reason": parts[2]}, "reason")
-}
-
-func TestParity_reminder_text(t *testing.T) {
-	c := build(t)
-	for _, one := range golden.Load(t, remindersFile) {
-		t.Run(one.Name, func(t *testing.T) {
-			args, err := golden.Args(one)
-			must(t, err)
-			var refused []string
-			calls, _ := args[2].([]any)
-			for _, call := range calls {
-				tool, status, reason := recordedReason(call)
-				if reason == "" {
-					reason = status
-				}
-				refused = append(refused, "- "+tool+": "+reason)
-			}
-			message, _ := args[0].(record.Record)
-			got, err := c.reminderText(message, refused)
-			must(t, err)
-			var text string
-			must(t, json.Unmarshal(one.Out, &text))
-			want, err := record.DecodeRecord([]byte(text))
-			must(t, err)
-			if shown := c.contract.Project(got); shown != want["reminder"] {
-				t.Errorf("got  %v\nwant %v", shown, want["reminder"])
-			}
-		})
-	}
-}
-
-func TestPort_item_added_reminder_names_add_observation(t *testing.T) {
-	text, err := build(t).reminderText(record.Record{
-		"reminded_kind": "ITEM_ADDED", "reminder": "1", "reminder_limit": "20",
-	}, nil)
+func reminded(t *testing.T, message record.Record, refused ...string) string {
+	t.Helper()
+	message["reminder"], message["reminder_limit"] = "1", "20"
+	text, err := build(t).reminderText(message, refused)
 	must(t, err)
-	if !strings.Contains(text, `add_observation arguments: {"link": "<CORROBORATION|STATE_UPDATE|DENIAL|CONTRADICTION>"`) ||
-		!strings.Contains(text, "record_event is not available") {
+	for _, gone := range []string{
+		"record_event", "add_observation", "set_assessment", "set_beneficiaries", "get_decision", "publish_card",
+	} {
+		if strings.Contains(text, gone) {
+			t.Errorf("the reminder names %s", gone)
+		}
+	}
+	return text
+}
+
+func TestAReminderAsksForOneReport(t *testing.T) {
+	text := reminded(t, record.Record{"reminded_kind": "NEW_ITEM"}, "- report_event: $.sources[0].quote")
+	for _, part := range []string{
+		"TASK NOT COMPLETE (reminder 1 of 20", "ended without report_event", "same_as", "Do not start new research",
+		`report_event arguments: {"outcome": "EVENT"`, `"class": "<SHOCK|MAJOR|MATERIAL|LOW>"`, `"no_event_reason": "<one sentence>"`,
+		"- report_event: $.sources[0].quote", `"lead": "<one concrete thing to dig into, or null>"`, `"not_confirmed": "<`, `"public_at": {"value": "<`,
+		`"stage": "<`, "A MATERIAL event gets a card only with `lead`",
+	} {
+		if !strings.Contains(text, part) {
+			t.Errorf("the reminder lacks %s in %s", part, text)
+		}
+	}
+	if strings.Contains(text, "relation") {
+		t.Error("a new source has no relation")
+	}
+	text = reminded(t, record.Record{"reminded_kind": "ITEM_ADDED"})
+	if !strings.Contains(text, `"relation": "<NEW_FACT|SAME_FACT|CONTRADICTION|DENIAL|MILESTONE_RESOLVED>"`) || strings.Contains(text, "same_as") {
 		t.Error(text)
 	}
-	for _, absent := range []string{`"is_event"`, "no_event_reason", "merge_into"} {
-		if strings.Contains(text, absent) {
-			t.Errorf("the reminder names %s", absent)
+}
+
+func TestAnEventWithoutAClassIsRemindedOfTheReport(t *testing.T) {
+	text := reminded(t, record.Record{"missing": "ASSESSMENT", "event_id": "EVT-1"}, "- merge_into: refused")
+	for _, part := range []string{
+		"Event EVT-1 of this session has no class", `"relation": "SAME_FACT"`, "merge_into arguments", "- merge_into: refused",
+		`"lead": "<one concrete thing to dig into, or null>"`, "A MATERIAL event gets a card only with `lead`",
+	} {
+		if !strings.Contains(text, part) {
+			t.Errorf("the reminder lacks %s in %s", part, text)
 		}
 	}
 }
 
 func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
-	text := researchText(30, 25, false)
+	text := researchText(30, 25, false, false)
 	lines := strings.Split(text, "\n")
-	if len(lines) != 11 ||
+	if len(lines) != 14 ||
 		!strings.HasPrefix(lines[0], "RESEARCH. The first card of this event was delivered to the reader at message.card_sent_at") {
 		t.Fatalf("%d lines: %s", len(lines), text)
 	}
-	for i, letter := range []string{"(a) ", "(b) ", "(c) ", "(d) ", "(e) ", "(f) "} {
+	for i, letter := range []string{"(a) ", "(b) ", "(c) ", "(d) ", "(e) ", "(f) ", "(g) "} {
 		if !strings.HasPrefix(lines[2+i], letter) {
 			t.Errorf("line %d is %q", 2+i, lines[2+i])
 		}
@@ -114,8 +109,10 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 		"First write your own list of the questions an expert", "primary sources of BOTH sides",
 		"If the counterparty is silent, say so, and say what its silence means",
 		"market cap, revenue, volume or supply? Show the calculation", "say exactly which input is missing",
-		"By what mechanism does it reach the token and its holders", "who traded before the news",
+		"By what mechanism does it reach the token and its holders", "Who else wins or loses?", "competitors, execution venues", "who traded before the news",
 		"What is still unknown, and how and when will it be resolved", "A plain verdict: is this important or not, and why",
+		"When fetch_page fails or returns only navigation, go on another way: web_fetch, then the browser",
+		"A failed page is no reason to publish early while time remains",
 		"Publish the report with publish_research",
 		"no later than 25 minutes after this turn started, by turn.publish_by, even if the work is not complete",
 		"name in not_verified what you could not check", "Tank ends this turn 30 minutes after it started, at turn.ends_at",
@@ -123,7 +120,8 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 		"read the clock with `date -u` in the sandbox before every long step and compare it with turn.publish_by",
 		"Tank also ends this turn early when a more urgent input of this event arrives",
 		"the research then continues in a later turn, unless the report is already published",
-		"goes to the reader with post_finding", "the rules for UPDATE cards stay as they are",
+		"goes to the reader with post_finding", "Judge the level of the event anew", "say so plainly in card_was_wrong",
+		"your recommendation for the investor in your own words",
 		"set_wake_schedule", "set_watch_condition", "check every 30 minutes", "plus a price condition on the token",
 		"send post_finding only when there is something new", "switch the schedule off as soon as watching is no longer needed",
 	} {
@@ -131,7 +129,7 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 			t.Errorf("the text lacks %q", part)
 		}
 	}
-	if other := researchText(45.5, 40, false); !strings.Contains(other, "within about 45.5 minutes") ||
+	if other := researchText(45.5, 40, false, false); !strings.Contains(other, "within about 45.5 minutes") ||
 		!strings.Contains(other, "no later than 40 minutes") || strings.Contains(other, "{") {
 		t.Error(other)
 	}
@@ -141,7 +139,7 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 }
 
 func TestTheTextOfAResumedResearchSaysSoAndRepeatsTheTask(t *testing.T) {
-	text := researchText(30, 25, true)
+	text := researchText(30, 25, true, false)
 	first, rest, _ := strings.Cut(text, "\n")
 	for _, part := range []string{
 		"RESEARCH, continued.", "ended your research turn early because a more urgent input of this event arrived",
@@ -151,8 +149,23 @@ func TestTheTextOfAResumedResearchSaysSoAndRepeatsTheTask(t *testing.T) {
 			t.Errorf("the first line lacks %q", part)
 		}
 	}
-	if rest != researchText(30, 25, false) {
+	if rest != researchText(30, 25, false, false) {
 		t.Error(rest)
+	}
+}
+
+func TestTheFinalTurnOnlyPublishes(t *testing.T) {
+	text := researchText(5, 4, true, true)
+	for _, part := range []string{
+		"RESEARCH, final turn.", "Publish now what you have", "say in not_verified what was not verified",
+		"Start no new investigation", "Tank ends this turn 5 minutes after it started",
+	} {
+		if !strings.Contains(text, part) {
+			t.Errorf("the text lacks %q", part)
+		}
+	}
+	if strings.Contains(text, "\n") || strings.Contains(text, "{") {
+		t.Error(text)
 	}
 }
 

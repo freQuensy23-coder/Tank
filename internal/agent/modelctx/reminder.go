@@ -25,7 +25,12 @@ ORDER BY seq`
 	missingAssessment = "ASSESSMENT"
 	titleLength       = 200
 
-	placeholders = "Replace every <placeholder> with a value; an enum placeholder lists the allowed values separated by |."
+	reportTool    = "report_event"
+	reportedEvent = "EVENT"
+	relations     = "<NEW_FACT|SAME_FACT|CONTRADICTION|DENIAL|MILESTONE_RESOLVED>"
+
+	placeholders = "Replace every <placeholder> with a value; an enum placeholder lists the allowed values separated by |. " +
+		"A MATERIAL event gets a card only with `lead`: give it when you can name one, and null when you cannot."
 	refusedCalls = "Tank refused these calls of your previous turn; correct each input as its reason says and call again:"
 )
 
@@ -98,7 +103,7 @@ func (c *Context) clean(text string) string {
 func (c *Context) reminderText(message record.Record, refused []string) (string, error) {
 	build := c.outcomeReminder
 	if record.Str(message, "missing") == missingAssessment {
-		build = c.assessmentReminder
+		build = c.classReminder
 	}
 	lines, err := build(message, refused)
 	return strings.Join(lines, "\n"), err
@@ -110,58 +115,51 @@ func opening(message record.Record) string {
 }
 
 func (c *Context) outcomeReminder(message record.Record, refused []string) ([]string, error) {
-	added := record.Str(message, "reminded_kind") == string(contracts.ItemAdded)
 	lines := []string{opening(message) +
-		"Your previous turn on this incoming source ended without its outcome. " +
-		"The task is complete only after you return the outcome by calling a tool below with " +
-		"arguments in exactly this format; a turn that ends without it leaves the news item " +
-		"unprocessed. Do it in this turn. The source is the one named in `source`; its full text is " +
-		"earlier in this session."}
-	fill := placeholders
-	forms := []form{{tool: "add_observation"}}
-	if added {
-		lines = append(lines, "This source was routed to the current event, so record_event is not available in this "+
-			"session. Return exactly one outcome: add_observation with link CORROBORATION (repeat "+
-			"coverage, or a source that adds nothing new), STATE_UPDATE, DENIAL or CONTRADICTION.")
+		"Your previous turn on this incoming source ended without report_event, so the news item is still open and the " +
+		"reader knows nothing. Call report_event now, once, with what you already know, and end the turn. The source is " +
+		"the one named in `source`; its full text is earlier in this session. Do not start new research: what nobody " +
+		"has confirmed goes into not_confirmed, and a lookup that failed never blocks the report."}
+	fixed := withOptional(record.Record{"outcome": reportedEvent})
+	if record.Str(message, "reminded_kind") == string(contracts.ItemAdded) {
+		lines = append(lines, "This source was routed to the event of this session, so relation is required: SAME_FACT "+
+			"when it adds nothing new.")
+		fixed["relation"] = relations
 	} else {
-		lines = append(lines, "Return exactly one outcome: record_event with is_event=true when the source asserts a "+
-			"new event claim, even an unverified or LOW-certainty one; or record_event with "+
-			"is_event=false and a non-empty no_event_reason when it asserts none. When it repeats an "+
-			"earlier open event, first record_event, then merge_into with that earlier event's "+
-			"event_id.")
-		fill += " is_event=false requires no_event_reason, and every other required field is still required."
-		forms = []form{
-			{tool: "merge_into"},
-			{tool: "record_event", note: " (is_event=true)", fixed: record.Record{"is_event": true}},
-		}
+		lines = append(lines, "When an open event already covers the same development, name its event_key in same_as.")
 	}
-	lines, err := c.withForms(lines, forms...)
+	lines, err := c.withForms(lines, form{tool: reportTool, fixed: fixed})
 	if err != nil {
 		return nil, err
 	}
-	if !added {
-		lines = append(lines, `record_event rejection: the same record_event arguments with "is_event": false and `+
-			`"no_event_reason": "<non-empty string>" (one concrete sentence why there is no event claim).`)
-	}
-	lines = withRefused(append(lines, fill), refused)
-	return append(lines, "A failed, refused or unfinished lookup (web_search, fetch_page, get_registry, history "+
-		"search) never blocks recording: record with the evidence you have, keep unconfirmed claims "+
-		"verified=false, and note the missing check in checked_sources and public_at.basis."), nil
+	lines = append(lines, `When the source tells of no development that could matter for a token: {"outcome": "NO_EVENT", `+
+		`"no_event_reason": "<one sentence>"}.`, placeholders)
+	return withRefused(lines, refused), nil
 }
 
-func (c *Context) assessmentReminder(message record.Record, refused []string) ([]string, error) {
+func (c *Context) classReminder(message record.Record, refused []string) ([]string, error) {
 	lines := []string{opening(message) +
-		"Your previous turn ended while event " + record.PyStr(message["event_id"]) + ", recorded in this " +
-		"session, has no class: no set_assessment was accepted for it, so Tank cannot judge or " +
-		"publish it. Do it in this turn. When this event repeats an earlier open event (smaller " +
-		"known_to_us_at), call merge_into with that earlier event's event_id. Otherwise, and " +
-		"whenever merge_into is refused, call set_assessment for this event: LOW or MATERIAL is a " +
-		"valid class, and a dimension no accepted claim supports is value null with its rationale."}
-	lines, err := c.withForms(lines, form{tool: "set_assessment"}, form{tool: "merge_into"})
+		"Event " + record.PyStr(message["event_id"]) + " of this session has no class, so Tank cannot decide whether the " +
+		"reader gets a card. Call report_event now, once, with relation SAME_FACT and the class; LOW and MATERIAL are " +
+		"valid answers. When an earlier open event covers the same development, call merge_into with its event_key instead."}
+	lines, err := c.withForms(lines, form{tool: reportTool, fixed: withOptional(record.Record{
+		"outcome": reportedEvent, "relation": "SAME_FACT",
+	})}, form{tool: "merge_into"})
 	if err != nil {
 		return nil, err
 	}
 	return withRefused(append(lines, placeholders), refused), nil
+}
+
+func withOptional(fixed record.Record) record.Record {
+	fixed["lead"] = "<one concrete thing to dig into, or null>"
+	fixed["not_confirmed"] = "<what is not confirmed, or null>"
+	fixed["public_at"] = record.Object{
+		{Key: "value", Value: "<ISO time in UTC; null in place of the object when it is not known>"},
+		{Key: "precision", Value: "<EXACT|HOUR|DAY>"}, {Key: "basis", Value: "<where the time comes from>"},
+	}
+	fixed["stage"] = "<the highest stage the quotes prove, or null>"
+	return fixed
 }
 
 type form struct {

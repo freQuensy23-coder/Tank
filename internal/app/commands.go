@@ -15,15 +15,13 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/outbox"
 	"github.com/freQuensy23-coder/Tank/internal/pipeline"
 	"github.com/freQuensy23-coder/Tank/internal/ratebudget"
-	"github.com/freQuensy23-coder/Tank/internal/reaction"
 	"github.com/freQuensy23-coder/Tank/internal/review"
 	"github.com/freQuensy23-coder/Tank/internal/sources"
 	"github.com/freQuensy23-coder/Tank/internal/tokensheet"
-	"github.com/freQuensy23-coder/Tank/internal/truth"
 )
 
 func (a *App) Review() (*review.Service, error) {
-	return review.New(review.Deps{Store: a.Store, ClickHouse: a.ClickHouse, Clock: a.Clock})
+	return review.New(a.Store)
 }
 
 func (a *App) Market() (*market.Service, error) {
@@ -34,25 +32,6 @@ func (a *App) Market() (*market.Service, error) {
 	return market.New(market.Deps{
 		Store: a.Store, ClickHouse: a.ClickHouse, Gen: a.Gen, Clock: a.Clock, Log: a.Log, Capture: capture,
 	})
-}
-
-func (a *App) Reaction() (_ *reaction.Service, done func(), err error) {
-	prices, err := a.Market()
-	if err != nil {
-		return nil, nil, err
-	}
-	engine, err := truth.New(truth.Deps{
-		Store: a.Store, ClickHouse: a.ClickHouse, Gen: a.Gen, Clock: a.Clock, IDs: a.IDs, Log: a.Log, Market: prices,
-	})
-	if err != nil {
-		return nil, nil, err
-	}
-	made, err := reaction.New(reaction.Deps{Store: a.Store, Truth: engine, Gen: a.Gen, Clock: a.Clock})
-	if err != nil {
-		engine.Close()
-		return nil, nil, err
-	}
-	return made, engine.Close, nil
 }
 
 func (a *App) commandChats(ctx context.Context) (Chats, error) {

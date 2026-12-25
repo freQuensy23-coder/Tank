@@ -10,9 +10,8 @@ import (
 )
 
 const (
-	mergeBlocked = `SELECT EXISTS (SELECT 1 FROM tank.calls WHERE event_id = @absorbed AND closed_at IS NULL)
-	OR EXISTS (SELECT 1 FROM tank.telegram_messages
-		WHERE event_id = @absorbed AND direction = 'OUT' AND kind = 'CARD' AND status = 'PENDING')`
+	mergeBlocked = `SELECT EXISTS (SELECT 1 FROM tank.telegram_messages
+	WHERE event_id = @absorbed AND direction = 'OUT' AND kind = 'CARD' AND status = 'PENDING')`
 
 	mergeTimes = `UPDATE tank.events t SET known_at = LEAST(t.known_at, s.known_at),
 	last_news_at = GREATEST(t.last_news_at, s.last_news_at)

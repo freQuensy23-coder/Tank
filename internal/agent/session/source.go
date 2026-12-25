@@ -26,8 +26,13 @@ const (
   WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
   ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
 
+	headIsUndisturbed = `coalesce((SELECT m.content->'payload'->>'undisturbed' = 'true' FROM tank.agent_messages m
+  WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
+  ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
+
 	urgentWaits = `EXISTS (SELECT 1 FROM tank.agent_messages u
-  WHERE u.session_id = s.session_id AND u.seq IS NULL AND u.priority < @background::smallint)`
+  WHERE u.session_id = s.session_id AND u.seq IS NULL
+    AND u.priority < CASE WHEN ` + headIsUndisturbed + ` THEN @question::smallint + 1 ELSE @background::smallint END)`
 
 	unfinishedSQL = `SELECT s.session_id, s.turn_attempts, s.next_turn_at, ` + headIsBackground + ` AND NOT ` + urgentWaits + ` AS background
 FROM tank.agent_sessions s
@@ -41,6 +46,7 @@ WHERE s.session_id = ANY(@busy::text[]) AND ` + headIsBackground
   SELECT DISTINCT ON (m.session_id) m.session_id, m.priority, m.id
   FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
   WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL AND s.turn_attempts = 0
+    AND (m.priority < @background::smallint OR coalesce(s.next_turn_at <= @now::timestamptz, true))
     AND m.session_id <> ALL(@busy::text[])
   ORDER BY m.session_id, m.priority, m.id)
 SELECT session_id, priority >= @background::smallint AS background FROM first
@@ -72,7 +78,7 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if busy == nil {
 		busy = []string{}
 	}
-	args := pgx.NamedArgs{"busy": busy, "background": contracts.BackgroundPriority}
+	args := pgx.NamedArgs{"busy": busy, "background": contracts.BackgroundPriority, "question": contracts.QuestionPriority}
 	started, err := store.Collect[unfinished](ctx, o.s.Store, unfinishedSQL, args)
 	if err != nil {
 		return nil, err
@@ -100,7 +106,7 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if n == 0 {
 		return due, nil
 	}
-	args["last"], args["n"] = o.s.lastSession(), n
+	args["last"], args["n"], args["now"] = o.s.lastSession(), n, now
 	waiting, err := store.Collect[next](ctx, o.s.Store, nextInputsSQL, args)
 	if err != nil {
 		return nil, err

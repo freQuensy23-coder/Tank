@@ -11,11 +11,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/freQuensy23-coder/Tank/internal/card"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/decision"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/compute"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish"
@@ -52,6 +50,7 @@ type World struct {
 	Folder string
 	Logs   *Logs
 	Tools  *eventtools.Dispatcher
+	Cards  *publish.Cards
 
 	calls, truths int
 }
@@ -91,10 +90,12 @@ func (w *World) Reset() {
 	w.Tools = w.dispatcher(compute.Deps{
 		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Market: w.Market, Truth: w.Truth, OpsCards: w.Ops,
 		Folders: folder(w.Folder),
-	}, publish.Deps{
-		Gen: w.Gen, Clock: w.Clock, Cards: card.New(), Outbox: w.Outbox, OpsCards: w.Ops, AlertsChat: AlertsChat,
-		Log: slog.New(w.Logs),
 	})
+	var err error
+	w.Cards, err = publish.New(publish.Deps{
+		Gen: w.Gen, Clock: w.Clock, Outbox: w.Outbox, AlertsChat: AlertsChat, Log: slog.New(w.Logs),
+	})
+	Must(w.T, err)
 	w.InTx(func(ctx context.Context, tx store.Tx) error {
 		for _, id := range []string{Event, Survivor} {
 			if err := eventsdb.Insert(ctx, tx, rows.Event{
@@ -112,21 +113,17 @@ func (w *World) Reset() {
 	})
 }
 
-func (w *World) dispatcher(calculation compute.Deps, publication publish.Deps) *eventtools.Dispatcher {
+func (w *World) dispatcher(calculation compute.Deps) *eventtools.Dispatcher {
 	w.T.Helper()
 	names, err := identity.New(identity.Deps{Gen: w.Gen})
 	Must(w.T, err)
 	contract, err := toolargs.New(toolargs.Deps{Gen: w.Gen, Identity: names})
 	Must(w.T, err)
-	engine, err := decision.New(decision.Deps{Generation: w.Gen, IDs: w.IDs})
-	Must(w.T, err)
-	calculation.Engine, calculation.Projection = engine, contract
+	calculation.Projection = contract
 	calculated, err := compute.New(calculation)
 	Must(w.T, err)
-	published, err := publish.New(publication)
-	Must(w.T, err)
 	tools, err := eventtools.New(eventtools.Deps{
-		Store: w.Store, Contract: contract, Sets: []contracts.ToolSet{calculated, published}, Secrets: &redact.Set{},
+		Store: w.Store, Contract: contract, Sets: []contracts.ToolSet{calculated}, Secrets: &redact.Set{},
 		Log: slog.New(slog.DiscardHandler),
 	})
 	Must(w.T, err)

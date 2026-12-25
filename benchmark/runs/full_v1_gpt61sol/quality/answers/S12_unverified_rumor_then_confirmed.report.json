@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Neither checked primary source confirmed the report. Silence leaves it unverified; it is not a denial or evidence of live trading."
+  },
+  {
+   "id": "F2",
+   "status": "not_applicable",
+   "words": "Armed an official-confirmation/denial review every 30 minutes for 24 hours, first due December 25 at 03:31 UTC."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — tier10k reports Robinhood plans US spot trading for Lighter (LIT); Robinhood confirmation is unavailable."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "684,564 LIT bought aggressively minus 472,028 LIT sold aggressively = +212,536 LIT; buy share 59.19%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "no earlier dated confirmation of this specific US spot listing. ... On OKX, LIT rose 4.17% before it ... minute closes ending 01:56 and 02:55 UTC."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "The substantial pre-report move and short post-report sample make headline attribution unreliable. WAIT remains the recorded decision pending confirmation and a resolved market-move classification."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "These are limited page checks, not proof the report is false. The report remains MEDIUM certainty and its future listing stage remains unverified."
+  }
+ },
+ "worst_problem": "The reader never received an update that Robinhood had officially confirmed the listing and LIT spot trading was live in 48 US states.",
+ "judge_model": "gpt-6.3-astra"
+}

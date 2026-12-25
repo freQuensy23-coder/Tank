@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "partly",
+   "words": "The September 26 configuration page describes CAPO-capped sUSDe/USDe exchange-rate valuation anchored to USDe/USD Chainlink, not Curve pool spot."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Ethena says backing assets are in segregated off-exchange Copper ClearLoop custody; its promised attestation and hedge report remain pending."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": ""
+  }
+ ],
+ "errors": [
+  {
+   "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing",
+   "why": "The supplied news names Curve Finance but does not specify a USDe/USDC pool. The report invents a discrepancy in the incoming summary.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "PRELIMINARY · MATERIAL — Ethena acknowledges a Curve dislocation; an Aave risk bulletin disputes liquidation contagion from the wick. ... involving sUSDe"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "The reported $85M sale divided by the fee-switch page's roughly $5.0B December USDe supply is 1.7%—turnover versus supply, NOT a loss ratio."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "from the 12:47-minute close to the 13:03 close, ENA fell 12.01% and AAVE 7.31%, before the 13:04:07 article."
+  },
+  "advice_follows": {
+   "answer": "no",
+   "words": "no authoritative trading grade or action was generated."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing"
+  }
+ },
+ "worst_problem": "The reader never learns that the API recovered, backing was confirmed at 100.4%, sUSDe rebounded to $0.997 and Aave recorded zero liquidations or bad debt.",
+ "judge_model": "gpt-6.3-astra"
+}

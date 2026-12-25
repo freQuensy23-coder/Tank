@@ -1,34 +1,28 @@
 package write
 
 import (
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/config"
+	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
 
 var authority = regexp.MustCompile(`^(?:[A-Za-z][A-Za-z0-9+.\-]*:)?//([^/?#]*)`)
 
 type registry struct {
-	owners       map[string]string
-	traded       map[string]bool
-	official     map[string][]string
-	hosts        map[string][]string
-	dependencies []dependency
-}
-
-type dependency struct {
-	entityID    string
-	tokenID     *string
-	layers      []string
-	description string
+	owners   map[string]string
+	official map[string][]string
+	hosts    map[string][]string
+	classes  map[string]string
 }
 
 func readRegistry(gen *config.Generation) (registry, error) {
 	known := registry{
-		owners: map[string]string{}, traded: map[string]bool{}, official: map[string][]string{}, hosts: map[string][]string{},
+		owners: map[string]string{}, official: map[string][]string{}, hosts: map[string][]string{}, classes: map[string]string{},
 	}
 	listed, err := gen.YAML("registry")
 	if err != nil {
@@ -36,11 +30,6 @@ func readRegistry(gen *config.Generation) (registry, error) {
 	}
 	for _, row := range records(listed, "tokens") {
 		known.owners[record.Str(row, "token_id")] = record.Str(row, "entity_id")
-	}
-	for _, row := range records(listed, "instruments") {
-		if id := record.Str(row, "token_id"); id != "" {
-			known.traded[id] = true
-		}
 	}
 	for _, row := range records(listed, "entities") {
 		known.official[record.Str(row, "entity_id")] = record.Strings(row, "official_sources")
@@ -59,48 +48,19 @@ func readRegistry(gen *config.Generation) (registry, error) {
 			hosts = append(hosts, hostOf(address))
 		}
 		known.hosts[record.Str(row, "source_id")] = hosts
-	}
-	compatible, err := gen.YAML("dependency_map")
-	if err != nil {
-		return registry{}, err
-	}
-	for _, row := range records(compatible, "edges") {
-		known.dependencies = append(known.dependencies, readDependency(row))
+		known.classes[record.Str(row, "source_id")] = items.SourceClass(row)
 	}
 	return known, nil
 }
 
-func readDependency(row record.Record) dependency {
-	found := dependency{
-		entityID: record.Str(row, "entity_id"), tokenID: record.StrPtr(row, "token_id"),
-		layers: record.Strings(row, "layers_served"), description: "Registry compatibility candidate",
+func (r registry) classAt(address string) string {
+	host := hostOf(address)
+	for _, id := range slices.Sorted(maps.Keys(r.hosts)) {
+		if host != "" && r.classes[id] == primaryClass && slices.Contains(r.hosts[id], host) {
+			return primaryClass
+		}
 	}
-	if text, given := row["description"].(string); given {
-		found.description = text
-	}
-	return found
-}
-
-func (r registry) registered(tokenID string) bool {
-	_, known := r.owners[tokenID]
-	return known
-}
-
-func (r registry) tokens() map[string]bool {
-	ids := make(map[string]bool, len(r.owners))
-	for id := range r.owners {
-		ids[id] = true
-	}
-	return ids
-}
-
-func (r registry) source(id string) bool {
-	_, known := r.hosts[id]
-	return known
-}
-
-func (r registry) tradable(tokenID string) bool {
-	return r.registered(tokenID) && r.traded[tokenID]
+	return secondaryClass
 }
 
 func (r registry) officialSources(entityIDs, tokenIDs []string) []string {

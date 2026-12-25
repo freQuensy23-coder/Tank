@@ -48,7 +48,7 @@ func snake(key string) string {
 
 func isLiteral(key string) bool {
 	switch key {
-	case "text", "quoted", "title", "quote", "url", "query":
+	case "text", "quoted", "title", "quote", "url", "query", "event_key":
 		return true
 	}
 	return false
@@ -62,15 +62,11 @@ func isDiagnostic(key string) bool {
 	return false
 }
 
-func fieldKind(tool, field string) string {
+func fieldKind(field string) string {
 	switch field {
-	case "evidence":
-		if tool == "set_assessment" || tool == "set_beneficiaries" {
-			return kindClaim
-		}
 	case "item_id":
 		return kindItem
-	case "event_id":
+	case "event_id", "same_as":
 		return kindEvent
 	case "claim_id", "claim_ids", "supersedes_claim_ids":
 		return kindClaim

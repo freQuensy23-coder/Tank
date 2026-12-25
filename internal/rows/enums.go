@@ -85,6 +85,7 @@ const (
 	CardPartial     CardKind = "PARTIAL"
 	CardFull        CardKind = "FULL"
 	CardUpdate      CardKind = "UPDATE"
+	CardFirst       CardKind = "FIRST"
 
 	SheetProposed SheetStatus = "PROPOSED"
 	SheetApproved SheetStatus = "APPROVED"

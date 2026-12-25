@@ -235,7 +235,7 @@
     {
       "id": 36,
       "title": "Publication decisions · calls in range",
-      "description": "Calls of publish_card by the analyst, not events. PUBLISHED may mean that an equal card was already waiting. No call does not explain why publication was never asked for.",
+      "description": "Answers of report_event (publish_card before the first-card release) that decided about a card, not events. PUBLISHED means that a card was queued; the reason says why there was none.",
       "type": "table",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -292,8 +292,8 @@
     },
     {
       "id": 7,
-      "title": "Fired watches of the analyst · used by a decision",
-      "description": "Fired in the selected range. Used means that a later decision took the watch into account; it does not prove that the watch caused it.",
+      "title": "Fired watches of the analyst · by kind",
+      "description": "Conditions, reviews and milestones of the analyst that fired in the selected range.",
       "type": "table",
       "datasource": {
         "type": "grafana-postgresql-datasource",
@@ -315,7 +315,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT kind AS \"Kind\", used_by_a_decision AS \"Used by a decision\", count(*) AS \"Fired watches\"\nFROM tank_metrics.analyst_watches WHERE $__timeFilter(fired_at) GROUP BY 1, 2 ORDER BY 1, 2"
+          "rawSql": "SELECT kind AS \"Kind\", count(*) AS \"Fired watches\"\nFROM tank_metrics.analyst_watches WHERE $__timeFilter(fired_at) GROUP BY 1 ORDER BY 1"
         }
       ]
     },
@@ -380,7 +380,7 @@
     {
       "id": 33,
       "title": "Session start to first importance grade",
-      "description": "First successful set_assessment answer of the session. Median and p95 are in seconds; a session without a grade is left out, not counted as zero.",
+      "description": "First successful report_event with a class in the session (set_assessment before the first-card release). Median and p95 are in seconds; a session without a grade is left out, not counted as zero.",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-postgresql-datasource",

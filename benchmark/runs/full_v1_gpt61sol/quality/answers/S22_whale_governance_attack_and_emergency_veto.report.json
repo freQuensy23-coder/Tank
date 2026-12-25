@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "proposer/recipient 0x1743DFe7EEe92b75B18D4A876dB5027433f27440; sole executable call is ZRX transfer(address,uint256) for 6,062,555 ZRX."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "Treasury lacks ownership of Settler registry and v4 Exchange Proxy."
+  },
+  {
+   "id": "F3",
+   "status": "not_told",
+   "words": "No attributable 0x Labs or proposer response was located."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — 0x Proposal #16 proposes transferring the treasury to its proposer, not activating a fee switch. WHAT: ZRX is 0x's governance token."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "6,062,555 × $0.10258098 = $621,902.83."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The proposal's decoded explorer page is dated 12:55 UTC, before the article; 08:58–12:57 UTC Dec 25, $0.08927125→$0.10101643 = +13.16%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WHAT TO DO: WAIT — Thesis D · Trade D"
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Current quorum/opposition tally, exact vote-close time, execution delay/cancellation powers, current circulating supply/market cap and any completed transfer or sale remain unverified."
+  }
+ },
+ "worst_problem": "The reader never learns that 0x Labs confirmed the attack and delegates effectively defeated it with 46.2M votes against versus 18M in favor.",
+ "judge_model": "gpt-6.3-astra"
+}

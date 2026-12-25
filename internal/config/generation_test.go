@@ -267,15 +267,15 @@ func TestAgentSettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if agent.ModelID != "old" || agent.MaxRunning != 1 || agent.PromptVersion != "p" || agent.ReasoningEffort != "high" || agent.CompactionTokens != 219136 || agent.Raw["model_id"] != "old" {
+	if agent.ModelID != "old" || agent.MaxRunning != 1 || agent.PromptVersion != "p" || agent.ReasoningEffort != "high" || agent.ResearchEffort != "high" || agent.CompactionTokens != 219136 || agent.Raw["model_id"] != "old" {
 		t.Errorf("got %+v", agent)
 	}
-	g = generation(t, map[string]string{"openma.yaml": "model_id: old\n", "agent.yaml": "model_id: new\ncontext_window: 100000\nmax_output_tokens: 1000\n"})
+	g = generation(t, map[string]string{"openma.yaml": "model_id: old\n", "agent.yaml": "model_id: new\nresearch_reasoning_effort: high\ncontext_window: 100000\nmax_output_tokens: 1000\n"})
 	agent, err = g.Agent()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if agent.ModelID != "new" || agent.MaxRunning != 2 || agent.ReasoningEffort != "medium" || agent.CompactionTokens != 94904 {
+	if agent.ModelID != "new" || agent.MaxRunning != 2 || agent.ReasoningEffort != "medium" || agent.ResearchEffort != "high" || agent.CompactionTokens != 94904 {
 		t.Errorf("got %+v", agent)
 	}
 	_, err = generation(t, map[string]string{"openma.yaml": "a: 1\n"}).Agent()
@@ -297,7 +297,7 @@ func TestRepositoryConfigurationResolves(t *testing.T) {
 		t.Errorf("got %q, want %q (%v)", g.ConfigVersion(), want, err)
 	}
 	agent, err := g.Agent()
-	if err != nil || agent.ModelID != "gpt-6.1-sol" || agent.MaxRunning != 2 {
+	if err != nil || agent.ModelID != "gpt-6.1-sol" || agent.MaxRunning != 4 || agent.ReasoningEffort != "medium" || agent.ResearchEffort != "high" {
 		t.Errorf("got %+v, %v", agent, err)
 	}
 	if got := g.Settings(); got.TelegramAlertsChat == "" || got.TelegramOpsChat == "" || got.UserAgent == config.DefaultUserAgent {

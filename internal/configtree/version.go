@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-var versionedSuffixes = map[string]bool{".yaml": true, ".yml": true, ".json": true, ".md": true}
+var versionedSuffixes = map[string]bool{".yaml": true, ".yml": true, ".json": true, ".md": true, ".py": true}
 
 func hidden(relative string) bool {
 	for _, part := range strings.Split(relative, "/") {

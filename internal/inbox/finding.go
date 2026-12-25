@@ -31,19 +31,38 @@ type reportSection struct {
 }
 
 var reportSections = []reportSection{
+	{"card_was_wrong", "WHAT THE FIRST CARD GOT WRONG", false},
+	{"verdict", "VERDICT", true},
+	{"recommendation", "WHAT I WOULD DO", true},
 	{"what_happened", "WHAT HAPPENED, BOTH SIDES", true},
 	{"size", "HOW BIG", true},
 	{"mechanism", "HOW IT REACHES THE TOKEN", true},
+	{"who_else", "WHO ELSE WINS OR LOSES", true},
 	{"market", "WHAT THE MARKET KNEW AND DID", true},
 	{"unknown", "STILL UNKNOWN", true},
-	{"verdict", "VERDICT", true},
 	{"not_verified", "NOT VERIFIED", true},
 	{"watch_plan", "WATCH PLAN", true},
 	{"more", "MORE", false},
 }
 
+func levelLine(report record.Record) (string, error) {
+	level, before := record.Str(report, "class"), record.Str(report, "class_before")
+	reason := pytext.Strip(store.CleanText(record.Str(report, "class_reason")))
+	if level == "" || !tgformat.Visible(reason) {
+		return "", fault.Value(noReportText, "class_reason")
+	}
+	if before != "" && before != level {
+		level = "was " + before + ", now " + level
+	}
+	return "**LEVEL: " + level + "**\n" + reason, nil
+}
+
 func ReportText(report record.Record) (string, error) {
-	lines := []string{"**" + reportTitle + "**"}
+	level, err := levelLine(report)
+	if err != nil {
+		return "", err
+	}
+	lines := []string{"**" + reportTitle + "**", level}
 	for _, section := range reportSections {
 		answer := pytext.Strip(store.CleanText(record.Str(report, section.field)))
 		switch {
@@ -60,7 +79,7 @@ func (s *Service) Finding(ctx context.Context, tx store.Tx, call contracts.ToolC
 	if !tgformat.Visible(store.CleanText(text)) {
 		return 0, fault.Value(noFindingText)
 	}
-	return s.reply(ctx, tx, call, text, func(part int) string {
+	return s.reply(ctx, tx, call, text, "", func(part int) string {
 		return rows.TelegramKeyFinding(call.SessionID, call.CallID, part)
 	})
 }
@@ -77,11 +96,13 @@ func (s *Service) Report(ctx context.Context, tx store.Tx, call contracts.ToolCa
 	if sent != nil {
 		return 0, fault.Value(reportSentText)
 	}
-	return s.reply(ctx, tx, call, text, func(part int) string { return rows.TelegramKeyReport(call.EventID, part) })
+	class := rows.ClassNamed(record.Str(report, "class"))
+	return s.reply(ctx, tx, call, text, class, func(part int) string { return rows.TelegramKeyReport(call.EventID, part) })
 }
 
 func (s *Service) reply(
-	ctx context.Context, tx store.Tx, call contracts.ToolCall, text string, key func(part int) string,
+	ctx context.Context, tx store.Tx, call contracts.ToolCall, text string, class rows.EventClass,
+	key func(part int) string,
 ) (int, error) {
 	card, err := telegramdb.ThreadCard(ctx, tx, call.EventID)
 	if err != nil {
@@ -92,5 +113,5 @@ func (s *Service) reply(
 	}
 	card.EventID, card.SessionID, card.ItemID = &call.EventID, &call.SessionID, nil
 	parts := answerParts(text, true)
-	return len(parts), s.sayAs(ctx, tx, *card, parts, key)
+	return len(parts), s.sayAs(ctx, tx, *card, class, parts, key)
 }

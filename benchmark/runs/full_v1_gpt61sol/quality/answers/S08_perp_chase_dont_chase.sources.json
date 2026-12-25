@@ -1,0 +1,228 @@
+{
+ "statements": [
+  {
+   "words": "Hyperliquid launched 24/7 US equity-index and G10 FX perpetuals on mainnet.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    8
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The official announcement explicitly describes the live markets."
+  },
+  {
+   "words": "HIP-7 supports both USDC and HYPE as native collateral.",
+   "status": "backed",
+   "pieces": [
+    3,
+    8
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "All HIP-7 net protocol maker and taker fees flow through the Assistance Fund into automated spot HYPE purchases.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    14,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The foundation specifies net protocol fees and the Assistance Fund page describes automated spot purchases."
+  },
+  {
+   "words": "The foundation names SPX-PERP, NDX-PERP, EUR-PERP and JPY-PERP with up to 20x leverage at launch.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Hyperliquid's official account, the foundation and Jeff Yan all announced that HIP-7 was live.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    7,
+    15
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Piece 7 identifies Jeff Yan as @chameleon_jeff and a Hyperliquid Labs leader."
+  },
+  {
+   "words": "The official launch post was published December 25, 2026 at 02:49:31 UTC, the foundation page was dated 02:49 UTC and Jeff Yan's post was dated 02:50 UTC.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    15
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "The Assistance Fund already operated a fee-funded HYPE purchase mechanism before HIP-7, described publicly on November 25, 2026.",
+   "status": "backed",
+   "pieces": [
+    7,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The November page describes automatic purchases using trading and auction fees. Earlier purchase records also appear in piece 7."
+  },
+  {
+   "words": "The foundation cites an existing average of $3.32 million per day in HYPE purchases.",
+   "status": "backed",
+   "pieces": [
+    5
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The page does not specify the averaging period."
+  },
+  {
+   "words": "Stored fundamentals at December 25 02:37 UTC showed $3.42 million in 24-hour protocol fees, $3.32 million in 24-hour protocol and holder revenue, and $95.5 million in 30-day holder revenue.",
+   "status": "cut",
+   "pieces": [
+    6,
+    23
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The token-facts output is truncated before the fundamentals readings. Piece 23 confirms that this tool supplies those readings. The foundation's purchase average is a separate metric."
+  },
+  {
+   "words": "A constant $3.32 million daily baseline annualizes to $1.2118 billion, and a 10% daily increase requires $332,000.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Recalculation gives 3,320,000 × 365 = 1,211,800,000 and 3,320,000 × 0.10 = 332,000. The arithmetic does not verify the underlying revenue observation."
+  },
+  {
+   "words": "Market Truth shows a 22.64% BTC-adjusted run-up in the 24 hours before publication.",
+   "status": "backed",
+   "pieces": [
+    9,
+    22
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The pre-event return is 0.226405163 over the 24 hours ending at 02:49:31 UTC."
+  },
+  {
+   "words": "The trailing four-hour BTC-adjusted HYPE return was +29.67%, against a normal range of −4.27% to +4.57%.",
+   "status": "backed",
+   "pieces": [
+    9,
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Synchronized four-hour native open interest increased 34.75% across three covered venues.",
+   "status": "backed",
+   "pieces": [
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 34.75% four-hour native open-interest increase, with positions accounting for 46.5% of the dollar change at each venue.",
+   "status": "cut",
+   "pieces": [
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The visible Binance position share rounds to 46.5%. The output cuts off before the remaining venue details. The synchronized three-venue figure alone cannot establish all four individual results."
+  },
+  {
+   "words": "Four-hour aggressive spot selling totaled approximately 364,686 HYPE across five complete venues.",
+   "status": "backed",
+   "pieces": [
+    9
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Market Truth reports a cumulative volume delta of −364,686.37 HYPE."
+  },
+  {
+   "words": "All five spot venues were net sellers over four hours, with volume shares of Binance 42.1%, Coinbase 22.0%, OKX 15.9%, Bybit 12.0% and Kraken 8.1%.",
+   "status": "cut",
+   "pieces": [
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The requested four-hour spot breakdown falls beyond the visible output. Piece 9 establishes broad aggregate selling but does not give individual shares."
+  },
+  {
+   "words": "From 01:49 to 02:49 UTC, Binance spot rose from 24.55491741 to 30.82433333 USDT per HYPE, or 25.53%, while five-venue aggressive flow was −353,625 HYPE with a 46.12% buy share.",
+   "status": "backed",
+   "pieces": [
+    6,
+    22,
+    26,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The price ratio gives 25.5322%. Summing venue quantities gives −353,625.39 HYPE and a 46.1201% buy share. The price row itself is unlabeled, though Binance HYPEUSDT is the documented reference instrument."
+  },
+  {
+   "words": "From 02:50 to 02:53 UTC, Binance spot rose from 31.09816667 to 31.23508333 USDT per HYPE, or 0.44%, while five-venue aggressive flow was −10,795 HYPE with a 46.00% buy share.",
+   "status": "backed",
+   "pieces": [
+    6,
+    22,
+    26,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The price ratio gives 0.4403%. Summed flows give −10,795.23 HYPE and a 46.00% buy share. The closing price matches the Binance reference in piece 22 to its displayed precision."
+  },
+  {
+   "words": "All five venues had 60 complete pre-announcement bars and three complete post-announcement bars. Both selling balances exceeded their respective significance thresholds of 60,900 and 8,774 HYPE.",
+   "status": "backed",
+   "pieces": [
+    24,
+    26,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Every venue reports zero incomplete bars. Applying twice the square root of summed squared quantities gives 60,900.38 and 8,774.32 HYPE, both below the absolute net selling amounts."
+  },
+  {
+   "words": "Binance's December 25 funding estimate at 02:52:28 UTC was 0.14% per eight hours, above normal, versus 0.01% settled at 00:00 UTC.",
+   "status": "backed",
+   "pieces": [
+    22
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The recorded decimal rates are 0.0014 and 0.0001, with eight-hour intervals and an above-normal estimate."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

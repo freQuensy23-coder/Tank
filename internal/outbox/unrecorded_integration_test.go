@@ -16,11 +16,11 @@ func TestASendThatTheDatabaseRefusesToRecordDoesNotBlockItsLane(t *testing.T) {
 		}
 		return 0, ""
 	})
-	lost := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	lost := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: w.milestones("W1")})
 	next := w.publish(cardSpec{event: "E2", version: 1, kind: rows.CardFull})
 	w.run()
 	w.until(next, "SENT/1")
 	same(t, w.status(lost), "FAILED/1/CheckViolation")
-	same(t, w.openCalls(), "")
+	same(t, w.consumed(), "")
 	w.eventually(func() bool { return len(w.requests()) == 3 })
 }

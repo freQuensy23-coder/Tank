@@ -5,6 +5,7 @@ package write_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -53,19 +54,22 @@ func (w *world) openCall(eventID, token string) {
 
 func TestMergeMovesWorkFactsAndContradictions(t *testing.T) {
 	w := newWorld(t)
-	milestone := `"next_milestone": {"kind": "Vote", "due_at": "2026-12-30", "source_id": "S15"}`
-	earlier, later := w.pair(milestone, `"token_ids": ["uniswap:UNI"]`)
+	earlier, later := w.pair(`"class": "MATERIAL"`)
+	for n, id := range []string{earlier, later} {
+		w.exec(`INSERT INTO tank.watches (watch_id, event_id, kind, origin, text, source_id, due_at, expires_at, status, created_at)
+VALUES ($3, $1, 'MILESTONE', 'ANALYST', 'Vote', 'S15', $2::timestamptz + interval '6 days', $2::timestamptz + interval '7 days', 'ARMED',
+ $2::timestamptz + make_interval(secs => $4))`, id, w.env.Clock.Now(), fmt.Sprint("CND-", n), n)
+	}
 	known, fresh, denial := w.item(3, "S01"), w.item(4, "S01"), w.item(5, "S01")
 	w.exec(`UPDATE tank.items SET status = 'WITH_AGENT', session_id = 'B' WHERE item_id = ANY($1)`, []string{known, fresh})
-	w.ok("B", denial, "add_observation",
-		observation("STATE_UPDATE", claims(claim("STATE", "CANCELLED", "It is cancelled."))))
+	w.ok("B", denial, "report_event", more("NEW_FACT", `"class": "MATERIAL", "stage": "CANCELLED"`, quoted("It is false.", true)))
 	w.input("A", "item:"+known)
 	for _, key := range []string{"item:" + known, "item:" + fresh, "reminder:1", "telegram:7", "watch:X"} {
 		w.input("B", key)
 	}
 	w.cards.taken()
 	shown := w.ok("B", w.list(`SELECT 'ITM-00000000000000000000000002'`), "merge_into", into(earlier))
-	same(t, shown["statement"], "Protocol launches")
+	same(t, shown["statement"], "Protocol launches.")
 	same(t, shown["known_to_us_at"], "2026-12-24T00:00:00Z")
 
 	same(t, w.list(waiting), strings.Join([]string{
@@ -114,16 +118,18 @@ func TestMissingRowsAreNamed(t *testing.T) {
 	_, later := w.pair()
 	const nobody = "EVT-00000000000000000000000099"
 	same(t, w.handle("B", later, "merge_into", record.Record{"event_id": nobody}), "Missing evt.events: "+nobody)
-	same(t, w.handle("B", later, "add_observation", record.Record{"item_id": "ITM-9"}), "Missing ingest.source_items: ITM-9")
-	for _, tool := range []string{"add_observation", "merge_into", "set_assessment", "set_beneficiaries"} {
-		same(t, w.handle("B", nobody, tool, record.Record{}), "Missing evt.events: "+nobody)
-	}
+	given, err := record.DecodeRecord([]byte(more("SAME_FACT", `"item_id": "ITM-9"`)))
+	must(t, err)
+	same(t, w.handle("B", later, "report_event", given), "Missing ingest.source_items: ITM-9")
+	given["item_id"] = "ITM-00000000000000000000000002"
+	same(t, w.handle("B", nobody, "report_event", given), "Missing evt.events: "+nobody)
+	same(t, w.handle("B", nobody, "merge_into", record.Record{}), "Missing evt.events: "+nobody)
 	same(t, w.handle("B", later, "merge_into", record.Record{"event_id": later}), nil)
 }
 
 func TestMergeRefusals(t *testing.T) {
 	w := newWorld(t)
-	earlier, later := w.pair()
+	earlier, later := w.pair(`"class": "LOW"`)
 	w.refused("A", "", "merge_into", into(later), "Merge target must be the earlier event")
 	for _, state := range []string{"CLOSED", "INVALIDATED"} {
 		w.exec(`UPDATE tank.events SET lifecycle = $2 WHERE event_id = $1`, earlier, state)
@@ -131,11 +137,9 @@ func TestMergeRefusals(t *testing.T) {
 		same(t, w.handle("B", later, "merge_into", record.Record{"event_id": earlier}), "Merge target must be an open event")
 	}
 	w.exec(`UPDATE tank.events SET lifecycle = 'OPEN' WHERE event_id = $1`, earlier)
-	const blocked = "The event has an open call or a card waiting to be sent"
+	const blocked = "The event has a card waiting to be sent"
 	w.card(later, "uniswap:UNI")
 	w.openCall(later, "uniswap:UNI")
-	w.refused("B", "", "merge_into", into(earlier), blocked)
-	w.exec(`UPDATE tank.calls SET closed_at = $1, closed_by = 'EXPIRED'`, w.env.Clock.Now())
 	w.exec(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, event_id, card_version, status, created_at)
 VALUES ('OUT', 'CARD', 'card', 1, $1, 1, 'PENDING', $2)`, later, w.env.Clock.Now())
 	w.refused("B", "", "merge_into", into(earlier), blocked)
@@ -146,9 +150,9 @@ VALUES ('OUT', 'CARD', 'card', 1, $1, 1, 'PENDING', $2)`, later, w.env.Clock.Now
 	same(t, w.load(later).Event.Lifecycle, "MERGED")
 }
 
-func TestPort_test_record_event_then_merge_into_reaches_a_fresh_session_of_a_failed_target_once(t *testing.T) {
+func TestAMergeReachesAFreshSessionOfAFailedTargetOnce(t *testing.T) {
 	w := newWorld(t)
-	earlier, later := w.pair()
+	earlier, later := w.pair(`"class": "LOW"`)
 	w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', closed_at = $1 WHERE session_id = 'A'`, w.env.Clock.Now())
 	w.ok("B", "", "merge_into", into(earlier))
 	fresh := w.list(`SELECT session_id FROM tank.agent_sessions WHERE event_id = @id AND status = 'OPEN'`, "id", earlier)
@@ -160,7 +164,7 @@ func TestPort_test_record_event_then_merge_into_reaches_a_fresh_session_of_a_fai
 
 func TestTwoEventsMergedIntoEachOtherAtOnce(t *testing.T) {
 	w := newWorld(t)
-	earlier, later := w.pair()
+	earlier, later := w.pair(`"class": "LOW"`)
 	w.exec(`UPDATE tank.events SET known_at = $1`, testkit.Now())
 	calls := []contracts.ToolCall{
 		w.call("A", "", "merge_into", into(later)), w.call("B", "", "merge_into", into(earlier)),
@@ -177,7 +181,7 @@ func TestTwoEventsMergedIntoEachOtherAtOnce(t *testing.T) {
 	same(t, w.list(`SELECT count(*)::text FROM tank.agent_messages WHERE tool = 'merge_into' AND tool_status = 'ERROR'`), "0")
 }
 
-func TestObservationWaitsForAMergeAndIsRefused(t *testing.T) {
+func TestAReportWaitsForAMergeAndIsRefused(t *testing.T) {
 	w := newWorld(t)
 	earlier, later := w.pair()
 	extra := w.item(3, "S01")
@@ -188,7 +192,7 @@ func TestObservationWaitsForAMergeAndIsRefused(t *testing.T) {
 		if _, err := tx.Exec(ctx, `UPDATE tank.events SET lifecycle = 'MERGED', merged_into = $2 WHERE event_id = $1`, later, earlier); err != nil {
 			return err
 		}
-		call := w.call("B", extra, "add_observation", observation("CORROBORATION"))
+		call := w.call("B", extra, "report_event", more("SAME_FACT"))
 		go func() {
 			defer close(done)
 			result, failure = w.dispatch(call)
@@ -208,12 +212,9 @@ func TestObservationWaitsForAMergeAndIsRefused(t *testing.T) {
 
 func TestMergeShowsWhatTheReaderWasNotTold(t *testing.T) {
 	w := newWorld(t)
-	earlier, later := w.pair()
+	earlier, later := w.pair(`"class": "LOW"`)
 	w.card(earlier, "uniswap:UNI")
-	w.openCall(earlier, "uniswap:UNI")
-	w.exec(`UPDATE tank.calls SET closed_at = $1, closed_by = 'EXPIRED'`, w.env.Clock.Now())
 	w.exec(`INSERT INTO tank.watches (watch_id, event_id, kind, origin, text, source_id, due_at, expires_at, status, fired_at, created_at)
 VALUES ('CND-9', $1, 'MILESTONE', 'ANALYST', 'Vote', 'S15', $2, $2, 'CONFIRMED', $2, $2)`, later, w.env.Clock.Now())
-	shown := w.ok("B", "", "merge_into", into(earlier))
-	same(t, []any{shown["call_expired"], shown["milestone_resolved"]}, []any{true, true})
+	same(t, w.ok("B", "", "merge_into", into(earlier))["milestone_resolved"], true)
 }

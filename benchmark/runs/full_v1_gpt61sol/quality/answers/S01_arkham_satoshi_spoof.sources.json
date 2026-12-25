@@ -1,0 +1,234 @@
+{
+ "statements": [
+  {
+   "words": "Arkham's explorer displayed a 12,400 BTC outflow from an address labeled “Satoshi Nakamoto (Patoshi Pattern)” on December 25, 2026, with a displayed timestamp of 02:46 UTC.",
+   "status": "backed",
+   "pieces": [
+    6,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The page displays that timestamp but does not establish the exact first alert time."
+  },
+  {
+   "words": "The address first appeared on June 18, 2024, was active in October 2025 and was not a 2009 coinbase output.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Mempool.space describes the 12,400 BTC transfer as a cold-wallet sweep.",
+   "status": "backed",
+   "pieces": [
+    8
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "CoinDesk reported a 4.9% Bitcoin decline within minutes after Arkham displayed the alert.",
+   "status": "backed",
+   "pieces": [
+    7
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "CoinDesk explicitly reports the percentage and timing."
+  },
+  {
+   "words": "Arkham's August 27, 2026 methodology describes genuine Patoshi outputs as early-2009 mining outputs with no subsequent activity.",
+   "status": "backed",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "Mempool shows a 12,400 BTC receipt on October 14, 2025 from a BitGo-labeled custody cluster.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    21
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The explorer and API supply the custody attribution."
+  },
+  {
+   "words": "Arkham's and BitGo's fetched X pages showed no announcements over the preceding 24 hours when checked around 02:51 UTC.",
+   "status": "backed",
+   "pieces": [
+    19,
+    24
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Arkham page checked was @Arkham. The subsequent security statement came from @ArkhamIntel."
+  },
+  {
+   "words": "The five covered venues' trailing-24-hour spot volume at 02:47 UTC was 1,396,429.96 BTC, making the transfer 0.888% of that volume.",
+   "status": "backed",
+   "pieces": [
+    6,
+    16,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "12,400 divided by 1,396,429.95800112 times 100 gives 0.887979%."
+  },
+  {
+   "words": "The explorer and API extracts contain abbreviated transaction identifiers and an abbreviated destination.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The explorer shows truncated identifiers and the API supplies a 16-character transaction identifier."
+  },
+  {
+   "words": "Binance BTCUSDT minute closes fell from 76,400 at 02:30 to 73,280.33 at 02:45 and 72,864.38 at 02:47, declines of 4.08% and 4.63% respectively.",
+   "status": "backed",
+   "pieces": [
+    26,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Recalculated declines are approximately 4.0833% and 4.6278%."
+  },
+  {
+   "words": "Coinbase BTC-USD also closed at 76,400 at 02:30 before falling to 73,280.33 at 02:45 and 72,864.38 at 02:47.",
+   "status": "cut",
+   "pieces": [
+    26,
+    29,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Coinbase closes at 02:45 and 02:47 are visible. Piece 29 shows only selected rows, and piece 30 prints the 02:30 close for Binance alone."
+  },
+  {
+   "words": "The decline from the 02:46 close to the 02:47 close was 0.285%, with much of the measured decline preceding the displayed alert timestamp.",
+   "status": "backed",
+   "pieces": [
+    6,
+    26,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "72,864.37777778 divided by 73,072.35555556 minus one gives approximately −0.284619%."
+  },
+  {
+   "words": "Binance net aggressive spot flow was −3,577.33 BTC during 02:26–02:46 and −589.67 BTC during 02:46–02:50 UTC.",
+   "status": "backed",
+   "pieces": [
+    29,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Subtracting aggressive sells from buys reproduces both figures."
+  },
+  {
+   "words": "Coinbase net aggressive spot flow was −1,855.39 BTC during 02:26–02:46 and −314.83 BTC during 02:46–02:50 UTC.",
+   "status": "backed",
+   "pieces": [
+    29,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Recalculated net flows are −1,855.38500054 and −314.82721881 BTC."
+  },
+  {
+   "words": "Both venues had 20/20 complete pre-alert bars and 4/4 complete subsequent bars, and all four absolute flows exceeded twice the square root of summed squared trade sizes.",
+   "status": "backed",
+   "pieces": [
+    23,
+    29,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The completeness counts match. The respective Binance thresholds are 294.34 and 110.09 BTC and Coinbase thresholds are 152.72 and 59.00 BTC."
+  },
+  {
+   "words": "Between 02:25 and 02:49:58, native open interest fell from 67,285.69 to 57,246.07 BTC on Binance and from 19,224.48 to 16,356.02 BTC on Bybit, approximately 14.92% on each venue.",
+   "status": "backed",
+   "pieces": [
+    23,
+    29,
+    30
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both same-source endpoint calculations give approximately −14.9209%."
+  },
+  {
+   "words": "Bybit recorded $5.715 million of long liquidations with a complete feed, while Binance recorded at least $5.715 million with a sampled feed.",
+   "status": "backed",
+   "pieces": [
+    23,
+    29
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both totals and feed flags are visible. The liquidation query's exact time filter is omitted from the displayed command."
+  },
+  {
+   "words": "Arkham explicitly retracted the Satoshi attribution and confirmed that the label was spoofed.",
+   "status": "backed",
+   "pieces": [
+    33,
+    34,
+    36,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The December 25 security statement explicitly retracts the label."
+  },
+  {
+   "words": "Arkham says an unauthorized actor used a compromised internal admin token to relabel a BitGo cold wallet as Satoshi Nakamoto and that no Satoshi coins moved.",
+   "status": "backed",
+   "pieces": [
+    36,
+    41
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The statement identifies the same address and explicitly denies movement of Satoshi coins."
+  },
+  {
+   "words": "Arkham says it revoked access and restored the label.",
+   "status": "backed",
+   "pieces": [
+    34,
+    36,
+    41,
+    43
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The security statement confirms both actions. The explorer search result identifies the restored label as BitGo Institutional Custody."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

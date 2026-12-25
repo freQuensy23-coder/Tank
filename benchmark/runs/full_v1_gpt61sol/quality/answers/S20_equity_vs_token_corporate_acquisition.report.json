@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "At announcement, $850M is corporate equity consideration; disclosed proceeds to 1INCH holders and DAO are $0"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "1IP-88 passed September 27, 2025 and transferred the app, Swap API and commercial infrastructure to Degensoft with no current plans for DAO/token-holder fee sharing."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "WHAT TO DO: WAIT — Thesis D · Trade D"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — PayPal agrees to acquire Degensoft; the equity deal excludes 1inch (1INCH) holders and DAO proceeds."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "Implied pre-news move: 1.278699/1.018325−1 = 25.57%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The 09:02–12:56 price change is 25.57% ... Searches located no earlier acquisition announcement, but cannot exclude one."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WHAT TO DO: WAIT ... Chase risk persists while spot does not confirm. ... Majority-volume spot SELL for two hourly windows."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded ... Price/spot-flow divergence remains unresolved ... No published unlock dataset is available."
+  }
+ },
+ "worst_problem": "The first card says nothing is unverified despite explicitly identifying unresolved market dynamics and missing data.",
+ "judge_model": "gpt-6.3-astra"
+}

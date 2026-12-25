@@ -41,6 +41,12 @@ func (s *Service) Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID
 	if err != nil {
 		return err
 	}
+	var dropped *rows.ResearchPayload
+	if absorbed != "" {
+		if dropped, err = s.unreportedResearch(ctx, tx, absorbed, absorbedID); err != nil {
+			return err
+		}
+	}
 	if absorbed != "" && locked[absorbed].Status == rows.SessionOpen {
 		if err := s.move(ctx, tx, absorbed, target, agentdb.MoveMerge); err != nil {
 			return err
@@ -60,6 +66,11 @@ func (s *Service) Merge(ctx context.Context, tx store.Tx, survivorID, absorbedID
 	}
 	if !added {
 		s.Log.Warn("The session already has this input", "session_id", target.SessionID, "key", key)
+	}
+	if dropped != nil {
+		if err := s.inheritResearch(ctx, tx, target, survivorID, *dropped); err != nil {
+			return err
+		}
 	}
 	return s.OpsCards.Merged(ctx, tx, survivorID, target.SessionID, absorbed)
 }

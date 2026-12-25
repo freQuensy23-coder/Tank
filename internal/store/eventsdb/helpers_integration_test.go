@@ -200,24 +200,6 @@ func startCall(t *testing.T, s *store.Store, c rows.Call) bool {
 	return opened
 }
 
-func endCall(t *testing.T, s *store.Store, eventID, tokenID, by string, now time.Time) bool {
-	t.Helper()
-	var closed bool
-	inTx(t, s, func(ctx context.Context, tx store.Tx) (err error) {
-		closed, err = eventsdb.CloseCall(ctx, tx, eventID, tokenID, by, now)
-		return err
-	})
-	return closed
-}
-
-func callIDs(calls []rows.Call) string {
-	ids := make([]string, len(calls))
-	for i, c := range calls {
-		ids[i] = c.CallID
-	}
-	return strings.Join(ids, " ")
-}
-
 func watchIDs(watches []rows.Watch) string {
 	ids := make([]string, len(watches))
 	for i, w := range watches {

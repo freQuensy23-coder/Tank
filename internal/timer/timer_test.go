@@ -93,7 +93,7 @@ func only(t *testing.T, c clock.Clock, j *journal, steps ...workloop.Step) *Time
 	if err != nil {
 		t.Fatal(err)
 	}
-	timer.steps = timer.steps[len(timer.steps)-len(steps):]
+	timer.steps, timer.opening = timer.steps[len(timer.steps)-len(steps):], nil
 	return timer
 }
 
@@ -264,7 +264,7 @@ func TestTheStepsOfTheContractArePresent(t *testing.T) {
 	for _, s := range timer.steps {
 		names = append(names, s.Name)
 	}
-	want := []string{"EVAL_CONDITIONS", "reviews", "milestones", "schedules", "calls", "refreshes", "lifecycle", "retention", "extra"}
+	want := []string{"EVAL_CONDITIONS", "reviews", "milestones", "schedules", "refreshes", "lifecycle", "retention", "extra"}
 	if !slices.Equal(names, want) {
 		t.Fatalf("steps %v", names)
 	}

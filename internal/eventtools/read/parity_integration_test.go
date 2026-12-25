@@ -48,7 +48,11 @@ func TestParity_lookups(t *testing.T) {
 			}
 			return record.Record{"stored": stored, "shown": object(t, shownEvent(t, string(recorded.Stored)))}, nil
 		},
-	}, golden.CompareOptions{})
+	}, golden.CompareOptions{Ignore: []string{
+		"event_key", "class",
+		"capture_chains", "shown.ems_assessments", "shown.beneficiary_maps", "shown.beneficiary_edges",
+		"shown.event.first_card_deadline",
+	}})
 }
 
 func onlyFailedSessions(row record.Record) bool {

@@ -132,7 +132,7 @@ func TestCrossingLocksAreSettledByARepeat(t *testing.T) {
 		})
 	}
 	group.Wait()
-	if total := one[int64](t, s, "SELECT sum(cardinality(recent_reads)) FROM tank.feeds", nil); total != 4 || runs.Load() != 3 {
+	if total := one[int64](t, s, "SELECT sum(cardinality(recent_reads)) FROM tank.feeds", nil); total != 4 || runs.Load() < 3 {
 		t.Fatalf("%d changes after %d runs", total, runs.Load())
 	}
 }

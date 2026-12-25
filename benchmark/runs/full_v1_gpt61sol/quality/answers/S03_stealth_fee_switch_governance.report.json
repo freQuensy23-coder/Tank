@@ -1,0 +1,56 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "partly",
+   "words": "The December 25 governance post proposes changing the destination of lending fees and paying the proceeds to token stakers through purchases."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "$14.9M × 365/30 = $181.28M/year gross borrower interest; × 15% = $27.19M/year before eligibility adjustments and costs."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "The post's claim of support exceeding 64% of required quorum is not independently verified here; a fraction of required quorum is not equivalent to a passed vote."
+  },
+  {
+   "id": "F4",
+   "status": "told",
+   "words": "Priced: UNPRICED · EVENT 0.03% raw; 0.04% net BTC"
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "The same card identifies incomplete derivatives history, unavailable unlock data and an unresolved market move. It falsely suggests there are no recorded verification gaps.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — Morpho proposes borrower-interest-funded MORPHO buybacks for stakers, with a binding vote scheduled."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$27M/365 = $73,973/day; divided by covered trailing-24h spot turnover of $90.66M = 0.0816%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "The repository described the router at 02:39 UTC, seven minutes before the December 25 proposal. Tank's 02:50 UTC snapshot shows Binance MORPHO +0.0303% from the pre-proposal last trade."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "The stored decision remains WAIT pending governance and better market evidence. Upgrade if spot turns BUY and BROAD with native OI within its normal range."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded"
+  }
+ },
+ "worst_problem": "The alert never explains that this would activate Morpho Blue's first-ever protocol fee switch, leaving readers unaware of the full significance of the proposal.",
+ "judge_model": "gpt-6.3-astra"
+}

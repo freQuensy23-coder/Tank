@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "CoW exclusively executing and settling them and a mandatory 5 bps fee to CoW DAO. ... $9M ÷ cited $64M COW market cap = 14.1%."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "ONDO's direct share from this rail is explicitly excluded. ... 02:21–02:49, after CoW/before BlackRock | −0.302% | +14.476%"
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "CoW Protocol (COW) (PRIMARY · least-repriced) ... 02:21–02:53 window shows COW +0.21% BTC-adjusted ... ONDO +15.53%"
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "STRUCTURAL SHOCK — BlackRock and Ondo make CoW the exclusive settlement engine for live BUIDL/OUSG instant redemptions."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$18B/year × 0.0005 = $9M/year DAO revenue. $9M ÷ cited $7.7M existing annualized DAO revenue = 116.9% incremental"
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "CoW executed/live notice 02:21 UTC; BlackRock release 02:49:29 ... 02:21–02:49, after CoW/before BlackRock | −0.302% | +14.476%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WHAT TO DO: WAIT ... Data HIGH and the move class resolves to spot-led buying ... Majority-volume spot SELL for two hourly windows."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded ... Unlock schedules for both tokens are unavailable, not confirmed empty; incomplete derivatives coverage leaves both move classifications unresolved."
+  }
+ },
+ "worst_problem": "Both cards claim nothing is unverified despite explicitly acknowledging missing data and unresolved questions.",
+ "judge_model": "gpt-6.3-astra"
+}

@@ -46,24 +46,21 @@ func TestAWrongCallIsAUsageError(t *testing.T) {
 		childVariable: "127.0.0.1:1", "PATH": os.Getenv("PATH"), "HOME": t.TempDir(),
 	}}
 	for args, want := range map[string]string{
-		"":                                           "Usage:",
-		"nothing":                                    "No such command 'nothing'.",
-		"review":                                     "Usage:",
-		"review nothing":                             "No such command 'nothing'.",
-		"review show":                                "Missing argument 'EVENT_ID'.",
-		"review list extra":                          "Got unexpected extra argument (extra)",
-		"review list --limit 0":                      "Invalid value for '--limit': 0 is not in the range 1<=x<=",
-		"review list --after x":                      "Invalid value: ",
-		"review list --since never":                  "Invalid value for '--since': ",
-		"review metrics --since 2026-01-01":          "Missing option '--until'.",
-		"review label EVT-1 MISS":                    "Missing option '--reviewer'.",
-		"review label EVT-1 GOOD":                    "Invalid value for 'LABEL': 'GOOD' is not one of ",
-		"review label EVT-1 MISS --reviewer":         "flag needs an argument",
-		"review label EVT-1 MISS --reviewer a":       "MISS requires --miss-reason",
-		"reanalyse --limit 0":                        "Invalid value for '--limit': 0 is not in the range 1<=x<=10000.",
-		"sources recapture S01":                      "Missing argument 'EXTERNAL_IDS...'.",
-		"token-context import a nowhere.md":          "File 'nowhere.md' does not exist.",
-		"replay case.json":                           "Missing option '--database-url'.",
+		"":                                  "Usage:",
+		"nothing":                           "No such command 'nothing'.",
+		"review":                            "Usage:",
+		"review nothing":                    "No such command 'nothing'.",
+		"review metrics":                    "No such command 'metrics'.",
+		"reaction EVT-1":                    "No such command 'reaction'.",
+		"review show":                       "Missing argument 'EVENT_ID'.",
+		"review list extra":                 "Got unexpected extra argument (extra)",
+		"review list --limit 0":             "Invalid value for '--limit': 0 is not in the range 1<=x<=",
+		"review list --after x":             "Invalid value: ",
+		"review list --since never":         "Invalid value for '--since': ",
+		"reanalyse --limit 0":               "Invalid value for '--limit': 0 is not in the range 1<=x<=10000.",
+		"sources recapture S01":             "Missing argument 'EXTERNAL_IDS...'.",
+		"token-context import a nowhere.md": "File 'nowhere.md' does not exist.",
+		"replay case.json":                  "Missing option '--database-url'.",
 		"replay case.json --database-url x --mode y": "Invalid value for '--mode': 'y' is not one of 'fresh-session', 'captured-tools'.",
 		"calibrate nowhere.json --output-dir x":      "File 'nowhere.json' does not exist.",
 		"sessions import":                            "Missing option '--from'.",
@@ -121,15 +118,6 @@ outcome, attempts, next_attempt_at) VALUES ('ITM-1', 'S21', 'one', 'Fee switch',
 known_at, last_news_at) VALUES ('EVT-1', 'Fee switch', '{uniswap:UNI}', '[]', 'OPEN', 'LIVE', true, 'HIGH', now(), now())`)
 	w.told(0, "review", "list")
 	w.told(0, "review", "show", "EVT-1")
-	w.told(0, "review", "metrics", "--since", "2026-01-01T00:00:00Z", "--until", "2026-12-31T00:00:00Z")
-	w.told(0, "review", "label", "EVT-1", "MISS", "--miss-reason", "LATE", "--reviewer", "someone")
-	w.is("MISS", `SELECT reviews -> 0 ->> 'label' FROM events`)
-	if text, code := w.output("reaction", "EVT-1"); code > 1 || strings.Contains(text, "panic") {
-		t.Errorf("reaction: %d %s", code, text)
-	}
-	if text, code := w.output("reaction", "EVT-9"); code != 1 || !strings.Contains(text, "Error: ") {
-		t.Errorf("reaction of an unknown event: %d %s", code, text)
-	}
 	w.sound()
 }
 
@@ -213,7 +201,7 @@ func TestTheOldDatabaseIsConvertedByCommands(t *testing.T) {
 func TestAReplayReproducesItsOwnBundle(t *testing.T) {
 	w := newSharedWorld(t)
 	path := w.replayCase(object{
-		"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "record_event", "arguments": noEvent(), "status": "OK", "result": object{},
+		"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "report_event", "arguments": noEvent(), "status": "OK", "result": object{},
 	})
 	first := w.told(0, "replay", path, "--mode", "captured-tools", "--database-url", testkit.PostgresURL(t))
 	if first["status"] != "COMPLETED" {

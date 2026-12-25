@@ -59,7 +59,9 @@ SELECT ` + messageColumns + ` FROM put ORDER BY id`
 	dropKeysSQL = `DELETE FROM tank.agent_messages WHERE seq IS NULL AND starts_with(dedup_key, @prefix::text)`
 
 	urgentSQL = `SELECT EXISTS (SELECT 1 FROM tank.agent_messages
-  WHERE session_id = @session AND seq IS NULL AND priority < @background::smallint)`
+  WHERE session_id = @session AND seq IS NULL AND priority < @below::smallint)`
+
+	hasInputSQL = `SELECT EXISTS (SELECT 1 FROM tank.agent_messages WHERE kind = 'INPUT' AND dedup_key = @key)`
 
 	dropWaitingSQL = `WITH dropped AS (
   DELETE FROM tank.agent_messages WHERE session_id = @session AND seq IS NULL RETURNING ` + messageColumns + `)
@@ -114,10 +116,15 @@ func DropWaitingKeys(ctx context.Context, tx store.Tx, prefix string) error {
 	return err
 }
 
-func UrgentWaiting(ctx context.Context, q store.Querier, sessionID string) (bool, error) {
+func UrgentWaiting(ctx context.Context, q store.Querier, sessionID string, below int16) (bool, error) {
 	urgent, _, err := store.One[bool](ctx, q, urgentSQL,
-		pgx.NamedArgs{"session": sessionID, "background": rows.BackgroundPriority})
+		pgx.NamedArgs{"session": sessionID, "below": below})
 	return urgent, err
+}
+
+func HasInput(ctx context.Context, q store.Querier, key string) (bool, error) {
+	found, _, err := store.One[bool](ctx, q, hasInputSQL, pgx.NamedArgs{"key": key})
+	return found, err
 }
 
 func AnalysisNumber(ctx context.Context, q store.Querier, sessionID, itemID string) (int, error) {

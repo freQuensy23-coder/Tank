@@ -25,6 +25,7 @@ const (
 	maxRules      = 10
 	defaultHours  = 48
 	defaultWindow = "W1H"
+	directed      = "price.repricing_band"
 
 	asStored = `SELECT @expr::jsonb::text`
 )
@@ -186,9 +187,13 @@ func expressionOf(conditions []any) (record.Record, error) {
 	return record.Record{"all": leaves}, nil
 }
 
+func watchable() []string {
+	return slices.DeleteFunc(condexpr.SupportedMetrics(), func(metric string) bool { return metric == directed })
+}
+
 func leafOf(given record.Record) (record.Record, error) {
 	metric, op, value := record.Str(given, "metric"), record.Str(given, "op"), given["value"]
-	if supported := condexpr.SupportedMetrics(); !slices.Contains(supported, metric) {
+	if supported := watchable(); !slices.Contains(supported, metric) {
 		return nil, fault.Value(
 			"metric is not evaluated by the watch scheduler; use one of %s", strings.Join(supported, ", "))
 	}

@@ -2,7 +2,6 @@ package eventdom_test
 
 import (
 	"encoding/json"
-	"slices"
 	"testing"
 	"time"
 
@@ -11,20 +10,11 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const vectors = "testdata/golden/events.jsonl.gz"
 
 func now() time.Time { return time.Date(2026, time.December, 24, 0, 0, 0, 0, time.UTC) }
-
-func instant(text string) time.Time {
-	at, err := timeprec.ParseTime(text)
-	if err != nil {
-		panic(err)
-	}
-	return at
-}
 
 func ptr[T any](v T) *T { return &v }
 
@@ -44,9 +34,6 @@ func arguments(c golden.Case, targets ...any) error {
 func TestParity_EventRules(t *testing.T) {
 	golden.Run(t, vectors, map[string]func(golden.Case) (any, error){
 		"apply_reading":  applyReading,
-		"least_repriced": leastRepriced,
-		"reconcile":      reconcile,
-		"own_time":       ownTime,
 		"recorded_event": recordedEvent,
 	}, golden.CompareOptions{})
 }
@@ -111,77 +98,6 @@ func applyReading(c golden.Case) (any, error) {
 		"stage": after.Stage, "verified": after.StageVerified, "marker": after.NegativeMarker,
 		"lifecycle": string(after.Lifecycle), "changed": reading.StageAfter != nil, "contradictions": written,
 	}, nil
-}
-
-func leastRepriced(c golden.Case) (any, error) {
-	args, err := golden.Args(c)
-	if err != nil {
-		return nil, err
-	}
-	var beneficiaries rows.Beneficiaries
-	for _, edge := range args[0].([]any) {
-		beneficiaries.Edges = append(beneficiaries.Edges, edge.(record.Record))
-	}
-	newest := map[string]rows.Analysis{}
-	for token, truth := range args[1].(record.Record) {
-		newest[token] = rows.Analysis{TokenID: token, Truth: truth.(record.Record)}
-	}
-	return eventdom.LeastRepriced(beneficiaries, newest), nil
-}
-
-func reconcile(c golden.Case) (any, error) {
-	args, err := golden.Args(c)
-	if err != nil {
-		return nil, err
-	}
-	var asked []eventdom.Condition
-	for _, value := range args[0].([]any) {
-		row := value.(record.Record)
-		asked = append(asked, eventdom.Condition{
-			TokenID: "world:WLD", Role: record.Str(row, "role"), Text: record.Str(row, "human_text"),
-			Expr: record.Map(row, "expr"), ExpiresAt: now().AddDate(0, 0, 7),
-		})
-	}
-	var existing []rows.Watch
-	for _, value := range args[1].([]any) {
-		row := value.(record.Record)
-		watch := rows.Watch{
-			WatchID: record.Str(row, "cond_id"), TokenID: ptr("world:WLD"), Kind: rows.WatchMetric,
-			Origin: eventdom.OriginDecision, Role: record.StrPtr(row, "role"), Text: record.Str(row, "human_text"),
-			Expr: record.Map(row, "expr"), Status: rows.WatchStatus(record.Str(row, "status")),
-			CreatedAt: instant(record.Str(row, "created_at")), ExpiresAt: instant(record.Str(row, "expires_at")),
-		}
-		if row["agent_defined"] == true {
-			watch.Origin, watch.Role = eventdom.OriginAnalyst, nil
-		}
-		existing = append(existing, watch)
-	}
-	plan := eventdom.Reconcile(asked, existing, now())
-	added := []any{}
-	for _, watch := range plan.Add {
-		added = append(added, record.Record{
-			"role": *watch.Role, "expr": watch.Expr, "text": watch.Text, "needs_clear": watch.NeedsClear,
-		})
-	}
-	slices.Sort(plan.Cancel)
-	return record.Record{"keep": plan.Keep, "cancel": plan.Cancel, "add": added}, nil
-}
-
-func ownTime(c golden.Case) (any, error) {
-	args, err := golden.Args(c)
-	if err != nil {
-		return nil, err
-	}
-	row := args[0].(record.Record)
-	event := rows.Event{StageVerified: row["state_verified"] == true, KnownAt: instant(record.Str(row, "known_to_us_at"))}
-	if start, ok := record.Path(row, "event_time", "value").(string); ok {
-		event.EventTime = ptr(instant(start))
-	}
-	if public := record.Str(row, "public_at"); public != "" {
-		event.PublicAt = ptr(instant(public))
-	}
-	at, kind := eventdom.OwnTime(event)
-	return record.Record{"kind": kind, "at": timeprec.ISO(at)}, nil
 }
 
 func recordedEvent(c golden.Case) (any, error) {

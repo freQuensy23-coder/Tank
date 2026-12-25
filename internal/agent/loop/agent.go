@@ -120,7 +120,7 @@ func (r *responder) Stream(
 
 func (t *turn) ask(ctx context.Context, in []llm.Message) (llm.Message, error) {
 	for repeated := false; ; repeated = true {
-		answer, err := t.Model.Generate(ctx, llm.Request{Messages: in, Tools: t.tools, CacheKey: t.id})
+		answer, err := t.Model.Generate(ctx, llm.Request{Messages: in, Tools: t.tools, CacheKey: t.id, Effort: t.given.Effort})
 		overflow := llm.Overflowed(err)
 		if err != nil && (!overflow || repeated) {
 			return nil, err

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
+	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -17,6 +18,8 @@ const (
 	first   = "ITM-00000000000000000000000001"
 	ninth   = "ITM-00000000000000000000000009"
 )
+
+const firstCall = "report it with report_event first"
 
 func TestParity_ModelContext_arguments(t *testing.T) {
 	argumentsAsInPython(t, "arguments.jsonl.gz")
@@ -44,7 +47,11 @@ VALUES ($1, 1, 'INPUT', 'item:' || $2::text || ':2', '{}')`, session, ninth)
 			if call.EventID == "" {
 				call.SessionID = "SES-none"
 			}
-			return c.Arguments(testkit.Context(t), s, call)
+			arguments, err := c.Arguments(testkit.Context(t), s, call)
+			if err != nil && strings.Contains(err.Error(), firstCall) {
+				return nil, fault.Value("%s", strings.Replace(err.Error(), firstCall, "record it with record_event first", 1))
+			}
+			return arguments, err
 		},
 	}, golden.CompareOptions{})
 }
@@ -52,13 +59,13 @@ VALUES ($1, 1, 'INPUT', 'item:' || $2::text || ':2', '{}')`, session, ninth)
 func TestParity_ModelContext_references(t *testing.T) {
 	c, s := contract(t), world(t)
 	golden.Run(t, "testdata/golden/references.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"result": recorded(func(tool string, value any) (string, error) {
+		"result": recorded(asRecorded(func(tool string, value any) (string, error) {
 			described, err := c.Describe(testkit.Context(t), s, value)
 			if err != nil {
 				return "", err
 			}
 			return c.Result(tool, described)
-		}),
+		})),
 	}, golden.CompareOptions{})
 }
 
@@ -68,18 +75,16 @@ func TestFactsAreNamedByReadingAndNumber(t *testing.T) {
 	exec(t, s, `INSERT INTO tank.event_items (reading_id, event_id, item_id, link, facts, created_at)
 VALUES ($1, $2, $3, 'STATE_UPDATE', $4, now())`, reading, current, first,
 		`[{"fact_id":"`+reading+`.1","quote":"numbered","verified":true,"evidence":[{"item_id":"`+first+`"}]}]`)
-	call := contracts.ToolCall{Tool: "set_beneficiaries", SessionID: session, EventID: current}
-	with := func(evidence string) error {
-		call.Raw = []byte(`{"edges":[{"entity_id":"world","token_id":"world:WLD","role":"PRIMARY","layer":"ISSUER_PRODUCT",
-"direction":"POSITIVE","causal_chain":"x","directionality":"BOTH","exposure_score":8,"edge_certainty":"HIGH",
-"evidence":["` + evidence + `"]}]}`)
+	call := contracts.ToolCall{Tool: "propose_token_context_edit", SessionID: session, EventID: current}
+	with := func(claim string) error {
+		call.Raw = []byte(`{"token_id":"world:WLD","updated_markdown":"x","reason":"y","claim_ids":["` + claim + `"]}`)
 		_, err := c.Arguments(testkit.Context(t), s, call)
 		return err
 	}
 	must(t, with(reading+".1"))
 	for _, unknown := range []string{reading, reading + ".2", "OBS-1.1", "CLM-\x00"} {
 		if err := with(strings.ReplaceAll(unknown, "\x00", `\u0000`)); err == nil ||
-			!strings.HasPrefix(err.Error(), "$.edges[0].evidence[0]: no claim has this ID.") {
+			!strings.HasPrefix(err.Error(), "$.claim_ids[0]: no claim has this ID.") {
 			t.Errorf("%q: got %v", unknown, err)
 		}
 	}

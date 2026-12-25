@@ -53,7 +53,7 @@ def test_a_changed_line_is_shown_old_and_new(description: dict[str, Any]) -> Non
 
 def test_an_added_and_a_removed_step_are_both_shown(description: dict[str, Any]) -> None:
     after = copy.deepcopy(description)
-    removed = after["zones"][1]["steps"].pop(3)
+    removed = after["zones"][1]["steps"].pop(4)
     after["zones"][1]["steps"].insert(1, {"id": "added", "by": "code", "title": "Новый шаг"})
     svg = render(difference(description, after))
     assert texts(svg, "gone") == [removed["title"], *removed["lines"]]

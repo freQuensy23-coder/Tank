@@ -248,6 +248,7 @@ roll_capture() {
 roll_services() {
   local v=$1 mode=${2:-}
   roll_capture "$v" || return 1
+  if [ -z "$mode" ] && go_release "$v"; then withdraw_ahead || return 1; fi
   echo "tank recreate ${mode:+in hold }$(date -u +%T)"
   if [ -n "$mode" ]; then hold "$v" || return 1; else compose "$v" up -d --no-deps tank || return 1; fi
   healthy "$PROJECT-tank-1" || { echo "tank not running"; return 1; }

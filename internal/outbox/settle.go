@@ -5,16 +5,13 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
-	"maps"
 	"net/http"
 	"os"
-	"slices"
 	"strconv"
 	"sync"
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
@@ -38,13 +35,6 @@ var (
 )
 
 type effects struct {
-	Decisions map[string]struct {
-		Action            string     `json:"action"`
-		EntryPrice        *pydec.Dec `json:"entry_price"`
-		InvalidationPrice *pydec.Dec `json:"invalidation_price"`
-		TrackingEnded     bool       `json:"tracking_ended"`
-		Actionable        *bool      `json:"actionable"`
-	} `json:"decisions"`
 	Milestones []string `json:"milestone_watch_ids"`
 }
 
@@ -183,7 +173,7 @@ func (l *lane) recordCard(
 	if current == nil || current.MessageID != nil {
 		return errSettledBefore
 	}
-	earlier, err := telegramdb.FirstCard(ctx, tx, event)
+	earlier, err := telegramdb.ThreadCard(ctx, tx, event)
 	if err != nil {
 		return err
 	}
@@ -196,7 +186,7 @@ func (l *lane) recordCard(
 		return err
 	}
 	if sent.card.Kind != rows.CardPreliminary {
-		if err := l.apply(ctx, tx, *sent.card, sent.effects, at); err != nil {
+		if err := eventsdb.ConsumeWatches(ctx, tx, sent.effects.Milestones, at); err != nil {
 			return err
 		}
 	}
@@ -208,32 +198,6 @@ func (l *lane) recordCard(
 		return errSettledBefore
 	}
 	return telegramdb.Hold(ctx, tx, event, at.Add(l.hold))
-}
-
-func (l *lane) apply(ctx context.Context, tx store.Tx, card rows.Card, found effects, at time.Time) error {
-	if err := eventsdb.ConsumeWatches(ctx, tx, found.Milestones, at); err != nil {
-		return err
-	}
-	for _, token := range slices.Sorted(maps.Keys(found.Decisions)) {
-		decision := found.Decisions[token]
-		if decision.TrackingEnded || decision.Actionable != nil && !*decision.Actionable {
-			continue
-		}
-		var err error
-		switch decision.Action {
-		case "START":
-			_, err = eventsdb.OpenCall(ctx, tx, rows.Call{
-				CallID: l.IDs.NewID("call"), EventID: card.EventID, TokenID: token, CardVersion: card.Version, OpenedAt: at,
-				EntryPrice: decision.EntryPrice, InvalidationPrice: decision.InvalidationPrice,
-			})
-		case "EXIT":
-			_, err = eventsdb.CloseCall(ctx, tx, card.EventID, token, "EXIT", at)
-		}
-		if err != nil {
-			return err
-		}
-	}
-	return nil
 }
 
 func (l *lane) Fail(

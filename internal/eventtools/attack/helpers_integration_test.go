@@ -17,12 +17,10 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/session"
-	"github.com/freQuensy23-coder/Tank/internal/card"
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/decision"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/compute"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/plan"
@@ -162,23 +160,19 @@ func newWorld(t *testing.T) *world {
 	})
 	must(t, err)
 	w.work = sessions
-	engine, err := decision.New(decision.Deps{Generation: w.gen, IDs: w.ids})
-	must(t, err)
 	reads, err := read.New(read.Deps{Gen: w.gen, Clock: now, Identity: names, Market: market{}})
 	must(t, err)
 	pages, err := web.New(web.Deps{Gen: w.gen, Clock: now, Searcher: internet{}, PageFetcher: internet{}, Log: quiet})
 	must(t, err)
+	cards, err := publish.New(publish.Deps{Gen: w.gen, Clock: now, Outbox: box, AlertsChat: scenario.AlertsChat, Log: quiet})
+	must(t, err)
 	writes, err := write.New(write.Deps{
-		Gen: w.gen, Identity: names, Sessions: sessions, OpsCards: w.cards, Clock: now, IDs: w.ids,
+		Gen: w.gen, Identity: names, Sessions: sessions, OpsCards: w.cards, Cards: cards, Clock: now, IDs: w.ids,
 	})
 	must(t, err)
 	computed, err := compute.New(compute.Deps{
-		Store: w.base.Store, Gen: w.gen, Clock: now, IDs: w.ids, Market: market{}, Truth: truths{w}, Engine: engine,
+		Store: w.base.Store, Gen: w.gen, Clock: now, IDs: w.ids, Market: market{}, Truth: truths{w},
 		OpsCards: w.cards, Folders: sessions, Projection: contract,
-	})
-	must(t, err)
-	published, err := publish.New(publish.Deps{
-		Gen: w.gen, Clock: now, Cards: card.New(), Outbox: box, OpsCards: w.cards, AlertsChat: scenario.AlertsChat, Log: quiet,
 	})
 	must(t, err)
 	planned, err := plan.New(plan.Deps{Gen: w.gen, Clock: now, IDs: w.ids, TokenSheets: sheets})
@@ -188,7 +182,7 @@ func newWorld(t *testing.T) *world {
 	}
 	w.tools, err = eventtools.New(eventtools.Deps{
 		Store: w.base.Store, Contract: contract, Secrets: redact.NewSet(), Log: quiet,
-		Sets: []contracts.ToolSet{reads, pages, writes, computed, published, planned, sessions},
+		Sets: []contracts.ToolSet{reads, pages, writes, computed, planned, sessions},
 	})
 	must(t, err)
 	_, err = sheets.Import(w.ctx(), token, sheetText, now.Now())
@@ -259,7 +253,7 @@ func (w *world) item(n int, sessionID string) string {
 	w.t.Helper()
 	id := fmt.Sprintf("ITM-%026d", n)
 	w.exec(`INSERT INTO tank.items (item_id, source_id, external_id, title, observed_at, status, session_id)
-VALUES ($1::text, 'S01', $1::text, 'Title', $2, 'WITH_AGENT', $3)`, id, w.base.Clock.Now(), sessionID)
+VALUES ($1::text, 'S01', $1::text, 'Protocol launches', $2, 'WITH_AGENT', $3)`, id, w.base.Clock.Now(), sessionID)
 	w.base.InTx(func(ctx context.Context, tx store.Tx) error { return w.cards.Items(ctx, tx, id) })
 	return id
 }

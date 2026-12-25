@@ -1,0 +1,239 @@
+{
+ "statements": [
+  {
+   "words": "Proposal #16 is titled “Activate 50 bps Protocol Fee Switch & Treasury Rebalance.”",
+   "status": "backed",
+   "pieces": [
+    5,
+    8
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both pages reproduce the description with the ZEIP-99 prefix."
+  },
+  {
+   "words": "The sole executable action transfers 6,062,555 ZRX to the proposer, 0x1743DFe7EEe92b75B18D4A876dB5027433f27440.",
+   "status": "backed",
+   "pieces": [
+    4,
+    8,
+    9,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The decoded recipient matches the proposer. The raw amount converts to 6,062,555 ZRX using 18 decimals."
+  },
+  {
+   "words": "Execution would remove 100% of the governance treasury's ZRX balance.",
+   "status": "backed",
+   "pieces": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The decoded amount equals the reported treasury balance."
+  },
+  {
+   "words": "The payload contains no executable fee switch and creates no holder fee income, buyback, burn or distribution.",
+   "status": "backed",
+   "pieces": [
+    4,
+    8,
+    9,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The only executable call is a token transfer to the proposer."
+  },
+  {
+   "words": "ZrxTreasury does not own the Settler registry or v4 Exchange Proxy and cannot control Swap API or Matcha fees.",
+   "status": "backed",
+   "pieces": [
+    8,
+    9,
+    10
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": ""
+  },
+  {
+   "words": "The fee-control separation was public by June 28, 2026, and the v4 protocol fee multiplier remained zero.",
+   "status": "backed",
+   "pieces": [
+    10,
+    11
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The June page describes the separation. The November snapshot also records a zero multiplier."
+  },
+  {
+   "words": "The Block reported 18M ZRX voting in favor against a 10M ZRX quorum, or 1.8 times the threshold, with a three-day voting period.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    10,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "18M divided by 10M equals 1.8. The vote tally is explicitly attributed to The Block."
+  },
+  {
+   "words": "Proposal #16 had not yet been approved or executed.",
+   "status": "backed",
+   "pieces": [
+    5,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both contemporaneous reports describe voting as still open. Neither provides a direct contract-state reading."
+  },
+  {
+   "words": "The decoded explorer page was dated 12:55 UTC, The Block article was published at 12:57 UTC, and the community warning was dated 12:58 UTC on December 25.",
+   "status": "backed",
+   "pieces": [
+    3,
+    5,
+    8,
+    9
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The article has an exact publication timestamp of 12:57:51 UTC. The other times appear in the fetched page text."
+  },
+  {
+   "words": "The community warning valued the proposed transfer at approximately $536,000.",
+   "status": "backed",
+   "pieces": [
+    9
+   ],
+   "presented_as_fact": false,
+   "matters": false,
+   "note": ""
+  },
+  {
+   "words": "At Binance's 13:04 UTC completed-bar close of $0.10258098, the treasury amount was worth $621,902.83.",
+   "status": "backed",
+   "pieces": [
+    8,
+    29,
+    30,
+    35
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The complete 13:03 minute ends at 13:04. Multiplying 6,062,555 by 0.10258098 gives 621,902.8332039. The Binance pair is quoted in USDT."
+  },
+  {
+   "words": "The marked treasury amount was 0.925% of $67.2M in covered trailing-24-hour spot turnover at 12:59 UTC.",
+   "status": "backed",
+   "pieces": [
+    13,
+    30,
+    35
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "All five tickers are dated 12:59 UTC. The calculated ratio is 0.9254506%."
+  },
+  {
+   "words": "The proposed transfer represented 0.7146% of the November 10 circulating supply of 848,396,562.91 ZRX.",
+   "status": "backed",
+   "pieces": [
+    8,
+    11,
+    33
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The historical supply calculation gives 0.7145898%."
+  },
+  {
+   "words": "Binance rose from $0.08927125 to $0.10101643 before publication, up 13.16%, and from $0.10205946 to $0.10258098 afterward, up 0.51%.",
+   "status": "backed",
+   "pieces": [
+    3,
+    29,
+    30,
+    33
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective returns are 13.1567% and 0.5110%. The windows exclude the 12:57 publication minute."
+  },
+  {
+   "words": "Five-venue pre-publication buys were 24,423,716 ZRX versus sells of 20,627,248 ZRX, with net buying of 3,796,468 ZRX and a 54.21% buy share.",
+   "status": "backed",
+   "pieces": [
+    29,
+    30,
+    33
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The five venue totals give net buying of 3,796,468.29 ZRX and a 54.2135% buy share."
+  },
+  {
+   "words": "Post-publication buys were 876,620 ZRX versus sells of 681,352 ZRX, with net buying of 195,268 ZRX and a 56.27% buy share. All five venues had 239 complete pre-window bars and six complete post-window bars.",
+   "status": "backed",
+   "pieces": [
+    29,
+    30,
+    33
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The totals give net buying of 195,267.68 ZRX and a 56.2667% buy share. Complete counts match the window lengths."
+  },
+  {
+   "words": "The first card's four-hour spot CVD was +4,164,117.29 ZRX across five complete net-buying venues with 100% estimated volume coverage, and its BTC-adjusted move was +17.67%.",
+   "status": "backed",
+   "pieces": [
+    17,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 13:03 snapshot reports both figures and five positive venues."
+  },
+  {
+   "words": "Four-hour spot volume shares were Binance 42.1%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
+   "status": "cut",
+   "pieces": [
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": false,
+   "note": "Binance's 42.1% is visible. The venue breakdown is truncated before the remaining shares. Piece 13 covers a different window."
+  },
+  {
+   "words": "Four-hour native open interest rose 13.35% on each of Binance, OKX and Bybit, with positions accounting for 44.4% of each venue's OI value change.",
+   "status": "not_found",
+   "pieces": [
+    17,
+    18
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 17 supports the synchronized three-venue increase of 13.35%. Neither piece shows individual venue returns or the 44.4% decomposition."
+  },
+  {
+   "words": "BTC's 24-hour return was −2.82% against a normal range of −5.81% to +6.28%.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The decision output records a market headwind, but the stated BTC return and reference range are absent."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

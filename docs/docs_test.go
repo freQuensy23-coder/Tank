@@ -1,6 +1,7 @@
 package docs_test
 
 import (
+	"encoding/json"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -15,6 +16,8 @@ import (
 const guideFile = "config/skills/tank-data/references/DATA_GUIDE.md"
 
 var (
+	goneTool = regexp.MustCompile(`\b(?:record_event|add_observation|set_assessment|set_beneficiaries|get_decision|publish_card)\b`)
+	toolRow  = regexp.MustCompile("(?m)^\\| `([a-z_]+)\\(")
 	sqlBlock = regexp.MustCompile("(?s)```sql\n(.*?)```")
 	gone     = regexp.MustCompile(`\b(?:(?:ingest|evt|ana|ops|reg|scout|qa)\.[a-z_]+\b|` +
 		`out\.(?:alerts|deliveries|ops_notices|ops_cards|evidence_bundles|reaction_checkpoints|user_questions)|` +
@@ -101,6 +104,40 @@ func TestNoTextNamesATableThatIsGone(t *testing.T) {
 	}
 }
 
+func TestNoTextNamesAToolThatIsGone(t *testing.T) {
+	names := append(texts(t), "diagrams/tank_v0_product_view.json", "config/thresholds.yaml", "config/openma.yaml")
+	for _, name := range names {
+		for number, line := range strings.Split(read(t, name), "\n") {
+			if found := goneTool.FindString(line); found != "" {
+				t.Errorf("%s:%d names the tool %q", name, number+1, found)
+			}
+		}
+	}
+}
+
+func TestTheDesignListsTheToolsOfTheAnalyst(t *testing.T) {
+	var declared []struct {
+		Name string `json:"name"`
+	}
+	if err := json.Unmarshal([]byte(read(t, "config/skills/tank-event-analyst/tools.json")), &declared); err != nil {
+		t.Fatal(err)
+	}
+	var want, documented []string
+	for _, tool := range declared {
+		want = append(want, tool.Name)
+	}
+	_, table, _ := strings.Cut(read(t, "03_Tank_V0_Technical_Design.md"), "\nTools, all executed inside Tank;")
+	table, _, _ = strings.Cut(table, "\nTool arguments and the agent's context.")
+	for _, row := range toolRow.FindAllStringSubmatch(table, -1) {
+		documented = append(documented, row[1])
+	}
+	slices.Sort(want)
+	slices.Sort(documented)
+	if len(want) == 0 || !slices.Equal(documented, want) {
+		t.Errorf("the design lists the tools %v, tools.json declares %v", documented, want)
+	}
+}
+
 func TestTheSkillsAreThoseOfTheAnalyst(t *testing.T) {
 	folders, err := os.ReadDir(filepath.Join(testkit.RepoRoot(t), "config", "skills"))
 	if err != nil {
@@ -112,6 +149,24 @@ func TestTheSkillsAreThoseOfTheAnalyst(t *testing.T) {
 	}
 	if want := []string{"tank-data", "tank-event-analyst"}; !slices.Equal(names, want) {
 		t.Errorf("skills %v, want %v", names, want)
+	}
+}
+
+func TestTheSkillAllowsWhatTheToolsAllow(t *testing.T) {
+	skill := read(t, "config/skills/tank-event-analyst/SKILL.md")
+	for start, wanted := range map[string]string{
+		"- `schedule_milestone`: ":        "It works at any time",
+		"- Collect no market data, ":      "see `schedule_milestone` below",
+		"`propose_token_context_edit` ":   "record it first with `report_event`",
+		"- `not_confirmed` ":              "whenever no source is `verified`",
+		"- Look beyond the token ":        "`who_else`",
+		"When the answer is POSSIBLY_THE": "`same_as`",
+	} {
+		_, rest, _ := strings.Cut(skill, "\n"+start)
+		line, _, _ := strings.Cut(rest, "\n")
+		if !strings.Contains(line, wanted) {
+			t.Errorf("the line %q of the skill does not say %q: %q", start, wanted, line)
+		}
 	}
 }
 
@@ -127,5 +182,16 @@ func TestTheGuideKeepsTheHeadingsOfRefusals(t *testing.T) {
 	}
 	if found := examples(t); len(found) < 25 {
 		t.Errorf("only %d SQL examples found", len(found))
+	}
+}
+
+func TestNoExampleNamesAnAggregateLikeItsColumn(t *testing.T) {
+	aggregate := regexp.MustCompile(`\((\w+)\) AS (\w+)`)
+	for _, one := range examples(t) {
+		for _, found := range aggregate.FindAllStringSubmatch(one.statement, -1) {
+			if found[1] == found[2] {
+				t.Errorf("%s: %s", one.file, found[0])
+			}
+		}
 	}
 }

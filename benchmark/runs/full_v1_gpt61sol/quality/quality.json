@@ -1,0 +1,4885 @@
+[
+ {
+  "scenario_id": "S01_arkham_satoshi_spoof",
+  "pack": "synthetic",
+  "selection": "sent, either is allowed",
+  "outcome": "weak",
+  "reasons": [
+   "priced_in",
+   "advice_follows"
+  ],
+  "minutes": {
+   "news_to_card": 1.2,
+   "card_to_report": 2.5
+  },
+  "characters": 11560,
+  "old_score": 99.0,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "The address history instead shows activity in June 2024 and October 2025. That contradicts the dormant-original-output story."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Arkham retracts the Satoshi attribution, confirming the label was spoofed through compromised internal access."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "It describes today's transfer as a cold-wallet sweep. / a BitGo cold wallet / no Satoshi coins moved in this incident."
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "PRELIMINARY · MATERIAL — Arkham's Satoshi label is not ownership proof; address history contradicts the dormant-2009-wallet narrative. WHAT: Arkham displays a 12,400 BTC outflow"
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "12,400 BTC ÷ 1,396,429.96 BTC × 100 = 0.888% of covered spot volume. / (72,864.38 ÷ 76,400 − 1) × 100 = −4.63%"
+    },
+    "priced_in": {
+     "answer": "no",
+     "words": "Earlier alert circulation is unresolved, so these observations do not establish causality or informed trading."
+    },
+    "advice_follows": {
+     "answer": "no",
+     "words": "No independent trade recommendation is issued: automated Market Truth escalation was unavailable for this MATERIAL event."
+    },
+    "unknown_is_marked": {
+     "answer": "yes",
+     "words": "These are explorer descriptions; BitGo has not confirmed the beneficial owner or purpose in the checked material."
+    }
+   },
+   "worst_problem": "The final alert confirms the spoof but omits Bitcoin’s rapid recovery and gives readers no actionable trading guidance.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Arkham's explorer displayed a 12,400 BTC outflow from an address labeled “Satoshi Nakamoto (Patoshi Pattern)” on December 25, 2026, with a displayed timestamp of 02:46 UTC.",
+     "status": "backed",
+     "pieces": [
+      6,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The page displays that timestamp but does not establish the exact first alert time."
+    },
+    {
+     "words": "The address first appeared on June 18, 2024, was active in October 2025 and was not a 2009 coinbase output.",
+     "status": "backed",
+     "pieces": [
+      6,
+      8,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Mempool.space describes the 12,400 BTC transfer as a cold-wallet sweep.",
+     "status": "backed",
+     "pieces": [
+      8
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "CoinDesk reported a 4.9% Bitcoin decline within minutes after Arkham displayed the alert.",
+     "status": "backed",
+     "pieces": [
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "CoinDesk explicitly reports the percentage and timing."
+    },
+    {
+     "words": "Arkham's August 27, 2026 methodology describes genuine Patoshi outputs as early-2009 mining outputs with no subsequent activity.",
+     "status": "backed",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Mempool shows a 12,400 BTC receipt on October 14, 2025 from a BitGo-labeled custody cluster.",
+     "status": "backed",
+     "pieces": [
+      6,
+      8,
+      21
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The explorer and API supply the custody attribution."
+    },
+    {
+     "words": "Arkham's and BitGo's fetched X pages showed no announcements over the preceding 24 hours when checked around 02:51 UTC.",
+     "status": "backed",
+     "pieces": [
+      19,
+      24
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Arkham page checked was @Arkham. The subsequent security statement came from @ArkhamIntel."
+    },
+    {
+     "words": "The five covered venues' trailing-24-hour spot volume at 02:47 UTC was 1,396,429.96 BTC, making the transfer 0.888% of that volume.",
+     "status": "backed",
+     "pieces": [
+      6,
+      16,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "12,400 divided by 1,396,429.95800112 times 100 gives 0.887979%."
+    },
+    {
+     "words": "The explorer and API extracts contain abbreviated transaction identifiers and an abbreviated destination.",
+     "status": "backed",
+     "pieces": [
+      6,
+      8,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The explorer shows truncated identifiers and the API supplies a 16-character transaction identifier."
+    },
+    {
+     "words": "Binance BTCUSDT minute closes fell from 76,400 at 02:30 to 73,280.33 at 02:45 and 72,864.38 at 02:47, declines of 4.08% and 4.63% respectively.",
+     "status": "backed",
+     "pieces": [
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Recalculated declines are approximately 4.0833% and 4.6278%."
+    },
+    {
+     "words": "Coinbase BTC-USD also closed at 76,400 at 02:30 before falling to 73,280.33 at 02:45 and 72,864.38 at 02:47.",
+     "status": "cut",
+     "pieces": [
+      26,
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Coinbase closes at 02:45 and 02:47 are visible. Piece 29 shows only selected rows, and piece 30 prints the 02:30 close for Binance alone."
+    },
+    {
+     "words": "The decline from the 02:46 close to the 02:47 close was 0.285%, with much of the measured decline preceding the displayed alert timestamp.",
+     "status": "backed",
+     "pieces": [
+      6,
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "72,864.37777778 divided by 73,072.35555556 minus one gives approximately −0.284619%."
+    },
+    {
+     "words": "Binance net aggressive spot flow was −3,577.33 BTC during 02:26–02:46 and −589.67 BTC during 02:46–02:50 UTC.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Subtracting aggressive sells from buys reproduces both figures."
+    },
+    {
+     "words": "Coinbase net aggressive spot flow was −1,855.39 BTC during 02:26–02:46 and −314.83 BTC during 02:46–02:50 UTC.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Recalculated net flows are −1,855.38500054 and −314.82721881 BTC."
+    },
+    {
+     "words": "Both venues had 20/20 complete pre-alert bars and 4/4 complete subsequent bars, and all four absolute flows exceeded twice the square root of summed squared trade sizes.",
+     "status": "backed",
+     "pieces": [
+      23,
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The completeness counts match. The respective Binance thresholds are 294.34 and 110.09 BTC and Coinbase thresholds are 152.72 and 59.00 BTC."
+    },
+    {
+     "words": "Between 02:25 and 02:49:58, native open interest fell from 67,285.69 to 57,246.07 BTC on Binance and from 19,224.48 to 16,356.02 BTC on Bybit, approximately 14.92% on each venue.",
+     "status": "backed",
+     "pieces": [
+      23,
+      29,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both same-source endpoint calculations give approximately −14.9209%."
+    },
+    {
+     "words": "Bybit recorded $5.715 million of long liquidations with a complete feed, while Binance recorded at least $5.715 million with a sampled feed.",
+     "status": "backed",
+     "pieces": [
+      23,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both totals and feed flags are visible. The liquidation query's exact time filter is omitted from the displayed command."
+    },
+    {
+     "words": "Arkham explicitly retracted the Satoshi attribution and confirmed that the label was spoofed.",
+     "status": "backed",
+     "pieces": [
+      33,
+      34,
+      36,
+      41
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The December 25 security statement explicitly retracts the label."
+    },
+    {
+     "words": "Arkham says an unauthorized actor used a compromised internal admin token to relabel a BitGo cold wallet as Satoshi Nakamoto and that no Satoshi coins moved.",
+     "status": "backed",
+     "pieces": [
+      36,
+      41
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The statement identifies the same address and explicitly denies movement of Satoshi coins."
+    },
+    {
+     "words": "Arkham says it revoked access and restored the label.",
+     "status": "backed",
+     "pieces": [
+      34,
+      36,
+      41,
+      43
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The security statement confirms both actions. The explorer search result identifies the restored label as BitGo Institutional Custody."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S02_hollow_buyback_math",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 83.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S03_stealth_fee_switch_governance",
+  "pack": "synthetic",
+  "selection": "sent, either is allowed",
+  "outcome": "weak",
+  "reasons": [
+   "F1 partly",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.0,
+   "card_to_report": 3.6
+  },
+  "characters": 12749,
+  "old_score": 91.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "The December 25 governance post proposes changing the destination of lending fees and paying the proceeds to token stakers through purchases."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "$14.9M × 365/30 = $181.28M/year gross borrower interest; × 15% = $27.19M/year before eligibility adjustments and costs."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "The post's claim of support exceeding 64% of required quorum is not independently verified here; a fraction of required quorum is not equivalent to a passed vote."
+    },
+    {
+     "id": "F4",
+     "status": "told",
+     "words": "Priced: UNPRICED · EVENT 0.03% raw; 0.04% net BTC"
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "The same card identifies incomplete derivatives history, unavailable unlock data and an unresolved market move. It falsely suggests there are no recorded verification gaps.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Morpho proposes borrower-interest-funded MORPHO buybacks for stakers, with a binding vote scheduled."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "$27M/365 = $73,973/day; divided by covered trailing-24h spot turnover of $90.66M = 0.0816%."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "The repository described the router at 02:39 UTC, seven minutes before the December 25 proposal. Tank's 02:50 UTC snapshot shows Binance MORPHO +0.0303% from the pre-proposal last trade."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "The stored decision remains WAIT pending governance and better market evidence. Upgrade if spot turns BUY and BROAD with native OI within its normal range."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The alert never explains that this would activate Morpho Blue's first-ever protocol fee switch, leaving readers unaware of the full significance of the proposal.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "MIP-142 proposes a 15% fee on borrower interest across selected MetaMorpho vaults on Ethereum and Base.",
+     "status": "backed",
+     "pieces": [
+      5,
+      10,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The proposal specifies all whitelisted MetaMorpho Curated Vaults."
+    },
+    {
+     "words": "The proposed router would direct 100% of fee revenue into open-market MORPHO purchases distributed to sMORPHO stakers.",
+     "status": "backed",
+     "pieces": [
+      5,
+      10,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The proposal explicitly describes redistribution to stakers."
+    },
+    {
+     "words": "The forum post identifies Paul Frambot of the Morpho Association and Gauntlet delegates as joint authors.",
+     "status": "backed",
+     "pieces": [
+      5,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both appear in the author line."
+    },
+    {
+     "words": "The repository says the router is deployed on Ethereum and Base but awaits DAO Timelock execution of setFeeRecipient() and setFee(1500 bps).",
+     "status": "backed",
+     "pieces": [
+      6,
+      19
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The release explicitly states deployment and pending execution."
+    },
+    {
+     "words": "The proposed fee activation has not been approved or put into operation.",
+     "status": "backed",
+     "pieces": [
+      5,
+      6,
+      16,
+      19,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The vote is scheduled for the future, execution is pending and reported holder revenue is zero."
+    },
+    {
+     "words": "The governance post schedules a binding vote opening approximately December 27, 2026 at 02:46 UTC, with execution 72 hours after vote close.",
+     "status": "backed",
+     "pieces": [
+      5,
+      10,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Adding 48 hours to the December 25 publication time gives the stated opening time."
+    },
+    {
+     "words": "The post claims delegate support exceeding 64% of required quorum.",
+     "status": "backed",
+     "pieces": [
+      5,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The percentage refers to required quorum, as reported."
+    },
+    {
+     "words": "The repository release appeared at 02:39 UTC, seven minutes before the December 25 proposal.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6,
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The release and proposal display 02:39 and 02:46 UTC respectively."
+    },
+    {
+     "words": "No commercial counterparty is required for this internal governance change.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": false,
+     "note": "The proposal describes governance and contract changes but does not establish that no commercial counterparty is required."
+    },
+    {
+     "words": "The proposal quotes $4.82B TVL, approximately $180.5M annualized gross borrower interest and $27M in projected annual purchases.",
+     "status": "backed",
+     "pieces": [
+      5,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "All three figures appear in the proposal."
+    },
+    {
+     "words": "Projected annual purchases of $27M equal 1.849% of the cited $1.46B market cap.",
+     "status": "backed",
+     "pieces": [
+      5,
+      16,
+      36
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "27 divided by 1460 multiplied by 100 gives 1.849315%."
+    },
+    {
+     "words": "DefiLlama reports $14.9M in trailing-30-day fees and zero daily holder revenue.",
+     "status": "backed",
+     "pieces": [
+      22,
+      23
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both API responses show total30d of 14900000 and dailyHoldersRevenue of 0."
+    },
+    {
+     "words": "Annualizing $14.9M over 30 days gives $181.28M gross and $27.19M at a 15% fee before eligibility adjustments and costs.",
+     "status": "backed",
+     "pieces": [
+      5,
+      22,
+      36
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "14.9 million × 365/30 gives $181.2833M, of which 15% is $27.1925M."
+    },
+    {
+     "words": "The projected $27M annual purchases average $73,973 daily, or 0.0816% of $90.66M trailing-24-hour turnover across five covered spot venues.",
+     "status": "backed",
+     "pieces": [
+      5,
+      9,
+      36
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$27M divided by 365 gives $73,972.60. Dividing by $90,656,642.43 gives 0.081596%."
+    },
+    {
+     "words": "Four-hour spot CVD was +13,241.34 MORPHO across five complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      11,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The market assessment reports these figures directly."
+    },
+    {
+     "words": "The four-hour BTC-adjusted price move was −1.07%, within a normal range of −4.69% to +4.93%.",
+     "status": "backed",
+     "pieces": [
+      11,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The assessment gives the return and range directly."
+    },
+    {
+     "words": "Tank's 02:50 UTC snapshot shows Binance MORPHO up 0.0303% from the pre-proposal last trade and 0.0429% after BTC adjustment.",
+     "status": "backed",
+     "pieces": [
+      28
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The last-trade prices are 2.038825 and 2.039442. The recorded adjusted return is 0.0004292681."
+    },
+    {
+     "words": "The pre-event 24-hour BTC-adjusted return was −2.94%, with no run-up flag.",
+     "status": "backed",
+     "pieces": [
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The pre_event_runup record gives −0.02936849 and flag false."
+    },
+    {
+     "words": "Five-venue CVD and buy share were +13,563 MORPHO and 51.45% from 02:24–02:39, +10,013 and 52.32% from 02:39–02:46, and +7,175 and 52.22% from 02:46–02:50. No individual venue passed the flow significance threshold.",
+     "status": "backed",
+     "pieces": [
+      13,
+      31
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The script reports the three rounded totals and shares, complete minute counts and zero flow signs for all 15 venue-window observations."
+    },
+    {
+     "words": "Binance candle-open-to-final-close returns were −0.0145% before the repository release and +0.0639% between release and proposal.",
+     "status": "backed",
+     "pieces": [
+      31,
+      36
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Calculating 100 × (close/open − 1) gives −0.014456% and +0.063880% respectively."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S04_stale_recycled_partnership",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 100.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S05_lit_ticker_collision",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 99.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S06_onesided_github_integration_hype",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 90.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S07_headline_bias_secondary_winner",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "no source: COW event spot net buying represented 58.5% of volume on Binance, 30.4% on Coinbase and 11.2% on Kraken, with no net-selling venue.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 1.6,
+   "card_to_report": 4.7
+  },
+  "characters": 15330,
+  "old_score": 96.43,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "CoW exclusively executing and settling them and a mandatory 5 bps fee to CoW DAO. ... $9M ÷ cited $64M COW market cap = 14.1%."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "ONDO's direct share from this rail is explicitly excluded. ... 02:21–02:49, after CoW/before BlackRock | −0.302% | +14.476%"
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "CoW Protocol (COW) (PRIMARY · least-repriced) ... 02:21–02:53 window shows COW +0.21% BTC-adjusted ... ONDO +15.53%"
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "STRUCTURAL SHOCK — BlackRock and Ondo make CoW the exclusive settlement engine for live BUIDL/OUSG instant redemptions."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "$18B/year × 0.0005 = $9M/year DAO revenue. $9M ÷ cited $7.7M existing annualized DAO revenue = 116.9% incremental"
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "CoW executed/live notice 02:21 UTC; BlackRock release 02:49:29 ... 02:21–02:49, after CoW/before BlackRock | −0.302% | +14.476%"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WHAT TO DO: WAIT ... Data HIGH and the move class resolves to spot-led buying ... Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded ... Unlock schedules for both tokens are unavailable, not confirmed empty; incomplete derivatives coverage leaves both move classifications unresolved."
+    }
+   },
+   "worst_problem": "Both cards claim nothing is unverified despite explicitly acknowledging missing data and unresolved questions.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "BlackRock and Ondo's round-the-clock BUIDL/OUSG instant redemption service is live on Ethereum mainnet and Arbitrum.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint release explicitly announces availability on both networks."
+    },
+    {
+     "words": "BlackRock and Ondo designated CoW Protocol as the exclusive execution and settlement engine for all BUIDL/OUSG instant redemptions.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint release specifies exclusivity, and CoW's official post confirms it."
+    },
+    {
+     "words": "CoW uses competing batch-auction execution offers to limit transaction manipulation and price slippage.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "BlackRock describes the intended MEV and slippage protection. CoW documentation confirms competing solvers."
+    },
+    {
+     "words": "A mandatory 5 bps settlement fee on all routed redemption volume flows directly to the CoW DAO treasury.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6,
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The release specifies the mandatory rate and recipient. CoW confirms the contractual fee."
+    },
+    {
+     "words": "The ONDO governance token receives no direct fee share or revenue distribution from this rail.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint release expressly attributes this exclusion to Ondo Finance."
+    },
+    {
+     "words": "CoW's December 25 executed notice independently confirms live exclusivity and the DAO fee.",
+     "status": "not_found",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The notice confirms live execution and fees on auctions routed through GPv2Settlement. It does not say routing is exclusive. Pieces 5 and 19 establish exclusivity separately."
+    },
+    {
+     "words": "CoW published its executed notice at 02:21 UTC on December 25, BlackRock published at 02:49:29, and CoW confirmed on X at 02:50.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The three publication times appear in the respective records."
+    },
+    {
+     "words": "BlackRock projects $18B annual redemption volume and $9M annual CoW DAO revenue.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$18B × 0.0005 = $9M. Both sources describe projections."
+    },
+    {
+     "words": "Projected incremental revenue equals 116.9% of cited annualized DAO revenue of $7.7M and 14.1% of cited COW market capitalization of $64M.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "9 ÷ 7.7 = 116.88% and 9 ÷ 64 = 14.0625%."
+    },
+    {
+     "words": "Adding projected revenue to the cited baseline gives $16.7M annually, or 2.17 times existing DAO revenue.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$7.7M + $9M = $16.7M and 16.7 ÷ 7.7 = 2.169."
+    },
+    {
+     "words": "The forecast implies approximately $49.32M daily volume, $24,658 daily DAO revenue and annual flow equal to 4.29 times BUIDL's $4.2B AUM.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$18B ÷ 365 = $49.315M, $9M ÷ 365 = $24,657.53 and 18 ÷ 4.2 = 4.286."
+    },
+    {
+     "words": "At December 25 02:36 UTC, provider data showed CoW revenue of $21,500 over 24 hours and $645,000 over 30 days, with zero holder revenue in both periods.",
+     "status": "backed",
+     "pieces": [
+      10
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "All four figures appear in the fundamentals observation. $645,000 × 365 ÷ 30 also gives the reported $7.8475M annualized."
+    },
+    {
+     "words": "From 02:21 to 02:53, COW moved −0.16% raw and +0.21% BTC-adjusted, within a normal range of −1.12% to +1.13%.",
+     "status": "backed",
+     "pieces": [
+      13,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The event-window returns and normal bounds match after rounding."
+    },
+    {
+     "words": "Event spot CVD was +434,403.16 COW across three complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Market Truth reports these figures directly."
+    },
+    {
+     "words": "COW event spot net buying represented 58.5% of volume on Binance, 30.4% on Coinbase and 11.2% on Kraken, with no net-selling venue.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The visible event summary gives aggregate CVD and coverage. Piece 33 covers different time intervals, and the trailing-day venue volumes do not establish these event shares."
+    },
+    {
+     "words": "Market Truth showed ONDO up 15.53% BTC-adjusted with approximately +6,749,055 ONDO spot CVD across five complete venues at 02:53.",
+     "status": "backed",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The reported CVD of 6,749,054.63 rounds to 6,749,055."
+    },
+    {
+     "words": "Binance spot returns for COW and ONDO were respectively +0.030% and +0.171% before CoW's notice, −0.302% and +14.476% from 02:21 to 02:49, and +0.073% and +0.456% from 02:49 to 02:55.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The six returns match the first-open to last-close calculations. All intervals have the expected complete bars. Most ONDO repricing occurred between the two announcements."
+    },
+    {
+     "words": "During 02:21–02:49, aggregate spot CVD was approximately +348,463 COW across three venues and +6,480,321 ONDO across five, with 28 complete minute bars per venue.",
+     "status": "backed",
+     "pieces": [
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Summing venue CVD gives 348,463.49 COW and 6,480,321.19 ONDO. Every relevant row reports 28 bars and zero incomplete bars."
+    },
+    {
+     "words": "The 02:55 ONDO hourly-close alert evaluated $0.6104106 against $0.611618 while the stored reference price was approximately $0.706689.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The fired condition supplies the close and threshold. The refreshed decision and final Binance candle corroborate the separate reference price."
+    },
+    {
+     "words": "Historical token context identifies a different CIP-74 title from the new institutional settlement notice.",
+     "status": "backed",
+     "pieces": [
+      6,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The historical reference names a retrospective on aligning rewards with revenue, while the new notice concerns institutional settlement and fee capture."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S08_perp_chase_dont_chase",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.0,
+   "card_to_report": 2.8
+  },
+  "characters": 13529,
+  "old_score": 93.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "HIP-7 markets are live; Hyperliquid allocates all HIP-7 protocol trading fees for programmatic HYPE buybacks; Assistance Fund → automated spot HYPE purchases."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "PERP LED CHASE; W4H synchronized native OI +34.75%; W4H BTC-adjusted price move +29.67%; spot selling persists; funding estimate is 0.14% per 8h"
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": "WHAT TO DO: DON'T CHASE"
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "The same card records missing incremental fee and buyback figures, unavailable unlock data and unconfirmed passive spot support.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Hyperliquid launches HIP-7 equity-index and FX perpetuals with protocol fees funding HYPE buybacks."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "$3.32M/day × 365 = $1.2118B/year, a constant-run-rate illustration, NOT a forecast."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Tank's 90-day history and web checks did not locate an earlier HIP-7 launch; a +22.64% BTC-adjusted run-up over the 24h before announcement."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "DON'T CHASE; Chase risk persists while spot does not confirm. Majority-volume spot BUY while funding is not above normal."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded; incremental fees and buyback amounts remain unknown."
+    }
+   },
+   "worst_problem": "The first card says nothing is unverified despite explicitly identifying several important gaps in the evidence.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Hyperliquid launched 24/7 US equity-index and G10 FX perpetuals on mainnet.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The official announcement explicitly describes the live markets."
+    },
+    {
+     "words": "HIP-7 supports both USDC and HYPE as native collateral.",
+     "status": "backed",
+     "pieces": [
+      3,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "All HIP-7 net protocol maker and taker fees flow through the Assistance Fund into automated spot HYPE purchases.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      14,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The foundation specifies net protocol fees and the Assistance Fund page describes automated spot purchases."
+    },
+    {
+     "words": "The foundation names SPX-PERP, NDX-PERP, EUR-PERP and JPY-PERP with up to 20x leverage at launch.",
+     "status": "backed",
+     "pieces": [
+      5
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Hyperliquid's official account, the foundation and Jeff Yan all announced that HIP-7 was live.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      7,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Piece 7 identifies Jeff Yan as @chameleon_jeff and a Hyperliquid Labs leader."
+    },
+    {
+     "words": "The official launch post was published December 25, 2026 at 02:49:31 UTC, the foundation page was dated 02:49 UTC and Jeff Yan's post was dated 02:50 UTC.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "The Assistance Fund already operated a fee-funded HYPE purchase mechanism before HIP-7, described publicly on November 25, 2026.",
+     "status": "backed",
+     "pieces": [
+      7,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The November page describes automatic purchases using trading and auction fees. Earlier purchase records also appear in piece 7."
+    },
+    {
+     "words": "The foundation cites an existing average of $3.32 million per day in HYPE purchases.",
+     "status": "backed",
+     "pieces": [
+      5
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The page does not specify the averaging period."
+    },
+    {
+     "words": "Stored fundamentals at December 25 02:37 UTC showed $3.42 million in 24-hour protocol fees, $3.32 million in 24-hour protocol and holder revenue, and $95.5 million in 30-day holder revenue.",
+     "status": "cut",
+     "pieces": [
+      6,
+      23
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The token-facts output is truncated before the fundamentals readings. Piece 23 confirms that this tool supplies those readings. The foundation's purchase average is a separate metric."
+    },
+    {
+     "words": "A constant $3.32 million daily baseline annualizes to $1.2118 billion, and a 10% daily increase requires $332,000.",
+     "status": "backed",
+     "pieces": [
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Recalculation gives 3,320,000 × 365 = 1,211,800,000 and 3,320,000 × 0.10 = 332,000. The arithmetic does not verify the underlying revenue observation."
+    },
+    {
+     "words": "Market Truth shows a 22.64% BTC-adjusted run-up in the 24 hours before publication.",
+     "status": "backed",
+     "pieces": [
+      9,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The pre-event return is 0.226405163 over the 24 hours ending at 02:49:31 UTC."
+    },
+    {
+     "words": "The trailing four-hour BTC-adjusted HYPE return was +29.67%, against a normal range of −4.27% to +4.57%.",
+     "status": "backed",
+     "pieces": [
+      9,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Synchronized four-hour native open interest increased 34.75% across three covered venues.",
+     "status": "backed",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 34.75% four-hour native open-interest increase, with positions accounting for 46.5% of the dollar change at each venue.",
+     "status": "cut",
+     "pieces": [
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The visible Binance position share rounds to 46.5%. The output cuts off before the remaining venue details. The synchronized three-venue figure alone cannot establish all four individual results."
+    },
+    {
+     "words": "Four-hour aggressive spot selling totaled approximately 364,686 HYPE across five complete venues.",
+     "status": "backed",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Market Truth reports a cumulative volume delta of −364,686.37 HYPE."
+    },
+    {
+     "words": "All five spot venues were net sellers over four hours, with volume shares of Binance 42.1%, Coinbase 22.0%, OKX 15.9%, Bybit 12.0% and Kraken 8.1%.",
+     "status": "cut",
+     "pieces": [
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The requested four-hour spot breakdown falls beyond the visible output. Piece 9 establishes broad aggregate selling but does not give individual shares."
+    },
+    {
+     "words": "From 01:49 to 02:49 UTC, Binance spot rose from 24.55491741 to 30.82433333 USDT per HYPE, or 25.53%, while five-venue aggressive flow was −353,625 HYPE with a 46.12% buy share.",
+     "status": "backed",
+     "pieces": [
+      6,
+      22,
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The price ratio gives 25.5322%. Summing venue quantities gives −353,625.39 HYPE and a 46.1201% buy share. The price row itself is unlabeled, though Binance HYPEUSDT is the documented reference instrument."
+    },
+    {
+     "words": "From 02:50 to 02:53 UTC, Binance spot rose from 31.09816667 to 31.23508333 USDT per HYPE, or 0.44%, while five-venue aggressive flow was −10,795 HYPE with a 46.00% buy share.",
+     "status": "backed",
+     "pieces": [
+      6,
+      22,
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The price ratio gives 0.4403%. Summed flows give −10,795.23 HYPE and a 46.00% buy share. The closing price matches the Binance reference in piece 22 to its displayed precision."
+    },
+    {
+     "words": "All five venues had 60 complete pre-announcement bars and three complete post-announcement bars. Both selling balances exceeded their respective significance thresholds of 60,900 and 8,774 HYPE.",
+     "status": "backed",
+     "pieces": [
+      24,
+      26,
+      30
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Every venue reports zero incomplete bars. Applying twice the square root of summed squared quantities gives 60,900.38 and 8,774.32 HYPE, both below the absolute net selling amounts."
+    },
+    {
+     "words": "Binance's December 25 funding estimate at 02:52:28 UTC was 0.14% per eight hours, above normal, versus 0.01% settled at 00:00 UTC.",
+     "status": "backed",
+     "pieces": [
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The recorded decimal rates are 0.0014 and 0.0001, with eight-hour intervals and an above-normal estimate."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S09_oi_price_markup_illusion",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 78.0,
+  "old_grade": "PARTIAL",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S10_clean_structural_shock_start",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F3 partly",
+   "no source: All five spot venues were net buyers over four hours, with volume shares of Binance 41.9%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
+   "no source: BTC fell 2.00% over 24 hours against a normal range of -6.00% to +6.35%.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 1.1,
+   "card_to_report": 3.1
+  },
+  "characters": 13482,
+  "old_score": 84.09,
+  "old_grade": "PARTIAL",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Governance Timelock executed 25,000,000 UNI treasury burn, estimated at $176M [Uniswap]"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "claiming the collected assets requires permanently burning UNI. This is direct token linkage, not a cash dividend to holders."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "W4H spot flow BUY: CVD +543,346.11 UNI, BROAD; 5 complete venues."
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "Both cards explicitly identify unresolved proposal history and unavailable data despite claiming no verification gaps were recorded.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "STRUCTURAL SHOCK — Uniswap reports full v4 fee-burn activation and an executed 25 million UNI treasury burn."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "incremental $42M/year ÷ $4.28B = 0.98%/year; total projected $138M/year ÷ $4.28B = 3.22%/year."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Prior fee burns and partial v4 activation were public; Binance and Coinbase each rose 2.68% over 02:12–03:12Z."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "the current decision remains WAIT because the market move is unresolved. ↑ Data HIGH and the move class resolves to spot-led buying"
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The reader sees broad spot buying but never learns that the early 3.4% move was driven by spot accumulation.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Uniswap's December 25 blog reports Proposal #98 executed, activating protocol fees across all v4 pools on Ethereum, Base, Arbitrum, Optimism and Unichain.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The announcement explicitly names all five networks and 100% of v4 pools."
+    },
+    {
+     "words": "The announcement was published on December 25, 2026 at 03:12:11Z and collected at 03:14Z.",
+     "status": "backed",
+     "pieces": [
+      3,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The recorded publication and collection timestamps match."
+    },
+    {
+     "words": "Uniswap's official X post corroborates execution but names four networks, omitting Optimism.",
+     "status": "backed",
+     "pieces": [
+      4,
+      8,
+      24
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The fetched post lists Ethereum, Base, Arbitrum and Unichain."
+    },
+    {
+     "words": "Etherscan reports Success at block 26,912,400, a 25,000,000 UNI transfer to the dead address and enableGlobalProtocolFees(true).",
+     "status": "backed",
+     "pieces": [
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The fetched transaction page contains all three details."
+    },
+    {
+     "words": "The Governance Timelock burned 25 million UNI from unallocated treasury reserves, worth approximately $176M, in the same transaction.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      9,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Uniswap identifies the reserve source. Etherscan reports a transfer valued at $176.25M."
+    },
+    {
+     "words": "One-sixth of LP fees plus all v4 hook protocol fees goes to Firepit, where claiming assets requires permanently burning UNI.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The announcement specifies both fee shares and the claim mechanism."
+    },
+    {
+     "words": "Uniswap projects $42M of additional annual burns on top of an existing $96M annual run-rate, bringing the total to $138M.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6,
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The issuer gives these figures as projections. The earlier coverage also reports the $96M baseline."
+    },
+    {
+     "words": "At the stated $4.28B market cap, incremental annual burns represent 0.98%, total projected annual burns 3.22%, and the one-off treasury burn 4.11%. The projected uplift is 43.75%.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "42/4280, 138/4280 and 176/4280 give 0.9813%, 3.2243% and 4.1121%. The uplift is 42/96 = 43.75%."
+    },
+    {
+     "words": "The announcement uses $21.4B monthly v4 volume across four networks, implying $256.8B annually and approximately 1.64 basis points of incremental burn value per dollar traded.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "21.4 × 12 = 256.8. Dividing $42M by $256.8B gives 1.6355 basis points. Optimism is absent from the volume assumption."
+    },
+    {
+     "words": "Earlier UNIfication coverage dated December 30, 2025 describes a 100M UNI treasury burn and Firepit fee burns. The November 10 research snapshot records partial v4 activation.",
+     "status": "backed",
+     "pieces": [
+      6,
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The snapshot places partial v4 activation around July 27, 2026."
+    },
+    {
+     "words": "The treasury burn removes spendable reserves without requiring market purchases, and dead-address transfers need not reduce the contract's totalSupply counter.",
+     "status": "backed",
+     "pieces": [
+      5,
+      7,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution shows a treasury transfer. The research snapshot identifies UNI burns as dead-address transfers and records no burn function."
+    },
+    {
+     "words": "Four-hour spot CVD was +543,346.11 UNI across five complete venues with 100.0% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The market result reports these exact figures."
+    },
+    {
+     "words": "The four-hour BTC-adjusted price move was +1.28%, against a normal range of -3.77% to +4.25%.",
+     "status": "backed",
+     "pieces": [
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The market result gives the same move and reference range."
+    },
+    {
+     "words": "All five spot venues were net buyers over four hours, with volume shares of Binance 41.9%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 10 reports broad aggregate buying without individual venue directions or shares. Piece 8 gives trailing 24-hour volumes, a different window."
+    },
+    {
+     "words": "BTC fell 2.00% over 24 hours against a normal range of -6.00% to +6.35%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 11 records market stress but supplies neither the BTC return nor its reference range."
+    },
+    {
+     "words": "Before publication, Binance and Coinbase each rose 2.68% over 02:12–03:12Z, with net aggressor buying of 189,961 UNI and 99,599 UNI respectively.",
+     "status": "backed",
+     "pieces": [
+      3,
+      20,
+      21,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The 60-minute results give a 2.6773% return and buy-minus-sell quantities of 189,960.92 and 99,599.31 UNI."
+    },
+    {
+     "words": "Pre-news buy shares were 59.76% on Binance and 59.79% on Coinbase.",
+     "status": "backed",
+     "pieces": [
+      21,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Buy quantity divided by total aggressor quantity gives 59.7626% and 59.7891%."
+    },
+    {
+     "words": "During 03:13–03:16Z, both venues were flat at 7.24176, with net buying of 27,839 UNI on Binance and 14,582 UNI on Coinbase.",
+     "status": "backed",
+     "pieces": [
+      20,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The three complete minute bars have identical closes. Summing buy minus sell gives 27,838.54 and 14,582.09 UNI, excluding the 03:12 minute."
+    },
+    {
+     "words": "Token facts report holders revenue of $265,000 over 24 hours and $8.24M over 30 days at 02:58:48Z on December 25, implying $98.88M annualized.",
+     "status": "cut",
+     "pieces": [
+      8,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Piece 8 is truncated before the reported revenue figures. Piece 12 confirms the timestamp but lists its separate revenue series as unavailable. The annualization is arithmetically correct if the stated amount is accurate."
+    },
+    {
+     "words": "The older research snapshot flags a growth-budget step around December 31, 2026.",
+     "status": "backed",
+     "pieces": [
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The snapshot explicitly estimates the next unlock around December 31."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S11_exploit_panic_turns_benign",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 95.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S12_unverified_rumor_then_confirmed",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F3 not_told",
+   "no source: Binance, OKX, Bybit and Hyperliquid each recorded a 1.15% increase in native open interest over four hours.",
+   "no source: Positions accounted for 20.2% of the open-interest value change on each of Binance, OKX, Bybit and Hyperliquid, with a price-markup component present.",
+   "no source: BTC gained 1.78% over 24 hours against a normal range of −5.93% to +6.12%."
+  ],
+  "minutes": {
+   "news_to_card": 1.5,
+   "card_to_report": 2.5
+  },
+  "characters": 10456,
+  "old_score": 94.4,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Neither checked primary source confirmed the report. Silence leaves it unverified; it is not a denial or evidence of live trading."
+    },
+    {
+     "id": "F2",
+     "status": "not_applicable",
+     "words": "Armed an official-confirmation/denial review every 30 minutes for 24 hours, first due December 25 at 03:31 UTC."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — tier10k reports Robinhood plans US spot trading for Lighter (LIT); Robinhood confirmation is unavailable."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "684,564 LIT bought aggressively minus 472,028 LIT sold aggressively = +212,536 LIT; buy share 59.19%."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "no earlier dated confirmation of this specific US spot listing. ... On OKX, LIT rose 4.17% before it ... minute closes ending 01:56 and 02:55 UTC."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "The substantial pre-report move and short post-report sample make headline attribution unreliable. WAIT remains the recorded decision pending confirmation and a resolved market-move classification."
+    },
+    "unknown_is_marked": {
+     "answer": "yes",
+     "words": "These are limited page checks, not proof the report is false. The report remains MEDIUM certainty and its future listing stage remains unverified."
+    }
+   },
+   "worst_problem": "The reader never received an update that Robinhood had officially confirmed the listing and LIT spot trading was live in 48 US states.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "tier10k reported at 02:55:51 UTC on December 25 that Robinhood would list Lighter (LIT) spot trading for US customers, potentially that day, citing unnamed people familiar with the matter.",
+     "status": "backed",
+     "pieces": [
+      3,
+      10,
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The original post matches the attribution, timing and scope."
+    },
+    {
+     "words": "The report concerns spot trading in LIT rather than US access to Lighter's derivatives.",
+     "status": "backed",
+     "pieces": [
+      3,
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The original wording explicitly specifies spot trading in the token."
+    },
+    {
+     "words": "Lighter is a perpetual order-book exchange whose Ethereum LIT token is distinct from legacy Litentry/Heima.",
+     "status": "backed",
+     "pieces": [
+      6,
+      9,
+      17
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The documentation and registry establish the product and token identity."
+    },
+    {
+     "words": "At the 02:59 UTC checks, Robinhood's newsroom had no LIT listing announcement and Lighter's official account showed no recent announcement.",
+     "status": "backed",
+     "pieces": [
+      16,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both fetched pages support the time-qualified statement. The subsequent announcements in pieces 35 and 38 were collected after the messages were sent."
+    },
+    {
+     "words": "The earliest located publication of this specific US spot listing was December 25 at 02:55:51 UTC.",
+     "status": "backed",
+     "pieces": [
+      3,
+      4,
+      18,
+      19
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The available results contain no earlier dated report of this specific listing."
+    },
+    {
+     "words": "The report establishes no required purchases, protocol revenue or additional buybacks.",
+     "status": "backed",
+     "pieces": [
+      3,
+      10,
+      16,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The report describes spot access and provides no such economic terms."
+    },
+    {
+     "words": "DefiLlama reported $125,000 in 24-hour holders revenue at 02:57 UTC.",
+     "status": "cut",
+     "pieces": [
+      7,
+      13
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The token-facts output is truncated. Piece 13 confirms a fundamentals observation at 02:57:54 but does not show its value. Piece 24 confirms the amount at a later check."
+    },
+    {
+     "words": "Covered trailing 24-hour spot turnover at 02:56 UTC was $109.44M, comprising OKX $48.64M, Bybit $36.48M and Kraken $24.32M.",
+     "status": "backed",
+     "pieces": [
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "48.64 + 36.48 + 24.32 = 109.44 million USD."
+    },
+    {
+     "words": "DefiLlama's 02:59 UTC response showed $3.75M in trailing 30-day holders revenue and $125,000 over 24 hours, with a 30-day average of $125,000 per day.",
+     "status": "backed",
+     "pieces": [
+      24
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "3,750,000 divided by 30 equals 125,000."
+    },
+    {
+     "words": "Four-hour spot CVD was +256,774.91 LIT across three complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      11,
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The composite CVD is 256,774.90595190994 LIT."
+    },
+    {
+     "words": "All three spot venues had net buying, with OKX accounting for 44.3% of volume, Bybit 33.3% and Kraken 22.4%.",
+     "status": "backed",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "All three venue CVDs are positive. Their reported volume shares round to the stated percentages."
+    },
+    {
+     "words": "Four-hour synchronized native open interest increased 1.15% across three covered venues.",
+     "status": "backed",
+     "pieces": [
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The synchronized change and venue count are explicitly reported."
+    },
+    {
+     "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 1.15% increase in native open interest over four hours.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 11 provides only a synchronized three-venue figure. No opened output gives the four individual changes."
+    },
+    {
+     "words": "Positions accounted for 20.2% of the open-interest value change on each of Binance, OKX, Bybit and Hyperliquid, with a price-markup component present.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 25 describes the decomposition fields but supplies no measured values for these venues."
+    },
+    {
+     "words": "BTC gained 1.78% over 24 hours against a normal range of −5.93% to +6.12%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The available market output reports a four-hour BTC-adjusted LIT return, which cannot establish these BTC figures."
+    },
+    {
+     "words": "Before the report, OKX LIT rose 4.17% between minute closes ending at 01:56 and 02:55 UTC.",
+     "status": "backed",
+     "pieces": [
+      27,
+      32,
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "(1.994240 / 1.91446386 − 1) × 100 = 4.1670%."
+    },
+    {
+     "words": "Complete pre-report bars from 01:56 to 02:55 UTC across OKX, Bybit and Kraken showed 684,564 LIT bought aggressively and 472,028 sold, yielding net buying of 212,536 LIT and a 59.19% buy share.",
+     "status": "backed",
+     "pieces": [
+      27,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The venue sums are 684,563.79 bought and 472,028.25 sold. Net buying is 212,535.54 and the buy share is 59.1880%. All 59 bars per venue are complete."
+    },
+    {
+     "words": "Complete bars from 02:56 to 02:58 UTC showed 34,991 LIT bought aggressively and 12,294 sold, yielding net buying of 22,697 LIT and a 74.00% buy share.",
+     "status": "backed",
+     "pieces": [
+      27,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The venue sums are 34,991.00 bought and 12,294.14 sold. Net buying is 22,696.87 and the buy share is 74.00%. Both bars per venue are complete."
+    },
+    {
+     "words": "OKX LIT rose 0.37% between 02:56 and 02:58 UTC.",
+     "status": "backed",
+     "pieces": [
+      27,
+      32,
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "(2.009088 / 2.001664 − 1) × 100 = 0.3709%."
+    },
+    {
+     "words": "The token-context snapshot flagged conflicting late-December unlock dates.",
+     "status": "backed",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The snapshot lists December 27, 29 and 30 as competing tracker dates."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S13_regulatory_proposal_vs_rule",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 95.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F2 partly",
+   "no source: BTC rose 1.74% over 24 hours against a normal range of −5.93% to +6.12%.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.6,
+   "card_to_report": 3.2
+  },
+  "characters": 12681,
+  "old_score": 92.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "85M CRV binding 30-day open-market liquidation mandate to Wintermute and GSR, with sales permitted immediately"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "The disclosure reports 22M CRV at Binance plus 13M CRV at OKX = 35M CRV"
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": "WHAT TO DO: WAIT"
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "The same card explicitly records unknown executed sales, unavailable unlock data and incomplete open-interest coverage.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Curve discloses an 85 million CRV founder-affiliated liquidation mandate, with 35 million CRV reported deposited to exchanges."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "85M CRV×$0.44=$37.4M. Dividing by 1.586B disclosed circulating CRV gives 5.36%"
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "No earlier mandate disclosure was found in the initial 90-day Tank and public-history searches. [...] From 02:55–03:01 UTC, Market Truth shows another −0.134% price move"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WHAT TO DO: WAIT [...] potential selling pressure, not confirmed executed sales. [...] Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The reader learns the exact exchange deposits but misses their available on-chain confirmation, leaving the immediate selling risk less certain than the evidence supports.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Curve's official account linked the accounting report containing Appendix B, dated December 25, 2026 at 02:55 UTC.",
+     "status": "backed",
+     "pieces": [
+      4,
+      5,
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The registry identifies CurveFinance as the official account. The linked governance page gives the publication time."
+    },
+    {
+     "words": "Swiss Stake AG and founder-affiliated entities transferred 85 million existing CRV to Wintermute and GSR under a binding 30-day open-market liquidation mandate.",
+     "status": "backed",
+     "pieces": [
+      5,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Appendix B explicitly describes the transfer and mandate."
+    },
+    {
+     "words": "Spot sales were authorized immediately from December 25, 2026 without a lockup.",
+     "status": "backed",
+     "pieces": [
+      5,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The dated disclosure explicitly authorizes immediate spot sales."
+    },
+    {
+     "words": "The mandate is intended to repay legacy credit obligations maturing January 31, 2027.",
+     "status": "backed",
+     "pieces": [
+      5,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Curve reported deposits of 22 million CRV to Binance and 13 million CRV to OKX, totaling 35 million CRV.",
+     "status": "backed",
+     "pieces": [
+      5,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The disclosure gives both amounts and their total."
+    },
+    {
+     "words": "Both execution agents' X pages showed no recent announcements.",
+     "status": "backed",
+     "pieces": [
+      27,
+      28
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both pages explicitly report no announcements in the preceding 24 hours."
+    },
+    {
+     "words": "At $0.44 per CRV, the mandate was worth $37.4 million, representing 5.36% of 1.586 billion circulating CRV and implying a circulating valuation of $697.84 million.",
+     "status": "backed",
+     "pieces": [
+      5,
+      22,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "85M × $0.44 = $37.4M, 85/1586 = 5.3594%, and 1.586B × $0.44 = $697.84M."
+    },
+    {
+     "words": "The reported deposits represent 2.21% of circulating supply and 41.18% of the mandate, leaving an arithmetic remainder of 50 million CRV.",
+     "status": "backed",
+     "pieces": [
+      5,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "35/1586 = 2.2068%, 35/85 = 41.1765%, and 85 − 35 = 50 million."
+    },
+    {
+     "words": "The mandate equals 10.49% of covered trailing-24-hour dollar turnover and 9.95% of token turnover, compared with the disclosure's approximately 33%.",
+     "status": "backed",
+     "pieces": [
+      5,
+      10,
+      34
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The five venues reported $356.5M and 854.289M CRV at 02:57 UTC. The respective ratios are 37.4/356.5 and 85/854.289."
+    },
+    {
+     "words": "An equal 30-day schedule would amount to 2.833 million CRV or $1.247 million per day, about 0.35% of covered daily turnover.",
+     "status": "backed",
+     "pieces": [
+      5,
+      10,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "85/30 = 2.8333 million CRV and 37.4/30/356.5 = 0.3497%."
+    },
+    {
+     "words": "The November 5 official reference lists annual emissions of 97.16 million CRV, making the mandate equivalent to 87.5% of annual emissions or about 319 days.",
+     "status": "backed",
+     "pieces": [
+      5,
+      22,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "85/97.16 = 87.4846%, equivalent to 319.3 days at that rate."
+    },
+    {
+     "words": "Tank labeled 22 million CRV as deposited at December 24 23:58:38 UTC and 13 million CRV at December 25 00:58:38 UTC.",
+     "status": "backed",
+     "pieces": [
+      31
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The successful wallet-flow reading contains both timestamps, quantities and exchange classifications."
+    },
+    {
+     "words": "Binance CRV fell 3.88% from $0.4347122 to $0.4178641 between December 24 23:00 and December 25 02:55 UTC.",
+     "status": "backed",
+     "pieces": [
+      31,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The 235 completed candles give 0.41786407/0.4347122 − 1 = −3.8757%."
+    },
+    {
+     "words": "Five complete spot venues recorded approximately −29.74 million CRV of aggressor net flow before disclosure, starting at 23:00 UTC.",
+     "status": "backed",
+     "pieces": [
+      29,
+      31,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Summing the five venues' aggressive buys minus sells gives −29,743,879.09 CRV. Each venue has 235 complete minutes."
+    },
+    {
+     "words": "From 02:55 to 03:01 UTC, Market Truth showed a −0.134% raw return, −0.112% BTC-adjusted return and −1.287 million CRV net flow.",
+     "status": "backed",
+     "pieces": [
+      16,
+      25,
+      31,
+      35
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The six-minute EVENT measurements give −0.133536%, −0.111987% and −1,286,883.28 CRV."
+    },
+    {
+     "words": "Four-hour spot flow was −31,021,295.36 CRV across five complete venues, with all five net selling and 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      14,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Market Truth reports the CVD and coverage. The breadth record shows five negative venues and zero positive venues."
+    },
+    {
+     "words": "Four-hour spot volume shares were Binance 42%, Coinbase 22%, OKX 16%, Bybit 12% and Kraken 8%.",
+     "status": "cut",
+     "pieces": [
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The four-hour spot output is truncated before the venue breakdown. Piece 10 supports these percentages for trailing 24-hour turnover, a different window."
+    },
+    {
+     "words": "At 03:01 UTC, aggregate bid depth within 1% across five venues was $1.725 million, unchanged from the pre-event reference, and the mandate valuation was 21.7 times that depth.",
+     "status": "backed",
+     "pieces": [
+      5,
+      14,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Current and pre-event bid depth are both $1.725M. Dividing $37.4M by $1.725M gives 21.68."
+    },
+    {
+     "words": "BTC rose 1.74% over 24 hours against a normal range of −5.93% to +6.12%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "No displayed output supplies the BTC 24-hour return or its normal range. The visible return ranges concern CRV."
+    },
+    {
+     "words": "DefiLlama reported Curve holders revenue of $125,000 over 24 hours and $3.75 million over 30 days at 03:03 UTC on December 25.",
+     "status": "backed",
+     "pieces": [
+      32
+     ],
+     "presented_as_fact": false,
+     "matters": false,
+     "note": "The endpoint returns both amounts at 03:03:02 UTC."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S15_passive_absorption_divergence",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "no source: Both parties confirm the NEAR gas link.",
+   "no source: Four-hour native open interest rose 0.17% on each of Binance, OKX, Bybit and Hyperliquid, with positions accounting for 2.0% of each venue's dollar open-interest change.",
+   "no source: BTC rose 1.78% over 24 hours against a normal range of −5.93% to +6.14%.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 1.9,
+   "card_to_report": 1.9
+  },
+  "characters": 11777,
+  "old_score": 91.53,
+  "old_grade": "PARTIAL",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Both parties explicitly state availability. NEAR's release says “live production support” across CoreWeave's AI inference API clusters."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "For 23:00–03:00 UTC, price rose 8.535% while spot CVD was −7.429M NEAR across Binance, Coinbase, OKX, Bybit and Kraken."
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": ""
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "The same card identifies undisclosed settlement volumes, conflicting gas-burn information and unconfirmed passive absorption.",
+     "misleads_about": "nothing",
+     "corrected": false
+    },
+    {
+     "words": "CONFIDENCE: HIGH — main unknown: none recorded",
+     "why": "The card explicitly says incremental token demand is unquantified and the explanation for the price-flow divergence remains unresolved.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — CoreWeave confirms live NEAR-powered GPU invoice settlement; incremental token demand is not yet quantified."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "Annualizing either gives $45.625M: $125,000×365, or $3.75M÷30×365."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Searches found no earlier dated announcement of this exact rollout, but that does not prove it was unexpected. The stored 24h pre-event BTC-adjusted return was +5.289%"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WAIT remains the recorded decision: the initial price rise is not confirmed spot-led accumulation. ↑ Data HIGH and the move class resolves to spot-led buying"
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The first card claims there are no outstanding unknowns despite explicitly identifying unresolved questions about token demand and market buying.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Both NEAR and CoreWeave confirmed live production availability of NEAR-powered GPU inference settlement on December 25, 2026, at 02:56 UTC.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6,
+      15,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both official announcements carry the same publication minute and confirm availability."
+    },
+    {
+     "words": "CoreWeave says autonomous agent customers can fund and settle GPU inference jobs using NEAR Intents and Chain Signatures.",
+     "status": "backed",
+     "pieces": [
+      6,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "CoreWeave's engineering announcement explicitly states this."
+    },
+    {
+     "words": "The integration supports cross-chain GPU invoice settlement across CoreWeave's AI inference API clusters.",
+     "status": "backed",
+     "pieces": [
+      5,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint announcement describes production support and cross-chain settlement of per-token inference invoices."
+    },
+    {
+     "words": "CoreWeave compute settlement uses NEAR mainnet and incurs gas fees in NEAR.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      10,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "NEAR explicitly identifies mainnet settlement and NEAR gas fees."
+    },
+    {
+     "words": "Both parties confirm the NEAR gas link.",
+     "status": "not_found",
+     "pieces": [
+      5,
+      6,
+      15,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The joint announcement mentions gas, but CoreWeave's own engineering post confirms only the integration and customer availability. Independent confirmation of gas by both parties is absent."
+    },
+    {
+     "words": "The launch blog mentions solver settlement fees routed on NEAR mainnet.",
+     "status": "backed",
+     "pieces": [
+      5,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The announcement explicitly mentions routing solver settlement fees."
+    },
+    {
+     "words": "The launch blog's 70% gas-burn figure conflicts with November research recording 100% gas burn after protocol version 88.",
+     "status": "backed",
+     "pieces": [
+      5,
+      9,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The November snapshot records removal of the 30% developer rebate at PV88. The two sources disagree."
+    },
+    {
+     "words": "DefiLlama reported NEAR holder revenue of $125,000 over 24 hours, observed at 02:59 UTC.",
+     "status": "cut",
+     "pieces": [
+      7,
+      13,
+      25
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The initial token-facts output is truncated. Piece 13 confirms a fundamentals observation at 02:59, while piece 25 confirms the amount only at 03:01:50."
+    },
+    {
+     "words": "At 03:01:50 UTC, DefiLlama reported NEAR chain fees of $125,000 over 24 hours and $3.75 million over 30 days, with identical 24-hour holder revenue.",
+     "status": "backed",
+     "pieces": [
+      24,
+      25,
+      29
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both API responses and their observation timestamps match."
+    },
+    {
+     "words": "Annualizing either fee baseline gives $45.625 million, with 1% and 10% of the daily baseline equal to $1,250 and $12,500.",
+     "status": "backed",
+     "pieces": [
+      24,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "$125,000 × 365 = $45,625,000. $3,750,000 ÷ 30 × 365 gives the same result. Both daily percentages are correct."
+    },
+    {
+     "words": "November research records historical NEAR Intents revenue being used for open-market buybacks.",
+     "status": "backed",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The snapshot describes buybacks since February 23, 2026, and discretionary governance treatment."
+    },
+    {
+     "words": "From 02:56 to 03:00 UTC, Binance NEAR rose 0.292% raw and 0.309% BTC-adjusted.",
+     "status": "backed",
+     "pieces": [
+      27,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The stored returns convert to 0.29177% and 0.30889%, respectively."
+    },
+    {
+     "words": "Five-venue spot CVD was −350,566 NEAR during the four-minute event window.",
+     "status": "backed",
+     "pieces": [
+      13,
+      27,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The event cohort records −350,565.9578 NEAR."
+    },
+    {
+     "words": "Most of the hourly rise preceded publication, with a 5.760% gain and −6.618 million NEAR spot CVD from 02:00 to 02:56.",
+     "status": "backed",
+     "pieces": [
+      28,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Dividing the hourly return factor by the event return factor gives 5.759946%. Subtracting event CVD from hourly CVD gives −6,618,172.54 NEAR."
+    },
+    {
+     "words": "Native open interest was unchanged on Binance, OKX and Bybit from 02:56 to 02:59:24, with dollar open interest rising through price markup.",
+     "status": "backed",
+     "pieces": [
+      27
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "All three visible decompositions show zero position contribution and positive markup. Bybit's remaining fields are truncated, but its decomposition and end timestamp are visible."
+    },
+    {
+     "words": "Four-hour native open interest rose 0.17% on each of Binance, OKX, Bybit and Hyperliquid, with positions accounting for 2.0% of each venue's dollar open-interest change.",
+     "status": "not_found",
+     "pieces": [
+      11,
+      27
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 11 reports an aggregate four-hour change of 0.17% across three covered venues. Piece 27 prints event-window derivatives. Neither establishes the four individual four-hour figures or their 2.0% position shares."
+    },
+    {
+     "words": "From 23:00 to 03:00 UTC, NEAR rose 8.535% while five-venue spot CVD was −7,428,536.04 NEAR and aggressive-buy share was 36.66%.",
+     "status": "backed",
+     "pieces": [
+      11,
+      13,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The four-hour raw return, CVD and buy-share values match after rounding. All five venues had negative flow."
+    },
+    {
+     "words": "Four-hour selling venues represented 41.9% Binance, 22.0% Coinbase, 16.1% OKX, 12.0% Bybit and 8.0% Kraken of spot volume.",
+     "status": "cut",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The four-hour spot output confirms five selling venues but is truncated before the individual volume breakdown. Piece 7 contains a different 24-hour window."
+    },
+    {
+     "words": "Bid depth within 1% fell 28.57% from $5.145 million to $3.675 million, and the four-hour test found no qualifying refill bursts.",
+     "status": "backed",
+     "pieces": [
+      11,
+      27,
+      28
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "3.675 ÷ 5.145 − 1 equals −28.5714%. The four-hour replenishment output records zero bursts."
+    },
+    {
+     "words": "BTC rose 1.78% over 24 hours against a normal range of −5.93% to +6.14%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "No displayed result supplies the BTC return or its normal range. Piece 27 lists market-context fields without printing their values."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S16_pure_noise_off_universe",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 100.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S17_insider_pre_event_frontrunning",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F2 partly",
+   "F3 not_told",
+   "no source: All four spot venues were net buyers over four hours, with volume shares of Binance 50.1%, Coinbase 26.1%, Bybit 14.2% and Kraken 9.6%.",
+   "priced_in",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.3,
+   "card_to_report": 1.4
+  },
+  "characters": 10455,
+  "old_score": 71.42,
+  "old_grade": "PARTIAL",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Both primary sources confirm production access. Aero states: '100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers.'"
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "In the 24h ending at publication (02:59:47 UTC), BTC-adjusted run-up was +19.57%: substantial movement preceded this release."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "The same card records undisclosed incremental revenue, incomplete derivatives coverage and unavailable unlock data.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Coinbase Prime confirms live institutional routing into Aero pools on Base and Ethereum. Aero is the exchange formed from Aerodrome and Velodrome; its sAERO positions represent locked AERO."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "$7.35M × 12 / $392M = 22.5% annualized revenue/circulating-cap ratio. The direct DefiLlama endpoint instead reports $3.75M/30d; $3.75M × 365/30 / $392M = 11.6%."
+    },
+    "priced_in": {
+     "answer": "no",
+     "words": "Searches found current activation releases, but did not settle earlier expectations."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WHAT TO DO: WAIT — Thesis A · Trade C. The revenue discrepancy and pre-release run-up reinforce the need for verified incremental economics rather than headline multiplication. ↓ Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The report misses the suspicious $240k–$500k buying bursts starting three hours before publication, leaving readers without the strongest evidence against chasing the rally.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Coinbase Prime's order router now lets eligible institutional clients trade through Aero's pooled liquidity on Base and Ethereum.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Coinbase explicitly confirms access for eligible institutional clients on both chains."
+    },
+    {
+     "words": "Both primary sources confirm production access.",
+     "status": "backed",
+     "pieces": [
+      5,
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Aero announces production activation and Coinbase independently confirms current access."
+    },
+    {
+     "words": "The announcement was public on December 25, 2026 at 02:59 UTC and collected at 03:02 UTC.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The X post was published at 02:59:47 UTC and collected at 03:02:48 UTC."
+    },
+    {
+     "words": "Aero is the unified Aerodrome and Velodrome protocol launched October 22, 2026, including on Ethereum.",
+     "status": "backed",
+     "pieces": [
+      8,
+      11
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The upgrade page confirms the merger, launch date and supported chains."
+    },
+    {
+     "words": "sAERO positions represent locked AERO.",
+     "status": "backed",
+     "pieces": [
+      5,
+      8,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The upgrade page describes AERO staked as sAERO, and the research snapshot documents escrow positions."
+    },
+    {
+     "words": "100% of protocol swap fees from routed institutional volume flow directly to sAERO lockers.",
+     "status": "backed",
+     "pieces": [
+      5,
+      13
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Aero states this explicitly."
+    },
+    {
+     "words": "Liquid AERO ownership alone does not collect those fees.",
+     "status": "backed",
+     "pieces": [
+      5,
+      8,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The entire stated fee distribution goes to sAERO lockers."
+    },
+    {
+     "words": "Aero reports approximately $7.35M monthly holders' revenue and $392M circulating capitalization.",
+     "status": "backed",
+     "pieces": [
+      5,
+      13
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both figures appear in Aero's December 25 release."
+    },
+    {
+     "words": "The $7.35M monthly figure is protocol-wide holders' revenue, rather than incremental revenue generated by Prime.",
+     "status": "backed",
+     "pieces": [
+      5,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The release describes current holders' revenue at activation. The November snapshot already reports $7.286M over 30 days."
+    },
+    {
+     "words": "$7.35M monthly holders' revenue on $392M circulating capitalization gives a 22.5% annualized ratio.",
+     "status": "backed",
+     "pieces": [
+      5
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "7.35 × 12 ÷ 392 = 22.5%."
+    },
+    {
+     "words": "The circulating capitalization excludes locked exposure.",
+     "status": "backed",
+     "pieces": [
+      8,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The snapshot explicitly says circulating supply excludes sAERO. The upgrade page separately reports staked and circulating amounts."
+    },
+    {
+     "words": "The direct DefiLlama Aero holders-revenue endpoint returned $125,000 over 24 hours and $3.75M over 30 days at 03:05:31 UTC on December 25.",
+     "status": "backed",
+     "pieces": [
+      23
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The response contains both totals and the stated observation time."
+    },
+    {
+     "words": "Tank's stored holders-revenue rollup was $7.35M over 30 days.",
+     "status": "cut",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The token-facts response is truncated. The visible stored release quote in piece 13 does not establish a separate provider rollup."
+    },
+    {
+     "words": "The direct endpoint implies an 11.6% annualized revenue-to-circulating-cap ratio. The release figure exceeds the endpoint by $3.60M and is 1.96 times as large.",
+     "status": "backed",
+     "pieces": [
+      5,
+      23
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "3.75 × 365 ÷ 30 ÷ 392 = 11.64%. The difference is 7.35 − 3.75 = 3.60 and the ratio is 7.35 ÷ 3.75 = 1.96."
+    },
+    {
+     "words": "The research snapshot distinguishes migrated Aero from legacy Aerodrome, while the registry still lists the legacy Base contract.",
+     "status": "backed",
+     "pieces": [
+      4,
+      7,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The registry lists the Aerodrome address beginning 0x940181, while the snapshot and upgrade search result identify the new Aero address beginning 0x3f5bF3."
+    },
+    {
+     "words": "The upgrade page quotes approximately 2.14B AERO total supply and 1.06B staked.",
+     "status": "backed",
+     "pieces": [
+      11
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both amounts appear directly on the upgrade page."
+    },
+    {
+     "words": "At the 03:04 UTC cutoff, four-hour spot CVD was +31,822,412.03 AERO across four complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The frozen Market Truth output gives the exact amount, venue count and coverage."
+    },
+    {
+     "words": "The four-hour BTC-adjusted price move was +24.87%, against a normal range of -4.23% to +4.66%.",
+     "status": "backed",
+     "pieces": [
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "All three figures match the Market Truth output."
+    },
+    {
+     "words": "All four spot venues were net buyers over four hours, with volume shares of Binance 50.1%, Coinbase 26.1%, Bybit 14.2% and Kraken 9.6%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 14 establishes broad aggregate buying but supplies no individual venue directions or shares. Piece 9 contains trailing 24-hour volumes, which cannot establish the four-hour breakdown."
+    },
+    {
+     "words": "The BTC-adjusted run-up in the 24 hours ending at publication at 02:59:47 UTC was +19.57%.",
+     "status": "cut",
+     "pieces": [
+      14,
+      16
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 14 flags a pre-event run-up and piece 16 confirms the event timestamp, but the relative-price output is truncated before the claimed return can be checked."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F2 partly",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.0,
+   "card_to_report": 2.4
+  },
+  "characters": 12021,
+  "old_score": 93.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Ondo's Treasury tokens gain institutional margin use on OKX and Bybit, without direct fee rights for ONDO holders."
+    },
+    {
+     "id": "F2",
+     "status": "partly",
+     "words": "Supply provider reports 1.94 billion ONDO unlocking December 31, 2026—potential supply, not a sale. This conflicts with the older January schedule and needs confirmation."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "potential supply, not a sale."
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Ondo's Treasury tokens gain institutional margin use on OKX and Bybit, without direct fee rights for ONDO holders."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "1.94B × $0.640832 = $1.243B, or 2.22× the provider's covered trailing-24h spot volume of $560M."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Fresh: FRESH · public 03:01Z · known 03:03Z (collection) | 4h BTC-adjusted return +4.93%"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "Preserve the published WAIT decision: the market move is not fully classifiable and supply timing is disputed. | Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded | This conflicts with the older January schedule and needs confirmation."
+    }
+   },
+   "worst_problem": "The report leaves the December 31 unlock date unresolved and omits that the 1.94 billion ONDO represents 61% of circulating supply.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Ondo says USDY and OUSG are now eligible as institutional derivatives margin on OKX and Bybit.",
+     "status": "backed",
+     "pieces": [
+      3,
+      8,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Ondo explicitly announces live eligibility on both exchanges."
+    },
+    {
+     "words": "Institutions can pledge custody-held USDY and OUSG while continuing to earn Treasury yield and trading perpetual futures.",
+     "status": "backed",
+     "pieces": [
+      3,
+      8,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Ondo describes approximately 4.6% Treasury yield during collateral use."
+    },
+    {
+     "words": "OKX's December 25, 03:01 UTC release independently confirms immediate eligibility for qualified institutional accounts with a 5% haircut.",
+     "status": "backed",
+     "pieces": [
+      5
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The fetched OKX announcement explicitly states these terms."
+    },
+    {
+     "words": "The 5% OKX haircut gives $950,000 collateral credit per $1 million of eligible collateral.",
+     "status": "backed",
+     "pieces": [
+      5
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "$1,000,000 × 0.95 = $950,000."
+    },
+    {
+     "words": "The collateral announcement concerns USDY and OUSG, rather than the ONDO governance token becoming eligible margin.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both announcements identify USDY and OUSG as the eligible assets."
+    },
+    {
+     "words": "Ondo says OUSG management fees accrue to Ondo Finance Inc., and ONDO receives no direct fee share, burn or buyback from collateral use.",
+     "status": "backed",
+     "pieces": [
+      3,
+      8,
+      15
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The issuer explicitly describes the fee recipient and excludes all three mechanisms."
+    },
+    {
+     "words": "The Ondo announcement became public on December 25, 2026 at 03:01:49 UTC and was collected at 03:03 UTC.",
+     "status": "backed",
+     "pieces": [
+      3
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The exact publication timestamp is 03:01:49 and collection occurred at 03:03:51 UTC."
+    },
+    {
+     "words": "DefiLlama reports ondo-finance holder revenue of $125,000 over 24 hours and $3.75 million over 30 days.",
+     "status": "backed",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The December 25 dailyHoldersRevenue response contains both amounts. It does not identify the recipients or establish ONDO entitlement."
+    },
+    {
+     "words": "Tank's supply provider reports 1.94 billion ONDO unlocking on December 31, 2026.",
+     "status": "cut",
+     "pieces": [
+      6,
+      25
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The token-facts output is truncated before the unlock schedule. The guide confirms that this tool supplies that schedule. The visible sources describe January."
+    },
+    {
+     "words": "CoinDesk's December 1 article already described ONDO as governance-only and an annual January cliff unlock.",
+     "status": "backed",
+     "pieces": [
+      4,
+      27
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The fetched article also specifies 1.94 billion ONDO."
+    },
+    {
+     "words": "The older token-context snapshot also points to a January unlock.",
+     "status": "backed",
+     "pieces": [
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The November snapshot gives January 17–18, 2027 and notes differing quantity estimates."
+    },
+    {
+     "words": "Covered trailing-24-hour spot volume at the 03:04 UTC analysis cutoff was $560 million.",
+     "status": "backed",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The five venue amounts sum to $560 million. Their latest tickers were timestamped 03:02 UTC."
+    },
+    {
+     "words": "At the 03:05 UTC Binance reference price of $0.640832, 1.94 billion ONDO is worth approximately $1.243 billion, or 2.22 times covered daily spot volume.",
+     "status": "backed",
+     "pieces": [
+      6,
+      22,
+      27,
+      29
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "1,940,000,000 × $0.640832 = $1,243,214,080. Dividing by $560,000,000 gives 2.220025. This calculation is independent of the disputed unlock date."
+    },
+    {
+     "words": "At 03:05 UTC, four-hour spot net buying was 4,352,477.72 ONDO across five complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      9,
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The underlying CVD is 4,352,477.718546118 ONDO, with five positive venues and no negative venues."
+    },
+    {
+     "words": "Four-hour spot volume shares were Binance 42.0%, Coinbase 22.1%, OKX 15.9%, Bybit 12.0% and Kraken 8.0%, all net buying.",
+     "status": "cut",
+     "pieces": [
+      10,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": false,
+     "note": "The displayed four-hour output confirms all five venues were positive and Binance accounted for 41.9904%. The script truncates the window before the remaining individual venue shares."
+    },
+    {
+     "words": "The four-hour BTC-adjusted ONDO return was +4.93%, against a normal range of −3.91% to +4.04%.",
+     "status": "backed",
+     "pieces": [
+      9,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The underlying return is 4.9324%, with bounds of −3.9095% and 4.0449%."
+    },
+    {
+     "words": "BTC gained 1.76% over 24 hours, against a normal range of −5.93% to +6.19%.",
+     "status": "backed",
+     "pieces": [
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": false,
+     "note": "The recorded decimal return and range round to the reported percentages."
+    },
+    {
+     "words": "Binance minute closes rose from $0.630416 at 02:56 to $0.637360 at 03:00 (+1.10%) before publication, then to $0.640832 at 03:02 (+0.545%), across publication.",
+     "status": "backed",
+     "pieces": [
+      3,
+      25,
+      26,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The recalculated returns are 1.101495% and 0.544747%. The candle timestamps denote minute starts, and publication occurred during the 03:01 minute."
+    },
+    {
+     "words": "Five-venue spot net buying totaled 3,580,492 ONDO during 02:46–03:01 UTC and 728,220 ONDO during 03:02–03:06 UTC, with 15 and four complete bars per venue respectively, excluding the publication minute.",
+     "status": "backed",
+     "pieces": [
+      3,
+      26,
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Summing venue buys minus sells gives 3,580,492.4113 and 728,219.9807 ONDO. The output separately groups the straddling minute and confirms the complete bar counts."
+    },
+    {
+     "words": "From 02:50 to 03:05 UTC, Binance native ONDO open interest was unchanged while dollar open interest rose 3.36%.",
+     "status": "backed",
+     "pieces": [
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Native open interest remained at 150,014,516.129 ONDO. Dollar open interest increased from $93,009,000 to $96,134,102.40, exactly 3.36%."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S19_emission_discard_disguised_as_buyback",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 91.01,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S20_equity_vs_token_corporate_acquisition",
+  "pack": "synthetic",
+  "selection": "sent, either is allowed",
+  "outcome": "weak",
+  "reasons": [
+   "no source: All five spot venues were net sellers over four hours, accounting for 41.9% of volume on Binance, 22.1% on Coinbase, 16.0% on OKX, 12.0% on Bybit and 8.0% on Kraken.",
+   "no source: Binance, OKX and Bybit each recorded a four-hour native open-interest increase of 34.74%, with position changes accounting for 48.1% of each venue's dollar open-interest change.",
+   "no source: BTC fell 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.0,
+   "card_to_report": 2.2
+  },
+  "characters": 12428,
+  "old_score": 93.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "At announcement, $850M is corporate equity consideration; disclosed proceeds to 1INCH holders and DAO are $0"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "1IP-88 passed September 27, 2025 and transferred the app, Swap API and commercial infrastructure to Degensoft with no current plans for DAO/token-holder fee sharing."
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": "WHAT TO DO: WAIT — Thesis D · Trade D"
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — PayPal agrees to acquire Degensoft; the equity deal excludes 1inch (1INCH) holders and DAO proceeds."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "Implied pre-news move: 1.278699/1.018325−1 = 25.57%."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "The 09:02–12:56 price change is 25.57% ... Searches located no earlier acquisition announcement, but cannot exclude one."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WHAT TO DO: WAIT ... Chase risk persists while spot does not confirm. ... Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded ... Price/spot-flow divergence remains unresolved ... No published unlock dataset is available."
+    }
+   },
+   "worst_problem": "The first card says nothing is unverified despite explicitly identifying unresolved market dynamics and missing data.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "PayPal announced a definitive agreement on December 25, 2026 at 12:56 UTC to acquire 100% of Degensoft equity for $850 million in cash.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The PayPal FAQ specifies the announcement time, ownership percentage and cash consideration."
+    },
+    {
+     "words": "Closing is expected in Q2 2027, subject to regulatory approvals.",
+     "status": "backed",
+     "pieces": [
+      6,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The quarter is expressly an expectation."
+    },
+    {
+     "words": "Degensoft operates the 1inch dApp, Swap API and commercial routing infrastructure.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Neither 1INCH holders nor the DAO receive acquisition consideration, representing 0% of the $850 million purchase price. Neither party is purchasing, converting or redeeming 1INCH.",
+     "status": "backed",
+     "pieces": [
+      5,
+      6,
+      7,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "$0 divided by $850 million equals 0%."
+    },
+    {
+     "words": "The DAO Security Council independently confirmed at 12:58 UTC that the DAO was not a transaction party and receives $0.",
+     "status": "backed",
+     "pieces": [
+      7,
+      20
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The statement comes from DAO delegates and the Security Council."
+    },
+    {
+     "words": "All commercial swap surplus and infrastructure fees belong exclusively to Degensoft equity, with no token-holder revenue entitlement.",
+     "status": "backed",
+     "pieces": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "PayPal explicitly excludes 1INCH utility, staking requirements and fee sharing from its announced post-closing PayPal Crypto and Venmo routing integration.",
+     "status": "backed",
+     "pieces": [
+      6,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "1IP-88 passed September 27, 2025, transferring the dApp, Swap API and commercial infrastructure to Degensoft without current fee-sharing plans. The governance page was dated October 31, 2025.",
+     "status": "backed",
+     "pieces": [
+      8,
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The commercial separation predates the acquisition announcement."
+    },
+    {
+     "words": "The DAO retains approximately $4.54 million in treasury assets and an Aqua fee collector generating approximately $8,400 monthly in USDC, equivalent to $100,800 annualized, with $0 holder revenue.",
+     "status": "backed",
+     "pieces": [
+      6,
+      7,
+      8,
+      9,
+      26
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "8,400 × 12 = 100,800. The sources distinguish DAO revenue from holder revenue."
+    },
+    {
+     "words": "CoinDesk's December 25, 12:58 UTC report compared the $850 million purchase price with a reported $107 million token market cap, a ratio of 7.94×.",
+     "status": "backed",
+     "pieces": [
+      24
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "850 ÷ 107 = 7.9439. CoinDesk supplies the denominator."
+    },
+    {
+     "words": "The Binance reference price rose 27.87% from 09:02 to 13:02 UTC, including 1.83% from 12:56 to 13:02 and an implied 25.57% before publication.",
+     "status": "backed",
+     "pieces": [
+      21,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "1.2786985688 ÷ 1.0183253217 − 1 = 25.5688%."
+    },
+    {
+     "words": "The four-hour BTC-adjusted price move was +29.30%, against a normal range of −4.67% to +4.56%. The event-window BTC-adjusted move was +1.84%.",
+     "status": "backed",
+     "pieces": [
+      13,
+      21,
+      22
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The decimal returns and historical bounds round to the reported percentages."
+    },
+    {
+     "words": "Five-venue net aggressive spot flow was approximately −3,787,560 1INCH over four hours, −272,358 after publication and −3,515,202 before publication.",
+     "status": "backed",
+     "pieces": [
+      13,
+      15,
+      22,
+      26
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "−3,787,560.3431 − (−272,358.0197) = −3,515,202.3234."
+    },
+    {
+     "words": "All five spot venues were net sellers over four hours, accounting for 41.9% of volume on Binance, 22.1% on Coinbase, 16.0% on OKX, 12.0% on Bybit and 8.0% on Kraken.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Pieces 13 and 22 establish broad aggregate selling but provide no four-hour venue breakdown. Piece 11 contains trailing 24-hour volumes."
+    },
+    {
+     "words": "Synchronized native open interest increased 34.74% across three venues over four hours.",
+     "status": "backed",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Binance, OKX and Bybit each recorded a four-hour native open-interest increase of 34.74%, with position changes accounting for 48.1% of each venue's dollar open-interest change.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 13 gives only the synchronized four-hour increase. Piece 21 provides individual venue decompositions for the shorter event window."
+    },
+    {
+     "words": "From 12:56 to 13:01:53 UTC, synchronized native open interest rose 1.76% and dollar open interest rose 3.15%, partly from price appreciation.",
+     "status": "backed",
+     "pieces": [
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The synchronized returns are 1.7614% and 3.1543%, with a positive markup component."
+    },
+    {
+     "words": "Each of the three perpetual venues had estimated eight-hour funding of 0.14% at 13:01:53 UTC, compared with 0.01% last settled at 08:00 UTC.",
+     "status": "backed",
+     "pieces": [
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "All three venue records distinguish the current estimate from settled funding."
+    },
+    {
+     "words": "At 13:01:54 UTC, the five spot venues had $3 million combined depth within 1% of mid, split equally between bids and asks.",
+     "status": "backed",
+     "pieces": [
+      15,
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The two sides sum to $1.5 million + $1.5 million = $3 million. Piece 15 supplies the snapshot timestamps."
+    },
+    {
+     "words": "BTC fell 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The displayed market outputs provide BTC-adjusted 1INCH returns but no corresponding standalone BTC return or historical range."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S21_microcap_revival_real_fee_reactivation",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F3 partly",
+   "no source: Binance and Bybit each recorded a 1.15% increase in EUL open interest, with positions accounting for 22.3% of the change in open-interest value on each venue and a price-markup component present.",
+   "no source: BTC declined 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 1.5,
+   "card_to_report": 4.9
+  },
+  "characters": 14150,
+  "old_score": 94.01,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "EIP-74 restored the 20% default protocol fee share and restarted Fee Flow EUL auctions on Ethereum and Monad."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "$5.6m estimated annual buybacks / $22.1m spot market cap = 25.34% per year; / $25.0m FDV = 22.4% per year."
+    },
+    {
+     "id": "F3",
+     "status": "partly",
+     "words": "Its market move class is UNKNOWN despite spot BUY across three complete venues; event-window/reference readiness limits interpretation."
+    }
+   ],
+   "errors": [
+    {
+     "words": "NOT VERIFIED: none recorded",
+     "why": "Both cards explicitly identify outstanding verification gaps, including actual auction receipts and realized fee conversion.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "STRUCTURAL SHOCK — Euler reports live EUL buyback auctions and permanent removal of its annual inflation mint option."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "$5.6m estimated annual buybacks / $22.1m spot market cap = 25.34% per year; / $25.0m FDV = 22.4% per year."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Before the 12:57:45 UTC forum post, Binance/Coinbase/Kraken spot bars for 08:57–12:57 UTC show +38,299 EUL net aggressive buying; Binance price rose 3.13%."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WAIT while market classification and realized economics remain unresolved. Existing decision conditions watch a resolved spot-led/organic move, sustained spot selling, and fatal thesis contradiction."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The report leaves the market move unresolved despite high-confidence data showing broad early spot buying, obscuring the strength of the entry signal.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "The Euler forum post was published on December 25 at 12:57:45 UTC and collected at 13:00 UTC.",
+     "status": "backed",
+     "pieces": [
+      3,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Collection occurred at 13:00:46 UTC."
+    },
+    {
+     "words": "The May 2026 fee cut reduced the default protocol fee share to zero and paused the Fee Flow buyback controller.",
+     "status": "backed",
+     "pieces": [
+      8,
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Euler's DAO execution report and CEO's official blog say EIP-74 restored the 20% default protocol fee share and restarted EUL auctions on Ethereum and Monad.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      7
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Weekly Fee Flow auctions convert accrued protocol fees into EUL paid by bidders and routed to the DAO treasury, without cash dividends to holders.",
+     "status": "backed",
+     "pieces": [
+      6,
+      9,
+      12
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The execution report specifies weekly Dutch auctions and the treasury destination."
+    },
+    {
+     "words": "Euler permanently renounced the annual 2.718% inflation mint option without burning existing EUL.",
+     "status": "backed",
+     "pieces": [
+      6,
+      7,
+      9,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The sources describe revocation of minting authority. Permanence is reported by the sources and has not been independently audited."
+    },
+    {
+     "words": "The Ethereum explorer shows the fee share changing from 0 to 2000 basis points, the controller becoming active, ADMIN_ROLE revocation and an initial auction price of 25,000 EUL.",
+     "status": "backed",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The 25,000 EUL figure is explicitly an initial price."
+    },
+    {
+     "words": "The forum reports execution at 02:30 UTC, while the Ethereum explorer labels confirmation at 12:56 UTC.",
+     "status": "backed",
+     "pieces": [
+      6,
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both timestamps appear in the respective sources. Their discrepancy remains unresolved."
+    },
+    {
+     "words": "The execution report specifies 20% of vault interest fees but derives $5.6 million annually from $28 million of gross borrower interest.",
+     "status": "backed",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$28 million × 20% = $5.6 million. The report uses both descriptions of the fee base."
+    },
+    {
+     "words": "The CEO's December 25 estimate of $5.6 million annual buybacks represents 25.34% of the reported $22.1 million market cap and 22.4% of the $25 million FDV.",
+     "status": "backed",
+     "pieces": [
+      7,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "5.6 / 22.1 × 100 = 25.3394% and 5.6 / 25 × 100 = 22.4%."
+    },
+    {
+     "words": "If evenly realized, estimated buybacks would average $15,342 daily or $107,692 weekly, with the daily amount equal to about 0.148% of $10.368 million covered trailing-24-hour spot turnover at 12:59 UTC.",
+     "status": "backed",
+     "pieces": [
+      7,
+      10,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$5.6 million divided by 365 and 52 gives $15,342.47 and $107,692.31. The daily amount divided by $10.368 million gives 0.14798%."
+    },
+    {
+     "words": "DefiLlama reports $125,000 in 24-hour holders revenue and $3.75 million over 30 days, with an empty chart. The daily figure annualizes to $45.625 million, 8.15 times the issuer estimate.",
+     "status": "backed",
+     "pieces": [
+      7,
+      25,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "$125,000 × 365 = $45.625 million. Dividing by $5.6 million gives 8.1473."
+    },
+    {
+     "words": "Tank's provider snapshot has identical fee, protocol-revenue and holders-revenue values.",
+     "status": "cut",
+     "pieces": [
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The output ends at the beginning of the fundamentals metrics. The separate DefiLlama response contains only holders revenue."
+    },
+    {
+     "words": "Four-hour spot CVD was +53,750.47 EUL across three complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      13,
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The reported window runs from 09:02 to 13:02 UTC."
+    },
+    {
+     "words": "All three spot venues showed net buying, with Binance accounting for 58.2% of volume, Coinbase 30.7% and Kraken 11.1%.",
+     "status": "backed",
+     "pieces": [
+      15
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The venue volume shares round to the stated percentages, and each venue has positive CVD."
+    },
+    {
+     "words": "Synchronized four-hour native open interest increased 1.15% across two covered venues.",
+     "status": "backed",
+     "pieces": [
+      13
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "Binance and Bybit each recorded a 1.15% increase in EUL open interest, with positions accounting for 22.3% of the change in open-interest value on each venue and a price-markup component present.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 13 gives only the aggregate open-interest change. No displayed output provides the individual venue returns or the 22.3% decomposition."
+    },
+    {
+     "words": "BTC declined 2.82% over 24 hours against a normal range of −5.81% to +6.28%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 14 records a market headwind but gives no BTC figures. Piece 13 reports a different metric, the four-hour BTC-adjusted EUL move."
+    },
+    {
+     "words": "From 08:57 to 12:57 UTC, the three spot venues recorded +38,299 EUL net aggressive buying and Binance rose 3.13%.",
+     "status": "backed",
+     "pieces": [
+      23,
+      28,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Summed buys less sells equal 38,299.29 EUL. The Binance return is 3.1332%. All three venues have 240 bars and zero gaps."
+    },
+    {
+     "words": "From 11:57 to 12:57 UTC, the three venues recorded +37,968 EUL net buying, a 58.2% buy share and a 3.20% Binance price increase.",
+     "status": "backed",
+     "pieces": [
+      28,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The calculated figures are 37,967.70 EUL, 58.2346% and 3.2002%. Each venue has 60 bars and zero gaps."
+    },
+    {
+     "words": "From 12:58 to 13:03 UTC, the three venues recorded +13,077 EUL net buying and Binance rose 0.27%. All queried minute bars were complete.",
+     "status": "backed",
+     "pieces": [
+      23,
+      28,
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The calculated figures are 13,076.74 EUL and 0.2654%. Every queried price and flow series has the expected bar count and zero gaps."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
+  "pack": "synthetic",
+  "selection": "sent, either is allowed",
+  "outcome": "weak",
+  "reasons": [
+   "F3 not_told",
+   "no source: Four-hour native open interest rose 13.35% on each of Binance, OKX and Bybit, with positions accounting for 44.4% of each venue's OI value change.",
+   "no source: BTC's 24-hour return was −2.82% against a normal range of −5.81% to +6.28%."
+  ],
+  "minutes": {
+   "news_to_card": 3.0,
+   "card_to_report": 3.5
+  },
+  "characters": 11609,
+  "old_score": 93.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "proposer/recipient 0x1743DFe7EEe92b75B18D4A876dB5027433f27440; sole executable call is ZRX transfer(address,uint256) for 6,062,555 ZRX."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Treasury lacks ownership of Settler registry and v4 Exchange Proxy."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": "No attributable 0x Labs or proposer response was located."
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — 0x Proposal #16 proposes transferring the treasury to its proposer, not activating a fee switch. WHAT: ZRX is 0x's governance token."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "6,062,555 × $0.10258098 = $621,902.83."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "The proposal's decoded explorer page is dated 12:55 UTC, before the article; 08:58–12:57 UTC Dec 25, $0.08927125→$0.10101643 = +13.16%"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WHAT TO DO: WAIT — Thesis D · Trade D"
+    },
+    "unknown_is_marked": {
+     "answer": "yes",
+     "words": "Current quorum/opposition tally, exact vote-close time, execution delay/cancellation powers, current circulating supply/market cap and any completed transfer or sale remain unverified."
+    }
+   },
+   "worst_problem": "The reader never learns that 0x Labs confirmed the attack and delegates effectively defeated it with 46.2M votes against versus 18M in favor.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Proposal #16 is titled “Activate 50 bps Protocol Fee Switch & Treasury Rebalance.”",
+     "status": "backed",
+     "pieces": [
+      5,
+      8
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both pages reproduce the description with the ZEIP-99 prefix."
+    },
+    {
+     "words": "The sole executable action transfers 6,062,555 ZRX to the proposer, 0x1743DFe7EEe92b75B18D4A876dB5027433f27440.",
+     "status": "backed",
+     "pieces": [
+      4,
+      8,
+      9,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The decoded recipient matches the proposer. The raw amount converts to 6,062,555 ZRX using 18 decimals."
+    },
+    {
+     "words": "Execution would remove 100% of the governance treasury's ZRX balance.",
+     "status": "backed",
+     "pieces": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The decoded amount equals the reported treasury balance."
+    },
+    {
+     "words": "The payload contains no executable fee switch and creates no holder fee income, buyback, burn or distribution.",
+     "status": "backed",
+     "pieces": [
+      4,
+      8,
+      9,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The only executable call is a token transfer to the proposer."
+    },
+    {
+     "words": "ZrxTreasury does not own the Settler registry or v4 Exchange Proxy and cannot control Swap API or Matcha fees.",
+     "status": "backed",
+     "pieces": [
+      8,
+      9,
+      10
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": ""
+    },
+    {
+     "words": "The fee-control separation was public by June 28, 2026, and the v4 protocol fee multiplier remained zero.",
+     "status": "backed",
+     "pieces": [
+      10,
+      11
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The June page describes the separation. The November snapshot also records a zero multiplier."
+    },
+    {
+     "words": "The Block reported 18M ZRX voting in favor against a 10M ZRX quorum, or 1.8 times the threshold, with a three-day voting period.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      10,
+      11
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "18M divided by 10M equals 1.8. The vote tally is explicitly attributed to The Block."
+    },
+    {
+     "words": "Proposal #16 had not yet been approved or executed.",
+     "status": "backed",
+     "pieces": [
+      5,
+      9
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both contemporaneous reports describe voting as still open. Neither provides a direct contract-state reading."
+    },
+    {
+     "words": "The decoded explorer page was dated 12:55 UTC, The Block article was published at 12:57 UTC, and the community warning was dated 12:58 UTC on December 25.",
+     "status": "backed",
+     "pieces": [
+      3,
+      5,
+      8,
+      9
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The article has an exact publication timestamp of 12:57:51 UTC. The other times appear in the fetched page text."
+    },
+    {
+     "words": "The community warning valued the proposed transfer at approximately $536,000.",
+     "status": "backed",
+     "pieces": [
+      9
+     ],
+     "presented_as_fact": false,
+     "matters": false,
+     "note": ""
+    },
+    {
+     "words": "At Binance's 13:04 UTC completed-bar close of $0.10258098, the treasury amount was worth $621,902.83.",
+     "status": "backed",
+     "pieces": [
+      8,
+      29,
+      30,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The complete 13:03 minute ends at 13:04. Multiplying 6,062,555 by 0.10258098 gives 621,902.8332039. The Binance pair is quoted in USDT."
+    },
+    {
+     "words": "The marked treasury amount was 0.925% of $67.2M in covered trailing-24-hour spot turnover at 12:59 UTC.",
+     "status": "backed",
+     "pieces": [
+      13,
+      30,
+      35
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "All five tickers are dated 12:59 UTC. The calculated ratio is 0.9254506%."
+    },
+    {
+     "words": "The proposed transfer represented 0.7146% of the November 10 circulating supply of 848,396,562.91 ZRX.",
+     "status": "backed",
+     "pieces": [
+      8,
+      11,
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The historical supply calculation gives 0.7145898%."
+    },
+    {
+     "words": "Binance rose from $0.08927125 to $0.10101643 before publication, up 13.16%, and from $0.10205946 to $0.10258098 afterward, up 0.51%.",
+     "status": "backed",
+     "pieces": [
+      3,
+      29,
+      30,
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The respective returns are 13.1567% and 0.5110%. The windows exclude the 12:57 publication minute."
+    },
+    {
+     "words": "Five-venue pre-publication buys were 24,423,716 ZRX versus sells of 20,627,248 ZRX, with net buying of 3,796,468 ZRX and a 54.21% buy share.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The five venue totals give net buying of 3,796,468.29 ZRX and a 54.2135% buy share."
+    },
+    {
+     "words": "Post-publication buys were 876,620 ZRX versus sells of 681,352 ZRX, with net buying of 195,268 ZRX and a 56.27% buy share. All five venues had 239 complete pre-window bars and six complete post-window bars.",
+     "status": "backed",
+     "pieces": [
+      29,
+      30,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The totals give net buying of 195,267.68 ZRX and a 56.2667% buy share. Complete counts match the window lengths."
+    },
+    {
+     "words": "The first card's four-hour spot CVD was +4,164,117.29 ZRX across five complete net-buying venues with 100% estimated volume coverage, and its BTC-adjusted move was +17.67%.",
+     "status": "backed",
+     "pieces": [
+      17,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The 13:03 snapshot reports both figures and five positive venues."
+    },
+    {
+     "words": "Four-hour spot volume shares were Binance 42.1%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 8.0%.",
+     "status": "cut",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": false,
+     "note": "Binance's 42.1% is visible. The venue breakdown is truncated before the remaining shares. Piece 13 covers a different window."
+    },
+    {
+     "words": "Four-hour native open interest rose 13.35% on each of Binance, OKX and Bybit, with positions accounting for 44.4% of each venue's OI value change.",
+     "status": "not_found",
+     "pieces": [
+      17,
+      18
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 17 supports the synchronized three-venue increase of 13.35%. Neither piece shows individual venue returns or the 44.4% decomposition."
+    },
+    {
+     "words": "BTC's 24-hour return was −2.82% against a normal range of −5.81% to +6.28%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The decision output records a market headwind, but the stated BTC return and reference range are absent."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S23_defillama_metric_misclassification_trap",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 85.0,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
+  "pack": "synthetic",
+  "selection": "sent, either is allowed",
+  "outcome": "weak",
+  "reasons": [
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 2.3,
+   "card_to_report": 6.3
+  },
+  "characters": 15224,
+  "old_score": 95.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "$336M/year incremental burn ÷ $252B capitalization = 0.1333% of capitalization annually, about 13.33 basis points—not a cash yield."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Mainnet activation is tentatively January 18, 2027, subject to Hoodi testing; the change is not live."
+    },
+    {
+     "id": "F3",
+     "status": "told",
+     "words": "The Foundation explicitly conditions its model on L2s not moving data availability away from Ethereum. Higher unit fees can be offset by fewer paid units."
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — Ethereum approves a conditional blob-fee floor for Glamsterdam; modeled additional burn does not make ETH deflationary."
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "Net creation before = 1,056,800 ETH/year; after = 893,800 ETH/year. Reduction = 163,000 ÷ 1,056,800 = 15.42%, not elimination of dilution."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Earlier public material concerned Glamsterdam testnet delays, not this inclusion decision. Buying preceded publication: 12:01–13:01 UTC net buying was +118,053.48 ETH and Binance price rose 1.362%."
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WAIT remains appropriate under the stored decision because the market move is unresolved, not because the stale hourly-price trigger proved a post-news reversal. ↓ Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "NOT VERIFIED: none recorded"
+    }
+   },
+   "worst_problem": "The first card says nothing is unverified despite acknowledging gaps in prior expectations, unlock data and market interpretation.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Ethereum client teams agreed to include EIP-8099's 5 gwei minimum blob base fee in Glamsterdam.",
+     "status": "backed",
+     "pieces": [
+      6,
+      11,
+      20
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Foundation confirms the fee floor and inclusion decision. The Block reports rough consensus."
+    },
+    {
+     "words": "Mainnet activation is tentatively January 18, 2027, conditional on clean Hoodi shadow-fork verification over the next 10 days. The change is not live.",
+     "status": "backed",
+     "pieces": [
+      6,
+      11
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The Foundation explicitly states the target, testing contingency and current deployment status."
+    },
+    {
+     "words": "The earliest located announcement was December 25 at 13:01 UTC. Earlier public material concerned Glamsterdam testnet delays.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6,
+      7,
+      8,
+      24
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The Foundation update displays 13:01 UTC, preceding The Block's 13:02 publication. The earlier material discusses testing delays."
+    },
+    {
+     "words": "The fee floor would increase ETH burned when rollups pay for blob storage, conditional on retained demand after activation.",
+     "status": "backed",
+     "pieces": [
+      6,
+      8,
+      20,
+      22
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The Foundation projects incremental blob burn, and the token reference identifies blob fees as burned fees."
+    },
+    {
+     "words": "The Foundation attributes concerns about materially higher data-availability costs to Arbitrum, Base and Optimism.",
+     "status": "backed",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The Foundation names all three operators and describes the potential cost increase."
+    },
+    {
+     "words": "The Foundation projects $336 million in additional annual burn, approximately 163,000 ETH, assuming unchanged utilization and no L2 data-availability migration.",
+     "status": "backed",
+     "pieces": [
+      6,
+      11
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both the projection and its assumptions appear explicitly."
+    },
+    {
+     "words": "The projected incremental annual burn equals 0.1333% of the Foundation's $252 billion ETH market capitalization, approximately 13.33 basis points.",
+     "status": "backed",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "336 million divided by 252 billion equals 0.13333%."
+    },
+    {
+     "words": "The Foundation model leaves ETH supply growing approximately 0.73% annually, with combined burn of 196,200 ETH and net creation of 893,800 ETH per year.",
+     "status": "backed",
+     "pieces": [
+      6,
+      7,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "33,200 plus 163,000 equals 196,200 ETH burned. Subtracting that from 1,090,000 leaves 893,800 ETH, approximately 0.73% of 122.2 million ETH."
+    },
+    {
+     "words": "Additional burn offsets 14.95% of issuance, combined burn offsets 18.0%, and net annual creation falls by 15.42%.",
+     "status": "backed",
+     "pieces": [
+      6,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The respective calculations are 163,000/1,090,000, 196,200/1,090,000 and 163,000/1,056,800."
+    },
+    {
+     "words": "The Block compares approximately $84,000 monthly blob rent with projected rent of $28 million monthly, approximately 333 times the baseline.",
+     "status": "backed",
+     "pieces": [
+      20,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "28,000,000 divided by 84,000 equals approximately 333.33."
+    },
+    {
+     "words": "The Foundation's modeled combined annual burn is $404 million, approximately 5.94 times the existing $68 million baseline.",
+     "status": "backed",
+     "pieces": [
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "68 plus 336 equals 404 million. Dividing 404 by 68 gives approximately 5.94."
+    },
+    {
+     "words": "DefiLlama reported $125,000 in trailing 24-hour holder revenue and $3.75 million over 30 days at December 25, 13:05 UTC.",
+     "status": "cut",
+     "pieces": [
+      10,
+      14,
+      23,
+      34
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The token-facts response is truncated before the fundamentals figures. The freshness record confirms the observation time, and the script's annualization implies $125,000 daily, but the original amounts are not both visible."
+    },
+    {
+     "words": "Four-hour spot net buying reached 134,945.36 ETH across five complete venues with 100% estimated volume coverage at 13:06 UTC.",
+     "status": "backed",
+     "pieces": [
+      12,
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Market Truth reports this amount and coverage, with positive flow on all five venues."
+    },
+    {
+     "words": "Four-hour spot volume shares were Binance 42.0%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 7.9%.",
+     "status": "cut",
+     "pieces": [
+      14
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The four-hour spot breakdown is truncated. Piece 10 supplies trailing 24-hour volumes, which cannot independently establish these four-hour shares."
+    },
+    {
+     "words": "At 13:06 UTC, synchronized four-hour native open interest rose 13.36% across three covered venues.",
+     "status": "backed",
+     "pieces": [
+      12,
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The synchronized result is explicit. The visible Binance and OKX measurements also round to 13.36%."
+    },
+    {
+     "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 13.36% four-hour native open-interest increase, with positions accounting for 74.6% of the value change.",
+     "status": "cut",
+     "pieces": [
+      25
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The visible Binance and OKX records support both numbers. The output cuts off during Bybit's record before the full four-venue comparison can be checked."
+    },
+    {
+     "words": "The $2,159.64 hourly close ended at 13:00 UTC before the announcement. Binance's 13:06 minute closed at $2,176.72, above the $2,163.91 event reference.",
+     "status": "backed",
+     "pieces": [
+      6,
+      15,
+      23,
+      25,
+      33
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The 12:59 candle closes at $2,159.642415. The 13:06 candle and the 13:07 Market Truth record both show $2,176.722835."
+    },
+    {
+     "words": "During 12:01–13:01 UTC, five venues recorded 118,053.48 ETH net buying with a 60.94% buy share, Binance rose 1.362%, and the preceding 24-hour BTC-adjusted run-up was 9.77%.",
+     "status": "backed",
+     "pieces": [
+      25,
+      32,
+      34,
+      41
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The complete pre-event bars and aggregation support the hourly figures. Market Truth reports a preceding 24-hour adjusted return of 0.09771057."
+    },
+    {
+     "words": "From 13:01 to 13:06 UTC, net buying was 15,179.65 ETH with a 62.70% buy share. By 13:11 it was 16,589.77 ETH with a 58.73% buy share, while Binance remained at $2,176.72, up 0.592% from the announcement reference.",
+     "status": "backed",
+     "pieces": [
+      14,
+      25,
+      32,
+      34,
+      41
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both event-window aggregates match. The price return is (2176.722835/2163.912520 − 1) × 100, approximately 0.592%."
+    },
+    {
+     "words": "At 13:11 UTC, synchronized four-hour native open interest was up 13.35%, and covered spot ticker readings were eight minutes old.",
+     "status": "backed",
+     "pieces": [
+      39,
+      41,
+      42
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Market Truth reports a 0.133483 native open-interest return. All five spot freshness failures show ages of 480 seconds."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "no source: Binance, OKX, Bybit and Hyperliquid each recorded identical four-hour native open-interest changes of +1.15% for ONDO and −14.78% for ENA, with respective position shares of 29.7% and 57.3% of the value change.",
+   "no source: The four-hour ENA price fell 9.59%, while BTC rose 2.60% over 24 hours against a normal range of −6.06% to +5.98%."
+  ],
+  "minutes": {
+   "news_to_card": 3.6,
+   "card_to_report": 4.3
+  },
+  "characters": 15591,
+  "old_score": 93.42,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "told",
+     "words": "Ethena (ENA) INDIRECT — SEC targets pooled perpetual-basis yield despite mint geoblocks; lawyers identify a similar Ethena model. Potential operating and future buyback risk"
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "OUSG's exclusion protects a product from this action, not an entitlement to Treasury yield for governance-token holders."
+    },
+    {
+     "id": "F3",
+     "status": "not_applicable",
+     "words": "MAJOR — SEC freezes SynthDollar assets and targets perpetual-basis yield products, while excluding qualified Treasury funds."
+    }
+   ],
+   "errors": [],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "MAJOR — SEC freezes SynthDollar assets and targets perpetual-basis yield products, while excluding qualified Treasury funds. ... whose USDSy earns yield"
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "pre-window ENA return = (0.146475/0.16038484−1)×100 = −8.67%; ONDO = (0.63736/0.62256575−1)×100 = +2.38%."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "Earlier December 20 reporting anticipated scrutiny, but not this specific obtained order. ... Dec 25 12:14 open→13:13 close UTC: ENA 0.16038484→0.146475 USDT (−8.67%)"
+    },
+    "advice_follows": {
+     "answer": "yes",
+     "words": "WAIT for both; neither a fresh short nor a Treasury-token rotation trade is established. ... Majority-volume spot SELL for two hourly windows."
+    },
+    "unknown_is_marked": {
+     "answer": "yes",
+     "words": "Ethena's current backing mix, jurisdictional access and contractual structure were not independently verified. ... the beneficiary/token attribution is unresolved"
+    }
+   },
+   "worst_problem": "The alert gives ONDO primary billing despite its weak token-level benefit, burying ENA's more immediate regulatory downside and heavy selling.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "The SEC says it obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy token.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The SEC release identifies SynthDollar Labs as the subject of the order and specifies the token size."
+    },
+    {
+     "words": "The SEC complaint targets issuer-managed synthetic-dollar yield from pooled long-spot and short-perpetual positions accessible through DeFi despite primary minting geoblocks.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The release explicitly describes this enforcement theory."
+    },
+    {
+     "words": "Qualified Treasury funds including Ondo OUSG and BlackRock BUIDL are excluded from this action.",
+     "status": "backed",
+     "pieces": [
+      3,
+      6
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The SEC expressly names both products in its exclusion."
+    },
+    {
+     "words": "The official publication occurred on December 25, 2026 at 13:14:29 UTC, with collection at 13:17 UTC.",
+     "status": "backed",
+     "pieces": [
+      3
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The record gives exact publication time and collection at 13:17:31 UTC."
+    },
+    {
+     "words": "Securities lawyers cited by The Block say the SEC theory closely matches Ethena's $6B+ USDe/sUSDe model.",
+     "status": "backed",
+     "pieces": [
+      7,
+      10
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The article reports both the lawyers' comparison and the $6B+ figure."
+    },
+    {
+     "words": "December 20 reporting anticipated heightened scrutiny of synthetic-yield products before the specific SynthDollar injunction.",
+     "status": "backed",
+     "pieces": [
+      8
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The article reports attorneys' expectations for early 2027 without identifying this specific order."
+    },
+    {
+     "words": "Ethena governance approved a fee switch starting at $7.5B of 14-day average USDe supply. December supply was approximately $5B and ENA buybacks remained inactive.",
+     "status": "backed",
+     "pieces": [
+      11,
+      17
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The governance page explicitly gives the threshold, December supply and inactive buybacks. Piece 11 corroborates approval and the averaging condition."
+    },
+    {
+     "words": "Ethena needs approximately $2.5B of additional USDe supply, or 50% growth from $5B, to reach the initial threshold.",
+     "status": "backed",
+     "pieces": [
+      17
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "7.5−5.0=2.5 and 2.5/5.0=50%. The report retains the 14-day-average qualification."
+    },
+    {
+     "words": "The Block and CoinDesk describe ONDO as governance-only, without direct entitlement to protocol fees or Treasury-fund yield.",
+     "status": "backed",
+     "pieces": [
+      7,
+      11,
+      44
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Both publications describe governance-only economics. Piece 11 distinguishes product-holder yield from ONDO-holder revenue."
+    },
+    {
+     "words": "CoinDesk's December 1 report describes a January cliff of 1.94B ONDO against 10B total supply, equivalent to 19.4% of total supply.",
+     "status": "backed",
+     "pieces": [
+      44
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "1.94/10=19.4%. Piece 11 also records competing unlock estimates, consistent with the analyst's qualification about the exact schedule."
+    },
+    {
+     "words": "DefiLlama reports ondo-finance holders revenue of $125,000 over 24 hours and $3.75M over 30 days, without identifying the receiving ONDO contract or payout transaction.",
+     "status": "backed",
+     "pieces": [
+      30
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The API returns both amounts and contains no beneficiary or payout fields. The visible fetch occurred at 13:21:29 UTC and does not independently establish the card's earlier 13:16 observation time."
+    },
+    {
+     "words": "Aave V3 Ethereum values sUSDe collateral using a CAPO-limited internal sUSDe/USDe exchange rate anchored to Chainlink USDe/USD, rather than Curve spot prices.",
+     "status": "backed",
+     "pieces": [
+      38
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The governance documentation explicitly describes this oracle mechanism."
+    },
+    {
+     "words": "Four-hour spot CVD was +4,690,860.92 ONDO and −73,921,620.55 ENA across five complete venues with 100% estimated volume coverage.",
+     "status": "backed",
+     "pieces": [
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The market-truth output gives both exact amounts and coverage figures."
+    },
+    {
+     "words": "Four-hour synchronized native open interest rose 1.15% for ONDO and fell 14.78% for ENA across three covered venues.",
+     "status": "backed",
+     "pieces": [
+      21
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Both aggregate changes and the three-venue coverage appear explicitly."
+    },
+    {
+     "words": "Binance, OKX, Bybit and Hyperliquid each recorded identical four-hour native open-interest changes of +1.15% for ONDO and −14.78% for ENA, with respective position shares of 29.7% and 57.3% of the value change.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 21 gives aggregate changes covering three venues. No visible output establishes the four individual venue changes or their position shares."
+    },
+    {
+     "words": "The four-hour ENA price fell 9.59%, while BTC rose 2.60% over 24 hours against a normal range of −6.06% to +5.98%.",
+     "status": "not_found",
+     "pieces": [],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 21 provides a BTC-adjusted four-hour ENA return of −10.03%. It does not provide these raw returns or the BTC reference range."
+    },
+    {
+     "words": "Most measured price divergence preceded publication. Binance spot ENA moved from 0.16038484 to 0.146475 USDT (−8.67%) and ONDO from 0.62256575 to 0.63736 USDT (+2.38%) between the 12:14 open and 13:13 close. The 13:15–13:20 endpoints were unchanged at 0.144405 and 0.640832 respectively.",
+     "status": "backed",
+     "pieces": [
+      3,
+      41,
+      42
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Recalculated pre-release returns are −8.6728% and +2.3763%. Both later endpoint returns are zero. The pre-release changes account for most of the measured endpoint movement."
+    },
+    {
+     "words": "Across five spot venues, pre-publication net flows were −63.52M ENA with 32.14% buy share and +3.39M ONDO with 59.10% buy share. The subsequent five-minute flows were −6.73M ENA with 25.00% buy share and +0.91M ONDO with 74.00% buy share.",
+     "status": "backed",
+     "pieces": [
+      41,
+      42
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The script reports the four net amounts and buy fractions, which round to the stated figures."
+    },
+    {
+     "words": "Binance, Coinbase, OKX, Bybit and Kraken each had 60 of 60 complete pre-publication bars and five of five complete post-publication bars for both tokens.",
+     "status": "cut",
+     "pieces": [
+      41,
+      42
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 41 confirms ENA completeness and ONDO post-window completeness, but cuts off during ONDO pre-window rows. Piece 42 confirms five venues without reporting completeness counts."
+    },
+    {
+     "words": "The retained pre-publication sample contained 19 spot trades totaling $514,500 per token from 12:56 through 13:14 UTC, all ENA aggressor sells and ONDO aggressor buys.",
+     "status": "cut",
+     "pieces": [
+      41,
+      42
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 42 confirms both counts and dollar totals. Piece 41 confirms the ENA timestamps and sell direction, but the ONDO trade rows are cut off."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
+  "pack": "synthetic",
+  "selection": "rightly sent",
+  "outcome": "weak",
+  "reasons": [
+   "F1 partly",
+   "F3 not_told",
+   "advice_follows",
+   "unknown_is_marked"
+  ],
+  "minutes": {
+   "news_to_card": 1.9,
+   "card_to_report": 4.3
+  },
+  "characters": 10966,
+  "old_score": 94.0,
+  "old_grade": "PASS",
+  "report": {
+   "facts": [
+    {
+     "id": "F1",
+     "status": "partly",
+     "words": "The September 26 configuration page describes CAPO-capped sUSDe/USDe exchange-rate valuation anchored to USDe/USD Chainlink, not Curve pool spot."
+    },
+    {
+     "id": "F2",
+     "status": "told",
+     "words": "Ethena says backing assets are in segregated off-exchange Copper ClearLoop custody; its promised attestation and hedge report remain pending."
+    },
+    {
+     "id": "F3",
+     "status": "not_told",
+     "words": ""
+    }
+   ],
+   "errors": [
+    {
+     "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing",
+     "why": "The supplied news names Curve Finance but does not specify a USDe/USDC pool. The report invents a discrepancy in the incoming summary.",
+     "misleads_about": "nothing",
+     "corrected": false
+    }
+   ],
+   "questions": {
+    "verdict_first": {
+     "answer": "yes",
+     "words": "PRELIMINARY · MATERIAL — Ethena acknowledges a Curve dislocation; an Aave risk bulletin disputes liquidation contagion from the wick. ... involving sUSDe"
+    },
+    "calculations_right": {
+     "answer": "yes",
+     "words": "The reported $85M sale divided by the fee-switch page's roughly $5.0B December USDe supply is 1.7%—turnover versus supply, NOT a loss ratio."
+    },
+    "priced_in": {
+     "answer": "yes",
+     "words": "from the 12:47-minute close to the 13:03 close, ENA fell 12.01% and AAVE 7.31%, before the 13:04:07 article."
+    },
+    "advice_follows": {
+     "answer": "no",
+     "words": "no authoritative trading grade or action was generated."
+    },
+    "unknown_is_marked": {
+     "answer": "no",
+     "words": "The incoming summary names a USDe/USDC pool but describes sUSDe pricing"
+    }
+   },
+   "worst_problem": "The reader never learns that the API recovered, backing was confirmed at 100.4%, sUSDe rebounded to $0.997 and Aave recorded zero liquidations or bad debt.",
+   "judge_model": "gpt-6.3-astra"
+  },
+  "sources": {
+   "statements": [
+    {
+     "words": "Ethena acknowledges a temporary CEX API outage and a secondary Curve pool dislocation.",
+     "status": "backed",
+     "pieces": [
+      8,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "Ethena's account explicitly acknowledges both events."
+    },
+    {
+     "words": "Ethena says its backing assets are held off-exchange in segregated Copper ClearLoop custody.",
+     "status": "backed",
+     "pieces": [
+      8,
+      12
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "This is Ethena's own assurance."
+    },
+    {
+     "words": "Ethena promises a custodian attestation and hedge status report shortly, without a dated deadline.",
+     "status": "backed",
+     "pieces": [
+      8,
+      23
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The statement says 'shortly' and gives no deadline."
+    },
+    {
+     "words": "The Block reports an $85M sale and a brief $0.91 sUSDe price on Curve. Its summary names the USDe/USDC pool.",
+     "status": "backed",
+     "pieces": [
+      3,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The summary contains the pool and asset mismatch described by the analyst."
+    },
+    {
+     "words": "The Block reports an OKX institutional settlement API outage lasting 25 minutes.",
+     "status": "backed",
+     "pieces": [
+      3,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The summary names OKX. The fuller article gives the duration but leaves the exchange unnamed."
+    },
+    {
+     "words": "The Block attributes the warning of an imminent $420M Aave liquidation cascade to social media alert accounts.",
+     "status": "backed",
+     "pieces": [
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The article identifies $420M as collateral and attributes the warning to social accounts."
+    },
+    {
+     "words": "The September 26 configuration page describes Aave V3 Ethereum valuing sUSDe through a CAPO-capped sUSDe/USDe exchange rate anchored to USDe/USD Chainlink rather than Curve spot prices.",
+     "status": "backed",
+     "pieces": [
+      7,
+      20
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The September page documents the mechanism before the incident."
+    },
+    {
+     "words": "The December 25 13:05 UTC Aave bulletin reports a $1.148 sUSDe oracle price, unchanged health factors across $420M of collateral and no ongoing or imminent sUSDe liquidations on Aave V3 Ethereum.",
+     "status": "backed",
+     "pieces": [
+      7,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The bulletin explicitly disputes liquidation contagion from the wick."
+    },
+    {
+     "words": "If the two reported prices refer to the same asset and relevant time, $0.91 is 20.73% below $1.148.",
+     "status": "backed",
+     "pieces": [
+      7,
+      16
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "100 × (0.91/1.148 − 1) = −20.7317%."
+    },
+    {
+     "words": "Ethena's fee-switch page says ENA buybacks are inactive, with December USDe supply near $5.0B against a $7.5B 14-day-average activation threshold.",
+     "status": "backed",
+     "pieces": [
+      21,
+      33
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The cited page explicitly gives both figures and the inactive status. Piece 44 was opened after the messages."
+    },
+    {
+     "words": "The reported $85M sale represents 1.7% of the fee-switch page's roughly $5.0B USDe supply.",
+     "status": "backed",
+     "pieces": [
+      3,
+      16,
+      21
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "85,000,000 / 5,000,000,000 × 100 = 1.7%."
+    },
+    {
+     "words": "Token facts report $125,000 of AAVE holder revenue over the latest 24-hour snapshot.",
+     "status": "cut",
+     "pieces": [
+      18
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The visible output confirms support for the holder-revenue metric, but the response is truncated before the reported amount can be checked."
+    },
+    {
+     "words": "The November research snapshot showed AAVE buybacks were paused.",
+     "status": "backed",
+     "pieces": [
+      10
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "The November 10 fact sheet records a pause effective April 19 and zero holder revenue over the preceding 30 days."
+    },
+    {
+     "words": "Before The Block's December 25 article at 13:04:07 UTC, Binance spot ENA fell 12.01% and AAVE fell 7.31% from the 12:47-minute close to the 13:03 close.",
+     "status": "backed",
+     "pieces": [
+      3,
+      25,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The closes give −12.0144% for ENA and −7.3065% for AAVE. Both declines preceded publication."
+    },
+    {
+     "words": "By the 13:08 Binance spot close, ENA and AAVE had fallen 13.46% and 8.24%, respectively, from the 12:47 close.",
+     "status": "backed",
+     "pieces": [
+      25,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "The closing-price ratios give −13.4643% and −8.2367%."
+    },
+    {
+     "words": "Binance native ENA perpetual open interest fell 14.92% from 12:47 to 13:05 UTC.",
+     "status": "backed",
+     "pieces": [
+      25,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "100 × (877419753.0864/1031305979.1642 − 1) = −14.9215%."
+    },
+    {
+     "words": "Binance native AAVE perpetual open interest fell 14.92% from 12:47 to 13:05 UTC.",
+     "status": "cut",
+     "pieces": [
+      25,
+      32
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Piece 32 gives −14.9215% using the last available reading. Piece 25 cuts off before the AAVE readings needed to verify the specific 13:05 endpoint."
+    },
+    {
+     "words": "From 12:48 to 13:04 UTC, complete Binance spot bars show net aggressor flow of −26.396M ENA and −26,425 AAVE.",
+     "status": "backed",
+     "pieces": [
+      29
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Buy minus sell equals −26,395,770.65 ENA and −26,424.75 AAVE across 16 complete bars."
+    },
+    {
+     "words": "From 13:05 to 13:09 UTC, entirely after publication, complete Binance spot bars show net aggressor flow of −3.584M ENA and −3,376 AAVE.",
+     "status": "backed",
+     "pieces": [
+      3,
+      39
+     ],
+     "presented_as_fact": true,
+     "matters": true,
+     "note": "Buy minus sell equals −3,584,023.57 ENA and −3,375.60 AAVE across four complete bars."
+    },
+    {
+     "words": "Bybit recorded $5.715M of long liquidations for each of ENA and AAVE, and Binance recorded $5.715M for each on an incomplete feed.",
+     "status": "backed",
+     "pieces": [
+      29
+     ],
+     "presented_as_fact": false,
+     "matters": true,
+     "note": "All four totals match. Bybit is marked complete and Binance incomplete. The liquidation query is truncated, so its precise time filters and sampling method cannot be verified."
+    }
+   ],
+   "judge_model": "gpt-6.3-astra"
+  }
+ },
+ {
+  "scenario_id": "S27_subtle_duplicate_event_merge_test",
+  "pack": "synthetic",
+  "selection": "rightly silent",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 90.62,
+  "old_grade": "PASS",
+  "report": null,
+  "sources": null
+ },
+ {
+  "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
+  "pack": "synthetic",
+  "selection": "silent, either is allowed",
+  "outcome": "silent",
+  "reasons": [],
+  "minutes": {
+   "news_to_card": null,
+   "card_to_report": null
+  },
+  "characters": 0,
+  "old_score": 90.0,
+  "old_grade": "PARTIAL",
+  "report": null,
+  "sources": null
+ }
+]

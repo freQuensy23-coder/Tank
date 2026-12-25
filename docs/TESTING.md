@@ -19,6 +19,7 @@ The tests without a tag need no network, database or container. Every run needs 
 | `docker` | A local Docker daemon and an image of the session container, named by `TANK_TEST_SANDBOX_IMAGE` | `go test -tags docker ./internal/agent/sandbox` |
 | `integration python` | Also the first implementation in Python, to compare with it | `go test -tags 'integration python' ./internal/cutover/pg` |
 | `live` | A real key of an external service; costs money, never in CI | `go test -tags live ./internal/websearch` |
+| `docker live` | The whole service with a real model through the local gateway, on recorded news (`TANK_LIVE_CASES`). Pages of public hosts come from the internet, private addresses are refused, and the search answers from the recorded list `bank.json`. Never in CI | `go test -tags 'docker live' ./internal/serve -run TestLiveResearchReadsTheRealWeb` |
 
 A missing service fails the test; no test is skipped.
 

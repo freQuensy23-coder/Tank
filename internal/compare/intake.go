@@ -44,10 +44,18 @@ const (
 	noPages = `NOT EXISTS (SELECT 1 FROM tank.items
 WHERE status = 'NEW' AND content_hash IS NULL AND next_attempt_at <= @now)`
 
+	opsChat     = -1002
 	always      = 1.0
 	scoreDigits = 8
 	scoreRange  = 1 << 32
 )
+
+type Deps struct {
+	Gen         *config.Generation
+	DatabaseURL string
+	Log         *slog.Logger
+	Deadline    time.Duration
+}
 
 type intakeCase struct {
 	Version int       `json:"version"`

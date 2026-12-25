@@ -34,9 +34,6 @@ const (
 JOIN tank.telegram_messages m ON m.dedup_key = 'card:' || c.event_id || ':' || c.version
 WHERE c.event_id = @event ORDER BY c.version`
 
-	firstCardSQL = selectSQL + `WHERE m.direction = 'OUT' AND m.kind = 'CARD' AND m.event_id = @event AND m.status = 'SENT'
-ORDER BY m.sent_at, m.id LIMIT 1`
-
 	threadCardSQL = `WITH RECURSIVE story AS (
   SELECT @event::text AS event_id, 0 AS depth
   UNION ALL
@@ -62,10 +59,6 @@ func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.Telegra
 
 func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.TelegramMessage, error) {
 	return store.Collect[rows.TelegramMessage](ctx, q, cardMessagesSQL, pgx.NamedArgs{"event": eventID})
-}
-
-func FirstCard(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
-	return single[rows.TelegramMessage](ctx, q, firstCardSQL, pgx.NamedArgs{"event": eventID})
 }
 
 func ThreadCard(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {

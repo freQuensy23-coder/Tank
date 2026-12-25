@@ -35,7 +35,7 @@ VALUES ('R1', 'I1', 'E1', 'ORIGIN')`)
 
 func TestTheRealOpsCardIsDrawnWhenACardIsSent(t *testing.T) {
 	w := assembled(t)
-	id := w.publish(cardSpec{version: 1, kind: rows.CardFull, evidence: decisions(map[string]string{"a:A": start})})
+	id := w.publish(cardSpec{version: 1, kind: rows.CardFull})
 	w.run()
 	w.until(id, "SENT/1")
 	same(t, w.query(`SELECT count(*)::text FROM tank.items WHERE item_id = 'I1' AND outcome IS NULL`), "1")

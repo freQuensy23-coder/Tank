@@ -118,3 +118,23 @@ func TestARepeatedRecordOfTheFirstCardAsksForResearchOnce(t *testing.T) {
 	must(t, lane.record(ctx, row, sent, w.clock.Now()))
 	same(t, w.posts(), []string{w.researchOf("E1", "FULL")})
 }
+
+func TestAShortCardLinksItsSourceAndAnUpdateStartsNoSecondResearch(t *testing.T) {
+	w := newWorld(t)
+	first := w.publish(cardSpec{version: 1, kind: rows.CardFirst, linked: true})
+	w.run()
+	w.until(first, "SENT/1")
+	update := w.publish(cardSpec{version: 2, kind: rows.CardUpdate, immediate: true, linked: true})
+	w.until(update, "SENT/1")
+	same(t, w.posts(), []string{w.researchOf("E1", "FIRST")})
+	sent := []string{}
+	for _, c := range w.requests() {
+		if c.body["chat_id"] == json.Number("-1001") {
+			sent = append(sent, c.body["text"].(string))
+		}
+	}
+	same(t, sent, []string{
+		"<b>FIRST v1</b>\n<a href=\"https://a.test/1\">a.test</a> · 14:30 UTC",
+		"<b>UPDATE v2</b>\n<a href=\"https://a.test/1\">a.test</a> · 14:30 UTC",
+	})
+}

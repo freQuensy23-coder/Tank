@@ -57,9 +57,9 @@ func TestWhatKeepsASessionOpen(t *testing.T) {
 		"a sent card":            {setup: []string{cardRow, cardMessage + `'SENT', 1, now())`}},
 		"a waiting card":         {setup: []string{cardRow, cardMessage + `'PENDING', NULL, NULL)`}},
 		"a superseded card":      {setup: []string{cardRow, cardMessage + `'SUPERSEDED', NULL, NULL)`}, closed: true, reason: "RETENTION"},
-		"an open call":           {setup: []string{cardRow, openCall}},
+		"an old open call":       {setup: []string{cardRow, openCall}, closed: true, reason: "RETENTION"},
 		"an armed watch":         {setup: []string{armedWatch}},
-		"a failed session":       {setup: []string{failedSession, `UPDATE tank.events SET lifecycle = 'OPEN'`, cardRow, openCall, armedWatch}, closed: true, reason: "overloaded"},
+		"a failed session":       {setup: []string{failedSession, `UPDATE tank.events SET lifecycle = 'OPEN'`, cardRow, armedWatch}, closed: true, reason: "overloaded"},
 		"a failed session with a sent card": {setup: []string{failedSession, cardRow,
 			cardMessage + `'SENT', 1, now())`}},
 	} {
@@ -159,7 +159,7 @@ func TestFoldersOfClosedSessionsAreSweptOnceADay(t *testing.T) {
 	w.exec(`UPDATE tank.agent_sessions SET status = 'CLOSED', closed_at = opened_at WHERE session_id = $1`, closed)
 	w.folders = []string{open, failed, closed, "SES-unknown"}
 	steps := s.Steps()
-	same(t, len(steps), 1)
+	same(t, len(steps), 2)
 	same(t, steps[0].Every, 5*time.Minute)
 	now := testkit.Now()
 	must(t, steps[0].Run(w.ctx(), now))

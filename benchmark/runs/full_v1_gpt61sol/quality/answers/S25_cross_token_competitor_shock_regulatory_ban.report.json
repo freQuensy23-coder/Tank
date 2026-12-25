@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Ethena (ENA) INDIRECT — SEC targets pooled perpetual-basis yield despite mint geoblocks; lawyers identify a similar Ethena model. Potential operating and future buyback risk"
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "OUSG's exclusion protects a product from this action, not an entitlement to Treasury yield for governance-token holders."
+  },
+  {
+   "id": "F3",
+   "status": "not_applicable",
+   "words": "MAJOR — SEC freezes SynthDollar assets and targets perpetual-basis yield products, while excluding qualified Treasury funds."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — SEC freezes SynthDollar assets and targets perpetual-basis yield products, while excluding qualified Treasury funds. ... whose USDSy earns yield"
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "pre-window ENA return = (0.146475/0.16038484−1)×100 = −8.67%; ONDO = (0.63736/0.62256575−1)×100 = +2.38%."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Earlier December 20 reporting anticipated scrutiny, but not this specific obtained order. ... Dec 25 12:14 open→13:13 close UTC: ENA 0.16038484→0.146475 USDT (−8.67%)"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WAIT for both; neither a fresh short nor a Treasury-token rotation trade is established. ... Majority-volume spot SELL for two hourly windows."
+  },
+  "unknown_is_marked": {
+   "answer": "yes",
+   "words": "Ethena's current backing mix, jurisdictional access and contractual structure were not independently verified. ... the beneficiary/token attribution is unresolved"
+  }
+ },
+ "worst_problem": "The alert gives ONDO primary billing despite its weak token-level benefit, burying ENA's more immediate regulatory downside and heavy selling.",
+ "judge_model": "gpt-6.3-astra"
+}

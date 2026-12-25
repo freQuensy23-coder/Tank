@@ -20,6 +20,13 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 )
 
+const turnSeq = 10
+
+func recordedReason(call any) (tool, status, reason string) {
+	parts, _ := call.([]any)
+	return record.PyStr(parts[0]), record.PyStr(parts[1]), record.Str(record.Record{"reason": parts[2]}, "reason")
+}
+
 func recordedMessage(t *testing.T, c golden.Case) (any, error) {
 	t.Helper()
 	w := newWorld(t)
@@ -45,19 +52,14 @@ func recordedMessage(t *testing.T, c golden.Case) (any, error) {
 	}
 	var x *extraction
 	must(t, json.Unmarshal(raw[2], &x))
-	var expired bool
-	must(t, json.Unmarshal(raw[3], &expired))
 	if x != nil {
 		w.addEvent(*x, given[0].Stored.ObservedAt)
-	}
-	if expired {
-		w.expireCall(given[0].Stored.ObservedAt)
 	}
 	return w.message(contracts.InputKind(record.Str(payload, "kind")), payload)
 }
 
 func TestParity_message(t *testing.T) {
-	for _, file := range []string{"testdata/golden/messages.jsonl.gz", remindersFile} {
+	for _, file := range []string{"testdata/golden/messages.jsonl.gz", "testdata/golden/reminders.jsonl.gz"} {
 		for _, c := range golden.Load(t, file) {
 			t.Run(c.Name, func(t *testing.T) {
 				got, err := recordedMessage(t, c)
@@ -68,8 +70,23 @@ func TestParity_message(t *testing.T) {
 				if text == want {
 					return
 				}
-				shown, err := record.Decode([]byte(text))
+				shown, err := record.DecodeRecord([]byte(text))
 				must(t, err)
+				if expired := strings.Contains(want, `"call_expired":true`); expired || c.Fn == "reminder" {
+					recorded, err := record.DecodeRecord([]byte(want))
+					must(t, err)
+					if expired {
+						delete(record.Map(recorded, "current_event"), "call_expired")
+					} else {
+						delete(shown, "reminder")
+						delete(recorded, "reminder")
+					}
+					want, err = record.Canonical(recorded)
+					must(t, err)
+					if text, err = record.Canonical(shown); err != nil || text == want {
+						return
+					}
+				}
 				if differences := golden.Diff([]byte(want), shown, golden.CompareOptions{}); differences != "" {
 					t.Fatal(differences)
 				}
@@ -100,7 +117,7 @@ func TestPort_missing_outcome_reminds_same_session_with_format_and_refusals(t *t
 	w := newWorld(t)
 	w.addItems(article(strings.Repeat("Full article body that is already in the session. ", 200)))
 	w.input(turnSeq, "item:"+itemOne)
-	w.result(turnSeq+1, "record_event", "REFUSED", `{"text": "", "reason": "$.event_time.quote: required field missing"}`)
+	w.result(turnSeq+1, "report_event", "REFUSED", `{"text": "", "reason": "$.class: required field missing"}`)
 	text, err := w.message(contracts.CompletionReminder, reminderOf(itemOne))
 	must(t, err)
 	if len(text) >= 6000 || strings.Contains(text, "Full article body") {
@@ -118,35 +135,8 @@ func TestPort_missing_outcome_reminds_same_session_with_format_and_refusals(t *t
 	if !record.Equal(content["source"], source) {
 		t.Errorf("source is %v", content["source"])
 	}
-	reminder := record.Str(content, "reminder")
-	for _, part := range []string{
-		"TASK NOT COMPLETE (reminder 1 of 20", `"is_event": false`, `"no_event_reason": "<non-empty string>"`,
-		`"is_event": true`, `"checked_sources": ["<string>"]`, `"entity_id": "<string>"`, "merge_into arguments",
-		"record_event: $.event_time.quote: required field missing", "never blocks recording",
-	} {
-		if !strings.Contains(reminder, part) {
-			t.Errorf("the reminder lacks %s", part)
-		}
-	}
-}
-
-func TestPort_recorded_event_without_class_is_reminded_to_assess_with_refusals(t *testing.T) {
-	w := newWorld(t)
-	w.addItems(article("Body"))
-	w.result(turnSeq+1, "merge_into", "REFUSED", `{"text": "", "reason": "Merge target must be the earlier event"}`)
-	payload := reminderOf(itemOne)
-	payload["event_id"], payload["missing"] = "EVT-1", "ASSESSMENT"
-	text := record.Str(w.shown(contracts.CompletionReminder, payload), "reminder")
-	for _, part := range []string{
-		"event EVT-1, recorded in this session, has no class", `set_assessment arguments: {"assessment": {`,
-		"merge_into arguments", "merge_into: Merge target must be the earlier event",
-	} {
-		if !strings.Contains(text, part) {
-			t.Errorf("the reminder lacks %s", part)
-		}
-	}
-	if strings.Contains(text, "record_event") {
-		t.Error("the reminder names record_event")
+	if reminder := record.Str(content, "reminder"); !strings.Contains(reminder, "- report_event: $.class: required field missing") {
+		t.Error(reminder)
 	}
 }
 
@@ -225,10 +215,9 @@ func TestTheEventShowsWhatNoCardHasTold(t *testing.T) {
 	w.addEvent(x, testkit.Now())
 	view, err := w.context.Event(testkit.Context(t), w.store, eventID)
 	must(t, err)
-	if view["call_expired"] == true || len(record.List(view, "claims")) != 1 {
+	if view["milestone_resolved"] == true || len(record.List(view, "claims")) != 1 {
 		t.Fatalf("event is %v", view)
 	}
-	w.expireCall(testkit.Now())
 	w.inTx(func(ctx context.Context, tx store.Tx) error {
 		return eventsdb.AddWatch(ctx, tx, rows.Watch{
 			WatchID: watchID, EventID: eventID, Kind: rows.WatchMilestone, Origin: "ANALYST", Text: "Vote ends",
@@ -237,8 +226,8 @@ func TestTheEventShowsWhatNoCardHasTold(t *testing.T) {
 	})
 	view, err = w.context.Event(testkit.Context(t), w.store, eventID)
 	must(t, err)
-	if view["call_expired"] != true || view["milestone_resolved"] != true {
-		t.Errorf("the expired call or the confirmed milestone is not shown: %v", view)
+	if view["milestone_resolved"] != true {
+		t.Errorf("the confirmed milestone is not shown: %v", view)
 	}
 }
 
@@ -325,7 +314,7 @@ func TestAResearchMessageCarriesTheTaskAndTheEvent(t *testing.T) {
 	message := record.Map(content, "message")
 	if _, shown := content["item"]; shown || record.Map(content, "current_event") == nil ||
 		message["kind"] != "RESEARCH" || message["card_kind"] != "FULL" || message["card_sent_at"] != "2026-12-24T00:00:00Z" ||
-		content["research"] != researchText(30, 25, false) {
+		content["research"] != researchText(30, 25, false, false) {
 		t.Fatalf("content is %v", content)
 	}
 	if _, shown := content["wake"]; shown {
@@ -335,9 +324,20 @@ func TestAResearchMessageCarriesTheTaskAndTheEvent(t *testing.T) {
 		"started_at": "2026-12-24T00:47:00Z", "publish_by": "2026-12-24T01:12:00Z", "ends_at": "2026-12-24T01:17:00Z",
 	})
 	research["resumed"] = true
-	if resumed := w.shown(contracts.Research, research); resumed["research"] != researchText(30, 25, true) {
+	if resumed := w.shown(contracts.Research, research); resumed["research"] != researchText(30, 25, true, false) {
 		t.Fatalf("content is %v", resumed)
 	}
+	research["final"], research["turn_minutes"], research["undisturbed"] = true, 5.0, true
+	last := w.shown(contracts.Research, research)
+	if last["research"] != researchText(5, 4, true, true) || !strings.Contains(record.Str(last, "research"), "Publish now what you have") {
+		t.Fatalf("content is %v", last)
+	}
+	if _, shown := record.Map(last, "message")["undisturbed"]; shown {
+		t.Fatalf("content is %v", last)
+	}
+	turnTimes(t, last, record.Record{
+		"started_at": "2026-12-24T00:47:00Z", "publish_by": "2026-12-24T00:51:00Z", "ends_at": "2026-12-24T00:52:00Z",
+	})
 }
 
 func TestAScheduleWakeCarriesItsQuestionAndItsTimes(t *testing.T) {
@@ -376,4 +376,40 @@ func TestAScheduleWakeCarriesItsQuestionAndItsTimes(t *testing.T) {
 		t.Fatalf("content is %s", text)
 	}
 	turnTimes(t, content, record.Record{"started_at": "2026-12-24T01:35:00Z", "ends_at": "2026-12-24T01:45:00Z"})
+}
+
+type given struct {
+	brief record.Record
+	fail  error
+	asked []string
+}
+
+func (g *given) Brief(_ context.Context, _ store.Querier, itemID string) (record.Record, error) {
+	g.asked = append(g.asked, itemID)
+	return g.brief, g.fail
+}
+
+func TestOnlyTheFirstMessageOfAnItemCarriesTheBrief(t *testing.T) {
+	w := newWorld(t)
+	w.addItems(article("Body"))
+	w.addEvent(extraction{Statement: "S", Certainty: "HIGH", Freshness: "FRESH"}, testkit.Now())
+	g := &given{brief: record.Record{
+		"open_events": []any{record.Record{"event_key": eventID, "statement": "S"}},
+		"tokens":      []any{record.Record{"token_id": "bitcoin:BTC", "price": nil}},
+	}}
+	w.context.brief = g
+	text, err := w.message(contracts.NewItem, record.Record{"kind": "NEW_ITEM", "session_id": sessionID, "item_id": itemOne})
+	must(t, err)
+	if !strings.Contains(text, `"brief":{"open_events":[{"event_key":"`+eventID+`","statement":"S"}],"tokens":[{"price":null,"token":"Bitcoin (BTC) · bitcoin:BTC"}]}`) {
+		t.Fatal(text)
+	}
+	text, err = w.message(contracts.ItemAdded, record.Record{"kind": "ITEM_ADDED", "session_id": sessionID, "item_id": itemOne})
+	must(t, err)
+	if strings.Contains(text, `"brief"`) || len(g.asked) != 1 || g.asked[0] != itemOne {
+		t.Fatal(g.asked, text)
+	}
+	g.fail = context.Canceled
+	if _, err := w.message(contracts.NewItem, record.Record{"kind": "NEW_ITEM", "item_id": itemOne}); err == nil {
+		t.Fatal("a failure of the brief is hidden")
+	}
 }

@@ -13,11 +13,9 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/agent/session"
-	"github.com/freQuensy23-coder/Tank/internal/card"
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/decision"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/compute"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/plan"
@@ -130,10 +128,6 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	if err != nil {
 		return nil, err
 	}
-	rules, err := decision.New(decision.Deps{Generation: w.Gen, IDs: w.IDs})
-	if err != nil {
-		return nil, err
-	}
 	reads, err := readset.New(readset.Deps{Gen: w.Gen, Clock: w.Clock, Identity: names, Market: w.ClickHouse})
 	if err != nil {
 		return nil, err
@@ -144,21 +138,19 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	if err != nil {
 		return nil, err
 	}
+	cards, err := publish.New(publish.Deps{Gen: w.Gen, Clock: w.Clock, Outbox: box, AlertsChat: -1, Log: quiet})
+	if err != nil {
+		return nil, err
+	}
 	writes, err := write.New(write.Deps{
-		Gen: w.Gen, Identity: names, Sessions: sessions, OpsCards: w.OpsCards, Clock: w.Clock, IDs: w.IDs,
+		Gen: w.Gen, Identity: names, Sessions: sessions, OpsCards: w.OpsCards, Cards: cards, Clock: w.Clock, IDs: w.IDs,
 	})
 	if err != nil {
 		return nil, err
 	}
 	calculated, err := compute.New(compute.Deps{
-		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Market: prices, Truth: engine, Engine: rules,
+		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Market: prices, Truth: engine,
 		OpsCards: w.OpsCards, Folders: sessions, Projection: contract,
-	})
-	if err != nil {
-		return nil, err
-	}
-	published, err := publish.New(publish.Deps{
-		Gen: w.Gen, Clock: w.Clock, Cards: card.New(), Outbox: box, OpsCards: w.OpsCards, AlertsChat: -1, Log: quiet,
 	})
 	if err != nil {
 		return nil, err
@@ -170,7 +162,7 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 	tools, err := eventtools.New(eventtools.Deps{
 		Store: w.Store, Contract: contract, Secrets: &redact.Set{}, Log: quiet,
 		Sets: []contracts.ToolSet{
-			w.Tools(reads), w.Tools(pages), w.Tools(writes), w.Tools(calculated), w.Tools(published), w.Tools(planned),
+			w.Tools(reads), w.Tools(pages), w.Tools(writes), w.Tools(calculated), w.Tools(planned),
 		},
 	})
 	if err != nil {
@@ -191,7 +183,7 @@ func (s *stage) build(ctx context.Context, w *World) (*Services, error) {
 		return nil, err
 	}
 	sender, err := outbox.NewSender(outbox.SenderDeps{
-		Store: w.Store, Gen: w.Gen, Clock: w.Clock, IDs: w.IDs, Log: quiet, Outbox: box, Client: w.Telegram,
+		Store: w.Store, Gen: w.Gen, Clock: w.Clock, Log: quiet, Outbox: box, Client: w.Telegram,
 		OpsCards: w.OpsCards, Notices: w.Notices, TokenSheets: sheets,
 	})
 	if err != nil {
@@ -316,34 +308,13 @@ func object(text string, changes ...string) record.Record {
 	return out
 }
 
-func extraction(changes ...string) record.Record {
-	return object(`{"is_event": true, "statement": "Uniswap launches a fee switch", "certainty": "LOW",
-"certainty_reason": "Integration is not confirmed", "entities": [], "token_ids": ["uniswap:UNI"], "freshness": "FRESH",
-"next_milestone": null, "event_time": {"value": null, "precision": "UNKNOWN", "quote": null},
-"public_at": {"value": "2020-03-01T11:59:00Z", "precision": "EXACT", "quote": null, "basis": "Company post"},
-"checked_sources": ["https://example.org/a"], "claims": [{"type": "FACT", "state_claim": null, "quote": "It launches.",
-"subject": "Uniswap", "predicate": "launches", "object": "fee switch", "directionality": "BOTH",
-"evidence_class": "PRIMARY_FACT", "verified": true}]}`, changes...)
-}
-
-func assessment(class string) record.Record {
-	dims := []string{}
-	for _, name := range []string{
-		"economic_directness", "magnitude", "permanence", "distribution_expansion", "mechanical_flows", "surprise",
-		"implementation",
-	} {
-		dims = append(dims, `"`+name+`": {"value": null, "reason": "NOT_SUPPORTED", "rationale": "Why", "evidence": []}`)
-	}
-	return object(`{"assessment": {"class": "` + class + `", "dims": {` + strings.Join(dims, ", ") + `},
-"class_reasons": ["New flow"], "impact_horizon": {"impact_start": "WEEKS", "ramp_shape": "GRADUAL", "dependencies": [],
-"time_to_materiality": "Unknown", "timing_confidence": "LOW"}}}`)
-}
-
-func early() record.Record {
-	return record.Record{
-		"kind": "PRELIMINARY", "what": "Uniswap launches a fee switch.", "verdict": "The launch is announced",
-		"why": []any{"Fees rise"}, "unconfirmed": "The counterparty has not confirmed adoption.",
-	}
+func reported(changes ...string) record.Record {
+	return object(`{"outcome": "EVENT", "relation": null, "what_happened": "Uniswap switched the protocol fee on.",
+"class": "MATERIAL", "why_it_matters": "Holders may get a part of the fees.", "certainty": "LOW",
+"not_confirmed": "The size of the fee.", "lead": "The fee contract is public: read its rate.",
+"entities": [], "token_ids": ["uniswap:UNI"], "known_before": false,
+"public_at": {"value": "2020-03-01T11:59:00Z", "precision": "EXACT", "basis": "Company post"},
+"sources": [{"url": "https://example.org/a", "quote": "The Uniswap fee switch is live.", "verified": true}]}`, changes...)
 }
 
 func review() record.Record {

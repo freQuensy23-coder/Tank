@@ -27,7 +27,6 @@ type SenderDeps struct {
 	Store       *store.Store
 	Gen         *config.Generation
 	Clock       clock.Clock
-	IDs         clock.IDGen
 	Log         *slog.Logger
 	Lost        <-chan struct{}
 	Outbox      *Outbox

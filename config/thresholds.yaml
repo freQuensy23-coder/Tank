@@ -42,16 +42,21 @@ absorption_min_bursts: 2
 history_min_days: 7
 beta_blume_weight: 0.6666666666666666
 event_close_days: 7
-call_expiry_days: 7
 # An idle agent session stays continuable from Telegram at least this long after its last message (operator ruling 2026-10-24).
 session_keep_days: 7
 # Completion reminders one agent session may receive when a turn ends without the source item's outcome; then the item fails as AGENT_INCOMPLETE.
 agent_completion_reminders_per_session: 20
-# A RESEARCH turn, the deep analysis after the first card of an event, is ended this many minutes after it started (03 §3.2).
+# A RESEARCH turn, the deep analysis after the first card of an event, is ended this many minutes after it started (03 §8).
 research_turn_limit_min: 30
 # The RESEARCH message tells the analyst to publish the report this many minutes after the turn started, complete or not.
 research_report_min: 25
-# A SCHEDULE_WAKE turn, one tick of the wake schedule of an event, is ended this many minutes after it started (03 §3.2).
+# All turns of one research together, over its interruptions: with no more time left Tank opens the final turn (03 §8).
+research_total_limit_min: 45
+# The one short RESEARCH turn that follows a research that ended without its report: publish what is there.
+research_final_turn_min: 5
+# News of its event may interrupt one research this many times; then the news waits. A reader's question always interrupts.
+research_news_interruptions: 2
+# A SCHEDULE_WAKE turn, one tick of the wake schedule of an event, is ended this many minutes after it started (03 §8).
 wake_turn_limit_min: 10
 update_rate_limit_s: 900
 heartbeat_utc: 08:00

@@ -9,13 +9,11 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/agent/prompt"
 	"github.com/freQuensy23-coder/Tank/internal/agent/sandbox"
 	"github.com/freQuensy23-coder/Tank/internal/agent/session"
-	"github.com/freQuensy23-coder/Tank/internal/card"
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/codexgw"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/decision"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/compute"
 	"github.com/freQuensy23-coder/Tank/internal/eventtools/plan"
@@ -106,18 +104,26 @@ func (w *world) assemble() (_ *parts, err error) {
 	}); err != nil {
 		return nil, err
 	}
+	reads, err := read.New(read.Deps{Gen: w.gen, Clock: w.clock, Identity: names, Market: w.clickhouse})
+	if err != nil {
+		return nil, err
+	}
+	brief, err := w.brief(reads, p.truth)
+	if err != nil {
+		return nil, err
+	}
 	agent := session.Deps{
 		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, TokenSheets: p.sheets,
 		Answers: w.answers, Files: w.files, OpsCards: w.opsCards, Notices: w.notices,
 	}
-	turns, err := w.agent(&agent, contract)
+	turns, err := w.agent(&agent, contract, brief)
 	if err != nil {
 		return nil, err
 	}
 	if p.sessions, err = session.New(agent); err != nil {
 		return nil, err
 	}
-	if p.dispatcher, err = w.dispatcher(p, names, contract); err != nil {
+	if p.dispatcher, err = w.dispatcher(p, reads, names, contract); err != nil {
 		return nil, err
 	}
 	if turns != nil {
@@ -130,7 +136,7 @@ func (w *world) assemble() (_ *parts, err error) {
 		return nil, err
 	}
 	if p.sender, err = outbox.NewSender(outbox.SenderDeps{
-		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Log: w.log, Lost: w.lost, Outbox: w.outbox, Client: w.telegram,
+		Store: w.store, Gen: w.gen, Clock: w.clock, Log: w.log, Lost: w.lost, Outbox: w.outbox, Client: w.telegram,
 		OpsCards: w.opsCards, Notices: w.notices, TokenSheets: p.sheets, Sessions: p.sessions,
 	}); err != nil {
 		return nil, err
@@ -145,11 +151,19 @@ func (w *world) assemble() (_ *parts, err error) {
 	return p, err
 }
 
-func (w *world) agent(d *session.Deps, contract *toolargs.Contract) (*loop.Runner, error) {
+func (w *world) brief(reads *read.Set, prices *truth.Service) (*read.Briefs, error) {
+	subjects, err := pipeline.NewViews(w.gen)
+	if err != nil {
+		return nil, err
+	}
+	return read.NewBriefs(read.BriefDeps{Set: reads, Subjects: subjects, Prices: prices, Log: w.log})
+}
+
+func (w *world) agent(d *session.Deps, contract *toolargs.Contract, brief *read.Briefs) (*loop.Runner, error) {
 	if w.sandbox == nil {
 		return nil, nil
 	}
-	prompts, err := prompt.New(prompt.Deps{Gen: w.gen, ToolContract: contract, Sandbox: w.sandbox})
+	prompts, err := prompt.New(prompt.Deps{Gen: w.gen, ToolContract: contract, Sandbox: w.sandbox, Brief: brief})
 	if err != nil {
 		return nil, err
 	}
@@ -167,34 +181,28 @@ func (w *world) agent(d *session.Deps, contract *toolargs.Contract) (*loop.Runne
 	return turns, nil
 }
 
-func (w *world) dispatcher(p *parts, names *identity.Registry, contract *toolargs.Contract) (*eventtools.Dispatcher, error) {
-	rules, err := decision.New(decision.Deps{Generation: w.gen, IDs: w.ids})
-	if err != nil {
-		return nil, err
-	}
-	reads, err := read.New(read.Deps{Gen: w.gen, Clock: w.clock, Identity: names, Market: w.clickhouse})
-	if err != nil {
-		return nil, err
-	}
+func (w *world) dispatcher(
+	p *parts, reads *read.Set, names *identity.Registry, contract *toolargs.Contract,
+) (*eventtools.Dispatcher, error) {
 	pages, err := web.New(web.Deps{Gen: w.gen, Clock: w.clock, Searcher: w.searcher, PageFetcher: w.pages, Log: w.log})
 	if err != nil {
 		return nil, err
 	}
+	cards, err := publish.New(publish.Deps{
+		Gen: w.gen, Clock: w.clock, Outbox: w.outbox, AlertsChat: w.chats.Alerts, Log: w.log,
+	})
+	if err != nil {
+		return nil, err
+	}
 	writes, err := write.New(write.Deps{
-		Gen: w.gen, Identity: names, Sessions: p.sessions, OpsCards: w.opsCards, Clock: w.clock, IDs: w.ids,
+		Gen: w.gen, Identity: names, Sessions: p.sessions, OpsCards: w.opsCards, Cards: cards, Clock: w.clock, IDs: w.ids,
 	})
 	if err != nil {
 		return nil, err
 	}
 	computed, err := compute.New(compute.Deps{
-		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Market: p.market, Truth: p.truth, Engine: rules,
+		Store: w.store, Gen: w.gen, Clock: w.clock, IDs: w.ids, Market: p.market, Truth: p.truth,
 		OpsCards: w.opsCards, Folders: p.sessions, Projection: contract,
-	})
-	if err != nil {
-		return nil, err
-	}
-	published, err := publish.New(publish.Deps{
-		Gen: w.gen, Clock: w.clock, Cards: card.New(), Outbox: w.outbox, OpsCards: w.opsCards, AlertsChat: w.chats.Alerts, Log: w.log,
 	})
 	if err != nil {
 		return nil, err
@@ -203,7 +211,7 @@ func (w *world) dispatcher(p *parts, names *identity.Registry, contract *toolarg
 	if err != nil {
 		return nil, err
 	}
-	sets := []contracts.ToolSet{reads, pages, writes, computed, published, planned, p.sessions}
+	sets := []contracts.ToolSet{reads, pages, writes, computed, planned, p.sessions}
 	if w.tools != nil {
 		for i, set := range sets {
 			sets[i] = w.tools(set)

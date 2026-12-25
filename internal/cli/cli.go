@@ -84,7 +84,7 @@ func (p *program) finish(called *cobra.Command, err error) int {
 func (p *program) root() *cobra.Command {
 	root := parent("tank", "Tank operator controls.",
 		p.serve(), p.db(), p.cutover(), p.sessions(), p.healthcheck(), p.doctor(), p.review(), p.sources(), p.coverage(),
-		p.reanalyse(), p.reaction(), p.tokenContext(), p.replay(), p.calibrate())
+		p.reanalyse(), p.tokenContext(), p.replay(), p.calibrate())
 	root.CompletionOptions.DisableDefaultCmd = true
 	root.SilenceErrors, root.SilenceUsage = true, true
 	root.SetHelpCommand(&cobra.Command{Hidden: true, Use: "no-help"})

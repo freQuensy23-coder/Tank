@@ -1,0 +1,44 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "Ondo's Treasury tokens gain institutional margin use on OKX and Bybit, without direct fee rights for ONDO holders."
+  },
+  {
+   "id": "F2",
+   "status": "partly",
+   "words": "Supply provider reports 1.94 billion ONDO unlocking December 31, 2026—potential supply, not a sale. This conflicts with the older January schedule and needs confirmation."
+  },
+  {
+   "id": "F3",
+   "status": "told",
+   "words": "potential supply, not a sale."
+  }
+ ],
+ "errors": [],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "MAJOR — Ondo's Treasury tokens gain institutional margin use on OKX and Bybit, without direct fee rights for ONDO holders."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "1.94B × $0.640832 = $1.243B, or 2.22× the provider's covered trailing-24h spot volume of $560M."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Fresh: FRESH · public 03:01Z · known 03:03Z (collection) | 4h BTC-adjusted return +4.93%"
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "Preserve the published WAIT decision: the market move is not fully classifiable and supply timing is disputed. | Majority-volume spot SELL for two hourly windows."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded | This conflicts with the older January schedule and needs confirmation."
+  }
+ },
+ "worst_problem": "The report leaves the December 31 unlock date unresolved and omits that the 1.94 billion ONDO represents 61% of circulating supply.",
+ "judge_model": "gpt-6.3-astra"
+}

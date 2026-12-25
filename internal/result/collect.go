@@ -7,7 +7,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -25,7 +24,6 @@ FROM tank.items i ORDER BY i.source_id COLLATE "C", i.external_id COLLATE "C"`
 
 	eventsSQL   = `SELECT event_id FROM tank.events ORDER BY known_at, event_id COLLATE "C"`
 	analysesSQL = `SELECT * FROM tank.token_analyses ORDER BY created_at, analysis_id COLLATE "C"`
-	callsSQL    = `SELECT * FROM tank.calls ORDER BY opened_at, call_id COLLATE "C"`
 
 	resultsSQL = `SELECT m.tool, m.tool_status, m.content
 FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
@@ -56,7 +54,7 @@ func Collect(ctx context.Context, s *store.Store) (*Document, error) {
 			return err
 		}
 		for _, read := range []func(context.Context, store.Querier) error{
-			d.items, d.events, d.analyses, d.calls, d.results,
+			d.items, d.events, d.analyses, d.results,
 		} {
 			if err := read(ctx, tx); err != nil {
 				return err
@@ -153,7 +151,6 @@ func eventRow(found eventsdb.Snapshot) record.Record {
 		"certainty": e.Certainty, "class": e.Class, "freshness": e.Freshness, "event_time": moment(e.EventTime),
 		"known_at": moment(&e.KnownAt), "public_at": moment(e.PublicAt), "public_precision": e.PublicPrecision,
 		"token_ids": texts(e.TokenIDs), "facts": facts, "contradictions": contradictions,
-		"assessment": e.Assessment, "beneficiaries": e.Beneficiaries,
 	}
 }
 
@@ -181,24 +178,7 @@ func (d *Document) analyses(ctx context.Context, q store.Querier) error {
 	for _, a := range found {
 		if err := add(&d.Analyses, record.Record{
 			"analysis_id": a.AnalysisID, "event": a.EventID, "token_id": a.TokenID, "cutoff": moment(&a.Cutoff),
-			"truth": a.Truth, "action": a.Action, "decision": a.Decision,
-		}); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func (d *Document) calls(ctx context.Context, q store.Querier) error {
-	found, err := store.Collect[rows.Call](ctx, q, callsSQL, nil)
-	if err != nil {
-		return err
-	}
-	for _, c := range found {
-		if err := add(&d.Calls, record.Record{
-			"call_id": c.CallID, "event": c.EventID, "token_id": c.TokenID, "card_version": c.CardVersion,
-			"opened_at": moment(&c.OpenedAt), "entry_price": price(c.EntryPrice),
-			"invalidation_price": price(c.InvalidationPrice), "closed_at": moment(c.ClosedAt), "closed_by": c.ClosedBy,
+			"truth": a.Truth,
 		}); err != nil {
 			return err
 		}
@@ -238,13 +218,6 @@ func moment(at *time.Time) any {
 		return nil
 	}
 	return timeprec.ISO(*at)
-}
-
-func price(value *pydec.Dec) any {
-	if value == nil {
-		return nil
-	}
-	return value.String()
 }
 
 func texts(values []string) []string {

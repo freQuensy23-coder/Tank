@@ -48,13 +48,7 @@ func (w *world) replayCase(calls ...any) string {
 }
 
 func noEvent() object {
-	return object{
-		"is_event": false, "no_event_reason": "The text makes no claim of an event.", "statement": "No event",
-		"certainty": "LOW", "certainty_reason": "No claim", "entities": []any{}, "token_ids": []any{}, "freshness": "FRESH",
-		"next_milestone": nil, "event_time": object{"value": nil, "precision": "UNKNOWN", "quote": nil},
-		"public_at": object{"value": "2020-03-01T11:59:00Z", "precision": "EXACT", "quote": nil, "basis": "Post"}, "checked_sources": []any{},
-		"claims": []any{},
-	}
+	return object{"outcome": "NO_EVENT", "no_event_reason": "The text makes no claim of an event."}
 }
 
 func calibrationPacket() object {

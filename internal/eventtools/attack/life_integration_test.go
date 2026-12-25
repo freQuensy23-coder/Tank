@@ -29,9 +29,7 @@ import (
 )
 
 const wrongs = `
-SELECT 'merged event with an open call ' || event_id FROM tank.events e JOIN tank.calls k USING (event_id)
- WHERE lifecycle = 'MERGED' AND k.closed_at IS NULL
-UNION ALL SELECT 'merged event with a waiting card ' || event_id FROM tank.events e JOIN tank.telegram_messages t USING (event_id)
+SELECT 'merged event with a waiting card ' || event_id FROM tank.events e JOIN tank.telegram_messages t USING (event_id)
  WHERE lifecycle = 'MERGED' AND t.kind = 'CARD' AND t.status = 'PENDING'
 UNION ALL SELECT 'merged event with news ' || event_id FROM tank.events e JOIN tank.event_items r USING (event_id)
  WHERE lifecycle = 'MERGED'
@@ -43,11 +41,8 @@ UNION ALL SELECT 'merge told ' || n || ' times ' || event_id FROM (SELECT e.even
  WHERE m.dedup_key = 'merge:' || e.event_id) n FROM tank.events e WHERE lifecycle = 'MERGED') x WHERE n <> 1
 UNION ALL SELECT concat('fired rule told ', n, ' times ', watch_id) FROM (SELECT w.watch_id, (SELECT count(*) FROM tank.agent_messages m
  WHERE m.dedup_key = 'watch:' || w.watch_id) n FROM tank.watches w WHERE kind = 'METRIC' AND status = 'FIRED') x WHERE n <> 1
-UNION ALL SELECT concat('expired call told ', n, ' times ', call_id) FROM (SELECT k.call_id, (SELECT count(*) FROM tank.agent_messages m
- WHERE m.dedup_key = 'call-expired:' || k.call_id) n FROM tank.calls k WHERE closed_by = 'EXPIRED') x WHERE n <> 1
-UNION ALL SELECT 'closed event with work ' || event_id FROM tank.events e WHERE lifecycle = 'CLOSED' AND (
- EXISTS (SELECT 1 FROM tank.calls k WHERE k.event_id = e.event_id AND closed_at IS NULL)
- OR EXISTS (SELECT 1 FROM tank.telegram_messages t WHERE t.event_id = e.event_id AND kind = 'CARD' AND status = 'PENDING'))
+UNION ALL SELECT 'closed event with work ' || event_id FROM tank.events e WHERE lifecycle = 'CLOSED'
+ AND EXISTS (SELECT 1 FROM tank.telegram_messages t WHERE t.event_id = e.event_id AND kind = 'CARD' AND status = 'PENDING')
 UNION ALL SELECT 'live milestones of one name ' || event_id FROM tank.watches WHERE kind = 'MILESTONE'
  AND status IN ('ARMED', 'FIRED') GROUP BY event_id, lower(text) HAVING count(*) > 1
 UNION ALL SELECT 'item without its message ' || item_id FROM tank.items i WHERE status = 'WITH_AGENT' AND NOT EXISTS (
@@ -56,11 +51,9 @@ UNION ALL SELECT 'item without its message ' || item_id FROM tank.items i WHERE 
 UNION ALL SELECT 'card sent before an older one ' || a.event_id FROM tank.telegram_messages a JOIN tank.telegram_messages b
  ON a.event_id = b.event_id AND a.kind = 'CARD' AND b.kind = 'CARD' AND a.card_version < b.card_version
  WHERE b.status = 'SENT' AND a.message_id > b.message_id
-UNION ALL SELECT 'sent start without a call ' || c.event_id || ' ' || c.version FROM tank.cards c
- JOIN tank.telegram_messages t ON t.event_id = c.event_id AND t.card_version = c.version AND t.kind = 'CARD' AND t.status = 'SENT'
- CROSS JOIN LATERAL jsonb_each(c.evidence -> 'decisions') d
- WHERE d.value ->> 'action' = 'START' AND (d.value ->> 'actionable')::boolean AND NOT (d.value ->> 'tracking_ended')::boolean
- AND NOT EXISTS (SELECT 1 FROM tank.calls k WHERE k.event_id = c.event_id AND k.token_id = d.key AND k.card_version <= c.version)`
+UNION ALL SELECT 'event with two first cards ' || c.event_id FROM tank.cards c JOIN tank.telegram_messages t
+ ON t.event_id = c.event_id AND t.card_version = c.version AND t.kind = 'CARD' AND t.status IN ('SENT', 'PENDING')
+ WHERE c.kind = 'FIRST' GROUP BY c.event_id HAVING count(*) > 1`
 
 type chat struct {
 	contracts.TelegramClient
@@ -137,7 +130,7 @@ func (w *world) fresh(n int) string {
 	w.t.Helper()
 	id := fmt.Sprintf("ITM-%026d", n)
 	w.exec(`INSERT INTO tank.items (item_id, source_id, external_id, title, observed_at, status)
-VALUES ($1::text, 'S14', $1::text, 'Title', $2, 'NEW')`, id, w.base.Clock.Now())
+VALUES ($1::text, 'S14', $1::text, 'Protocol launches', $2, 'NEW')`, id, w.base.Clock.Now())
 	return id
 }
 
@@ -157,7 +150,7 @@ func live(t *testing.T, rng *rand.Rand) {
 	must(t, err)
 	telegram := &chat{rng: rand.New(rand.NewPCG(rng.Uint64(), 1))}
 	sender, err := outbox.NewSender(outbox.SenderDeps{
-		Store: w.base.Store, Gen: w.gen, Clock: pacedClock{w.base.Clock}, IDs: w.ids, Log: quiet, Outbox: w.box,
+		Store: w.base.Store, Gen: w.gen, Clock: pacedClock{w.base.Clock}, Log: quiet, Outbox: w.box,
 		Client: telegram, OpsCards: w.cards, Notices: notices, Sessions: w.work,
 	})
 	must(t, err)
@@ -191,16 +184,12 @@ func live(t *testing.T, rng *rand.Rand) {
 	random := func(n int) contracts.ToolCall {
 		tool, raw := "", ""
 		switch pick := rng.IntN(24); {
-		case pick < 6:
-			tool, raw = "publish_card", publication([]string{"FULL", "UPDATE", "UPDATE", "PARTIAL"}[rng.IntN(4)])
-		case pick < 10:
-			tool, raw = "get_decision", every()["get_decision"]
 		case pick < 12:
-			tool, raw = "get_market_truth", every()["get_market_truth"]
-		case pick < 14:
-			tool, raw = "set_assessment", assessment([]string{"MAJOR", "MATERIAL", "STRUCTURAL_SHOCK"}[rng.IntN(3)])
+			relation := []string{"NEW_FACT", "SAME_FACT", "CONTRADICTION", "NEW_FACT"}[rng.IntN(4)]
+			class := []string{"LOW", "MATERIAL", "MAJOR", "SHOCK"}[rng.IntN(4)]
+			tool, raw = "report_event", report(`"`+relation+`"`, class, fmt.Sprint("Step ", rng.IntN(1000)))
 		case pick < 16:
-			tool, raw = "add_observation", observation([]string{"CORROBORATION", "STATE_UPDATE", "CONTRADICTION"}[rng.IntN(3)])
+			tool, raw = "get_market_truth", every()["get_market_truth"]
 		case pick < 17:
 			tool, raw = "set_watch_condition", metric(rng.IntN(8))
 		case pick < 18:
@@ -268,7 +257,5 @@ func live(t *testing.T, rng *rand.Rand) {
 	same(t, w.deadlocks(), "0")
 	t.Log(accepted, telegram.sent.Load(), w.list(`SELECT concat(lifecycle, ' ', count(*)) FROM tank.events GROUP BY lifecycle`),
 		w.list(`SELECT concat(kind, ' ', status, ' ', count(*)) FROM tank.telegram_messages GROUP BY kind, status ORDER BY 1`),
-		w.list(`SELECT concat(coalesce(closed_by, 'OPEN'), ' ', count(*)) FROM tank.calls GROUP BY closed_by`),
-		w.list(`SELECT concat(kind, ' ', status, ' ', count(*)) FROM tank.watches GROUP BY kind, status ORDER BY 1`),
-		w.list(`SELECT concat(action, ' ', count(*)) FROM tank.token_analyses GROUP BY action`))
+		w.list(`SELECT concat(kind, ' ', status, ' ', count(*)) FROM tank.watches GROUP BY kind, status ORDER BY 1`))
 }

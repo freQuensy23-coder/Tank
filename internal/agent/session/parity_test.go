@@ -153,13 +153,11 @@ func answering(read func(path string, limit int64) ([]byte, error), files contra
 
 func askFile(s *Service, trigger contracts.InputKind, args record.Record) (any, error) {
 	tools := s.Tools()
-	if len(tools) != 3 || tools[0].Name != "send_telegram_file" || tools[0].Handle != nil || tools[0].Lock != contracts.NoLock {
+	if len(tools) != 2 || tools[0].Name != "send_telegram_file" || tools[0].Handle != nil || tools[0].Lock != contracts.NoLock {
 		return nil, errors.New("unexpected tools")
 	}
-	for i, name := range []string{"post_finding", "publish_research"} {
-		if reader := tools[i+1]; reader.Name != name || reader.Handle == nil || reader.Lock != contracts.LockEvent {
-			return nil, errors.New("unexpected tools")
-		}
+	if finding := tools[1]; finding.Name != "post_finding" || finding.Handle == nil || finding.Lock != contracts.LockEvent {
+		return nil, errors.New("unexpected tools")
 	}
 	return tools[0].Prepare(context.Background(), contracts.ToolCall{SessionID: "SES-1", CallID: "call", Trigger: trigger}, args)
 }

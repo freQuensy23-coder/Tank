@@ -1,0 +1,51 @@
+{
+ "facts": [
+  {
+   "id": "F1",
+   "status": "told",
+   "words": "EIP-74 restored the 20% default protocol fee share and restarted Fee Flow EUL auctions on Ethereum and Monad."
+  },
+  {
+   "id": "F2",
+   "status": "told",
+   "words": "$5.6m estimated annual buybacks / $22.1m spot market cap = 25.34% per year; / $25.0m FDV = 22.4% per year."
+  },
+  {
+   "id": "F3",
+   "status": "partly",
+   "words": "Its market move class is UNKNOWN despite spot BUY across three complete venues; event-window/reference readiness limits interpretation."
+  }
+ ],
+ "errors": [
+  {
+   "words": "NOT VERIFIED: none recorded",
+   "why": "Both cards explicitly identify outstanding verification gaps, including actual auction receipts and realized fee conversion.",
+   "misleads_about": "nothing",
+   "corrected": false
+  }
+ ],
+ "questions": {
+  "verdict_first": {
+   "answer": "yes",
+   "words": "STRUCTURAL SHOCK — Euler reports live EUL buyback auctions and permanent removal of its annual inflation mint option."
+  },
+  "calculations_right": {
+   "answer": "yes",
+   "words": "$5.6m estimated annual buybacks / $22.1m spot market cap = 25.34% per year; / $25.0m FDV = 22.4% per year."
+  },
+  "priced_in": {
+   "answer": "yes",
+   "words": "Before the 12:57:45 UTC forum post, Binance/Coinbase/Kraken spot bars for 08:57–12:57 UTC show +38,299 EUL net aggressive buying; Binance price rose 3.13%."
+  },
+  "advice_follows": {
+   "answer": "yes",
+   "words": "WAIT while market classification and realized economics remain unresolved. Existing decision conditions watch a resolved spot-led/organic move, sustained spot selling, and fatal thesis contradiction."
+  },
+  "unknown_is_marked": {
+   "answer": "no",
+   "words": "NOT VERIFIED: none recorded"
+  }
+ },
+ "worst_problem": "The report leaves the market move unresolved despite high-confidence data showing broad early spot buying, obscuring the strength of the entry signal.",
+ "judge_model": "gpt-6.3-astra"
+}

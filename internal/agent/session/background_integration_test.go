@@ -134,12 +134,15 @@ func TestAWakeIsPostedOnlyToAnIdleSession(t *testing.T) {
 func TestBackgroundTurnsLeaveOneSlotFree(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
-	w.event("E", "F", "G")
-	same(t, s.loop.Slots, 2)
-	e := w.mustPost(s, research("E"))
-	f := w.mustPost(s, research("F"))
-	same(t, w.due(s, nil, 2), e)
-	same(t, w.due(s, []string{e}, 1), "")
+	w.event("E", "F", "G", "H", "I")
+	same(t, s.loop.Slots, 4)
+	ids := map[string]string{}
+	for _, event := range []string{"E", "F", "G", "H"} {
+		w.telegramReport(event)
+		ids[event] = w.mustPost(s, research(event))
+	}
+	same(t, w.due(s, nil, 4), ids["E"]+" "+ids["F"]+" "+ids["G"])
+	same(t, w.due(s, []string{ids["E"], ids["F"], ids["G"]}, 1), "")
 
 	var mu sync.Mutex
 	background, most := 0, 0
@@ -163,23 +166,25 @@ func TestBackgroundTurnsLeaveOneSlotFree(t *testing.T) {
 	})
 	stop := w.start(s)
 	defer stop()
-	testkit.Eventually(t, patience, func() bool { return len(w.ran()) == 1 })
-	g := w.mustPost(s, fired("G", "1"))
-	testkit.Eventually(t, patience, func() bool { return w.read(g) == "watch:1" && w.session(g).TurnStartedAt == nil })
-	same(t, w.waiting(f), "research:F")
-	same(t, w.read(e), "research:E")
+	testkit.Eventually(t, patience, func() bool { return len(w.ran()) == 3 })
+	i := w.mustPost(s, fired("I", "1"))
+	testkit.Eventually(t, patience, func() bool { return w.read(i) == "watch:1" && w.session(i).TurnStartedAt == nil })
+	same(t, w.waiting(ids["H"]), "research:H")
 	close(release)
-	testkit.Eventually(t, patience, func() bool { return len(w.ran()) == 3 && s.loop.Idle() })
+	testkit.Eventually(t, patience, func() bool { return len(w.ran()) == 5 && s.loop.Idle() })
 	mu.Lock()
 	defer mu.Unlock()
-	same(t, most, 1)
-	same(t, w.read(f), "research:F")
+	same(t, most, 3)
+	same(t, w.read(ids["H"]), "research:H")
 }
 
 func TestABackgroundTurnThatWaitsForItsRetryKeepsTheBackgroundSlot(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	s.loop.Slots = 2
 	w.event("E", "F", "G")
+	w.telegramReport("E")
+	w.telegramReport("F")
 	e := w.mustPost(s, research("E"))
 	w.onRun(failing("overloaded"))
 	w.settle(s)
@@ -202,6 +207,7 @@ func TestABackgroundTurnThatWaitsForItsRetryKeepsTheBackgroundSlot(t *testing.T)
 func TestAnUrgentInputFreesABackgroundTurnThatWaitsForItsRetry(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	s.loop.Slots = 2
 	w.event("E", "F")
 	e := w.mustPost(s, research("E"))
 	w.onRun(failing("overloaded"))
@@ -220,7 +226,7 @@ func TestAnUrgentInputFreesABackgroundTurnThatWaitsForItsRetry(t *testing.T) {
 		return "", nil
 	})
 	w.settle(s)
-	same(t, w.read(e), "research:E | watch:1 | research:E:1")
+	same(t, w.read(e), "research:E | watch:1 | research:E:1 | research:E:3")
 	if session := w.session(e); session.Status != rows.SessionOpen || session.TurnAttempts != 0 {
 		t.Fatalf("%+v", session)
 	}
@@ -229,6 +235,7 @@ func TestAnUrgentInputFreesABackgroundTurnThatWaitsForItsRetry(t *testing.T) {
 func TestAnUrgentInputOfABackgroundSessionTakesAnOrdinarySlot(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	s.loop.Slots = 2
 	w.event("E", "F")
 	e := w.mustPost(s, research("E"))
 	f := w.mustPost(s, research("F"))
@@ -239,7 +246,10 @@ func TestAnUrgentInputOfABackgroundSessionTakesAnOrdinarySlot(t *testing.T) {
 func TestAScheduledWakeGoesBeforeAWaitingResearch(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
+	s.loop.Slots = 2
 	w.event("A", "B", "C")
+	w.telegramReport("B")
+	w.telegramReport("C")
 	b := w.mustPost(s, research("B"))
 	c := w.mustPost(s, research("C"))
 	a := w.mustPost(s, wake("A", 0))
@@ -269,7 +279,7 @@ func TestAnUrgentInputEndsARunningBackgroundTurn(t *testing.T) {
 		read      string
 		resumed   string
 	}{
-		{"research", research("E"), false, "research:E | watch:1 | research:E:1", "4 true"},
+		{"research", research("E"), false, "research:E | watch:1 | research:E:1 | research:E:3", "4 true"},
 		{"research with its report", research("E"), true, "research:E | watch:1", ""},
 		{"wake", wake("E", 0), false, "wake:W:20261224T0000 | watch:1", ""},
 	} {
@@ -310,7 +320,7 @@ func TestAnUrgentInputEndsARunningBackgroundTurn(t *testing.T) {
 			}
 			same(t, w.waiting(id), "")
 			same(t, w.list(`SELECT priority::text || ' ' || (content->'payload'->>'resumed')
-FROM tank.agent_messages WHERE dedup_key = 'research:E:1'`, nil), c.resumed)
+FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%' ORDER BY id LIMIT 1`, nil), c.resumed)
 			w.mu.Lock()
 			defer w.mu.Unlock()
 			same(t, len(w.notices)+len(w.answers)+len(w.findings), 0)
@@ -322,6 +332,7 @@ func TestABackgroundMessageCarriesTheStartOfItsTurn(t *testing.T) {
 	w := newWorld(t)
 	s := w.service()
 	w.event("E")
+	w.telegramReport("E")
 	w.mustPost(s, research("E"))
 	w.settle(s)
 	turn := w.ran()[0]
@@ -360,6 +371,7 @@ func TestABackgroundTurnIsEndedAtItsTimeLimit(t *testing.T) {
 			s := w.service()
 			same(t, s.limits[c.in.Kind], c.limit)
 			w.event("E")
+			w.telegramReport("E")
 			id := w.mustPost(s, c.in)
 			running := w.blocked()
 			stop := w.start(s)
@@ -407,6 +419,7 @@ func TestAWaitingResearchDoesNotHoldBackTheReminder(t *testing.T) {
 	s := w.service()
 	s.reminders = 1
 	w.event("E")
+	w.telegramReport("E")
 	w.exec(`UPDATE tank.events SET class = NULL`)
 	w.item("A")
 	id := w.postItem(s, contracts.Address{EventID: "E"}, "A", contracts.ItemAdded).SessionID
@@ -426,10 +439,18 @@ func TestTheReaderToolsOfASession(t *testing.T) {
 	w := newWorld(t)
 	live := w.service()
 	call := func(s *Service, name string, trigger contracts.InputKind, args record.Record) (answer any, err error) {
+		asked := contracts.ToolCall{SessionID: "S", CallID: "c", EventID: "E", Trigger: trigger}
+		if name == "publish_research" {
+			err = w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
+				answer, err = s.PublishReport(ctx, tx, asked, args)
+				return err
+			})
+			return answer, err
+		}
 		for _, tool := range s.Tools() {
 			if tool.Name == name {
 				err = w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
-					answer, err = tool.Handle(ctx, tx, contracts.ToolCall{SessionID: "S", CallID: "c", EventID: "E", Trigger: trigger}, args, nil)
+					answer, err = tool.Handle(ctx, tx, asked, args, nil)
 					return err
 				})
 			}
@@ -439,7 +460,7 @@ func TestTheReaderToolsOfASession(t *testing.T) {
 	report := record.Record{"verdict": "important"}
 	answer, err := call(live, "publish_research", contracts.Research, report)
 	must(t, err)
-	same(t, answer, record.Record{"published": true, "parts": int64(2), "delivery_status": "QUEUED"})
+	same(t, answer, 2)
 	answer, err = call(live, "post_finding", contracts.ScheduleWake, record.Record{"text": "new"})
 	must(t, err)
 	same(t, answer, record.Record{"posted": true, "parts": int64(1), "delivery_status": "QUEUED"})

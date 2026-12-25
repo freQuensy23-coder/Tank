@@ -22,7 +22,6 @@ const volumes = `SELECT json_build_object(
   'watches', (SELECT count(*) FROM tank.watches),
   'cards', (SELECT count(*) FROM tank.cards),
   'analyses', (SELECT count(*) FROM tank.token_analyses),
-  'decided', (SELECT count(*) FROM tank.token_analyses WHERE decided_at IS NOT NULL),
   'sessions', (SELECT count(*) FROM tank.agent_sessions),
   'inputs', (SELECT count(*) FROM tank.agent_messages WHERE kind <> 'TOOL_RESULT'),
   'results', (SELECT count(*) FROM tank.agent_messages WHERE kind = 'TOOL_RESULT'),
@@ -43,15 +42,10 @@ func ready(t *testing.T, tool string) (*world, contracts.ToolCall) {
 	w.exec(`UPDATE tank.events SET known_at = known_at - interval '1 day' WHERE event_id = $1`, foreign)
 	w.session("SES-3", foreign)
 	holder := "SES-1"
-	if tool == "record_event" {
+	if tool == "report_event" {
 		holder = w.session("SES-2", "")
 	}
 	item := w.item(50, holder)
-	if tool == "publish_card" {
-		if r := w.dispatch(w.call(holder, "get_decision", every()["get_decision"])); r.Status != rows.ToolOK {
-			t.Fatal(r.Text)
-		}
-	}
 	if afterTheCard(tool) {
 		w.delivered(holder)
 	}

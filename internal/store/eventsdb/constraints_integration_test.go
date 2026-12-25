@@ -4,10 +4,8 @@ package eventsdb_test
 
 import (
 	"context"
-	"encoding/json"
 	"testing"
 
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
@@ -92,16 +90,14 @@ func TestTheDatabaseRefusesWhatTheRulesForbid(t *testing.T) {
 		{"an analysis without numbers", "truth", analysisWith(func(a *rows.Analysis) { a.Truth = nil })},
 		{"an action without its decision", "token_analyses_decision_check", analysisWith(func(a *rows.Analysis) { a.Action = ptr("START") })},
 		{"a decision of nothing", "token_analyses_decision_check", func(ctx context.Context, tx store.Tx) error {
-			return eventsdb.SaveDecision(ctx, tx, "MTA-1", "START", record.Record(nil), at)
+			_, err := tx.Exec(ctx, "UPDATE tank.token_analyses SET action = 'START', decided_at = now() WHERE analysis_id = 'MTA-1'")
+			return err
 		}},
 		{"an unknown card kind", "cards_kind_check", cardWith(func(c *rows.Card) { c.Kind = "DRAFT" })},
 		{"an unknown card class", "cards_class_check", cardWith(func(c *rows.Card) { c.Class = "HUGE" })},
 		{"a card of an unknown event", "cards_event_id_fkey", cardWith(func(c *rows.Card) { c.EventID = "nope" })},
 		{"a card from an unknown session", "cards_session_id_fkey", cardWith(func(c *rows.Card) { c.SessionID = ptr("nope") })},
 		{"a card without its evidence", "evidence", cardWith(func(c *rows.Card) { c.Evidence = nil })},
-		{"a decision of JSON null", "token_analyses_decision_check", func(ctx context.Context, tx store.Tx) error {
-			return eventsdb.SaveDecision(ctx, tx, "MTA-1", "START", json.RawMessage(nil), at)
-		}},
 		{"a call without a card", "calls_event_id_card_version_fkey", func(ctx context.Context, tx store.Tx) error {
 			_, err := eventsdb.OpenCall(ctx, tx, call("CAL-2", "EVT-1", "CRV", 9, at))
 			return err
@@ -111,7 +107,7 @@ func TestTheDatabaseRefusesWhatTheRulesForbid(t *testing.T) {
 			return err
 		}},
 		{"an unknown reason for closing", "calls_closed_by_check", func(ctx context.Context, tx store.Tx) error {
-			_, err := eventsdb.CloseCall(ctx, tx, "EVT-1", "AAVE", "STOP", at)
+			_, err := tx.Exec(ctx, "UPDATE tank.calls SET closed_at = now(), closed_by = 'STOP' WHERE call_id = 'CAL-1'")
 			return err
 		}},
 		{"one watch id twice", "watches_pkey", watchWith(metric, func(w *rows.Watch) { w.WatchID = "CND-1" })},

@@ -53,12 +53,6 @@ type MilestonePayload struct {
 	Instruction          string          `json:"instruction"`
 }
 
-type CallPayload struct {
-	Kind    string        `json:"kind"`
-	EventID string        `json:"event_id"`
-	Call    record.Record `json:"call"`
-}
-
 type QuestionPayload struct {
 	Kind       string `json:"kind"`
 	SessionID  string `json:"session_id"`
@@ -71,6 +65,12 @@ type ResearchPayload struct {
 	CardKind   string `json:"card_kind"`
 	CardSentAt string `json:"card_sent_at"`
 	Resumed    bool   `json:"resumed,omitempty"`
+
+	Final         bool    `json:"final,omitempty"`
+	TurnMinutes   float64 `json:"turn_minutes,omitempty"`
+	SpentMinutes  float64 `json:"spent_minutes,omitempty"`
+	Interruptions int     `json:"interruptions,omitempty"`
+	Undisturbed   bool    `json:"undisturbed,omitempty"`
 }
 
 type WakePayload struct {
@@ -142,6 +142,7 @@ type AnswerContent struct {
 	Question int64           `json:"question"`
 	Part     int             `json:"part"`
 	Parts    int             `json:"parts"`
+	Class    EventClass      `json:"class,omitempty"`
 }
 
 type FileContent struct {
@@ -210,6 +211,7 @@ func TelegramKeyDeliveryFailed(messageRow int64) string {
 }
 
 const (
+	QuestionPriority   int16 = 0
 	BackgroundPriority int16 = 3
 	WakePriority             = BackgroundPriority
 	ResearchPriority         = BackgroundPriority + 1

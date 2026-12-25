@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/eventdom"
-	"github.com/freQuensy23-coder/Tank/internal/pydec"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
@@ -20,15 +19,8 @@ import (
 func (w *World) Build(start record.Record) {
 	w.T.Helper()
 	w.ChangeEvent(record.Map(start, "event"))
-	w.SetMap(record.Map(start, "map"))
 	for _, reading := range list(start, "readings") {
 		w.AddReading(reading)
-	}
-	for _, truth := range list(start, "truths") {
-		w.AddStored(truth)
-	}
-	for _, call := range list(start, "calls") {
-		w.AddCall(call)
 	}
 }
 
@@ -115,57 +107,7 @@ func (w *World) ChangeEvent(given record.Record) {
 			event.Class, event.MajorAt = &class, &now
 		}
 	}
-	if given["class"] != nil {
-		assessed := rows.Assessment{ClassReasons: []string{}, CaptureChains: []record.Record{}, AddedTokenIDs: []string{}}
-		if event.Assessment != nil {
-			assessed = *event.Assessment
-		}
-		assessed.AssessedAt = timeprec.ISO(w.Clock.Now())
-		if dims := record.Map(given, "dims"); dims != nil {
-			assessed.Dims = dims
-		}
-		if horizon := record.Map(given, "horizon"); horizon != nil {
-			assessed.Horizon = horizon
-		}
-		event.Assessment = &assessed
-	}
 	w.Save(event)
-}
-
-func (w *World) SetMap(given record.Record) {
-	w.T.Helper()
-	if given == nil {
-		return
-	}
-	mapped := rows.Beneficiaries{
-		MappedAt: timeprec.ISO(w.Clock.Now()), Layers: map[string]rows.Layer{},
-		AnalysisSet: record.Strings(given, "analysis_set"), Edges: list(given, "edges"), AddedTokenIDs: []string{},
-		NoCredibleSecondaryReason: record.StrPtr(given, "no_credible_secondary_reason"),
-	}
-	if least := record.StrPtr(given, "least_repriced_edge"); least != nil {
-		mapped.LeastRepriced = &rows.LeastRepriced{EdgeID: least}
-	}
-	layers := record.Map(given, "layers")
-	for name := range layers {
-		layer := record.Map(layers, name)
-		mapped.Layers[name] = rows.Layer{
-			Status: record.Str(layer, "status"), Edges: record.Strings(layer, "edges"), Note: record.StrPtr(layer, "note"),
-		}
-	}
-	event := w.Event()
-	if old := event.Beneficiaries; old != nil {
-		mapped.Edges = append(mapped.Edges, former(*old, mapped)...)
-	}
-	event.Beneficiaries = &mapped
-	w.Save(event)
-}
-
-func former(old, next rows.Beneficiaries) []record.Record {
-	kept := eventdom.References{CardTokens: map[string]bool{}}
-	for _, edge := range old.Edges {
-		kept.CardTokens[record.Str(edge, "token_id")] = true
-	}
-	return eventdom.Retain(old, next, kept).Edges[len(next.Edges):]
 }
 
 func (w *World) AddReading(given record.Record) {
@@ -216,42 +158,7 @@ func (w *World) AddTruth(token string, cutoff time.Time, truth record.Record) ro
 	return analysis
 }
 
-func (w *World) AddStored(given record.Record) {
-	w.T.Helper()
-	analysis := w.AddTruth(record.Str(given, "token"), w.at(given, "cutoff"), record.Map(given, "truth"))
-	decision := record.Map(given, "decision")
-	if decision == nil {
-		return
-	}
-	decision["dec_id"] = "DEC-" + strconv.Itoa(w.truths)
-	w.InTx(func(ctx context.Context, tx store.Tx) error {
-		return eventsdb.SaveDecision(ctx, tx, analysis.AnalysisID, record.Str(decision, "action"), decision, w.Clock.Now())
-	})
-}
-
-func (w *World) AddCall(given record.Record) {
-	w.T.Helper()
-	w.SQL(`INSERT INTO tank.calls (call_id, event_id, token_id, card_version, opened_at, entry_price, invalidation_price)
-VALUES ($1, $2, $3, 0, $4, $5::text::numeric, $6::text::numeric)`,
-		record.Str(given, "call_id"), Event, record.Str(given, "token_id"), w.at(given, "opened_at"),
-		record.StrPtr(given, "entry_ref_price"), record.StrPtr(given, "invalidation_price"))
-}
-
 func (w *World) Wait(seconds float64) { w.Clock.Advance(time.Duration(seconds * float64(time.Second))) }
-
-func (w *World) Fire(token, role string) {
-	w.T.Helper()
-	w.SQL(`UPDATE tank.watches SET status = 'FIRED', fired_at = $3
-WHERE status = 'ARMED' AND token_id = $1 AND role = $2`, token, role, w.Clock.Now())
-}
-
-func (w *World) Expire(token string) {
-	w.T.Helper()
-	w.InTx(func(ctx context.Context, tx store.Tx) error {
-		_, err := eventsdb.CloseCall(ctx, tx, Event, token, "EXPIRED", w.Clock.Now())
-		return err
-	})
-}
 
 func (w *World) ConfirmMilestone() {
 	w.T.Helper()
@@ -265,7 +172,7 @@ func (w *World) ConfirmMilestone() {
 	})
 }
 
-func (w *World) Cards() []rows.Card {
+func (w *World) Stored() []rows.Card {
 	w.T.Helper()
 	cards, err := eventsdb.Cards(testkit.Context(w.T), w.Store, Event)
 	Must(w.T, err)
@@ -281,7 +188,7 @@ func (w *World) Messages() []rows.TelegramMessage {
 }
 
 func (w *World) latest() (card rows.Card, message rows.TelegramMessage, pending bool) {
-	cards, messages := w.Cards(), w.Messages()
+	cards, messages := w.Stored(), w.Messages()
 	if len(cards) == 0 {
 		return card, message, false
 	}
@@ -312,44 +219,6 @@ func (w *World) Send() {
 		if _, _, err := telegramdb.SetSent(ctx, tx, message.ID, 1000+message.ID, 1, now); err != nil {
 			return err
 		}
-		if err := eventsdb.ConsumeWatches(ctx, tx, record.Strings(card.Evidence, "milestone_watch_ids"), now); err != nil {
-			return err
-		}
-		decisions := record.Map(card.Evidence, "decisions")
-		for token := range decisions {
-			if err := w.follow(ctx, tx, card.Version, token, record.Map(decisions, token)); err != nil {
-				return err
-			}
-		}
-		return nil
+		return eventsdb.ConsumeWatches(ctx, tx, record.Strings(card.Evidence, "milestone_watch_ids"), now)
 	})
-}
-
-func (w *World) follow(ctx context.Context, tx store.Tx, version int32, token string, frozen record.Record) error {
-	if record.Truthy(frozen["tracking_ended"]) || frozen["actionable"] == false {
-		return nil
-	}
-	var err error
-	switch frozen["action"] {
-	case "EXIT":
-		_, err = eventsdb.CloseCall(ctx, tx, Event, token, "EXIT", w.Clock.Now())
-	case "START":
-		if frozen["invalidation_price"] == nil {
-			return nil
-		}
-		entry, invalidation := price(frozen["entry_price"]), price(frozen["invalidation_price"])
-		_, err = eventsdb.OpenCall(ctx, tx, rows.Call{
-			CallID: w.IDs.NewID(rows.PrefixCall), EventID: Event, TokenID: token, CardVersion: version,
-			OpenedAt: w.Clock.Now(), EntryPrice: entry, InvalidationPrice: invalidation,
-		})
-	}
-	return err
-}
-
-func price(value any) *pydec.Dec {
-	parsed, err := pydec.Parse(record.PyStr(value))
-	if err != nil {
-		return nil
-	}
-	return &parsed
 }

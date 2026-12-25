@@ -1,8 +1,6 @@
 package review
 
 import (
-	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
-	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 )
@@ -13,23 +11,13 @@ const (
 	MostCards = 10000
 )
 
-type Deps struct {
-	Store      *store.Store
-	ClickHouse *clickhouse.Client
-	Clock      clock.Clock
-}
+type Service struct{ store *store.Store }
 
-type Service struct {
-	store  *store.Store
-	series SeriesReader
-	clock  clock.Clock
-}
-
-func New(d Deps) (*Service, error) {
-	if d.Store == nil || d.ClickHouse == nil || d.Clock == nil {
-		return nil, fault.Config("The review needs a store, ClickHouse and a clock")
+func New(s *store.Store) (*Service, error) {
+	if s == nil {
+		return nil, fault.Config("The review needs a store")
 	}
-	return &Service{store: d.Store, series: flowBars{d.ClickHouse}, clock: d.Clock}, nil
+	return &Service{store: s}, nil
 }
 
 func usage(format string, args ...any) error {

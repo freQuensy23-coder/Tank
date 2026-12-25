@@ -1,0 +1,238 @@
+{
+ "statements": [
+  {
+   "words": "Ethereum client teams agreed to include EIP-8099's 5 gwei minimum blob base fee in Glamsterdam.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11,
+    20
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Foundation confirms the fee floor and inclusion decision. The Block reports rough consensus."
+  },
+  {
+   "words": "Mainnet activation is tentatively January 18, 2027, conditional on clean Hoodi shadow-fork verification over the next 10 days. The change is not live.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation explicitly states the target, testing contingency and current deployment status."
+  },
+  {
+   "words": "The earliest located announcement was December 25 at 13:01 UTC. Earlier public material concerned Glamsterdam testnet delays.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6,
+    7,
+    8,
+    24
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The Foundation update displays 13:01 UTC, preceding The Block's 13:02 publication. The earlier material discusses testing delays."
+  },
+  {
+   "words": "The fee floor would increase ETH burned when rollups pay for blob storage, conditional on retained demand after activation.",
+   "status": "backed",
+   "pieces": [
+    6,
+    8,
+    20,
+    22
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation projects incremental blob burn, and the token reference identifies blob fees as burned fees."
+  },
+  {
+   "words": "The Foundation attributes concerns about materially higher data-availability costs to Arbitrum, Base and Optimism.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The Foundation names all three operators and describes the potential cost increase."
+  },
+  {
+   "words": "The Foundation projects $336 million in additional annual burn, approximately 163,000 ETH, assuming unchanged utilization and no L2 data-availability migration.",
+   "status": "backed",
+   "pieces": [
+    6,
+    11
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both the projection and its assumptions appear explicitly."
+  },
+  {
+   "words": "The projected incremental annual burn equals 0.1333% of the Foundation's $252 billion ETH market capitalization, approximately 13.33 basis points.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "336 million divided by 252 billion equals 0.13333%."
+  },
+  {
+   "words": "The Foundation model leaves ETH supply growing approximately 0.73% annually, with combined burn of 196,200 ETH and net creation of 893,800 ETH per year.",
+   "status": "backed",
+   "pieces": [
+    6,
+    7,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "33,200 plus 163,000 equals 196,200 ETH burned. Subtracting that from 1,090,000 leaves 893,800 ETH, approximately 0.73% of 122.2 million ETH."
+  },
+  {
+   "words": "Additional burn offsets 14.95% of issuance, combined burn offsets 18.0%, and net annual creation falls by 15.42%.",
+   "status": "backed",
+   "pieces": [
+    6,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The respective calculations are 163,000/1,090,000, 196,200/1,090,000 and 163,000/1,056,800."
+  },
+  {
+   "words": "The Block compares approximately $84,000 monthly blob rent with projected rent of $28 million monthly, approximately 333 times the baseline.",
+   "status": "backed",
+   "pieces": [
+    20,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "28,000,000 divided by 84,000 equals approximately 333.33."
+  },
+  {
+   "words": "The Foundation's modeled combined annual burn is $404 million, approximately 5.94 times the existing $68 million baseline.",
+   "status": "backed",
+   "pieces": [
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "68 plus 336 equals 404 million. Dividing 404 by 68 gives approximately 5.94."
+  },
+  {
+   "words": "DefiLlama reported $125,000 in trailing 24-hour holder revenue and $3.75 million over 30 days at December 25, 13:05 UTC.",
+   "status": "cut",
+   "pieces": [
+    10,
+    14,
+    23,
+    34
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The token-facts response is truncated before the fundamentals figures. The freshness record confirms the observation time, and the script's annualization implies $125,000 daily, but the original amounts are not both visible."
+  },
+  {
+   "words": "Four-hour spot net buying reached 134,945.36 ETH across five complete venues with 100% estimated volume coverage at 13:06 UTC.",
+   "status": "backed",
+   "pieces": [
+    12,
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Market Truth reports this amount and coverage, with positive flow on all five venues."
+  },
+  {
+   "words": "Four-hour spot volume shares were Binance 42.0%, Coinbase 22.0%, OKX 16.0%, Bybit 12.0% and Kraken 7.9%.",
+   "status": "cut",
+   "pieces": [
+    14
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The four-hour spot breakdown is truncated. Piece 10 supplies trailing 24-hour volumes, which cannot independently establish these four-hour shares."
+  },
+  {
+   "words": "At 13:06 UTC, synchronized four-hour native open interest rose 13.36% across three covered venues.",
+   "status": "backed",
+   "pieces": [
+    12,
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The synchronized result is explicit. The visible Binance and OKX measurements also round to 13.36%."
+  },
+  {
+   "words": "Binance, OKX, Bybit and Hyperliquid each recorded a 13.36% four-hour native open-interest increase, with positions accounting for 74.6% of the value change.",
+   "status": "cut",
+   "pieces": [
+    25
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The visible Binance and OKX records support both numbers. The output cuts off during Bybit's record before the full four-venue comparison can be checked."
+  },
+  {
+   "words": "The $2,159.64 hourly close ended at 13:00 UTC before the announcement. Binance's 13:06 minute closed at $2,176.72, above the $2,163.91 event reference.",
+   "status": "backed",
+   "pieces": [
+    6,
+    15,
+    23,
+    25,
+    33
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The 12:59 candle closes at $2,159.642415. The 13:06 candle and the 13:07 Market Truth record both show $2,176.722835."
+  },
+  {
+   "words": "During 12:01–13:01 UTC, five venues recorded 118,053.48 ETH net buying with a 60.94% buy share, Binance rose 1.362%, and the preceding 24-hour BTC-adjusted run-up was 9.77%.",
+   "status": "backed",
+   "pieces": [
+    25,
+    32,
+    34,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The complete pre-event bars and aggregation support the hourly figures. Market Truth reports a preceding 24-hour adjusted return of 0.09771057."
+  },
+  {
+   "words": "From 13:01 to 13:06 UTC, net buying was 15,179.65 ETH with a 62.70% buy share. By 13:11 it was 16,589.77 ETH with a 58.73% buy share, while Binance remained at $2,176.72, up 0.592% from the announcement reference.",
+   "status": "backed",
+   "pieces": [
+    14,
+    25,
+    32,
+    34,
+    41
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both event-window aggregates match. The price return is (2176.722835/2163.912520 − 1) × 100, approximately 0.592%."
+  },
+  {
+   "words": "At 13:11 UTC, synchronized four-hour native open interest was up 13.35%, and covered spot ticker readings were eight minutes old.",
+   "status": "backed",
+   "pieces": [
+    39,
+    41,
+    42
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Market Truth reports a 0.133483 native open-interest return. All five spot freshness failures show ages of 480 seconds."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

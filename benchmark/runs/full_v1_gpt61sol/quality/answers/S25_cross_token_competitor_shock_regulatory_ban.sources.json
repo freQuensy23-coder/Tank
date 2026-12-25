@@ -1,0 +1,213 @@
+{
+ "statements": [
+  {
+   "words": "The SEC says it obtained an emergency order and asset freeze against SynthDollar Labs, issuer of the $1.1 billion USDSy token.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The SEC release identifies SynthDollar Labs as the subject of the order and specifies the token size."
+  },
+  {
+   "words": "The SEC complaint targets issuer-managed synthetic-dollar yield from pooled long-spot and short-perpetual positions accessible through DeFi despite primary minting geoblocks.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The release explicitly describes this enforcement theory."
+  },
+  {
+   "words": "Qualified Treasury funds including Ondo OUSG and BlackRock BUIDL are excluded from this action.",
+   "status": "backed",
+   "pieces": [
+    3,
+    6
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The SEC expressly names both products in its exclusion."
+  },
+  {
+   "words": "The official publication occurred on December 25, 2026 at 13:14:29 UTC, with collection at 13:17 UTC.",
+   "status": "backed",
+   "pieces": [
+    3
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The record gives exact publication time and collection at 13:17:31 UTC."
+  },
+  {
+   "words": "Securities lawyers cited by The Block say the SEC theory closely matches Ethena's $6B+ USDe/sUSDe model.",
+   "status": "backed",
+   "pieces": [
+    7,
+    10
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article reports both the lawyers' comparison and the $6B+ figure."
+  },
+  {
+   "words": "December 20 reporting anticipated heightened scrutiny of synthetic-yield products before the specific SynthDollar injunction.",
+   "status": "backed",
+   "pieces": [
+    8
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The article reports attorneys' expectations for early 2027 without identifying this specific order."
+  },
+  {
+   "words": "Ethena governance approved a fee switch starting at $7.5B of 14-day average USDe supply. December supply was approximately $5B and ENA buybacks remained inactive.",
+   "status": "backed",
+   "pieces": [
+    11,
+    17
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance page explicitly gives the threshold, December supply and inactive buybacks. Piece 11 corroborates approval and the averaging condition."
+  },
+  {
+   "words": "Ethena needs approximately $2.5B of additional USDe supply, or 50% growth from $5B, to reach the initial threshold.",
+   "status": "backed",
+   "pieces": [
+    17
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "7.5−5.0=2.5 and 2.5/5.0=50%. The report retains the 14-day-average qualification."
+  },
+  {
+   "words": "The Block and CoinDesk describe ONDO as governance-only, without direct entitlement to protocol fees or Treasury-fund yield.",
+   "status": "backed",
+   "pieces": [
+    7,
+    11,
+    44
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "Both publications describe governance-only economics. Piece 11 distinguishes product-holder yield from ONDO-holder revenue."
+  },
+  {
+   "words": "CoinDesk's December 1 report describes a January cliff of 1.94B ONDO against 10B total supply, equivalent to 19.4% of total supply.",
+   "status": "backed",
+   "pieces": [
+    44
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "1.94/10=19.4%. Piece 11 also records competing unlock estimates, consistent with the analyst's qualification about the exact schedule."
+  },
+  {
+   "words": "DefiLlama reports ondo-finance holders revenue of $125,000 over 24 hours and $3.75M over 30 days, without identifying the receiving ONDO contract or payout transaction.",
+   "status": "backed",
+   "pieces": [
+    30
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The API returns both amounts and contains no beneficiary or payout fields. The visible fetch occurred at 13:21:29 UTC and does not independently establish the card's earlier 13:16 observation time."
+  },
+  {
+   "words": "Aave V3 Ethereum values sUSDe collateral using a CAPO-limited internal sUSDe/USDe exchange rate anchored to Chainlink USDe/USD, rather than Curve spot prices.",
+   "status": "backed",
+   "pieces": [
+    38
+   ],
+   "presented_as_fact": false,
+   "matters": true,
+   "note": "The governance documentation explicitly describes this oracle mechanism."
+  },
+  {
+   "words": "Four-hour spot CVD was +4,690,860.92 ONDO and −73,921,620.55 ENA across five complete venues with 100% estimated volume coverage.",
+   "status": "backed",
+   "pieces": [
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The market-truth output gives both exact amounts and coverage figures."
+  },
+  {
+   "words": "Four-hour synchronized native open interest rose 1.15% for ONDO and fell 14.78% for ENA across three covered venues.",
+   "status": "backed",
+   "pieces": [
+    21
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Both aggregate changes and the three-venue coverage appear explicitly."
+  },
+  {
+   "words": "Binance, OKX, Bybit and Hyperliquid each recorded identical four-hour native open-interest changes of +1.15% for ONDO and −14.78% for ENA, with respective position shares of 29.7% and 57.3% of the value change.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 21 gives aggregate changes covering three venues. No visible output establishes the four individual venue changes or their position shares."
+  },
+  {
+   "words": "The four-hour ENA price fell 9.59%, while BTC rose 2.60% over 24 hours against a normal range of −6.06% to +5.98%.",
+   "status": "not_found",
+   "pieces": [],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 21 provides a BTC-adjusted four-hour ENA return of −10.03%. It does not provide these raw returns or the BTC reference range."
+  },
+  {
+   "words": "Most measured price divergence preceded publication. Binance spot ENA moved from 0.16038484 to 0.146475 USDT (−8.67%) and ONDO from 0.62256575 to 0.63736 USDT (+2.38%) between the 12:14 open and 13:13 close. The 13:15–13:20 endpoints were unchanged at 0.144405 and 0.640832 respectively.",
+   "status": "backed",
+   "pieces": [
+    3,
+    41,
+    42
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Recalculated pre-release returns are −8.6728% and +2.3763%. Both later endpoint returns are zero. The pre-release changes account for most of the measured endpoint movement."
+  },
+  {
+   "words": "Across five spot venues, pre-publication net flows were −63.52M ENA with 32.14% buy share and +3.39M ONDO with 59.10% buy share. The subsequent five-minute flows were −6.73M ENA with 25.00% buy share and +0.91M ONDO with 74.00% buy share.",
+   "status": "backed",
+   "pieces": [
+    41,
+    42
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "The script reports the four net amounts and buy fractions, which round to the stated figures."
+  },
+  {
+   "words": "Binance, Coinbase, OKX, Bybit and Kraken each had 60 of 60 complete pre-publication bars and five of five complete post-publication bars for both tokens.",
+   "status": "cut",
+   "pieces": [
+    41,
+    42
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 41 confirms ENA completeness and ONDO post-window completeness, but cuts off during ONDO pre-window rows. Piece 42 confirms five venues without reporting completeness counts."
+  },
+  {
+   "words": "The retained pre-publication sample contained 19 spot trades totaling $514,500 per token from 12:56 through 13:14 UTC, all ENA aggressor sells and ONDO aggressor buys.",
+   "status": "cut",
+   "pieces": [
+    41,
+    42
+   ],
+   "presented_as_fact": true,
+   "matters": true,
+   "note": "Piece 42 confirms both counts and dollar totals. Piece 41 confirms the ENA timestamps and sell direction, but the ONDO trade rows are cut off."
+  }
+ ],
+ "judge_model": "gpt-6.3-astra"
+}

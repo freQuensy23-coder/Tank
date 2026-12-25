@@ -6,8 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "rich.jsonl.gz": {
-      "cases": 56,
-      "sha256": "c57fb47a2e41c3ab1d5da1a70830dec3f4c22d601e9e08052b6eb9360ff43b3a"
+      "cases": 30,
+      "sha256": "9677d3c855b44ce62b2abcfa61f1f120c55962034e042d673a0761e7f46a0ec0"
     }
   }
 }
