@@ -169,3 +169,92 @@ func TestAFullDiskCostsNoAttempt(t *testing.T) {
 		})
 	}
 }
+
+func noModel(lost time.Duration) error {
+	return &contracts.TurnFailure{Type: "codex_upstream_unavailable", Reason: "x", Unavailable: true, Lost: lost}
+}
+
+func TestATurnWaitsForTheModel(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.item("A")
+	id := w.postItem(s, contracts.Address{NewSubject: true}, "A", contracts.NewItem).SessionID
+	var back atomic.Bool
+	w.onRun(func(context.Context, contracts.Turn) (string, error) {
+		if !back.Load() {
+			return "", noModel(time.Second)
+		}
+		w.finishItem("A")
+		return "answer", nil
+	})
+	stop := w.start(s)
+	defer stop()
+	testkit.Eventually(t, patience, func() bool { return len(w.clock.waits()) >= 8 })
+	session := w.session(id)
+	if session.Status != "OPEN" || session.TurnAttempts != 0 || session.TurnStartedAt == nil || session.NextTurnAt != nil {
+		t.Fatalf("%+v", session)
+	}
+	same(t, w.itemState("A"), "WITH_AGENT - "+id)
+	same(t, w.clock.waits()[:8], []time.Duration{
+		2 * time.Second, 4 * time.Second, 8 * time.Second, 16 * time.Second, 32 * time.Second, 64 * time.Second,
+		2 * time.Minute, 2 * time.Minute,
+	})
+	back.Store(true)
+	testkit.Eventually(t, patience, func() bool { return w.session(id).TurnStartedAt == nil && s.loop.Idle() })
+	same(t, w.itemState("A"), "DONE - "+id)
+	same(t, w.session(id).Status, "OPEN")
+	same(t, w.sessions(), id)
+}
+
+func TestTheWaitForTheModelHasAnEnd(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.item("A")
+	id := w.postItem(s, contracts.Address{NewSubject: true}, "A", contracts.NewItem).SessionID
+	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", noModel(2 * time.Hour) })
+	w.settle(s)
+	same(t, len(w.ran()), 4)
+	same(t, w.session(id).TurnAttempts, 1)
+	w.clock.Advance(pauseAfterFailure)
+	w.settle(s)
+	same(t, len(w.ran()), 8)
+	same(t, *w.session(id).StatusReason, "codex_upstream_unavailable")
+	same(t, w.itemState("A"), "FAILED SESSION_FAILED "+id)
+}
+
+func TestAReplayDoesNotWaitForTheModel(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	s.replay = true
+	w.event("E")
+	id := w.mustPost(s, fired("E", "W"))
+	w.onRun(func(context.Context, contracts.Turn) (string, error) { return "", noModel(time.Second) })
+	w.settle(s)
+	same(t, len(w.ran()), 1)
+	same(t, w.session(id).TurnAttempts, 1)
+}
+
+func TestTheWaitForTheModelIsNotResearchTime(t *testing.T) {
+	w := newWorld(t)
+	s := w.service()
+	w.event("E")
+	id := w.mustPost(s, research("E"))
+	var runs atomic.Int32
+	w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
+		if turn.Kind == contracts.Research && runs.Add(1) == 1 {
+			w.clock.Advance(3 * time.Hour)
+			return "", noModel(3 * time.Hour)
+		}
+		return holdResearch(ctx, turn)
+	})
+	stop := w.start(s)
+	defer stop()
+	testkit.Eventually(t, patience, func() bool { return runs.Load() == 2 })
+	w.clock.Advance(10 * time.Minute)
+	time.Sleep(100 * time.Millisecond)
+	same(t, w.read(id), "research:E")
+	w.mustPost(s, fired("E", "1"))
+	w.heldTurn(s, id, "research:E:1")
+	same(t, w.list(researchTurns, nil), "research:E - 0 | research:E:1 30 1")
+	same(t, w.list(`SELECT round((content->'payload'->>'spent_minutes')::numeric)::text FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%'`, nil), "10")
+}

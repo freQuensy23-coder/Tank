@@ -271,6 +271,9 @@ func TestFailures(t *testing.T) {
 			if c.class != "" && failure.Type != c.class || failure.FinishReason != c.finish || failure.EventType != "session.error" {
 				t.Errorf("got %+v", failure)
 			}
+			if failure.Unavailable != (c.reply.status == http.StatusServiceUnavailable) {
+				t.Errorf("unavailable %v", failure.Unavailable)
+			}
 			if len(s.bodies) != c.requests || llm.Overflowed(err) != c.overflow {
 				t.Errorf("%d requests, overflow %v", len(s.bodies), llm.Overflowed(err))
 			}
@@ -300,6 +303,18 @@ func TestRetryAfter(t *testing.T) {
 	var retry fault.Retryable
 	if !errors.As(err, &retry) || retry.RetryAfter() != time.Hour || len(s.bodies) != 1 || len(waiting.waits) != 0 {
 		t.Errorf("got %v after %d requests", err, len(s.bodies))
+	}
+}
+
+func TestAnUnavailableModel(t *testing.T) {
+	for code, want := range map[int]bool{429: true, 502: true, 503: true, 504: true, 500: false, 401: false, 400: false} {
+		answer := reply{status: code, body: `{"error":{"code":"some_error","message":"x"}}`}
+		c, _, _ := client(t, answer, answer, answer)
+		_, err := c.Generate(testkit.Context(t), hello())
+		var failure *contracts.TurnFailure
+		if !errors.As(err, &failure) || failure.Unavailable != want {
+			t.Errorf("%d: got %+v", code, failure)
+		}
 	}
 }
 

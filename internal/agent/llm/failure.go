@@ -87,6 +87,7 @@ type problem struct {
 	class, finish       string
 	status              int
 	transient, overflow bool
+	unavailable         bool
 	retryAfter          time.Duration
 }
 
@@ -105,7 +106,8 @@ func diagnose(err error, now time.Time) problem {
 		p := problem{
 			class:  named(overflow, answered.Code, "http_"+strconv.Itoa(answered.StatusCode), ""),
 			status: answered.StatusCode, overflow: overflow,
-			transient: !overflow && temporary(answered.StatusCode),
+			transient:   !overflow && temporary(answered.StatusCode),
+			unavailable: !overflow && unavailable(answered.StatusCode),
 		}
 		if answered.Response != nil {
 			p.retryAfter, _ = httpx.RetryAfter(answered.Response.Header, now)
@@ -115,8 +117,9 @@ func diagnose(err error, now time.Time) problem {
 	return problem{class: fault.KindOf(httpx.Classify(err)), transient: true}
 }
 
-func (p problem) failure() *Failure {
+func (p problem) failure(lost time.Duration) *Failure {
 	f := Failed(p.class, p.finish)
+	f.cause.Unavailable, f.cause.Lost = p.unavailable, lost
 	f.retryAfter, f.overflow = p.retryAfter, p.overflow
 	return f
 }
@@ -139,6 +142,14 @@ func named(overflow bool, names ...string) string {
 		}
 	}
 	return "unknown"
+}
+
+func unavailable(status int) bool {
+	switch status {
+	case http.StatusTooManyRequests, http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
+		return true
+	}
+	return false
 }
 
 func temporary(status int) bool {

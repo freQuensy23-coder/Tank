@@ -84,6 +84,7 @@ func reasoning(effort string) *responses.ReasoningParam {
 }
 
 func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
+	began := c.clock.Mono()
 	for attempt := 1; ; attempt++ {
 		answer, err := c.once(ctx, r)
 		if ctx.Err() != nil {
@@ -96,7 +97,7 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 		c.log.Warn("Model request failed", "class", p.class, "status", p.status, "attempt", attempt)
 		pause := max(min(firstPause<<(attempt-1), longestPause), p.retryAfter)
 		if !p.transient || attempt == attempts || pause > longestPause {
-			return nil, p.failure()
+			return nil, p.failure(c.clock.Mono() - began)
 		}
 		if err := c.clock.Sleep(ctx, pause); err != nil {
 			return nil, err

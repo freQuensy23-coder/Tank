@@ -135,7 +135,7 @@ func (s *Service) continueResearch(
 		return err
 	}
 	byReader := len(waiting) > 0 && waiting[0].Priority <= contracts.QuestionPriority
-	next := s.research.next(done, s.Clock.Now().Sub(started).Minutes(), yielded, byReader)
+	next := s.research.next(done, (s.Clock.Now().Sub(started) - active.idle).Minutes(), yielded, byReader)
 	if next == nil {
 		s.Log.Warn("A research ended without its report", "session_id", session.SessionID, "event_id", done.EventID)
 		return nil

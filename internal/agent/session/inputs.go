@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"slices"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -31,6 +32,7 @@ type input struct {
 	row rows.Message
 	raw json.RawMessage
 	payload
+	idle time.Duration
 }
 
 func readInput(m rows.Message) input {

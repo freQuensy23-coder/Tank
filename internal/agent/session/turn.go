@@ -37,6 +37,7 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 	if active == nil {
 		return s.forgetAttempt(ctx, *session)
 	}
+	active.idle = j.idle
 	box, err := s.openBox(ctx, *session, *active)
 	if err != nil {
 		return err
@@ -233,7 +234,7 @@ func (s *Service) bounded(ctx context.Context, turn contracts.Turn, active input
 		for {
 			wait := pollEvery
 			if limit > 0 {
-				left := limit - s.Clock.Now().Sub(*started)
+				left := limit + active.idle - s.Clock.Now().Sub(*started)
 				if left <= 0 {
 					cancel(errTurnLimit)
 					return
