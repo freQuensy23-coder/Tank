@@ -39,7 +39,8 @@ WHERE session_id = @session`
     WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL
       AND m.priority < @background::smallint) AS oldest_waiting,
   (SELECT count(*) FROM tank.agent_sessions WHERE status = 'OPEN' AND turn_started_at IS NOT NULL) AS running,
-  (SELECT min(turn_started_at) FROM tank.agent_sessions WHERE status = 'OPEN') AS running_since,
+  (SELECT min(least(turn_started_at, last_input_at)) FROM tank.agent_sessions
+    WHERE status = 'OPEN' AND turn_started_at IS NOT NULL) AS running_since,
   (SELECT count(*) FROM tank.agent_messages
     WHERE kind IN ('ASSISTANT','SUMMARY') AND created_at >= @since::timestamptz) AS model_calls_within`
 )

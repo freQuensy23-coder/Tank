@@ -40,6 +40,8 @@ type Client struct {
 	model *agenticopenai.ResponsesModel
 	clock clock.Clock
 	log   *slog.Logger
+
+	replay bool
 }
 
 type Request struct {
@@ -77,7 +79,7 @@ func New(ctx context.Context, d Deps) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Client{model: model, clock: d.Clock, log: d.Log}, nil
+	return &Client{model: model, clock: d.Clock, log: d.Log, replay: d.Gen.Settings().Replay}, nil
 }
 
 func reasoning(effort string) *responses.ReasoningParam {
@@ -98,7 +100,7 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 		c.log.Warn("Model request failed", "class", p.class, "status", p.status, "attempt", attempt)
 		pause := max(min(firstPause<<(attempt-1), longestPause), p.retryAfter)
 		lost := c.clock.Mono() - began
-		if !p.transient || attempt == attempts || pause > longestPause || p.unavailable && lost >= longestOutage {
+		if !p.transient || attempt == attempts || pause > longestPause || !c.replay && p.unavailable && lost >= longestOutage {
 			return nil, p.failure(lost)
 		}
 		if err := c.clock.Sleep(ctx, pause); err != nil {

@@ -18,6 +18,7 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
@@ -252,6 +253,7 @@ func TestTheWaitForTheModelIsNotTimeOfABackgroundTurn(t *testing.T) {
 				}
 				if runs.Add(1) == 1 {
 					w.clock.Advance(lost)
+					<-ctx.Done()
 					return "", noModel(lost)
 				}
 				<-ctx.Done()
@@ -268,6 +270,11 @@ func TestTheWaitForTheModelIsNotTimeOfABackgroundTurn(t *testing.T) {
 			shifted := began.Add(lost + firstOutageWait)
 			if started := w.session(id).TurnStartedAt; started == nil || !started.Equal(shifted) {
 				t.Fatalf("started %v, want %s", started, shifted)
+			}
+			facts, err := agentdb.Stall(w.ctx(), w.env.Store, w.clock.Now())
+			must(t, err)
+			if facts.RunningSince == nil || !facts.RunningSince.Equal(began) {
+				t.Fatalf("the stall alarm sees the turn since %v, want %s", facts.RunningSince, began)
 			}
 			turns := w.ran()
 			same(t, turns[0].Notice, "")
