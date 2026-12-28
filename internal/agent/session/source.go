@@ -149,6 +149,10 @@ func (o source) Do(ctx context.Context, j *job) workloop.Outcome {
 		next = min(next, most)
 		if noModel {
 			j.idle += lost + next
+			if err := o.s.postpone(ctx, j.sessionID, lost+next); err != nil && ctx.Err() == nil {
+				o.s.Log.Warn("The time without the model was not given back to the turn",
+					"session_id", j.sessionID, "error", fault.KindOf(err))
+			}
 		}
 		o.s.Log.Warn(reason, "session_id", j.sessionID, "error", fault.KindOf(classified(err)), "wait_s", next.Seconds())
 		if err := o.s.Clock.Sleep(ctx, next); err != nil {
@@ -204,6 +208,26 @@ func modelOutage(err error) (lost time.Duration, found bool) {
 		return 0, false
 	}
 	return failure.Lost, true
+}
+
+func (s *Service) postpone(ctx context.Context, sessionID string, idle time.Duration) error {
+	return s.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		session, err := lockOpen(ctx, tx, sessionID)
+		if err != nil || session == nil || session.TurnStartedAt == nil {
+			return err
+		}
+		read, err := readInputs(ctx, tx, sessionID)
+		if err != nil || len(read) == 0 {
+			return err
+		}
+		active := read[len(read)-1]
+		if !contracts.Background(active.Kind) {
+			return nil
+		}
+		started := session.TurnStartedAt.Add(idle)
+		session.TurnStartedAt = &started
+		return agentdb.SaveSession(ctx, tx, *session)
+	})
 }
 
 type turnError struct {

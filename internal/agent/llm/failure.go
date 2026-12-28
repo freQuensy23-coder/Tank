@@ -27,6 +27,11 @@ var (
 	code = regexp.MustCompile(`^[A-Za-z0-9_.-]{1,64}$`)
 
 	overflowTexts = []string{"context window", "context_length", "maximum context length"}
+
+	busy    = []string{"rate_limit_exceeded", "server_error", "server_is_overloaded", "slow_down"}
+	lasting = []string{
+		"codex_gateway_failed", "codex_redirect_refused", "codex_response_invalid", "codex_stream_failed", "codex_stream_invalid",
+	}
 )
 
 type Failure struct {
@@ -43,6 +48,11 @@ func Failed(class, finish string) *Failure {
 	return &Failure{cause: &contracts.TurnFailure{
 		EventType: failedEvent, Type: class, FinishReason: finish, Reason: "Model request failed: " + class,
 	}}
+}
+
+func Unavailable(err error) bool {
+	var f *Failure
+	return errors.As(err, &f) && f.cause.Unavailable
 }
 
 func Overflowed(err error) bool {
@@ -99,7 +109,8 @@ func diagnose(err error, now time.Time) problem {
 		overflow := tooLong(known.code, known.message)
 		return problem{
 			class: named(overflow, known.code, known.status, "invalid"), finish: known.finish, overflow: overflow,
-			transient: known.status == "failed" && !overflow && !strings.HasPrefix(known.code, "invalid_"),
+			transient:   known.status == "failed" && !overflow && !strings.HasPrefix(known.code, "invalid_"),
+			unavailable: known.status == "failed" && !overflow && slices.Contains(busy, known.code),
 		}
 	case errors.As(err, &answered):
 		overflow := tooLong(answered.Code, answered.Message)
@@ -107,7 +118,7 @@ func diagnose(err error, now time.Time) problem {
 			class:  named(overflow, answered.Code, "http_"+strconv.Itoa(answered.StatusCode), ""),
 			status: answered.StatusCode, overflow: overflow,
 			transient:   !overflow && temporary(answered.StatusCode),
-			unavailable: !overflow && unavailable(answered.StatusCode),
+			unavailable: !overflow && unavailable(answered.StatusCode, answered.Code),
 		}
 		if answered.Response != nil {
 			p.retryAfter, _ = httpx.RetryAfter(answered.Response.Header, now)
@@ -144,12 +155,8 @@ func named(overflow bool, names ...string) string {
 	return "unknown"
 }
 
-func unavailable(status int) bool {
-	switch status {
-	case http.StatusTooManyRequests, http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
-		return true
-	}
-	return false
+func unavailable(status int, kind string) bool {
+	return (status == http.StatusTooManyRequests || status >= http.StatusInternalServerError) && !slices.Contains(lasting, kind)
 }
 
 func temporary(status int) bool {

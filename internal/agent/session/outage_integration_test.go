@@ -4,10 +4,12 @@ package session
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"io/fs"
 	"net"
 	"net/url"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"syscall"
@@ -17,6 +19,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 type relay struct {
@@ -234,27 +237,54 @@ func TestAReplayDoesNotWaitForTheModel(t *testing.T) {
 	same(t, w.session(id).TurnAttempts, 1)
 }
 
-func TestTheWaitForTheModelIsNotResearchTime(t *testing.T) {
-	w := newWorld(t)
-	s := w.service()
-	w.event("E")
-	id := w.mustPost(s, research("E"))
-	var runs atomic.Int32
-	w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
-		if turn.Kind == contracts.Research && runs.Add(1) == 1 {
-			w.clock.Advance(3 * time.Hour)
-			return "", noModel(3 * time.Hour)
-		}
-		return holdResearch(ctx, turn)
-	})
-	stop := w.start(s)
-	defer stop()
-	testkit.Eventually(t, patience, func() bool { return runs.Load() == 2 })
-	w.clock.Advance(10 * time.Minute)
-	time.Sleep(100 * time.Millisecond)
-	same(t, w.read(id), "research:E")
-	w.mustPost(s, fired("E", "1"))
-	w.heldTurn(s, id, "research:E:1")
-	same(t, w.list(researchTurns, nil), "research:E - 0 | research:E:1 30 1")
-	same(t, w.list(`SELECT round((content->'payload'->>'spent_minutes')::numeric)::text FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%'`, nil), "10")
+func TestTheWaitForTheModelIsNotTimeOfABackgroundTurn(t *testing.T) {
+	const lost = 3 * time.Hour
+	for _, in := range []contracts.Input{research("E"), wake("E", 0)} {
+		t.Run(string(in.Kind), func(t *testing.T) {
+			w := newWorld(t)
+			s := w.service()
+			w.event("E")
+			id := w.mustPost(s, in)
+			var runs atomic.Int32
+			w.onRun(func(ctx context.Context, turn contracts.Turn) (string, error) {
+				if !contracts.Background(turn.Kind) {
+					return "", nil
+				}
+				if runs.Add(1) == 1 {
+					w.clock.Advance(lost)
+					return "", noModel(lost)
+				}
+				<-ctx.Done()
+				return "", ctx.Err()
+			})
+			began := w.clock.Now()
+			stop := w.start(s)
+			testkit.Eventually(t, patience, func() bool { return runs.Load() == 2 })
+			stop()
+			s = w.service()
+			stop = w.start(s)
+			defer stop()
+			testkit.Eventually(t, patience, func() bool { return runs.Load() == 3 })
+			shifted := began.Add(lost + firstOutageWait)
+			if started := w.session(id).TurnStartedAt; started == nil || !started.Equal(shifted) {
+				t.Fatalf("started %v, want %s", started, shifted)
+			}
+			turns := w.ran()
+			same(t, turns[0].Notice, "")
+			if last := turns[len(turns)-1].Notice; last != fmt.Sprintf(movedNotice, timeprec.ISO(shifted), timeprec.ISO(shifted.Add(s.limits[in.Kind]))) {
+				t.Fatalf("the turn was told %q", last)
+			}
+			w.clock.Advance(5 * time.Minute)
+			time.Sleep(100 * time.Millisecond)
+			same(t, w.read(id), in.Key)
+			w.mustPost(s, fired("E", "1"))
+			testkit.Eventually(t, patience, func() bool { return strings.Contains(w.read(id), "watch:1") })
+			if in.Kind == contracts.Research {
+				w.heldTurn(s, id, "research:E:1")
+				same(t, w.list(researchTurns, nil), "research:E - 0 | research:E:1 30 1")
+				same(t, w.list(`SELECT round((content->'payload'->>'spent_minutes')::numeric)::text
+FROM tank.agent_messages WHERE dedup_key LIKE 'research:E:%'`, nil), "5")
+			}
+		})
+	}
 }

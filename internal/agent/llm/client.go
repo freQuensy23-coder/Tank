@@ -23,6 +23,7 @@ const (
 	attempts       = 3
 	firstPause     = 2 * time.Second
 	longestPause   = 30 * time.Second
+	longestOutage  = time.Minute
 	requestTimeout = 15 * time.Minute
 )
 
@@ -96,8 +97,9 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 		p := diagnose(err, c.clock.Now())
 		c.log.Warn("Model request failed", "class", p.class, "status", p.status, "attempt", attempt)
 		pause := max(min(firstPause<<(attempt-1), longestPause), p.retryAfter)
-		if !p.transient || attempt == attempts || pause > longestPause {
-			return nil, p.failure(c.clock.Mono() - began)
+		lost := c.clock.Mono() - began
+		if !p.transient || attempt == attempts || pause > longestPause || p.unavailable && lost >= longestOutage {
+			return nil, p.failure(lost)
 		}
 		if err := c.clock.Sleep(ctx, pause); err != nil {
 			return nil, err
