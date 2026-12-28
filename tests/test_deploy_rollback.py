@@ -233,7 +233,13 @@ if verify 2026-11-08T09:38:15Z; then exit 0; else exit 1; fi
         capture_output=True,
         text=True,
         timeout=4,
-        env={**os.environ, "KLINE_LAG": kline_lag, "SANDBOX_CLICKHOUSE": sandbox, "SETTING": setting, "DOCTOR": doctor},
+        env={
+            **os.environ,
+            "KLINE_LAG": kline_lag,
+            "SANDBOX_CLICKHOUSE": sandbox,
+            "SETTING": setting,
+            "DOCTOR": doctor,
+        },
     )
     failures = [line for line in result.stdout.splitlines() if line.startswith("FAIL ")]
     assert failures == ([f"FAIL {failure}"] if failure else []), result.stdout + result.stderr
