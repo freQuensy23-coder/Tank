@@ -248,7 +248,7 @@ verify() {
   stale=$(echo "SELECT arrayStringConcat(arrayFilter(i -> NOT has((SELECT groupArray(instrument_id) FROM mkt.readings FINAL WHERE metric = 'OI' AND ts > now() - INTERVAL 10 MINUTE), i) OR NOT has((SELECT groupArray(instrument_id) FROM mkt.readings FINAL WHERE metric IN ('FUNDING_SETTLED','FUNDING_ESTIMATE') AND ts > now() - INTERVAL 10 MINUTE), i), $perps), ' ')" | chq)
   [ -z "$stale" ] || bad "OI or funding older than 10 min: $stale"
   if [ "$fail" = 0 ]; then
-    stale=$(docker exec "$PROJECT-tank-1" tank doctor 2>/dev/null | python3 -c 'import json, sys
+    stale=$({ docker exec "$PROJECT-tank-1" tank doctor 2>/dev/null || true; } | python3 -c 'import json, sys
 checks = {row["check"]: row["ok"] for row in json.load(sys.stdin)["checks"]}
 wanted = "database schema clickhouse clickhouse_schema capture sandbox sandbox_start sandbox_database sandbox_clickhouse"
 print(*(name for name in wanted.split() if not checks.get(name)))' 2>/dev/null) || stale='no answer'

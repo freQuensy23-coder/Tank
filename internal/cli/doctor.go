@@ -112,8 +112,12 @@ func (d *diagnosis) settings(a *app.App) {
 	} {
 		d.add(one[0], configured(one[1]))
 	}
-	info, err := os.Stat(s.CodexAuthPath)
-	d.add("codex_auth_file_present", err == nil && info.Mode().IsRegular())
+	if strings.TrimSpace(s.CodexUpstreamURL) != "" {
+		d.add("codex_upstream_key", configured(s.CodexUpstreamKey.Reveal()))
+	} else {
+		info, err := os.Stat(s.CodexAuthPath)
+		d.add("codex_auth_file_present", err == nil && info.Mode().IsRegular())
+	}
 	d.add("apify_api_token", configured(s.ApifyAPIToken.Reveal()))
 	d.add("user_agent_contact", contact.MatchString(s.UserAgent))
 }

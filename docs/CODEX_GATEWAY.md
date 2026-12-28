@@ -64,7 +64,9 @@ mode the gateway sends the translated request to that URL with
 OAuth file, never refreshes, and sends no `ChatGPT-Account-ID` header. The key is
 registered for redaction and appears in no logs or responses. When either value
 is empty the gateway keeps the fixed ChatGPT OAuth destination described below,
-so existing deployments are unchanged.
+so existing deployments are unchanged. `tank doctor` checks the key
+(`codex_upstream_key`) in this mode and the OAuth file (`codex_auth_file_present`)
+otherwise.
 
 ## Refresh and isolation
 

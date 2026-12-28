@@ -186,16 +186,19 @@ def test_historical_target_uses_current_main_deployment_helper(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "kline_lag,sandbox,failure",
+    "kline_lag,sandbox,setting,doctor,failure",
     [
-        ("2", "true", None),
-        ("9999", "true", "no kline recorded for 9999s"),
-        ("2", "false", "tank doctor: sandbox_clickhouse"),
+        ("2", "true", "true", "0", None),
+        ("9999", "true", "true", "0", "no kline recorded for 9999s"),
+        ("2", "false", "true", "1", "tank doctor: sandbox_clickhouse"),
+        ("2", "true", "false", "1", None),
+        ("2", "true", "true", "silent", "tank doctor: no answer"),
     ],
 )
-def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, sandbox, failure):
+def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, sandbox, setting, doctor, failure):
     """Prints and flow bars exist only for hot tokens (02 §4.9); the post-deploy check needs only
-    data every capture tier writes, so it passes with no hot token and fails on stale klines."""
+    data every capture tier writes, so it passes with no hot token and fails on stale klines. Of the
+    doctor's answer only the named checks count, whatever its exit code; no answer is a failure."""
     source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
     hook = """docker() {
   case "$1" in
@@ -203,12 +206,14 @@ def test_verify_holds_in_every_capture_tier(tmp_path, kline_lag, sandbox, failur
     inspect) case "$*" in *Health*) echo healthy ;; *StartedAt*) echo 2026-11-08T09:00:00Z ;; *) echo running ;; esac ;;
     exec)
       case "$*" in *' tank doctor')
+        [ "$DOCTOR" != silent ] || return 1
         echo '{"checks": ['
+        echo "{\\"check\\": \\"another_setting\\", \\"ok\\": $SETTING},"
         for name in database schema clickhouse clickhouse_schema capture sandbox sandbox_start sandbox_database; do
           echo "{\\"check\\": \\"$name\\", \\"ok\\": true},"
         done
         echo "{\\"check\\": \\"sandbox_clickhouse\\", \\"ok\\": $SANDBOX_CLICKHOUSE}]}"
-        return ;;
+        return "$DOCTOR" ;;
       esac
       sql=$(cat)
       printf '%s\\n' "$sql" >> queries
@@ -228,7 +233,7 @@ if verify 2026-11-08T09:38:15Z; then exit 0; else exit 1; fi
         capture_output=True,
         text=True,
         timeout=4,
-        env={**os.environ, "KLINE_LAG": kline_lag, "SANDBOX_CLICKHOUSE": sandbox},
+        env={**os.environ, "KLINE_LAG": kline_lag, "SANDBOX_CLICKHOUSE": sandbox, "SETTING": setting, "DOCTOR": doctor},
     )
     failures = [line for line in result.stdout.splitlines() if line.startswith("FAIL ")]
     assert failures == ([f"FAIL {failure}"] if failure else []), result.stdout + result.stderr
