@@ -303,6 +303,57 @@ func TestRetryAfter(t *testing.T) {
 	}
 }
 
+func TestAnUnavailableModel(t *testing.T) {
+	broken := func(code string) reply {
+		return reply{status: 502, body: `{"error":{"type":"codex_gateway_error","code":"` + code + `","message":"x"}}`}
+	}
+	for name, c := range map[string]struct {
+		reply reply
+		want  bool
+	}{
+		"usage limit":     {reply{status: 429, body: `{"error":{"code":"upstream_error"}}`}, true},
+		"server error":    {reply{status: 500, body: `{}`}, true},
+		"proxy error":     {reply{status: 502, body: `<html>`}, true},
+		"cloudflare":      {reply{status: 522, body: `<html>`}, true},
+		"no connection":   {broken("codex_upstream_unavailable"), true},
+		"cut stream":      {broken("codex_stream_incomplete"), true},
+		"busy in stream":  {reply{status: 200, body: status("failed", `,"error":{"code":"server_is_overloaded","message":"x"}`)}, true},
+		"broken gateway":  {broken("codex_gateway_failed"), false},
+		"error event":     {broken("codex_stream_failed"), false},
+		"conflict":        {reply{status: 409, body: `{}`}, false},
+		"refused key":     {reply{status: 401, body: `{}`}, false},
+		"bad request":     {reply{status: 400, body: `{}`}, false},
+		"failed response": {reply{status: 200, body: status("failed", `,"error":{"code":"other","message":"x"}`)}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			model, _, _ := client(t, c.reply, c.reply, c.reply)
+			if _, err := model.Generate(testkit.Context(t), hello()); err == nil || llm.Unavailable(err) != c.want {
+				t.Errorf("got %v, unavailable %v", err, llm.Unavailable(err))
+			}
+		})
+	}
+}
+
+func TestASilentModelIsReportedAfterOneTry(t *testing.T) {
+	waiting, requests := &patient{Fake: testkit.Clock()}, 0
+	c, err := llm.New(context.Background(), llm.Deps{
+		Gen: testkit.Generation(t), Clock: waiting, Log: slog.New(slog.DiscardHandler),
+		Transport: testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
+			requests++
+			waiting.Advance(2 * time.Minute)
+			return &http.Response{StatusCode: http.StatusBadGateway, Header: http.Header{}, Body: http.NoBody, Request: req}, nil
+		}),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = c.Generate(testkit.Context(t), hello())
+	var failure *contracts.TurnFailure
+	if !errors.As(err, &failure) || !failure.Unavailable || failure.Lost != 2*time.Minute || requests != 1 {
+		t.Fatalf("got %+v after %d requests", failure, requests)
+	}
+}
+
 func TestCancelledRequestIsNotAFailure(t *testing.T) {
 	ctx, cancel := context.WithCancel(testkit.Context(t))
 	c, err := llm.New(context.Background(), llm.Deps{

@@ -34,6 +34,9 @@ type Turn struct {
 
 type TurnFailure struct {
 	EventType, Reason, Type, FinishReason string
+
+	Unavailable bool
+	Lost        time.Duration
 }
 
 func (f *TurnFailure) Error() string     { return f.Reason }

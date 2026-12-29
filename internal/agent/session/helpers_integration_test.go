@@ -25,6 +25,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const (
@@ -145,7 +146,7 @@ func (p prompts) Message(
 	if session.TurnStartedAt == nil {
 		return "", fault.Runtime("A background message was asked for outside a turn")
 	}
-	return text + " started " + session.TurnStartedAt.UTC().Format(time.RFC3339Nano), nil
+	return text + " started " + timeprec.ISO(*session.TurnStartedAt), nil
 }
 
 type runner struct{ w *world }

@@ -76,3 +76,17 @@ func TestPort_test_upstream_requires_http_url_and_key(t *testing.T) {
 		}
 	}
 }
+
+func TestAnErrorEventOfABusyServerIsAnOutage(t *testing.T) {
+	for event, want := range map[string]error{
+		`{"type":"error","code":"server_error"}`:                      errUnavailable,
+		`{"type":"error","error":{"code":"rate_limit_exceeded"}}`:     errUnavailable,
+		`{"type":"error","code":"invalid_prompt"}`:                    errStreamFailed,
+		`{"type":"error","error":{"message":"without a code"}}`:       errStreamFailed,
+		`{"type":"error","error":null,"code":"server_is_overloaded"}`: errUnavailable,
+	} {
+		if _, err := terminal("event: error\ndata: " + event); err != want {
+			t.Errorf("%s: got %v, want %v", event, err, want)
+		}
+	}
+}

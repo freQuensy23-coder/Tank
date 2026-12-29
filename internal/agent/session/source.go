@@ -21,6 +21,8 @@ const (
 	pauseAfterFailure = time.Minute
 	firstOutageWait   = 2 * time.Second
 	mostOutageWait    = 30 * time.Second
+	mostModelWait     = 2 * time.Minute
+	modelPatience     = 6 * time.Hour
 
 	headIsBackground = `coalesce((SELECT m.priority >= @background::smallint FROM tank.agent_messages m
   WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
@@ -56,6 +58,7 @@ ORDER BY priority, session_id = @last::text DESC, id LIMIT @n::bigint`
 type job struct {
 	sessionID string
 	attempts  int16
+	idle      time.Duration
 }
 
 type unfinished struct {
@@ -129,17 +132,30 @@ func (o source) backgroundRoom(ctx context.Context, args pgx.NamedArgs) (int, er
 }
 
 func (o source) Do(ctx context.Context, j *job) workloop.Outcome {
-	for wait := firstOutageWait; ; wait = min(2*wait, mostOutageWait) {
+	for next := firstOutageWait; ; next *= 2 {
 		err := o.s.turn(ctx, j)
 		if err == nil {
 			return workloop.Done()
 		}
-		if ctx.Err() != nil || !outage(err) {
+		lost, noModel := modelOutage(err)
+		noModel = noModel && !o.s.replay && j.idle < modelPatience
+		if ctx.Err() != nil || !noModel && !outage(err) {
 			return workloop.Retry(classified(err))
 		}
-		o.s.Log.Warn("A turn waits for the database or the sandbox",
-			"session_id", j.sessionID, "error", fault.KindOf(err), "wait_s", wait.Seconds())
-		if err := o.s.Clock.Sleep(ctx, wait); err != nil {
+		reason, most := "A turn waits for the database or the sandbox", mostOutageWait
+		if noModel {
+			reason, most = "A turn waits for the model", mostModelWait
+		}
+		next = min(next, most)
+		if noModel {
+			j.idle += lost + next
+			if err := o.s.postpone(ctx, j.sessionID, lost+next); err != nil && ctx.Err() == nil {
+				o.s.Log.Warn("The time without the model was not given back to the turn",
+					"session_id", j.sessionID, "error", fault.KindOf(err))
+			}
+		}
+		o.s.Log.Warn(reason, "session_id", j.sessionID, "error", fault.KindOf(classified(err)), "wait_s", next.Seconds())
+		if err := o.s.Clock.Sleep(ctx, next); err != nil {
 			return workloop.Retry(err)
 		}
 	}
@@ -184,6 +200,34 @@ func exhausted(err error) bool {
 func outage(err error) bool {
 	var sandbox *sandboxOutage
 	return errors.As(err, &sandbox) || store.Outage(err)
+}
+
+func modelOutage(err error) (lost time.Duration, found bool) {
+	var failure *contracts.TurnFailure
+	if !errors.As(err, &failure) || !failure.Unavailable {
+		return 0, false
+	}
+	return failure.Lost, true
+}
+
+func (s *Service) postpone(ctx context.Context, sessionID string, idle time.Duration) error {
+	return s.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
+		session, err := lockOpen(ctx, tx, sessionID)
+		if err != nil || session == nil || session.TurnStartedAt == nil {
+			return err
+		}
+		read, err := readInputs(ctx, tx, sessionID)
+		if err != nil || len(read) == 0 {
+			return err
+		}
+		active := read[len(read)-1]
+		if !contracts.Background(active.Kind) {
+			return nil
+		}
+		started := session.TurnStartedAt.Add(idle)
+		session.TurnStartedAt = &started
+		return agentdb.SaveSession(ctx, tx, *session)
+	})
 }
 
 type turnError struct {

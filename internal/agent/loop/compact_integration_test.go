@@ -7,9 +7,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 	"testing"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/llm"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -159,6 +161,19 @@ func TestFailedCompactionDoesNotStopTheTurn(t *testing.T) {
 			same(t, "answer", got, "done")
 			same(t, "summaries", strings.Count(w.shape(), "SUMMARY"), 0)
 		})
+	}
+}
+
+func TestACompactionWithoutTheModelEndsTheTurn(t *testing.T) {
+	w := newWorld(t, inOrder())
+	w.transport = testkit.RoundTripFunc(func(req *http.Request) (*http.Response, error) {
+		return &http.Response{
+			StatusCode: http.StatusTooManyRequests, Header: http.Header{"Retry-After": {"3600"}}, Body: http.NoBody, Request: req,
+		}, nil
+	})
+	w.crowd(full)
+	if _, err := w.run(testkit.Context(t), w.input("q")); !llm.Unavailable(err) || strings.Contains(w.log.String(), "not compacted") {
+		t.Fatalf("got %v, log %s", err, w.log)
 	}
 }
 

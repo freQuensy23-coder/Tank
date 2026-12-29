@@ -44,6 +44,9 @@ func (t *turn) compact(ctx context.Context) (done bool, err error) {
 	if ctx.Err() != nil {
 		return false, ctx.Err()
 	}
+	if llm.Unavailable(err) {
+		return false, err
+	}
 	if err != nil {
 		t.Log.Warn("The conversation was not compacted", "session_id", t.id, "class", fault.KindOf(err))
 		return false, nil

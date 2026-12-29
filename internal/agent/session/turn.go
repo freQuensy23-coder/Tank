@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -11,12 +13,16 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const ReplacedNotice = "The sandbox of this session was replaced with a fresh one after a sandbox environment update. " +
 	"Files under /workspace and elsewhere in the sandbox, installed packages, running processes and the browser " +
 	"profile from earlier turns are gone; files in /mnt/session/outputs and memory stores under /mnt/memory are kept, " +
 	"and this conversation and its history are intact. Recreate anything from the old sandbox that you still need."
+
+const movedNotice = "The model was unavailable for a while. That time does not count for this turn, so its times moved: " +
+	"turn.started_at is now %s and turn.ends_at is now %s; turn.publish_by, if the turn has one, moved by the same time."
 
 var (
 	errTurnLimit = errors.New("the turn reached its time limit")
@@ -60,9 +66,14 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 	if given.Kind == contracts.Research {
 		given.Effort = s.agent.ResearchEffort
 	}
+	var notices []string
 	if started && box.Replaced() {
-		given.Notice = ReplacedNotice
+		notices = append(notices, ReplacedNotice)
 	}
+	if moved := s.moved(*session, *active); moved != "" {
+		notices = append(notices, moved)
+	}
+	given.Notice = strings.Join(notices, "\n\n")
 	text, err := s.run(ctx, given, *active)
 	yielded := errors.Is(err, errTurnYield)
 	if yielded || errors.Is(err, errTurnLimit) {
@@ -74,6 +85,18 @@ func (s *Service) turn(ctx context.Context, j *job) error {
 		return err
 	}
 	return s.finish(ctx, session.SessionID, *active, text, yielded)
+}
+
+func (s *Service) moved(session rows.Session, active input) string {
+	var told rows.InputContent
+	if !contracts.Background(active.Kind) || json.Unmarshal(active.row.Content, &told) != nil || told.Text == nil {
+		return ""
+	}
+	began := timeprec.ISO(*session.TurnStartedAt)
+	if strings.Contains(*told.Text, began) {
+		return ""
+	}
+	return fmt.Sprintf(movedNotice, began, timeprec.ISO(session.TurnStartedAt.Add(s.limit(active))))
 }
 
 func (s *Service) activeInput(ctx context.Context, session rows.Session) (*input, error) {
@@ -214,6 +237,9 @@ func (s *Service) run(ctx context.Context, turn contracts.Turn, active input) (s
 	bounded, stop := s.bounded(ctx, turn, active)
 	defer stop()
 	text, err := s.TurnRunner.Run(bounded, turn)
+	if _, found := modelOutage(err); found {
+		return "", err
+	}
 	if cause := context.Cause(bounded); err != nil && ctx.Err() == nil &&
 		(errors.Is(cause, errTurnLimit) || errors.Is(cause, errTurnYield)) {
 		return "", cause

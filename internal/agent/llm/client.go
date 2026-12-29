@@ -23,6 +23,7 @@ const (
 	attempts       = 3
 	firstPause     = 2 * time.Second
 	longestPause   = 30 * time.Second
+	longestOutage  = time.Minute
 	requestTimeout = 15 * time.Minute
 )
 
@@ -39,6 +40,8 @@ type Client struct {
 	model *agenticopenai.ResponsesModel
 	clock clock.Clock
 	log   *slog.Logger
+
+	replay bool
 }
 
 type Request struct {
@@ -76,7 +79,7 @@ func New(ctx context.Context, d Deps) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Client{model: model, clock: d.Clock, log: d.Log}, nil
+	return &Client{model: model, clock: d.Clock, log: d.Log, replay: d.Gen.Settings().Replay}, nil
 }
 
 func reasoning(effort string) *responses.ReasoningParam {
@@ -84,6 +87,7 @@ func reasoning(effort string) *responses.ReasoningParam {
 }
 
 func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
+	began := c.clock.Mono()
 	for attempt := 1; ; attempt++ {
 		answer, err := c.once(ctx, r)
 		if ctx.Err() != nil {
@@ -95,8 +99,9 @@ func (c *Client) Generate(ctx context.Context, r Request) (*Answer, error) {
 		p := diagnose(err, c.clock.Now())
 		c.log.Warn("Model request failed", "class", p.class, "status", p.status, "attempt", attempt)
 		pause := max(min(firstPause<<(attempt-1), longestPause), p.retryAfter)
-		if !p.transient || attempt == attempts || pause > longestPause {
-			return nil, p.failure()
+		lost := c.clock.Mono() - began
+		if !p.transient || attempt == attempts || pause > longestPause || !c.replay && p.unavailable && lost >= longestOutage {
+			return nil, p.failure(lost)
 		}
 		if err := c.clock.Sleep(ctx, pause); err != nil {
 			return nil, err

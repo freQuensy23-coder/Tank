@@ -17,6 +17,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
+	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 	"github.com/freQuensy23-coder/Tank/internal/timer"
 )
 
@@ -339,7 +340,7 @@ func TestABackgroundMessageCarriesTheStartOfItsTurn(t *testing.T) {
 	var content rows.InputContent
 	must(t, json.Unmarshal(turn.Input.Content, &content))
 	if started := turn.Session.TurnStartedAt; started == nil || content.Text == nil ||
-		!strings.HasSuffix(*content.Text, " started "+started.UTC().Format(time.RFC3339Nano)) {
+		!strings.HasSuffix(*content.Text, " started "+timeprec.ISO(*started)) {
 		t.Fatalf("%v %s", started, turn.Input.Content)
 	}
 }

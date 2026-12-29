@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -21,6 +22,8 @@ const (
 	interrupted = "event: error\n" +
 		`data: {"type":"error","code":"codex_stream_interrupted","message":"Codex stream interrupted"}` + "\n\n"
 )
+
+var busy = []string{"rate_limit_exceeded", "server_error", "server_is_overloaded", "slow_down"}
 
 type streamBody struct {
 	ctx      context.Context
@@ -223,7 +226,21 @@ func terminal(frame string) (record.Object, error) {
 		}
 		return response, nil
 	case "error":
+		if slices.Contains(busy, codeOf(event)) {
+			return nil, errUnavailable
+		}
 		return nil, errStreamFailed
 	}
 	return nil, nil
+}
+
+func codeOf(event record.Object) string {
+	if nested, _ := event.Get("error"); nested != nil {
+		if inner, ok := nested.(record.Object); ok {
+			event = inner
+		}
+	}
+	value, _ := event.Get("code")
+	text, _ := value.(string)
+	return text
 }

@@ -662,19 +662,19 @@ func TestLiveModelFaults(t *testing.T) {
 	l.extended()
 }
 
-func TestLiveLongRateLimitSpendsASession(t *testing.T) {
+func TestLiveLongRateLimitIsWaitedOut(t *testing.T) {
 	w, l := newLiveWorld(t, "limit", launch)
 	for range 3 {
 		l.fail(answerWith("429 for an hour", 429, map[string]string{"Retry-After": "3600", "Content-Type": "application/json"},
 			`{"error":{"type":"usage_limit_reached","message":"The usage limit has been reached"}}`))
 	}
 	s, _ := w.first(l)
-	s.until("the end of the session", func() bool {
-		return w.text(`SELECT count(*) FROM agent_sessions WHERE status = 'FAILED' OR turn_started_at IS NULL AND EXISTS (
-SELECT 1 FROM agent_messages WHERE kind = 'ASSISTANT')`) == "1"
-	})
-	t.Logf("%d requests, session %s", l.number, w.text(`SELECT concat_ws(' ', status, status_reason) FROM agent_sessions`))
-	t.Logf("item %s", w.text(`SELECT concat_ws(' ', status, outcome) FROM items WHERE source_id = 'S15'`))
+	s.idle("the analysis", 1)
+	w.is("DONE", `SELECT status FROM items WHERE source_id = 'S15'`)
+	w.is("OPEN 0", `SELECT concat_ws(' ', status, turn_attempts) FROM agent_sessions`)
+	if len(l.faults) > 0 {
+		t.Errorf("%d faults were not used", len(l.faults))
+	}
 	s.process.stop()
 }
 
