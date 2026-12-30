@@ -1,7 +1,7 @@
 [
   {
     "name": "get_item",
-    "description": "Read one stored source document in full: text, author, source and dates. Omit item_id to read the incoming source; pass item_id to read another stored document, such as a history hit or a fetched page. Cite verbatim evidence.",
+    "description": "Read one stored source document in full: text, author, source and dates. Omit item_id to read the incoming source; pass item_id to read another stored document, such as a history hit or a fetched page.",
     "input_schema": {
       "type": "object",
       "additionalProperties": false,

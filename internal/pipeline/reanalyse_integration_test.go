@@ -32,7 +32,7 @@ func (w *world) reanalyse(id string) contracts.Reanalysis {
 	w.t.Helper()
 	var result contracts.Reanalysis
 	must(w.t, w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) (err error) {
-		result, err = w.p.Reanalyse(ctx, tx, id, "")
+		result, err = w.p.Reanalyse(ctx, tx, id)
 		return err
 	}))
 	return result
@@ -93,7 +93,7 @@ func TestPort_reanalyse_lists_and_requeues_only_incomplete_items(t *testing.T) {
 	}
 	same(t, found(nil, 100), "earlier SESSION_FAILED 1, session-failed SESSION_FAILED 1")
 	err := w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
-		_, err := w.p.Reanalyse(ctx, tx, "nobody", "")
+		_, err := w.p.Reanalyse(ctx, tx, "nobody")
 		return err
 	})
 	if fault.KindOf(err) != "KeyError" {
@@ -175,7 +175,7 @@ func TestReanalysisThatCannotTouchTheCardChangesNothing(t *testing.T) {
 	w.failed("i", "AGENT_INCOMPLETE")
 	w.cards.refuse(errors.New("private text"))
 	if err := w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
-		_, err := w.p.Reanalyse(ctx, tx, "i", "")
+		_, err := w.p.Reanalyse(ctx, tx, "i")
 		return err
 	}); err == nil {
 		t.Fatal("no error")

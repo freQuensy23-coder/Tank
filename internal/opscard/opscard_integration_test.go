@@ -116,7 +116,7 @@ func (w *world) want(expected, sql string, args ...any) {
 
 func (w *world) html() string {
 	w.t.Helper()
-	html, err := w.cards.Render(w.ctx, w.store, "I", testkit.Now())
+	html, err := w.cards.Render(w.ctx, w.store, "I")
 	if err != nil {
 		w.t.Fatal(err)
 	}
@@ -162,18 +162,16 @@ func TestBurstOfChangesKeepsOneRowAndItsFirstTime(t *testing.T) {
 	w.want("PENDING 4 0 0 -100123 item:I 15", cardState, "I")
 }
 
-func TestSessionAndEventTouchTheirItems(t *testing.T) {
+func TestSessionTouchesItsItems(t *testing.T) {
 	w := newWorld(t)
 	w.scene("agent_working")
 	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Session(ctx, tx, "S") })
 	w.want("PENDING 1 0 0 -100123 item:I 15", cardState, "I")
-	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Event(ctx, tx, "E") })
-	w.want("PENDING 2 0 0 -100123 item:I 15", cardState, "I")
 	w.want("1", `SELECT count(*)::text FROM tank.telegram_messages`)
 	w.in(func(ctx context.Context, tx store.Tx) error {
-		return errors.Join(w.cards.Session(ctx, tx, "none"), w.cards.Event(ctx, tx, "none"), w.cards.Items(ctx, tx))
+		return errors.Join(w.cards.Session(ctx, tx, "none"), w.cards.Items(ctx, tx))
 	})
-	w.want("PENDING 2 0 0 -100123 item:I 15", cardState, "I")
+	w.want("PENDING 1 0 0 -100123 item:I 15", cardState, "I")
 }
 
 func TestQuietItemsHaveNoCard(t *testing.T) {
@@ -202,10 +200,10 @@ func TestFailedCardComesBackWithTheNextChange(t *testing.T) {
 func TestRolledBackChangeLeavesTheCard(t *testing.T) {
 	w := newWorld(t)
 	w.scene("agent_working")
-	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Event(ctx, tx, "E") })
+	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Session(ctx, tx, "S") })
 	failed := errors.New("failed")
 	err := w.store.InTx(w.ctx, func(ctx context.Context, tx store.Tx) error {
-		return errors.Join(w.cards.Event(ctx, tx, "E"), failed)
+		return errors.Join(w.cards.Session(ctx, tx, "S"), failed)
 	})
 	if !errors.Is(err, failed) {
 		t.Fatal(err)
@@ -268,7 +266,7 @@ func TestFilterLineFollowsTheSourceAndNotTheRouting(t *testing.T) {
 
 func TestCardOfAMissingItem(t *testing.T) {
 	w := newWorld(t)
-	_, err := w.cards.Render(w.ctx, w.store, "nothing", testkit.Now())
+	_, err := w.cards.Render(w.ctx, w.store, "nothing")
 	if err == nil || err.Error() != "Item nothing does not exist" {
 		t.Errorf("got %v", err)
 	}

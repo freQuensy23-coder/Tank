@@ -215,7 +215,6 @@ type opsCards struct{ contracts.OpsCards }
 
 func (opsCards) Items(context.Context, store.Tx, ...string) error { return nil }
 func (opsCards) Session(context.Context, store.Tx, string) error  { return nil }
-func (opsCards) Event(context.Context, store.Tx, string) error    { return nil }
 
 type notices struct{ contracts.Notices }
 

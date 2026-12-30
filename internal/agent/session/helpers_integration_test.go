@@ -266,8 +266,7 @@ func (c cards) Session(_ context.Context, tx store.Tx, sessionID string) error {
 	})
 	return nil
 }
-func (cards) Event(context.Context, store.Tx, string) error { return nil }
-func (cards) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (cards) Render(context.Context, store.Querier, string) (string, error) {
 	return "", nil
 }
 

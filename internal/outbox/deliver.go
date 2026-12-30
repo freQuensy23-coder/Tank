@@ -110,7 +110,7 @@ func (l *lane) sendItem(ctx context.Context, row rows.TelegramMessage) (delivere
 	if row.ItemID == nil {
 		return delivered{}, fault.Value("Delivery subject does not exist")
 	}
-	html, err := l.OpsCards.Render(ctx, l.Store, *row.ItemID, l.Clock.Now())
+	html, err := l.OpsCards.Render(ctx, l.Store, *row.ItemID)
 	if err != nil {
 		return delivered{}, err
 	}

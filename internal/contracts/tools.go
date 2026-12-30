@@ -27,7 +27,6 @@ type LockMode int
 
 const (
 	NoLock LockMode = iota
-	LockSession
 	LockEvent
 	LockPair
 )

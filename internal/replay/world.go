@@ -136,9 +136,7 @@ func (noOps) Items(context.Context, store.Tx, ...string) error { return nil }
 
 func (noOps) Session(context.Context, store.Tx, string) error { return nil }
 
-func (noOps) Event(context.Context, store.Tx, string) error { return nil }
-
-func (noOps) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (noOps) Render(context.Context, store.Querier, string) (string, error) {
 	return "", refuse("Ops cards are not rendered during replay")
 }
 

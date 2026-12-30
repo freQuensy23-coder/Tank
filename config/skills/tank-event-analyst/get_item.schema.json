@@ -12,5 +12,5 @@
       "description": "ID of a stored source document: ITM-\u2026 for a collected item, web-\u2026 for a page read with fetch_page or a web_search result; find it with read-only SQL (tank-data data guide, \u00abFinding record IDs for tool arguments\u00bb), \u00abSource document by URL\u00bb."
     }
   },
-  "description": "Read one stored source document in full: text, author, source and dates. Omit item_id to read the incoming source; pass item_id to read another stored document, such as a history hit or a fetched page. Cite verbatim evidence."
+  "description": "Read one stored source document in full: text, author, source and dates. Omit item_id to read the incoming source; pass item_id to read another stored document, such as a history hit or a fetched page."
 }

@@ -15,10 +15,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 )
 
-const (
-	sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = @id`
-	eventItemsSQL   = `SELECT item_id FROM tank.items WHERE event_id = @id`
-)
+const sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = @id`
 
 type PolicyPort interface {
 	IsFiltered(sourceID, subtype, role string) bool
@@ -76,25 +73,17 @@ func (c *Cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
 }
 
 func (c *Cards) Session(ctx context.Context, tx store.Tx, sessionID string) error {
-	return c.found(ctx, tx, sessionItemsSQL, sessionID)
-}
-
-func (c *Cards) Event(ctx context.Context, tx store.Tx, eventID string) error {
-	return c.found(ctx, tx, eventItemsSQL, eventID)
-}
-
-func (c *Cards) found(ctx context.Context, tx store.Tx, sql, id string) error {
 	if !c.enabled {
 		return nil
 	}
-	ids, err := store.Collect[string](ctx, tx, sql, pgx.NamedArgs{"id": id})
+	ids, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"id": sessionID})
 	if err != nil {
 		return err
 	}
 	return c.Items(ctx, tx, ids...)
 }
 
-func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string, _ time.Time) (string, error) {
+func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string) (string, error) {
 	facts, err := load(ctx, q, c.policy, itemID)
 	if err != nil {
 		return "", err

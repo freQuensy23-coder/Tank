@@ -31,7 +31,6 @@ type Message struct {
 	Chat, ID, Thread, ReplyTo int64
 	Method, Text              string
 	Entities                  []Entity
-	Rich                      any
 	Markup                    any
 	Filename                  string
 	File                      []byte
@@ -224,8 +223,6 @@ func (s *Server) shown(m Message) Object {
 	}
 	made["from"] = Object{"id": s.BotID, "is_bot": true, "username": "tank_bot"}
 	switch {
-	case m.Rich != nil:
-		made["rich_message"] = m.Rich
 	case m.File != nil:
 		made["caption"] = m.Text
 	default:

@@ -7,7 +7,7 @@
   "files": {
     "notices.jsonl.gz": {
       "cases": 17,
-      "sha256": "b2773a21dd590f78aaca032302075f698066604226976d8f15df33af0d976efc",
+      "sha256": "97a4c17ad0f48b1b44cfe633a2ce020d91d7d49adfcef5845602e026ec50f8af",
       "recorded": "from Go, 2027-01, one decision per news item"
     }
   }

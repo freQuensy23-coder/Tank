@@ -132,7 +132,7 @@ func (c cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
 	return nil
 }
 
-func (c cards) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (c cards) Render(context.Context, store.Querier, string) (string, error) {
 	c.w.mu.Lock()
 	defer c.w.mu.Unlock()
 	return c.w.html, nil

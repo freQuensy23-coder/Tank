@@ -61,7 +61,7 @@ type fixedCard struct {
 	html string
 }
 
-func (c fixedCard) Render(context.Context, store.Querier, string, time.Time) (string, error) {
+func (c fixedCard) Render(context.Context, store.Querier, string) (string, error) {
 	return c.html, nil
 }
 

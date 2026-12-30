@@ -28,9 +28,3 @@ func Records(v any) any {
 	}
 	return v
 }
-
-func without(document record.Record, fields ...string) {
-	for _, name := range fields {
-		delete(document, name)
-	}
-}

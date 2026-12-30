@@ -28,7 +28,7 @@ func UnfinishedItems(ctx context.Context, q store.Querier, itemIDs []string, lim
 	})
 }
 
-func (p *Pipeline) Reanalyse(ctx context.Context, tx store.Tx, itemID, _ string) (contracts.Reanalysis, error) {
+func (p *Pipeline) Reanalyse(ctx context.Context, tx store.Tx, itemID string) (contracts.Reanalysis, error) {
 	none := contracts.Reanalysis{ItemID: itemID}
 	item, found, err := store.One[struct {
 		Status  rows.ItemStatus

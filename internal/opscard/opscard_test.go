@@ -132,9 +132,6 @@ func TestDisabledCardsTouchNothing(t *testing.T) {
 			if err := cards.Session(ctx, nil, "S"); err != nil {
 				t.Error(err)
 			}
-			if err := cards.Event(ctx, nil, "E"); err != nil {
-				t.Error(err)
-			}
 		})
 	}
 }
