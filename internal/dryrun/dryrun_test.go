@@ -138,7 +138,7 @@ func TestTheListShowsEveryArticleInFull(t *testing.T) {
 - Card before: yes
 - **Would send**:
   > Fees &lt;are&gt; on.
-  > 
+  >
   > Read \*it\*.
 - Source: <https://a.example/fees>
 - Reason: It is new.

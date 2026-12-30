@@ -36,7 +36,7 @@ func plain(text string) string { return inMarkdown.Replace(pytext.CollapseSpace(
 func quote(text string) string {
 	var made strings.Builder
 	for line := range strings.Lines(text) {
-		made.WriteString("\n  > " + plain(line))
+		made.WriteString(strings.TrimRight("\n  > "+plain(line), " "))
 	}
 	return made.String()
 }
