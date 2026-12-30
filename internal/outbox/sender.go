@@ -134,8 +134,6 @@ func (l *lane) Due(ctx context.Context, now time.Time, _ []int64, _ int) ([]rows
 
 func (l *lane) Key(row rows.TelegramMessage) int64 { return row.ID }
 
-func (l *lane) Later(context.Context, rows.TelegramMessage, time.Time) error { return nil }
-
 func (l *lane) log(ctx context.Context, level slog.Level, message string, row rows.TelegramMessage, args ...any) {
 	l.Log.Log(ctx, level, message, append([]any{
 		redact.LoggerKey, "tank.outbox", "row", row.ID, "kind", string(row.Kind), "attempt", int(row.Attempts) + 1,

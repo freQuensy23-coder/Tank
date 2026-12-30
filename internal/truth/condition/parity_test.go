@@ -196,7 +196,8 @@ func TestParity_select_move(t *testing.T) {
 			if len(g.Relative.Normal) == 2 {
 				m.NormalRange = &model.Range{Low: g.Relative.Normal[0], High: g.Relative.Normal[1]}
 			}
-			return documentOf(SelectMove(params, m))
+			document, err := model.Document(SelectMove(params, m))
+			return Records(document), err
 		},
 	}, golden.CompareOptions{})
 }

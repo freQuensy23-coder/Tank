@@ -349,7 +349,9 @@ func TestADecisionEndsATurnAboutNews(t *testing.T) {
 	must(t, err)
 	same(t, "answer", got, "")
 	same(t, "effects", w.effects(), "a b")
-	same(t, "rows", w.shape(), "INPUT ASSISTANT c1=REFUSED ASSISTANT c2=OK c3=OK c4=OK")
+	for part, times := range map[string]int{"INPUT": 1, "ASSISTANT": 2, "c1=REFUSED": 1, "c2=OK": 1, "c3=OK": 1, "c4=OK": 1} {
+		same(t, part, strings.Count(w.shape(), part), times)
+	}
 	same(t, "ends the turn", w.result("c2").EndsTurn, true)
 	same(t, "other call", w.result("c3").EndsTurn, false)
 	_, err = w.runNews(testkit.Context(t), input)

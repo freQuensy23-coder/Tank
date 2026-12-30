@@ -332,7 +332,7 @@ func TestTheAgentThatFailsOrNeverDecidesDoesNotComplete(t *testing.T) {
 	s = newStage(t)
 	c := s.given(record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:01:00Z", "kind": "NEW_ITEM", "item": "i1"}}})
 	s.ends(c, Failed, notFinished+c.itemID("i1"))
-	same(t, s.kinds(), "NEW_ITEM CONTINUE")
+	same(t, s.kinds(), "NEW_ITEM NEW_ITEM")
 }
 
 func TestRoutingAgainstTheRecordedOneDiverges(t *testing.T) {

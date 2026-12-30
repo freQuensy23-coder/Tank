@@ -110,8 +110,6 @@ func (s source) Do(ctx context.Context, row rows.TelegramMessage) workloop.Outco
 	return workloop.Done()
 }
 
-func (source) Later(context.Context, rows.TelegramMessage, time.Time) error { return nil }
-
 func (s source) Fail(ctx context.Context, row rows.TelegramMessage, class string, final bool, retryAfter time.Duration) error {
 	return s.h.Store.InTx(ctx, func(ctx context.Context, tx store.Tx) error {
 		wait := max(workloop.Delay(int(row.Attempts)+1, firstDelay, mostDelay), retryAfter)

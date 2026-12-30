@@ -33,9 +33,6 @@ const (
 	setContentSQL = `UPDATE tank.telegram_messages SET content = @content WHERE id = @id`
 )
 
-var firstAlertSQL = store.StoryOf("@event::text") + selectSQL + `JOIN story s ON s.event_id = m.event_id
-WHERE m.kind = 'ALERT' AND m.status = 'SENT' ORDER BY m.sent_at, m.id LIMIT 1`
-
 func Get(ctx context.Context, q store.Querier, id int64) (*rows.TelegramMessage, error) {
 	return single[rows.TelegramMessage](ctx, q, getSQL, pgx.NamedArgs{"id": id})
 }
@@ -46,10 +43,6 @@ func ByMessage(ctx context.Context, q store.Querier, chatID, messageID int64) (*
 
 func ByKey(ctx context.Context, q store.Querier, dedupKey string) (*rows.TelegramMessage, error) {
 	return single[rows.TelegramMessage](ctx, q, byKeySQL, pgx.NamedArgs{"key": store.CleanText(dedupKey)})
-}
-
-func FirstAlert(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
-	return single[rows.TelegramMessage](ctx, q, firstAlertSQL, pgx.NamedArgs{"event": eventID})
 }
 
 func SetContent(ctx context.Context, tx store.Tx, id int64, content json.RawMessage) error {

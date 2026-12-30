@@ -36,11 +36,11 @@ func TestAlertsOfOneStoryGoInOrder(t *testing.T) {
 	first := addAlert(t, s, "E1", "S1", "DEC-1", time.Minute)
 	addAlert(t, s, "E1", "S1", "DEC-2", 0)
 	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now), "")
-	addAlert(t, s, "E2", "S2", "DEC-3", 0)
+	other := addAlert(t, s, "E2", "S2", "DEC-3", 0)
 	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now), "alert:DEC-3")
 	equal(t, dueKey(t, s, telegramdb.LaneOps, now.Add(time.Hour)), "")
 	equal(t, dueKey(t, s, telegramdb.LaneRest, now.Add(time.Hour)), "")
-	merge(t, s, "E2", "E1")
+	sent(t, s, other, 13, 1, now)
 	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now), "")
 	later := now.Add(time.Minute)
 	equal(t, dueKey(t, s, telegramdb.LaneAlerts, later), "alert:DEC-1")
@@ -48,18 +48,18 @@ func TestAlertsOfOneStoryGoInOrder(t *testing.T) {
 	equal(t, dueKey(t, s, telegramdb.LaneAlerts, later), "alert:DEC-2")
 }
 
+func TestAnAlertWaitsForThatOfAMergedStory(t *testing.T) {
+	s := prepared(t)
+	addAlert(t, s, "E2", "S2", "DEC-1", time.Minute)
+	merge(t, s, "E2", "E1")
+	addAlert(t, s, "E1", "S1", "DEC-2", 0)
+	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now), "")
+	equal(t, dueKey(t, s, telegramdb.LaneAlerts, now.Add(time.Minute)), "alert:DEC-1")
+}
+
 func TestALaterAlertRepliesToTheFirstDeliveredOneOfTheStory(t *testing.T) {
 	s, ctx := prepared(t), testkit.Context(t)
 	addStory(t, s, "E3", "S3")
-	firstAlert := func(event string) int64 {
-		t.Helper()
-		row, err := telegramdb.FirstAlert(ctx, s, event)
-		must(t, err)
-		if row == nil {
-			return 0
-		}
-		return *row.MessageID
-	}
 	deliver := func(decision string, message int64, at time.Time) {
 		t.Helper()
 		row, err := telegramdb.ByKey(ctx, s, rows.TelegramKeyAlert(decision))
@@ -68,7 +68,6 @@ func TestALaterAlertRepliesToTheFirstDeliveredOneOfTheStory(t *testing.T) {
 	}
 	addAlert(t, s, "E1", "S1", "DEC-1", 0)
 	equal(t, replyTo(due(t, s, telegramdb.LaneAlerts, now)), 0)
-	equal(t, firstAlert("E1"), 0)
 	deliver("DEC-1", 11, now.Add(time.Minute))
 	addAlert(t, s, "E1", "S1", "DEC-2", 0)
 	equal(t, replyTo(due(t, s, telegramdb.LaneAlerts, now)), 11)
@@ -76,11 +75,8 @@ func TestALaterAlertRepliesToTheFirstDeliveredOneOfTheStory(t *testing.T) {
 	addAlert(t, s, "E3", "S3", "DEC-3", 0)
 	equal(t, replyTo(due(t, s, telegramdb.LaneAlerts, now)), 0)
 	deliver("DEC-3", 13, now)
-	equal(t, firstAlert("E1"), 11)
 	merge(t, s, "E3", "E2")
 	merge(t, s, "E2", "E1")
-	equal(t, firstAlert("E1"), 13)
-	equal(t, firstAlert("E2"), 13)
 	addAlert(t, s, "E1", "S1", "DEC-4", 0)
 	equal(t, replyTo(due(t, s, telegramdb.LaneAlerts, now)), 13)
 }

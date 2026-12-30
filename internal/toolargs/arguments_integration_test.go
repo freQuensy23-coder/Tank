@@ -40,6 +40,9 @@ VALUES ($1, 1, 'INPUT', 'item:' || $2::text || ':2', '{}')`, session, ninth)
 				Tool: text(args[0]), SessionID: session, EventID: text(args[1]), ItemID: text(args[2]),
 				Raw: []byte(text(args[3])),
 			}
+			if call.EventID == "" {
+				call.SessionID = "SES-none"
+			}
 			return c.Arguments(testkit.Context(t), s, call)
 		},
 	}, golden.CompareOptions{})

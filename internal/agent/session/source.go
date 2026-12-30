@@ -169,8 +169,6 @@ func (o source) giveBack(ctx context.Context, j *job) {
 	j.owed = 0
 }
 
-func (o source) Later(context.Context, *job, time.Time) error { return nil }
-
 func (o source) Fail(ctx context.Context, j *job, class string, final bool, _ time.Duration) error {
 	return o.s.fail(ctx, j, class, final)
 }

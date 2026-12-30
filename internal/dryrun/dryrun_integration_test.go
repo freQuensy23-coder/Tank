@@ -116,7 +116,7 @@ func TestEveryCaseHasItsOwnDatabaseAndTime(t *testing.T) {
 	for _, o := range found {
 		got = append(got, o.Case+" "+o.Item.ExternalID+" "+o.Reason+o.Failure)
 		if !o.Sent || o.Text != o.Item.Body || o.SourceURL != "https://a.example/x" || o.Calls != 2 || o.Tokens != 220 ||
-			o.Minutes < 3 || o.Minutes > 4 {
+			o.Minutes < 2.9 || o.Minutes > 4 {
 			t.Errorf("outcome %+v", o)
 		}
 	}

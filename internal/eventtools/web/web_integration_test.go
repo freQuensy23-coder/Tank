@@ -27,6 +27,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/webpage"
 	"github.com/freQuensy23-coder/Tank/internal/websearch"
@@ -52,8 +53,14 @@ func database(t *testing.T, sessions ...string) *store.Store {
 	s := testkit.Postgres(t)
 	must(t, s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
 		for _, id := range sessions {
+			if err := eventsdb.Create(ctx, tx, rows.Event{
+				EventID: "EVT-" + id, Statement: "statement", Lifecycle: rows.LifecycleOpen,
+				KnownAt: testkit.Now(), LastNewsAt: testkit.Now(),
+			}); err != nil {
+				return err
+			}
 			if err := agentdb.AddSession(ctx, tx, rows.Session{
-				SessionID: id, Status: rows.SessionOpen, OpenedAt: testkit.Now(), LastInputAt: testkit.Now(),
+				SessionID: id, EventID: "EVT-" + id, Status: rows.SessionOpen, OpenedAt: testkit.Now(), LastInputAt: testkit.Now(),
 				Model: "model", PromptVersion: "prompt",
 			}); err != nil {
 				return err

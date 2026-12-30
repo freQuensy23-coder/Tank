@@ -76,10 +76,6 @@ func classified(err error) error {
 	return fault.Wrap(kind, err, "Article HTTP%d", status.Status)
 }
 
-func (a articles) Later(ctx context.Context, item rows.Item, at time.Time) error {
-	return newsdb.Later(ctx, a.Store, item.ItemID, at)
-}
-
 func (a articles) Fail(ctx context.Context, item rows.Item, class string, _ bool, pause time.Duration) error {
 	_, f := a.find(item.SourceID, item.Feed)
 	now := a.Clock.Now()

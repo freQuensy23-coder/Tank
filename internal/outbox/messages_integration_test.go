@@ -301,7 +301,7 @@ func TestAFileIsRemovedWhenItsRowIsSettled(t *testing.T) {
 func TestAProposalShowsTheChangeAgainstItsBase(t *testing.T) {
 	w := newWorld(t)
 	w.execute(`INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id, created_at, decided_at)
-VALUES ('a:A', 1, 0, 'APPROVED', 'old', 'r', NULL, '{}', now(), now()), ('a:A', 2, 1, 'APPROVED', 'newer', 'r', NULL, '{}', now(), now()),
+VALUES ('a:A', 1, 0, 'APPROVED', 'old', 'r', NULL, now(), now()), ('a:A', 2, 1, 'APPROVED', 'newer', 'r', NULL, now(), now()),
   ('a:A', NULL, 1, 'PROPOSED', 'new', 'Because.', 'E1', now(), NULL), ('b:B', NULL, 0, 'PROPOSED', 'first', 'Because.', 'E1', now(), NULL)`)
 	w.run()
 	for sheet, want := range map[int64]string{3: "a:A|old|new", 4: "b:B||first"} {

@@ -202,7 +202,6 @@ func TestAFailureIsRecordedOnce(t *testing.T) {
 	must(t, source{s}.Fail(w.ctx(), last, "x", false, 0))
 	must(t, source{s}.Fail(w.ctx(), last, "y", false, 0))
 	must(t, source{s}.Fail(w.ctx(), &job{sessionID: "none"}, "y", false, 0))
-	must(t, source{s}.Later(w.ctx(), last, testkit.Now()))
 	same(t, *w.session(id).StatusReason, "x")
 	same(t, len(w.notices), 1)
 }
