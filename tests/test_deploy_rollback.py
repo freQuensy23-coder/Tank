@@ -479,7 +479,9 @@ sysctl() { printf '%s\\n' "$*" >> sysctl-calls; return "$SYSCTL_STATUS"; }
 """
     marker = "previous=$(cat deployed 2>/dev/null || true)"
     script = tmp_path / "deploy.sh"
-    script.write_text(source.replace(marker, hook + marker).replace("target=/${file#", 'target="$HOST_ROOT"/${file#'))
+    script.write_text(
+        source.replace(marker, hook + marker).replace("target=/${file#", 'target="$HOST_ROOT"/${file#')
+    )
     (tmp_path / "deployed").write_text(PREVIOUS + "\n")
     result = subprocess.run(
         ["bash", str(script), CANDIDATE],
