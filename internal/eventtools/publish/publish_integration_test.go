@@ -156,6 +156,17 @@ VALUES ('OUT', 'ANSWER', 'report:' || $1::text || ':0', $2, $1, $3::text, jsonb_
 	}
 }
 
+func TestARiseAfterAFindingToldLowGivesAnUpdate(t *testing.T) {
+	w := begun(t)
+	w.Send()
+	w.Wait(3600)
+	w.SQL(`INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, event_id, status, content, created_at)
+VALUES ('OUT', 'ANSWER', 'finding:S1:c1:0', $2, $1, 'PENDING', '{"text": "x", "class": "LOW"}', $3)`, scenario.Event, scenario.AlertsChat, w.Clock.Now())
+	w.Wait(3600)
+	w.follow("NO_MATERIAL_CHANGE", nil, record.Record{"class": "LOW"})
+	w.follow("UPDATE_QUEUED", nil, record.Record{"class": "MATERIAL"})
+}
+
 func TestACardWithoutAnOfficialSourceSaysSo(t *testing.T) {
 	for _, c := range []struct {
 		verified        bool

@@ -28,6 +28,7 @@ const (
 		"End the turn without sending anything; a new fact that raises the level goes to report_event"
 	longFindingText = "A finding is one short message of at most %d characters; this one has %d. Send only the new fact, " +
 		"its numbers, its source and what it changes"
+	droppedText    = "**LEVEL: was %s, now %s**\n\n%s"
 	fullReportText = "TANK OPS · Полный отчёт исследования\nСобытие: %s\nУровень: %s"
 
 	reportTitle = "DEEP RESEARCH"
@@ -103,10 +104,7 @@ func (s *Service) Finding(ctx context.Context, tx store.Tx, call contracts.ToolC
 		return 0, err
 	}
 	var class rows.EventClass
-	if event != nil && event.Class != nil {
-		class = *event.Class
-	}
-	if class == rows.ClassLow {
+	if event != nil && event.Class != nil && *event.Class == rows.ClassLow {
 		told, err := telegramdb.ToldClass(ctx, tx, call.EventID)
 		if err != nil {
 			return 0, err
@@ -114,6 +112,8 @@ func (s *Service) Finding(ctx context.Context, tx store.Tx, call contracts.ToolC
 		if told == rows.ClassLow {
 			return 0, fault.Value(lowLevelText)
 		}
+		class = rows.ClassLow
+		text = fmt.Sprintf(droppedText, told.Name(), class.Name(), text)
 	}
 	return s.reply(ctx, tx, call, text, class, func(part int) string {
 		return rows.TelegramKeyFinding(call.SessionID, call.CallID, part)

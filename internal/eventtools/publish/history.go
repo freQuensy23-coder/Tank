@@ -53,7 +53,7 @@ func readHistory(ctx context.Context, q store.Querier, eventID string) (past his
 			past.highest = cards[len(cards)-1].Version
 		}
 		past.read(cards, messages)
-		report, err := telegramdb.ByKey(ctx, q, rows.TelegramKeyReport(id, 0))
+		report, err := telegramdb.GradedAnswer(ctx, q, id)
 		if err != nil {
 			return past, err
 		}
@@ -65,17 +65,14 @@ func readHistory(ctx context.Context, q store.Querier, eventID string) (past his
 }
 
 func (h *history) readReport(message *rows.TelegramMessage) error {
-	if message == nil || message.Status != rows.TelegramPending && message.Status != rows.TelegramSent ||
-		h.report != nil && message.CreatedAt.Before(h.report.at) {
+	if message == nil || h.report != nil && message.CreatedAt.Before(h.report.at) {
 		return nil
 	}
 	var content rows.AnswerContent
 	if err := json.Unmarshal(message.Content, &content); err != nil {
 		return err
 	}
-	if content.Class != "" {
-		h.report = &reportedClass{content.Class, message.CreatedAt}
-	}
+	h.report = &reportedClass{content.Class, message.CreatedAt}
 	return nil
 }
 

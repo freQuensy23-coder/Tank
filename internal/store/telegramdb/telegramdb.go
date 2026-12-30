@@ -42,6 +42,10 @@ WHERE c.event_id = @event ORDER BY c.version`
 WHERE m.direction = 'OUT' AND m.kind = 'CARD' AND m.status = 'SENT'
 ORDER BY s.depth, m.sent_at, m.id LIMIT 1`
 
+	gradedAnswerSQL = selectSQL + `WHERE m.direction = 'OUT' AND m.kind = 'ANSWER' AND m.event_id = @event AND m.status IN ('PENDING', 'SENT')
+  AND m.content->>'class' <> ''
+ORDER BY m.id DESC LIMIT 1`
+
 	toldClassSQL = `WITH RECURSIVE story AS (
   SELECT @event::text AS event_id
   UNION
@@ -74,6 +78,10 @@ func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.
 
 func ThreadCard(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
 	return single[rows.TelegramMessage](ctx, q, threadCardSQL, pgx.NamedArgs{"event": eventID})
+}
+
+func GradedAnswer(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
+	return single[rows.TelegramMessage](ctx, q, gradedAnswerSQL, pgx.NamedArgs{"event": eventID})
 }
 
 func ToldClass(ctx context.Context, q store.Querier, eventID string) (rows.EventClass, error) {

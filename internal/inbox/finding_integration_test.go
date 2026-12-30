@@ -103,6 +103,8 @@ func TestADropToLowIsToldOnceAndThenLowIsSilent(t *testing.T) {
 	w.exec(`UPDATE tank.events SET class = 'LOW' WHERE event_id = 'E1'`)
 	_, err := w.find(finding("S1", "c1"), "Сделки нет: уровень снижен")
 	must(t, err)
+	same(t, w.list(`SELECT concat_ws(' ', content->>'class', content->>'text') FROM tank.telegram_messages WHERE kind = 'ANSWER'`),
+		"LOW LEVEL: was MAJOR, now LOW\n\nСделки нет: уровень снижен")
 	_, err = w.find(finding("S1", "c2"), "Цена выросла на 2%")
 	refusedAs(t, err, "The level of this event is LOW and the reader knows it")
 	w.exec(`UPDATE tank.events SET class = 'MATERIAL' WHERE event_id = 'E1'`)
