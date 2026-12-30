@@ -150,7 +150,7 @@ func (l *loader) newest(now time.Time) []Item {
 }
 
 func (l *loader) insert(ctx context.Context, tx store.Tx, ref string, row rows.Item, now time.Time) error {
-	row.Priority = l.policy.Priority(row.SourceID, record.Str(row.Meta, "subtype"), record.Str(row.Meta, "author_role"), nil)
+	row.Priority = l.policy.Priority(row.SourceID, record.Str(row.Meta, "subtype"), record.Str(row.Meta, "author_role"))
 	row.NextAttemptAt = now
 	row.Status = l.status(ref, row)
 	if row.Status == rows.ItemNew {

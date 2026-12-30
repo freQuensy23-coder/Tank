@@ -50,11 +50,11 @@ func (s *stage) given(changes record.Record) *Case {
 		},
 		"messages": []any{
 			record.Record{"at": "2020-03-01T12:01:00Z", "kind": "NEW_ITEM", "item": "i1"},
-			record.Record{"at": "2020-03-01T12:10:00Z", "kind": "CONDITION", "watch": "CND-OLD"},
+			record.Record{"at": "2020-03-01T12:10:00Z", "kind": "MILESTONE"},
 			record.Record{"at": "2020-03-01T12:15:00Z", "kind": "ITEM_ADDED", "item": "i2"},
 		},
 		"web":      []any{page("2020-03-01T12:01:30Z", "Announcement", nil)},
-		"receipts": []any{record.Record{"card": 1, "message_id": 77, "at": "2020-03-01T12:03:00Z"}},
+		"receipts": []any{record.Record{"alert": 1, "message_id": 77, "at": "2020-03-01T12:03:00Z"}},
 	})
 	for key, change := range changes {
 		value[key] = change
@@ -72,12 +72,11 @@ func (s *stage) analyst(refusals *[]string) {
 		switch turn.Kind {
 		case contracts.NewItem:
 			note(ask("fetch_page", record.Record{"url": "https://x.io"}))
-			note(ask("report_event", reported()))
-			note(ask("set_watch_condition", review()))
-			note(ask("set_watch_condition", record.Record{"action": "DISARM", "cond_id": "CND-UNKNOWN"}))
-		case contracts.ItemAdded:
-			note(ask("report_event", reported(`"relation": "SAME_FACT", "lead": null, "sources": [
-{"url": "https://example.org/b", "quote": "Media looks at the Uniswap launch.", "verified": false}]`)))
+			note(ask("schedule_milestone", date()))
+			note(ask("schedule_milestone", record.Record{"milestone": " ", "due_at": "2020-03-01T12:10:00Z"}))
+			note(ask("decide", alert()))
+		default:
+			note(ask("decide", silence()))
 		}
 		return nil
 	}
@@ -118,9 +117,9 @@ func TestAFreshSessionIn2020LeaksNoPresentTime(t *testing.T) {
 	s.analyst(&refusals)
 	s.before = func(w *World) {
 		leaks = s.leaks(w)
-		filled = s.list(w, `SELECT concat_ws(' ', (SELECT count(*) FROM tank.events), (SELECT count(*) FROM tank.cards),
+		filled = s.list(w, `SELECT concat_ws(' ', (SELECT count(*) FROM tank.events), (SELECT count(*) FROM tank.decisions),
 (SELECT count(*) FROM tank.agent_messages), (SELECT count(*) FROM tank.token_sheets), (SELECT count(*) FROM tank.supply_obs))`)
-		timers = s.list(w, `SELECT concat_ws(' ', kind, status, fired_at AT TIME ZONE 'UTC') FROM tank.watches ORDER BY watch_id`)
+		timers = s.list(w, `SELECT concat_ws(' ', status, fired_at AT TIME ZONE 'UTC') FROM tank.milestones`)
 		delivered = s.list(w, `SELECT concat_ws(' ', status, message_id, sent_at AT TIME ZONE 'UTC') FROM tank.telegram_messages`)
 		stored = s.list(w, `SELECT concat_ws(' ', external_id, status) FROM tank.items WHERE source_id <> 'WEB' ORDER BY external_id`)
 		found, err := w.ClickHouse.Rows(context.WithoutCancel(t.Context()),
@@ -136,20 +135,20 @@ func TestAFreshSessionIn2020LeaksNoPresentTime(t *testing.T) {
 	if len(leaks) != 0 {
 		t.Fatalf("the present time is in %v", leaks)
 	}
-	same(t, s.kinds(), "NEW_ITEM CONDITION_FIRED ITEM_ADDED")
-	if len(refusals) != 1 || !strings.HasPrefix(refusals[0], "$.cond_id: no watch condition has this ID.") {
+	same(t, s.kinds(), "NEW_ITEM MILESTONE ITEM_ADDED")
+	if len(refusals) != 1 || refusals[0] != "milestone is empty" {
 		t.Fatal(refusals)
 	}
 	same(t, prices, "2020-03-01 12:01:01.000000;2020-03-01 12:06:00.000000;")
-	same(t, timers, "REVIEW FIRED 2020-03-01 12:10:00")
+	same(t, timers, "FIRED 2020-03-01 12:10:00")
 	same(t, delivered, "SENT 77 2020-03-01 12:03:00")
 	same(t, stored, "x-i1 DONE | x-i2 DONE | x-i3 BASELINE")
-	if !strings.HasPrefix(filled, "1 1 ") || !strings.HasSuffix(filled, " 1 1") {
+	if !strings.HasPrefix(filled, "1 3 ") || !strings.HasSuffix(filled, " 1 1") {
 		t.Fatal(filled)
 	}
 	same(t, []any{report.Turns, report.EvidenceMode, len(s.closed)}, []any{3, ModeHistorical, 1})
 	same(t, report.UnavailableEvidence, []any{record.Record{"kind": "MARKET_TRADES", "rows": 1}})
-	same(t, []any{len(report.Output.Events), len(report.Output.Cards), len(report.Output.ToolResults)}, []any{1, 1, 5})
+	same(t, []any{len(report.Output.Events), len(report.Output.Decisions), len(report.Output.Milestones), len(report.Output.ToolResults)}, []any{1, 3, 1, 6})
 	s.absent(s.database)
 }
 
@@ -164,8 +163,8 @@ func TestAUsedDatabaseIsRefused(t *testing.T) {
 	c := s.given(nil)
 	for table, statement := range map[string]string{
 		"feeds": `INSERT INTO tank.feeds (source_id, feed, cursor) VALUES ('S01', '0', '{}')`,
-		"events": `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ('EVT-1', 'x', 'OPEN', 'LIVE', false, 'LOW', '2020-01-01', '2020-01-01')`,
+		"events": `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ('EVT-1', 'x', 'OPEN', '2020-01-01', '2020-01-01')`,
 	} {
 		s.url = testkit.PostgresURL(t)
 		_, err := database(s.url).Exec(testkit.Context(t), statement)
@@ -195,20 +194,20 @@ func TestASecondRunNeedsAnEmptyDatabase(t *testing.T) {
 
 func (s *stage) captured() *Case {
 	event := "EVT-00000000000000000000000001"
-	return s.given(record.Record{"calls": []any{
+	return s.given(record.Record{"story": record.Record{"event_id": event, "known_at": "2020-03-01T12:00:30Z"}, "calls": []any{
+		record.Record{"n": 1, "at": "2020-03-01T12:01:20Z", "tool": "get_event", "arguments": record.Record{"event_id": event}},
 		record.Record{
-			"n": 1, "at": "2020-03-01T12:01:00Z", "tool": "report_event", "arguments": reported(), "status": "OK",
-			"result": record.Record{"event_id": event},
-		},
-		record.Record{"n": 2, "at": "2020-03-01T12:01:20Z", "tool": "get_event", "arguments": record.Record{"event_id": event}},
-		record.Record{
-			"n": 3, "at": "2020-03-01T12:02:00Z", "tool": "fetch_page", "arguments": record.Record{"url": "https://x.io"},
+			"n": 2, "at": "2020-03-01T12:02:00Z", "tool": "fetch_page", "arguments": record.Record{"url": "https://x.io"},
 			"status": "ERROR", "result": record.Record{"ok": false, "error": record.Record{
 				"type": "HTTPStatusError", "reason": "Source request failed (HTTP 500)", "category": "SOURCE_HTTP",
 			}},
 		},
-		record.Record{"n": 4, "at": "2020-03-01T12:02:10Z", "tool": "fetch_page", "arguments": record.Record{"url": "https://x.io"}},
-		record.Record{"n": 5, "at": "2020-03-01T12:02:40Z", "tool": "get_market_truth", "arguments": record.Record{"token_ids": []any{uniswap}}},
+		record.Record{"n": 3, "at": "2020-03-01T12:02:10Z", "tool": "fetch_page", "arguments": record.Record{"url": "https://x.io"}},
+		record.Record{"n": 4, "at": "2020-03-01T12:02:40Z", "tool": "get_market_truth", "arguments": record.Record{"token_ids": []any{uniswap}}},
+		record.Record{"n": 5, "at": "2020-03-01T12:02:45Z", "tool": "schedule_milestone", "arguments": date()},
+		record.Record{"n": 6, "at": "2020-03-01T12:02:50Z", "tool": "decide", "arguments": alert()},
+		record.Record{"n": 7, "at": "2020-03-01T12:10:10Z", "tool": "decide", "arguments": silence()},
+		record.Record{"n": 8, "at": "2020-03-01T12:16:00Z", "tool": "decide", "arguments": silence()},
 	}})
 }
 
@@ -229,9 +228,19 @@ func TestPort_replays_mutation_and_remaps_captured_generated_ids(t *testing.T) {
 		statuses = append(statuses, record.Str(row, "tool")+" "+record.Str(row, "status"))
 	}
 	same(t, statuses, []any{
-		"report_event OK", "get_event OK", "fetch_page ERROR", "fetch_page OK", "get_market_truth OK",
+		"get_event OK", "fetch_page ERROR", "fetch_page OK", "get_market_truth OK", "schedule_milestone OK", "decide OK",
+		"decide OK", "decide OK",
 	})
-	same(t, []any{len(report.Output.Events), len(report.Output.Cards), len(report.Output.Analyses)}, []any{1, 1, 1})
+	same(t, []any{
+		len(report.Output.Events), len(report.Output.Decisions), len(report.Output.Milestones), len(report.Output.Analyses),
+	}, []any{1, 3, 1, 1})
+	about := 0
+	for _, row := range report.Output.Decisions {
+		if row["item_id"] != nil {
+			about++
+		}
+	}
+	same(t, about, 2)
 	s.absent(s.database)
 	for _, id := range s.closed {
 		if _, err := os.Stat(s.sessions.Folder(id)); !errors.Is(err, fs.ErrNotExist) {
@@ -269,11 +278,11 @@ func (s *stage) ends(c *Case, status Status, reason string) *Report {
 	return report
 }
 
-func TestATimerThatDoesNotFireDiverges(t *testing.T) {
+func TestADateThatDoesNotComeDueDiverges(t *testing.T) {
 	s := newStage(t)
 	s.think = func(_ context.Context, turn contracts.Turn, ask ask) error {
 		if turn.Kind == contracts.NewItem {
-			ask("report_event", reported())
+			ask("decide", alert())
 		}
 		return nil
 	}
@@ -283,14 +292,14 @@ func TestATimerThatDoesNotFireDiverges(t *testing.T) {
 	}
 }
 
-func TestACardWithoutItsReceipt(t *testing.T) {
+func TestAnAlertWithoutItsReceipt(t *testing.T) {
 	for name, tc := range map[string]struct {
 		receipts []any
 		status   Status
 		reason   string
 	}{
-		"no receipts":     {[]any{}, Failed, noReceipt},
-		"of another card": {[]any{record.Record{"card": 2, "message_id": 1, "at": "2020-03-01T12:03:00Z"}}, Diverged, noLineage},
+		"no receipts":      {[]any{}, Failed, noReceipt},
+		"of another alert": {[]any{record.Record{"alert": 2, "message_id": 1, "at": "2020-03-01T12:03:00Z"}}, Diverged, noLineage},
 	} {
 		t.Run(name, func(t *testing.T) {
 			s := newStage(t)
@@ -313,7 +322,7 @@ func TestPort_missing_captures_explicit(t *testing.T) {
 	}
 }
 
-func TestTheAgentThatFailsOrIsSilentDoesNotComplete(t *testing.T) {
+func TestTheAgentThatFailsOrNeverDecidesDoesNotComplete(t *testing.T) {
 	s := newStage(t)
 	s.think = func(context.Context, contracts.Turn, ask) error {
 		return &contracts.TurnFailure{Reason: "x", Type: "X"}
@@ -321,9 +330,9 @@ func TestTheAgentThatFailsOrIsSilentDoesNotComplete(t *testing.T) {
 	s.ends(s.given(nil), Failed, turnFailed)
 
 	s = newStage(t)
-	s.think = func(context.Context, contracts.Turn, ask) error { return nil }
 	c := s.given(record.Record{"messages": []any{record.Record{"at": "2020-03-01T12:01:00Z", "kind": "NEW_ITEM", "item": "i1"}}})
 	s.ends(c, Failed, notFinished+c.itemID("i1"))
+	same(t, s.kinds(), "NEW_ITEM CONTINUE")
 }
 
 func TestRoutingAgainstTheRecordedOneDiverges(t *testing.T) {
@@ -396,7 +405,7 @@ func TestTheDeadlineAndTheCallerEndARun(t *testing.T) {
 	same(t, run(ctx, time.Minute).Failure["reason"], cancelled)
 }
 
-func TestAVerifiedFixtureKeepsItsCardUnsent(t *testing.T) {
+func TestAVerifiedFixtureKeepsItsAlertUnsent(t *testing.T) {
 	s := newStage(t)
 	var refusals []string
 	s.analyst(&refusals)

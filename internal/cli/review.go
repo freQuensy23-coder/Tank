@@ -11,14 +11,12 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
-const mostRows = 100000
-
 type pageFlags struct {
 	limit        int
 	since, until string
 	after        string
 	event        string
-	versions     []int32
+	sent         bool
 }
 
 func (f *pageFlags) add(c *cobra.Command) {
@@ -47,10 +45,10 @@ func between(option string, value, least, most int) error {
 }
 
 func (f *pageFlags) page() (page review.Page, err error) {
-	if err := between("limit", f.limit, 1, mostRows); err != nil {
+	if err := between("limit", f.limit, 1, review.MostDecisions); err != nil {
 		return page, err
 	}
-	page = review.Page{EventID: f.event, Versions: f.versions, Limit: f.limit}
+	page = review.Page{EventID: f.event, Limit: f.limit}
 	if f.after != "" {
 		if page.After, err = review.ParseCursor(f.after); err != nil {
 			return page, usage("Invalid value: %s", err.Error())
@@ -74,35 +72,30 @@ func (p *program) reviewing(ctx context.Context, work func(s *review.Service) (a
 }
 
 func (p *program) review() *cobra.Command {
-	return parent("review", "Cards and their delivery.", p.reviewList(), p.reviewShow())
+	return parent("review", "Decisions of the agent and their delivery.", p.reviewList())
 }
 
 func (p *program) reviewList() *cobra.Command {
 	var f pageFlags
-	made := command("list", "List cards and updates generated in [--since, --until).", func(ctx context.Context, _ []string) error {
+	made := command("list", "List the decisions made in [--since, --until).", nil)
+	made.RunE = func(c *cobra.Command, _ []string) error {
 		page, err := f.page()
 		if err != nil {
 			return err
 		}
-		return p.reviewing(ctx, func(s *review.Service) (any, error) { return s.List(ctx, page) })
-	})
-	f.add(made)
-	made.Flags().StringVar(&f.event, "event-id", "", "Only the cards of this event.")
-	return made
-}
-
-func (p *program) reviewShow() *cobra.Command {
-	var f pageFlags
-	made := command("show EVENT_ID", "Open an event: card versions, evidence and delivery.",
-		func(ctx context.Context, args []string) error {
-			f.event = args[0]
-			page, err := f.page()
+		if c.Flags().Changed("sent") {
+			page.Sent = &f.sent
+		}
+		return p.reviewing(c.Context(), func(s *review.Service) (any, error) {
+			listed, err := s.List(c.Context(), page)
 			if err != nil {
-				return err
+				return nil, err
 			}
-			return p.reviewing(ctx, func(s *review.Service) (any, error) { return s.Show(ctx, page) })
+			return listed, nil
 		})
+	}
 	f.add(made)
-	made.Flags().Int32SliceVar(&f.versions, "version", nil, "Only this version of the card; repeat for several.")
+	made.Flags().StringVar(&f.event, "event-id", "", "Only the decisions of this story.")
+	made.Flags().BoolVar(&f.sent, "sent", false, "Only messages to the reader; --sent=false gives only silent decisions.")
 	return made
 }

@@ -60,18 +60,13 @@ SQL
   echo "PostgreSQL is at $(admin tank -c 'SELECT max(version) FROM tank.schema_migrations')"
 }
 
-withdraw_ahead() {
-  local ahead
-  ahead=$(admin tank -c "SELECT to_regclass('tank.schema_migrations_ahead') IS NOT NULL") || return 1
-  [ "$ahead" = t ] || return 0
-  ahead=$(admin tank -c "SELECT count(*) FROM tank.schema_migrations_ahead WHERE version = '0002_deep_research'") || return 1
-  [ "$ahead" != 0 ] || return 0
+hand_over() {
+  local known step
+  known=$(admin tank -c "SELECT to_regprocedure('tank.take_over()') IS NOT NULL") || return 1
+  [ "$known" = t ] || return 0
+  step=$(admin tank -c "SELECT CASE WHEN EXISTS (SELECT 1 FROM tank.schema_migrations WHERE version = '0003_one_decision')
+    THEN 'take_over' ELSE 'hand_back' END") || return 1
   stop_service tank 75 || return 1
-  admin tank -1 <<'SQL' || return 1
-SET ROLE tank_owner;
-DELETE FROM tank.agent_messages WHERE kind = 'INPUT' AND seq IS NULL
-  AND (starts_with(dedup_key, 'research:') OR starts_with(dedup_key, 'wake:'));
-UPDATE tank.watches SET status = 'CANCELLED' WHERE kind = 'SCHEDULE' AND status = 'ARMED';
-SQL
-  echo 'waiting research and wake schedules, unknown to this release, are withdrawn'
+  admin tank -1 -c 'SET ROLE tank_owner' -c "SELECT tank.$step()" >/dev/null || return 1
+  echo "the rows of the other release are converted: $step"
 }

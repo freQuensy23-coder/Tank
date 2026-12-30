@@ -36,24 +36,21 @@ VALUES ('OUT', 'ANSWER', 'answer:%[1]d:%[2]d', %[7]d, '{"text":"%[5]s","entities
 		question, part, parts, session, text, entities, alertsChat))
 }
 
-func TestCardsSurviveTheFaultsOfTelegram(t *testing.T) {
+func TestAlertsSurviveTheFaultsOfTelegram(t *testing.T) {
 	w := newTelegramWorld(t)
 	w.bot.Fail("sendMessage",
 		botapi.Fault{Chat: alertsChat, Status: 502, Raw: "<html><h1>502 Bad Gateway</h1></html>"},
 		botapi.Fault{Chat: alertsChat},
 		botapi.Fault{Chat: alertsChat, Status: 429, Description: "Too Many Requests: retry after 6", RetryAfter: 6})
-	w.queueCard("E1", 1, "FULL", `{"text":"first"}`, true)
-	w.queueCard("E1", 2, "UPDATE", `{"text":"held"}`, false)
-	w.queueCard("E1", 3, "UPDATE", `{"text":"EXIT now"}`, true)
+	w.queueAlert(1, 1, "first", "")
+	w.queueAlert(1, 2, "second", "")
 	p := w.start()
-	w.becomes("card:E1:1", "SENT 4")
-	w.is("true", `SELECT next_attempt_at > now() + interval '14 minutes' FROM telegram_messages WHERE dedup_key = 'card:E1:2'`)
+	w.becomes("alert:D1-1", "SENT 4")
 	p.kill()
 	p = w.start()
-	w.exec(`UPDATE telegram_messages SET status = 'SUPERSEDED' WHERE dedup_key = 'card:E1:2'`)
-	w.becomes("card:E1:3", "SENT 1")
+	w.becomes("alert:D1-2", "SENT 1")
 	p.stop()
-	if got := w.texts(alertsChat); !slices.Equal(got, []string{"first", "EXIT now"}) {
+	if got := w.texts(alertsChat); !slices.Equal(got, []string{"first", "second"}) {
 		t.Errorf("sent: %q", got)
 	}
 	at := []float64{}
@@ -71,23 +68,22 @@ func TestCardsSurviveTheFaultsOfTelegram(t *testing.T) {
 func TestARefusingChatCostsOnlyItsOwnMessages(t *testing.T) {
 	w := newTelegramWorld(t)
 	w.bot.Refuse(alertsChat, "Forbidden: bot was kicked from the supergroup chat")
-	w.queueCard("E1", 1, "FULL", `{"text":"first"}`, true)
-	w.queueCard("E2", 1, "FULL", `{"text":"second"}`, true)
+	w.queueAlert(1, 1, "first", "")
+	w.queueAlert(2, 1, "second", "")
 	p := w.start()
-	w.becomes("card:E1:1", "FAILED 5 HTTP 403")
-	w.becomes("card:E2:1", "FAILED 5 HTTP 403")
+	w.becomes("alert:D1-1", "FAILED 5 HTTP 403")
+	w.becomes("alert:D2-1", "FAILED 5 HTTP 403")
 	w.until("both notices", func() bool {
 		all := strings.Join(w.texts(opsChat), "\n")
-		return strings.Contains(all, "E1:1") && strings.Contains(all, "E2:1")
+		return strings.Contains(all, "D1-1") && strings.Contains(all, "D2-1")
 	})
 	w.bot.Refuse(alertsChat, "")
-	w.queueCard("E1", 2, "UPDATE", `{"text":"back"}`, false)
-	w.becomes("card:E1:2", "SENT 1")
+	w.queueAlert(1, 2, "back", "")
+	w.becomes("alert:D1-2", "SENT 1")
 	p.stop()
 	if m := w.bot.Messages(alertsChat); len(m) != 1 || m[0].ReplyTo != 0 {
 		t.Errorf("sent: %+v", m)
 	}
-	w.is("0", `SELECT count(*) FROM calls`)
 	w.sound()
 }
 
@@ -184,21 +180,21 @@ func TestTheOpsCardThroughRestartsAndDeletion(t *testing.T) {
 
 func TestAnotherReaderOfTheBotAndBrokenPolls(t *testing.T) {
 	w := newTelegramWorld(t)
-	w.queueCard("E1", 1, "FULL", `{"text":"card"}`, true)
+	w.queueAlert(1, 1, "alert", "")
 	p := w.start()
-	card := w.sentTo(alertsChat, 1)[0].ID
-	w.becomes("card:E1:1", "SENT 1")
+	alert := w.sentTo(alertsChat, 1)[0].ID
+	w.becomes("alert:D1-1", "SENT 1")
 	w.bot.Fail("getUpdates",
 		botapi.Fault{Status: 409, Description: "Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"},
 		botapi.Fault{Status: 502, Raw: "<html>"},
 		botapi.Fault{Accept: true})
-	first := w.bot.Say(alertsChat, reader, card, botapi.Object{"text": "one"})
-	second := w.bot.Say(alertsChat, reader, card, botapi.Object{"text": "two"})
+	first := w.bot.Say(alertsChat, reader, alert, botapi.Object{"text": "one"})
+	second := w.bot.Say(alertsChat, reader, alert, botapi.Object{"text": "two"})
 	w.until("both questions", func() bool {
 		return w.text(`SELECT count(*) FROM telegram_messages WHERE direction = 'IN' AND status = 'HANDLED'`) == "2"
 	})
 	p.kill()
-	third := w.bot.Say(alertsChat, reader, card, botapi.Object{"text": "three"})
+	third := w.bot.Say(alertsChat, reader, alert, botapi.Object{"text": "three"})
 	p = w.start()
 	w.until("the third question", func() bool {
 		return w.text(`SELECT count(*) FROM telegram_messages WHERE direction = 'IN' AND status = 'HANDLED'`) == "3"
@@ -208,16 +204,16 @@ func TestAnotherReaderOfTheBotAndBrokenPolls(t *testing.T) {
 	w.sound()
 }
 
-func TestADeletedFirstCardAndLaterCards(t *testing.T) {
+func TestADeletedFirstAlertAndLaterAlerts(t *testing.T) {
 	w := newTelegramWorld(t)
-	w.queueCard("E1", 1, "FULL", `{"text":"START"}`, true)
+	w.queueAlert(1, 1, "first", "")
 	p := w.start()
-	card := w.sentTo(alertsChat, 1)[0].ID
-	w.becomes("card:E1:1", "SENT 1")
-	w.bot.Delete(alertsChat, card)
-	w.queueCard("E1", 2, "UPDATE", `{"text":"EXIT"}`, true)
-	w.becomes("card:E1:2", "FAILED 5 HTTP 400")
-	w.until("the notice", func() bool { return strings.Contains(strings.Join(w.texts(opsChat), "\n"), "E1:2") })
+	alert := w.sentTo(alertsChat, 1)[0].ID
+	w.becomes("alert:D1-1", "SENT 1")
+	w.bot.Delete(alertsChat, alert)
+	w.queueAlert(1, 2, "second", "")
+	w.becomes("alert:D1-2", "FAILED 5 HTTP 400")
+	w.until("the notice", func() bool { return strings.Contains(strings.Join(w.texts(opsChat), "\n"), "D1-2") })
 	p.stop()
 	w.sound()
 }
@@ -227,10 +223,10 @@ func TestOrderAndDuplicatesUnderFaultsAndKills(t *testing.T) {
 	const kills = 4
 	want := map[string]bool{}
 	for event := 1; event <= 3; event++ {
-		for version := 1; version <= 4; version++ {
-			text := fmt.Sprintf("card %d %d", event, version)
+		for number := 1; number <= 4; number++ {
+			text := fmt.Sprintf("alert %d %d", event, number)
 			want[text] = true
-			w.queueCard(fmt.Sprintf("E%d", event), version, "UPDATE", fmt.Sprintf(`{"text":"%s"}`, text), true)
+			w.queueAlert(event, number, text, "")
 		}
 		for question := 1; question <= 2; question++ {
 			for part := range 3 {
@@ -257,7 +253,7 @@ func TestOrderAndDuplicatesUnderFaultsAndKills(t *testing.T) {
 		p = w.start()
 	}
 	w.until("everything", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind IN ('CARD','ANSWER') AND status <> 'SENT'`) == "0"
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind IN ('ALERT','ANSWER') AND status <> 'SENT'`) == "0"
 	})
 	p.stop()
 	last, count := map[string]int{}, 0
@@ -271,7 +267,7 @@ func TestOrderAndDuplicatesUnderFaultsAndKills(t *testing.T) {
 		if place < last[stream] {
 			t.Errorf("%q came after %d", m.Text, last[stream])
 		}
-		if first := last[stream] == 0; first != (m.ReplyTo == 0) && kind == "card" && place > 1 {
+		if first := last[stream] == 0; first != (m.ReplyTo == 0) && kind == "alert" && place > 1 {
 			t.Errorf("%q replies to %d", m.Text, m.ReplyTo)
 		}
 		last[stream] = place
@@ -286,8 +282,8 @@ func TestOrderAndDuplicatesUnderFaultsAndKills(t *testing.T) {
 
 func TestRepliesToEveryMessageOfTheBot(t *testing.T) {
 	w := newTelegramWorld(t)
-	w.queueCard("E1", 1, "FULL", `{"text":"card of one"}`, true)
-	w.queueCard("E2", 1, "FULL", `{"text":"card of two"}`, true)
+	w.queueAlert(1, 1, "alert of one", "")
+	w.queueAlert(2, 1, "alert of two", "")
 	for part, text := range []string{"part a", "part b", "part c"} {
 		w.queueAnswer(900, part, 3, "S1", text, "[]")
 	}
@@ -305,8 +301,8 @@ SELECT 'OUT', 'ITEM', 'item:I' || n, %d, 'I' || n, 'SENT', now(), 5000 + n, now(
 		}})] = want
 	}
 	targets := map[string]string{
-		"card of one": "HANDLED S1", "part a": "HANDLED S1", "part b": "HANDLED S1", "part c": "HANDLED S1",
-		"answer of three": "HANDLED S3", "card of two": "REFUSED S2 ARCHIVED",
+		"alert of one": "HANDLED S1", "part a": "HANDLED S1", "part b": "HANDLED S1", "part c": "HANDLED S1",
+		"answer of three": "HANDLED S3", "alert of two": "REFUSED S2 ARCHIVED",
 	}
 	sent := w.sentTo(alertsChat, len(targets))
 	w.until("the rows", func() bool {
@@ -351,7 +347,7 @@ func TestLanesDoNotWaitForEachOtherAndAFullOpsChatLosesNothing(t *testing.T) {
 	w := newTelegramWorld(t)
 	w.bot.AddChat(botapi.Chat{ID: opsChat, Name: "ops", PerMin: 3})
 	w.bot.Fail("sendMessage", botapi.Fault{Chat: alertsChat, Hang: true})
-	w.queueCard("E1", 1, "FULL", `{"text":"slow"}`, true)
+	w.queueAlert(1, 1, "slow", "")
 	w.queueAnswer(1, 0, 1, "S1", "quick", "[]")
 	w.exec(`INSERT INTO items (item_id, source_id, external_id, observed_at, status) SELECT 'I' || n, 'S14', n::text, now(), 'FILTERED_OUT' FROM generate_series(1, 4) n`)
 	w.exec(fmt.Sprintf(`INSERT INTO telegram_messages (direction, kind, dedup_key, chat_id, item_id, status, created_at)

@@ -14,7 +14,7 @@ const (
 	eventB = "EVT-01MAJNHX000000000000000002"
 	itemA  = "ITM-01MAJNHX000000000000000003"
 	itemB  = "ITM-01MAJNHX000000000000000004"
-	fact   = "OBS-01MAJNHX000000000000000005.1"
+	dateA  = "MST-01MAJNHX000000000000000005"
 	webA   = "web-0123456789abcdef0123456789abcdef"
 )
 
@@ -38,7 +38,7 @@ func canonical(t *testing.T, d *result.Document) string {
 
 func document(rows map[string]string) string {
 	var parts []string
-	for _, name := range []string{"items", "events", "analyses", "cards", "watches", "tool_results"} {
+	for _, name := range []string{"items", "events", "analyses", "decisions", "milestones", "tool_results"} {
 		parts = append(parts, `"`+name+`":[`+rows[name]+`]`)
 	}
 	return "{" + strings.Join(parts, ",") + "}"
@@ -48,25 +48,28 @@ func sample(first, second string) string {
 	return document(map[string]string{
 		"items": `{"ref":"` + itemB + `","source_id":"S02","external_id":"b","duplicate_of":"` + itemA + `","event":null},
 			{"ref":"` + itemA + `","source_id":"S01","external_id":"a","duplicate_of":null,"event":"` + first + `"}`,
-		"events": `{"event_id":"` + first + `","known_at":"2026-01-02T00:00:00Z","statement":"later","facts":[{"fact_id":"` + fact + `","supersedes":[]}]},
-			{"event_id":"` + second + `","known_at":"2026-01-01T00:00:00Z","statement":"earlier","facts":[]}`,
-		"cards": `{"event":"` + first + `","version":10,"text":"b"},{"event":"` + first + `","version":9,"text":"a"},{"event":"` + second + `","version":1,"text":"c"}`,
-		"tool_results": `{"n":2,"tool":"x","status":"REFUSED","result":"Unknown fact ` + fact + ` of ` + first + `"},
-			{"n":1,"tool":"report_event","status":"OK","result":{"event_id":"` + first + `","claim_ids":["` + fact + `"],"item_ids":["` + webA + `"],"events":{"` + second + `":2,"` + first + `":1}}}`,
+		"events": `{"event_id":"` + first + `","known_at":"2026-01-02T00:00:00Z","statement":"later"},
+			{"event_id":"` + second + `","known_at":"2026-01-01T00:00:00Z","statement":"earlier"}`,
+		"decisions": `{"event":"` + first + `","created_at":"2026-01-04T00:00:00Z","send":true,"text":"b"},
+			{"event":"` + first + `","created_at":"2026-01-03T00:00:00Z","send":true,"text":"a"},
+			{"event":"` + second + `","created_at":"2026-01-05T00:00:00Z","send":false,"milestone_id":"` + dateA + `"}`,
+		"tool_results": `{"n":2,"tool":"x","status":"REFUSED","result":"Unknown date ` + dateA + ` of ` + first + `"},
+			{"n":1,"tool":"decide","status":"OK","result":{"event_id":"` + first + `","milestone_ids":["` + dateA + `"],"item_ids":["` + webA + `"],"events":{"` + second + `":2,"` + first + `":1}}}`,
 	})
 }
 
 func TestIdentifiersAreRenamedByFirstAppearanceInTheOrderOfContent(t *testing.T) {
 	got := canonical(t, result.Canonical(parse(t, sample(eventA, eventB))))
-	want := `{"analyses":[],"cards":[{"event":"@event:2","text":"c","version":1},` +
-		`{"event":"@event:1","text":"a","version":9},{"event":"@event:1","text":"b","version":10}],` +
-		`"events":[{"event_id":"@event:2","facts":[],"known_at":"2026-01-01T00:00:00Z","statement":"earlier"},` +
-		`{"event_id":"@event:1","facts":[{"fact_id":"@fact:1","supersedes":[]}],"known_at":"2026-01-02T00:00:00Z","statement":"later"}],` +
+	want := `{"analyses":[],"decisions":[{"created_at":"2026-01-05T00:00:00Z","event":"@event:2","milestone_id":"@milestone:1","send":false},` +
+		`{"created_at":"2026-01-03T00:00:00Z","event":"@event:1","send":true,"text":"a"},` +
+		`{"created_at":"2026-01-04T00:00:00Z","event":"@event:1","send":true,"text":"b"}],` +
+		`"events":[{"event_id":"@event:2","known_at":"2026-01-01T00:00:00Z","statement":"earlier"},` +
+		`{"event_id":"@event:1","known_at":"2026-01-02T00:00:00Z","statement":"later"}],` +
 		`"items":[{"duplicate_of":null,"event":"@event:1","external_id":"a","ref":"@item:1","source_id":"S01"},` +
-		`{"duplicate_of":"@item:1","event":null,"external_id":"b","ref":"@item:2","source_id":"S02"}],` +
-		`"tool_results":[{"n":1,"result":{"claim_ids":["@fact:1"],"event_id":"@event:1","events":{"@event:1":1,"@event:2":2},` +
-		`"item_ids":["@item:3"]},"status":"OK","tool":"report_event"},` +
-		`{"n":2,"result":"Unknown fact @fact:1 of @event:1","status":"REFUSED","tool":"x"}],"watches":[]}`
+		`{"duplicate_of":"@item:1","event":null,"external_id":"b","ref":"@item:2","source_id":"S02"}],"milestones":[],` +
+		`"tool_results":[{"n":1,"result":{"event_id":"@event:1","events":{"@event:1":1,"@event:2":2},"item_ids":["@item:3"],` +
+		`"milestone_ids":["@milestone:1"]},"status":"OK","tool":"decide"},` +
+		`{"n":2,"result":"Unknown date @milestone:1 of @event:1","status":"REFUSED","tool":"x"}]}`
 	if got != want {
 		t.Fatalf("got  %s\nwant %s", got, want)
 	}
@@ -84,7 +87,7 @@ func TestDocumentsWithOtherIdentifiersAndRowOrderAreEqual(t *testing.T) {
 }
 
 func TestOneChangedDigitIsNotLost(t *testing.T) {
-	changed := strings.Replace(sample(eventA, eventB), `"version":9`, `"version":8`, 1)
+	changed := strings.Replace(sample(eventA, eventB), `"2026-01-03`, `"2026-01-02`, 1)
 	if canonical(t, result.Canonical(parse(t, sample(eventA, eventB)))) == canonical(t, result.Canonical(parse(t, changed))) {
 		t.Fatal("the documents are equal")
 	}
@@ -100,14 +103,14 @@ func TestCanonicalLeavesItsArgumentAlone(t *testing.T) {
 	}
 }
 
-func TestSemanticIgnoresProseAndSessions(t *testing.T) {
+func TestSemanticIgnoresTheWordsOfTheAgentAndSessions(t *testing.T) {
 	one := document(map[string]string{
-		"cards":        `{"event":"` + eventA + `","version":1,"kind":"FIRST","text":"one","telegram":{"a":1}}`,
-		"tool_results": `{"n":1,"tool":"report_event","status":"OK","result":{"session_id":"SES-1","card_text":"one","removed_prose":["x"],"state":"QUEUED"}}`,
+		"decisions":    `{"event":"` + eventA + `","send":true,"text":"one","reason":"one"}`,
+		"tool_results": `{"n":1,"tool":"decide","status":"OK","result":{"session_id":"SES-1","state":"QUEUED"}}`,
 	})
 	two := document(map[string]string{
-		"cards":        `{"event":"` + eventB + `","version":1,"kind":"FIRST","text":"two","telegram":{"a":2}}`,
-		"tool_results": `{"n":1,"tool":"report_event","status":"OK","result":{"session_id":"SES-2","card_text":"two","state":"QUEUED"}}`,
+		"decisions":    `{"event":"` + eventB + `","send":true,"text":"two","reason":"two"}`,
+		"tool_results": `{"n":1,"tool":"decide","status":"OK","result":{"session_id":"SES-2","state":"QUEUED"}}`,
 	})
 	if a, b := canonical(t, result.Semantic(parse(t, one))), canonical(t, result.Semantic(parse(t, two))); a != b {
 		t.Fatalf("%s\n%s", a, b)

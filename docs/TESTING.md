@@ -18,7 +18,6 @@ The tests without a tag need no network, database or container. Every run needs 
 | `integration` | PostgreSQL 16 and ClickHouse 25.8 | `go test -tags integration ./...` |
 | `docker` | A local Docker daemon and an image of the session container, named by `TANK_TEST_SANDBOX_IMAGE` | `go test -tags docker ./internal/agent/sandbox` |
 | `live` | A real key of an external service; costs money, never in CI | `go test -tags live ./internal/websearch` |
-| `docker live` | The whole service with a real model through the local gateway, on recorded news (`TANK_LIVE_CASES`). Pages of public hosts come from the internet, private addresses are refused, and the search answers from the recorded list `bank.json`. Never in CI | `go test -tags 'docker live' ./internal/serve -run TestLiveResearchReadsTheRealWeb` |
 
 A missing service fails the test; no test is skipped.
 
@@ -39,11 +38,20 @@ The PostgreSQL user must be allowed to create databases and roles, the ClickHous
 
 ### Recorded vectors
 
-Files under `testdata/golden` hold recorded inputs and results. They fix numbers, texts and errors: a Go test runs the same input and compares. They cannot be recorded again, so they are kept as they are; a result that is meant to change needs a test of its own.
+Files under `testdata/golden` hold recorded inputs and results. They fix numbers, texts and errors: a Go test runs the same input and compares. A vector lives as long as the behaviour it records. When the behaviour is removed, its vectors are deleted with it; when a result is meant to change, the vectors with that result change in the same pull request. All others stay as they are.
 
 ### Documentation
 
-`go test ./docs` fails when a document or a diagram names a table that is gone. `go test -tags integration ./docs` runs every SQL example of the agent's skills as `tank_agent` on a filled database, and compares the tables of the data guide with the schema.
+`go test ./docs` compares the names of tools in the documents and the skills with `tools.json`, and the tool table of the design with it. `go test -tags integration ./docs` runs every SQL example of the agent's skills as `tank_agent` on a filled database, and compares the tables of the data guide with the schema.
+
+### Dry run
+
+`tank dry-run` shows what Tank would decide about past news, with the real model and the real web, and sends nothing. It needs a model gateway and a disposable PostgreSQL server; it refuses one that has a database `tank`. It costs money and time and is never part of CI. A change of the skill, of the questions of the agent or of the time limits is judged by it.
+
+    tank dry-run route --items WEEK.jsonl --out GROUPS.jsonl
+    tank dry-run decide --items GROUPS.jsonl --out DECISIONS.md --parallel 4
+
+The first command runs filter and routing and shows which articles became one story. The second gives each case to the agent and writes a list: the article, would send or would not send, the text or the reason, the source, the minutes. A person reads the list. A reason that cites a page published after the moment of the case does not count. News, lists and results are not committed (03 §11.1).
 
 ## Python
 

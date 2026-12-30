@@ -34,7 +34,14 @@ pg=(docker exec -i -u postgres "$project-postgres-1" psql -XqAt -v ON_ERROR_STOP
   printf 'SET client_min_messages = warning;\nSET ROLE tank_owner;\n'
   cat "$root"/internal/store/migrations/*.sql
 } | "${pg[@]}" -1
-for _ in 1 2; do python3 "$root/scripts/deploy/grafana.py" install "$root/deploy/grafana" "$project-postgres-1"; done
+install=(python3 "$root/scripts/deploy/grafana.py" install "$root/deploy/grafana" "$project-postgres-1")
+"${install[@]}"
+"${pg[@]}" -c 'CREATE VIEW tank_metrics.left_over AS SELECT * FROM tank_metrics.sessions'
+"${install[@]}"
+diff <(sed -n 's/^CREATE OR REPLACE VIEW tank_metrics\.\([a-z_]*\) AS$/\1/p' "$root"/deploy/grafana/*-views.sql | sort) \
+  <("${pg[@]}" -c "SELECT viewname FROM pg_views WHERE schemaname = 'tank_metrics'" | sort)
+[[ $("${pg[@]}" -c "SELECT string_agg(column_name, ',' ORDER BY ordinal_position) FROM information_schema.columns
+  WHERE table_schema = 'tank_metrics' AND table_name = 'sessions'") == opened_at,status,status_reason,outcome ]]
 "${pg[@]}" < "$root/tests/grafana/seed.sql"
 "${compose[@]}" up -d --no-deps --wait --wait-timeout 120 grafana
 address=$("${compose[@]}" port grafana 3000)

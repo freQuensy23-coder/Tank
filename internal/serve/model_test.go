@@ -15,16 +15,15 @@ import (
 )
 
 const (
-	finalAnswer     = "The fee switch is live"
-	researchVerdict = "Important: the switch pays the holders"
-	interrupted     = "was interrupted; its effect is unknown"
-	watchDelay      = 75 * time.Second
-	script          = `sleep 3; python3 - <<'PY'
+	finalAnswer = "The fee switch is live"
+	interrupted = "was interrupted; its effect is unknown"
+	dateDelay   = 75 * time.Second
+	script      = `sleep 3; python3 - <<'PY'
 import sys
 sys.path.insert(0, "/home/user/.skills/tank-data")
 from tank_data import ch, q
 print("news", q("SELECT count(*) AS n FROM items WHERE status <> 'EVIDENCE'")[0]["n"])
-print("fact", q("SELECT facts->0->>'fact_id' AS id FROM event_items WHERE link = 'ORIGIN'")[0]["id"])
+print("story", q("SELECT e.statement AS s FROM events e JOIN items i USING (event_id)")[0]["s"])
 print("klines", ch("SELECT count() AS n FROM mkt.klines_1m WHERE venue = {venue:String}", venue="none")[0]["n"])
 PY`
 )
@@ -78,7 +77,7 @@ func (r request) turn() (kind, itemID string, made []call) {
 		} `json:"message"`
 	}
 	kind = "QUESTION"
-	if json.Unmarshal([]byte(plain(r.Input[last].Content)), &content) == nil && content.Message.Kind != "" {
+	if json.NewDecoder(strings.NewReader(plain(r.Input[last].Content))).Decode(&content) == nil && content.Message.Kind != "" {
 		kind = content.Message.Kind
 	}
 	return kind, content.Message.ItemID, r.made(r.Input[last+1:])
@@ -111,6 +110,7 @@ func (w *world) model(out http.ResponseWriter, req *http.Request) {
 	w.asked++
 	number := w.asked
 	kind, _, made := asked.turn()
+	w.requests.Write(raw)
 	for _, one := range made {
 		w.outputs += one.output + "\n"
 	}
@@ -139,11 +139,10 @@ func (w *world) model(out http.ResponseWriter, req *http.Request) {
 }
 
 var plans = map[string][]string{
-	"NEW_ITEM":        {"web_search", "report_event", "bash"},
-	"RESEARCH":        {"set_watch_condition", "get_market_truth", "publish_research"},
-	"ITEM_ADDED":      {"report_event"},
-	"CONDITION_FIRED": {"get_event"},
-	"QUESTION":        {"bash"},
+	"NEW_ITEM":   {"web_search", "bash", "get_market_truth", "schedule_milestone", "decide"},
+	"ITEM_ADDED": {"decide"},
+	"MILESTONE":  {"get_event", "decide"},
+	"QUESTION":   {"bash"},
 }
 
 func (w *world) seen() string {
@@ -152,10 +151,16 @@ func (w *world) seen() string {
 	return w.outputs
 }
 
+func (w *world) requested() string {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.requests.String()
+}
+
 func (w *world) next(r request, kind string, made []call) (tool, arguments string) {
 	plan, known := plans[kind]
 	if w.replaying {
-		plan = []string{"bash", "report_event"}
+		plan = []string{"bash", "decide"}
 	}
 	if !known {
 		w.problem("unexpected input %s", kind)
@@ -166,7 +171,7 @@ func (w *world) next(r request, kind string, made []call) (tool, arguments strin
 	}
 	for _, tool := range plan {
 		if !slices.ContainsFunc(made, func(c call) bool { return c.tool == tool && !strings.Contains(c.output, interrupted) }) {
-			return tool, w.arguments(tool, r)
+			return tool, w.arguments(tool, kind)
 		}
 	}
 	for _, c := range made {
@@ -184,47 +189,29 @@ func at(after time.Duration) string {
 	return clock.System{}.Now().Add(after).UTC().Truncate(time.Second).Format(time.RFC3339)
 }
 
-func (w *world) arguments(tool string, r request) string {
+func (w *world) arguments(tool, kind string) string {
 	made := object{}
-	if w.replaying && tool == "report_event" {
-		made = noEvent()
-		tool = ""
-	}
-	if w.replaying && tool == "bash" {
-		made = object{"command": replayScript}
-		tool = ""
-	}
 	switch tool {
 	case "web_search":
 		made = object{"query": "Uniswap fee switch"}
 	case "bash":
 		made = object{"command": script}
-	case "report_event":
-		made = object{
-			"outcome": "EVENT", "relation": nil, "what_happened": "Uniswap switched the protocol fee on for UNI.", "class": "MAJOR",
-			"why_it_matters": "Holders may get a part of the trading fees.", "certainty": "HIGH", "not_confirmed": nil,
-			"lead": "The fee contract is public: read its rate.", "entities": []any{}, "token_ids": []any{"uniswap:UNI"},
-			"public_at": object{"value": at(-time.Minute), "precision": "EXACT", "basis": "Company post"}, "known_before": false,
-			"sources": []any{object{"url": "https://tether.io/news/fee", "quote": "Uniswap launches a fee switch", "verified": true}},
+		if w.replaying {
+			made = object{"command": replayScript}
 		}
-		if kind, _, _ := r.turn(); kind == "ITEM_ADDED" {
-			made["relation"], made["lead"] = "SAME_FACT", nil
-			made["sources"] = []any{object{
-				"url": "https://paper.example/fee", "quote": "Uniswap confirms the launch of the fee switch", "verified": false,
-			}}
+	case "decide":
+		made = silentDecision()
+		if kind == "NEW_ITEM" && !w.replaying {
+			made = object{
+				"decision": "SEND", "reason": "It is new, large and true.", "statement": "Uniswap switches the protocol fee on.",
+				"text":       "Uniswap switched the protocol fee on for UNI. Read the rate in the fee contract.",
+				"source_url": "https://tether.io/news/fee", "token_ids": []any{"uniswap:UNI"},
+			}
 		}
 	case "get_market_truth":
 		made = object{"token_ids": []any{"uniswap:UNI"}}
-	case "set_watch_condition":
-		made = object{"action": "ARM", "review_at": at(watchDelay), "review_question": "Is it confirmed?", "expires_in_hours": 24}
-	case "publish_research":
-		made = object{
-			"class": "MAJOR", "class_reason": "The fee is real, its size is not known.", "card_was_wrong": nil,
-			"recommendation": "Wait for the first fee day.",
-			"what_happened":  "Uniswap says the fee switch is live; no counterparty.", "size": "Fees of one day against the market cap: unknown.",
-			"mechanism": "Fees buy UNI.", "who_else": "No other is credible.", "market": "The price did not move before the post.", "unknown": "The first fee day.",
-			"verdict": researchVerdict, "not_verified": "The size of the fees.", "watch_plan": "One review of the confirmation.", "more": nil,
-		}
+	case "schedule_milestone":
+		made = object{"milestone": "First day of fees", "due_at": at(dateDelay)}
 	}
 	raw, _ := json.Marshal(made)
 	return string(raw)

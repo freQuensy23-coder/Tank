@@ -23,7 +23,7 @@ One frozen JSON file:
      "author": "...", "title": "...", "text": "...", "quoted": null, "subtype": null, "author_role": null}}
   ],
   "events": [
-    {"event_id": "E1", "statement": "...", "entities": [], "tokens_mentioned": [], "event_state": "PROPOSED"}
+    {"event_id": "E1", "statement": "...", "entities": [], "tokens_mentioned": []}
   ]
 }
 ```
@@ -34,10 +34,10 @@ One frozen JSON file:
 - `event_id` is the reviewer's event for every item that reaches the router (about crypto, or from a source that is not filtered).
   Items are replayed in clock order: the first item of an event opens it, each later one is a repeat or
   development that must join it. A later item more than 3 days after the event's last item must carry a new
-  event (FR-E-02), otherwise the packet is refused. A routed item without `event_id` opens a session in
-  which no event is extracted, so it never becomes a candidate (03 §3.1).
-- `events` hold what the agent records for the event: the statement of the real-world fact, entities,
-  tokens (registry token ids) and stage. The time an event became known is the clock of the event's first item.
+  event (FR-E-02), otherwise the packet is refused. A routed item without `event_id` names nothing of the
+  registry, so its story never becomes a candidate (03 §3.1).
+- `events` hold what Tank knows about the event: the statement of the real-world fact, entities and
+  tokens (registry token ids). The time an event became known is the clock of the event's first item.
 
 ## Report
 
@@ -53,8 +53,7 @@ The output directory gets `calibration-report.json`, `scored-items.json`, `thres
 - `status` is PASS only when every check passes; only then does `thresholds.proposed.yaml` carry cutoffs.
   The full precision/recall curve is always reported.
 
-First-known times, freshness grades and stages (the rest of V0-B) are the agent's outputs and are checked in
-the session acceptance, not here.
+What the agent decides about an item is not checked here. The dry run shows it (03 §11.1).
 
 `docs/verification/v0b-calibration-2026-10-20/` keeps a packet made from 1403 reviewed items and the scripts
 that made it. It is a record: the scripts need inputs that are not in the repository, and the packet was made

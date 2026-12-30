@@ -23,7 +23,8 @@
     },
     "sealed.jsonl.gz": {
       "cases": 10,
-      "sha256": "98199b757bf78535c26a80f4a37fba6245b649355950a0d4d708eeac3935bde6"
+      "sha256": "5c822053b870e7e64ae7560f37b240b45d713ad0f37d6c51dd91ab93e3cb0070",
+      "edited": "by hand, 2026-12-31: the key cards renamed to decisions and the value WAIT to DO_NOT_SEND, nothing else"
     },
     "single_phase.jsonl.gz": {
       "cases": 160,

@@ -557,7 +557,7 @@ func (s *storm) ask(text string) bool {
 		if n := numberIn(d.text, storyNumber); n >= 0 && !relevant(n) {
 			continue
 		}
-		if d.method == "sendMessage" || d.method == "sendRichMessage" {
+		if d.method == "sendMessage" {
 			able = append(able, d)
 		}
 	}
@@ -572,7 +572,7 @@ func (s *storm) ask(text string) bool {
 	defer s.mu.Unlock()
 	s.updates = append(s.updates, object{"update_id": next.update, "message": object{
 		"message_id": next.message, "date": 1, "chat": object{"id": to.chat}, "from": object{"id": 9}, "text": text,
-		"reply_to_message": object{"message_id": to.id, "from": object{"id": botID}, "text": "card"},
+		"reply_to_message": object{"message_id": to.id, "from": object{"id": botID}, "text": "alert"},
 	}})
 	return true
 }
@@ -617,8 +617,8 @@ func (s *storm) tables() string {
 	return s.read(`SELECT string_agg(relname || '=' || n, ' ' ORDER BY relname) FROM (
 SELECT 'items' AS relname, count(*) AS n FROM items UNION ALL SELECT 'events', count(*) FROM events
 UNION ALL SELECT 'sessions', count(*) FROM agent_sessions UNION ALL SELECT 'messages', count(*) FROM agent_messages
-UNION ALL SELECT 'analyses', count(*) FROM token_analyses UNION ALL SELECT 'cards', count(*) FROM cards
-UNION ALL SELECT 'calls', count(*) FROM calls UNION ALL SELECT 'watches', count(*) FROM watches
+UNION ALL SELECT 'analyses', count(*) FROM token_analyses UNION ALL SELECT 'decisions', count(*) FROM decisions
+UNION ALL SELECT 'milestones', count(*) FROM milestones
 UNION ALL SELECT 'telegram', count(*) FROM telegram_messages UNION ALL SELECT 'targets', count(*) FROM capture_targets) x`)
 }
 
@@ -636,12 +636,12 @@ var always = []rule{
 	{"an input that waits in a session that is not open", `SELECT m.id::text FROM agent_messages m JOIN agent_sessions s USING (session_id) WHERE m.seq IS NULL AND s.status <> 'OPEN'`},
 	{"a running turn in a session that is not open", `SELECT session_id FROM agent_sessions WHERE turn_started_at IS NOT NULL AND status <> 'OPEN'`},
 	{"a failed message without a reason", `SELECT id::text FROM telegram_messages WHERE direction = 'OUT' AND status = 'FAILED' AND coalesce(error, '') = ''`},
-	{"a card without its message", `SELECT event_id || ':' || version FROM cards c WHERE NOT EXISTS (SELECT 1 FROM telegram_messages m WHERE m.dedup_key = 'card:' || c.event_id || ':' || c.version)`},
-	{"a fired watch without its input", `SELECT w.watch_id FROM watches w WHERE w.fired_at IS NOT NULL AND w.status IN ('FIRED') AND w.kind <> 'MILESTONE' AND w.fired_at > (SELECT max(sent_at) - interval '60 days' FROM telegram_messages) AND NOT EXISTS (SELECT 1 FROM agent_messages m WHERE m.dedup_key = 'watch:' || w.watch_id)`},
-	{"a call that was opened", `SELECT call_id FROM calls`},
+	{"an alert without its message", `SELECT decision_id FROM decisions d WHERE d.send AND NOT EXISTS (SELECT 1 FROM telegram_messages m WHERE m.decision_id = d.decision_id)`},
+	{"a date that came without its input", `SELECT milestone_id FROM milestones d WHERE d.status = 'FIRED' AND d.fired_at > (SELECT max(sent_at) - interval '60 days' FROM telegram_messages) AND NOT EXISTS (SELECT 1 FROM agent_messages m WHERE m.dedup_key = 'milestone:' || d.milestone_id)`},
+	{"an item of the analyst without a story", `SELECT item_id FROM items WHERE status = 'WITH_AGENT' AND event_id IS NULL`},
 	{"two inputs of an item", `SELECT session_id || dedup_key FROM agent_messages WHERE dedup_key IS NOT NULL GROUP BY session_id, dedup_key HAVING count(*) > 1`},
 	{"two answers to one question", `SELECT content->>'question' FROM telegram_messages WHERE kind = 'ANSWER' AND content->>'part' = '0' GROUP BY 1 HAVING count(*) > 1`},
-	{"a finished item without a result", `SELECT item_id FROM items i WHERE status = 'DONE' AND coalesce(outcome, '') NOT LIKE 'NO_EVENT%' AND NOT EXISTS (SELECT 1 FROM event_items e WHERE e.item_id = i.item_id)`},
+	{"a finished item without a decision", `SELECT item_id FROM items i WHERE status = 'DONE' AND NOT EXISTS (SELECT 1 FROM decisions d WHERE d.item_id = i.item_id)`},
 }
 
 var atRest = []rule{

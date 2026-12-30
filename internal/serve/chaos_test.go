@@ -310,15 +310,12 @@ const (
 
 var quiet = []rule{
 	{"an event that is quiet for nine days and open", `SELECT e.event_id FROM events e WHERE e.lifecycle = 'OPEN' AND e.last_news_at < @now::timestamptz - interval '9 days'
-AND NOT EXISTS (SELECT 1 FROM calls c WHERE c.event_id = e.event_id AND coalesce(c.closed_at, 'infinity') > @now::timestamptz - interval '9 days')
-AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.event_id = e.event_id AND c.created_at > @now::timestamptz - interval '9 days')
-AND NOT EXISTS (SELECT 1 FROM watches w WHERE w.event_id = e.event_id AND (w.status = 'ARMED' OR w.fired_at > @now::timestamptz - interval '9 days'))`},
-	{"a call that is open for eight days", `SELECT call_id FROM calls WHERE closed_at IS NULL AND opened_at < @now::timestamptz - interval '8 days'`},
-	{"an armed watch after its end", `SELECT watch_id FROM watches WHERE status = 'ARMED' AND expires_at < @now::timestamptz - interval '1 day'`},
+AND NOT EXISTS (SELECT 1 FROM decisions d WHERE d.event_id = e.event_id AND d.created_at > @now::timestamptz - interval '9 days')
+AND NOT EXISTS (SELECT 1 FROM milestones m WHERE m.event_id = e.event_id AND (m.status = 'ARMED' OR m.fired_at > @now::timestamptz - interval '9 days'))`},
+	{"an armed date that has passed", `SELECT milestone_id FROM milestones WHERE status = 'ARMED' AND due_at < @now::timestamptz - interval '1 day'`},
 	{"a closed session with a message older than 92 days", `SELECT m.id::text FROM agent_messages m JOIN agent_sessions s USING (session_id)
 WHERE s.status = 'CLOSED' AND s.closed_at < @now::timestamptz - interval '92 days'`},
-	{"an analysis older than 92 days without a card", `SELECT analysis_id FROM token_analyses a WHERE created_at < @now::timestamptz - interval '92 days'
-AND NOT EXISTS (SELECT 1 FROM cards c WHERE a.analysis_id = ANY (c.analysis_ids))`},
+	{"an analysis older than 92 days", `SELECT analysis_id FROM token_analyses WHERE created_at < @now::timestamptz - interval '92 days'`},
 	{"a capture target that expired 92 days ago", `SELECT event_id || ' ' || token_id FROM capture_targets WHERE expires_at < @now::timestamptz - interval '92 days'`},
 }
 

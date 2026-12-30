@@ -16,16 +16,9 @@ import (
 const guideFile = "config/skills/tank-data/references/DATA_GUIDE.md"
 
 var (
-	goneTool = regexp.MustCompile(`\b(?:record_event|add_observation|set_assessment|set_beneficiaries|get_decision|publish_card)\b`)
-	toolRow  = regexp.MustCompile("(?m)^\\| `([a-z_]+)\\(")
-	sqlBlock = regexp.MustCompile("(?s)```sql\n(.*?)```")
-	gone     = regexp.MustCompile(`\b(?:(?:ingest|evt|ana|ops|reg|scout|qa)\.[a-z_]+\b|` +
-		`out\.(?:alerts|deliveries|ops_notices|ops_cards|evidence_bundles|reaction_checkpoints|user_questions)|` +
-		`(?:source_items|event_observations|state_changes|ems_assessments|capture_chains_v|beneficiary_maps|beneficiary_edges|` +
-		`watch_conditions|market_truth_assessments|reaction_checkpoints|evidence_bundles|ops_notices|ops_cards|user_questions|` +
-		`expansion_proposals|tool_calls|session_reservations|hot_tokens|capture_gaps|backfill_runs|capture_requests|` +
-		`oi_obs|funding_obs|tickers_24h|token_context_proposals|semantic_fingerprint|storage_key)\b|` +
-		`mkt\.(?:supply_obs|unlocks)|tank-scout-reviewer|propose_pattern|record_review)`)
+	toolRow   = regexp.MustCompile("(?m)^\\| `([a-z_]+)\\(")
+	toolNamed = regexp.MustCompile("`([a-z]{3,}(?:_[a-z]+)+)\\(")
+	sqlBlock  = regexp.MustCompile("(?s)```sql\n(.*?)```")
 )
 
 type example struct{ file, statement string }
@@ -59,8 +52,8 @@ func skillFiles(t *testing.T) []string {
 
 func texts(t *testing.T) []string {
 	t.Helper()
-	names := append(skillFiles(t), "README.md", "AGENTS.md", "todo.md")
-	for _, pattern := range []string{"0*_Tank_*.md", "Tank_V0_*.md", "docs/*.md", "diagrams/*.svg"} {
+	names := append(skillFiles(t), "README.md", "AGENTS.md")
+	for _, pattern := range []string{"0*_Tank_*.md", "docs/*.md"} {
 		found, err := filepath.Glob(filepath.Join(testkit.RepoRoot(t), pattern))
 		if err != nil {
 			t.Fatal(err)
@@ -79,6 +72,22 @@ func texts(t *testing.T) []string {
 	return names
 }
 
+func declaredTools(t *testing.T) []string {
+	t.Helper()
+	var declared []struct {
+		Name string `json:"name"`
+	}
+	if err := json.Unmarshal([]byte(read(t, "config/skills/tank-event-analyst/tools.json")), &declared); err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, tool := range declared {
+		names = append(names, tool.Name)
+	}
+	slices.Sort(names)
+	return names
+}
+
 func examples(t *testing.T) []example {
 	t.Helper()
 	var found []example
@@ -94,51 +103,34 @@ func examples(t *testing.T) []example {
 	return found
 }
 
-func TestNoTextNamesATableThatIsGone(t *testing.T) {
+func TestEveryToolNamedInATextExists(t *testing.T) {
+	declared := declaredTools(t)
 	for _, name := range texts(t) {
 		for number, line := range strings.Split(read(t, name), "\n") {
-			if found := gone.FindString(line); found != "" {
-				t.Errorf("%s:%d names %q", name, number+1, found)
+			for _, found := range toolNamed.FindAllStringSubmatch(line, -1) {
+				if !slices.Contains(declared, found[1]) {
+					t.Errorf("%s:%d names the tool %q, which tools.json does not declare", name, number+1, found[1])
+				}
 			}
 		}
 	}
 }
 
-func TestNoTextNamesAToolThatIsGone(t *testing.T) {
-	names := append(texts(t), "diagrams/tank_v0_product_view.json", "config/thresholds.yaml", "config/agent.yaml")
-	for _, name := range names {
-		for number, line := range strings.Split(read(t, name), "\n") {
-			if found := goneTool.FindString(line); found != "" {
-				t.Errorf("%s:%d names the tool %q", name, number+1, found)
-			}
-		}
-	}
-}
-
-func TestTheDesignListsTheToolsOfTheAnalyst(t *testing.T) {
-	var declared []struct {
-		Name string `json:"name"`
-	}
-	if err := json.Unmarshal([]byte(read(t, "config/skills/tank-event-analyst/tools.json")), &declared); err != nil {
-		t.Fatal(err)
-	}
-	var want, documented []string
-	for _, tool := range declared {
-		want = append(want, tool.Name)
-	}
+func TestTheDesignListsTheToolsOfTheAgent(t *testing.T) {
+	want := declaredTools(t)
+	var documented []string
 	_, table, _ := strings.Cut(read(t, "03_Tank_V0_Technical_Design.md"), "\nTools, all executed inside Tank;")
 	table, _, _ = strings.Cut(table, "\nTool arguments and the agent's context.")
 	for _, row := range toolRow.FindAllStringSubmatch(table, -1) {
 		documented = append(documented, row[1])
 	}
-	slices.Sort(want)
 	slices.Sort(documented)
 	if len(want) == 0 || !slices.Equal(documented, want) {
 		t.Errorf("the design lists the tools %v, tools.json declares %v", documented, want)
 	}
 }
 
-func TestTheSkillsAreThoseOfTheAnalyst(t *testing.T) {
+func TestTheSkillsAreThoseOfTheAgent(t *testing.T) {
 	folders, err := os.ReadDir(filepath.Join(testkit.RepoRoot(t), "config", "skills"))
 	if err != nil {
 		t.Fatal(err)
@@ -152,20 +144,14 @@ func TestTheSkillsAreThoseOfTheAnalyst(t *testing.T) {
 	}
 }
 
-func TestTheSkillAllowsWhatTheToolsAllow(t *testing.T) {
+func TestTheSkillAsksForOneDecision(t *testing.T) {
 	skill := read(t, "config/skills/tank-event-analyst/SKILL.md")
-	for start, wanted := range map[string]string{
-		"- `schedule_milestone`: ":        "It works at any time",
-		"- Collect no market data, ":      "see `schedule_milestone` below",
-		"`propose_token_context_edit` ":   "record it first with `report_event`",
-		"- `not_confirmed` ":              "whenever no source is `verified`",
-		"- Look beyond the token ":        "`who_else`",
-		"When the answer is POSSIBLY_THE": "`same_as`",
+	for _, wanted := range []string{
+		"1. **Is it new?**", "2. **Is it true?**", "3. **Is it a reason to act?**", "End with one call of `decide`.",
+		"DO_NOT_SEND", "`same_story_as`", "`schedule_milestone`", "Start the text with \"Correction\"",
 	} {
-		_, rest, _ := strings.Cut(skill, "\n"+start)
-		line, _, _ := strings.Cut(rest, "\n")
-		if !strings.Contains(line, wanted) {
-			t.Errorf("the line %q of the skill does not say %q: %q", start, wanted, line)
+		if !strings.Contains(skill, wanted) {
+			t.Errorf("the skill does not say %q", wanted)
 		}
 	}
 }
@@ -173,8 +159,8 @@ func TestTheSkillAllowsWhatTheToolsAllow(t *testing.T) {
 func TestTheGuideKeepsTheHeadingsOfRefusals(t *testing.T) {
 	guide := read(t, guideFile)
 	for _, heading := range []string{
-		"# Finding record IDs for tool arguments", "## Source document by URL", "## The current event", "## Claims of an event",
-		"## Events by statement, time or token", "## Watch conditions of an event", "## Registry keys", "# Executable sandbox access",
+		"# Finding record IDs for tool arguments", "## Source document by URL", "## The event of an article",
+		"## Events by statement, time or token", "## Registry keys", "# Executable sandbox access",
 	} {
 		if !strings.Contains(guide, "\n"+heading+"\n") {
 			t.Errorf("the guide has no heading %q", heading)

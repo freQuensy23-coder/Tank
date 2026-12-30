@@ -11,8 +11,8 @@ type Document struct {
 	Items       []record.Record
 	Events      []record.Record
 	Analyses    []record.Record
-	Cards       []record.Record
-	Watches     []record.Record
+	Decisions   []record.Record
+	Milestones  []record.Record
 	ToolResults []record.Record
 }
 
@@ -23,8 +23,8 @@ type section struct {
 
 func (d *Document) sections() []section {
 	return []section{
-		{"items", &d.Items}, {"events", &d.Events}, {"analyses", &d.Analyses}, {"cards", &d.Cards},
-		{"watches", &d.Watches}, {"tool_results", &d.ToolResults},
+		{"items", &d.Items}, {"events", &d.Events}, {"analyses", &d.Analyses}, {"decisions", &d.Decisions},
+		{"milestones", &d.Milestones}, {"tool_results", &d.ToolResults},
 	}
 }
 

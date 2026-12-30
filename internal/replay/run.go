@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	defaultDeadline = 480 * time.Second
+	defaultDeadline = time.Hour
 	cleanupLimit    = 60 * time.Second
 	connections     = 16
 	alertsChatID    = -1
@@ -44,6 +44,7 @@ type run struct {
 	tools    *recorded
 	abort    *abort
 	telegram *telegram
+	news     received
 	working  sync.WaitGroup
 }
 
@@ -183,13 +184,7 @@ func (r *run) collect(ctx context.Context, report *Report, failure error) error 
 }
 
 func (r *run) close(ctx context.Context) error {
-	if r.services == nil {
-		return nil
-	}
-	if r.services.Timer != nil {
-		r.services.Timer.Close()
-	}
-	if r.services.Close == nil {
+	if r.services == nil || r.services.Close == nil {
 		return nil
 	}
 	closing, cancel := context.WithTimeout(context.WithoutCancel(ctx), cleanupLimit)

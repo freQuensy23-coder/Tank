@@ -1,6 +1,7 @@
 package config
 
 import (
+	"cmp"
 	"net/url"
 	"time"
 
@@ -52,6 +53,8 @@ type SandboxSettings struct {
 	Network     string
 	Volume      string
 	PostgresIP  string
+	Host        string
+	Database    string
 	CPUs        float64
 	MemoryMiB   int
 	PidsLimit   int
@@ -88,10 +91,9 @@ func (s Settings) AgentDatabaseURL() Secret {
 	role, password, host, database := "tank_agent", s.AgentDBPassword, "postgres", "tank"
 	if s.Replay {
 		role, password, database = "tank_replay_agent", s.ReplayAgentDBPassword, "tank_replay"
-		if s.Sandbox.PostgresIP != "" {
-			host = s.Sandbox.PostgresIP
-		}
+		host = cmp.Or(s.Sandbox.PostgresIP, host)
 	}
+	host, database = cmp.Or(s.Sandbox.Host, host), cmp.Or(s.Sandbox.Database, database)
 	if password == "" {
 		return ""
 	}

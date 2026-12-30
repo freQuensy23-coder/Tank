@@ -8,7 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path"
-	"slices"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -56,9 +56,9 @@ func published(t testing.TB, name, port string) string {
 	return address
 }
 
-func postgres(t *testing.T, network string) string {
+func server(t *testing.T, network string) (name, service string) {
 	t.Helper()
-	name := unique("pg")
+	name = unique("pg")
 	dockerLater(t, "rm", "-f", "-v", name)
 	docker(t, "run", "-d", "--name", name, "--network", network, "--network-alias", "postgres",
 		"-p", "127.0.0.1::5432", "-e", "POSTGRES_PASSWORD="+adminSecret, "-e", "POSTGRES_DB=tank_test_admin", "postgres:16-bookworm")
@@ -66,15 +66,26 @@ func postgres(t *testing.T, network string) string {
 	testkit.Eventually(t, 2*time.Minute, func() bool {
 		return exec.Command("docker", "exec", name, "pg_isready", "-h", "127.0.0.1", "-U", "postgres").Run() == nil
 	})
-	service := testkit.PostgresURL(t)
-	template, err := pgx.ParseConfig(service)
-	must(t, err)
-	create := exec.Command("docker", "exec", "-i", name, "psql", "-U", "postgres", "-d", "tank_test_admin", "-v", "ON_ERROR_STOP=1")
-	create.Stdin = strings.NewReader(`CREATE DATABASE tank OWNER tank TEMPLATE ` + template.Database + `;
-ALTER ROLE tank_agent PASSWORD '` + agentSecret + `';`)
-	if output, err := create.CombinedOutput(); err != nil {
+	service = testkit.PostgresURL(t)
+	psql(t, name, `ALTER ROLE tank_agent PASSWORD '`+agentSecret+`';`)
+	return name, service
+}
+
+func psql(t *testing.T, server, statement string) {
+	t.Helper()
+	run := exec.Command("docker", "exec", "-i", server, "psql", "-U", "postgres", "-d", "tank_test_admin", "-v", "ON_ERROR_STOP=1")
+	run.Stdin = strings.NewReader(statement)
+	if output, err := run.CombinedOutput(); err != nil {
 		t.Fatalf("psql: %v\n%s", err, output)
 	}
+}
+
+func postgres(t *testing.T, network string) string {
+	t.Helper()
+	name, service := server(t, network)
+	template, err := pgx.ParseConfig(service)
+	must(t, err)
+	psql(t, name, `CREATE DATABASE tank OWNER tank TEMPLATE `+template.Database+`;`)
 	return strings.Replace(service, "/"+template.Database, "/tank", 1)
 }
 
@@ -110,10 +121,15 @@ func sandboxImage() string {
 
 func newDockerWorld(t *testing.T) *world {
 	t.Helper()
+	return dockerWorld(t, postgres)
+}
+
+func dockerWorld(t *testing.T, start func(t *testing.T, network string) string) *world {
+	t.Helper()
 	network := unique("net")
 	docker(t, "network", "create", network)
 	dockerLater(t, "network", "rm", network)
-	database, market := postgres(t, network), clickhouse(t, network)
+	database, market := start(t, network), clickhouse(t, network)
 	w := newWorld(t, database, market, "")
 	w.settings["TANK_SANDBOX_IMAGE"], w.settings["TANK_SANDBOX_NETWORK"] = sandboxImage(), network
 	w.settings["TANK_AGENT_DB_PASSWORD"] = agentSecret
@@ -149,12 +165,12 @@ func (s *service) until(what string, ok func() bool) {
 	})
 }
 
-func (s *service) finished(kind string, turns string) {
+func (s *service) decided(kind string) {
 	s.w.t.Helper()
-	s.until("the "+kind+" turn", func() bool {
-		return s.w.text(`SELECT count(*) FROM agent_messages i WHERE i.kind = 'INPUT' AND i.content->'payload'->>'kind' = $1 AND EXISTS (
-SELECT 1 FROM agent_messages a WHERE a.session_id = i.session_id AND a.seq > i.seq AND a.kind = 'ASSISTANT'
-AND NOT EXISTS (SELECT 1 FROM agent_messages c WHERE c.session_id = a.session_id AND c.seq > a.seq))`, kind) == turns
+	s.until("the decision of the "+kind+" turn", func() bool {
+		return s.w.text(`SELECT count(*) FROM agent_messages i JOIN decisions d ON d.session_id = i.session_id AND d.news_key = i.dedup_key
+JOIN agent_sessions s ON s.session_id = i.session_id
+WHERE i.kind = 'INPUT' AND i.content->'payload'->>'kind' = $1 AND s.turn_started_at IS NULL`, kind) == "1"
 	})
 }
 
@@ -165,22 +181,16 @@ func (w *world) story() *service {
 		return w.text(`SELECT count(*) FROM feeds WHERE last_ok_at IS NOT NULL`) == "2"
 	})
 	w.publish(company, "Uniswap launches a fee switch", "Uniswap launches a fee switch for the UNI token.")
-	s.until("the card", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'CARD' AND status = 'SENT'`) == "1"
+	s.until("the alert", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE kind = 'ALERT' AND status = 'SENT'`) == "1"
 	})
-	s.finished("NEW_ITEM", "1")
-	s.until("the research report", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE dedup_key LIKE 'report:%' AND status = 'SENT'`) == "1"
-	})
-	s.finished("RESEARCH", "1")
+	s.decided("NEW_ITEM")
 	w.publish(paper, "Uniswap fee switch is confirmed", "Uniswap confirms the launch of the fee switch for the UNI token.")
 	s.until("the second item", func() bool { return w.text(`SELECT count(*) FROM items WHERE status = 'DONE'`) == "2" })
-	s.until("the watch", func() bool {
-		return w.text(`SELECT count(*) FROM watches WHERE kind = 'REVIEW' AND status = 'FIRED'`) == "1"
-	})
-	s.finished("CONDITION_FIRED", "1")
-	cards := w.messages(alertsChat)
-	w.reply(cards[len(cards)-1].id, "Is the switch live?")
+	s.until("the date", func() bool { return w.text(`SELECT count(*) FROM milestones WHERE status = 'FIRED'`) == "1" })
+	s.decided("MILESTONE")
+	alerts := w.messages(alertsChat)
+	w.reply(alerts[len(alerts)-1].id, "Is the switch live?")
 	s.until("the answer", func() bool {
 		return w.text(`SELECT count(*) FROM telegram_messages WHERE dedup_key LIKE 'answer:%' AND status = 'SENT'`) == "1"
 	})
@@ -193,35 +203,34 @@ func (w *world) settled() {
 	w.is("2", `SELECT count(*) FROM items WHERE status = 'DONE'`)
 	w.is("1", `SELECT count(*) FROM events`)
 	w.is("1", `SELECT count(*) FROM agent_sessions`)
-	w.is("2", `SELECT count(*) FROM event_items`)
-	w.is("1", `SELECT count(*) FROM cards`)
-	w.is("1", `SELECT count(*) FROM watches WHERE kind = 'REVIEW'`)
-	w.is("1", `SELECT count(*) FROM token_analyses WHERE decision IS NULL`)
-	w.is("CONDITION_FIRED ITEM_ADDED NEW_ITEM RESEARCH USER_QUESTION",
+	w.is("2", `SELECT count(*) FROM items JOIN agent_sessions USING (session_id, event_id)`)
+	w.is("3 1", `SELECT count(*) || ' ' || count(*) FILTER (WHERE send) FROM decisions`)
+	w.is("1", `SELECT count(*) FROM milestones`)
+	w.is("1", `SELECT count(*) FROM token_analyses`)
+	w.is("Uniswap switches the protocol fee on.", `SELECT statement FROM events`)
+	w.is("ITEM_ADDED MILESTONE NEW_ITEM USER_QUESTION",
 		`SELECT string_agg(content->'payload'->>'kind', ' ' ORDER BY content->'payload'->>'kind' COLLATE "C") FROM agent_messages WHERE kind = 'INPUT'`)
 	w.is("0", `SELECT count(*) FROM (SELECT 1 FROM agent_messages WHERE kind = 'TOOL_RESULT' GROUP BY call_id HAVING count(*) > 1) twice`)
 	w.is("0", `SELECT count(*) FROM agent_messages, json_array_elements(content->'content_blocks') b WHERE kind = 'ASSISTANT'
 AND b->>'type' = 'function_tool_call' AND NOT EXISTS (SELECT 1 FROM agent_messages r WHERE r.kind = 'TOOL_RESULT'
   AND r.call_id = b->'function_tool_call'->>'call_id')`)
-	w.is("1", `SELECT count(*) FROM telegram_messages WHERE kind = 'CARD'`)
-	w.is("answer:1 report:1", `SELECT string_agg(k || ':' || n, ' ' ORDER BY k) FROM (
-SELECT split_part(dedup_key, ':', 1) AS k, count(*) AS n FROM telegram_messages WHERE kind = 'ANSWER' GROUP BY 1) x`)
-	w.is("1", `SELECT count(*) FROM telegram_messages r JOIN telegram_messages c ON c.kind = 'CARD' AND c.message_id = r.reply_to
-WHERE r.dedup_key LIKE 'report:%' AND r.session_id = (SELECT session_id FROM agent_sessions)`)
+	w.is("1", `SELECT count(*) FROM telegram_messages m JOIN decisions d USING (decision_id) WHERE m.kind = 'ALERT' AND d.send`)
+	w.is("1", `SELECT count(*) FROM telegram_messages WHERE kind = 'ANSWER'`)
+	w.is("2", `SELECT count(*) FROM telegram_messages WHERE kind = 'ITEM'`)
 	w.is("1", `SELECT count(*) FROM telegram_messages WHERE direction = 'IN'`)
 	read := w.text(`SELECT content->>'text' FROM agent_messages WHERE kind = 'TOOL_RESULT' AND tool = 'bash' AND tool_status = 'OK' ORDER BY seq LIMIT 1`)
-	if !strings.Contains(read, "news 1\nfact ") || !strings.Contains(read, "klines 0") {
+	if !strings.Contains(read, "news 1\nstory Uniswap ") || !strings.Contains(read, "klines 0") {
 		w.t.Errorf("the script read %q", read)
 	}
 	w.sound()
 }
 
-func TestNewsBecomesACardAndAnAnswer(t *testing.T) {
+func TestNewsBecomesAnAlertAndAnAnswer(t *testing.T) {
 	w := newDockerWorld(t)
 	s := w.story()
 	s.process.stop()
 	w.settled()
-	if sent := w.messages(alertsChat); len(sent) != 3 {
+	if sent := w.messages(alertsChat); len(sent) != 2 {
 		t.Errorf("the alerts chat got %d messages: %+v", len(sent), sent)
 	}
 }
@@ -229,13 +238,14 @@ func TestNewsBecomesACardAndAnAnswer(t *testing.T) {
 func TestKilledAtEveryStep(t *testing.T) {
 	w := newDockerWorld(t)
 	steps := []string{
-		"feed:" + company, "classify:relevant", "firecrawl", "sandbox:NEW_ITEM", "send:card", "send:report", "feed:" + paper, "classify:same_event", "question shown", "question stored", "send:answer",
+		"feed:" + company, "classify:relevant", "firecrawl", "sandbox:NEW_ITEM", "send:alert", "feed:" + paper, "classify:same_event", "question shown", "question stored", "send:answer",
 	}
 	for kind, tools := range plans {
-		for _, tool := range append(slices.Clone(tools), "final") {
+		for _, tool := range tools {
 			steps = append(steps, "model:"+kind+":"+tool)
 		}
 	}
+	steps = append(steps, "model:QUESTION:final")
 	w.arm(steps...)
 	s := w.story()
 	s.process.stop()
@@ -250,7 +260,7 @@ func TestKilledAtEveryStep(t *testing.T) {
 	for _, m := range w.messages(alertsChat) {
 		sent[w.sending(m.body)]++
 	}
-	if len(sent) != 3 || sent["card"] != 2 || sent["report"] != 2 || sent["answer"] != 2 {
+	if len(sent) != 2 || sent["alert"] != 2 || sent["answer"] != 2 {
 		t.Errorf("a message whose sending was killed is sent once more, the alerts chat got %v", sent)
 	}
 	t.Logf("%d kills: %v", s.kills, w.sprung)
@@ -285,13 +295,12 @@ func TestWhatWaitedIsSentOnceAfterARestart(t *testing.T) {
 	}
 	closed.Store(false)
 	p = w.start()
-	w.until("the card", func() bool {
-		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('CARD', 'ITEM')`) == "2"
+	w.until("the alert", func() bool {
+		return w.text(`SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('ALERT', 'ITEM')`) == "2"
 	})
 	p.stop()
-	cards := slices.DeleteFunc(w.messages(alertsChat), func(m sentMessage) bool { return w.sending(m.body) != "card" })
-	if len(cards) != 1 {
-		t.Errorf("sent %d cards", len(cards))
+	if alerts := w.messages(alertsChat); len(alerts) != 1 {
+		t.Errorf("sent %d alerts", len(alerts))
 	}
 	w.is(strconv.Itoa(len(w.messages(opsChat))), `SELECT count(*) FROM telegram_messages WHERE status = 'SENT' AND kind IN ('ITEM', 'NOTICE')`)
 }
@@ -347,4 +356,61 @@ func TestAFreshReplayReadsItsOwnDatabase(t *testing.T) {
 		t.Errorf("left behind: %s", left)
 	}
 	w.sound()
+}
+
+func TestADryRunListsWhatWouldBeSent(t *testing.T) {
+	w := dockerWorld(t, func(t *testing.T, network string) string {
+		_, service := server(t, network)
+		return service
+	})
+	articles, list := filepath.Join(w.folder, "articles.jsonl"), filepath.Join(w.folder, "list.md")
+	must(t, os.WriteFile(articles, []byte(`{"case":"fees","source_id":"S21","external_id":"a","url":"https://tether.io/news/fee","title":"Uniswap launches a fee switch","body":"Uniswap launches a fee switch for the UNI token.","observed_at":"2026-03-01T12:00:00Z","card_before":true}
+{"case":"fees","source_id":"S33","external_id":"b","title":"Uniswap fee switch is confirmed","body":"Uniswap confirms the launch of the fee switch for the UNI token.","observed_at":"2026-03-03T09:00:00Z"}
+{"source_id":"S21","external_id":"c","title":"Uniswap launches a fee switch","body":"Uniswap launches a fee switch for the UNI token.","observed_at":"2026-02-10T08:00:00Z"}
+`), 0o600))
+	address := os.Getenv("TANK_TEST_DATABASE_URL")
+	shown, code := w.output("dry-run", "decide", "--server-url", address, "--items", articles, "--out", list, "--parallel", "2")
+	if code != 0 {
+		t.Fatalf("exit %d\n%s\n%s", code, shown, w.seen())
+	}
+	raw, err := os.ReadFile(list)
+	must(t, err)
+	for _, want := range []string{
+		"- Card before: yes\n- **Would send**:\n  > Uniswap switched the protocol fee on", "- Source: <https://tether.io/news/fee>",
+		"- **Would not send**: Nothing in it is new.", "- 3 articles, 1 with a card before\n- 2 would be sent, 1 would not be sent, 0 without a decision",
+	} {
+		if !strings.Contains(string(raw), want) {
+			t.Errorf("the list has no %q:\n%s", want, raw)
+		}
+	}
+	for _, want := range []string{
+		"This is a rehearsal. Now it is 2026-03-01 12:00 UTC.", "This is a rehearsal. Now it is 2026-02-10 08:0", "until 2026-03-01 12:3",
+		"until 2026-03-03 09:", "until 2026-02-10 08:3", "Ignore what is dated after 2026-03-01 12:0",
+	} {
+		if !strings.Contains(w.requested(), want) {
+			t.Errorf("the model was not told %q", want)
+		}
+	}
+	if seen := w.seen(); !strings.Contains(seen, "news 1\nstory Uniswap ") || strings.Contains(seen, "news 2") || strings.Contains(seen, "news 3") {
+		t.Errorf("the scripts read\n%s", seen)
+	}
+	if n := w.called("api.telegram.org"); n != 0 {
+		t.Errorf("the dry run called Telegram %d times", n)
+	}
+	w.is("0", `SELECT count(*) FROM pg_database WHERE datname LIKE 'tank_dry_run_%'`)
+	if left := docker(t, "ps", "-aq", "--filter", labels, "--filter", "network="+w.settings["TANK_SANDBOX_NETWORK"]); left != "" {
+		t.Errorf("left behind: %s", left)
+	}
+	w.sound()
+}
+
+func TestADryRunRefusesTheServerOfTank(t *testing.T) {
+	w := newDockerWorld(t)
+	articles := filepath.Join(w.folder, "articles.jsonl")
+	must(t, os.WriteFile(articles, []byte(`{"source_id":"S21","external_id":"a","title":"News","observed_at":"2026-03-01T12:00:00Z"}`), 0o600))
+	text, code := w.output("dry-run", "route", "--server-url", os.Getenv("TANK_TEST_DATABASE_URL"), "--items", articles,
+		"--out", filepath.Join(w.folder, "groups.jsonl"))
+	if code != 1 || !strings.Contains(text, "The server holds the database tank") {
+		t.Errorf("exit %d\n%s", code, text)
+	}
 }

@@ -60,7 +60,9 @@ func (a *App) Reanalysis(ctx context.Context) (*pipeline.Pipeline, error) {
 	if err != nil {
 		return nil, err
 	}
-	return pipeline.New(pipeline.Deps{Store: a.Store, Gen: a.Gen, Clock: a.Clock, Log: a.Log, Sessions: noSessions{}, OpsCards: cards})
+	return pipeline.New(pipeline.Deps{
+		Store: a.Store, Gen: a.Gen, Clock: a.Clock, IDs: a.IDs, Log: a.Log, Sessions: noSessions{}, OpsCards: cards,
+	})
 }
 
 func (a *App) TokenSheets() (*tokensheet.Service, error) {

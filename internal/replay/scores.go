@@ -15,7 +15,8 @@ import (
 const (
 	scoreVersion = "replay"
 
-	freshEventsSQL = `SELECT * FROM tank.events ORDER BY event_id COLLATE "C"`
+	freshEventsSQL = `SELECT event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at
+FROM tank.events ORDER BY event_id COLLATE "C"`
 )
 
 type classifier struct {

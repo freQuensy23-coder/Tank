@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASE_COMMIT = "3a7f05ddce2c5b9d6f49b9c43364e8b4ff878f96"
+BASE_COMMIT = "213c2bf5ecff190f9f822b907f35f6afefe8a8d8"
 BASE, NEXT = "a" * 40, "c" * 40
 NAMES = ("tank", "tank-capture", "tank-postgres", "tank-clickhouse", "tank-sandbox")
 PERPS = [
@@ -41,6 +41,49 @@ MIGRATIONS = "internal/store/migrations"
 MIGRATION = """CREATE TABLE tank.rehearsal_marks (mark text PRIMARY KEY);
 GRANT SELECT, INSERT ON tank.rehearsal_marks TO tank;
 """
+FILLED = """BEGIN;
+INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, class, major_at, known_at, last_news_at)
+ VALUES ('EVT-REHEARSAL1', 'A story with a delivered card', 'OPEN', 'RUMOR', false, 'LOW', 'MAJOR', now(), now(), now());
+INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
+ VALUES ('SES-REHEARSAL1', 'EVT-REHEARSAL1', 'OPEN', now(), now(), '{}', 'rehearsal', 'rehearsal'),
+ ('SES-REHEARSAL2', NULL, 'OPEN', now(), now(), '{}', 'rehearsal', 'rehearsal');
+INSERT INTO tank.items (item_id, source_id, external_id, title, body, content_hash, observed_at, status, relevance, session_id)
+ VALUES ('ITM-REHEARSAL2', 'S01', 'story-2', 'An article in work', 'Nothing happened.', 'story-2', now(), 'WITH_AGENT', 0.9, 'SES-REHEARSAL2');
+INSERT INTO tank.agent_messages (session_id, kind, dedup_key, priority, content)
+ VALUES ('SES-REHEARSAL2', 'INPUT', 'item:ITM-REHEARSAL2', 1, '{"payload": {"kind": "NEW_ITEM", "item_id": "ITM-REHEARSAL2"}}');
+INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, session_id, build, created_at)
+ VALUES ('EVT-REHEARSAL1', 1, 'FULL', 'MAJOR', '{}', '{"text": "A delivered card"}', '{}', '{}', true, 'SES-REHEARSAL1', 'rehearsal', now());
+INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, message_id, event_id, card_version, status, created_at, sent_at)
+ VALUES ('OUT', 'CARD', 'card:EVT-REHEARSAL1:1', -2001, 1, 'EVT-REHEARSAL1', 1, 'SENT', now(), now());
+INSERT INTO tank.watches (watch_id, event_id, token_id, kind, origin, text, expr, due_at, expires_at, status, created_at) VALUES
+ ('CND-REHEARSAL1', 'EVT-REHEARSAL1', NULL, 'MILESTONE', 'ANALYST', 'The vote ends', NULL, now() + interval '3 days', now() + interval '4 days', 'ARMED', now()),
+ ('CND-REHEARSAL2', 'EVT-REHEARSAL1', 'ondo:ONDO', 'METRIC', 'ANALYST', 'It is live', '{"metric": "event.state", "op": "==", "value": "LIVE"}',
+  NULL, now() + interval '4 days', 'ARMED', now());
+COMMIT;"""
+DECIDED = """BEGIN;
+INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at) VALUES
+ ('EVT-REHEARSAL3', 'A story with a message that waits', 'OPEN', now(), now()), ('EVT-REHEARSAL4', 'A story in research', 'OPEN', now(), now());
+INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, turn_attempts, next_turn_at, sheet_revisions, model, prompt_version)
+ VALUES ('SES-REHEARSAL3', 'EVT-REHEARSAL3', 'OPEN', now(), now(), 0, NULL, '{}', 'rehearsal', 'rehearsal'),
+ ('SES-REHEARSAL4', 'EVT-REHEARSAL4', 'OPEN', now(), now(), 1, now() + interval '1 hour', '{}', 'rehearsal', 'rehearsal');
+INSERT INTO tank.items (item_id, source_id, external_id, title, body, content_hash, observed_at, status, relevance, session_id, event_id) VALUES
+ ('ITM-REHEARSAL3', 'S01', 'story-3', 'A decided article', 'Something happened.', 'story-3', now(), 'DONE', 0.9, 'SES-REHEARSAL3', 'EVT-REHEARSAL3'),
+ ('ITM-REHEARSAL4', 'S01', 'story-4', 'An article in research', 'Nothing happened.', 'story-4', now(), 'WITH_AGENT', 0.9, 'SES-REHEARSAL4', 'EVT-REHEARSAL4');
+INSERT INTO tank.agent_messages (session_id, seq, kind, dedup_key, priority, content)
+ SELECT 'SES-REHEARSAL' || n, 1, 'INPUT', 'item:ITM-REHEARSAL' || n, 2,
+ json_build_object('payload', json_build_object('kind', 'NEW_ITEM', 'item_id', 'ITM-REHEARSAL' || n), 'text', 'An article') FROM generate_series(3, 4) n;
+INSERT INTO tank.agent_messages (session_id, kind, dedup_key, priority, content)
+ SELECT session_id, 'INPUT', 'continue:' || id, 1, json_build_object('payload', json_build_object('kind', 'CONTINUE', 'why', 'INTERRUPTED',
+ 'news_kind', 'NEW_ITEM', 'news_key', dedup_key, 'item_id', 'ITM-REHEARSAL4', 'spent_seconds', 60))
+ FROM tank.agent_messages WHERE session_id = 'SES-REHEARSAL4';
+INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, send, text, source_url, reason, model, prompt_version, build, created_at)
+ VALUES ('DEC-REHEARSAL3', 'EVT-REHEARSAL3', 'SES-REHEARSAL3', 'item:ITM-REHEARSAL3', 'ITM-REHEARSAL3', true, 'The rehearsal alert.',
+ 'https://example.org/', 'It is new.', 'rehearsal', 'rehearsal', 'rehearsal', now());
+INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, event_id, decision_id, session_id, status, next_attempt_at, created_at)
+ VALUES ('OUT', 'ALERT', 'alert:DEC-REHEARSAL3', -2001, 'EVT-REHEARSAL3', 'DEC-REHEARSAL3', 'SES-REHEARSAL3', 'PENDING', now() + interval '30 minutes', now());
+INSERT INTO tank.milestones (milestone_id, event_id, text, due_at, status, created_at)
+ VALUES ('MST-REHEARSAL3', 'EVT-REHEARSAL3', 'The unlock', now() + interval '3 days', 'ARMED', now());
+COMMIT;"""
 SEED = """INSERT INTO mkt.klines_1m (instrument_id, token_id, venue, open_time, o, h, l, c, volume_native, complete, recorded_at, _version)
  SELECT 'okx:spot:ONDO', 'ondo:ONDO', 'okx', toStartOfMinute(now()) - toIntervalHour(number), 1.5, 2, 1, 1.75, number, true,
  now() - toIntervalHour(number) + 61, 1 FROM numbers(5000) SETTINGS max_partitions_per_insert_block = 0;
@@ -460,6 +503,7 @@ class Rehearsal:
         )
         self.market(SEED)
         self.queue(12, after=6 * 3600)
+        self.sql(FILLED)
         from checks import LEFT
 
         for name, text in LEFT.items():
@@ -518,6 +562,8 @@ def scenario(r):
     from checks import (
         checks_of_a_release,
         checks_of_the_replay_step,
+        checks_of_the_rows_handed_back,
+        checks_of_the_rows_taken_over,
         checks_of_the_sessions,
         one_capture_takes_over,
     )
@@ -549,11 +595,13 @@ def scenario(r):
     r.queue(40, after=0)
     one_capture_takes_over(r, r.deploy(NEXT))
     checks_of_a_release(r, NEXT, ahead=False)
+    checks_of_the_rows_taken_over(r)
     r.delivered()
     checks_of_the_sessions(r)
     checks_of_the_replay_step(r)
 
     r.say("back to the first release by hand")
+    r.sql(DECIDED)
     r.queue(40, after=0)
     one_capture_takes_over(r, r.deploy(BASE))
     checks_of_a_release(r, BASE, ahead=True)
@@ -561,6 +609,7 @@ def scenario(r):
     assert r.waiting() == waiting
     r.sql("UPDATE tank.telegram_messages SET next_attempt_at = now() WHERE status = 'PENDING'")
     r.delivered()
+    checks_of_the_rows_handed_back(r)
 
 
 def main():

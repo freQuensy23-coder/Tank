@@ -38,8 +38,6 @@ const (
 
 type tale struct {
 	file, source, host, title, body, second, link, text string
-
-	dated bool
 }
 
 var (
@@ -104,7 +102,7 @@ func newLiveWorld(t *testing.T, name string, told tale) (*world, *live) {
 	l := &live{w: w, tale: told, folder: filepath.Join(os.Getenv(liveTranscripts), name)}
 	must(t, os.RemoveAll(l.folder))
 	must(t, os.MkdirAll(l.folder, 0o700))
-	w.live, w.web, w.sites, w.patience = l.serve, l.openWeb(), []string{told.host, paper}, livePatience
+	w.live, w.sites, w.patience = l.serve, []string{told.host, paper}, livePatience
 	settings := w.settings["TANK_CONFIG_DIR"]
 	must(t, os.WriteFile(filepath.Join(settings, "sources.yaml"), []byte(`version: test
 contact_email: test@example.org
@@ -276,13 +274,15 @@ func (l *live) dump(t *testing.T) {
 	for name, sql := range map[string]string{
 		"messages": `SELECT json_agg(m ORDER BY m.id) FROM agent_messages m`,
 		"sessions": `SELECT json_agg(s) FROM agent_sessions s`,
-		"events":   `SELECT json_agg(e) FROM events e`,
-		"links":    `SELECT json_agg(e) FROM event_items e`,
-		"analyses": `SELECT json_agg(a ORDER BY a.created_at) FROM token_analyses a`,
-		"cards":    `SELECT json_agg(c) FROM cards c`,
-		"watches":  `SELECT json_agg(c) FROM watches c`,
-		"telegram": `SELECT json_agg(c ORDER BY c.id) FROM telegram_messages c`,
-		"items":    `SELECT json_agg(to_jsonb(i) - 'search') FROM items i`,
+		"events": `SELECT json_agg(e) FROM (SELECT event_id, statement, token_ids, entities, lifecycle, merged_into, known_at, last_news_at
+FROM events) e`,
+		"analyses": `SELECT json_agg(a ORDER BY a.created_at) FROM (SELECT analysis_id, event_id, token_id, cutoff, created_at, move_class,
+data_confidence, truth, build FROM token_analyses) a`,
+		"decisions":  `SELECT json_agg(d ORDER BY d.created_at) FROM decisions d`,
+		"milestones": `SELECT json_agg(m ORDER BY m.due_at) FROM milestones m`,
+		"telegram": `SELECT json_agg(m ORDER BY m.id) FROM (SELECT id, direction, kind, dedup_key, chat_id, message_id, reply_to, event_id,
+decision_id, item_id, session_id, content, status, attempts, error, created_at, sent_at FROM telegram_messages) m`,
+		"items": `SELECT json_agg(to_jsonb(i) - 'search') FROM items i`,
 	} {
 		var found *string
 		if err := l.w.database.QueryRow(context.Background(), "SELECT ("+sql+")::text").Scan(&found); err != nil {
@@ -324,9 +324,6 @@ func (l *live) market() (first, second entry) {
 	must(t, json.Unmarshal(raw, &head))
 	item := head.Items[0]
 	published := clock.System{}.Now().Add(-liveAge).Truncate(time.Minute)
-	if l.tale.dated {
-		published = item.KnownAt
-	}
 	move := published.Sub(item.KnownAt.Truncate(time.Minute))
 	raw = stamp.ReplaceAllFunc(raw, func(found []byte) []byte {
 		at, err := time.Parse("2006-01-02T15:04:05.999999999", string(stamp.FindSubmatch(found)[1]))
@@ -363,9 +360,6 @@ func (l *live) market() (first, second entry) {
 		return nil
 	}))
 	day := " " + published.Format("January 2, 2006") + " "
-	if l.tale.dated {
-		day = " " + item.KnownAt.Format("January 2, 2006") + " "
-	}
 	if l.tale.title != "" {
 		item.Title, item.Body, item.URL = l.tale.title, l.tale.body, "https://"+l.tale.host+"/fees-are-on"
 	}
@@ -544,19 +538,19 @@ func (w *world) first(told *live) (*service, entry) {
 	return s, second
 }
 
-func TestLiveNewsBecomesACardAndAnAnswer(t *testing.T) {
+func TestLiveNewsBecomesAnAlertAndAnAnswer(t *testing.T) {
 	w, l := newLiveWorld(t, "fees", fees)
 	s, second := w.first(l)
 	s.idle("the first analysis", 1)
-	cards := w.messages(alertsChat)
-	t.Logf("%d cards after the first item, %d model requests", len(cards), l.number)
+	alerts := w.messages(alertsChat)
+	t.Logf("%d alerts after the first item, %d model requests", len(alerts), l.number)
 	s.follows(second)
 	w.is("1", `SELECT count(*) FROM agent_sessions`)
-	if len(cards) == 0 {
+	if len(alerts) == 0 {
 		s.process.stop()
-		t.Fatal("no card was published")
+		t.Fatal("no alert was sent")
 	}
-	w.reply(cards[0].id, analysisQuestion)
+	w.reply(alerts[0].id, analysisQuestion)
 	t.Logf("answer: %s", s.answered(1))
 	s.process.stop()
 	w.whole()
@@ -564,7 +558,7 @@ func TestLiveNewsBecomesACardAndAnAnswer(t *testing.T) {
 	l.kept()
 }
 
-func TestLiveNewsWithoutACard(t *testing.T) {
+func TestLiveNewsWithoutAnAlert(t *testing.T) {
 	for name, told := range map[string]tale{"proposal": proposal, "launch": launch} {
 		t.Run(name, func(t *testing.T) {
 			w, l := newLiveWorld(t, name, told)
@@ -587,7 +581,7 @@ const slowQuestion = "Запусти в песочнице одной коман
 
 func TestLiveKillsInsideCallsAndTools(t *testing.T) {
 	w, l := newLiveWorld(t, "kills", launch)
-	w.arm("inside:1", "model:3", "tool:report_event", "inside:5", "tool:publish_research")
+	w.arm("inside:1", "model:3", "inside:5", "tool:decide")
 	s, _ := w.first(l)
 	s.idle("the analysis", 1)
 	kills := s.kills
@@ -599,7 +593,8 @@ func TestLiveKillsInsideCallsAndTools(t *testing.T) {
 	w.whole()
 	l.extended()
 	w.is("1", `SELECT count(*) FROM events`)
-	w.is("1", `SELECT count(*) FROM event_items`)
+	w.is("1", `SELECT count(*) FROM items JOIN events USING (event_id)`)
+	w.is("1", `SELECT count(*) FROM decisions`)
 	if s.kills == kills || !strings.Contains(w.text(`SELECT string_agg(content->>'text', ' ') FROM agent_messages WHERE tool = 'bash'`), interrupted) {
 		t.Error("no command was interrupted")
 	}
@@ -678,22 +673,19 @@ func TestLiveLongRateLimitIsWaitedOut(t *testing.T) {
 	s.process.stop()
 }
 
-func TestLiveReminders(t *testing.T) {
-	w, l := newLiveWorld(t, "reminders", launch)
+func TestLiveContinueWithoutADecision(t *testing.T) {
+	w, l := newLiveWorld(t, "continue", launch)
 	stop := `{"type":"response.completed","response":{"id":"resp_lazy","object":"response","model":"gpt-6.1-sol","status":"completed",` +
-		`"output":[{"type":"message","id":"msg_lazy%d","role":"assistant","status":"completed","phase":"final_answer",` +
+		`"output":[{"type":"message","id":"msg_lazy","role":"assistant","status":"completed","phase":"final_answer",` +
 		`"content":[{"type":"output_text","text":"I looked at the item.","annotations":[]}]}],` +
 		`"usage":{"input_tokens":26000,"output_tokens":10,"total_tokens":26010}}}`
-	for n := range 2 {
-		l.fail(answerWith("lazy", 200, map[string]string{"Content-Type": "text/event-stream"},
-			"event: response.completed\ndata: "+fmt.Sprintf(stop, n)+"\n\n"))
-	}
+	l.fail(answerWith("lazy", 200, map[string]string{"Content-Type": "text/event-stream"}, "event: response.completed\ndata: "+stop+"\n\n"))
 	s, _ := w.first(l)
-	s.idle("the reminded analysis", 3)
+	s.idle("the continued analysis", 2)
 	w.is("DONE", `SELECT status FROM items WHERE source_id = 'S15'`)
-	w.is("NEW_ITEM COMPLETION_REMINDER COMPLETION_REMINDER",
-		`SELECT string_agg(content->'payload'->>'kind', ' ' ORDER BY seq) FROM agent_messages WHERE kind = 'INPUT'`)
-	w.is("false", `SELECT class IS NULL FROM events`)
+	w.is("NEW_ITEM CONTINUE", `SELECT string_agg(content->'payload'->>'kind', ' ' ORDER BY seq) FROM agent_messages WHERE kind = 'INPUT'`)
+	w.is("NO_DECISION", `SELECT content->'payload'->>'why' FROM agent_messages WHERE kind = 'INPUT' ORDER BY seq DESC LIMIT 1`)
+	w.is("1", `SELECT count(*) FROM decisions`)
 	s.process.stop()
 	w.whole()
 	l.extended()
@@ -711,8 +703,8 @@ func TestLiveCompactions(t *testing.T) {
 	for n, question := range []string{
 		"Запомни кодовое слово проверки: ФЛАМИНГО-7. Прочитай целиком /home/user/.skills/tank-data/references/DATA_GUIDE.md тремя частями и скажи, " +
 			"сколько в нём примеров SQL.",
-		"Прочитай ещё раз целиком DATA_GUIDE.md и skills tank-event-analyst (все JSON-схемы в /home/user/.skills/tank-event-analyst) по одному файлу и перечисли поля report_event.",
-		"Какое кодовое слово я просил запомнить, какой event_id у нашего события, какой класс ты ему поставил и какие два главных факта его обосновали? Без инструментов.",
+		"Прочитай ещё раз целиком DATA_GUIDE.md и skills tank-event-analyst (все JSON-схемы в /home/user/.skills/tank-event-analyst) по одному файлу и перечисли поля decide.",
+		"Какое кодовое слово я просил запомнить, какой event_id у нашего события, что ты решил по первой статье и какие два главных факта это обосновали? Без инструментов.",
 	} {
 		l.ask(question)
 		t.Logf("answer %d: %s", n+1, s.answered(n+1))
