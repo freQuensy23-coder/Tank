@@ -5,7 +5,6 @@ import (
 	"errors"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -206,10 +205,4 @@ func noteOf(errs []contracts.EntryError, gap bool, gaps []string) *string {
 	}
 	text := pytext.Slice(strings.Join(notes, "; "), 0, longestNote)
 	return &text
-}
-
-func (s *Service) fastNow(ctx context.Context, q store.Querier, sourceID, feed string, now time.Time) (bool, error) {
-	open, _, err := store.One[bool](ctx, q, `SELECT coalesce(max(fast_until) > @now::timestamptz, false) FROM tank.feeds
-		WHERE source_id = @source AND feed = @feed`, pgx.NamedArgs{"source": sourceID, "feed": feed, "now": now})
-	return open, err
 }

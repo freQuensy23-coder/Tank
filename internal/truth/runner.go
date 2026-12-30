@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -27,6 +28,7 @@ var errClosed = errors.New("market truth: the service is closed")
 type request struct {
 	eventID, tokenID string
 	cutoff           time.Time
+	anchor           contracts.Anchor
 }
 
 func (r request) minute() request {
@@ -36,7 +38,6 @@ func (r request) minute() request {
 
 type calculation struct {
 	request
-	urgent bool
 	ctx    context.Context
 	cancel context.CancelFunc
 	done   chan struct{}
@@ -64,19 +65,10 @@ func newRunner(work func(context.Context, request) (*rows.Analysis, error), c cl
 }
 
 func (r *runner) compute(ctx context.Context, asked request) (*rows.Analysis, error) {
-	return r.submit(ctx, asked, true)
-}
-
-func (r *runner) refresh(ctx context.Context, asked request) error {
-	_, err := r.submit(ctx, asked, false)
-	return err
-}
-
-func (r *runner) submit(ctx context.Context, asked request, urgent bool) (*rows.Analysis, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	c, err := r.join(ctx, asked, urgent)
+	c, err := r.join(ctx, asked)
 	if err != nil {
 		return nil, err
 	}
@@ -102,22 +94,21 @@ func (r *runner) await(ctx context.Context, c *calculation) (*rows.Analysis, err
 	return copied(c.result), nil
 }
 
-func (r *runner) join(ctx context.Context, asked request, urgent bool) (*calculation, error) {
+func (r *runner) join(ctx context.Context, asked request) (*calculation, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.closed {
 		return nil, errClosed
 	}
-	if urgent && r.current != nil && r.current.minute() == asked.minute() {
+	if r.current != nil && r.current.minute() == asked.minute() {
 		return r.current, nil
 	}
 	for _, c := range r.queue {
-		if c.request == asked || urgent && c.minute() == asked.minute() {
-			c.urgent = c.urgent || urgent
+		if c.minute() == asked.minute() {
 			return c, nil
 		}
 	}
-	c := &calculation{request: asked, urgent: urgent, done: make(chan struct{})}
+	c := &calculation{request: asked, done: make(chan struct{})}
 	c.ctx, c.cancel = context.WithTimeout(store.Detached(context.WithoutCancel(ctx)), r.most)
 	r.running.Go(func() { r.watch(c) })
 	r.queue = append(r.queue, c)
@@ -175,9 +166,8 @@ func (r *runner) next() *calculation {
 		r.busy = false
 		return nil
 	}
-	at := max(0, slices.IndexFunc(r.queue, func(c *calculation) bool { return c.urgent }))
-	r.current = r.queue[at]
-	r.queue = slices.Delete(r.queue, at, at+1)
+	r.current = r.queue[0]
+	r.queue = slices.Delete(r.queue, 0, 1)
 	return r.current
 }
 

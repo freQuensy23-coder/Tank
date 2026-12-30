@@ -5,7 +5,6 @@ package eventtools_test
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -25,15 +24,11 @@ const (
 	created = "EVT-00000000000000000000000001"
 	earlier = "EVT-00000000000000000000000002"
 
-	unbound = "SES-new"
+	session = "SES-1"
 
-	recorded = `{"outcome": "EVENT", "what_happened": "World product is live", "class": "MATERIAL",
-"why_it_matters": "New users get the token", "certainty": "HIGH", "entities": [], "token_ids": [], "known_before": false, "sources": [
-{"url": "https://example.org/launch", "quote": "The product is live", "verified": true}]}`
-	repeated = `{"outcome": "EVENT", "relation": "SAME_FACT", "what_happened": "World product is live", "class": "MATERIAL",
-"why_it_matters": "New users get the token", "certainty": "HIGH", "entities": [], "token_ids": [], "known_before": false, "sources": [
-{"url": "https://example.org/launch", "quote": "The product is live", "verified": true}]}`
-	finding = `{"text": "MATERIAL"}`
+	before = "World product is live"
+	after  = "Vote ends"
+	date   = `{"milestone": "Vote ends", "due_at": "2026-12-26T00:00:00Z"}`
 )
 
 func must(t *testing.T, err error) {
@@ -45,15 +40,14 @@ func must(t *testing.T, err error) {
 
 func event(id string) rows.Event {
 	return rows.Event{
-		EventID: id, Statement: "World product is live", Lifecycle: rows.LifecycleOpen, Stage: "LIVE", Certainty: "HIGH",
-		KnownAt: testkit.Now(), LastNewsAt: testkit.Now(),
+		EventID: id, Statement: before, Lifecycle: rows.LifecycleOpen, KnownAt: testkit.Now(), LastNewsAt: testkit.Now(),
 	}
 }
 
 func addEvent(t *testing.T, s *store.Store, id string) {
 	t.Helper()
 	must(t, s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
-		return eventsdb.Insert(ctx, tx, event(id))
+		return eventsdb.Create(ctx, tx, event(id))
 	}))
 }
 
@@ -68,7 +62,7 @@ func execute(t *testing.T, s *store.Store, sql string, args ...any) {
 	must(t, err)
 }
 
-func addSession(t *testing.T, s *store.Store, id string, eventID *string) {
+func addSession(t *testing.T, s *store.Store, id, eventID string) {
 	t.Helper()
 	must(t, s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
 		return agentdb.AddSession(ctx, tx, rows.Session{
@@ -83,19 +77,11 @@ func database(t *testing.T) *store.Store {
 	s := testkit.Postgres(t)
 	execute(t, s, `INSERT INTO tank.items (item_id, source_id, external_id, title, observed_at, status)
 VALUES ($1::text, 'S01', $1::text, 'Launch', $2, 'EVIDENCE')`, item, testkit.Now())
-	return s
-}
-
-func bound(t *testing.T) *store.Store {
-	t.Helper()
-	s := database(t)
 	addEvent(t, s, created)
 	addEvent(t, s, earlier)
-	addSession(t, s, unbound, pointer(created))
+	addSession(t, s, session, created)
 	return s
 }
-
-func pointer(s string) *string { return &s }
 
 func count(t *testing.T, s *store.Store, sql string) int64 {
 	t.Helper()
@@ -126,13 +112,13 @@ func with(t *testing.T, s *store.Store, tools ...contracts.Tool) *eventtools.Dis
 
 func call(tool, id, raw string) contracts.ToolCall {
 	return contracts.ToolCall{
-		Tool: tool, SessionID: unbound, ItemID: item, CallID: id, CalledAt: testkit.Now(), Raw: json.RawMessage(raw),
+		Tool: tool, SessionID: session, ItemID: item, CallID: id, CalledAt: testkit.Now(), Raw: json.RawMessage(raw),
 	}
 }
 
 func writer(c contracts.ToolCall) contracts.ResultWriter {
 	return func(ctx context.Context, tx store.Tx, r contracts.ToolResult) error {
-		content, err := json.Marshal(rows.ToolResultContent{Text: r.Text, Reason: r.Reason, Images: r.Images})
+		content, err := json.Marshal(rows.ToolResultContent{Text: r.Text, Reason: r.Reason, Images: r.Images, EndsTurn: r.EndsTurn})
 		if err != nil {
 			return err
 		}
@@ -151,37 +137,27 @@ func dispatch(t *testing.T, d *eventtools.Dispatcher, c contracts.ToolCall) cont
 	return got
 }
 
-func reportEvent(id string) contracts.Tool {
+func rename(then func(ctx context.Context, tx store.Tx) error) contracts.Tool {
 	return contracts.Tool{
-		Name: "report_event", Lock: contracts.LockReport,
-		Handle: func(ctx context.Context, tx store.Tx, c contracts.ToolCall, _ record.Record, _ any) (any, error) {
-			if err := eventsdb.Insert(ctx, tx, event(id)); err != nil {
-				return nil, err
+		Name: "schedule_milestone", Lock: contracts.LockEvent,
+		Handle: func(ctx context.Context, tx store.Tx, c contracts.ToolCall, args record.Record, _ any) (any, error) {
+			name := record.Str(args, "milestone")
+			_, err := tx.Exec(ctx, `UPDATE tank.events SET statement = $2 WHERE event_id = $1`, c.EventID, name)
+			if err == nil && then != nil {
+				err = then(ctx, tx)
 			}
-			locked, err := agentdb.LockSessions(ctx, tx, c.SessionID)
-			if err != nil {
-				return nil, err
-			}
-			session, ok := locked[c.SessionID]
-			if !ok {
-				return nil, fmt.Errorf("no session")
-			}
-			session.EventID = &id
-			return record.Record{"accepted": true, "event_id": id}, agentdb.SaveSession(ctx, tx, session)
+			return record.Record{"statement": name, "event_id": c.EventID}, err
 		},
 	}
 }
 
-func setClass(after func(ctx context.Context, tx store.Tx) error) contracts.Tool {
-	return contracts.Tool{
-		Name: "post_finding", Lock: contracts.LockEvent,
-		Handle: func(ctx context.Context, tx store.Tx, c contracts.ToolCall, args record.Record, _ any) (any, error) {
-			class := record.Str(args, "text")
-			_, err := tx.Exec(ctx, `UPDATE tank.events SET class = $2 WHERE event_id = $1`, c.EventID, class)
-			if err == nil && after != nil {
-				err = after(ctx, tx)
-			}
-			return record.Record{"class": class, "event_id": args["event_id"]}, err
-		},
-	}
+func statement(t *testing.T, s *store.Store, id string) string {
+	t.Helper()
+	found, err := eventsdb.Get(testkit.Context(t), s, id)
+	must(t, err)
+	return found.Statement
+}
+
+func sameStory(target string) string {
+	return `{"decision": "DO_NOT_SEND", "reason": "Same facts.", "statement": "x", "same_story_as": "` + target + `"}`
 }

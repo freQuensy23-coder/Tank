@@ -16,24 +16,21 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/modelctx"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
-	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/agentdb"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
-	"github.com/freQuensy23-coder/Tank/internal/timeprec"
 )
 
 const (
 	patience = 20 * time.Second
 
-	keyBySeq = `CASE WHEN agent_messages.dedup_key ~ '^research:[^:]+:[0-9]+$' THEN regexp_replace(agent_messages.dedup_key, '[0-9]+$',
-  (SELECT ended.seq::text FROM tank.agent_messages ended WHERE ended.id = substring(agent_messages.dedup_key FROM '[0-9]+$')::bigint))
-  ELSE agent_messages.dedup_key END`
+	shortKey = `regexp_replace(dedup_key, '^continue:.*', 'continue')`
 )
 
 func must(t *testing.T, err error) {
@@ -85,7 +82,6 @@ type world struct {
 	replaced bool
 	turns    []contracts.Turn
 	answers  []string
-	findings []string
 	cards    []string
 	items    []string
 	notices  []string
@@ -97,10 +93,9 @@ type world struct {
 
 func newWorld(t *testing.T) *world {
 	env := testkit.NewEnv(t)
-	return &world{
-		t: t, env: env, clock: &quickClock{Fake: env.Clock}, lost: make(chan struct{}),
-		run: func(context.Context, contracts.Turn) (string, error) { return "answer", nil },
-	}
+	w := &world{t: t, env: env, clock: &quickClock{Fake: env.Clock}, lost: make(chan struct{})}
+	w.run = w.deciding("answer")
+	return w
 }
 
 func (w *world) service() *Service {
@@ -139,14 +134,17 @@ func (p prompts) Build(context.Context) (contracts.PromptBundle, error) {
 func (p prompts) Message(
 	_ context.Context, _ store.Querier, session rows.Session, kind contracts.InputKind, payload json.RawMessage,
 ) (string, error) {
-	text := string(kind) + " " + string(payload)
-	if !contracts.Background(kind) {
-		return text, nil
-	}
 	if session.TurnStartedAt == nil {
-		return "", fault.Runtime("A background message was asked for outside a turn")
+		return "", fault.Runtime("A message was asked for outside a turn")
 	}
-	return text + " started " + timeprec.ISO(*session.TurnStartedAt), nil
+	var news rows.ContinuePayload
+	if kind == contracts.Continue {
+		if err := json.Unmarshal(payload, &news); err != nil {
+			return "", err
+		}
+	}
+	left := modelctx.ReadLimits(p.w.env.Gen).Left(news)
+	return string(kind) + " " + string(payload) + " until " + modelctx.EndsAt(session.TurnStartedAt.Add(left)), nil
 }
 
 type runner struct{ w *world }
@@ -249,20 +247,6 @@ func (a answers) Attachments(_ context.Context, question int64) ([]contracts.Att
 	return []contracts.Attachment{{Filename: strconv.FormatInt(question, 10)}}, nil
 }
 
-func (a answers) Finding(_ context.Context, _ store.Tx, call contracts.ToolCall, text string) (int, error) {
-	a.w.mu.Lock()
-	defer a.w.mu.Unlock()
-	a.w.findings = append(a.w.findings, call.EventID+" "+text)
-	return 1, nil
-}
-
-func (a answers) Report(_ context.Context, _ store.Tx, call contracts.ToolCall, report record.Record) (int, error) {
-	a.w.mu.Lock()
-	defer a.w.mu.Unlock()
-	a.w.findings = append(a.w.findings, call.EventID+" report "+record.Str(report, "verdict"))
-	return 2, nil
-}
-
 type cards struct{ w *world }
 
 func (c cards) Items(_ context.Context, tx store.Tx, ids ...string) error {
@@ -282,15 +266,6 @@ func (c cards) Session(_ context.Context, tx store.Tx, sessionID string) error {
 	})
 	return nil
 }
-
-func (c cards) Merged(ctx context.Context, tx store.Tx, _ string, sessionIDs ...string) error {
-	for _, sessionID := range sessionIDs {
-		if err := c.Session(ctx, tx, sessionID); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func (cards) Event(context.Context, store.Tx, string) error { return nil }
 func (cards) Render(context.Context, store.Querier, string, time.Time) (string, error) {
 	return "", nil
@@ -301,7 +276,10 @@ type notices struct{ w *world }
 func (notices) EntryErrors(context.Context, store.Tx, string, string, []contracts.EntryError, time.Time) error {
 	return nil
 }
-func (notices) DeliveryFailed(context.Context, store.Tx, int64, string, int32) error { return nil }
+func (notices) DeliveryFailed(context.Context, store.Tx, int64, string) error { return nil }
+func (notices) DateDecided(context.Context, store.Tx, rows.Decision, string, string) error {
+	return nil
+}
 func (n notices) InputFailed(
 	_ context.Context, tx store.Tx, sessionID string, kind contracts.InputKind, class string,
 ) error {
@@ -374,8 +352,8 @@ func (w *world) tx(fn func(ctx context.Context, tx store.Tx) error) {
 func (w *world) event(ids ...string) {
 	w.t.Helper()
 	for _, id := range ids {
-		w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at, class)
-VALUES ($1, 'x', 'OPEN', 'LIVE', false, 'LOW', $2, $2, 'LOW')`, id, testkit.Now())
+		w.exec(`INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+VALUES ($1, 'x', 'OPEN', $2, $2)`, id, testkit.Now())
 	}
 }
 
@@ -394,7 +372,7 @@ func (w *world) item(ids ...string) {
 
 func (w *world) reopen(id string) {
 	w.t.Helper()
-	w.exec(`UPDATE tank.items SET status = 'NEW', session_id = NULL, outcome = NULL WHERE item_id = $1`, id)
+	w.exec(`UPDATE tank.items SET status = 'NEW', event_id = NULL, session_id = NULL, outcome = NULL WHERE item_id = $1`, id)
 }
 
 func (w *world) itemState(id string) string {
@@ -403,11 +381,11 @@ func (w *world) itemState(id string) string {
 WHERE item_id = @id`, pgx.NamedArgs{"id": id})
 }
 
-func (w *world) postItem(s *Service, to contracts.Address, id string, kind contracts.InputKind) contracts.Posted {
+func (w *world) postItem(s *Service, event, id string, kind contracts.InputKind) contracts.Posted {
 	w.t.Helper()
 	var posted contracts.Posted
 	w.tx(func(ctx context.Context, tx store.Tx) (err error) {
-		posted, err = s.PostItem(ctx, tx, to, rows.Item{ItemID: id}, kind, 1)
+		posted, err = s.PostItem(ctx, tx, event, rows.Item{ItemID: id}, kind)
 		return err
 	})
 	return posted
@@ -433,14 +411,14 @@ func question(session string, id int64) contracts.Input {
 	}
 }
 
-func fired(event, watch string) contracts.Input {
-	raw, err := json.Marshal(rows.ConditionPayload{Kind: "CONDITION_FIRED", EventID: event, WatchID: watch})
+func milestone(event, id string) contracts.Input {
+	raw, err := json.Marshal(rows.MilestonePayload{Kind: "MILESTONE", EventID: event, MilestoneID: id})
 	if err != nil {
 		panic(err)
 	}
 	return contracts.Input{
-		To: contracts.Address{EventID: event}, Kind: contracts.ConditionFired, Key: contracts.KeyWatch(watch),
-		Priority: 1, Payload: raw,
+		To: contracts.Address{EventID: event}, Kind: contracts.Milestone, Key: contracts.KeyMilestone(id),
+		Priority: rows.NewsPriority, Payload: raw,
 	}
 }
 
@@ -466,13 +444,13 @@ func (w *world) session(id string) rows.Session {
 
 func (w *world) waiting(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
+	return w.list(`SELECT `+shortKey+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NULL ORDER BY priority, id`,
 		pgx.NamedArgs{"id": id})
 }
 
 func (w *world) read(id string) string {
 	w.t.Helper()
-	return w.list(`SELECT `+keyBySeq+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
+	return w.list(`SELECT `+shortKey+` FROM tank.agent_messages WHERE session_id = @id AND seq IS NOT NULL AND kind = 'INPUT' ORDER BY seq`,
 		pgx.NamedArgs{"id": id})
 }
 
@@ -481,8 +459,21 @@ func (w *world) sessions() string {
 	return w.list(`SELECT session_id FROM tank.agent_sessions ORDER BY session_id`, nil)
 }
 
-func (w *world) finishItem(id string) {
-	w.exec(`UPDATE tank.items SET status = 'DONE' WHERE item_id = $1`, id)
+func (w *world) decide(turn contracts.Turn) {
+	w.exec(`INSERT INTO tank.decisions
+(decision_id, event_id, session_id, news_key, item_id, send, reason, model, prompt_version, build, created_at)
+VALUES ($1 || ' ' || $3, $2, $1, $3, nullif($4, ''), false, 'x', 'm', 'p', 'b', $5)`,
+		turn.Session.SessionID, turn.Session.EventID, turn.NewsKey, turn.ItemID, w.clock.Now())
+	w.exec(`UPDATE tank.items SET status = 'DONE' WHERE item_id = $1`, turn.ItemID)
+}
+
+func (w *world) deciding(text string) func(context.Context, contracts.Turn) (string, error) {
+	return func(_ context.Context, turn contracts.Turn) (string, error) {
+		if contracts.News(turn.Kind) {
+			w.decide(turn)
+		}
+		return text, nil
+	}
 }
 
 func failing(class string) func(context.Context, contracts.Turn) (string, error) {

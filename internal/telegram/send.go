@@ -21,12 +21,6 @@ type textParameters struct {
 	DisableNotification bool                      `json:"disable_notification,omitempty"`
 }
 
-type richParameters struct {
-	ChatID int64                   `json:"chat_id"`
-	Rich   json.RawMessage         `json:"rich_message"`
-	Reply  *telego.ReplyParameters `json:"reply_parameters,omitempty"`
-}
-
 func replyTo(message *int64, allowMissing bool) *telego.ReplyParameters {
 	if message == nil {
 		return nil
@@ -47,12 +41,6 @@ func (c *Client) SendText(ctx context.Context, m contracts.TextMessage) (contrac
 		LinkPreview: telego.LinkPreviewOptions{IsDisabled: true}, Reply: replyTo(m.ReplyTo, m.AllowMissingReply),
 		DisableNotification: m.DisableNotification,
 	}))
-}
-
-func (c *Client) SendRich(
-	ctx context.Context, chatID int64, rich json.RawMessage, reply *int64,
-) (contracts.TelegramReceipt, error) {
-	return receipt(c.sending.raw(ctx, "sendRichMessage", richParameters{chatID, rich, replyTo(reply, false)}))
 }
 
 func (c *Client) EditText(ctx context.Context, chatID, messageID int64, html string) error {

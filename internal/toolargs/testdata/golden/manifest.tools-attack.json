@@ -6,8 +6,9 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "attack.jsonl.gz": {
-      "cases": 1586,
-      "sha256": "89b1ad38e8463c69bb46d484c505539a1ca669471f10bc4e1c55ff9ae2dc11fd"
+      "cases": 1498,
+      "sha256": "04c273e421b4a6749dacf4d9fcaef82aaa771faedf145f7c0bc39e4df02b82c7",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

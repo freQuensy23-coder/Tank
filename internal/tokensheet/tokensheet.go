@@ -12,7 +12,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -29,6 +28,10 @@ const (
 	revisionTaken = "UniqueViolation"
 
 	lockSheet = `SELECT token_id, status FROM tank.token_sheets WHERE sheet_id = @sheet FOR NO KEY UPDATE`
+
+	pageRead = `SELECT 1 FROM tank.items
+WHERE session_id = @session AND status = 'EVIDENCE' AND meta ->> 'evidence_kind' = 'FETCHED_PAGE'
+	AND (url = @url OR meta ->> 'requested_url' = @url) LIMIT 1`
 )
 
 var tokenName = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,95}$`)
@@ -152,7 +155,7 @@ func (s *Service) replace(
 		revision, reason := base+1, importReason
 		sheet = &rows.Sheet{
 			TokenID: tokenID, Revision: &revision, BaseRevision: base, Status: rows.SheetApproved, Markdown: markdown,
-			Reason: &reason, FactIDs: []string{}, CreatedAt: now, DecidedAt: &now,
+			Reason: &reason, EvidenceURLs: []string{}, CreatedAt: now, DecidedAt: &now,
 		}
 		sheet.SheetID, err = telegramdb.AddSheet(ctx, tx, *sheet)
 		return err
@@ -187,11 +190,12 @@ func (s *Service) Propose(
 	if expansion && call.Trigger != contracts.UserQuestion {
 		return nil, fault.Value("Extra sections or additions require an explicit user follow-up")
 	}
-	factIDs := record.Strings(args, "claim_ids")
-	if !expansion {
-		if err := checkGrounds(ctx, tx, *event, tokenID, factIDs); err != nil {
-			return nil, err
-		}
+	if !expansion && !slices.Contains(event.TokenIDs, tokenID) {
+		return nil, fault.Value("The current event must affect this token")
+	}
+	urls := record.Strings(args, "evidence_urls")
+	if err := checkPages(ctx, tx, call.SessionID, urls); err != nil {
+		return nil, err
 	}
 	reason, err := reasonSentence(store.CleanText(record.Str(args, "reason")))
 	if err != nil {
@@ -209,7 +213,7 @@ func (s *Service) Propose(
 	now := s.Clock.Now()
 	sheetID, err := telegramdb.AddSheet(ctx, tx, rows.Sheet{
 		TokenID: tokenID, BaseRevision: base, Status: rows.SheetProposed, Markdown: after, Reason: &reason,
-		EventID: &event.EventID, FactIDs: factIDs, CreatedAt: now,
+		EventID: &event.EventID, EvidenceURLs: urls, CreatedAt: now,
 	})
 	if err != nil {
 		return nil, err
@@ -224,22 +228,14 @@ func (s *Service) Propose(
 	return record.Record{"status": "PENDING_HUMAN_APPROVAL", "token_id": tokenID, "applied": false}, nil
 }
 
-func checkGrounds(
-	ctx context.Context, q store.Querier, event rows.Event, tokenID string, factIDs []string,
-) error {
-	if !slices.Contains(event.TokenIDs, tokenID) {
-		return fault.Value("The current event must affect this token")
-	}
-	if len(factIDs) == 0 {
-		return fault.Value("An automatic edit needs verified claims from the current event")
-	}
-	for _, id := range factIDs {
-		eventID, fact, found, err := eventsdb.Fact(ctx, q, id)
+func checkPages(ctx context.Context, q store.Querier, sessionID string, urls []string) error {
+	for _, url := range urls {
+		_, read, err := store.One[int](ctx, q, pageRead, pgx.NamedArgs{"session": sessionID, "url": store.CleanText(url)})
 		if err != nil {
 			return err
 		}
-		if !found || eventID != event.EventID || !fact.Verified || eventdom.IsOutcome(fact) {
-			return fault.Value("Every cited claim must be accepted and verified for this event")
+		if !read {
+			return fault.Value("Every address in evidence_urls must be a page that you read with fetch_page in this session")
 		}
 	}
 	return nil

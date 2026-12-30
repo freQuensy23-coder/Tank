@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/eventtools/publish/scenario"
+	"github.com/freQuensy23-coder/Tank/internal/eventtools/scenario"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -29,39 +29,31 @@ func paths(shown record.Record) []string {
 	return found
 }
 
-func TestPort_test_market_truth_before_a_scheduled_t0_escalates_at_t1_then_again_at_t0(t *testing.T) {
-	w := scenario.Begin(t)
-	public, due := testkit.Now().Add(-time.Hour), testkit.Now().Add(30*time.Minute)
-	w.ChangeEvent(record.Record{
-		"event_time": due.Format(time.RFC3339), "public_at": public.Format(time.RFC3339), "public_precision": "EXACT",
-	})
-	for _, wait := range []float64{0, 0, 3600} {
-		w.Wait(wait)
-		args := asked(scenario.Token)
-		args["cutoff"] = testkit.Now().Add(time.Duration(len(w.Market.Anchors)) * time.Hour).Format(time.RFC3339)
-		w.Accepted("get_market_truth", args)
-	}
-	before, early, after := w.Market.Anchors[0], w.Market.Anchors[1], w.Market.Anchors[2]
-	if early != before {
-		t.Fatalf("the capture of a time that has not come was ordered at %+v", early)
-	}
-	if !before.At.Equal(public) || before.Kind != "T1" || !before.Exact || !after.At.Equal(due) || after.Kind != "T0" {
-		t.Fatalf("%+v %+v", before, after)
-	}
-	w.ChangeEvent(record.Record{"event_time": nil, "public_at": public.Format(time.RFC3339), "public_precision": "HOUR"})
+func TestMarketTruthIsAnchoredAtThePublicationOrAtTheFirstSight(t *testing.T) {
+	w := scenario.New(t)
+	w.Clock.Advance(time.Hour)
 	w.Accepted("get_market_truth", asked(scenario.Token))
-	if hour := w.Market.Anchors[3]; !hour.At.Equal(public) || hour.Exact {
-		t.Fatalf("%+v", hour)
+	public := testkit.Now().Add(-90 * time.Minute)
+	args := asked(scenario.Token)
+	args["public_at"] = public.Format(time.RFC3339)
+	w.Accepted("get_market_truth", args)
+	want := []contracts.Anchor{
+		{At: testkit.Now(), Kind: "KNOWN_TO_US_AT", Exact: true}, {At: public, Kind: "PUBLIC_AT", Exact: true},
 	}
-	w.ChangeEvent(record.Record{"public_at": nil})
-	w.Accepted("get_market_truth", asked(scenario.Token))
-	if known := w.Market.Anchors[4]; known.Kind != "KNOWN_TO_US_AT" || known.Exact {
-		t.Fatalf("%+v", known)
+	if !slices.EqualFunc(w.Market.Anchors, want, func(a, b contracts.Anchor) bool {
+		return a.At.Equal(b.At) && a.Kind == b.Kind && a.Exact == b.Exact
+	}) {
+		t.Fatalf("%+v", w.Market.Anchors)
+	}
+	args["public_at"] = w.Clock.Now().Add(time.Second).Format(time.RFC3339)
+	w.Refused("public_at cannot be later than now", "get_market_truth", args)
+	if len(w.Market.Anchors) != 2 {
+		t.Fatal(w.Market.Anchors)
 	}
 }
 
 func TestPort_test_replayed_market_truth_call_awaits_the_job_of_its_call_minute(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	called := w.Call("get_market_truth", asked(scenario.Token))
 	called.CalledAt = testkit.Now().Add(-30*time.Minute + 20*time.Second)
 	result, err := w.Tools.Dispatch(testkit.Context(t), called, scenario.Write(called))
@@ -77,7 +69,7 @@ func TestPort_test_replayed_market_truth_call_awaits_the_job_of_its_call_minute(
 }
 
 func TestPort_test_market_analysis_boundary_rejects_collection_clock_precision(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	args := asked(scenario.Token)
 	args["cutoff"], args["cutoff_prec"] = "2026-12-23T23:00:00Z", "COLLECTION_ONLY"
 	w.Refused("Chosen boundaries require a value and explicit EXACT or BUCKET(size) precision", "get_market_truth", args)
@@ -87,11 +79,10 @@ func TestPort_test_market_analysis_boundary_rejects_collection_clock_precision(t
 }
 
 func TestTokenAskedTwiceIsCalculatedOnce(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	shown := w.Accepted("get_market_truth", asked(scenario.Token, second, scenario.Token))
 	want := []string{
 		"/workspace/market_truth/world_WLD_20261224T0000Z.json", "/workspace/market_truth/uniswap_UNI_20261224T0000Z.json",
-		"/workspace/market_truth/world_WLD_20261224T0000Z.json",
 	}
 	if !slices.Equal(paths(shown), want) || !slices.Equal(w.Market.Captured, []string{scenario.Token, second}) {
 		t.Fatal(paths(shown), w.Market.Captured)
@@ -99,19 +90,18 @@ func TestTokenAskedTwiceIsCalculatedOnce(t *testing.T) {
 }
 
 func TestMarketTruthFailuresLeaveNoAnswer(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	w.Truth.Err = errors.New("ClickHouse is away")
 	if result := w.Dispatch("get_market_truth", asked(scenario.Token)); result.Status != rows.ToolError {
 		t.Fatal(result)
 	}
-	w.Truth.Err, w.Ops.Err = nil, errors.New("lost")
-	if result := w.Dispatch("get_market_truth", asked(scenario.Token)); result.Status != rows.ToolError {
-		t.Fatal(result)
+	if listed, err := os.ReadDir(filepath.Join(w.Folder, "workspace")); err != nil || len(listed) != 0 {
+		t.Fatal(listed, err)
 	}
 }
 
 func TestMarketTruthFileIsReplacedAndReadable(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	file := filepath.Join(w.Folder, "workspace", "market_truth", "world_WLD_20261224T0000Z.json")
 	w.Truth.Fresh = map[string]record.Record{scenario.Token: {"move_class": "FIRST"}}
 	w.Accepted("get_market_truth", asked(scenario.Token))
@@ -134,7 +124,7 @@ func TestMarketTruthFileIsReplacedAndReadable(t *testing.T) {
 }
 
 func TestMarketTruthNeverLeavesTheWorkspace(t *testing.T) {
-	w := scenario.Begin(t)
+	w := scenario.New(t)
 	outside := t.TempDir()
 	scenario.Must(t, os.Symlink(outside, filepath.Join(w.Folder, "workspace", "market_truth")))
 	if result := w.Dispatch("get_market_truth", asked(scenario.Token)); result.Status != rows.ToolError {
@@ -151,25 +141,12 @@ func TestMarketTruthNeverLeavesTheWorkspace(t *testing.T) {
 	}
 }
 
-func TestMarketDataWorksForEveryEventWorthResearching(t *testing.T) {
+func TestAtMostFiveTokensInOneCall(t *testing.T) {
 	w := scenario.New(t)
-	fit := asked(scenario.Token, second)
-	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
-	w.ChangeEvent(record.Record{"class": "LOW"})
-	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
-	w.Announce(contracts.CardNews{What: "x", Why: "y", Link: rows.LinkOrigin, Lead: "z"}, record.Record{"class": "MATERIAL"})
-	w.ChangeEvent(record.Record{"class": "LOW"})
-	w.Refused("Market data needs an event of class MATERIAL or higher, or one with a delivered card", "get_market_truth", fit)
-	w.Send()
-	w.Accepted("get_market_truth", fit)
-	w.ChangeEvent(record.Record{"class": "MATERIAL"})
-	shown := w.Accepted("get_market_truth", fit)
-	if _, ranked := shown["least_repriced_edge"]; ranked || len(paths(shown)) != 2 {
-		t.Fatal(shown)
+	five := []any{scenario.Token, second, "bitcoin:BTC", "ethereum:ETH", "aave:AAVE"}
+	w.Accepted("get_market_truth", asked(append(five, scenario.Token)...))
+	w.Refused("Ask for at most 5 tokens in one call", "get_market_truth", asked(append(five, "cow:COW")...))
+	if len(w.Truth.Cutoffs) != 5 {
+		t.Fatal(w.Truth.Cutoffs)
 	}
-	if !slices.Equal(w.Market.Captured, []string{scenario.Token, second, scenario.Token, second}) {
-		t.Fatal(w.Market.Captured)
-	}
-	w.Refused("Ask for at most 5 tokens in one call", "get_market_truth",
-		asked("world:WLD", "uniswap:UNI", "bitcoin:BTC", "ethereum:ETH", "aave:AAVE", scenario.Token))
 }

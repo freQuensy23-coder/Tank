@@ -69,7 +69,7 @@ func TestEnqueueStoresOneRowAndWakesAfterCommit(t *testing.T) {
 	same(t, woken, 1)
 	row := w.row(id)
 	if row.Status != rows.TelegramPending || !row.CreatedAt.Equal(w.clock.Now()) || !row.NextAttemptAt.Equal(later) ||
-		*row.ReplyTo != 3 || *row.SessionID != "S1" || row.EventID != nil || row.ItemID != nil || row.SheetID != nil || row.CardVersion != nil {
+		*row.ReplyTo != 3 || *row.SessionID != "S1" || row.EventID != nil || row.ItemID != nil || row.SheetID != nil || row.DecisionID != nil {
 		t.Fatalf("%+v", row)
 	}
 	var content rows.NoticeContent
@@ -215,7 +215,7 @@ func TestALimitedOpsCardPausesItsLaneOnly(t *testing.T) {
 	w.run()
 	w.rest(opsSpacing)
 	w.until(w.itemRow("I1"), "PENDING/1/HTTP 429")
-	card := w.publish(cardSpec{version: 1, kind: rows.CardFull})
+	card := w.publish("E1", "one")
 	w.until(card, "SENT/1")
 	w.rest(20*time.Second - time.Millisecond)
 	same(t, len(w.requests()), 2)
@@ -300,9 +300,9 @@ func TestAFileIsRemovedWhenItsRowIsSettled(t *testing.T) {
 
 func TestAProposalShowsTheChangeAgainstItsBase(t *testing.T) {
 	w := newWorld(t)
-	w.execute(`INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id, fact_ids, created_at, decided_at)
+	w.execute(`INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id, created_at, decided_at)
 VALUES ('a:A', 1, 0, 'APPROVED', 'old', 'r', NULL, '{}', now(), now()), ('a:A', 2, 1, 'APPROVED', 'newer', 'r', NULL, '{}', now(), now()),
-  ('a:A', NULL, 1, 'PROPOSED', 'new', 'Because.', 'E1', '{}', now(), NULL), ('b:B', NULL, 0, 'PROPOSED', 'first', 'Because.', 'E1', '{}', now(), NULL)`)
+  ('a:A', NULL, 1, 'PROPOSED', 'new', 'Because.', 'E1', now(), NULL), ('b:B', NULL, 0, 'PROPOSED', 'first', 'Because.', 'E1', now(), NULL)`)
 	w.run()
 	for sheet, want := range map[int64]string{3: "a:A|old|new", 4: "b:B||first"} {
 		id := w.queue(contracts.OutMessage{
@@ -340,14 +340,14 @@ func TestEveryKindRecordsEveryFailure(t *testing.T) {
 			w := newWorld(t)
 			w.answers(func(call, int) (int, string) { return c.status, c.body })
 			w.broken = c.broken
-			w.execute(`INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id, fact_ids, created_at, decided_at)
-VALUES ('b:B', NULL, 0, 'PROPOSED', 'first', 'Because.', 'E1', '{}', now(), NULL)`)
+			w.execute(`INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id, created_at, decided_at)
+VALUES ('b:B', NULL, 0, 'PROPOSED', 'first', 'Because.', 'E1', now(), NULL)`)
 			path := filepath.Join(t.TempDir(), "f")
 			must(t, os.WriteFile(path, []byte("x"), 0o600))
 			touch(w, "I1")
 			ids := []int64{
 				w.itemRow("I1"),
-				w.publish(cardSpec{version: 1, kind: rows.CardFull}),
+				w.publish("E1", "one"),
 				w.queue(notice("n", "x")),
 				w.queue(part(9, 0, "")),
 				w.queue(contracts.OutMessage{

@@ -16,7 +16,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/tgformat"
@@ -28,9 +27,6 @@ const (
 	mostTries  = 5
 	firstDelay = 15 * time.Second
 	mostDelay  = 300 * time.Second
-
-	eventSessionSQL = `SELECT session_id FROM tank.agent_sessions WHERE event_id = @event
-ORDER BY status = 'OPEN' DESC, opened_at DESC, session_id DESC LIMIT 1`
 
 	itemWaitsSQL = `SELECT count(*) > 0 AND count(seq) = 0 FROM tank.agent_messages
 WHERE session_id = @session AND kind = 'INPUT' AND (dedup_key = @key OR starts_with(dedup_key, @key || ':'))`
@@ -218,20 +214,25 @@ func (h *Handler) route(ctx context.Context, asked question) (target, error) {
 	}
 	to := target{session: replied.SessionID, event: replied.EventID, item: replied.ItemID}
 	switch replied.Kind {
-	case rows.TelegramCard:
-		to.session, err = h.cardSession(ctx, *replied)
 	case rows.TelegramItem:
 		return h.itemTarget(ctx, asked, *replied.ItemID)
 	case rows.TelegramAnswer, rows.TelegramFile:
 		if to.session == nil && to.item != nil {
 			return h.itemTarget(ctx, asked, *to.item)
 		}
+	case rows.TelegramAlert:
+		session, _, err := store.One[string](ctx, h.Store, `SELECT session_id FROM tank.decisions WHERE decision_id = @decision`,
+			pgx.NamedArgs{"decision": *replied.DecisionID})
+		if err != nil {
+			return target{}, err
+		}
+		to.session = &session
 	case rows.TelegramQuestion:
 	default:
 		to.session = nil
 	}
-	if err != nil || to.session != nil {
-		return to, err
+	if to.session != nil {
+		return to, nil
 	}
 	return h.unmatched(asked, replied.Direction == rows.Out), nil
 }
@@ -244,21 +245,6 @@ func (h *Handler) unmatched(asked question, ours bool) target {
 		return refusal(opsUnmatchedText, reasonUnmatched)
 	}
 	return refusal(noSessionText, reasonUnmatched)
-}
-
-func (h *Handler) cardSession(ctx context.Context, replied rows.TelegramMessage) (*string, error) {
-	card, err := eventsdb.Card(ctx, h.Store, *replied.EventID, *replied.CardVersion)
-	if err != nil || card != nil && card.SessionID != nil {
-		if card != nil {
-			return card.SessionID, err
-		}
-		return nil, err
-	}
-	session, found, err := store.One[string](ctx, h.Store, eventSessionSQL, pgx.NamedArgs{"event": *replied.EventID})
-	if err != nil || !found {
-		return nil, err
-	}
-	return &session, nil
 }
 
 func (h *Handler) itemTarget(ctx context.Context, asked question, itemID string) (target, error) {
@@ -293,7 +279,7 @@ func (h *Handler) ask(ctx context.Context, asked question, to target) error {
 		return err
 	}
 	if known != nil && to.event == nil {
-		to.event = known.EventID
+		to.event = &known.EventID
 	}
 	content := asked.content
 	content.Files = nil
@@ -351,8 +337,8 @@ func (h *Handler) pass(
 		return false, err
 	}
 	to.session = &posted.SessionID
-	if session != nil && session.EventID != nil {
-		to.event = session.EventID
+	if session != nil {
+		to.event = &session.EventID
 	}
 	if len(content.Files) > 0 {
 		stored, err := json.Marshal(content)

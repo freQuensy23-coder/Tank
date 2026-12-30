@@ -93,12 +93,15 @@ func TestParity_agent_stall(t *testing.T) {
 				RunningSince: moment(t, args[4]), ModelCallsWithin: int(integer(args[5])),
 			}
 			now := *moment(t, args[0])
-			n := Notices{stallMinutes: decimal(args[6]), stallLabel: record.PyStr(args[6])}
-			reasons := stallReasons(facts, now.Add(-n.stallWindow()))
+			n := Notices{
+				stall: limitOf("agent_stall_alarm_min", decimal(args[6])),
+				queue: limitOf("agent_queue_alarm_min", decimal(args[7])),
+			}
+			reasons := n.stallReasons(facts, now)
 			if len(reasons) == 0 {
 				return nil, nil
 			}
-			return record.Record{"text": stallText(facts, reasons, n.stallLabel, now), "reasons": reasons}, nil
+			return record.Record{"text": n.stallText(facts, reasons, now), "reasons": reasons}, nil
 		},
 		"heartbeat": func(c golden.Case) (any, error) {
 			args, err := golden.Args(c)
@@ -123,7 +126,8 @@ func TestParity_agent_stall(t *testing.T) {
 				stored = append(stored, rows.Feed{SourceID: f.source, Feed: f.key, RecentReads: recent})
 			}
 			text := numbers{
-				Alerts: integer(args[1]), HotTokens: integer(args[2]), Lag: decimal(args[3]), Queued: integer(args[4]),
+				Researched: integer(args[9]), Alerts: integer(args[1]), NotSent: integer(args[10]), LongestWait: decimal(args[11]),
+				HotTokens: integer(args[2]), Lag: decimal(args[3]), Queued: integer(args[4]),
 				Running: integer(args[5]), FailedCards: integer(args[6]), FilterCalls: 3, TokensIn: 40, TokensOut: 5,
 			}.text(n.diskLabel(), nil, n.failing(stored))
 			before, after, found := strings.Cut(text, "filter calls=3, tokens=40/5")
@@ -167,15 +171,17 @@ func TestPort_test_an_unreadable_data_volume_does_not_stop_the_heartbeat(t *test
 
 func TestSettingsOfTheAlarms(t *testing.T) {
 	n := newNotices(t, Deps{})
-	if n.stallLabel != "15" || n.stallWindow() != 15*time.Minute || n.hour != 8 || n.minute != 0 ||
+	if n.stall != limitOf("agent_stall_alarm_min", 15) || n.queue != limitOf("agent_queue_alarm_min", 30) || n.hour != 8 || n.minute != 0 ||
 		n.readAlarm != 0.1 || n.lowDisk != 10 || n.checkDeletes {
 		t.Errorf("got %+v", n)
 	}
-	n = newNotices(t, Deps{Gen: generation(t, nil, "agent_stall_alarm_min: 7.5\nheartbeat_utc: '06:45'\ndisk_free_low_gib: 3\n")})
-	if n.stallLabel != "7.5" || n.stallWindow() != 450*time.Second || n.hour != 6 || n.minute != 45 || n.lowDisk != 3 {
+	n = newNotices(t, Deps{Gen: generation(t, nil, "agent_stall_alarm_min: 7.5\nagent_queue_alarm_min: 45\nheartbeat_utc: '06:45'\ndisk_free_low_gib: 3\n")})
+	if n.stall.label != "7.5" || n.stall.window != 450*time.Second || n.queue.label != "45" || n.queue.window != 45*time.Minute ||
+		n.hour != 6 || n.minute != 45 || n.lowDisk != 3 {
 		t.Errorf("got %+v", n)
 	}
-	if n = newNotices(t, Deps{Gen: generation(t, nil, "filter_cutoff: 0.5\n")}); n.stallLabel != "15" || n.hour != 8 {
+	n = newNotices(t, Deps{Gen: generation(t, nil, "filter_cutoff: 0.5\n")})
+	if n.stall.label != "15" || n.queue.label != "30" || n.hour != 8 {
 		t.Errorf("got %+v", n)
 	}
 	_, err := New(Deps{Gen: generation(t, nil, "heartbeat_utc: morning\n")})
@@ -208,7 +214,7 @@ func TestNothingIsSentWithoutAChatOrWhenSwitchedOff(t *testing.T) {
 		if d.OpsChat != 0 {
 			continue
 		}
-		if err := errors.Join(n.DeliveryFailed(ctx, nil, 1, "E", 1), n.stall(ctx, testkit.Now()),
+		if err := errors.Join(n.DeliveryFailed(ctx, nil, 1, "D"), n.DateDecided(ctx, nil, rows.Decision{}, "s", "m"), n.checkStall(ctx, testkit.Now()),
 			n.heartbeat(ctx, testkit.Now().Add(9*time.Hour))); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}

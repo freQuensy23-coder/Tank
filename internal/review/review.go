@@ -8,7 +8,7 @@ import (
 const (
 	UsageError fault.Kind = "UsageError"
 
-	MostCards = 10000
+	MostDecisions = 10000
 )
 
 type Service struct{ store *store.Store }

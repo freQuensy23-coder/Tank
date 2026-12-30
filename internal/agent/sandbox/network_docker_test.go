@@ -95,7 +95,7 @@ url = os.environ["TANK_DB_URL"]
 with psycopg.connect(url) as c:
     print(c.execute("SELECT current_user, current_database(), current_setting('search_path')").fetchone())
     print(c.execute("SELECT count(*) FROM items").fetchone())
-for statement in ["INSERT INTO events DEFAULT VALUES", "UPDATE items SET status = 'NEW'", "DELETE FROM cards", "TRUNCATE calls",
+for statement in ["INSERT INTO events DEFAULT VALUES", "UPDATE items SET status = 'NEW'", "DELETE FROM decisions", "TRUNCATE milestones",
                   "CREATE TABLE mine (a int)", "SELECT * FROM agent_messages", "SELECT * FROM telegram_messages"]:
     for writable in (False, True):
         try:

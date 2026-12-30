@@ -73,11 +73,13 @@ func TestTheBriefNamesTheProjectItsEventsItsNewsAndItsToken(t *testing.T) {
 		e := event(fmt.Sprintf("EVT-%d", n), testkit.Now().Add(-time.Duration(n)*time.Hour))
 		e.Entities = []rows.Entity{{EntityID: "world", Role: "SUBJECT"}}
 		if n == 0 {
-			e.Entities, e.TokenIDs, e.Class, e.MajorAt = nil, []string{"world:WLD"}, ptr(rows.ClassShock), ptr(testkit.Now())
+			e.Entities, e.TokenIDs = nil, []string{"world:WLD"}
 		}
 		addEvents(t, s, e)
 	}
 	addEvents(t, s, event("EVT-OTHER", testkit.Now()))
+	addSession(t, s, session, "EVT-0", rows.SessionOpen, testkit.Now())
+	addDecision(t, s, "EVT-0", session, "item:1", true, testkit.Now())
 	for n := range 8 {
 		addItem(t, s, rows.Item{
 			ItemID: fmt.Sprintf("ITM-%026d", 10+n), SourceID: "S01", Title: ptr(fmt.Sprintf("Worldcoin news %d", n)),
@@ -112,8 +114,8 @@ func TestTheBriefNamesTheProjectItsEventsItsNewsAndItsToken(t *testing.T) {
 	}
 	events := asRecords(brief["open_events"])
 	expect(t, "events", ids(brief["open_events"], "event_key"), []string{"EVT-5", "EVT-0", "EVT-1", "EVT-2", "EVT-3"})
-	if events[1]["class"] != "SHOCK" || events[0]["class"] != nil || events[0]["stage"] != "ANNOUNCED" || events[0]["certainty"] != "HIGH" ||
-		events[0]["last_activity_at"] != "2026-12-23T19:00:00Z" {
+	if canonical(t, events[0]) != `{"event_key":"EVT-5","last_activity_at":"2026-12-23T19:00:00Z","last_decision":null,"statement":"News"}` ||
+		events[1]["last_decision"] != "SEND" {
 		t.Error(canonical(t, events))
 	}
 	expect(t, "items", ids(brief["recent_items"], "title"), []string{

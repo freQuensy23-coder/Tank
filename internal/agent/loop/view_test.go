@@ -149,6 +149,17 @@ func TestTailOfTheView(t *testing.T) {
 	}
 }
 
+func TestADecisionIsFoundOnlyAfterTheInput(t *testing.T) {
+	decided := reply(4, 1)
+	decided.results["c"] = rows.ToolResultContent{Text: "{}", EndsTurn: true}
+	other := reply(6, 1)
+	other.results["d"] = rows.ToolResultContent{Text: "{}"}
+	v := &view{groups: []*group{ask(3, 1), decided, ask(5, 1), other}}
+	if !v.decided(3) || v.decided(5) {
+		t.Errorf("after 3: %v, after 5: %v", v.decided(3), v.decided(5))
+	}
+}
+
 func TestTokenEstimate(t *testing.T) {
 	call := &schema.FunctionToolCall{CallID: "c", Name: "read"}
 	used := reply(2, 100)

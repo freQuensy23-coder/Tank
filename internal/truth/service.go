@@ -8,19 +8,16 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
-	"github.com/freQuensy23-coder/Tank/internal/eventtime"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/redact"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/capturedb"
 	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
-	"github.com/freQuensy23-coder/Tank/internal/truth/condition"
 	"github.com/freQuensy23-coder/Tank/internal/truth/flow"
 	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 	"github.com/freQuensy23-coder/Tank/internal/truth/statements"
@@ -32,6 +29,7 @@ const (
 	repairLookback = 24 * time.Hour
 	contextRule    = "normal_range"
 	notRequested   = "NOT_REQUESTED"
+	notScheduled   = "Required durable event capture was not scheduled"
 
 	databaseTime = `SELECT clock_timestamp()`
 )
@@ -87,28 +85,45 @@ func New(d Deps) (*Service, error) {
 func (s *Service) Close() { s.runner.close() }
 
 func (s *Service) Compute(ctx context.Context, eventID, tokenID string, cutoff time.Time) (*rows.Analysis, error) {
-	return s.runner.compute(ctx, request{eventID, tokenID, cutoff.UTC()})
-}
-
-func (s *Service) Refresh(ctx context.Context, eventID, tokenID string, cutoff time.Time) error {
-	return s.runner.refresh(ctx, request{eventID, tokenID, cutoff.UTC()})
-}
-
-func (s *Service) assess(ctx context.Context, r request) (*rows.Analysis, error) {
-	subject, err := s.subject(ctx, r.eventID, r.cutoff)
+	anchor, err := s.anchor(ctx, eventID, tokenID)
 	if err != nil {
 		return nil, err
 	}
-	waited, err := s.market.Wait(ctx, r.eventID, r.tokenID, subject.anchor.At, captureWait)
+	return s.runner.compute(ctx, request{eventID, tokenID, cutoff.UTC(), anchor})
+}
+
+func (s *Service) anchor(ctx context.Context, eventID, tokenID string) (contracts.Anchor, error) {
+	event, err := eventsdb.Get(ctx, s.store, eventID)
+	if err != nil {
+		return contracts.Anchor{}, err
+	}
+	if event == nil {
+		return contracts.Anchor{}, fault.Value("Market truth event does not exist")
+	}
+	order, err := capturedb.Target(ctx, s.store, eventID, tokenID)
+	if err != nil {
+		return contracts.Anchor{}, err
+	}
+	if order == nil {
+		return contracts.Anchor{}, fault.Runtime(notScheduled)
+	}
+	if order.Anchor.Equal(event.KnownAt) {
+		return contracts.Anchor{At: order.Anchor.UTC(), Kind: model.KnownAt}, nil
+	}
+	return contracts.Anchor{At: order.Anchor.UTC(), Kind: model.PublicAt, Exact: true}, nil
+}
+
+func (s *Service) assess(ctx context.Context, r request) (*rows.Analysis, error) {
+	waited, err := s.market.Wait(ctx, r.eventID, r.tokenID, r.anchor.At, captureWait)
 	if err != nil {
 		return nil, err
 	}
 	if waited["status"] == notRequested {
-		return nil, fault.Runtime("Required durable event capture was not scheduled")
+		return nil, fault.Runtime(notScheduled)
 	}
 	from := r.cutoff
-	if subject.anchor.At.Before(from) {
-		from = subject.anchor.At
+	if r.anchor.At.Before(from) {
+		from = r.anchor.At
 	}
 	if err := s.market.Repair(ctx, r.tokenID, from.Add(-repairLookback), r.cutoff, repairBudget); err != nil {
 		return nil, err
@@ -117,12 +132,13 @@ func (s *Service) assess(ctx context.Context, r request) (*rows.Analysis, error)
 	if err != nil {
 		return nil, err
 	}
-	snapshot, err := s.market.Snapshot(ctx, r.eventID, r.tokenID, contracts.Moment{Cutoff: r.cutoff, Assembled: began}, &subject.anchor)
+	snapshot, err := s.market.Snapshot(ctx, r.eventID, r.tokenID, contracts.Moment{Cutoff: r.cutoff, Assembled: began}, &r.anchor)
 	if err != nil {
 		return nil, err
 	}
-	if err := subject.describe(snapshot, r.tokenID); err != nil {
-		return nil, err
+	snapshot["event_id"] = r.eventID
+	if r.anchor.Kind == model.PublicAt {
+		timeprec.ExactAt(r.anchor.At).Into(snapshot, "event_public_at")
 	}
 	truth, err := s.measure(ctx, snapshot)
 	if err != nil {
@@ -158,48 +174,6 @@ func textOf(document record.Record, field string) *string {
 	return nil
 }
 
-type subject struct {
-	event  rows.Event
-	view   record.Record
-	anchor contracts.Anchor
-	origin record.Record
-}
-
-func (s *Service) subject(ctx context.Context, eventID string, cutoff time.Time) (subject, error) {
-	loaded, err := eventsdb.Load(ctx, s.store, eventID)
-	if errors.Is(err, eventsdb.ErrNotFound) {
-		return subject{}, fault.Value("Market truth event does not exist")
-	}
-	if err != nil {
-		return subject{}, err
-	}
-	reached := cutoff
-	if now := s.clock.Now(); reached.After(now) {
-		reached = now
-	}
-	view := eventdom.EventView(loaded, eventdom.Derived{})
-	view["known_to_us_at_prec"], view["public_at_prec"] = timeprec.CollectionOnly, eventdom.PublicPrecision(loaded.Event.PublicPrecision)
-	selected, err := eventtime.EventAnchor(view, &reached)
-	if err != nil {
-		return subject{}, err
-	}
-	return subject{loaded.Event, view, contracts.Anchor{
-		At: selected.TS.Time(), Kind: selected.Type, Exact: selected.TS.Precision == timeprec.Exact,
-	}, selected.Record()}, nil
-}
-
-func (s subject) describe(snapshot record.Record, tokenID string) error {
-	snapshot["event_id"], snapshot["token_id"], snapshot["anchor"] = s.event.EventID, tokenID, s.origin
-	if s.view["public_at"] != nil {
-		public, err := timeprec.Propagate(s.view, "public_at", timeprec.PropagateOptions{})
-		if err != nil {
-			return err
-		}
-		public.Into(snapshot, "event_public_at")
-	}
-	return nil
-}
-
 func undirected(relative record.Record) {
 	if _, measured := relative["repricing_sign"]; measured && relative["expected_direction"] == nil {
 		relative["repricing_sign"], relative["repricing_band"] = nil, nil
@@ -231,40 +205,6 @@ func (s *Service) input(raw record.Record) (in flow.Input, query statements.Requ
 	}
 	query, usable = statements.NewRequest(snapshot, s.params)
 	return flow.Input{Params: s.params, Snapshot: snapshot}, query, usable, nil
-}
-
-func (s *Service) Conditions(
-	ctx context.Context, eventID, tokenID string, m contracts.Moment, reqs []condexpr.Requirement,
-) (record.Record, error) {
-	var about subject
-	var anchor *contracts.Anchor
-	if eventID != "" {
-		var err error
-		if about, err = s.subject(ctx, eventID, m.Cutoff); err != nil {
-			return nil, err
-		}
-		anchor = &about.anchor
-	}
-	snapshot, err := s.market.ConditionSnapshot(ctx, eventID, tokenID, m, anchor, reqs)
-	if err != nil {
-		return nil, err
-	}
-	snapshot["event_id"], snapshot["token_id"] = eventID, tokenID
-	if anchor != nil {
-		snapshot["anchor"] = about.origin
-	}
-	in, query, usable, err := s.input(snapshot)
-	if err != nil {
-		return nil, err
-	}
-	if usable {
-		if in.Evidence, err = s.gather(ctx, query, condition.NeedsOf(in.Snapshot, reqs)); err != nil {
-			return nil, err
-		}
-	}
-	values, err := condition.Values(in, reqs)
-	undirected(record.Map(values, "relative"))
-	return values, err
 }
 
 func (s *Service) Benchmark(ctx context.Context, instruments []string, start, end, knownBy time.Time) (record.Record, error) {

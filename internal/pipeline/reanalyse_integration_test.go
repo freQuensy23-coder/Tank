@@ -28,11 +28,11 @@ func (w *world) taken() {
 	SELECT id, row_number() OVER (PARTITION BY session_id ORDER BY id) AS n FROM tank.agent_messages) t WHERE t.id = m.id`)
 }
 
-func (w *world) reanalyse(id, reason string) contracts.Reanalysis {
+func (w *world) reanalyse(id string) contracts.Reanalysis {
 	w.t.Helper()
 	var result contracts.Reanalysis
 	must(w.t, w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) (err error) {
-		result, err = w.p.Reanalyse(ctx, tx, id, reason)
+		result, err = w.p.Reanalyse(ctx, tx, id, "")
 		return err
 	}))
 	return result
@@ -50,7 +50,7 @@ func TestPort_reanalyse_lists_and_requeues_only_incomplete_items(t *testing.T) {
 		status      rows.ItemStatus
 	}{
 		{"incomplete", "AGENT_INCOMPLETE", rows.ItemFailed}, {"session-failed", "SESSION_FAILED", rows.ItemFailed},
-		{"rejected", "NO_EVENT: x", rows.ItemDone}, {"filtered", "BELOW_CUTOFF", rows.ItemFilteredOut},
+		{"decided", "", rows.ItemDone}, {"filtered", "BELOW_CUTOFF", rows.ItemFilteredOut},
 		{"unread", "HTTPStatusError", rows.ItemFailed}, {"done", "SESSION_FAILED", rows.ItemDone},
 		{"pending", "", rows.ItemWithAgent}, {"earlier", "SESSION_FAILED", rows.ItemFailed},
 	} {
@@ -74,21 +74,21 @@ func TestPort_reanalyse_lists_and_requeues_only_incomplete_items(t *testing.T) {
 	}
 	same(t, found(nil, 100), "earlier SESSION_FAILED 1, incomplete AGENT_INCOMPLETE 1, session-failed SESSION_FAILED 1")
 	same(t, found([]string{}, 1), "earlier SESSION_FAILED 1")
-	same(t, found([]string{"rejected", "session-failed", "nobody"}, 100), "session-failed SESSION_FAILED 1")
-	for _, id := range []string{"rejected", "filtered", "unread", "done", "pending"} {
+	same(t, found([]string{"decided", "session-failed", "nobody"}, 100), "session-failed SESSION_FAILED 1")
+	for _, id := range []string{"decided", "filtered", "unread", "done", "pending"} {
 		before := w.state(id)
-		if got := w.reanalyse(id, ""); got.Number != 0 {
+		if got := w.reanalyse(id); got.Number != 0 {
 			t.Error(id, got)
 		}
 		same(t, w.state(id), before)
 	}
 	same(t, w.cards.take(), "")
-	if got := w.reanalyse("incomplete", ""); got != (contracts.Reanalysis{ItemID: "incomplete", Number: 1}) {
+	if got := w.reanalyse("incomplete"); got != (contracts.Reanalysis{ItemID: "incomplete", Number: 1}) {
 		t.Fatal(got)
 	}
 	same(t, w.state("incomplete"), "NEW - - - 0")
 	same(t, w.cards.take(), "incomplete")
-	if got := w.reanalyse("incomplete", ""); got.Number != 0 {
+	if got := w.reanalyse("incomplete"); got.Number != 0 {
 		t.Fatal(got)
 	}
 	same(t, found(nil, 100), "earlier SESSION_FAILED 1, session-failed SESSION_FAILED 1")
@@ -109,10 +109,10 @@ func TestPort_reanalysed_item_is_routed_as_a_new_agent_input(t *testing.T) {
 	w.taken()
 	w.failed("i", "AGENT_INCOMPLETE")
 	w.env.Clock.Advance(48 * time.Hour)
-	if got := w.reanalyse("i", "operator"); got.Number != 1 {
+	if got := w.reanalyse("i"); got.Number != 1 {
 		t.Fatal(got)
 	}
-	same(t, w.session(first), "CLOSED operator")
+	same(t, w.session(first), "OPEN")
 	w.settle()
 	same(t, w.state("i"), "WITH_AGENT - NEW_SESSION - 0")
 	second := *w.get("i").SessionID
@@ -123,7 +123,7 @@ func TestPort_reanalysed_item_is_routed_as_a_new_agent_input(t *testing.T) {
 	w.taken()
 	w.failed("i", "SESSION_FAILED")
 	w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', status_reason = 'x', closed_at = $2 WHERE session_id = $1`, second, w.env.Clock.Now())
-	if got := w.reanalyse("i", ""); got.Number != 2 {
+	if got := w.reanalyse("i"); got.Number != 2 {
 		t.Fatal(got)
 	}
 	same(t, w.session(second), "FAILED x")
@@ -138,35 +138,12 @@ func TestReanalysedItemReturnsToTheOpenSessionOfItsEvent(t *testing.T) {
 	w.taken()
 	w.failed("i", "AGENT_INCOMPLETE")
 	w.env.Clock.Advance(24 * time.Hour)
-	w.reanalyse("i", "")
+	w.reanalyse("i")
 	same(t, w.session("s-e"), "OPEN")
 	w.settle()
 	same(t, w.state("i"), "WITH_AGENT - ADDED e 0")
 	same(t, string(w.message("i")), `{"kind":"ITEM_ADDED","item_id":"i","event_id":"e","reanalysis_attempt":1}`)
 	same(t, w.list(`SELECT dedup_key FROM tank.agent_messages WHERE session_id = 's-e' ORDER BY id`, nil), "item:i | item:i:1")
-}
-
-func TestReanalysisLeavesASessionWithWaitingOrRunningWork(t *testing.T) {
-	w := newWorld(t)
-	w.item("waiting", "S30", "x")
-	w.item("running", "S30", "y")
-	w.settle()
-	waiting, running := *w.get("waiting").SessionID, *w.get("running").SessionID
-	w.taken()
-	w.exec(`INSERT INTO tank.agent_messages (session_id, kind, dedup_key, content) VALUES ($1, 'INPUT', 'telegram:1', '{}')`, waiting)
-	w.exec(`UPDATE tank.agent_sessions SET turn_started_at = $2 WHERE session_id = $1`, running, w.env.Clock.Now())
-	for _, id := range []string{"waiting", "running"} {
-		w.failed(id, "AGENT_INCOMPLETE")
-		if got := w.reanalyse(id, ""); got.Number != 1 {
-			t.Fatal(got)
-		}
-	}
-	same(t, w.session(waiting), "OPEN")
-	same(t, w.session(running), "OPEN")
-	w.settle()
-	if again := *w.get("waiting").SessionID; again == waiting {
-		t.Fatal("the item returned to its old session")
-	}
 }
 
 func TestTwoReanalysesOfOneItemQueueItOnce(t *testing.T) {
@@ -178,7 +155,7 @@ func TestTwoReanalysesOfOneItemQueueItOnce(t *testing.T) {
 	numbers := make([]int, 8)
 	var group sync.WaitGroup
 	for i := range numbers {
-		group.Go(func() { numbers[i] = w.reanalyse("i", "").Number })
+		group.Go(func() { numbers[i] = w.reanalyse("i").Number })
 	}
 	group.Wait()
 	sum := 0

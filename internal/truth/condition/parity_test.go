@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/freQuensy23-coder/Tank/internal/condexpr"
 	"github.com/freQuensy23-coder/Tank/internal/golden"
 	"github.com/freQuensy23-coder/Tank/internal/num"
 	"github.com/freQuensy23-coder/Tank/internal/pydec"
@@ -203,46 +202,3 @@ func TestParity_select_move(t *testing.T) {
 }
 
 var cutoff = time.Date(2026, 12, 20, 12, 0, 0, 0, time.UTC)
-
-func seconds(windows []model.Window) map[string]any {
-	out := map[string]any{}
-	for _, w := range windows {
-		out[w.Name] = model.Seconds(w.Length)
-	}
-	return out
-}
-
-func TestParity_condition_windows(t *testing.T) {
-	golden.Run(t, "testdata/golden/needs.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"condition_needs": func(c golden.Case) (any, error) {
-			var args struct {
-				Cutoff       time.Time `json:"cutoff"`
-				Anchor       *string   `json:"anchor"`
-				Requirements []struct {
-					Metric string `json:"metric"`
-					Window string `json:"window"`
-				} `json:"requirements"`
-			}
-			into(t, c.Args, &args)
-			raw := record.Record{"cutoff": args.Cutoff.Format(time.RFC3339Nano)}
-			if args.Anchor != nil {
-				raw["anchor"] = record.Record{"ts": *args.Anchor}
-			}
-			snapshot, err := model.ParseSnapshot(raw)
-			if err != nil {
-				return nil, err
-			}
-			var asked []condexpr.Requirement
-			for _, r := range args.Requirements {
-				asked = append(asked, condexpr.Requirement(r))
-			}
-			n := NeedsOf(snapshot, asked)
-			return map[string]any{
-				"oi": []any{seconds(n.OI), n.OIHistory}, "funding": []any{seconds(n.Funding), n.FundingState},
-				"flow": []any{seconds(n.Flow), seconds(n.Flips)}, "liquidity": []any{seconds(n.Liquidity), n.LiquidityState},
-				"supply": seconds(n.Supply),
-				"series": map[string]any{"tickers": n.Tickers, "health": n.Health, "lead_lag": n.LeadLag},
-			}, nil
-		},
-	}, golden.CompareOptions{IntEqFloat: true})
-}

@@ -50,7 +50,6 @@ func TestParity_inbox(t *testing.T) {
 	golden.Run(t, "testdata/golden/inbox.jsonl.gz", map[string]func(golden.Case) (any, error){
 		"media":            mediaCase,
 		"question_message": questionCase,
-		"card_text":        cardCase,
 		"own_text":         ownCase,
 		"not_received":     notReceivedCase,
 		"answer_parts":     answerCase,
@@ -94,14 +93,6 @@ func questionCase(c golden.Case) (any, error) {
 	}
 	reference := record.Map(question, "reference")
 	return questionText(record.Str(reference, "text"), record.Str(reference, "item_id"), richmsg.MessageText(question), files), nil
-}
-
-func cardCase(c golden.Case) (any, error) {
-	var body rows.CardBody
-	if err := arguments(c, &body.Text, &body.RichMessage); err != nil {
-		return nil, err
-	}
-	return cardText(body)
 }
 
 func notReceivedCase(c golden.Case) (any, error) {

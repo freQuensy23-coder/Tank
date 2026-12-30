@@ -18,10 +18,7 @@ const (
 	deleteBatch = 1000
 
 	deleteAnalyses = `DELETE FROM tank.token_analyses WHERE analysis_id IN (
-	SELECT a.analysis_id FROM tank.token_analyses a
-	WHERE a.created_at < @before::timestamptz
-		AND NOT EXISTS (SELECT 1 FROM tank.cards c, unnest(c.analysis_ids) AS named(id) WHERE named.id = a.analysis_id)
-	LIMIT @n)`
+	SELECT analysis_id FROM tank.token_analyses WHERE created_at < @before::timestamptz LIMIT @n)`
 
 	forgetErrors = `UPDATE tank.feeds f SET reported_errors = (
 	SELECT coalesce(jsonb_object_agg(key, value), '{}') FROM jsonb_each(f.reported_errors)

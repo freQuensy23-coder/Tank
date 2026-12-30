@@ -45,9 +45,9 @@ type answer struct {
 	err      error
 }
 
-func (b *bench) ask(ctx context.Context, r request, urgent bool) <-chan answer {
+func (b *bench) ask(ctx context.Context, r request) <-chan answer {
 	out := make(chan answer, 1)
-	c, err := b.join(ctx, r, urgent)
+	c, err := b.join(ctx, r)
 	if err != nil {
 		out <- answer{err: err}
 		return out
@@ -69,7 +69,7 @@ func (b *bench) queued(n int) {
 }
 
 func of(token string, after time.Duration) request {
-	return request{"EVT-1", token, testkit.Now().Truncate(time.Minute).Add(after)}
+	return request{eventID: "EVT-1", tokenID: token, cutoff: testkit.Now().Truncate(time.Minute).Add(after)}
 }
 
 func (b *bench) begun(token string) {
@@ -94,13 +94,13 @@ func TestAServiceNeedsAllItsParts(t *testing.T) {
 	}
 }
 
-func TestToolCallsGoBeforeRefreshesAndOneAtATime(t *testing.T) {
+func TestOneCalculationRunsAtATimeInTheOrderOfTheCalls(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
-	first := b.ask(ctx, of("A", 0), true)
+	first := b.ask(ctx, of("A", 0))
 	b.begun("A")
-	refresh := b.ask(ctx, of("B", 0), false)
+	second := b.ask(ctx, of("C", 0))
 	b.queued(1)
-	tool := b.ask(ctx, of("C", 0), true)
+	third := b.ask(ctx, of("B", 0))
 	b.queued(2)
 	if len(b.started) != 0 {
 		t.Fatal("two calculations run at once")
@@ -109,18 +109,33 @@ func TestToolCallsGoBeforeRefreshesAndOneAtATime(t *testing.T) {
 	b.answered(first, "A")
 	b.begun("C")
 	b.release <- nil
-	b.answered(tool, "C")
+	b.answered(second, "C")
 	b.begun("B")
 	b.release <- nil
-	b.answered(refresh, "B")
+	b.answered(third, "B")
+}
+
+func TestARequestWithAnotherStartIsCalculatedOnItsOwn(t *testing.T) {
+	b, ctx := newBench(t), testkit.Context(t)
+	first := b.ask(ctx, of("A", 0))
+	b.begun("A")
+	earlier := of("A", 0)
+	earlier.anchor.At = earlier.cutoff.Add(-time.Hour)
+	second := b.ask(ctx, earlier)
+	b.queued(1)
+	b.release <- nil
+	b.answered(first, "A")
+	b.begun("A")
+	b.release <- nil
+	b.answered(second, "A")
 }
 
 func TestEqualRequestsShareOneCalculation(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
-	first := b.ask(ctx, of("A", 0), true)
+	first := b.ask(ctx, of("A", 0))
 	b.begun("A")
-	second := b.ask(ctx, of("A", 30*time.Second), true)
-	other := b.ask(ctx, of("A", time.Minute), true)
+	second := b.ask(ctx, of("A", 30*time.Second))
+	other := b.ask(ctx, of("A", time.Minute))
 	b.queued(1)
 	joined := make(chan struct{})
 	go func() { defer close(joined); b.answered(second, "A").Truth["token"] = "changed" }()
@@ -137,50 +152,16 @@ func TestEqualRequestsShareOneCalculation(t *testing.T) {
 	}
 }
 
-func TestARefreshNeverSharesACalculationThatBeganBeforeIt(t *testing.T) {
-	b, ctx := newBench(t), testkit.Context(t)
-	tool := b.ask(ctx, of("A", 0), true)
-	b.begun("A")
-	refresh, again := b.ask(ctx, of("A", 0), false), b.ask(ctx, of("A", 0), false)
-	b.queued(1)
-	b.release <- nil
-	b.answered(tool, "A")
-	b.begun("A")
-	b.release <- nil
-	b.answered(refresh, "A")
-	b.answered(again, "A")
-}
-
-func TestAToolCallRaisesTheRefreshItJoins(t *testing.T) {
-	b, ctx := newBench(t), testkit.Context(t)
-	first := b.ask(ctx, of("A", 0), true)
-	b.begun("A")
-	other := b.ask(ctx, of("B", 0), false)
-	b.queued(1)
-	refresh := b.ask(ctx, of("C", 0), false)
-	b.queued(2)
-	tool := b.ask(ctx, of("C", 0), true)
-	b.release <- nil
-	b.answered(first, "A")
-	b.begun("C")
-	b.release <- nil
-	b.answered(refresh, "C")
-	b.answered(tool, "C")
-	b.begun("B")
-	b.release <- nil
-	b.answered(other, "B")
-}
-
 func TestACallerThatLeavesDoesNotStopTheCalculation(t *testing.T) {
 	b := newBench(t)
 	leaving, leave := context.WithCancel(testkit.Context(t))
-	left := b.ask(leaving, of("A", 0), true)
+	left := b.ask(leaving, of("A", 0))
 	b.begun("A")
 	leave()
 	if got := <-left; !errors.Is(got.err, context.Canceled) {
 		t.Fatalf("the caller got %v", got.err)
 	}
-	stayed := b.ask(testkit.Context(t), of("A", 0), true)
+	stayed := b.ask(testkit.Context(t), of("A", 0))
 	select {
 	case got := <-stayed:
 		t.Fatalf("the calculation ended with its first caller: %+v", got)
@@ -193,7 +174,7 @@ func TestAFailureIsTriedOnceMoreAfterTwoSeconds(t *testing.T) {
 	for _, second := range []error{nil, fault.Value("again")} {
 		b := newBench(t)
 		began := b.clock.Now()
-		asked := b.ask(testkit.Context(t), of("A", 0), true)
+		asked := b.ask(testkit.Context(t), of("A", 0))
 		b.begun("A")
 		b.release <- fault.Runtime("once")
 		b.begun("A")
@@ -223,18 +204,18 @@ func TestAPanicIsAFailureWithItsPlace(t *testing.T) {
 
 func TestTheWholeTimeIsLimitedInTheQueueToo(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
-	running := b.ask(ctx, of("A", 0), true)
+	running := b.ask(ctx, of("A", 0))
 	b.begun("A")
 	b.mu.Lock()
 	b.most = 20 * time.Millisecond
 	b.mu.Unlock()
-	got := <-b.ask(ctx, of("B", 0), true)
+	got := <-b.ask(ctx, of("B", 0))
 	if fault.KindOf(got.err) != string(fault.TimeoutError) {
 		t.Errorf("a queued request ended with %v", got.err)
 	}
 	b.release <- nil
 	b.answered(running, "A")
-	got = <-b.ask(ctx, of("C", 0), true)
+	got = <-b.ask(ctx, of("C", 0))
 	b.begun("C")
 	if fault.KindOf(got.err) != string(fault.TimeoutError) || !errors.Is(got.err, context.DeadlineExceeded) {
 		t.Errorf("a running calculation ended with %v", got.err)
@@ -243,12 +224,12 @@ func TestTheWholeTimeIsLimitedInTheQueueToo(t *testing.T) {
 
 func TestCloseEndsEverythingAndRefusesMore(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
-	running := b.ask(ctx, of("A", 0), true)
+	running := b.ask(ctx, of("A", 0))
 	b.begun("A")
-	waiting := b.ask(ctx, of("B", 0), false)
+	waiting := b.ask(ctx, of("B", 0))
 	b.queued(1)
 	b.close()
-	for _, asked := range []<-chan answer{running, waiting, b.ask(ctx, of("C", 0), true)} {
+	for _, asked := range []<-chan answer{running, waiting, b.ask(ctx, of("C", 0))} {
 		if got := <-asked; !errors.Is(got.err, errClosed) {
 			t.Errorf("after close: %v", got.err)
 		}
@@ -259,9 +240,9 @@ func TestALostLockCancelsEveryCalculationAtOnce(t *testing.T) {
 	b, ctx := newBench(t), testkit.Context(t)
 	lost := make(chan struct{})
 	b.lost = lost
-	running := b.ask(ctx, of("A", 0), true)
+	running := b.ask(ctx, of("A", 0))
 	b.begun("A")
-	waiting := b.ask(ctx, of("B", 0), false)
+	waiting := b.ask(ctx, of("B", 0))
 	b.queued(1)
 	close(lost)
 	for _, asked := range []<-chan answer{running, waiting} {
@@ -292,7 +273,7 @@ func TestManyCallersAtOnce(t *testing.T) {
 	for i := range 200 {
 		callers.Go(func() {
 			token := string(rune('A' + i%5))
-			got, err := r.submit(testkit.Context(t), of(token, 0), i%3 != 0)
+			got, err := r.compute(testkit.Context(t), of(token, 0))
 			if err != nil || got.TokenID != token {
 				t.Errorf("%s: %+v, %v", token, got, err)
 			}

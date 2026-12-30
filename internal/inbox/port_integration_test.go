@@ -31,7 +31,7 @@ func (w *world) delivered(question string, messageID int64) {
 
 func TestPort_alerts_follow_ups_are_unchanged_and_ops_needs_its_configured_chat(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 55, ptr("S1"), `{"text":"Карта"}`)
+	w.alert("E1", "S1", 55, "Карта")
 	w.given("I1", "S2", "item:I1", true)
 	w.opsCard("I1", 55)
 	id := w.receive(message(alertsChat, 9, 55, object{"text": "Почему не шорт?"}))
@@ -154,26 +154,23 @@ func TestPort_ops_follow_ups_survive_restart_and_redelivery_without_double_answe
 	same(t, w.list(`SELECT count(*)::text FROM tank.agent_messages WHERE dedup_key LIKE 'telegram:%'`), 1)
 }
 
-func TestPort_rich_card_reference_and_rich_question_continue_original_session(t *testing.T) {
+func TestPort_rich_question_to_an_alert_continues_original_session(t *testing.T) {
 	w := newWorld(t)
-	card := object{"blocks": []object{{"type": "paragraph", "text": []any{object{"type": "bold", "text": "MAJOR"}, " — UNI launch"}}}}
-	body, err := json.Marshal(object{"text": "Другой текст", "rich_message": card})
-	must(t, err)
-	w.card("E1", 1, 55, ptr("S1"), string(body))
+	w.alert("E1", "S1", 55, "UNI launch")
 	asked := message(alertsChat, 9, 55, object{"rich_message": object{"blocks": []object{{
 		"type": "paragraph", "text": []any{object{"type": "bold", "text": "Почему"}, " не оценён масштаб?"},
 	}}}})
 	id := w.receive(asked)
 	w.handle()
 	same(t, w.state(id), "HANDLED S1 E1 - - 0")
-	same(t, w.told(number64(t, id)), "Пришёл фоллоуап через Telegram на сообщение с текстом:\nMAJOR — UNI launch\n\n"+
+	same(t, w.told(number64(t, id)), "Пришёл фоллоуап через Telegram на сообщение с текстом:\nUNI launch\n\n"+
 		"Почему не оценён масштаб?\n\n"+closingLine)
 }
 
-func TestPort_card_reply_ignores_deliveries_recorded_for_another_chat(t *testing.T) {
+func TestPort_alert_reply_ignores_deliveries_recorded_for_another_chat(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 55, ptr("S1"), `{"text":"x"}`)
-	w.card("E2", 1, 77, ptr("S2"), `{"text":"x"}`)
+	w.alert("E1", "S1", 55, "x")
+	w.alert("E2", "S2", 77, "x")
 	w.exec(`UPDATE tank.telegram_messages SET chat_id = -100999 WHERE message_id = 77`)
 	other := w.receive(message(alertsChat, 200, 77, object{"text": "Почему?"}))
 	ours := w.receive(message(alertsChat, 201, 55, object{"text": "Почему?"}))
@@ -184,7 +181,7 @@ func TestPort_card_reply_ignores_deliveries_recorded_for_another_chat(t *testing
 
 func TestASessionClosedWhileTheQuestionWaitsRefusesIt(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"x"}`)
+	w.alert("E1", "S1", 100, "x")
 	id := w.receive(message(alertsChat, 200, 100, object{"text": "Почему?"}))
 	done := make(chan struct{})
 	w.tx(func(ctx context.Context, tx store.Tx) error {
@@ -205,7 +202,7 @@ func TestASessionClosedWhileTheQuestionWaitsRefusesIt(t *testing.T) {
 
 func TestATextThatPostgresCannotStoreIsCleaned(t *testing.T) {
 	w := newWorld(t)
-	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	w.alert("E1", "S1", 100, "Карта")
 	raw := fmt.Sprintf(`{"message_id":200,"chat":{"id":%d},"text":"a\u0000b\ud83dc","reply_to_message":{"message_id":100}}`, alertsChat)
 	must(t, w.receiver.receive(w.ctx(), contracts.RawUpdate{ID: 1, Message: json.RawMessage(raw)}))
 	w.handle()

@@ -3,7 +3,6 @@ package toolschema_test
 import (
 	"math"
 	"os"
-	"slices"
 	"testing"
 
 	"github.com/freQuensy23-coder/Tank/internal/golden"
@@ -100,15 +99,6 @@ func TestParity_schema_violations(t *testing.T) {
 		"synthetic_absent": synthetic(func(s *toolschema.Schema, v any) (any, error) {
 			return dumps(s.AbsentOptionals(v))
 		}),
-		"old_reference": synthetic(func(s *toolschema.Schema, v any) (any, error) {
-			path, field, found := s.OldReference(v, map[string]string{
-				"event": "event_id", "document": "item_id", "entity_or_token": "token_id or entity_id", "source": "source_id",
-			})
-			if !found {
-				return nil, nil
-			}
-			return []string{path, field}, nil
-		}),
 		"tool_violations": func(c golden.Case) (any, error) {
 			args, err := ordered(c)
 			if err != nil {
@@ -118,13 +108,6 @@ func TestParity_schema_violations(t *testing.T) {
 			kept := schema.AbsentOptionals(args[1])
 			text, err := dumps(kept)
 			return record.Record{"kept": text, "found": listed(schema.Violations(kept))}, err
-		},
-		"tool_skeleton": func(c golden.Case) (any, error) {
-			args, err := ordered(c)
-			if err != nil {
-				return nil, err
-			}
-			return dumps(schemas[args[0].(string)].Skeleton())
 		},
 	}, golden.CompareOptions{})
 }
@@ -151,26 +134,5 @@ func TestParseRefusesWhatItCannotCheck(t *testing.T) {
 		if _, err := toolschema.Parse([]byte(raw)); err == nil {
 			t.Errorf("%s was accepted", raw)
 		}
-	}
-}
-
-func TestSkeletonOfPlainFields(t *testing.T) {
-	schema, err := toolschema.Parse([]byte(`{"required":["free","full","any","none"],"properties":{
-		"full":{"type":"string","minLength":1},"any":{"type":"array"},"none":{"type":"array","items":{}}}}`))
-	if err != nil {
-		t.Fatal(err)
-	}
-	text, err := dumps(schema.Skeleton())
-	if err != nil || text != `{"free": "<string>", "full": "<non-empty string>", "any": [], "none": []}` {
-		t.Errorf("got %s, %v", text, err)
-	}
-	if names := slices.Collect(func(yield func(string) bool) {
-		for key := range schema.Skeleton().(record.Object).Items() {
-			if !yield(key) {
-				return
-			}
-		}
-	}); names[0] != "free" {
-		t.Errorf("order was lost: %v", names)
 	}
 }

@@ -24,8 +24,6 @@ const (
 	bucket         = "BUCKET"
 	incomplete     = "INCOMPLETE"
 
-	noEvent         = "NO_EVENT"
-	noEventPrefix   = noEvent + ": "
 	agentIncomplete = "AGENT_INCOMPLETE"
 	sessionFailed   = "SESSION_FAILED"
 
@@ -120,16 +118,8 @@ func addResult(view record.Record, item rows.Item) {
 	if item.Route != nil && item.Route.Reanalysis > 0 {
 		view["reanalysis_attempt"] = number(item.Route.Reanalysis)
 	}
-	if item.Outcome == nil {
-		return
-	}
-	reason, rejected := strings.CutPrefix(*item.Outcome, noEventPrefix)
-	switch {
-	case item.Status == rows.ItemDone && rejected:
-		view["extraction_decision"] = noEvent
-		view["extraction_reason"] = reason
-	case item.Status == rows.ItemFailed &&
-		(*item.Outcome == agentIncomplete || *item.Outcome == sessionFailed):
+	if item.Status == rows.ItemFailed && item.Outcome != nil &&
+		(*item.Outcome == agentIncomplete || *item.Outcome == sessionFailed) {
 		view["extraction_reason"] = *item.Outcome
 	}
 }

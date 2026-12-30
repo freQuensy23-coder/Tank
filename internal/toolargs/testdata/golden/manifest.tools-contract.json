@@ -6,16 +6,19 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "arguments.jsonl.gz": {
-      "cases": 316,
-      "sha256": "ae7d6cb7fbd2640e75ff036f69989b2a451024bdd6be084021ee39fcbae774b1"
+      "cases": 171,
+      "sha256": "95f1f65b812f1fa71cb906bdb20cff4cbad7405e81a01f5c0a3cdcbc89ab7f75",
+      "recorded": "from Go, 2027-01, one decision per news item"
     },
     "references.jsonl.gz": {
-      "cases": 29,
-      "sha256": "c12ea999fb66aeacdd51b1eba1fe20dd82faf3b23bdf8fbbc427b6922d4219cd"
+      "cases": 27,
+      "sha256": "c8fb1a484b9381671296b518dc8549a383d25784404ebacb7399dddc1c90251f",
+      "recorded": "from Go, 2027-01, one decision per news item"
     },
     "results.jsonl.gz": {
-      "cases": 29,
-      "sha256": "b03d80006d6fea7383bd75c6cf23649b3078a4a0b5babded4a325f722602e191"
+      "cases": 27,
+      "sha256": "0da5bf55f9ee5efc1a1fa6ad4ef5dfe388d2b33df1917ca2753bc409f53cd1e5",
+      "recorded": "from Go, 2027-01, one decision per news item"
     }
   }
 }

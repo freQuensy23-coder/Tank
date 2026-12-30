@@ -20,7 +20,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/tgformat"
 )
 
@@ -33,6 +32,8 @@ const (
 	previewType  = "image/png"
 	unchanged    = "message is not modified"
 
+	alertSQL = `SELECT text, source_url, item_id FROM tank.decisions WHERE decision_id = @decision AND send`
+
 	proposalSQL = `SELECT s.token_id, s.markdown, coalesce(s.reason, '') AS reason, coalesce(b.markdown, '') AS before
 FROM tank.token_sheets s
 LEFT JOIN tank.token_sheets b ON b.token_id = s.token_id AND b.revision = s.base_revision AND b.status = 'APPROVED'
@@ -41,8 +42,6 @@ WHERE s.sheet_id = @sheet`
 
 type delivered struct {
 	messageID int64
-	card      *rows.Card
-	effects   effects
 	file      string
 }
 
@@ -51,8 +50,8 @@ func (l *lane) deliver(ctx context.Context, row rows.TelegramMessage) (delivered
 		return delivered{}, fault.Value("Telegram token and destination must be configured")
 	}
 	switch row.Kind {
-	case rows.TelegramCard:
-		return l.sendCard(ctx, row)
+	case rows.TelegramAlert:
+		return l.sendAlert(ctx, row)
 	case rows.TelegramItem:
 		return l.sendItem(ctx, row)
 	case rows.TelegramNotice:
@@ -71,38 +70,39 @@ func arrived(receipt contracts.TelegramReceipt, err error) (delivered, error) {
 	return delivered{messageID: receipt.MessageID}, err
 }
 
-func (l *lane) sendCard(ctx context.Context, row rows.TelegramMessage) (delivered, error) {
-	if row.EventID == nil || row.CardVersion == nil {
-		return delivered{}, fault.Value("Delivery subject does not exist")
-	}
-	card, err := eventsdb.Card(ctx, l.Store, *row.EventID, *row.CardVersion)
-	if err != nil {
-		return delivered{}, err
-	}
-	if card == nil {
-		return delivered{}, fault.Value("Delivery subject does not exist")
-	}
-	found, err := effectsOf(*card)
-	if err != nil {
-		return delivered{}, err
-	}
-	sent, err := arrived(l.cardRequest(ctx, row.ChatID, card.Body, row.ReplyTo))
-	sent.card, sent.effects = card, found
-	return sent, err
+type alert struct {
+	Text              string
+	SourceURL, ItemID *string
 }
 
-func (l *lane) cardRequest(
-	ctx context.Context, chat int64, body rows.CardBody, reply *int64,
-) (contracts.TelegramReceipt, error) {
-	if rich := string(body.RichMessage); rich != "" && rich != "{}" && rich != "null" {
-		return l.Client.SendRich(ctx, chat, body.RichMessage, reply)
+func (l *lane) alert(ctx context.Context, q store.Querier, row rows.TelegramMessage) (alert, error) {
+	if row.DecisionID == nil {
+		return alert{}, fault.Value("Delivery subject does not exist")
 	}
-	html := tgformat.CardHTML(body.Text)
-	if body.Source != nil {
-		html = tgformat.ShortCardHTML(body.Text, body.Source.Text, body.Source.URL)
+	decision, found, err := store.One[alert](ctx, q, alertSQL, pgx.NamedArgs{"decision": row.DecisionID})
+	if err == nil && !found {
+		err = fault.Value("Delivery subject does not exist")
+	}
+	return decision, err
+}
+
+func (l *lane) sendAlert(ctx context.Context, row rows.TelegramMessage) (delivered, error) {
+	decision, err := l.alert(ctx, l.Store, row)
+	if err != nil {
+		return delivered{}, err
+	}
+	return arrived(l.alertRequest(ctx, row, decision))
+}
+
+func (l *lane) alertRequest(
+	ctx context.Context, row rows.TelegramMessage, decision alert,
+) (contracts.TelegramReceipt, error) {
+	url := ""
+	if decision.SourceURL != nil {
+		url = *decision.SourceURL
 	}
 	return l.Client.SendText(ctx, contracts.TextMessage{
-		ChatID: chat, Text: html, ParseMode: parseHTML, ReplyTo: reply,
+		ChatID: row.ChatID, Text: tgformat.AlertHTML(decision.Text, url), ParseMode: parseHTML, ReplyTo: row.ReplyTo,
 	})
 }
 

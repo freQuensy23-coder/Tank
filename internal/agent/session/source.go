@@ -24,34 +24,28 @@ const (
 	mostModelWait     = 2 * time.Minute
 	modelPatience     = 6 * time.Hour
 
-	headIsBackground = `coalesce((SELECT m.priority >= @background::smallint FROM tank.agent_messages m
+	headIsNews = `coalesce((SELECT m.priority > @question::smallint FROM tank.agent_messages m
   WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
   ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
 
-	headIsUndisturbed = `coalesce((SELECT m.content->'payload'->>'undisturbed' = 'true' FROM tank.agent_messages m
-  WHERE m.session_id = s.session_id AND m.kind = 'INPUT' AND (m.seq IS NULL) = (s.turn_started_at IS NULL)
-  ORDER BY m.seq DESC, m.priority, m.id LIMIT 1), false)`
+	questionWaits = `EXISTS (SELECT 1 FROM tank.agent_messages q
+  WHERE q.session_id = s.session_id AND q.seq IS NULL AND q.priority <= @question::smallint)`
 
-	urgentWaits = `EXISTS (SELECT 1 FROM tank.agent_messages u
-  WHERE u.session_id = s.session_id AND u.seq IS NULL
-    AND u.priority < CASE WHEN ` + headIsUndisturbed + ` THEN @question::smallint + 1 ELSE @background::smallint END)`
-
-	unfinishedSQL = `SELECT s.session_id, s.turn_attempts, s.next_turn_at, ` + headIsBackground + ` AND NOT ` + urgentWaits + ` AS background
+	unfinishedSQL = `SELECT s.session_id, s.turn_attempts, s.next_turn_at, ` + headIsNews + ` AND NOT ` + questionWaits + ` AS news
 FROM tank.agent_sessions s
 WHERE s.status = 'OPEN' AND (s.turn_started_at IS NOT NULL OR s.turn_attempts > 0) AND s.session_id <> ALL(@busy::text[])
 ORDER BY s.turn_started_at, s.session_id COLLATE "C"`
 
-	backgroundBusySQL = `SELECT count(*) FROM tank.agent_sessions s
-WHERE s.session_id = ANY(@busy::text[]) AND ` + headIsBackground
+	newsBusySQL = `SELECT count(*) FROM tank.agent_sessions s
+WHERE s.session_id = ANY(@busy::text[]) AND ` + headIsNews
 
 	nextInputsSQL = `WITH first AS (
   SELECT DISTINCT ON (m.session_id) m.session_id, m.priority, m.id
   FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
   WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL AND s.turn_attempts = 0
-    AND (m.priority < @background::smallint OR coalesce(s.next_turn_at <= @now::timestamptz, true))
     AND m.session_id <> ALL(@busy::text[])
   ORDER BY m.session_id, m.priority, m.id)
-SELECT session_id, priority >= @background::smallint AS background FROM first
+SELECT session_id, priority > @question::smallint AS news FROM first
 ORDER BY priority, session_id = @last::text DESC, id LIMIT @n::bigint`
 )
 
@@ -59,18 +53,19 @@ type job struct {
 	sessionID string
 	attempts  int16
 	idle      time.Duration
+	owed      time.Duration
 }
 
 type unfinished struct {
 	SessionID    string
 	TurnAttempts int16
 	NextTurnAt   *time.Time
-	Background   bool
+	News         bool
 }
 
 type next struct {
-	SessionID  string
-	Background bool
+	SessionID string
+	News      bool
 }
 
 type source struct{ s *Service }
@@ -81,12 +76,12 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if busy == nil {
 		busy = []string{}
 	}
-	args := pgx.NamedArgs{"busy": busy, "background": contracts.BackgroundPriority, "question": contracts.QuestionPriority}
+	args := pgx.NamedArgs{"busy": busy, "question": rows.QuestionPriority}
 	started, err := store.Collect[unfinished](ctx, o.s.Store, unfinishedSQL, args)
 	if err != nil {
 		return nil, err
 	}
-	room, err := o.backgroundRoom(ctx, args)
+	room, err := o.newsRoom(ctx, args)
 	if err != nil {
 		return nil, err
 	}
@@ -95,7 +90,7 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 		if n == 0 {
 			return due, nil
 		}
-		if turn.Background {
+		if turn.News {
 			if room == 0 {
 				continue
 			}
@@ -109,13 +104,13 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	if n == 0 {
 		return due, nil
 	}
-	args["last"], args["n"], args["now"] = o.s.lastSession(), n, now
+	args["last"], args["n"] = o.s.lastSession(), n
 	waiting, err := store.Collect[next](ctx, o.s.Store, nextInputsSQL, args)
 	if err != nil {
 		return nil, err
 	}
 	for _, session := range waiting {
-		if session.Background {
+		if session.News {
 			if room == 0 {
 				continue
 			}
@@ -126,13 +121,14 @@ func (o source) Due(ctx context.Context, now time.Time, busy []string, n int) ([
 	return due, nil
 }
 
-func (o source) backgroundRoom(ctx context.Context, args pgx.NamedArgs) (int, error) {
-	running, _, err := store.One[int](ctx, o.s.Store, backgroundBusySQL, args)
+func (o source) newsRoom(ctx context.Context, args pgx.NamedArgs) (int, error) {
+	running, _, err := store.One[int](ctx, o.s.Store, newsBusySQL, args)
 	return max(max(o.s.loop.Slots-1, 1)-running, 0), err
 }
 
 func (o source) Do(ctx context.Context, j *job) workloop.Outcome {
 	for next := firstOutageWait; ; next *= 2 {
+		o.giveBack(ctx, j)
 		err := o.s.turn(ctx, j)
 		if err == nil {
 			return workloop.Done()
@@ -147,18 +143,30 @@ func (o source) Do(ctx context.Context, j *job) workloop.Outcome {
 			reason, most = "A turn waits for the model", mostModelWait
 		}
 		next = min(next, most)
+		j.owed += lost + next
 		if noModel {
 			j.idle += lost + next
-			if err := o.s.postpone(ctx, j.sessionID, lost+next); err != nil && ctx.Err() == nil {
-				o.s.Log.Warn("The time without the model was not given back to the turn",
-					"session_id", j.sessionID, "error", fault.KindOf(err))
-			}
+			o.giveBack(ctx, j)
 		}
 		o.s.Log.Warn(reason, "session_id", j.sessionID, "error", fault.KindOf(classified(err)), "wait_s", next.Seconds())
 		if err := o.s.Clock.Sleep(ctx, next); err != nil {
 			return workloop.Retry(err)
 		}
 	}
+}
+
+func (o source) giveBack(ctx context.Context, j *job) {
+	if j.owed == 0 {
+		return
+	}
+	if err := o.s.postpone(ctx, j.sessionID, j.owed); err != nil {
+		if ctx.Err() == nil {
+			o.s.Log.Warn("The time of an outage was not given back to the turn yet",
+				"session_id", j.sessionID, "error", fault.KindOf(err))
+		}
+		return
+	}
+	j.owed = 0
 }
 
 func (o source) Later(context.Context, *job, time.Time) error { return nil }
@@ -221,7 +229,7 @@ func (s *Service) postpone(ctx context.Context, sessionID string, idle time.Dura
 			return err
 		}
 		active := read[len(read)-1]
-		if !contracts.Background(active.Kind) {
+		if !contracts.News(active.Kind) {
 			return nil
 		}
 		started := session.TurnStartedAt.Add(idle)

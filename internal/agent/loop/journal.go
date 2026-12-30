@@ -131,7 +131,7 @@ func (t *turn) holdsSecret(value any) bool {
 }
 
 func resultRow(call *schema.FunctionToolCall, r contracts.ToolResult) (rows.Message, error) {
-	content, err := json.Marshal(rows.ToolResultContent{Text: r.Text, Reason: r.Reason, Images: r.Images})
+	content, err := json.Marshal(rows.ToolResultContent{Text: r.Text, Reason: r.Reason, Images: r.Images, EndsTurn: r.EndsTurn})
 	return rows.Message{
 		Kind: rows.MessageToolResult, CallID: &call.CallID, Tool: &call.Name, ToolStatus: status(r.Status), Content: content,
 	}, err

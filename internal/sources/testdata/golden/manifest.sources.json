@@ -14,8 +14,8 @@
       "sha256": "536c0bf26be33a0c733567a57187e3b213821f63e36e69d15c54a0fa8d116800"
     },
     "policy.jsonl.gz": {
-      "cases": 401,
-      "sha256": "a1dcd45a9805fde9c1a9cd8e4180afc654f97c1f88e609c796f7e5365f80ccbf"
+      "cases": 157,
+      "sha256": "161aa4b485bcfe4f4f9d722a9e6250e68f2746fdb3919850416a99ba9c1a23e0"
     },
     "requests.jsonl.gz": {
       "cases": 97,

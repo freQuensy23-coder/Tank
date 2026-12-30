@@ -16,6 +16,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
 	"github.com/freQuensy23-coder/Tank/internal/timeprec"
+	"github.com/freQuensy23-coder/Tank/internal/truth/model"
 )
 
 type busyClock struct {
@@ -53,7 +54,7 @@ func TestPort_capture_wait_is_bounded_and_late_completion_supersedes_timeout(t *
 	}
 	view := func() record.Record {
 		t.Helper()
-		snapshot, err := h.Snapshot(ctx, "E", uni, contracts.Moment{Cutoff: h.clock.Now()}, &contracts.Anchor{At: anchor, Kind: "T0", Exact: true})
+		snapshot, err := h.Snapshot(ctx, "E", uni, contracts.Moment{Cutoff: h.clock.Now()}, &contracts.Anchor{At: anchor, Kind: model.KnownAt, Exact: true})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -206,9 +207,6 @@ func second[A, B any](_ A, b B) B { return b }
 func TestSnapshotsRefuseAnUnknownCutoff(t *testing.T) {
 	h, ctx := liveHarness(t), testkit.Context(t)
 	if _, err := h.Snapshot(ctx, "E", uni, contracts.Moment{}, nil); err == nil || err.Error() != "Snapshot requires a cutoff value" {
-		t.Fatal(err)
-	}
-	if _, err := h.ConditionSnapshot(ctx, "E", uni, contracts.Moment{}, nil, nil); err == nil || err.Error() != "Condition snapshot requires a cutoff value" {
 		t.Fatal(err)
 	}
 }

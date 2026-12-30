@@ -2,23 +2,19 @@ package inbox
 
 import (
 	"fmt"
-	"regexp"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
-	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/richmsg"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
-	"github.com/freQuensy23-coder/Tank/internal/tgformat"
 )
 
 const (
-	noSessionText      = "Не нашёл сессию агента для этого сообщения. Ответьте на карточку Tank."
+	noSessionText      = "Не нашёл сессию агента для этого сообщения. Ответьте на сообщение Tank."
 	notHandledText     = "Не удалось обработать сообщение, агент его не получил. Отправьте его ещё раз ответом на то же сообщение Tank."
 	failedText         = "Агент не ответил: ход сессии завершился ошибкой. Сессия сохранена, вопрос можно задать ещё раз."
 	opsUnmatchedText   = "Не нашёл материал для этого сообщения. Ответьте на сообщение Tank Ops о конкретном материале."
 	opsFilteredText    = "Продолжить нельзя: агент не получал этот материал, его отсеял фильтр. Сессии по нему нет."
-	opsWaitingText     = "Продолжить пока нельзя: материал ещё не передан агенту, сессии по нему нет."
+	opsWaitingText     = "Материал ждёт своей очереди у агента. Ответьте на это сообщение ещё раз, когда появится решение."
 	opsNotReceivedText = "Продолжить нельзя: агент не получал этот материал (%s). Сессии по нему нет."
 	opsLostText        = "Продолжить нельзя: не нашёл сессию агента, которая разбирала этот материал."
 	tooLargeText       = "Файл больше 20 МБ, Telegram не даёт боту его скачать. Пришлите файл поменьше."
@@ -46,8 +42,6 @@ const (
 	reasonLost        = "SESSION_NOT_FOUND"
 )
 
-var tag = regexp.MustCompile(`<[^>]+>`)
-
 type attached struct {
 	filename, path string
 	size           int64
@@ -70,19 +64,6 @@ func questionText(reference, itemID, text string, files []attached) string {
 		lines = append(lines, fmt.Sprintf("Пользователь приложил файл %s (%d байт): %s.", file.filename, file.size, place))
 	}
 	return strings.Join(append(lines, closingLine), "\n\n")
-}
-
-func cardText(body rows.CardBody) (string, error) {
-	if len(body.RichMessage) > 0 {
-		rich, err := record.Decode(body.RichMessage)
-		if err != nil {
-			return "", err
-		}
-		if record.Truthy(rich) {
-			return pytext.CollapseSpace(richmsg.Flatten(rich)), nil
-		}
-	}
-	return pytext.CollapseSpace(pytext.UnescapeHTML(tag.ReplaceAllString(tgformat.CardHTML(body.Text), ""))), nil
 }
 
 func withoutSession(status rows.ItemStatus) (text, reason string) {

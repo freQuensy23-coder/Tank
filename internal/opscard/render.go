@@ -2,49 +2,30 @@ package opscard
 
 import (
 	"strings"
-	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 )
 
-const (
-	instrumentSource = "S14"
-
-	currentCardLabel  = "Карточка в Alerts"
-	previousCardLabel = "Предыдущая карточка в Alerts"
-)
-
-type Limits struct {
-	Reminders int
-	Cutoff    *float64
-}
-
-type View struct {
-	Code, Status, HTML string
-}
-
-func Render(f Facts, limits Limits, now time.Time) View {
-	result := decide(f, limits, now)
+func render(f Facts, cutoff *float64) string {
+	found := outcome(f)
 	title, text := summary(f)
-	if f.SourceID != instrumentSource && f.Event != nil && f.Event.Statement != "" {
-		title, text = plain(f.Event.Statement, 450), ""
-	}
-	if text == title {
-		text = ""
-	}
-	lines := []string{bold(result.status)}
+	lines := []string{bold(found.status)}
 	if title != "" {
 		lines = append(lines, bold(title))
 	}
-	if text != "" {
+	if text != "" && text != title {
 		lines = append(lines, pytext.EscapeHTML(text))
 	}
 	lines = append(lines, "")
-	for _, line := range result.fields {
-		lines = append(lines, "<b>"+line.label+":</b> "+pytext.EscapeHTML(plain(line.value, 400)))
+	for _, line := range []field{
+		{labelFilter, filterText(f, cutoff)}, {labelAgent, found.agent}, {labelStory, f.HandedTo}, {labelAlerts, found.alerts},
+	} {
+		if line.value != "" {
+			lines = append(lines, "<b>"+line.label+":</b> "+pytext.EscapeHTML(clipped(line.value, 450)))
+		}
 	}
-	if result.reason != "" {
-		lines = append(lines, "<b>Причина:</b> "+pytext.EscapeHTML(plain(result.reason, 450)))
+	if found.reason != "" {
+		lines = append(lines, "<b>Причина:</b> "+pytext.EscapeHTML(found.reason))
 	}
 	name := f.SourceName
 	if name == "" {
@@ -55,14 +36,10 @@ func Render(f Facts, limits Limits, now time.Time) View {
 		source = anchor(url, source+" · источник")
 	}
 	lines = append(lines, "", source)
-	link, label := result.link, currentCardLabel
-	if link == "" && f.LastSent != nil {
-		link, label = telegramLink(*f.LastSent), previousCardLabel
+	if found.link != "" {
+		lines = append(lines, anchor(found.link, "Сообщение в Alerts"))
 	}
-	if link != "" {
-		lines = append(lines, anchor(link, label))
-	}
-	return View{Code: result.code, Status: result.status, HTML: pytext.Strip(strings.Join(lines, "\n"))}
+	return pytext.Strip(strings.Join(lines, "\n"))
 }
 
 func bold(text string) string {

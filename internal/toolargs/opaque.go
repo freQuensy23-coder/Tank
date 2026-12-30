@@ -84,8 +84,7 @@ func opaqueAt(text string, at int) int {
 func recordID(text string, at int) int {
 	rest := text[at:]
 	if len(rest) < len("ITM-")+idTail || rest[3] != '-' || !slices.Contains([]string{
-		"ITM", "EVT", "OBS", "CLM", "EMS", "EDG", "MTA", "DEC", "OUT", "ALR", "CND", "STC", "CAL", "PRP", "DLV",
-		"REQ", "CTR", "REV", "FIX", "SES",
+		"ITM", "EVT", "DEC", "MST", "CND", "MTA", "SES",
 	}, rest[:3]) {
 		return 0
 	}
@@ -93,21 +92,13 @@ func recordID(text string, at int) int {
 	if run(rest[4:end], isUpperOrDigit) != idTail {
 		return 0
 	}
-	if rest[:3] == "OBS" && end < len(rest) && rest[end] == '.' {
-		number := strings.TrimPrefix(rest[end+1:], "c")
-		start := len(rest) - len(number)
-		if digits := run(number, isDigit); digits > 0 && pytext.IsWordBoundary(text, at+start+digits) {
-			return start + digits
-		}
-	}
 	return bounded(text, at, end)
 }
 
 func wordID(text string, at int) int {
 	name, _, found := strings.Cut(text[at:min(len(text), at+len("session_"))], "_")
 	if !found || !slices.Contains([]string{
-		"session", "agent", "skill", "call", "env", "file", "tgf", "web", "search", "evt", "itm", "clm", "obs",
-		"ems", "mta", "dec", "cond", "prp",
+		"session", "agent", "skill", "call", "env", "file", "tgf", "web", "search", "evt", "itm", "mta", "dec",
 	}, name) {
 		return 0
 	}

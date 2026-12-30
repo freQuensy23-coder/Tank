@@ -166,6 +166,20 @@ func (v *view) answer(after int32) string {
 	return ""
 }
 
+func (v *view) decided(after int32) bool {
+	return slices.ContainsFunc(v.groups, func(g *group) bool {
+		if g.seq <= after {
+			return false
+		}
+		for _, result := range g.results {
+			if result.EndsTurn {
+				return true
+			}
+		}
+		return false
+	})
+}
+
 func (v *view) holds(seq int32) bool {
 	return slices.ContainsFunc(v.groups, func(g *group) bool { return g.seq == seq })
 }

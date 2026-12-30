@@ -224,27 +224,23 @@ func (w *world) inTx(run func(ctx context.Context, tx store.Tx) error) {
 	}
 }
 
-func (w *world) event(public time.Time, edges ...record.Record) {
+func (w *world) event(public time.Time) {
 	w.t.Helper()
-	exact := rows.PrecisionExact
-	e := rows.Event{PublicAt: &public, PublicPrecision: &exact, KnownAt: public.Add(time.Minute)}
-	if len(edges) > 0 {
-		e.Beneficiaries = &rows.Beneficiaries{MappedAt: public.Format(time.RFC3339), Edges: edges}
-	}
-	w.insert(e)
+	w.insert(rows.Event{KnownAt: public.Add(time.Minute)})
 }
 
 func (w *world) insert(e rows.Event) {
 	w.t.Helper()
 	e.EventID, e.Statement, e.TokenIDs, e.Lifecycle = eventID, "Uniswap turns the fee switch on", []string{uni}, rows.LifecycleOpen
-	e.Stage, e.Certainty, e.LastNewsAt = "PROPOSAL", "HIGH", e.KnownAt
-	w.inTx(func(ctx context.Context, tx store.Tx) error { return eventsdb.Insert(ctx, tx, e) })
+	e.LastNewsAt = e.KnownAt
+	w.inTx(func(ctx context.Context, tx store.Tx) error { return eventsdb.Create(ctx, tx, e) })
 }
 
 func (w *world) order(anchor time.Time) capturedb.TargetKey {
 	w.t.Helper()
 	w.inTx(func(ctx context.Context, tx store.Tx) error {
-		return capturedb.SaveTarget(ctx, tx, rows.Target{EventID: eventID, TokenID: uni, Priority: 1, Anchor: anchor}, testkit.Now())
+		ends := anchor.Add(72 * time.Hour)
+		return capturedb.SaveTarget(ctx, tx, rows.Target{EventID: eventID, TokenID: uni, Anchor: anchor, ExpiresAt: &ends}, testkit.Now())
 	})
 	return capturedb.TargetKey{EventID: eventID, TokenID: uni, Anchor: anchor}
 }

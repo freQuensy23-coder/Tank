@@ -2,6 +2,7 @@ package loop
 
 import (
 	"context"
+	"errors"
 	"math"
 
 	"github.com/cloudwego/eino/adk"
@@ -18,6 +19,8 @@ const (
 	agentName  = "tank"
 	lengthStop = "length"
 )
+
+var errDecided = errors.New("the turn ended with a decision")
 
 func (t *turn) loop(ctx context.Context) error {
 	err := t.iterate(ctx)
@@ -87,6 +90,9 @@ func (r *rewriter) BeforeModelRewriteState(
 	ctx context.Context, state *adk.TypedChatModelAgentState[llm.Message], _ *adk.TypedModelContext[llm.Message],
 ) (context.Context, *adk.TypedChatModelAgentState[llm.Message], error) {
 	err := r.turn.guarded(func() (err error) {
+		if r.turn.view.decided(r.turn.active) {
+			return errDecided
+		}
 		if r.turn.crowded() {
 			if _, err := r.turn.compact(ctx); err != nil {
 				return err

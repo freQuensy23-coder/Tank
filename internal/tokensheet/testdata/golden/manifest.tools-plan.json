@@ -14,8 +14,9 @@
       "sha256": "181eb33d743cfd83fb0e8b0e48f72c09e705d301e7c6379a1cf59579a3979af7"
     },
     "proposals.jsonl.gz": {
-      "cases": 33,
-      "sha256": "395a63530897df4e02df9fa800fe083ab7c4a2e6320956045600911c1ecc35c3"
+      "cases": 32,
+      "sha256": "9b01aaa0a637317203aa7275807c1d542da1459e7a503d2beb47e1286748305c",
+      "recorded": "from Go, 2027-01, one decision per news item"
     },
     "texts.jsonl.gz": {
       "cases": 588,

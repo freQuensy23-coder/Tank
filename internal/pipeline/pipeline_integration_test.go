@@ -15,6 +15,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/freQuensy23-coder/Tank/internal/clock"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
@@ -232,7 +233,6 @@ func TestEventThatMergesOrClosesWhileItIsScored(t *testing.T) {
 			w.lifecycle("a", "CLOSED", nil)
 			w.event("c", "aave", time.Hour)
 		}},
-		{"invalidated", "WITH_AGENT - NEW_SESSION - 0", "a", func(w *world) { w.lifecycle("a", "INVALIDATED", nil) }},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			w := newWorld(t)
@@ -313,20 +313,6 @@ func TestNewsOfAnEventWhoseSessionFailedOpensANewSessionOfTheSameEvent(t *testin
 	same(t, string(w.message("i")), `{"kind":"ITEM_ADDED","item_id":"i","event_id":"e"}`)
 }
 
-func TestNewsOfAMajorEventDoesNotWaitBehindOfficialItems(t *testing.T) {
-	w := newWorld(t)
-	w.scores(map[string]float64{"e": 0.9})
-	for class, want := range map[string]string{"": "2", "MATERIAL": "2", "MAJOR": "1", "STRUCTURAL_SHOCK": "1"} {
-		w.event("e", "aave", time.Hour)
-		w.exec(`UPDATE tank.events SET class = nullif($1::text, ''), major_at = $2 WHERE event_id = 'e'`, class, w.env.Clock.Now())
-		w.item("i", "S30", "Aave", func(item *rows.Item) { item.Priority = 2 })
-		w.settle()
-		same(t, class+" "+w.list(`SELECT priority::text FROM tank.agent_messages WHERE dedup_key = 'item:i'`, nil), class+" "+want)
-		_, err := testkit.Admin(t, w.env.Store).Exec(w.ctx(), `TRUNCATE tank.items, tank.events, tank.agent_sessions, tank.agent_messages CASCADE`)
-		must(t, err)
-	}
-}
-
 func TestInstrumentNewsFollowsTheEventWhoseSessionFailed(t *testing.T) {
 	w := newWorld(t)
 	w.event("e", "elixir", time.Hour)
@@ -336,7 +322,7 @@ func TestInstrumentNewsFollowsTheEventWhoseSessionFailed(t *testing.T) {
 	}
 	change("prior", "ELXUSD")
 	w.exec(`UPDATE tank.agent_sessions SET status = 'FAILED', status_reason = 'x', closed_at = $1 WHERE session_id = 's-e'`, w.env.Clock.Now())
-	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'SESSION_FAILED', session_id = 's-e', route = '{"decision": "NEW_SESSION"}' WHERE item_id = 'prior'`)
+	w.exec(`UPDATE tank.items SET status = 'FAILED', outcome = 'SESSION_FAILED', session_id = 's-e', event_id = 'e', route = '{"decision": "NEW_SESSION"}' WHERE item_id = 'prior'`)
 	change("next", "ELXEUR")
 	w.settle()
 	same(t, w.state("next"), "WITH_AGENT - ADDED e 0")
@@ -431,60 +417,6 @@ func TestDrainFinishesTheWorkInHand(t *testing.T) {
 	same(t, w.state("next"), "NEW - - - 0")
 }
 
-func TestRelatedReleasesOpenOneSession(t *testing.T) {
-	w := newWorld(t)
-	w.scores(map[string]float64{"core event": 0.9})
-	w.item("a", "S25", "2.14.0-rc.7", from(nearcore))
-	w.item("b", "S25", "crates-0.38.0-rc.7", from(nearcore))
-	w.item("c", "S30", "unrelated")
-	w.settle()
-	same(t, w.state("a"), "WITH_AGENT - NEW_SESSION - 0")
-	same(t, w.state("b"), "NEW - - - 0")
-	same(t, w.state("c"), "WITH_AGENT - NEW_SESSION - 0")
-	w.env.Clock.Advance(15 * time.Second)
-	w.settle()
-	same(t, w.state("b"), "NEW - - - 0")
-	w.exec(`INSERT INTO tank.events (event_id, statement, entities, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ('e', 'core event', '[{"entity_id":"near","role":"ACTOR"}]', 'OPEN', 'LIVE', false, 'LOW', $1, $1)`, w.env.Clock.Now())
-	must(t, w.env.Store.InTx(w.ctx(), func(ctx context.Context, tx store.Tx) error {
-		if err := w.sessions.BindEvent(ctx, tx, *w.get("a").SessionID, "e"); err != nil {
-			return err
-		}
-		_, err := tx.Exec(ctx, `UPDATE tank.items SET status = 'DONE' WHERE item_id = 'a'`)
-		return err
-	}))
-	w.env.Clock.Advance(15 * time.Second)
-	w.settle()
-	same(t, w.state("b"), "WITH_AGENT - ADDED e 0")
-	if *w.get("a").SessionID != *w.get("b").SessionID {
-		t.Fatal("the second release has its own session")
-	}
-}
-
-func TestSiblingWaitEndsWithARejectionOrItsLimit(t *testing.T) {
-	w := newWorld(t)
-	w.item("a", "S25", "v1", from(nearcore))
-	w.item("b", "S25", "v2", from(nearcore))
-	w.settle()
-	w.env.Clock.Advance(290 * time.Second)
-	w.settle()
-	if due := w.get("b").NextAttemptAt; !due.Equal(testkit.Now().Add(300 * time.Second)) {
-		t.Fatal(due)
-	}
-	w.env.Clock.Advance(10 * time.Second)
-	w.settle()
-	same(t, w.state("b"), "WITH_AGENT - NEW_SESSION - 0")
-
-	w.item("c", "S25", "v3", from(strings.ReplaceAll(nearcore, "nearcore", "other")))
-	w.item("d", "S25", "v4", from(strings.ReplaceAll(nearcore, "nearcore", "other")))
-	w.settle()
-	same(t, w.state("d"), "NEW - - - 0")
-	w.exec(`UPDATE tank.items SET status = 'DONE', outcome = 'NO_EVENT: x' WHERE item_id = 'c'`)
-	w.env.Clock.Advance(15 * time.Second)
-	w.settle()
-	same(t, w.state("d"), "WITH_AGENT - NEW_SESSION - 0")
-}
-
 func TestOnlyOneItemIsRoutedAtATime(t *testing.T) {
 	w := newWorld(t)
 	w.event("a", "aave", time.Hour)
@@ -511,16 +443,6 @@ func TestOnlyOneItemIsRoutedAtATime(t *testing.T) {
 	if most != 1 {
 		t.Fatal(most)
 	}
-}
-
-func TestItemWithoutHiddenFieldsStillFindsItsRelatives(t *testing.T) {
-	w := newWorld(t)
-	w.item("a", "S25", "v1", from(nearcore))
-	w.settle()
-	w.item("b", "S25", "v2", from(nearcore))
-	w.exec(`UPDATE tank.items SET meta = '{}' WHERE item_id = 'b'`)
-	w.settle()
-	same(t, w.state("b"), "NEW - - - 0")
 }
 
 func TestEventFoundDuringScoringIsAskedWhenTheChosenOneCloses(t *testing.T) {
@@ -585,4 +507,121 @@ func TestPort_answers_received_before_a_cancellation_are_counted_and_kept(t *tes
 	same(t, w.model.take(), "b")
 	same(t, w.state("i"), "WITH_AGENT - ADDED a 0")
 	same(t, w.paid("i"), "3 30 1")
+}
+
+func (w *world) story(id string) string {
+	w.t.Helper()
+	item := w.get(id)
+	if item.EventID == nil {
+		w.t.Fatal("no story of", id, w.state(id))
+	}
+	return *item.EventID
+}
+
+func TestANewStoryIsWrittenFromTheArticle(t *testing.T) {
+	w := newWorld(t)
+	w.item("title", "S30", "  Worldcoin\n wins ")
+	w.item("text", "S30", "", func(item *rows.Item) { item.Body = ptr(strings.Repeat("word ", 100)) })
+	w.item("address", "S30", "", func(item *rows.Item) { item.URL = ptr("https://example.org/a") })
+	w.env.Clock.Advance(time.Minute)
+	w.settle()
+	for id, want := range map[string]string{
+		"title": `Worldcoin wins|{world:WLD}|[{"name": "Worldcoin", "role": "SUBJECT", "entity_id": "world"}]`,
+		"text":  strings.Repeat("word ", 60) + "|{}|[]", "address": "https://example.org/a|{}|[]",
+	} {
+		same(t, w.list(`SELECT concat_ws('|', e.statement, e.token_ids::text, e.entities::text) FROM tank.items i
+JOIN tank.events e USING (event_id) JOIN tank.agent_sessions s ON s.session_id = i.session_id AND s.event_id = e.event_id
+WHERE i.item_id = @id AND e.lifecycle = 'OPEN' AND e.known_at = i.observed_at AND e.last_news_at = @now::timestamptz`,
+			pgx.NamedArgs{"id": id, "now": w.env.Clock.Now()}), want)
+	}
+}
+
+func TestTheSecondArticleJoinsWhileTheFirstIsInResearch(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"Aave is hacked": 0.9})
+	w.item("first", "S30", "Aave is hacked")
+	w.settle()
+	w.taken()
+	w.item("second", "S30", "Hack of Aave")
+	w.settle()
+	same(t, w.state("second"), "WITH_AGENT - ADDED "+w.story("first")+" 0")
+	same(t, w.story("second"), w.story("first"))
+	same(t, *w.get("second").SessionID, *w.get("first").SessionID)
+}
+
+func TestTwoTagsOfOneRepositoryAreOneStory(t *testing.T) {
+	w := newWorld(t)
+	w.scores(map[string]float64{"2.14.0-rc.7": 0.9})
+	w.item("a", "S25", "2.14.0-rc.7", from(nearcore))
+	w.item("b", "S25", "crates-0.38.0-rc.7", from(nearcore))
+	w.item("bare", "S25", "2.14.0-rc.8", from(nearcore))
+	w.exec(`UPDATE tank.items SET meta = '{}' WHERE item_id = 'bare'`)
+	w.settle()
+	same(t, w.list(`SELECT count(DISTINCT event_id) || ' ' || count(DISTINCT session_id) || ' ' || count(*) FROM tank.items`, nil), "1 1 3")
+}
+
+func TestAnArticleWithThreeProjectsIsFoundByEachOfThem(t *testing.T) {
+	w := newWorld(t)
+	const statement = "Aave, Uniswap and Worldcoin open one market"
+	w.scores(map[string]float64{statement: 0.9})
+	w.item("all", "S30", statement)
+	w.settle()
+	for _, name := range []string{"Aave", "Uniswap", "Worldcoin"} {
+		w.item(name, "S30", name+" opens a market")
+	}
+	w.settle()
+	for _, name := range []string{"Aave", "Uniswap", "Worldcoin"} {
+		same(t, w.story(name), w.story("all"))
+	}
+}
+
+func TestTheNewestFortyCandidatesAreAskedEightAtATime(t *testing.T) {
+	w := newWorld(t)
+	for i := range 45 {
+		w.event(fmt.Sprintf("e%02d", 44-i), "aave", time.Duration(i+1)*time.Hour)
+	}
+	w.item("i", "S30", "Aave")
+	var log bytes.Buffer
+	w.p.Log = slog.New(slog.NewTextHandler(&log, nil))
+	var mu sync.Mutex
+	running, most := 0, 0
+	w.onScore(func(ctx context.Context, _, _ string) (float64, contracts.Usage, error) {
+		mu.Lock()
+		running++
+		most = max(most, running)
+		full := most == routingCalls
+		mu.Unlock()
+		for !full {
+			if err := (clock.System{}).Sleep(ctx, time.Millisecond); err != nil {
+				return 0, contracts.Usage{}, err
+			}
+			mu.Lock()
+			full = most == routingCalls
+			mu.Unlock()
+		}
+		mu.Lock()
+		running--
+		mu.Unlock()
+		return 0.1, contracts.Usage{}, nil
+	})
+	w.settle()
+	candidates := w.get("i").Route.Candidates
+	if most != 8 || len(candidates) != 40 || candidates[0] != "e05" || candidates[39] != "e44" {
+		t.Fatal(most, candidates)
+	}
+	if !strings.Contains(log.String(), "item_id=i left_out=5") {
+		t.Fatal(log.String())
+	}
+}
+
+func TestAnOfficialNoticeGoesBeforeWaitingMediaArticles(t *testing.T) {
+	w := newWorld(t)
+	media := func(item *rows.Item) { item.Priority = 2 }
+	w.item("media-1", "S30", "Markets rise", media)
+	w.item("media-2", "S30", "Markets fall", media)
+	w.settle()
+	w.item("exploit", "S01", "Funds were stolen")
+	w.settle()
+	same(t, w.list(`SELECT dedup_key || ' ' || priority FROM tank.agent_messages ORDER BY priority, id`, nil),
+		"item:exploit 2 | item:media-1 3 | item:media-2 3")
 }

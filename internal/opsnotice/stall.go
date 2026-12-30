@@ -27,16 +27,15 @@ const (
 	SET content = content || jsonb_build_object('recovered_at', @now::timestamptz) WHERE ` + stallRows
 )
 
-func (n *Notices) stall(ctx context.Context, now time.Time) error {
+func (n *Notices) checkStall(ctx context.Context, now time.Time) error {
 	if n.chat == 0 {
 		return nil
 	}
-	since := now.Add(-n.stallWindow())
-	facts, err := agentdb.Stall(ctx, n.store, since)
+	facts, err := agentdb.Stall(ctx, n.store, now.Add(-n.stall.window))
 	if err != nil {
 		return err
 	}
-	reasons := stallReasons(facts, since)
+	reasons := n.stallReasons(facts, now)
 	if len(reasons) == 0 {
 		_, err := store.Affected(ctx, n.store, stallCloseSQL, pgx.NamedArgs{"now": now})
 		return err
@@ -51,35 +50,37 @@ func (n *Notices) stall(ctx context.Context, now time.Time) error {
 		}
 		return n.send(ctx, tx, contracts.OutMessage{
 			Key:     rows.TelegramKeyStall(now),
-			Content: rows.NoticeContent{Text: stallText(facts, reasons, n.stallLabel, now), Reasons: reasons},
+			Content: rows.NoticeContent{Text: n.stallText(facts, reasons, now), Reasons: reasons},
 		})
 	})
 }
 
-func (n *Notices) stallWindow() time.Duration {
-	return time.Duration(n.stallMinutes * float64(time.Minute))
-}
-
-func stallReasons(f agentdb.StallFacts, since time.Time) []string {
+func (n *Notices) stallReasons(f agentdb.StallFacts, now time.Time) []string {
 	var reasons []string
-	if f.OldestWaiting != nil && !f.OldestWaiting.After(since) {
+	if f.OldestWaiting != nil && now.Sub(*f.OldestWaiting) >= n.queue.window {
 		reasons = append(reasons, queueWait)
 	}
-	if f.RunningSince != nil && !f.RunningSince.After(since) && f.ModelCallsWithin == 0 {
+	if f.RunningSince != nil && now.Sub(*f.RunningSince) >= n.stall.window && f.ModelCallsWithin == 0 {
 		reasons = append(reasons, llmSilence)
 	}
 	return reasons
 }
 
-func stallText(f agentdb.StallFacts, reasons []string, minutes string, now time.Time) string {
+func (n *Notices) stallText(f agentdb.StallFacts, reasons []string, now time.Time) string {
 	lines := []string{"TANK OPS · Агент не разбирает очередь"}
 	if f.OldestWaiting != nil {
 		lines = append(lines, fmt.Sprintf("Ждут агента: %d; самое старое ждёт %d мин (с %s UTC)",
 			f.Waiting, int64(now.Sub(*f.OldestWaiting)/time.Minute), f.OldestWaiting.UTC().Format("2006-01-02 15:04")))
 	}
-	return strings.Join(append(lines,
+	lines = append(lines,
 		fmt.Sprintf("Сессий в работе: %d", f.Running),
-		fmt.Sprintf("Вызовов модели агента за %s мин: %d", minutes, f.ModelCallsWithin),
-		fmt.Sprintf("Порог: %s мин (agent_stall_alarm_min); причина: %s", minutes, strings.Join(reasons, ", ")),
-	), "\n")
+		fmt.Sprintf("Вызовов модели агента за %s мин: %d", n.stall.label, f.ModelCallsWithin))
+	for _, reason := range reasons {
+		passed := n.stall
+		if reason == queueWait {
+			passed = n.queue
+		}
+		lines = append(lines, fmt.Sprintf("Порог: %s мин (%s); причина: %s", passed.label, passed.name, reason))
+	}
+	return strings.Join(lines, "\n")
 }

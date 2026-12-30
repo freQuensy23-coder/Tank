@@ -9,9 +9,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
-	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/toolschema"
 )
 
@@ -52,13 +50,9 @@ func decodeArguments(call contracts.ToolCall) (record.Object, error) {
 	return given, nil
 }
 
-var referencePath = regexp.MustCompile(`(_id|_ids|evidence|duplicate_of)(\[\d+\])*$`)
+var referencePath = regexp.MustCompile(`(_id|_ids|same_story_as)(\[\d+\])*$`)
 
 func checkShape(schema *toolschema.Schema, given record.Object) error {
-	if path, field, found := schema.OldReference(given, oldReferences()); found {
-		return fault.Value("%s is no longer accepted: pass %s, the record's ID. Look IDs up with read-only SQL: %s.",
-			path, field, lookupGuide)
-	}
 	found := schema.Violations(given)
 	if len(found) == 0 {
 		return nil
@@ -95,7 +89,7 @@ func (b binding) references(ctx context.Context, value any, path, field string) 
 		switch kind := fieldKind(field); kind {
 		case "":
 			return nil
-		case kindItem, kindEvent, kindClaim, kindCondition:
+		case kindItem, kindEvent:
 			return b.record(ctx, path, kind, id)
 		default:
 			if _, registered := b.contract.registry.of(kind)[id]; !registered {
@@ -141,62 +135,30 @@ func (b binding) unregistered(kind, value string) string {
 	return lookup(kind)
 }
 
-type found struct {
-	exists    bool
-	eventID   string
-	lifecycle rows.Lifecycle
-}
-
-func (b binding) find(ctx context.Context, kind, id string) (found, error) {
-	id = store.CleanText(id)
-	switch kind {
-	case kindItem:
-		_, exists, err := store.One[string](ctx, b.q, itemExists, named("id", id))
-		return found{exists: exists}, err
-	case kindEvent:
-		lifecycle, exists, err := store.One[string](ctx, b.q, lifecycleOfEvent, named("id", id))
-		return found{exists: exists, eventID: id, lifecycle: rows.Lifecycle(lifecycle)}, err
-	case kindCondition:
-		eventID, exists, err := store.One[string](ctx, b.q, eventOfWatch, named("id", id))
-		return found{exists: exists, eventID: eventID}, err
+func (b binding) exists(ctx context.Context, kind, id string) (bool, error) {
+	sql := itemExists
+	if kind == kindEvent {
+		sql = eventExists
 	}
-	if recordKind(id) != kindClaim {
-		return found{}, nil
-	}
-	eventID, _, exists, err := eventsdb.Fact(ctx, b.q, id)
-	return found{exists: exists, eventID: eventID}, err
+	_, exists, err := store.One[string](ctx, b.q, sql, named("id", store.CleanText(id)))
+	return exists, err
 }
 
 func (b binding) record(ctx context.Context, path, kind, id string) error {
-	row, err := b.find(ctx, kind, id)
-	if err != nil {
+	exists, err := b.exists(ctx, kind, id)
+	if err != nil || exists {
 		return err
 	}
-	if !row.exists {
-		return b.missing(ctx, path, kind, id)
-	}
-	if kind == kindClaim && row.eventID != b.call.EventID {
-		return fault.Value("%s: this is not a claim of the current event. %s", path, lookup(kindClaim))
-	}
-	if kind == kindCondition && row.eventID != b.call.EventID {
-		return fault.Value("%s: this watch condition belongs to another event. %s", path, lookup(kindCondition))
-	}
-	if b.call.Tool == "merge_into" && path == "$.event_id" && row.lifecycle != rows.LifecycleOpen {
-		return fault.Value("$.event_id: that event is %s; merge into an open event. %s", row.lifecycle, lookup(kindEvent))
-	}
-	if path == "$.same_as" && row.lifecycle != rows.LifecycleOpen {
-		return fault.Value("$.same_as: that event is %s; same_as takes an open event. Report the source without it", row.lifecycle)
-	}
-	return nil
+	return b.missing(ctx, path, kind, id)
 }
 
 func (b binding) missing(ctx context.Context, path, kind, id string) error {
 	if other := recordKind(id); other != "" && other != kind {
-		row, err := b.find(ctx, other, id)
+		exists, err := b.exists(ctx, other, id)
 		if err != nil {
 			return err
 		}
-		if row.exists {
+		if exists {
 			return fault.Value("%s: this is the ID of %s, not of %s. %s",
 				path, withArticle(kindName(other)), withArticle(kindName(kind)), lookup(kind))
 		}

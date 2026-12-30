@@ -137,7 +137,7 @@ func newWorld(t *testing.T) *world {
 	})
 	must(t, err)
 	w.p, err = New(Deps{
-		Store: env.Store, Gen: env.Gen, Clock: quickClock{env.Clock}, Log: slog.New(slog.DiscardHandler), Lost: w.lost,
+		Store: env.Store, Gen: env.Gen, Clock: quickClock{env.Clock}, IDs: env.IDs, Log: slog.New(slog.DiscardHandler), Lost: w.lost,
 		Classifier: w.model, Sessions: w.sessions, OpsCards: w.cards,
 	})
 	must(t, err)
@@ -211,10 +211,15 @@ func from(feed string) func(*rows.Item) {
 
 func (w *world) event(id, entity string, age time.Duration) {
 	w.t.Helper()
+	w.named(id, id, entity, age)
+}
+
+func (w *world) named(id, statement, entity string, age time.Duration) {
+	w.t.Helper()
 	at := w.env.Clock.Now().Add(-age)
-	w.exec(`INSERT INTO tank.events (event_id, statement, entities, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-VALUES ($1, $1, jsonb_build_array(jsonb_build_object('entity_id', $2::text, 'role', 'SUBJECT')), 'OPEN', 'LIVE', false, 'LOW', $3, $3)`,
-		id, entity, at)
+	w.exec(`INSERT INTO tank.events (event_id, statement, entities, lifecycle, known_at, last_news_at)
+VALUES ($1, $4, jsonb_build_array(jsonb_build_object('entity_id', $2::text, 'role', 'SUBJECT')), 'OPEN', $3, $3)`,
+		id, entity, at, statement)
 	w.exec(`INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
 VALUES ('s-' || $1::text, $1, 'OPEN', $2, $2, '{}', 'm', 'p')`, id, at)
 }

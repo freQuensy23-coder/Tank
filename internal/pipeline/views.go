@@ -7,7 +7,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/decision1"
-	"github.com/freQuensy23-coder/Tank/internal/eventdom"
 	"github.com/freQuensy23-coder/Tank/internal/items"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
@@ -57,6 +56,7 @@ func (v *Views) Candidates(item record.Record, events []record.Record) []string 
 	for _, event := range v.related(item, events) {
 		ids = append(ids, record.Str(event, "event_id"))
 	}
+	slices.Sort(ids)
 	return ids
 }
 
@@ -68,9 +68,6 @@ func (v *Views) related(item record.Record, events []record.Record) []record.Rec
 			found = append(found, event)
 		}
 	}
-	slices.SortFunc(found, func(a, b record.Record) int {
-		return strings.Compare(record.Str(a, "event_id"), record.Str(b, "event_id"))
-	})
 	return found
 }
 
@@ -90,12 +87,11 @@ func Event(event rows.Event) record.Record {
 	for _, entity := range event.Entities {
 		entities = append(entities, record.Record{"entity_id": entity.EntityID})
 	}
-	for _, token := range eventdom.Mentioned(event) {
+	for _, token := range event.TokenIDs {
 		tokens = append(tokens, token)
 	}
 	return record.Record{
 		"event_id": event.EventID, "statement": event.Statement, "entities": entities, "tokens_mentioned": tokens,
-		"event_state": event.Stage,
 	}
 }
 
@@ -142,13 +138,6 @@ func (r registry) eventView(event record.Record) record.Object {
 	}
 	if tokens := labels(mentioned(event), r.symbols); len(tokens) > 0 {
 		view = append(view, record.Field{Key: "tokens", Value: tokens})
-	}
-	stage, ok := event["event_state"]
-	if !ok {
-		stage = event["stage"]
-	}
-	if record.Truthy(stage) {
-		view = append(view, record.Field{Key: "stage", Value: pytext.Lower(record.PyStr(stage))})
 	}
 	return view
 }

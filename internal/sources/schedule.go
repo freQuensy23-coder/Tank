@@ -15,8 +15,8 @@ import (
 const longestWait = 15 * time.Second
 
 type control struct {
-	SourceID, Feed                   string
-	LastPollAt, NotBefore, FastUntil *time.Time
+	SourceID, Feed        string
+	LastPollAt, NotBefore *time.Time
 }
 
 func (s *Service) schedule(ctx context.Context) error {
@@ -72,7 +72,7 @@ func (s *Service) ensure(ctx context.Context) error {
 
 func (s *Service) startDue(ctx context.Context, polls *sync.WaitGroup) (time.Duration, error) {
 	controls, err := store.Collect[control](ctx, s.Store,
-		`SELECT source_id, feed, last_poll_at, not_before, fast_until FROM tank.feeds`, nil)
+		`SELECT source_id, feed, last_poll_at, not_before FROM tank.feeds`, nil)
 	if err != nil {
 		return 0, err
 	}
@@ -87,8 +87,7 @@ func (s *Service) startDue(ctx context.Context, polls *sync.WaitGroup) (time.Dur
 		if f == nil || f.key != c.Feed {
 			continue
 		}
-		fast := slices.Contains(milestones, c.SourceID) || c.FastUntil != nil && c.FastUntil.After(now)
-		at, busy := s.nextRead(f, c, fast, now)
+		at, busy := s.nextRead(f, c, slices.Contains(milestones, c.SourceID), now)
 		if busy {
 			continue
 		}

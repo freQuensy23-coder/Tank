@@ -12,15 +12,12 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 )
 
 const (
-	defaultReminders = 20
-
-	sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = ANY(@sessions)`
-	eventItemsSQL   = `SELECT DISTINCT item_id COLLATE "C" FROM tank.event_items WHERE event_id = @event ORDER BY 1`
+	sessionItemsSQL = `SELECT item_id FROM tank.items WHERE session_id = @id`
+	eventItemsSQL   = `SELECT item_id FROM tank.items WHERE event_id = @id`
 )
 
 type PolicyPort interface {
@@ -41,7 +38,7 @@ type Cards struct {
 	delay   time.Duration
 	enabled bool
 	names   map[string]string
-	limits  Limits
+	cutoff  *float64
 }
 
 var _ contracts.OpsCards = (*Cards)(nil)
@@ -61,14 +58,14 @@ func New(d Deps) (*Cards, error) {
 		}
 	}
 	settings := d.Gen.Settings()
-	limits := Limits{Reminders: d.Gen.ThresholdInt("agent_completion_reminders_per_session", defaultReminders)}
-	if cutoff, ok := record.Float(d.Gen.Thresholds(), "filter_cutoff"); ok {
-		limits.Cutoff = &cutoff
-	}
-	return &Cards{
-		clock: d.Clock, policy: d.Policy, chat: d.OpsChat, delay: settings.OpsProgressDelay, names: names, limits: limits,
+	cards := &Cards{
+		clock: d.Clock, policy: d.Policy, chat: d.OpsChat, delay: settings.OpsProgressDelay, names: names,
 		enabled: settings.OpsProgressEnabled && !settings.Replay && d.OpsChat != 0,
-	}, nil
+	}
+	if cutoff, ok := record.Float(d.Gen.Thresholds(), "filter_cutoff"); ok {
+		cards.cutoff = &cutoff
+	}
+	return cards, nil
 }
 
 func (c *Cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
@@ -79,57 +76,31 @@ func (c *Cards) Items(ctx context.Context, tx store.Tx, ids ...string) error {
 }
 
 func (c *Cards) Session(ctx context.Context, tx store.Tx, sessionID string) error {
-	if !c.enabled {
-		return nil
-	}
-	ids, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"sessions": []string{sessionID}})
-	if err != nil {
-		return err
-	}
-	return c.Items(ctx, tx, ids...)
+	return c.found(ctx, tx, sessionItemsSQL, sessionID)
 }
 
 func (c *Cards) Event(ctx context.Context, tx store.Tx, eventID string) error {
+	return c.found(ctx, tx, eventItemsSQL, eventID)
+}
+
+func (c *Cards) found(ctx context.Context, tx store.Tx, sql, id string) error {
 	if !c.enabled {
 		return nil
 	}
-	ids, err := c.cleared(ctx, tx, eventID)
+	ids, err := store.Collect[string](ctx, tx, sql, pgx.NamedArgs{"id": id})
 	if err != nil {
 		return err
 	}
 	return c.Items(ctx, tx, ids...)
 }
 
-func (c *Cards) Merged(ctx context.Context, tx store.Tx, survivorID string, sessionIDs ...string) error {
-	if !c.enabled {
-		return nil
-	}
-	ids, err := c.cleared(ctx, tx, survivorID)
-	if err != nil {
-		return err
-	}
-	shown, err := store.Collect[string](ctx, tx, sessionItemsSQL, pgx.NamedArgs{"sessions": sessionIDs})
-	if err != nil {
-		return err
-	}
-	return c.Items(ctx, tx, append(ids, shown...)...)
-}
-
-func (c *Cards) cleared(ctx context.Context, tx store.Tx, eventID string) ([]string, error) {
-	ids, err := store.Collect[string](ctx, tx, eventItemsSQL, pgx.NamedArgs{"event": eventID})
-	if err != nil || len(ids) == 0 {
-		return nil, err
-	}
-	return ids, newsdb.ClearOutcome(ctx, tx, ids)
-}
-
-func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string, now time.Time) (string, error) {
-	facts, err := Load(ctx, q, c.policy, itemID)
+func (c *Cards) Render(ctx context.Context, q store.Querier, itemID string, _ time.Time) (string, error) {
+	facts, err := load(ctx, q, c.policy, itemID)
 	if err != nil {
 		return "", err
 	}
 	if name := c.names[facts.SourceID]; name != "" {
 		facts.SourceName = name
 	}
-	return Render(facts, c.limits, now).HTML, nil
+	return render(facts, c.cutoff), nil
 }

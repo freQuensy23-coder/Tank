@@ -39,8 +39,7 @@ func must(t testing.TB, err error) {
 
 func generation(t testing.TB) *config.Generation {
 	t.Helper()
-	gen, err := config.NewTestGeneration(config.Settings{TelegramToken: botToken},
-		map[string][]byte{"thresholds.yaml": []byte("update_rate_limit_s: 900\n")}, "test", "test")
+	gen, err := config.NewTestGeneration(config.Settings{TelegramToken: botToken}, nil, "test", "test")
 	must(t, err)
 	return gen
 }
@@ -127,7 +126,7 @@ func newBench(t *testing.T, html string, answers []answer) *bench {
 	box, err := New(Deps{Clock: testkit.Clock()})
 	must(t, err)
 	sender, err := NewSender(SenderDeps{
-		Gen: generation(t), Clock: testkit.Clock(), Outbox: box, Client: client, OpsCards: fixedCard{html: html},
+		Clock: testkit.Clock(), Outbox: box, Client: client, OpsCards: fixedCard{html: html},
 		TokenSheets: joinedPreview{},
 	})
 	must(t, err)
@@ -182,18 +181,9 @@ func TestParity_requests(t *testing.T) {
 		return func(c golden.Case) (any, error) { return f(t, c) }
 	}
 	golden.Run(t, "testdata/golden/requests.jsonl.gz", map[string]func(golden.Case) (any, error){
-		"card": run(cardCase), "notice": run(noticeCase), "proposal": run(proposalCase), "item": run(itemCase),
+		"notice": run(noticeCase), "proposal": run(proposalCase), "item": run(itemCase),
 		"answer": run(answerCase), "file": run(fileCase),
 	}, golden.CompareOptions{})
-}
-
-func cardCase(t *testing.T, c golden.Case) (any, error) {
-	var body rows.CardBody
-	var reply *int64
-	unpack(t, c.Args, &body.Text, &body.RichMessage, &reply)
-	b := newBench(t, "", nil)
-	_, err := b.cardRequest(testkit.Context(t), alertsChat, body, reply)
-	return b.seen, err
 }
 
 func noticeCase(t *testing.T, c golden.Case) (any, error) {
@@ -315,7 +305,7 @@ func TestAgeLimits(t *testing.T) {
 		key   string
 		limit time.Duration
 	}{
-		{rows.TelegramCard, "card:E:1", day},
+		{rows.TelegramAlert, "alert:D1", day},
 		{rows.TelegramAnswer, "answer:1:0", day},
 		{rows.TelegramFile, "file:S:c", day},
 		{rows.TelegramNotice, "heartbeat:2026-12-24", day},
@@ -341,7 +331,7 @@ func TestRowsThatNameNothingFail(t *testing.T) {
 		class, why string
 	}{
 		{rows.TelegramMessage{Kind: rows.TelegramNotice}, "ValueError", "Telegram token and destination must be configured"},
-		{rows.TelegramMessage{Kind: rows.TelegramCard, ChatID: 1}, "ValueError", "Delivery subject does not exist"},
+		{rows.TelegramMessage{Kind: rows.TelegramAlert, ChatID: 1}, "ValueError", "Delivery subject does not exist"},
 		{rows.TelegramMessage{Kind: rows.TelegramItem, ChatID: 1}, "ValueError", "Delivery subject does not exist"},
 		{rows.TelegramMessage{Kind: rows.TelegramQuestion, ChatID: 1}, "ValueError", "Delivery subject does not exist"},
 		{rows.TelegramMessage{Kind: rows.TelegramSheetProposal, ChatID: 1}, "ValueError", "Missing token context proposal"},

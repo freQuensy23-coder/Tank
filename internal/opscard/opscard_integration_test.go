@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -21,7 +20,7 @@ import (
 )
 
 var tables = []string{
-	"events", "agent_sessions", "agent_messages", "items", "event_items", "token_analyses", "cards", "telegram_messages",
+	"events", "agent_sessions", "agent_messages", "items", "decisions", "telegram_messages",
 }
 
 type world struct {
@@ -115,15 +114,6 @@ func (w *world) want(expected, sql string, args ...any) {
 	}
 }
 
-func (w *world) code() string {
-	w.t.Helper()
-	facts, err := Load(w.ctx, w.store, policy{}, "I")
-	if err != nil {
-		w.t.Fatal(err)
-	}
-	return Render(facts, w.cards.limits, testkit.Now()).Code
-}
-
 func (w *world) html() string {
 	w.t.Helper()
 	html, err := w.cards.Render(w.ctx, w.store, "I", testkit.Now())
@@ -139,13 +129,13 @@ const cardState = `SELECT concat_ws(' ', status, wanted_rev, sent_rev, attempts,
 
 func TestParity_snapshot(t *testing.T) {
 	w, facts := newWorld(t), storedFacts(t)
-	parity(t, func(c golden.Case) (any, error) {
+	golden.Run(t, vectors("cards"), map[string]func(golden.Case) (any, error){"ops_card": func(c golden.Case) (any, error) {
 		args, err := golden.Args(c)
 		if err != nil {
 			return nil, err
 		}
 		w.load(args[1].(record.Record))
-		loaded, err := Load(w.ctx, w.store, policy{}, "I")
+		loaded, err := load(w.ctx, w.store, policy{}, "I")
 		if err != nil {
 			return nil, err
 		}
@@ -159,7 +149,7 @@ func TestParity_snapshot(t *testing.T) {
 			t.Errorf("%s: Render gives\n%s", c.Name, html)
 		}
 		return view, nil
-	})
+	}}, golden.CompareOptions{})
 }
 
 func TestBurstOfChangesKeepsOneRowAndItsFirstTime(t *testing.T) {
@@ -174,30 +164,16 @@ func TestBurstOfChangesKeepsOneRowAndItsFirstTime(t *testing.T) {
 
 func TestSessionAndEventTouchTheirItems(t *testing.T) {
 	w := newWorld(t)
-	w.scene("event_recorded")
+	w.scene("agent_working")
 	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Session(ctx, tx, "S") })
 	w.want("PENDING 1 0 0 -100123 item:I 15", cardState, "I")
 	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Event(ctx, tx, "E") })
 	w.want("PENDING 2 0 0 -100123 item:I 15", cardState, "I")
+	w.want("1", `SELECT count(*)::text FROM tank.telegram_messages`)
 	w.in(func(ctx context.Context, tx store.Tx) error {
 		return errors.Join(w.cards.Session(ctx, tx, "none"), w.cards.Event(ctx, tx, "none"), w.cards.Items(ctx, tx))
 	})
 	w.want("PENDING 2 0 0 -100123 item:I 15", cardState, "I")
-}
-
-func TestProgressOfTheEventClearsAnOvertakenFailure(t *testing.T) {
-	w := newWorld(t)
-	for _, name := range []string{"turn_failed_after_event", "assessment_exhausted"} {
-		w.scene(name)
-		w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Items(ctx, tx, "I") })
-		if code := w.code(); code != codeFailed {
-			t.Errorf("%s: %s", name, code)
-		}
-		w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Event(ctx, tx, "E") })
-		if code := w.code(); code != codeIncomplete {
-			t.Errorf("%s after progress: %s", name, code)
-		}
-	}
 }
 
 func TestQuietItemsHaveNoCard(t *testing.T) {
@@ -225,7 +201,7 @@ func TestFailedCardComesBackWithTheNextChange(t *testing.T) {
 
 func TestRolledBackChangeLeavesTheCard(t *testing.T) {
 	w := newWorld(t)
-	w.scene("event_recorded")
+	w.scene("agent_working")
 	w.in(func(ctx context.Context, tx store.Tx) error { return w.cards.Event(ctx, tx, "E") })
 	failed := errors.New("failed")
 	err := w.store.InTx(w.ctx, func(ctx context.Context, tx store.Tx) error {
@@ -260,77 +236,6 @@ func TestOverlappingChangesDoNotDeadlock(t *testing.T) {
 		t.Fatal(err)
 	}
 	w.want("50 50", `SELECT string_agg(wanted_rev::text, ' ') FROM tank.telegram_messages`)
-}
-
-func TestMergedEventIsFollowedToItsSurvivor(t *testing.T) {
-	w := newWorld(t)
-	w.scene("later_item_waiting")
-	before := w.html()
-	for _, name := range []string{"OLD", "OLDER"} {
-		into := map[string]string{"OLD": "E", "OLDER": "OLD"}[name]
-		w.add("events", record.Record{
-			"event_id": name, "statement": "Old statement", "token_ids": []any{}, "entities": []any{},
-			"lifecycle": "MERGED", "merged_into": into, "stage": "RUMOR", "stage_verified": false, "certainty": "HIGH",
-			"known_at": "2026-12-20T10:00:00Z", "last_news_at": "2026-12-20T10:00:00Z", "reviews": []any{},
-		})
-	}
-	w.exec(`UPDATE tank.agent_sessions SET event_id = 'OLDER'`)
-	if after := w.html(); after != before {
-		t.Errorf("got\n%s\nwant\n%s", after, before)
-	}
-}
-
-func TestTheResultOfAReportExplainsAMissingCard(t *testing.T) {
-	w := newWorld(t)
-	w.scene("needs_publication")
-	w.add("agent_messages", record.Record{
-		"session_id": "S", "seq": 70, "kind": "TOOL_RESULT", "tool": "report_event", "tool_status": "OK", "call_id": "c70",
-		"content":    record.Record{"text": `{"class":"MAJOR","published":false,"reason":"STALE"}`},
-		"created_at": "2026-12-20T11:30:00Z",
-	})
-	if html := w.html(); w.code() != codeBlocked || !strings.Contains(html, reasons["STALE"]) {
-		t.Errorf("got\n%s", html)
-	}
-}
-
-func TestInvalidPublicationCallsAreNotRefusals(t *testing.T) {
-	w := newWorld(t)
-	w.scene("update_refused")
-	for seq, message := range map[int]record.Record{
-		80: {"tool_status": "ERROR", "content": record.Record{"text": `{"published":false,"reason":"STALE"}`}},
-		81: {"tool_status": "REFUSED", "content": record.Record{"text": "not a document"}},
-		82: {"tool_status": "REFUSED", "content": record.Record{"text": `{"error":"wrong arguments"}`}},
-	} {
-		message["session_id"], message["seq"], message["kind"] = "S", seq, "TOOL_RESULT"
-		message["tool"], message["call_id"] = "publish_card", fmt.Sprint("c", seq)
-		message["created_at"] = "2026-12-20T11:00:00Z"
-		w.add("agent_messages", message)
-	}
-	if html := w.html(); !strings.Contains(html, reasons["NO_MATERIAL_CHANGE"]) {
-		t.Errorf("got\n%s", html)
-	}
-	w.add("agent_messages", record.Record{
-		"session_id": "S", "seq": 90, "kind": "TOOL_RESULT", "tool": "publish_card", "tool_status": "OK", "call_id": "c90",
-		"content": record.Record{"text": `{"published":true,"version":2}`}, "created_at": "2026-12-20T11:01:00Z",
-	})
-	if code := w.code(); code != codeSent {
-		t.Errorf("after an accepted card: %s", code)
-	}
-}
-
-func TestMessagesWithZeroBytesAreRead(t *testing.T) {
-	w := newWorld(t)
-	w.scene("reminded_result")
-	w.exec(`UPDATE tank.agent_messages SET content = '{"payload":{"item_id":"I","reminder":3},"text":"a\u0000b"}'`)
-	if html := w.html(); !strings.Contains(html, "напоминание 3/20") {
-		t.Errorf("got\n%s", html)
-	}
-	w.scene("update_refused")
-	w.exec(`UPDATE tank.agent_messages SET content = '{"text":"{\"published\":false,\"reason\":\"STALE\",\"x\":\"\\u0000\"}"}'
-		WHERE kind = 'TOOL_RESULT'`)
-	if html := w.html(); !strings.Contains(html, reasons["STALE"]) {
-		t.Errorf("got\n%s", html)
-	}
 }
 
 func TestPageThatCouldNotBeLoaded(t *testing.T) {

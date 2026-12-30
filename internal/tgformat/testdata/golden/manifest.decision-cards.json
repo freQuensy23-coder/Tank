@@ -10,8 +10,8 @@
       "sha256": "deac734b48434930d252d20f6c79e41382eacd1c7d93c77ca88f34f653bc65f6"
     },
     "text.jsonl.gz": {
-      "cases": 1197,
-      "sha256": "e3ae5c459d51da63d4ec1a2daa5c3ec63cff88e2d712ebd2bcff65b09de8f872"
+      "cases": 697,
+      "sha256": "99f4c3744727d4bb34d5b569d66a61acb04a26d614b49316633f82b5ecae1e41"
     }
   }
 }

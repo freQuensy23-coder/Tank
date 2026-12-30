@@ -2,8 +2,6 @@ version: decision-1-1
 # Uncalibrated midpoint, user decision 2026-10-20, see todo.md: calibrate on labeled real news later (03 §3.1, 01 V0-B).
 filter_cutoff: 0.5
 routing_cutoff: 0.5
-# ROUTE_ITEM of a GitHub repository item or an S14 instrument change waits at most this long after observation for a NEW_SESSION sibling of the same repository, or of the same venue and base asset, to settle (03 §3.1).
-release_sibling_wait_s: 300
 normal_range_quantiles:
 - 0.025
 - 0.975
@@ -27,31 +25,23 @@ resilience_window_min: 15
 absorption_min_bursts: 2
 history_min_days: 7
 beta_blume_weight: 0.6666666666666666
+# A story without news and without an armed date is closed after this many days.
 event_close_days: 7
 # An idle agent session stays continuable from Telegram at least this long after its last message (operator ruling 2026-10-24).
 session_keep_days: 7
-# Completion reminders one agent session may receive when a turn ends without the source item's outcome; then the item fails as AGENT_INCOMPLETE.
-agent_completion_reminders_per_session: 20
-# A RESEARCH turn, the deep analysis after the first card of an event, is ended this many minutes after it started (03 §8).
-research_turn_limit_min: 30
-# The RESEARCH message tells the analyst to publish the report this many minutes after the turn started, complete or not.
-research_report_min: 25
-# All turns of one research together, over its interruptions: with no more time left Tank opens the final turn (03 §8).
-research_total_limit_min: 45
-# The one short RESEARCH turn that follows a research that ended without its report: publish what is there.
-research_final_turn_min: 5
-# News of its event may interrupt one research this many times; then the news waits. A reader's question always interrupts.
-research_news_interruptions: 2
-# A SCHEDULE_WAKE turn, one tick of the wake schedule of an event, is ended this many minutes after it started (03 §8).
-wake_turn_limit_min: 10
-update_rate_limit_s: 900
+# All turns about one piece of news together, over its interruptions, get this many minutes.
+research_limit_min: 30
+# The turn that must decide after the time is used up, and the least time of a turn that goes on, in minutes.
+decision_turn_min: 5
 heartbeat_utc: 08:00
 # The heartbeat lists a source feed whose failed share of its last 50 reads (polls and article fetches) is at least this (03 §7.6).
 source_failed_read_alarm: 0.1
 # The heartbeat marks the shared data disk as low below this many GiB free (03 §7.6).
 disk_free_low_gib: 10
-# Tank Ops AGENT_STALL: a queued agent turn waits this long, or a busy session makes no agent model call for this long (03 §7.6).
+# Tank Ops AGENT_STALL: a running turn makes no model call for this long (03 §7.6).
 agent_stall_alarm_min: 15
+# Tank Ops: a queued turn waits this long for a place.
+agent_queue_alarm_min: 30
 escalated_interval_s: 15
 hot_token_cap: 15
 base_kline_interval_s: 60
@@ -62,4 +52,6 @@ base_retention_days: 90
 hot_ticker_interval_s: 300
 quiet_socket_s: 30
 routing_window_days: 3
+# An article is compared with at most this many open stories, those with the newest news first.
+routing_candidates_max: 40
 market_context_rule: normal_range

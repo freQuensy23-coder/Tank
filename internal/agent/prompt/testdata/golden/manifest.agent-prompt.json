@@ -1,13 +1,9 @@
 {
-  "python_source_commit": "c2d23b899c3474f96a0849f1824f299ec2bb1e37",
-  "python_source_modified": false,
-  "python": "3.13.13",
-  "unicode": "15.1.0",
-  "now": "2026-12-24T00:00:00Z",
+  "source": "texts of this repository, 2026-12-31, feat/research-first-alerts",
   "files": {
     "prompt.jsonl.gz": {
-      "cases": 3,
-      "sha256": "76a7e5936b8846420a5e45e8fb106540c5b54b15bda20c92851ce2f6cedae516"
+      "cases": 2,
+      "sha256": "ea124e730793119a706c710f76e9ed8e8db9270521e188fc5066c6fb13d6e74a"
     }
   }
 }

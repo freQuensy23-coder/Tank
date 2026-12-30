@@ -24,15 +24,15 @@ const (
 	filterSlots = 4
 	workTimeout = 300 * time.Second
 
-	defaultWindowDays  = 3
-	defaultSiblingWait = 300
-	siblingRecheck     = 15 * time.Second
+	defaultWindowDays = 3
+	defaultCandidates = 40
 )
 
 type Deps struct {
 	Store      *store.Store
 	Gen        *config.Generation
 	Clock      clock.Clock
+	IDs        clock.IDGen
 	Log        *slog.Logger
 	Lost       <-chan struct{}
 	Classifier contracts.Classifier
@@ -74,13 +74,11 @@ func New(d Deps) (*Pipeline, error) {
 	}
 	p.router = &router{
 		Pipeline: p,
-		window:   seconds(d.Gen.ThresholdFloat("routing_window_days", defaultWindowDays) * 24 * 60 * 60),
-		wait:     seconds(d.Gen.ThresholdFloat("release_sibling_wait_s", defaultSiblingWait)),
+		window:   time.Duration(d.Gen.ThresholdFloat("routing_window_days", defaultWindowDays) * float64(24*time.Hour)),
+		most:     d.Gen.ThresholdInt("routing_candidates_max", defaultCandidates),
 	}
 	return p, nil
 }
-
-func seconds(n float64) time.Duration { return time.Duration(n * float64(time.Second)) }
 
 func (p *Pipeline) Wake() {
 	p.filterLoop.Wake()

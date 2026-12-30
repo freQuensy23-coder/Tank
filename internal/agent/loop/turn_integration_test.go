@@ -338,3 +338,38 @@ func TestTheEffortOfTheTurnGoesWithEveryRequest(t *testing.T) {
 	}
 	same(t, "efforts", strings.Join(efforts, " "), "high high medium")
 }
+
+func TestADecisionEndsATurnAboutNews(t *testing.T) {
+	w := newWorld(t, inOrder(
+		complete(calls("c1", "decide", `{}`)),
+		complete(calls("c2", "decide", `{"name":"a"}`), calls("c3", "save", `{"name":"b"}`), calls("c4", "bash", `{"command":"x"}`)),
+	))
+	input := w.input("news")
+	got, err := w.runNews(testkit.Context(t), input)
+	must(t, err)
+	same(t, "answer", got, "")
+	same(t, "effects", w.effects(), "a b")
+	same(t, "rows", w.shape(), "INPUT ASSISTANT c1=REFUSED ASSISTANT c2=OK c3=OK c4=OK")
+	same(t, "ends the turn", w.result("c2").EndsTurn, true)
+	same(t, "other call", w.result("c3").EndsTurn, false)
+	_, err = w.runNews(testkit.Context(t), input)
+	must(t, err)
+	same(t, "requests", len(w.wire.requests()), 2)
+}
+
+func TestADecisionOfAnEarlierTurnEndsNoLaterOne(t *testing.T) {
+	w := newWorld(t, inOrder(complete(calls("c1", "decide", `{"name":"a"}`)), complete(says("m1", "done"))))
+	_, err := w.runNews(testkit.Context(t), w.input("news"))
+	must(t, err)
+	got, err := w.runNews(testkit.Context(t), w.input("more news"))
+	must(t, err)
+	same(t, "answer", got, "done")
+}
+
+func TestADecisionInAnAnswerToTheReaderDoesNotEndIt(t *testing.T) {
+	w := newWorld(t, inOrder(complete(calls("c1", "decide", `{"name":"a"}`)), complete(says("m1", "corrected"))))
+	got, err := w.run(testkit.Context(t), w.input("q"))
+	must(t, err)
+	same(t, "answer", got, "corrected")
+	same(t, "effects", w.effects(), "a")
+}
