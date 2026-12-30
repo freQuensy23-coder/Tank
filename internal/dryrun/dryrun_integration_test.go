@@ -55,17 +55,14 @@ made AS (INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key
 UPDATE tank.items i SET status = 'DONE', event_id = 'EVT-' || i.item_id, session_id = 'SES-' || i.item_id FROM article WHERE article.item_id = i.item_id`
 
 func (d desk) answer(ctx context.Context) error {
-	if d.fail != "" {
-		waiting, _, err := store.One[bool](ctx, d.world.Store, `SELECT EXISTS (SELECT FROM tank.items WHERE status = 'NEW' AND body = @body)`,
-			pgx.NamedArgs{"body": d.fail})
-		if err != nil {
-			return err
-		}
-		if waiting {
-			return fault.Runtime("The desk is closed")
-		}
+	body, waiting, err := store.One[string](ctx, d.world.Store, `SELECT coalesce(body, '') FROM tank.items WHERE status = 'NEW'`, nil)
+	if err != nil || !waiting {
+		return err
 	}
-	_, err := store.Affected(ctx, d.world.Store, deskSQL, pgx.NamedArgs{"now": d.world.Clock.Now()})
+	if body != "" && body == d.fail {
+		return fault.Runtime("The desk is closed")
+	}
+	_, err = store.Affected(ctx, d.world.Store, deskSQL, pgx.NamedArgs{"now": d.world.Clock.Now()})
 	return err
 }
 
