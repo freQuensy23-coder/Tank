@@ -9,7 +9,9 @@ import (
 	"time"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
+	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/store/newsdb"
 )
@@ -31,6 +33,7 @@ type Deps struct {
 	Clock     clock.Clock
 	IDs       clock.IDGen
 	Log       *slog.Logger
+	Policy    contracts.SourcePolicy
 	Build     func(ctx context.Context, w *World) (*Services, error)
 }
 
@@ -58,6 +61,7 @@ type mode struct{ agent, scores bool }
 type scene struct {
 	*World
 	services *Services
+	policy   contracts.SourcePolicy
 }
 
 func (d Deps) play(
@@ -83,7 +87,7 @@ func (d Deps) play(
 	if err != nil {
 		return err
 	}
-	on := &scene{World: w, services: services}
+	on := &scene{World: w, services: services, policy: d.Policy}
 	defer func() { err = errors.Join(err, on.close(ctx)) }()
 	running, stop := context.WithCancelCause(ctx)
 	var loops sync.WaitGroup
@@ -140,6 +144,12 @@ func (on *scene) give(ctx context.Context, item Item) (id string, err error) {
 	row, err := item.row()
 	if err != nil {
 		return "", err
+	}
+	subtype, role := record.Str(item.Meta, "subtype"), record.Str(item.Meta, "author_role")
+	row.Priority = on.policy.Priority(item.SourceID, subtype, role)
+	if !on.policy.IsFiltered(item.SourceID, subtype, role) {
+		always := 1.0
+		row.Relevance = &always
 	}
 	on.Clock.Jump(item.ObservedAt)
 	inserted := false

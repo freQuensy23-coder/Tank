@@ -30,6 +30,7 @@ type rehearsal struct {
 	gateway     *codexgw.Gateway
 	searcher    contracts.Searcher
 	pages       contracts.PageFetcher
+	policy      *sources.Policy
 }
 
 func (a *App) DryRunRoute(ctx context.Context, o DryRunOptions, items []dryrun.Item, scores bool) (dryrun.Routing, error) {
@@ -70,13 +71,17 @@ func (a *App) DryRunDecide(ctx context.Context, o DryRunOptions, items []dryrun.
 func (a *App) rehearsal(o DryRunOptions) (*rehearsal, error) {
 	password := redact.URLPassword(o.ServerURL)
 	a.Secrets.Add(password, redact.Unquote(password))
+	policy, err := sources.NewPolicy(a.Gen)
+	if err != nil {
+		return nil, err
+	}
 	search, pages, err := a.web(dryrun.NoCapture{}, a.Transport)
-	return &rehearsal{app: a, sandboxHost: o.SandboxHost, searcher: search, pages: pages}, err
+	return &rehearsal{app: a, sandboxHost: o.SandboxHost, searcher: search, pages: pages, policy: policy}, err
 }
 
 func (r *rehearsal) deps(o DryRunOptions) dryrun.Deps {
 	return dryrun.Deps{
-		ServerURL: o.ServerURL, Parallel: o.Parallel, Clock: r.app.Clock, IDs: r.app.IDs, Log: r.app.Log, Build: r.services,
+		ServerURL: o.ServerURL, Parallel: o.Parallel, Clock: r.app.Clock, IDs: r.app.IDs, Log: r.app.Log, Policy: r.policy, Build: r.services,
 	}
 }
 
@@ -139,11 +144,7 @@ func (r *rehearsal) world(gen *config.Generation, on *dryrun.World) (*world, err
 	if err != nil {
 		return nil, err
 	}
-	policy, err := sources.NewPolicy(gen)
-	if err != nil {
-		return nil, err
-	}
-	cards, err := opscard.New(opscard.Deps{Gen: gen, Clock: on.Clock, Policy: policy, OpsChat: fakeOpsChat})
+	cards, err := opscard.New(opscard.Deps{Gen: gen, Clock: on.Clock, Policy: r.policy, OpsChat: fakeOpsChat})
 	if err != nil {
 		return nil, err
 	}

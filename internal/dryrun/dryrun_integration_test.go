@@ -13,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/freQuensy23-coder/Tank/internal/clock"
+	"github.com/freQuensy23-coder/Tank/internal/contracts"
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/store"
 	"github.com/freQuensy23-coder/Tank/internal/testkit"
@@ -22,6 +23,11 @@ type idle struct{}
 
 func (idle) Run(ctx context.Context) error { <-ctx.Done(); return nil }
 func (idle) Wake()                         {}
+
+type mediaOnly struct{ contracts.SourcePolicy }
+
+func (mediaOnly) IsFiltered(sourceID, _, _ string) bool { return sourceID == "S33" }
+func (mediaOnly) Priority(string, string, string) int16 { return 1 }
 
 type desk struct {
 	world *World
@@ -42,7 +48,7 @@ func (d desk) Run(ctx context.Context) error {
 	return nil
 }
 
-const deskSQL = `WITH article AS (SELECT item_id, observed_at, body, (SELECT count(*) FROM tank.items) AS seen FROM tank.items WHERE status = 'NEW'),
+const deskSQL = `WITH article AS (SELECT item_id, observed_at, body, coalesce(relevance::text, 'none') AS relevance, (SELECT count(*) FROM tank.items) AS seen FROM tank.items WHERE status = 'NEW'),
 story AS (INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
   SELECT 'EVT-' || item_id, body, 'OPEN', observed_at, observed_at FROM article RETURNING event_id),
 talk AS (INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
@@ -51,7 +57,7 @@ said AS (INSERT INTO tank.agent_messages (session_id, seq, kind, content, tokens
   SELECT 'SES-' || item_id, n, 'ASSISTANT', '{}', 100, 10 FROM article, generate_series(1, 2) n RETURNING id),
 made AS (INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, item_id, send, text, source_url, reason, model, prompt_version, build, created_at)
   SELECT 'DEC-' || item_id, 'EVT-' || item_id, 'SES-' || item_id, 'item:' || item_id, item_id, true, body, 'https://a.example/x',
-    'article ' || seen || ' as ' || current_user, 'm', 'p', 'b', @now::timestamptz + interval '3 minutes' FROM article RETURNING item_id)
+    'article ' || seen || ' as ' || current_user || ', relevance ' || relevance, 'm', 'p', 'b', @now::timestamptz + interval '3 minutes' FROM article RETURNING item_id)
 UPDATE tank.items i SET status = 'DONE', event_id = 'EVT-' || i.item_id, session_id = 'SES-' || i.item_id FROM article WHERE article.item_id = i.item_id`
 
 func (d desk) answer(ctx context.Context) error {
@@ -72,7 +78,7 @@ func deps(t *testing.T, fail string) (Deps, func() []string) {
 	var mu sync.Mutex
 	var databases []string
 	made := Deps{
-		ServerURL: address, Parallel: 2, Clock: clock.System{}, IDs: clock.SystemIDs{Clock: clock.System{}}, Log: slog.New(slog.DiscardHandler),
+		ServerURL: address, Parallel: 2, Clock: clock.System{}, IDs: clock.SystemIDs{Clock: clock.System{}}, Log: slog.New(slog.DiscardHandler), Policy: mediaOnly{},
 		Build: func(_ context.Context, w *World) (*Services, error) {
 			mu.Lock()
 			defer mu.Unlock()
@@ -117,7 +123,7 @@ func TestEveryCaseHasItsOwnDatabaseAndTime(t *testing.T) {
 			t.Errorf("outcome %+v", o)
 		}
 	}
-	if want := []string{"fees a article 1 as tank", "fees b article 2 as tank", "article-2 c article 1 as tank"}; !slices.Equal(got, want) {
+	if want := []string{"fees a article 1 as tank, relevance 1", "fees b article 2 as tank, relevance 1", "article-2 c article 1 as tank, relevance none"}; !slices.Equal(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 	if made := databases(); len(made) != 2 || made[0] == made[1] || left(t, d.ServerURL, made) != 0 {
