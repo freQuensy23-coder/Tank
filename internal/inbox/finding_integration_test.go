@@ -4,6 +4,7 @@ package inbox
 
 import (
 	"context"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -11,7 +12,6 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/store"
-	"github.com/freQuensy23-coder/Tank/internal/tgformat"
 )
 
 const outParts = `SELECT concat_ws(' ', dedup_key, content->>'part', content->>'parts', coalesce(reply_to::text, '-'),
@@ -63,6 +63,7 @@ func refusedAs(t *testing.T, err error, text string) {
 
 func TestAFindingRepliesToTheFirstDeliveredCard(t *testing.T) {
 	w := newWorld(t)
+	w.exec(`UPDATE tank.events SET class = 'MATERIAL'`)
 	_, err := w.find(finding("S1", "c1"), "Найдено")
 	refusedAs(t, err, "post_finding replies to the first delivered card of the event; no card of this event has been delivered")
 	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
@@ -89,17 +90,29 @@ func TestAFindingRepliesToTheFirstDeliveredCard(t *testing.T) {
 	same(t, again, 1)
 	same(t, w.list(outParts), "finding:S1:c1:0 0 1 100 S1 E1 - -1001 PENDING")
 
-	long := strings.Repeat("слово ", tgformat.MessageLimit/6*2+50)
-	parts, err = w.find(finding("S1", "c2"), long)
+	_, err = w.find(finding("S1", "c2"), strings.Repeat("я", 1201))
+	refusedAs(t, err, "at most 1200 characters; this one has 1201")
+	parts, err = w.find(finding("S1", "c2"), strings.Repeat("я", 1200))
 	must(t, err)
-	same(t, parts, 3)
-	same(t, w.list(outParts), "finding:S1:c1:0 0 1 100 S1 E1 - -1001 PENDING | "+
-		"finding:S1:c2:0 0 3 100 S1 E1 - -1001 PENDING | finding:S1:c2:1 1 3 - S1 E1 - -1001 PENDING | "+
-		"finding:S1:c2:2 2 3 - S1 E1 - -1001 PENDING")
+	same(t, parts, 1)
+}
+
+func TestAnEventOfLevelLowSendsNoFinding(t *testing.T) {
+	w := newWorld(t)
+	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	w.exec(`UPDATE tank.events SET class = 'LOW' WHERE event_id = 'E1'`)
+	_, err := w.find(finding("S1", "c1"), "Цена выросла на 2%")
+	refusedAs(t, err, "The level of this event is LOW")
+	same(t, w.list(outParts), "")
+	w.exec(`UPDATE tank.events SET class = 'MATERIAL' WHERE event_id = 'E1'`)
+	_, err = w.find(finding("S1", "c1"), "Контрагент подтвердил сделку")
+	must(t, err)
+	same(t, w.list(outParts), "finding:S1:c1:0 0 1 100 S1 E1 - -1001 PENDING")
 }
 
 func TestAFindingOfASurvivorWithoutACardRepliesToTheCardOfAnAbsorbedEvent(t *testing.T) {
 	w := newWorld(t)
+	w.exec(`UPDATE tank.events SET class = 'MATERIAL'`)
 	w.card("E2", 1, 200, ptr("S2"), `{"text":"Карта поглощённого"}`)
 	w.card("E3", 1, 300, nil, `{"text":"Карта раннего"}`)
 	_, err := w.find(finding("S1", "c1"), "Найдено")
@@ -138,11 +151,18 @@ func TestTheResearchReportIsOneReadableReplyPublishedOnce(t *testing.T) {
 	same(t, w.list(outParts), "report:E1:0 0 1 100 S1 E1 - -1001 PENDING")
 	same(t, w.list(`SELECT content->>'text' FROM tank.telegram_messages WHERE kind = 'ANSWER'`), strings.Join([]string{
 		"DEEP RESEARCH", "LEVEL: MATERIAL\nOne percent of revenue.",
-		"VERDICT\nNot important: 1% of revenue.", "WHAT I WOULD DO\nDo nothing.", "WHAT HAPPENED, BOTH SIDES\nIssuer A signed with B; B has published nothing.",
-		"HOW BIG\nUSD 5M of 500M revenue = 1%.", "HOW IT REACHES THE TOKEN\nFees to stakers.",
-		"WHO ELSE WINS OR LOSES\nONDO wins the flow.",
-		"WHAT THE MARKET KNEW AND DID\nPrice +3% one hour before.", "STILL UNKNOWN\nThe start date.", "NOT VERIFIED\nThe contract text.",
-		"WATCH PLAN\nEvery 30 minutes for 48 h.", "MORE\nQ1. Who pays? A: B.",
+		"VERDICT\nNot important: 1% of revenue.", "WHAT I WOULD DO\nDo nothing.",
+	}, "\n\n"))
+	same(t, w.list(`SELECT concat_ws(' ', dedup_key, chat_id, event_id, status, content->>'filename') FROM tank.telegram_messages WHERE kind = 'NOTICE'`),
+		"report-full:E1 "+strconv.FormatInt(opsChat, 10)+" E1 PENDING research-E1.txt")
+	same(t, w.list(`SELECT content->>'document' FROM tank.telegram_messages WHERE kind = 'NOTICE'`), strings.Join([]string{
+		"**DEEP RESEARCH**", "**LEVEL: MATERIAL**\nOne percent of revenue.",
+		"**VERDICT**\nNot important: 1% of revenue.", "**WHAT I WOULD DO**\nDo nothing.",
+		"**WHAT HAPPENED, BOTH SIDES**\nIssuer **A** signed with B; B has published nothing.",
+		"**HOW BIG**\nUSD 5M of 500M revenue = 1%.", "**HOW IT REACHES THE TOKEN**\nFees to stakers.",
+		"**WHO ELSE WINS OR LOSES**\nONDO wins the flow.",
+		"**WHAT THE MARKET KNEW AND DID**\nPrice +3% one hour before.", "**STILL UNKNOWN**\nThe start date.",
+		"**NOT VERIFIED**\nThe contract text.", "**WATCH PLAN**\nEvery 30 minutes for 48 h.", "**MORE**\nQ1. Who pays? A: B.",
 	}, "\n\n"))
 	same(t, w.list(`SELECT content->>'class' FROM tank.telegram_messages WHERE kind = 'ANSWER'`), "MATERIAL")
 
@@ -153,34 +173,45 @@ func TestTheResearchReportIsOneReadableReplyPublishedOnce(t *testing.T) {
 	same(t, w.list(outParts), "report:E1:0 0 1 100 S1 E1 - -1001 PENDING")
 }
 
-func TestAReportWithoutTheFreeFormIsSplitAtTheTelegramLimit(t *testing.T) {
-	text, err := ReportText(record.Record{
+func TestTheReaderGetsOnlyWhatDecides(t *testing.T) {
+	report := record.Record{
 		"what_happened": "a", "size": "b", "mechanism": "c", "who_else": "c2", "market": "d", "unknown": "e", "verdict": "f",
 		"not_verified": "g", "watch_plan": "h", "more": nil, "recommendation": "r", "class": "MATERIAL", "class_before": "MAJOR",
 		"class_reason": "The sum is small.", "card_was_wrong": "The deal is not signed.",
-	})
+	}
+	const wrong = "\nThe sum is small.\n\n**WHAT THE FIRST CARD GOT WRONG**\nThe deal is not signed."
+	full, short, err := ReportText(report)
 	must(t, err)
-	if !strings.HasPrefix(text, "**DEEP RESEARCH**\n\n**LEVEL: was MAJOR, now MATERIAL**\nThe sum is small.\n\n"+
-		"**WHAT THE FIRST CARD GOT WRONG**\nThe deal is not signed.\n\n**VERDICT**\nf\n\n**WHAT I WOULD DO**\nr\n\n**WHAT HAPPENED") {
-		t.Fatal(text)
+	same(t, short, "**DEEP RESEARCH**\n\n**LEVEL: was MAJOR, now MATERIAL**"+wrong+"\n\n**VERDICT**\nf\n\n**WHAT I WOULD DO**\nr")
+	if !strings.HasPrefix(full, short+"\n\n**WHAT HAPPENED") || strings.Contains(full, "MORE") || !strings.HasSuffix(full, "**WATCH PLAN**\nh") {
+		t.Fatal(full)
 	}
-	if strings.Contains(text, "MORE") || !strings.HasSuffix(text, "**WATCH PLAN**\nh") {
-		t.Fatal(text)
+	report["class"] = "LOW"
+	full, short, err = ReportText(report)
+	must(t, err)
+	same(t, short, "**DEEP RESEARCH**\n\n**LEVEL: was MAJOR, now LOW**"+wrong)
+	if !strings.Contains(full, "**VERDICT**\nf") {
+		t.Fatal(full)
 	}
+}
+
+func TestALongReportIsStillOneMessageInAlerts(t *testing.T) {
 	w := newWorld(t)
 	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
 	long := fullReport()
 	long["more"] = strings.Repeat("слово ", 1000)
+	for field, length := range map[string]int{"class_reason": 300, "card_was_wrong": 400, "verdict": 400, "recommendation": 700} {
+		long[field] = strings.Repeat("я", length)
+	}
 	parts, err := w.report(researched("S1"), long)
 	must(t, err)
-	same(t, parts, 3)
-	same(t, w.list(`SELECT concat_ws(' ', dedup_key, coalesce(reply_to::text, '-'), (char_length(content->>'text') <= 4096)::text)
-FROM tank.telegram_messages WHERE kind = 'ANSWER' ORDER BY id`),
-		"report:E1:0 100 true | report:E1:1 - true | report:E1:2 - true")
+	same(t, parts, 1)
+	same(t, w.list(`SELECT dedup_key FROM tank.telegram_messages WHERE kind IN ('ANSWER', 'NOTICE') ORDER BY id`), "report:E1:0 | report-full:E1")
 }
 
 func TestAReplyToAFindingOrAReportReachesItsSession(t *testing.T) {
 	w := newWorld(t)
+	w.exec(`UPDATE tank.events SET class = 'MATERIAL'`)
 	w.card("E1", 1, 100, ptr("S2"), `{"text":"Карта"}`)
 	_, err := w.find(finding("S1", "c1"), "Найдено")
 	must(t, err)

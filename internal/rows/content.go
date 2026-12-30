@@ -193,6 +193,7 @@ func TelegramKeyFinding(sessionID, callID string, part int) string {
 func TelegramKeyReport(eventID string, part int) string {
 	return "report:" + eventID + ":" + strconv.Itoa(part)
 }
+func TelegramKeyFullReport(eventID string) string     { return "report-full:" + eventID }
 func TelegramKeyFile(sessionID, callID string) string { return "file:" + sessionID + ":" + callID }
 func TelegramKeySheet(sheetID int64) string           { return "sheet:" + strconv.FormatInt(sheetID, 10) }
 func TelegramKeyIncoming(chatID, messageID int64) string {

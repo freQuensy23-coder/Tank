@@ -54,8 +54,10 @@ const (
 		"free-form field. It reaches the reader once, as a reply to the card. Publish it no later than " +
 		"{report} minutes after this turn started, by turn.publish_by, even if the work is not complete, and name in " +
 		"not_verified what you could not check: Tank ends this turn {limit} minutes after it started, at turn.ends_at, " +
-		"and a report that was not published reaches nobody. What you establish after the report goes to the reader " +
-		"with post_finding."
+		"and a report that was not published reaches nobody. Tank Alerts gets one short message from it: the level, what " +
+		"the card got wrong, the verdict and your recommendation; when the level is LOW, only the level with its reason " +
+		"and what the card got wrong. The full report goes to Tank Ops. After it, post_finding is only for a new fact " +
+		"that changes the verdict or the recommendation."
 
 	researchClock = "The times of this message are UTC. You do not feel time passing: read the clock with `date -u` " +
 		"in the sandbox before every long step and compare it with turn.publish_by. Tank also ends this turn early " +
@@ -67,8 +69,8 @@ const (
 		"If it must, set a recurring wake schedule with set_wake_schedule, one-shot conditions with " +
 		"set_watch_condition, or both. For example, when the answer is \"if the counterparty confirms the deal, " +
 		"this is critical\": check every 30 minutes with exactly that question, plus a price condition on the token. " +
-		"Every wake brings you the stored question: investigate it, send post_finding only when there is something " +
-		"new that matters for a decision, and switch the schedule off as soon as watching is no longer needed. " +
+		"Every wake brings you the stored question: investigate it, send post_finding only when there is a new " +
+		"fact that changes the verdict or the recommendation, and switch the schedule off as soon as watching is no longer needed. " +
 		"Describe what you armed in watch_plan; if the event needs no watching, say so there."
 
 	wakeOpening = "SCHEDULE_WAKE. This is one tick of the wake schedule you set for this event; the message carries " +
@@ -76,8 +78,9 @@ const (
 		"This turn started at turn.started_at, which may be later than the tick. " +
 		"Investigate the question now, against the sources and the market data."
 
-	wakeDelivery = "If you found something new that matters for a decision, send it with post_finding, short and " +
-		"to the point, with its numbers and sources. If nothing changed, end the turn without sending anything: " +
+	wakeDelivery = "If you found a new fact that changes the verdict or the recommendation, send it with post_finding, short and " +
+		"to the point, with its numbers and sources. A price move by itself, a repeat of what the reader already has, " +
+		"or \"nothing has changed\" is not a finding. If nothing changed, end the turn without sending anything: " +
 		"silence is the right answer then. A new fact about the event itself goes to report_event: Tank records it " +
 		"and decides whether the reader gets an update card."
 

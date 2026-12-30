@@ -120,10 +120,10 @@ func TestTheResearchTextAsksForAReportInTime(t *testing.T) {
 		"read the clock with `date -u` in the sandbox before every long step and compare it with turn.publish_by",
 		"Tank also ends this turn early when a more urgent input of this event arrives",
 		"the research then continues in a later turn, unless the report is already published",
-		"goes to the reader with post_finding", "Judge the level of the event anew", "say so plainly in card_was_wrong",
+		"Tank Alerts gets one short message from it", "The full report goes to Tank Ops", "Judge the level of the event anew", "say so plainly in card_was_wrong",
 		"your recommendation for the investor in your own words",
 		"set_wake_schedule", "set_watch_condition", "check every 30 minutes", "plus a price condition on the token",
-		"send post_finding only when there is something new", "switch the schedule off as soon as watching is no longer needed",
+		"send post_finding only when there is a new fact that changes the verdict or the recommendation", "switch the schedule off as soon as watching is no longer needed",
 	} {
 		if !strings.Contains(text, part) {
 			t.Errorf("the text lacks %q", part)
@@ -174,7 +174,7 @@ func TestTheWakeTextAsksForSilenceWhenNothingIsNew(t *testing.T) {
 	for _, part := range []string{
 		"SCHEDULE_WAKE. This is one tick of the wake schedule you set for this event",
 		"the stored question, the interval, the time of this tick and the time the schedule ends",
-		"If you found something new that matters for a decision, send it with post_finding",
+		"If you found a new fact that changes the verdict or the recommendation, send it with post_finding", "A price move by itself",
 		"If nothing changed, end the turn without sending anything", "set_wake_schedule OFF",
 		"A tick that finds this session busy is skipped, not queued",
 		"Tank ends this turn 10 minutes after it started, at turn.ends_at", "read the clock with `date -u` in the sandbox",

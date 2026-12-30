@@ -2,6 +2,8 @@ package inbox
 
 import (
 	"context"
+	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
@@ -10,6 +12,7 @@ import (
 	"github.com/freQuensy23-coder/Tank/internal/record"
 	"github.com/freQuensy23-coder/Tank/internal/rows"
 	"github.com/freQuensy23-coder/Tank/internal/store"
+	"github.com/freQuensy23-coder/Tank/internal/store/eventsdb"
 	"github.com/freQuensy23-coder/Tank/internal/store/telegramdb"
 	"github.com/freQuensy23-coder/Tank/internal/tgformat"
 )
@@ -19,30 +22,37 @@ const (
 		"no card of this event has been delivered to Telegram yet"
 	noFindingText  = "post_finding needs a text the reader can see"
 	reportSentText = "The research report of this event has already been published; a second publish_research " +
-		"replaces nothing. Send an important addition with post_finding"
+		"replaces nothing. A new fact that changes the verdict or the recommendation goes with post_finding"
 	noReportText = "publish_research needs a visible answer in %s"
+	lowLevelText = "The level of this event is LOW: it is not important enough for another message in Tank Alerts. " +
+		"End the turn without sending anything; a new fact that raises the level goes to report_event"
+	longFindingText = "A finding is one short message of at most %d characters; this one has %d. Send only the new fact, " +
+		"its numbers, its source and what it changes"
+	fullReportText = "TANK OPS · Полный отчёт исследования\nСобытие: %s\nУровень: %s"
 
 	reportTitle = "DEEP RESEARCH"
+
+	findingLimit = 1200
 )
 
 type reportSection struct {
-	field, title string
-	required     bool
+	field, title      string
+	required, decides bool
 }
 
 var reportSections = []reportSection{
-	{"card_was_wrong", "WHAT THE FIRST CARD GOT WRONG", false},
-	{"verdict", "VERDICT", true},
-	{"recommendation", "WHAT I WOULD DO", true},
-	{"what_happened", "WHAT HAPPENED, BOTH SIDES", true},
-	{"size", "HOW BIG", true},
-	{"mechanism", "HOW IT REACHES THE TOKEN", true},
-	{"who_else", "WHO ELSE WINS OR LOSES", true},
-	{"market", "WHAT THE MARKET KNEW AND DID", true},
-	{"unknown", "STILL UNKNOWN", true},
-	{"not_verified", "NOT VERIFIED", true},
-	{"watch_plan", "WATCH PLAN", true},
-	{"more", "MORE", false},
+	{"card_was_wrong", "WHAT THE FIRST CARD GOT WRONG", false, true},
+	{"verdict", "VERDICT", true, true},
+	{"recommendation", "WHAT I WOULD DO", true, true},
+	{"what_happened", "WHAT HAPPENED, BOTH SIDES", true, false},
+	{"size", "HOW BIG", true, false},
+	{"mechanism", "HOW IT REACHES THE TOKEN", true, false},
+	{"who_else", "WHO ELSE WINS OR LOSES", true, false},
+	{"market", "WHAT THE MARKET KNEW AND DID", true, false},
+	{"unknown", "STILL UNKNOWN", true, false},
+	{"not_verified", "NOT VERIFIED", true, false},
+	{"watch_plan", "WATCH PLAN", true, false},
+	{"more", "MORE", false, false},
 }
 
 func levelLine(report record.Record) (string, error) {
@@ -57,27 +67,43 @@ func levelLine(report record.Record) (string, error) {
 	return "**LEVEL: " + level + "**\n" + reason, nil
 }
 
-func ReportText(report record.Record) (string, error) {
+func ReportText(report record.Record) (full, short string, err error) {
 	level, err := levelLine(report)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
 	lines := []string{"**" + reportTitle + "**", level}
+	brief := slices.Clone(lines)
+	low := rows.ClassNamed(record.Str(report, "class")) == rows.ClassLow
 	for _, section := range reportSections {
 		answer := pytext.Strip(store.CleanText(record.Str(report, section.field)))
 		switch {
 		case tgformat.Visible(answer):
-			lines = append(lines, "**"+section.title+"**\n"+answer)
+			written := "**" + section.title + "**\n" + answer
+			lines = append(lines, written)
+			if section.decides && (!low || section.field == "card_was_wrong") {
+				brief = append(brief, written)
+			}
 		case section.required:
-			return "", fault.Value(noReportText, section.field)
+			return "", "", fault.Value(noReportText, section.field)
 		}
 	}
-	return strings.Join(lines, "\n\n"), nil
+	return strings.Join(lines, "\n\n"), strings.Join(brief, "\n\n"), nil
 }
 
 func (s *Service) Finding(ctx context.Context, tx store.Tx, call contracts.ToolCall, text string) (int, error) {
 	if !tgformat.Visible(store.CleanText(text)) {
 		return 0, fault.Value(noFindingText)
+	}
+	if length := pytext.Len(text); length > findingLimit {
+		return 0, fault.Value(longFindingText, findingLimit, length)
+	}
+	event, err := eventsdb.Get(ctx, tx, call.EventID)
+	if err != nil {
+		return 0, err
+	}
+	if event != nil && event.Class != nil && *event.Class == rows.ClassLow {
+		return 0, fault.Value(lowLevelText)
 	}
 	return s.reply(ctx, tx, call, text, "", func(part int) string {
 		return rows.TelegramKeyFinding(call.SessionID, call.CallID, part)
@@ -85,7 +111,7 @@ func (s *Service) Finding(ctx context.Context, tx store.Tx, call contracts.ToolC
 }
 
 func (s *Service) Report(ctx context.Context, tx store.Tx, call contracts.ToolCall, report record.Record) (int, error) {
-	text, err := ReportText(report)
+	full, short, err := ReportText(report)
 	if err != nil {
 		return 0, err
 	}
@@ -97,7 +123,19 @@ func (s *Service) Report(ctx context.Context, tx store.Tx, call contracts.ToolCa
 		return 0, fault.Value(reportSentText)
 	}
 	class := rows.ClassNamed(record.Str(report, "class"))
-	return s.reply(ctx, tx, call, text, class, func(part int) string { return rows.TelegramKeyReport(call.EventID, part) })
+	parts, err := s.reply(ctx, tx, call, short, class, func(part int) string { return rows.TelegramKeyReport(call.EventID, part) })
+	if err != nil || s.OpsChat == 0 {
+		return parts, err
+	}
+	full = store.CleanText(full)
+	_, _, err = s.Outbox.Enqueue(ctx, tx, contracts.OutMessage{
+		Kind: rows.TelegramNotice, ChatID: s.OpsChat, Key: rows.TelegramKeyFullReport(call.EventID),
+		EventID: call.EventID, SessionID: call.SessionID,
+		Content: rows.NoticeContent{
+			Text: fmt.Sprintf(fullReportText, call.EventID, class), Document: &full, Filename: "research-" + call.EventID + ".txt",
+		},
+	})
+	return parts, err
 }
 
 func (s *Service) reply(

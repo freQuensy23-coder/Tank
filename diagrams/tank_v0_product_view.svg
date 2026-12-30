@@ -182,9 +182,9 @@
 <text x="520" y="2024.5" text-anchor="middle" class="">рынок, кто выигрывает и что неизвестно</text>
 <text x="520" y="2041.5" text-anchor="middle" class="">уровень ставится заново</text>
 <rect x="875" y="1966" width="250" height="75" rx="10" class="message"/>
-<text x="1000" y="1990.5" text-anchor="middle" class="b">Отчёт</text>
-<text x="1000" y="2007.5" text-anchor="middle" class="">ответом на карточку:</text>
-<text x="1000" y="2024.5" text-anchor="middle" class="">выводы и рекомендация</text>
+<text x="1000" y="1990.5" text-anchor="middle" class="b">Короткий итог</text>
+<text x="1000" y="2007.5" text-anchor="middle" class="">ответом на карточку: вывод,</text>
+<text x="1000" y="2024.5" text-anchor="middle" class="">рекомендация; весь отчёт в Ops</text>
 <polygon points="520,2100 680,2152 520,2204 360,2152" class="step by-agent"/>
 <text x="520" y="2147.5" text-anchor="middle" class="who agent">АГЕНТ + КОД</text>
 <text x="520" y="2164.5" text-anchor="middle" class="b">Вернуться позже?</text>

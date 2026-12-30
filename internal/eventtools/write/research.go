@@ -20,7 +20,7 @@ import (
 const (
 	researchSchema = "skills/tank-event-analyst/publish_research.schema.json"
 	cutText        = "These texts arrived at their maximum length, so they stopped in the middle; Tank left out the " +
-		"unfinished last sentence. Send what the reader still needs from it with post_finding."
+		"unfinished last sentence. Send nothing for it, unless a lost fact changes the verdict or the recommendation: then post_finding."
 )
 
 var (

@@ -554,7 +554,7 @@ func TestAReportTextStoppedByItsLimitLosesOnlyItsUnfinishedEnd(t *testing.T) {
 	if result.Status != rows.ToolOK || !strings.Contains(result.Text, `"cut_fields":["more"]`) {
 		t.Fatal(result.Text)
 	}
-	text := w.list(`SELECT string_agg(content->>'text', '' ORDER BY id) FROM tank.telegram_messages WHERE kind <> 'CARD'`)
+	text := w.list(`SELECT content->>'document' FROM tank.telegram_messages WHERE kind = 'NOTICE' AND dedup_key LIKE 'report-full:%'`)
 	if !strings.HasSuffix(text, "[13] Source.") {
 		t.Fatal(text[len(text)-80:])
 	}
