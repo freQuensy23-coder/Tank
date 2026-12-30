@@ -456,6 +456,47 @@ mv() {
 
 
 @pytest.mark.parametrize(
+    "present,sysctl_status,expected_status,expected_rolls,installed",
+    [(False, 0, 0, [CANDIDATE], True), (True, 0, 0, [CANDIDATE], True), (False, 1, 1, [], False)],
+)
+def test_deploy_applies_a_new_kernel_setting_once(
+    tmp_path, present, sysctl_status, expected_status, expected_rolls, installed
+):
+    source = (Path(__file__).parents[1] / "scripts/deploy/deploy.sh").read_text()
+    stage_base(tmp_path)
+    name = "etc/sysctl.d/90-tank-panic.conf"
+    host = tmp_path / "host"
+    for root in [tmp_path / "releases" / CANDIDATE / "stack/deploy/host", *([host] if present else [])]:
+        (root / name).parent.mkdir(parents=True)
+        (root / name).write_text("kernel.panic = 10\n")
+        (root / name).chmod(0o644)
+    hook = """roll() { printf '%s\\n' "$1" >> roll-calls; }
+verify() { return 0; }
+docker() { return 0; }
+hostname() { echo s274159; }
+systemctl() { return 1; }
+sysctl() { printf '%s\\n' "$*" >> sysctl-calls; return "$SYSCTL_STATUS"; }
+"""
+    marker = "previous=$(cat deployed 2>/dev/null || true)"
+    script = tmp_path / "deploy.sh"
+    script.write_text(source.replace(marker, hook + marker).replace("target=/${file#", 'target="$HOST_ROOT"/${file#'))
+    (tmp_path / "deployed").write_text(PREVIOUS + "\n")
+    result = subprocess.run(
+        ["bash", str(script), CANDIDATE],
+        capture_output=True,
+        text=True,
+        timeout=4,
+        env={**os.environ, "HOST_ROOT": str(host), "SYSCTL_STATUS": str(sysctl_status), "LIMIT": "30"},
+    )
+    assert result.returncode == expected_status, result.stdout + result.stderr
+    calls = tmp_path / "sysctl-calls"
+    assert (calls.read_text() if calls.exists() else "") == ("" if present else f"-q -p {host / name}\n")
+    rolls = tmp_path / "roll-calls"
+    assert (rolls.read_text().splitlines() if rolls.exists() else []) == expected_rolls
+    assert (host / name).exists() == installed
+
+
+@pytest.mark.parametrize(
     "mode,expected_status,verified",
     [
         ("pipe", 141, False),

@@ -82,6 +82,7 @@ install_host_files() {
     install -D -m "$mode" "$file" "$target.next" &&
       if [ -e "$target" ]; then ln -f "$target" "$target.previous" && host_replaced+=("$target"); else host_added+=("$target"); fi &&
       mv -T "$target.next" "$target" || { echo "cannot install $target"; failed=yes; break; }
+    if [[ $target == */etc/sysctl.d/* ]]; then sysctl -q -p "$target" || { failed=yes; break; }; echo "installed $target and applied it"; continue; fi
     echo "installed $target; it takes effect at the next start of Docker"
   done
   if [ "$reload" = yes ]; then systemctl daemon-reload || failed=yes; fi
