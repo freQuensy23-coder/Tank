@@ -54,7 +54,6 @@ type TelegramClient interface {
 	GetMe(ctx context.Context) (int64, error)
 	Member(ctx context.Context, chatID, userID int64) (status string, err error)
 	SendText(ctx context.Context, m TextMessage) (TelegramReceipt, error)
-	SendRich(ctx context.Context, chatID int64, rich json.RawMessage, replyTo *int64) (TelegramReceipt, error)
 	EditText(ctx context.Context, chatID, messageID int64, html string) error
 	SendDocument(ctx context.Context, m FileMessage) (TelegramReceipt, error)
 	SendPhoto(ctx context.Context, m FileMessage) (TelegramReceipt, error)
@@ -91,7 +90,7 @@ type OutMessage struct {
 	ChatID                     int64
 	ReplyTo                    *int64
 	EventID, ItemID, SessionID string
-	CardVersion                int32
+	DecisionID                 string
 	SheetID                    int64
 	Content                    any
 	NotBefore                  time.Time
@@ -105,7 +104,6 @@ type SendState struct {
 
 type Outbox interface {
 	Enqueue(ctx context.Context, tx store.Tx, m OutMessage) (id int64, inserted bool, err error)
-	SupersedeCards(ctx context.Context, tx store.Tx, eventID string, version int32) error
 	Await(ctx context.Context, id int64) (SendState, error)
 	Wake()
 }
@@ -113,13 +111,13 @@ type Outbox interface {
 type OpsCards interface {
 	Items(ctx context.Context, tx store.Tx, ids ...string) error
 	Session(ctx context.Context, tx store.Tx, sessionID string) error
-	Merged(ctx context.Context, tx store.Tx, survivorID string, sessionIDs ...string) error
 	Event(ctx context.Context, tx store.Tx, eventID string) error
 	Render(ctx context.Context, q store.Querier, itemID string, now time.Time) (html string, err error)
 }
 
 type Notices interface {
-	EntryErrors(ctx context.Context, tx store.Tx, sourceID string, feedURL string, errs []EntryError, now time.Time) error
-	DeliveryFailed(ctx context.Context, tx store.Tx, messageID int64, eventID string, version int32) error
+	EntryErrors(ctx context.Context, tx store.Tx, sourceID, feedURL string, errs []EntryError, now time.Time) error
+	DeliveryFailed(ctx context.Context, tx store.Tx, messageID int64, decisionID string) error
 	InputFailed(ctx context.Context, tx store.Tx, sessionID string, kind InputKind, class string) error
+	DateDecided(ctx context.Context, tx store.Tx, decision rows.Decision, statement, milestone string) error
 }

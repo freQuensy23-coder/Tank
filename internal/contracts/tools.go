@@ -17,10 +17,10 @@ type ToolSchema struct {
 }
 
 type ToolCall struct {
-	Tool, SessionID, EventID, ItemID, CallID string
-	Trigger                                  InputKind
-	CalledAt                                 time.Time
-	Raw                                      json.RawMessage
+	Tool, SessionID, EventID, ItemID, MilestoneID, NewsKey, CallID string
+	Trigger                                                        InputKind
+	CalledAt                                                       time.Time
+	Raw                                                            json.RawMessage
 }
 
 type LockMode int
@@ -30,7 +30,6 @@ const (
 	LockSession
 	LockEvent
 	LockPair
-	LockReport
 )
 
 type Tool struct {
@@ -55,11 +54,14 @@ func (r *Refusal) ErrorKind() string { return "Refusal" }
 type ImageRef = rows.ImageRef
 
 type ToolResult struct {
-	Status rows.ToolStatus
-	Text   string
-	Reason string
-	Images []ImageRef
+	Status   rows.ToolStatus
+	Text     string
+	Reason   string
+	Images   []ImageRef
+	EndsTurn bool
 }
+
+type Ended struct{ Value any }
 
 type ResultWriter func(ctx context.Context, tx store.Tx, r ToolResult) error
 
@@ -73,7 +75,6 @@ type ToolContract interface {
 	Arguments(ctx context.Context, q store.Querier, call ToolCall) (record.Record, error)
 	Result(tool string, value any) (string, error)
 	Project(value any) any
-	Skeleton(tool string, fixed record.Record) (any, error)
 }
 
 type Identity interface {

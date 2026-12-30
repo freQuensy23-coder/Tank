@@ -67,8 +67,8 @@ func refused(t *testing.T, s *store.Store, kind, constraint string, fn func(ctx 
 func prepared(t *testing.T) *store.Store {
 	t.Helper()
 	s := testkit.Postgres(t)
-	exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, stage, stage_verified, certainty, known_at, last_news_at)
-SELECT 'E' || n, 'x', 'OPEN', 'LIVE', false, 'LOW', now(), now() FROM generate_series(1, 2) n`)
+	exec(t, s, `INSERT INTO tank.events (event_id, statement, lifecycle, known_at, last_news_at)
+SELECT 'E' || n, 'x', 'OPEN', now(), now() FROM generate_series(1, 2) n`)
 	exec(t, s, `INSERT INTO tank.agent_sessions (session_id, event_id, status, opened_at, last_input_at, sheet_revisions, model, prompt_version)
 SELECT 'S' || n, 'E' || n, 'OPEN', now(), now(), '{}', 'm', 'p' FROM generate_series(1, 2) n`)
 	exec(t, s, `INSERT INTO tank.items (item_id, source_id, external_id, observed_at, status)
@@ -76,13 +76,13 @@ SELECT 'I' || n, 'S14', n::text, now(), 'NEW' FROM generate_series(1, 3) n`)
 	return s
 }
 
-func addCard(t *testing.T, s *store.Store, event string, version int32, kind rows.CardKind, immediate bool, due time.Duration) int64 {
+func addAlert(t *testing.T, s *store.Store, event, session, decision string, due time.Duration) int64 {
 	t.Helper()
-	exec(t, s, `INSERT INTO tank.cards (event_id, version, kind, class, token_ids, body, analysis_ids, evidence, immediate, build, created_at)
-VALUES ($1, $2, $3, 'MAJOR', '{}', '{}', '{}', '{}', $4, 'b', $5)`, event, version, string(kind), immediate, now)
+	exec(t, s, `INSERT INTO tank.decisions (decision_id, event_id, session_id, news_key, send, text, reason, model, prompt_version, build, created_at)
+VALUES ($1::text, $2, $3, 'item:' || $1::text, true, 't', 'r', 'm', 'p', 'b', $4)`, decision, event, session, now)
 	return enqueue(t, s, rows.TelegramMessage{
-		Kind: rows.TelegramCard, DedupKey: rows.TelegramKeyCard(event, version), ChatID: alerts, EventID: &event,
-		CardVersion: &version, NextAttemptAt: now.Add(due), CreatedAt: now,
+		Kind: rows.TelegramAlert, DedupKey: rows.TelegramKeyAlert(decision), ChatID: alerts, EventID: &event, SessionID: &session,
+		DecisionID: &decision, NextAttemptAt: now.Add(due), CreatedAt: now,
 	})
 }
 

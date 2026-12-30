@@ -2,7 +2,6 @@ package telegramdb
 
 import (
 	"context"
-	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -15,22 +14,10 @@ import (
 const editPause = 5 * time.Second
 
 const (
-	enqueueSQL = `INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, reply_to, event_id, card_version,
+	enqueueSQL = `INSERT INTO tank.telegram_messages (direction, kind, dedup_key, chat_id, reply_to, event_id, decision_id,
   item_id, session_id, sheet_id, content, status, next_attempt_at, created_at)
-VALUES ('OUT', @kind, @key, @chat, @reply_to, @event, @version, @item, @session, @sheet, @content, 'PENDING', @due, @created)
+VALUES ('OUT', @kind, @key, @chat, @reply_to, @event, @decision, @item, @session, @sheet, @content, 'PENDING', @due, @created)
 ON CONFLICT (dedup_key) DO NOTHING RETURNING id`
-
-	dueCardSQL = `SELECT ` + unthreadedColumns + `, coalesce(m.reply_to, (
-    SELECT f.message_id FROM tank.cards c
-    JOIN tank.telegram_messages f ON f.dedup_key = 'card:' || c.event_id || ':' || c.version
-    WHERE c.event_id = m.event_id AND f.chat_id = m.chat_id AND f.status = 'SENT'
-    ORDER BY f.sent_at, f.id LIMIT 1)) AS reply_to
-FROM tank.telegram_messages m
-WHERE m.direction = 'OUT' AND m.status = 'PENDING' AND m.kind = 'CARD' AND m.next_attempt_at <= @now::timestamptz
-  AND NOT EXISTS (
-    SELECT 1 FROM tank.telegram_messages p WHERE p.direction = 'OUT' AND p.status = 'PENDING' AND p.kind = 'CARD'
-      AND p.event_id = m.event_id AND p.card_version < m.card_version)
-ORDER BY m.next_attempt_at, m.id LIMIT 1`
 
 	dueItemSQL = selectSQL + `WHERE m.direction = 'OUT' AND m.status = 'PENDING' AND m.kind = 'ITEM'
   AND m.next_attempt_at <= @now::timestamptz
@@ -61,11 +48,10 @@ RETURNING status`
 
 	setFailedSQL = `UPDATE tank.telegram_messages SET
   error = @error, attempts = CASE WHEN kind = 'ITEM' AND wanted_rev > @rev::int THEN 0 ELSE attempts + 1 END,
-  status = CASE WHEN status = 'SUPERSEDED' THEN status
-    WHEN kind = 'ITEM' AND wanted_rev > @rev::int THEN 'PENDING'
+  status = CASE WHEN kind = 'ITEM' AND wanted_rev > @rev::int THEN 'PENDING'
     WHEN @final::bool OR attempts + 1 >= 5 THEN 'FAILED' ELSE 'PENDING' END,
   next_attempt_at = @now::timestamptz + greatest(@retry_after::float8, 2 ^ attempts) * interval '1 second'
-WHERE id = @id AND direction = 'OUT' AND status IN ('PENDING','SUPERSEDED')
+WHERE id = @id AND direction = 'OUT' AND status = 'PENDING'
 RETURNING kind, status`
 
 	failLaterPartsSQL = `UPDATE tank.telegram_messages p SET status = 'FAILED', error = 'PREVIOUS_PART_FAILED'
@@ -74,17 +60,6 @@ WHERE f.id = @id AND p.direction = 'OUT' AND p.kind = 'ANSWER' AND p.status = 'P
   AND regexp_replace(p.dedup_key, '[^:]+$', '') = regexp_replace(f.dedup_key, '[^:]+$', '')`
 
 	statusSQL = `SELECT status FROM tank.telegram_messages WHERE id = @id`
-
-	supersedeSQL = `UPDATE tank.telegram_messages m SET status = 'SUPERSEDED' FROM tank.cards c
-WHERE c.event_id = m.event_id AND c.version = m.card_version AND m.direction = 'OUT' AND m.kind = 'CARD'
-  AND m.status = 'PENDING' AND m.event_id = @event AND m.card_version < @version
-  AND c.kind IN ('UPDATE','PRELIMINARY') AND NOT c.immediate
-RETURNING m.card_version`
-
-	holdSQL = `UPDATE tank.telegram_messages m SET next_attempt_at = greatest(m.next_attempt_at, @until::timestamptz)
-FROM tank.cards c
-WHERE c.event_id = m.event_id AND c.version = m.card_version AND m.direction = 'OUT' AND m.kind = 'CARD'
-  AND m.status = 'PENDING' AND m.event_id = @event AND c.kind IN ('UPDATE','PRELIMINARY') AND NOT c.immediate`
 
 	touchSQL = `INSERT INTO tank.telegram_messages AS m
   (direction, kind, dedup_key, chat_id, item_id, status, next_attempt_at, created_at)
@@ -98,7 +73,17 @@ ON CONFLICT (dedup_key) DO UPDATE SET wanted_rev = m.wanted_rev + 1, status = 'P
     ELSE greatest(@now::timestamptz, m.sent_at + @pause::interval) END`
 )
 
-var dueSQL = map[Lane]string{LaneCards: dueCardSQL, LaneOps: dueItemSQL, LaneRest: dueRestSQL}
+var dueAlertSQL = `SELECT ` + unthreadedColumns + `, coalesce(m.reply_to, (` + store.StoryOf("m.event_id") + `
+    SELECT f.message_id FROM tank.telegram_messages f JOIN story s USING (event_id)
+    WHERE f.kind = 'ALERT' AND f.status = 'SENT' AND f.chat_id = m.chat_id ORDER BY f.sent_at, f.id LIMIT 1)) AS reply_to
+FROM tank.telegram_messages m
+WHERE m.direction = 'OUT' AND m.status = 'PENDING' AND m.kind = 'ALERT' AND m.next_attempt_at <= @now::timestamptz
+  AND NOT EXISTS (` + store.StoryOf("m.event_id") + `
+    SELECT 1 FROM tank.telegram_messages p JOIN story s USING (event_id)
+    WHERE p.direction = 'OUT' AND p.status = 'PENDING' AND p.kind = 'ALERT' AND p.id < m.id)
+ORDER BY m.next_attempt_at, m.id LIMIT 1`
+
+var dueSQL = map[Lane]string{LaneAlerts: dueAlertSQL, LaneOps: dueItemSQL, LaneRest: dueRestSQL}
 
 func Enqueue(ctx context.Context, tx store.Tx, m rows.TelegramMessage) (id int64, inserted bool, err error) {
 	due := m.NextAttemptAt
@@ -107,7 +92,7 @@ func Enqueue(ctx context.Context, tx store.Tx, m rows.TelegramMessage) (id int64
 	}
 	id, inserted, err = store.One[int64](ctx, tx, enqueueSQL, pgx.NamedArgs{
 		"kind": string(m.Kind), "key": store.CleanText(m.DedupKey), "chat": m.ChatID, "reply_to": m.ReplyTo, "event": m.EventID,
-		"version": m.CardVersion, "item": m.ItemID, "session": m.SessionID, "sheet": m.SheetID,
+		"decision": m.DecisionID, "item": m.ItemID, "session": m.SessionID, "sheet": m.SheetID,
 		"content": cleanJSON(m.Content), "due": due, "created": m.CreatedAt,
 	})
 	if err != nil || inserted {
@@ -169,17 +154,6 @@ func statusOf(ctx context.Context, q store.Querier, id int64) (rows.TelegramStat
 		return "", fault.Runtime("Telegram message row %d does not exist", id)
 	}
 	return rows.TelegramStatus(status), err
-}
-
-func Supersede(ctx context.Context, tx store.Tx, eventID string, newVersion int32) ([]int32, error) {
-	versions, err := store.Collect[int32](ctx, tx, supersedeSQL, pgx.NamedArgs{"event": eventID, "version": newVersion})
-	slices.Sort(versions)
-	return versions, err
-}
-
-func Hold(ctx context.Context, tx store.Tx, eventID string, until time.Time) error {
-	_, err := store.Affected(ctx, tx, holdSQL, pgx.NamedArgs{"event": eventID, "until": until})
-	return err
 }
 
 func Touch(ctx context.Context, tx store.Tx, itemIDs []string, chatID int64, delay time.Duration, now time.Time) error {

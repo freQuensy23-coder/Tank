@@ -6,8 +6,8 @@
   "now": "2026-12-24T00:00:00Z",
   "files": {
     "fast_sources.jsonl.gz": {
-      "cases": 27,
-      "sha256": "16afd9b3bbb3d0236520e1407cab73bb0de7d412036ad6831b3f33ac5883f1cf"
+      "cases": 18,
+      "sha256": "8259e3c9665306fefbc36c0c950f85311d61e847321cb8cdf3322d6e4c958080"
     }
   }
 }

@@ -18,7 +18,7 @@ import (
 
 func TestAppendedMessagesGetTheNextPlace(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	equal(t, appendMessage(t, s, assistant("S1", now)), 1)
 	stored := result("S1", "c1", "record_event", rows.ToolRefused, `{"text":"no","reason":"r"}`, now.Add(time.Second))
 	equal(t, appendMessage(t, s, stored), 2)
@@ -43,7 +43,7 @@ func TestAppendedMessagesGetTheNextPlace(t *testing.T) {
 
 func TestParallelResultsGetDifferentPlaces(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""))
+	addSession(t, s, openSession("S1", "E-S1"))
 	const calls = 12
 	places := make([]int32, calls)
 	var group sync.WaitGroup
@@ -81,7 +81,7 @@ func TestASecondResultOfOneCallTakesItsEffectBack(t *testing.T) {
 
 func TestNULInTheNamesOfACallIsRemoved(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""))
+	addSession(t, s, openSession("S1", "E-S1"))
 	appendMessage(t, s, result("S1", "c\x001", "no\x00such\xed\xa0\x80", rows.ToolError, `{}`, now))
 	for _, call := range []string{"c\x001", "c1"} {
 		got, err := agentdb.Result(ctx, s, "S1", call)
@@ -94,7 +94,7 @@ func TestNULInTheNamesOfACallIsRemoved(t *testing.T) {
 
 func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""))
+	addSession(t, s, openSession("S1", "E-S1"))
 	unknown, summary, note := assistant("nope", now), assistant("S1", now), assistant("S1", now)
 	summary.Kind, note.Kind = rows.MessageSummary, "NOTE"
 	early := assistant("S1", now)
@@ -127,7 +127,7 @@ func TestTheDatabaseRefusesWrongMessages(t *testing.T) {
 
 func TestTheViewStartsWithTheNewestSummary(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	view := func() string {
 		t.Helper()
 		found, err := agentdb.View(ctx, s, "S1")
@@ -159,12 +159,12 @@ func TestOnlyMessagesOfSessionsClosedLongAgoAreDeleted(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	limit := now.Add(-90 * 24 * time.Hour)
 	ended := func(id string, status rows.SessionStatus, at time.Time) rows.Session {
-		session := openSession(id, "")
+		session := openSession(id, "E-"+id)
 		session.Status, session.ClosedAt = status, &at
 		return session
 	}
 	addSession(t, s, ended("old", rows.SessionClosed, limit.Add(-time.Second)), ended("limit", rows.SessionClosed, limit),
-		ended("failed", rows.SessionFailed, limit.Add(-time.Hour)), openSession("open", ""))
+		ended("failed", rows.SessionFailed, limit.Add(-time.Hour)), openSession("open", "E-open"))
 	for _, id := range []string{"old", "old", "old", "limit", "failed", "open"} {
 		appendMessage(t, s, assistant(id, limit.Add(-time.Hour)))
 	}

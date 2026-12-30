@@ -13,7 +13,7 @@ import (
 
 const (
 	sessionColumns = `session_id, event_id, status, status_reason, opened_at, last_input_at, closed_at, turn_started_at,
-  turn_attempts, next_turn_at, reminders_sent, sheet_revisions, sandbox_spec, model, prompt_version`
+  turn_attempts, next_turn_at, sheet_revisions, sandbox_spec, model, prompt_version`
 
 	sessionSQL = `SELECT ` + sessionColumns + ` FROM tank.agent_sessions WHERE session_id = @session`
 
@@ -24,20 +24,18 @@ WHERE session_id = ANY(@sessions) ORDER BY session_id COLLATE "C" FOR NO KEY UPD
 
 	addSessionSQL = `INSERT INTO tank.agent_sessions (` + sessionColumns + `)
 VALUES (@session, @event, @status, @reason, @opened, @last_input, @closed, @turn_started,
-  @turn_attempts, @next_turn, @reminders, @sheets, @sandbox, @model, @prompt)`
+  @turn_attempts, @next_turn, @sheets, @sandbox, @model, @prompt)`
 
 	saveSessionSQL = `UPDATE tank.agent_sessions SET event_id = @event, status = @status, status_reason = @reason,
   last_input_at = @last_input, closed_at = @closed, turn_started_at = @turn_started, turn_attempts = @turn_attempts,
-  next_turn_at = @next_turn, reminders_sent = @reminders, sandbox_spec = @sandbox, model = @model, prompt_version = @prompt
+  next_turn_at = @next_turn, sandbox_spec = @sandbox, model = @model, prompt_version = @prompt
 WHERE session_id = @session`
 
 	stallSQL = `SELECT
   (SELECT count(*) FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
-    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL
-      AND m.priority < @background::smallint) AS waiting,
+    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL) AS waiting,
   (SELECT min(m.created_at) FROM tank.agent_messages m JOIN tank.agent_sessions s USING (session_id)
-    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL
-      AND m.priority < @background::smallint) AS oldest_waiting,
+    WHERE m.seq IS NULL AND s.status = 'OPEN' AND s.turn_started_at IS NULL) AS oldest_waiting,
   (SELECT count(*) FROM tank.agent_sessions WHERE status = 'OPEN' AND turn_started_at IS NOT NULL) AS running,
   (SELECT min(least(turn_started_at, last_input_at)) FROM tank.agent_sessions
     WHERE status = 'OPEN' AND turn_started_at IS NOT NULL) AS running_since,
@@ -86,13 +84,12 @@ func sessionArgs(s rows.Session) pgx.NamedArgs {
 	return pgx.NamedArgs{
 		"session": s.SessionID, "event": s.EventID, "status": string(s.Status), "reason": clean(s.StatusReason),
 		"opened": s.OpenedAt, "last_input": s.LastInputAt, "closed": s.ClosedAt, "turn_started": s.TurnStartedAt,
-		"turn_attempts": s.TurnAttempts, "next_turn": s.NextTurnAt, "reminders": s.RemindersSent, "sheets": sheets,
+		"turn_attempts": s.TurnAttempts, "next_turn": s.NextTurnAt, "sheets": sheets,
 		"sandbox": s.SandboxSpec, "model": s.Model, "prompt": s.PromptVersion,
 	}
 }
 
 func Stall(ctx context.Context, q store.Querier, since time.Time) (StallFacts, error) {
-	facts, _, err := store.One[StallFacts](ctx, q, stallSQL,
-		pgx.NamedArgs{"since": since, "background": rows.BackgroundPriority})
+	facts, _, err := store.One[StallFacts](ctx, q, stallSQL, pgx.NamedArgs{"since": since})
 	return facts, err
 }

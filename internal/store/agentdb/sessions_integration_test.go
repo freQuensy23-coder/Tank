@@ -19,7 +19,7 @@ import (
 func TestASessionIsWrittenAndReadBack(t *testing.T) {
 	s, ctx := testkit.Postgres(t), testkit.Context(t)
 	addEvent(t, s, "E1", "E2")
-	first := openSession("S1", "")
+	first := openSession("S1", "E-S1")
 	first.SheetRevisions = map[string]int32{"uniswap:UNI": 2}
 	addSession(t, s, first, openSession("S2", "E2"))
 
@@ -41,10 +41,10 @@ func TestASessionIsWrittenAndReadBack(t *testing.T) {
 	equal(t, text(t, s, "SELECT sheet_revisions::text FROM tank.agent_sessions WHERE session_id = 'S2'"), "{}")
 
 	changed := first
-	changed.EventID, changed.Status, changed.StatusReason = ptr("E1"), rows.SessionFailed, ptr("Gateway\x00Error")
+	changed.EventID, changed.Status, changed.StatusReason = "E1", rows.SessionFailed, ptr("Gateway\x00Error")
 	changed.LastInputAt, changed.ClosedAt = now.Add(time.Hour), ptr(now.Add(2*time.Hour))
 	changed.TurnStartedAt, changed.TurnAttempts, changed.NextTurnAt = ptr(now.Add(time.Minute)), 1, ptr(now.Add(2*time.Minute))
-	changed.RemindersSent, changed.SandboxSpec, changed.Model, changed.PromptVersion = 3, ptr("spec"), "m2", "p2"
+	changed.SandboxSpec, changed.Model, changed.PromptVersion = ptr("spec"), "m2", "p2"
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error { return agentdb.SaveSession(ctx, tx, changed) })
 	changed.StatusReason = ptr("GatewayError")
 	got, err = agentdb.Session(ctx, s, "S1")
@@ -56,13 +56,13 @@ func TestASessionIsWrittenAndReadBack(t *testing.T) {
 		t.Fatalf("a failed session counts as open: %v %v", none, err)
 	}
 	refused(t, s, string(fault.RuntimeError), "nope", func(ctx context.Context, tx store.Tx) error {
-		return agentdb.SaveSession(ctx, tx, openSession("nope", ""))
+		return agentdb.SaveSession(ctx, tx, openSession("nope", "E1"))
 	})
 }
 
 func TestTheDatabaseRefusesWrongSessions(t *testing.T) {
 	s := testkit.Postgres(t)
-	addEvent(t, s, "E1")
+	addEvent(t, s, "E2")
 	addSession(t, s, openSession("S1", "E1"))
 	add := func(session rows.Session) func(context.Context, store.Tx) error {
 		return func(ctx context.Context, tx store.Tx) error { return agentdb.AddSession(ctx, tx, session) }
@@ -71,7 +71,7 @@ func TestTheDatabaseRefusesWrongSessions(t *testing.T) {
 		return func(ctx context.Context, tx store.Tx) error { return agentdb.SaveSession(ctx, tx, session) }
 	}
 	refused(t, s, "UniqueViolation", "agent_sessions_one_open_idx", add(openSession("S2", "E1")))
-	refused(t, s, "UniqueViolation", "agent_sessions_pkey", add(openSession("S1", "")))
+	refused(t, s, "UniqueViolation", "agent_sessions_pkey", add(openSession("S1", "E2")))
 	refused(t, s, "ForeignKeyViolation", "agent_sessions_event_id_fkey", add(openSession("S2", "nope")))
 	closed := openSession("S1", "E1")
 	closed.Status = rows.SessionClosed
@@ -107,7 +107,7 @@ func TestTwoProducersOpenOneSession(t *testing.T) {
 
 func TestLockedSessionsBlockWritersButNotNewMessages(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	done := make(chan error, 1)
 	inTx(t, s, func(ctx context.Context, tx store.Tx) error {
 		locked, err := agentdb.LockSessions(ctx, tx, "S2", "S1", "S1", "nope")
@@ -117,7 +117,7 @@ func TestLockedSessionsBlockWritersButNotNewMessages(t *testing.T) {
 		go func() {
 			done <- s.InTx(testkit.Context(t), func(ctx context.Context, tx store.Tx) error {
 				again, err := agentdb.LockSessions(ctx, tx, "S1")
-				if err == nil && again["S1"].RemindersSent != 4 {
+				if err == nil && again["S1"].TurnAttempts != 4 {
 					t.Errorf("the second writer saw the old row: %+v", again["S1"])
 				}
 				return err
@@ -125,7 +125,7 @@ func TestLockedSessionsBlockWritersButNotNewMessages(t *testing.T) {
 		}()
 		waitForLock(t, s)
 		session := locked["S1"]
-		session.RemindersSent = 4
+		session.TurnAttempts = 4
 		return agentdb.SaveSession(ctx, tx, session)
 	})
 	must(t, <-done)
@@ -138,7 +138,7 @@ func TestLockedSessionsBlockWritersButNotNewMessages(t *testing.T) {
 
 func TestCrossingSessionLocksDoNotDeadlock(t *testing.T) {
 	s := testkit.Postgres(t)
-	addSession(t, s, openSession("S1", ""), openSession("S2", ""))
+	addSession(t, s, openSession("S1", "E-S1"), openSession("S2", "E-S2"))
 	var group sync.WaitGroup
 	for i := range 20 {
 		ids := []string{"S1", "S2"}
@@ -153,7 +153,7 @@ func TestCrossingSessionLocksDoNotDeadlock(t *testing.T) {
 				}
 				for _, id := range ids {
 					session := locked[id]
-					session.RemindersSent++
+					session.TurnAttempts++
 					if err := agentdb.SaveSession(ctx, tx, session); err != nil {
 						return err
 					}
@@ -165,7 +165,7 @@ func TestCrossingSessionLocksDoNotDeadlock(t *testing.T) {
 		})
 	}
 	group.Wait()
-	equal(t, text(t, s, "SELECT string_agg(reminders_sent::text, ' ') FROM tank.agent_sessions"), "20 20")
+	equal(t, text(t, s, "SELECT string_agg(turn_attempts::text, ' ') FROM tank.agent_sessions"), "20 20")
 }
 
 func TestStallFacts(t *testing.T) {
@@ -180,22 +180,17 @@ func TestStallFacts(t *testing.T) {
 	if facts := stall(); !reflect.DeepEqual(facts, agentdb.StallFacts{}) {
 		t.Fatalf("%+v", facts)
 	}
-	failed := openSession("failed", "")
+	failed := openSession("failed", "E-failed")
 	failed.Status, failed.ClosedAt = rows.SessionFailed, &now
-	running := openSession("running", "")
+	running := openSession("running", "E-running")
 	running.TurnStartedAt = ptr(now.Add(-20 * time.Minute))
-	addSession(t, s, openSession("S1", ""), failed, running)
+	addSession(t, s, openSession("S1", "E-S1"), failed, running)
 	addInput(t, s, input("S1", "item:A", 1, time.Minute), input("S1", "item:B", 1, time.Hour),
 		input("failed", "telegram:1", 0, 3*time.Hour), input("running", "item:C", 1, 2*time.Hour))
 	facts := stall()
 	if facts.Waiting != 2 || !facts.OldestWaiting.Equal(now.Add(-time.Hour)) || facts.Running != 1 ||
 		!facts.RunningSince.Equal(now.Add(-20*time.Minute)) || facts.ModelCallsWithin != 0 {
 		t.Fatalf("%+v", facts)
-	}
-	addSession(t, s, openSession("S2", ""))
-	addInput(t, s, input("S2", "research:E", 4, 9*time.Hour), input("S1", "wake:W:20261224T0000", 3, 8*time.Hour))
-	if facts := stall(); facts.Waiting != 2 || !facts.OldestWaiting.Equal(now.Add(-time.Hour)) {
-		t.Fatalf("background inputs count as waiting: %+v", facts)
 	}
 	appendMessage(t, s, assistant("running", since.Add(-time.Second)))
 	appendMessage(t, s, result("running", "c", "bash", rows.ToolOK, `{}`, now))

@@ -15,7 +15,7 @@ import (
 var ErrStaleSheet = fault.Value("Stale token-context revision: apply failed; nothing was changed")
 
 const (
-	sheetColumns = `sheet_id, token_id, revision, base_revision, status, markdown, reason, event_id, fact_ids,
+	sheetColumns = `sheet_id, token_id, revision, base_revision, status, markdown, reason, event_id, evidence_urls,
   created_at, decided_at, decided_by`
 
 	currentSheetSQL = `SELECT ` + sheetColumns + ` FROM tank.token_sheets
@@ -28,8 +28,8 @@ WHERE status = 'APPROVED' GROUP BY token_id`
 WHERE token_id = @token AND revision = @revision AND status = 'APPROVED'`
 
 	addSheetSQL = `INSERT INTO tank.token_sheets (token_id, revision, base_revision, status, markdown, reason, event_id,
-  fact_ids, created_at, decided_at, decided_by)
-VALUES (@token, @revision, @base, @status, @markdown, @reason, @event, @facts, @created, @decided_at, @decided_by)
+  evidence_urls, created_at, decided_at, decided_by)
+VALUES (@token, @revision, @base, @status, @markdown, @reason, @event, @evidence, @created, @decided_at, @decided_by)
 RETURNING sheet_id`
 
 	approveSheetSQL = `UPDATE tank.token_sheets s SET status = 'APPROVED', revision = s.base_revision + 1,
@@ -69,9 +69,9 @@ func SheetAt(ctx context.Context, q store.Querier, tokenID string, revision int3
 }
 
 func AddSheet(ctx context.Context, tx store.Tx, s rows.Sheet) (sheetID int64, err error) {
-	facts := make([]string, len(s.FactIDs))
-	for i, id := range s.FactIDs {
-		facts[i] = store.CleanText(id)
+	evidence := make([]string, len(s.EvidenceURLs))
+	for i, url := range s.EvidenceURLs {
+		evidence[i] = store.CleanText(url)
 	}
 	reason := s.Reason
 	if reason != nil {
@@ -80,7 +80,7 @@ func AddSheet(ctx context.Context, tx store.Tx, s rows.Sheet) (sheetID int64, er
 	}
 	sheetID, _, err = store.One[int64](ctx, tx, addSheetSQL, pgx.NamedArgs{
 		"token": s.TokenID, "revision": s.Revision, "base": s.BaseRevision, "status": string(s.Status),
-		"markdown": store.CleanText(s.Markdown), "reason": reason, "event": s.EventID, "facts": facts,
+		"markdown": store.CleanText(s.Markdown), "reason": reason, "event": s.EventID, "evidence": evidence,
 		"created": s.CreatedAt, "decided_at": s.DecidedAt, "decided_by": s.DecidedBy,
 	})
 	return sheetID, err

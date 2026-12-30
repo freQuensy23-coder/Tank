@@ -11,6 +11,7 @@ import (
 var released = map[string]string{
 	"0001_baseline":      "66f180115f1c2ead021186681eaa617d431ece2d2e1b820d3d04754d71bfc906",
 	"0002_deep_research": "eebfc645f873b1edba580f8e2396a27070de287951a0a84f006788b393869b92",
+	"0003_one_decision":  "e72aec4fe9a236be25d991e5c983f6ab868fc57a08f2be59b0e03b6f259e6056",
 }
 
 func TestAnAppliedMigrationIsNeverEdited(t *testing.T) {
