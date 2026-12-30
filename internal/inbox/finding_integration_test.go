@@ -97,17 +97,41 @@ func TestAFindingRepliesToTheFirstDeliveredCard(t *testing.T) {
 	same(t, parts, 1)
 }
 
-func TestAnEventOfLevelLowSendsNoFinding(t *testing.T) {
+func TestADropToLowIsToldOnceAndThenLowIsSilent(t *testing.T) {
 	w := newWorld(t)
 	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
 	w.exec(`UPDATE tank.events SET class = 'LOW' WHERE event_id = 'E1'`)
-	_, err := w.find(finding("S1", "c1"), "Цена выросла на 2%")
-	refusedAs(t, err, "The level of this event is LOW")
-	same(t, w.list(outParts), "")
-	w.exec(`UPDATE tank.events SET class = 'MATERIAL' WHERE event_id = 'E1'`)
-	_, err = w.find(finding("S1", "c1"), "Контрагент подтвердил сделку")
+	_, err := w.find(finding("S1", "c1"), "Сделки нет: уровень снижен")
 	must(t, err)
-	same(t, w.list(outParts), "finding:S1:c1:0 0 1 100 S1 E1 - -1001 PENDING")
+	_, err = w.find(finding("S1", "c2"), "Цена выросла на 2%")
+	refusedAs(t, err, "The level of this event is LOW and the reader knows it")
+	w.exec(`UPDATE tank.events SET class = 'MATERIAL' WHERE event_id = 'E1'`)
+	_, err = w.find(finding("S1", "c3"), "Контрагент подтвердил сделку")
+	must(t, err)
+	same(t, w.list(outParts), "finding:S1:c1:0 0 1 100 S1 E1 - -1001 PENDING | finding:S1:c3:0 0 1 100 S1 E1 - -1001 PENDING")
+}
+
+func TestAfterALowReportNoFindingIsSent(t *testing.T) {
+	w := newWorld(t)
+	w.card("E1", 1, 100, ptr("S1"), `{"text":"Карта"}`)
+	low := fullReport()
+	low["class"] = "LOW"
+	_, err := w.report(researched("S1"), low)
+	must(t, err)
+	w.exec(`UPDATE tank.events SET class = 'LOW' WHERE event_id = 'E1'`)
+	_, err = w.find(finding("S1", "c1"), "Цена выросла на 2%")
+	refusedAs(t, err, "The level of this event is LOW and the reader knows it")
+}
+
+func TestAReplyInOpsToTheFullReportReachesItsSession(t *testing.T) {
+	w := newWorld(t)
+	w.card("E1", 1, 100, ptr("S2"), `{"text":"Карта"}`)
+	_, err := w.report(researched("S1"), fullReport())
+	must(t, err)
+	w.exec(`UPDATE tank.telegram_messages SET status = 'SENT', sent_at = now(), message_id = 500 WHERE dedup_key = 'report-full:E1'`)
+	id := w.receive(message(opsChat, 501, 500, object{"text": "Почему?"}))
+	w.handle()
+	same(t, w.state(id), "HANDLED S1 E1 - - 0")
 }
 
 func TestAFindingOfASurvivorWithoutACardRepliesToTheCardOfAnAbsorbedEvent(t *testing.T) {

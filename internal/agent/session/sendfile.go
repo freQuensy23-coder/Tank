@@ -80,7 +80,7 @@ func (s *Service) PublishReport(
 		return 0, fault.Value("publish_research is not available in a replay")
 	case call.Trigger != contracts.Research:
 		return 0, fault.Value("publish_research is available only in the RESEARCH turn after the first card; " +
-			"send what you found in another turn with post_finding")
+			"in another turn only a new fact that changes the verdict or the recommendation goes to the reader, with post_finding")
 	}
 	return s.Answers.Report(ctx, tx, call, report)
 }

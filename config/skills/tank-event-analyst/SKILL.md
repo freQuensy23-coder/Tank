@@ -95,7 +95,7 @@ Decide in the research whether the event must be watched at all. Three things ca
 
 In such a turn investigate the stored question against the sources and the market data, briefly:
 
-- A new fact that changes the verdict or the recommendation → `post_finding`, short, with numbers and sources. A price move by itself, a repeat of what the reader already has, or "nothing has changed" is not a finding. For an event of level LOW Tank refuses it.
+- A new fact that changes the verdict or the recommendation → `post_finding`, short, with numbers and sources. A price move by itself, a repeat of what the reader already has, or "nothing has changed" is not a finding. A drop of the level to LOW is such a fact and is sent once; after the reader knows that the level is LOW, Tank refuses a finding.
 - A new fact about the event itself, such as a confirmation, a denial or the outcome of a milestone → `report_event` with its `relation`; Tank decides about an update card. Give the `url` of the page you read. Do not send the same thing again with `post_finding`.
 - Nothing new → end the turn without a message. Silence is the right answer then.
 - Watching no longer needed → `set_wake_schedule` OFF, `set_watch_condition` DISARM.

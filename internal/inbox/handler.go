@@ -228,7 +228,9 @@ func (h *Handler) route(ctx context.Context, asked question) (target, error) {
 		}
 	case rows.TelegramQuestion:
 	default:
-		to.session = nil
+		if to.event == nil || replied.DedupKey != rows.TelegramKeyFullReport(*to.event) {
+			to.session = nil
+		}
 	}
 	if err != nil || to.session != nil {
 		return to, err

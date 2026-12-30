@@ -42,6 +42,17 @@ WHERE c.event_id = @event ORDER BY c.version`
 WHERE m.direction = 'OUT' AND m.kind = 'CARD' AND m.status = 'SENT'
 ORDER BY s.depth, m.sent_at, m.id LIMIT 1`
 
+	toldClassSQL = `WITH RECURSIVE story AS (
+  SELECT @event::text AS event_id
+  UNION
+  SELECT e.event_id FROM tank.events e JOIN story s ON e.merged_into = s.event_id)
+SELECT coalesce(c.class, m.content->>'class') FROM tank.telegram_messages m
+JOIN story s ON s.event_id = m.event_id
+LEFT JOIN tank.cards c ON m.kind = 'CARD' AND c.event_id = m.event_id AND c.version = m.card_version
+WHERE m.direction = 'OUT' AND m.kind IN ('CARD', 'ANSWER') AND m.status IN ('PENDING', 'SENT')
+  AND coalesce(c.class, m.content->>'class', '') <> ''
+ORDER BY m.id DESC LIMIT 1`
+
 	setContentSQL = `UPDATE tank.telegram_messages SET content = @content WHERE id = @id`
 )
 
@@ -63,6 +74,11 @@ func CardMessages(ctx context.Context, q store.Querier, eventID string) ([]rows.
 
 func ThreadCard(ctx context.Context, q store.Querier, eventID string) (*rows.TelegramMessage, error) {
 	return single[rows.TelegramMessage](ctx, q, threadCardSQL, pgx.NamedArgs{"event": eventID})
+}
+
+func ToldClass(ctx context.Context, q store.Querier, eventID string) (rows.EventClass, error) {
+	class, _, err := store.One[string](ctx, q, toldClassSQL, pgx.NamedArgs{"event": eventID})
+	return rows.EventClass(class), err
 }
 
 func SetContent(ctx context.Context, tx store.Tx, id int64, content json.RawMessage) error {
