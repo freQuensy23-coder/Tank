@@ -8,7 +8,6 @@ import (
 
 	"github.com/freQuensy23-coder/Tank/internal/config"
 	"github.com/freQuensy23-coder/Tank/internal/contracts"
-	"github.com/freQuensy23-coder/Tank/internal/fault"
 	"github.com/freQuensy23-coder/Tank/internal/pytext"
 	"github.com/freQuensy23-coder/Tank/internal/record"
 )
@@ -99,15 +98,7 @@ func (e entity) qualifies(name, context string) bool {
 	})
 }
 
-func (r *Registry) ResolveToken(value any, context string) any {
-	given, ok := value.(string)
-	if !ok {
-		return value
-	}
-	return r.resolveToken(given, context)
-}
-
-func (r *Registry) resolveToken(value, context string) string {
+func (r *Registry) ResolveToken(value, context string) string {
 	text := pytext.Strip(value)
 	if strings.Contains(text, ":") || r.isToken(text) {
 		return text
@@ -147,21 +138,10 @@ func (r *Registry) entityOf(tokenID string) string {
 	return ""
 }
 
-func (r *Registry) ResolveTokens(values []any, context string) []any {
-	out := []any{}
-	for _, value := range values {
-		resolved := r.ResolveToken(value, context)
-		if !slices.ContainsFunc(out, func(known any) bool { return record.Equal(known, resolved) }) {
-			out = append(out, resolved)
-		}
-	}
-	return out
-}
-
 func (r *Registry) NameIdentities(name string) []string {
 	text := pytext.Strip(strings.TrimPrefix(pytext.Strip(name), unresolved))
 	var found []string
-	if id := r.resolveToken(text, ""); r.isToken(id) {
+	if id := r.ResolveToken(text, ""); r.isToken(id) {
 		found = []string{id}
 		if owner := r.entityOf(id); owner != "" {
 			found = append(found, owner)
@@ -200,7 +180,7 @@ func (r *Registry) RegistryKeyFor(kind, value string) (string, bool) {
 }
 
 func (r *Registry) keyNamed(kind, name string) string {
-	tokenID, entityID := r.resolveToken(name, ""), r.ResolveEntity(name, "", "")
+	tokenID, entityID := r.ResolveToken(name, ""), r.ResolveEntity(name, "", "")
 	if kind == "token" {
 		if r.isToken(tokenID) {
 			return tokenID
@@ -214,40 +194,6 @@ func (r *Registry) keyNamed(kind, name string) string {
 		return entityID
 	}
 	return r.entityOf(tokenID)
-}
-
-func (r *Registry) EntityIdentity(entityID, name *string, context string) (string, error) {
-	if entityID != nil {
-		return *entityID, nil
-	}
-	if name == nil || pytext.Strip(*name) == "" {
-		return "", fault.Value("Name each entity by its registry entity_id or, outside the registry, by its name")
-	}
-	resolved := r.ResolveEntity(*name, "", context)
-	if !strings.HasPrefix(resolved, unresolved) {
-		return "", fault.Value("%s is the registry entity %s: pass its entity_id", pytext.Repr(*name), resolved)
-	}
-	return unresolved + pytext.Strip(*name), nil
-}
-
-func (r *Registry) TokenIdentities(tokenIDs, names []string, context string) ([]string, error) {
-	found := slices.Clone(tokenIDs)
-	for _, name := range names {
-		if pytext.Strip(name) == "" {
-			return nil, fault.Value("A token outside the registry needs its name")
-		}
-		if resolved := r.resolveToken(name, context); r.isToken(resolved) {
-			return nil, fault.Value("%s is the registry token %s: pass its token_id", pytext.Repr(name), resolved)
-		}
-		found = append(found, unresolved+pytext.Strip(name))
-	}
-	unique := []string{}
-	for _, id := range found {
-		if !slices.Contains(unique, id) {
-			unique = append(unique, id)
-		}
-	}
-	return unique, nil
 }
 
 func hasWord(term, text string) bool {

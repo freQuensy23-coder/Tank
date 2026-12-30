@@ -77,9 +77,6 @@ type ToolContract interface {
 }
 
 type Identity interface {
-	ResolveEntity(name, entityID, context string) string
-	ResolveToken(value any, context string) any
-	ResolveTokens(values []any, context string) []any
 	NameIdentities(name string) []string
 	RegistryKeyFor(kind, value string) (string, bool)
 }
