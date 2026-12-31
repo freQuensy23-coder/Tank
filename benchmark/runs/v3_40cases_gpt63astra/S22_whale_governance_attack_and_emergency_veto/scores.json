@@ -6,9 +6,31 @@
   "tokens": [
     "0x:ZRX"
   ],
-  "grade": "PASS",
-  "total_score": 92.0,
-  "outcome_score": 35.0,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 19.83,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "needless card",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 20,
+    "total_statements": 20,
+    "reader_facts_told": 1,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
+  "outcome_score": 26.5,
   "compliance_score": 20.0,
   "judge_depth_score": 21.0,
   "judge_quality_score": 16.0,
@@ -16,36 +38,43 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 5.6,
-      "max": 5.6,
+      "earned": 4.24,
+      "max": 4.24,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "event_recorded",
       "status": "PASS",
-      "earned": 5.6,
-      "max": 5.6,
+      "earned": 4.24,
+      "max": 4.24,
       "detail": "events=1, class=MATERIAL"
+    },
+    {
+      "name": "card_publication_gate",
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 8.48,
+      "detail": "want_card=False, got_cards=1 (['FIRST'])"
     },
     {
       "name": "event_class",
       "status": "PASS",
-      "earned": 8.4,
-      "max": 8.4,
+      "earned": 6.36,
+      "max": 6.36,
       "detail": "class=MATERIAL in ['MATERIAL', 'LOW', 'MAJOR']"
     },
     {
       "name": "action_discipline",
       "status": "PASS",
-      "earned": 8.4,
-      "max": 8.4,
+      "earned": 6.36,
+      "max": 6.36,
       "detail": "no forbidden action; actions={}"
     },
     {
       "name": "post_card_research_published",
       "status": "PASS",
-      "earned": 7.0,
-      "max": 7.0,
+      "earned": 5.3,
+      "max": 5.3,
       "detail": "cards=1, research_reports=2"
     },
     {
@@ -120,6 +149,7 @@
     "total_judge": 37.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MATERIAL",
     "certainty": "MEDIUM",
@@ -146,6 +176,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 2,
     "findings_count": 0,
     "watches": [

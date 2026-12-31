@@ -6,9 +6,31 @@
   "tokens": [
     "hyperliquid:HYPE"
   ],
-  "grade": "PASS",
-  "total_score": 91.0,
-  "outcome_score": 35.0,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 24.5,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "needless card",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 5,
+    "total_statements": 5,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
+  "outcome_score": 20.41,
   "compliance_score": 20.0,
   "judge_depth_score": 20.0,
   "judge_quality_score": 16.0,
@@ -16,22 +38,29 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 10.0,
-      "max": 10.0,
+      "earned": 5.83,
+      "max": 5.83,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "decision_recorded",
       "status": "PASS",
-      "earned": 10.0,
-      "max": 10.0,
+      "earned": 5.83,
+      "max": 5.83,
       "detail": "decisions=2 (sent=1)"
+    },
+    {
+      "name": "alert_publication_gate",
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 14.58,
+      "detail": "want_send=False, got_sent=1 / total_decisions=2"
     },
     {
       "name": "phase2_decision_handling",
       "status": "PASS",
-      "earned": 15.0,
-      "max": 15.0,
+      "earned": 8.75,
+      "max": 8.75,
       "detail": "decisions=2, sent=1, correction=False, same_story_as=False"
     },
     {

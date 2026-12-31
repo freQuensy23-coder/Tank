@@ -6,8 +6,28 @@
   "tokens": [
     "avalanche:AVAX"
   ],
-  "grade": "PARTIAL",
-  "total_score": 77.0,
+  "grade": "PASS",
+  "decision_outcome": "TN",
+  "total_score": 84.67,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 14.67,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "none",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 0,
+    "total_statements": 0,
+    "reader_facts_told": 0,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 0,
+    "error_notes": []
+  },
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 13.0,
@@ -16,16 +36,23 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 17.5,
-      "max": 17.5,
+      "earned": 7.78,
+      "max": 7.78,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "decision_recorded",
       "status": "PASS",
-      "earned": 17.5,
-      "max": 17.5,
+      "earned": 7.78,
+      "max": 7.78,
       "detail": "decisions=1 (sent=0)"
+    },
+    {
+      "name": "alert_publication_gate",
+      "status": "PASS",
+      "earned": 19.44,
+      "max": 19.44,
+      "detail": "want_send=False, got_sent=0 / total_decisions=1"
     },
     {
       "name": "rule_L7_no_probabilities",

@@ -392,24 +392,33 @@ def _normalize_case_dates(obj: Any, when: datetime) -> Any:
 
 
 def case_dirs(run_dir: Path) -> list[tuple[dict[str, Any], Path]]:
-    """Pair the finished cases of a run with their descriptions (normalized to the run's date)."""
+    """Pair the finished cases of a run with their descriptions (normalized to the run's date).
+
+    Always overlays the canonical `ground_truth` from scenarios/ onto scenario_runtime.json
+    so tightened SEND/DO_NOT_SEND labels immediately take effect when re-scoring runs.
+    """
     known = scenarios()
     pairs: list[tuple[dict[str, Any], Path]] = []
     for d in sorted(run_dir.iterdir()):
         if d.name not in known or not (d / "db_dump").exists():
             continue
-        case = known[d.name]
+        canon = known[d.name]
+        meta = load(d / "run_meta.json", {}) or {}
+        when = moment(meta.get("completed_at"))
+        canon_gt = _normalize_case_dates(canon.get("ground_truth", {}), when) if (when is not None and "live" not in canon) else canon.get("ground_truth", {})
         rt_path = d / "scenario_runtime.json"
         if rt_path.exists():
             rt = load(rt_path)
             if isinstance(rt, dict):
-                rt["pack"] = case.get("pack", "synthetic")
+                rt["pack"] = canon.get("pack", "synthetic")
+                rt["ground_truth"] = canon_gt
                 case = rt
-        elif "live" not in case:
-            meta = load(d / "run_meta.json", {}) or {}
-            when = moment(meta.get("completed_at"))
-            if when is not None:
-                case = _normalize_case_dates(case, when)
+            else:
+                case = canon
+        elif "live" not in canon and when is not None:
+            case = _normalize_case_dates(canon, when)
+        else:
+            case = canon
         pairs.append((case, d))
     return pairs
 

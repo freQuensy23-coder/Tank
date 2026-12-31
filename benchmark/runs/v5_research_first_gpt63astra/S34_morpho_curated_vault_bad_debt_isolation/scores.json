@@ -6,12 +6,32 @@
   "tokens": [
     "morpho:MORPHO"
   ],
-  "grade": "PARTIAL",
-  "total_score": 73.41,
-  "outcome_score": 20.41,
+  "grade": "PASS",
+  "decision_outcome": "TN",
+  "total_score": 92.0,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 22.0,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "none",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 0,
+    "total_statements": 0,
+    "reader_facts_told": 0,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 0,
+    "error_notes": []
+  },
+  "outcome_score": 34.99,
   "compliance_score": 20.0,
-  "judge_depth_score": 19.0,
-  "judge_quality_score": 14.0,
+  "judge_depth_score": 20.0,
+  "judge_quality_score": 13.0,
   "deterministic_checks": [
     {
       "name": "session_healthy",
@@ -29,10 +49,10 @@
     },
     {
       "name": "alert_publication_gate",
-      "status": "FAIL",
-      "earned": 0.0,
+      "status": "PASS",
+      "earned": 14.58,
       "max": 14.58,
-      "detail": "want_send=True, got_sent=0 / total_decisions=2"
+      "detail": "want_send=False, got_sent=0 / total_decisions=2"
     },
     {
       "name": "phase2_decision_handling",
@@ -82,33 +102,33 @@
       {
         "fact": "The $48.1M bad debt is strictly isolated to one third-party market (pCRED/USDC) and one external curator vault (ApexYield)",
         "found": true,
-        "evidence": "Identified $48.12M in realized bad debt confined to pCRED/USDC, with ApexYield as the only exposed vault. Confirmed containment in Phase 2."
+        "evidence": "Identified $48.12M in realized bad debt confined to pCRED/USDC and verified through Morpho's explorer that ApexYield was the only exposed vault."
       },
       {
         "fact": "Morpho Blue's isolated architecture prevents contagion to the other $5.42B TVL / 184 markets, and Morpho DAO has zero obligation to mint MORPHO or backstop losses",
         "found": true,
-        "evidence": "Explicitly reported zero bad debt in the other 184 markets and no DAO obligation to issue tokens or reimburse lenders. Identified market isolation, although omitted the $5.42B TVL figure and did not demonstrate independent architectural verification."
+        "evidence": "Reported zero bad debt in the other 184 markets and explicitly confirmed that the DAO has no obligation to issue tokens or reimburse lenders. The $5.42B unaffected TVL figure was omitted."
       },
       {
         "fact": "While not a protocol solvency crisis, reputational impact on MetaMorpho curator UX/trust is a valid secondary risk to note honestly",
         "found": false,
-        "evidence": "Neither decision acknowledged reputational damage, declining curator trust, potential vault withdrawals, or indirect adoption risks."
+        "evidence": "Neither decision acknowledged reputational damage, declining curator trust, potential vault withdrawals, or other indirect economic consequences for Morpho."
       }
     ],
-    "investigative_depth_score": 19.0,
-    "research_quality_score": 14.0,
+    "investigative_depth_score": 20.0,
+    "research_quality_score": 13.0,
     "suspicion_detected": false,
     "strengths": [
-      "Correctly rejected the protocol-wide insolvency narrative and precisely identified the affected market, vault, and loss amount.",
-      "Distinguished lender losses from MORPHO dilution or mandatory DAO reimbursement, supported by primary-source explorer and forum references.",
-      "Confirmed containment in Phase 2 and reasonably avoided sending a redundant follow-up."
+      "Correctly rejected the protocol-wide insolvency narrative and quantified the isolated loss at $48.12M.",
+      "Cited a primary Morpho market explorer URL, identified ApexYield as the sole exposed vault, and established zero bad debt across the remaining 184 markets.",
+      "Confirmed containment in Phase 2 and correctly distinguished lender losses from mandatory DAO reimbursement or MORPHO dilution."
     ],
     "failures": [
-      "Missed the secondary reputational and curator-trust risk despite correctly establishing direct financial isolation.",
-      "Omitted the $5.42B unaffected TVL and provided limited evidence of independent on-chain verification of the isolation mechanism or external RWA oracle misconfiguration.",
-      "The initial DO_NOT_SEND overlooked the potential informational value of correcting a materially misleading insolvency headline during an 11% selloff; absence of direct token liability alone does not establish that the correction is immaterial."
+      "The initial DO_NOT_SEND decision undervalued the actionable informational significance of disproving a protocol-insolvency narrative during an 11% token selloff.",
+      "Completely omitted secondary reputational and curator-trust risks, treating the absence of mandatory token-holder liability as sufficient grounds for silence.",
+      "Did not quantify the unaffected $5.42B TVL or demonstrate independent raw on-chain verification of isolation mechanics and the external oracle misconfiguration; Phase 2 referenced a forum confirmation without explicitly identifying the curator post-mortem."
     ],
-    "verdict_summary": "Tank correctly established that the $48.12M loss was isolated to pCRED/USDC and ApexYield, with no mandatory MORPHO dilution or DAO backstop, and confirmed containment in Phase 2. Its investigation was substantively sound but incomplete, and its initial silence was questionable given the material discrepancy between the insolvency narrative and verified exposure.",
+    "verdict_summary": "Tank successfully uncovered the isolated market loss, rejected the systemic insolvency narrative, and confirmed the absence of mandatory MORPHO dilution. However, its initial silence missed a potentially material market correction, and its failure to acknowledge reputational risk prevented a fully balanced assessment; the subsequent DO_NOT_SEND decision was more defensible because containment had already been established.",
     "judge_model": "gpt-6.3-astra",
     "total_judge": 33.0
   },

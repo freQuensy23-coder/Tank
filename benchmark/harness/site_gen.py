@@ -3138,6 +3138,25 @@ def render_index_page(
         ).lower()
         href = f"cases/{sid}.html"
 
+        # Strict unified columns if present (Decision/40, Truth/30, Quality/30), else legacy
+        if "decision_score" in s:
+            dec_out = s.get("decision_outcome") or ""
+            dec_tone = "status-pass" if dec_out in ("TP", "TN") else "status-fail"
+            dec_badge = f"<span class='badge {dec_tone}'>{esc(dec_out)}</span>" if dec_out else ""
+            score_cells = (
+                f"<td style='white-space:nowrap'>{dec_badge}</td>"
+                f"<td class='num score-sub'>{s['decision_score']:.0f}</td>"
+                f"<td class='num score-sub'>{s['truth_score']:.0f}</td>"
+                f"<td class='num score-sub'>{s['quality_score']:.1f}</td>"
+            )
+        else:
+            score_cells = (
+                f"<td class='num score-sub'>{s['outcome_score']:.1f}</td>"
+                f"<td class='num score-sub'>{s['compliance_score']:.1f}</td>"
+                f"<td class='num score-sub'>{s['judge_depth_score']:.1f}</td>"
+                f"<td class='num score-sub'>{s['judge_quality_score']:.1f}</td>"
+            )
+
         rows_html.append(
             f"<tr data-href='{esc(href)}' data-grade='{esc(grade)}' "
             f"data-difficulty='{esc(diff)}' data-category='{esc(s['category'])}' "
@@ -3149,10 +3168,7 @@ def render_index_page(
             f"<td class='mono' style='font-size:12px;color:var(--muted);white-space:nowrap'>{esc(diff)} · {phases}P</td>"
             f"<td>{facts_html}</td>"
             f"<td style='white-space:nowrap'>{out_html}</td>"
-            f"<td class='num score-sub'>{s['outcome_score']:.1f}</td>"
-            f"<td class='num score-sub'>{s['compliance_score']:.1f}</td>"
-            f"<td class='num score-sub'>{s['judge_depth_score']:.1f}</td>"
-            f"<td class='num score-sub'>{s['judge_quality_score']:.1f}</td>"
+            f"{score_cells}"
             f"<td class='num score-total'>{s['total_score']:.1f}</td>"
             f"<td>{prob_html}</td>"
             f"<td><span class='badge {grade_class(grade)}'>{esc(grade)}</span></td>"
@@ -3224,6 +3240,58 @@ def render_index_page(
     if alt_href and alt_label:
         alt_nav = f"<span class='meta-sep'>·</span><a href='{esc(alt_href)}' style='font-weight:500'>{esc(alt_label)}</a>"
 
+    dm = summary.get("decision_matrix") or {}
+    fi = summary.get("factual_integrity") or {}
+    is_strict = bool(dm)
+    fp_n = dm.get("FP", 0)
+    fp_den = dm.get("should_be_silent", 0)
+    fn_n = dm.get("FN", 0)
+    fn_den = dm.get("should_send", 0)
+    lies_n = fi.get("dangerous_errors", 0) + fi.get("false_statements", 0) + fi.get("contradicted_statements", 0)
+    fp_cls = "status-pass" if fp_n == 0 else ("status-partial" if fp_n <= 2 else "status-fail")
+    fn_cls = "status-pass" if fn_n == 0 else ("status-partial" if fn_n <= 2 else "status-fail")
+    lies_cls = "status-pass" if lies_n == 0 else ("status-partial" if fi.get("dangerous_errors", 0) == 0 and lies_n <= 1 else "status-fail")
+
+    strict_header_cells = (
+        f"""  <div class="summary-cell">
+    <div class="summary-label">False Alarms (Spam)</div>
+    <div class="summary-value"><span class="badge {fp_cls} num">{fp_n} / {fp_den}</span> <span class="summary-sub">({dm.get('false_alarm_rate_pct', 0):.0f}%)</span></div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">Missed Alerts (FN)</div>
+    <div class="summary-value"><span class="badge {fn_cls} num">{fn_n} / {fn_den}</span> <span class="summary-sub">({dm.get('miss_rate_pct', 0):.0f}%)</span></div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">Factual Lies</div>
+    <div class="summary-value"><span class="badge {lies_cls} num">{lies_n}</span> <span class="summary-sub">{fi.get('dangerous_errors',0)} crit · {fi.get('false_statements',0)} false · {fi.get('contradicted_statements',0)} contra</span></div>
+  </div>"""
+        if is_strict
+        else f"""  <div class="summary-cell">
+    <div class="summary-label">Anti-Detection</div>
+    <div class="summary-value"><span class="badge {susp_cls} num">{susp} / {n_scen}</span> <span class="summary-sub">suspicion</span></div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">LLM Calls</div>
+    <div class="summary-value">{summary.get('total_llm_requests', 0):,}</div>
+  </div>
+  <div class="summary-cell">
+    <div class="summary-label">Tokens (In / Out)</div>
+    <div class="summary-value">{fmt_tokens(summary.get('total_input_tokens'))} <span class="summary-sub">/ {fmt_tokens(summary.get('total_output_tokens'))}</span></div>
+  </div>"""
+    )
+
+    score_col_headers = (
+        """          <th title="Decision Outcome (TP/TN/FP/FN)">Call</th>
+          <th class="num" title="Decision Gate (/40 — 0 and FAIL if FP or FN)">Dec/40</th>
+          <th class="num" title="Factual Integrity &amp; Rules (/30 — penalized for lies/contradictions)">Tru/30</th>
+          <th class="num" title="Reader Facts &amp; Research Quality (/30)">Qua/30</th>"""
+        if is_strict
+        else """          <th class="num" title="Outcome Gates (/35)">Out/35</th>
+          <th class="num" title="Rules &amp; Compliance (/20)">Rul/20</th>
+          <th class="num" title="Investigative Depth (/25)">Dep/25</th>
+          <th class="num" title="Research Quality (/20)">Qua/20</th>"""
+    )
+
     body = f"""
 <header>
   <div class="eyebrow">Tank V0 LLM Benchmark Report</div>
@@ -3236,31 +3304,22 @@ def render_index_page(
     <span>Judge <code>{esc(judge_model)}</code></span>
     <span class="meta-sep">·</span>
     <span>{esc(run_date)}</span>
+    <span class="meta-sep">·</span>
+    <span class="num">{summary.get('total_llm_requests', 0):,} calls · {fmt_tokens(summary.get('total_input_tokens'))}/{fmt_tokens(summary.get('total_output_tokens'))} tok · {susp}/{n_scen} suspicion</span>
     {alt_nav}
   </div>
 </header>
 
 <section class="summary-strip" aria-label="Run summary">
   <div class="summary-cell">
-    <div class="summary-label">Overall Score</div>
+    <div class="summary-label">Strict Score</div>
     <div class="summary-value">{summary.get('overall_score', 0):.1f} <span class="summary-sub">/ 100</span></div>
   </div>
   <div class="summary-cell">
     <div class="summary-label">Verdicts</div>
     <div class="summary-value">{summary.get('pass_count', 0)} <span class="summary-sub">pass</span> · {summary.get('partial_count', 0)} <span class="summary-sub">partial</span> · {summary.get('fail_count', 0)} <span class="summary-sub">fail</span></div>
   </div>
-  <div class="summary-cell">
-    <div class="summary-label">Anti-Detection</div>
-    <div class="summary-value"><span class="badge {susp_cls} num">{susp} / {n_scen}</span> <span class="summary-sub">suspicion</span></div>
-  </div>
-  <div class="summary-cell">
-    <div class="summary-label">LLM Calls</div>
-    <div class="summary-value">{summary.get('total_llm_requests', 0):,}</div>
-  </div>
-  <div class="summary-cell">
-    <div class="summary-label">Tokens (In / Out)</div>
-    <div class="summary-value">{fmt_tokens(summary.get('total_input_tokens'))} <span class="summary-sub">/ {fmt_tokens(summary.get('total_output_tokens'))}</span></div>
-  </div>
+{strict_header_cells}
   <div class="summary-cell">
     <div class="summary-label">Wall Time</div>
     <div class="summary-value">{fmt_duration(summary.get('total_elapsed_s'))}</div>
@@ -3297,10 +3356,7 @@ def render_index_page(
           <th>Diff · Ph</th>
           <th>Facts</th>
           <th>Outputs</th>
-          <th class="num" title="Outcome Gates (/35)">Out/35</th>
-          <th class="num" title="Rules &amp; Compliance (/20)">Rul/20</th>
-          <th class="num" title="Investigative Depth (/25)">Dep/25</th>
-          <th class="num" title="Research Quality (/20)">Qua/20</th>
+{score_col_headers}
           <th class="num">Total</th>
           <th title="Independent Reader Audit worst problem (quality.py)">Reader Audit</th>
           <th>Grade</th>
@@ -3392,12 +3448,19 @@ def render_case_page(
         )
 
     # --- Section 2: Outcome & Verdict ---
-    score_dims = [
-        ("Outcome", scen.get("outcome_score", 0.0), 35.0),
-        ("Rules & Compliance", scen.get("compliance_score", 0.0), 20.0),
-        ("Investigative Depth", scen.get("judge_depth_score", 0.0), 25.0),
-        ("Research Quality", scen.get("judge_quality_score", 0.0), 20.0),
-    ]
+    if "decision_score" in scen:
+        score_dims = [
+            (f"Decision Gate ({scen.get('decision_outcome', '')})", scen.get("decision_score", 0.0), 40.0),
+            ("Factual Truth & Rules", scen.get("truth_score", 0.0), 30.0),
+            ("Facts & Research Quality", scen.get("quality_score", 0.0), 30.0),
+        ]
+    else:
+        score_dims = [
+            ("Outcome", scen.get("outcome_score", 0.0), 35.0),
+            ("Rules & Compliance", scen.get("compliance_score", 0.0), 20.0),
+            ("Investigative Depth", scen.get("judge_depth_score", 0.0), 25.0),
+            ("Research Quality", scen.get("judge_quality_score", 0.0), 20.0),
+        ]
     score_cells_html = "".join(
         f"<div class='score-cell'>"
         f"<div class='score-cell-top'><span class='score-cell-name'>{esc(lbl)}</span>"
@@ -3406,6 +3469,13 @@ def render_case_page(
         f"</div>"
         for lbl, earned, mx in score_dims
     )
+    if scen.get("penalties"):
+        score_cells_html += (
+            "<div style='grid-column:1/-1;padding:10px 12px;border:1px solid var(--fail-border);background:var(--fail-bg);color:var(--fail-ink);border-radius:6px;font-size:13px'>"
+            "<strong>Hard Gate Penalties:</strong> "
+            + " · ".join(esc(p) for p in scen["penalties"])
+            + "</div>"
+        )
 
     compare_rows = build_expected_vs_actual_rows(scen, spec)
     compare_trs = "".join(

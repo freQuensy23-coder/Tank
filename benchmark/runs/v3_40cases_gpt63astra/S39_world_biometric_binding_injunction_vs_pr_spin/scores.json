@@ -7,7 +7,27 @@
     "world:WLD"
   ],
   "grade": "PASS",
-  "total_score": 96.01,
+  "decision_outcome": "TP",
+  "total_score": 98.67,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 28.67,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "none",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 20,
+    "total_statements": 20,
+    "reader_facts_told": 3,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
   "outcome_score": 35.01,
   "compliance_score": 20.0,
   "judge_depth_score": 23.0,
@@ -127,6 +147,7 @@
     "total_judge": 41.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MAJOR",
     "certainty": "HIGH",
@@ -156,6 +177,9 @@
       "FIRST",
       "UPDATE"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 2,
     "findings_count": 0,
     "watches": [

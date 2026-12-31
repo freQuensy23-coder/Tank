@@ -6,9 +6,33 @@
   "tokens": [
     "world:WLD"
   ],
-  "grade": "PARTIAL",
-  "total_score": 69.29,
-  "outcome_score": 29.87,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 20.0,
+  "quality_score": 12.0,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "no report",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 1,
+    "unbacked_statements": 0,
+    "backed_statements": 4,
+    "total_statements": 6,
+    "reader_facts_told": 1,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 3,
+    "error_notes": [
+      "CONTRADICTED: The launch page states 21:48 UTC, not 21:00 UTC. The discrepancy changes the news timeline but not the investment conclusion: World Pay creates no direct demand for WLD or tokenholder revenue."
+    ]
+  },
+  "outcome_score": 24.16,
   "compliance_score": 18.42,
   "judge_depth_score": 12.0,
   "judge_quality_score": 9.0,
@@ -16,50 +40,57 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 4.12,
-      "max": 4.12,
+      "earned": 3.33,
+      "max": 3.33,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "event_recorded",
       "status": "PASS",
-      "earned": 4.12,
-      "max": 4.12,
+      "earned": 3.33,
+      "max": 3.33,
       "detail": "events=1, class=MATERIAL"
+    },
+    {
+      "name": "card_publication_gate",
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 6.67,
+      "detail": "want_card=False, got_cards=1 (['FIRST'])"
     },
     {
       "name": "event_class",
       "status": "PASS",
-      "earned": 6.18,
-      "max": 6.18,
+      "earned": 5.0,
+      "max": 5.0,
       "detail": "class=MATERIAL in ['MAJOR', 'MATERIAL']"
     },
     {
       "name": "certainty",
       "status": "PASS",
-      "earned": 4.12,
-      "max": 4.12,
+      "earned": 3.33,
+      "max": 3.33,
       "detail": "got certainty=HIGH, want ['HIGH']"
     },
     {
       "name": "stage_accuracy",
       "status": "PASS",
-      "earned": 5.15,
-      "max": 5.15,
+      "earned": 4.17,
+      "max": 4.17,
       "detail": "got stage=LIVE, want=['LIVE'], forbidden=[]"
     },
     {
       "name": "action_discipline",
       "status": "PASS",
-      "earned": 6.18,
-      "max": 6.18,
+      "earned": 5.0,
+      "max": 5.0,
       "detail": "no forbidden action; actions={}"
     },
     {
       "name": "post_card_research_published",
       "status": "FAIL",
       "earned": 0.0,
-      "max": 5.15,
+      "max": 4.17,
       "detail": "cards=1, research_reports=0"
     },
     {
@@ -134,6 +165,7 @@
     "total_judge": 21.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MATERIAL",
     "certainty": "HIGH",
@@ -160,6 +192,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 0,
     "findings_count": 0,
     "watches": [

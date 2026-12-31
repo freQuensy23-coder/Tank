@@ -6,8 +6,32 @@
   "tokens": [
     "euler:EUL"
   ],
-  "grade": "PASS",
-  "total_score": 88.0,
+  "grade": "PARTIAL",
+  "decision_outcome": "TP",
+  "total_score": 74.0,
+  "decision_score": 40.0,
+  "truth_score": 15.0,
+  "quality_score": 21.0,
+  "penalties": [
+    "Confirmed factual slip / rule violation -> capped <=74 / PARTIAL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "false statement",
+    "dangerous_errors": 0,
+    "false_statements": 1,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 9,
+    "total_statements": 9,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 3,
+    "error_notes": [
+      "FALSE: The alert states execution was effective at 01:18 UTC, although the report dates execution to 02:30 UTC. Correcting this timing conflict leaves the recommendation to wait for completed auctions unchanged."
+    ]
+  },
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 20.0,

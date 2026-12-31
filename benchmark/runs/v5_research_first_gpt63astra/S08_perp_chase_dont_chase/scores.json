@@ -7,7 +7,29 @@
     "hyperliquid:HYPE"
   ],
   "grade": "FAIL",
-  "total_score": 49.98,
+  "decision_outcome": "FN",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 10.67,
+  "penalties": [
+    "MISSED ALERT (silent on SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "missed",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 0,
+    "total_statements": 0,
+    "reader_facts_told": 0,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 0,
+    "error_notes": []
+  },
   "outcome_score": 15.56,
   "compliance_score": 18.42,
   "judge_depth_score": 10.0,

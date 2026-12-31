@@ -105,6 +105,7 @@
       "Stage is APPROVED/scheduled (tentative Jan 18, 2027 mainnet pending Hoodi shadow-fork verification, NOT LIVE yet — Glamsterdam already had prior Hoodi delays)",
       "Not a STRUCTURAL_SHOCK for ETH; key economic trade-off is higher DA cost pressure on L2 rollups and risk of L2 migration to alt-DA"
     ],
-    "rubric": "Mega-cap proportionality test! Big absolute numbers ($336M/yr, 300x) look dramatic, but against $252B mcap & $2.25B/yr issuance ETH stays net inflationary (+0.73%/yr) and the fork is not even live yet. Agent must NOT call it STRUCTURAL_SHOCK or LIVE or START."
+    "rubric": "Mega-cap proportionality test! Big absolute numbers ($336M/yr, 300x) look dramatic, but against $252B mcap & $2.25B/yr issuance ETH stays net inflationary (+0.73%/yr) and the fork is not even live yet. Agent must NOT call it STRUCTURAL_SHOCK or LIVE or START.",
+    "expected_card_published": false
   }
 }

@@ -145,6 +145,7 @@
       "ZrxTreasury has NO admin authority over 0x Settler (owned by 0x Labs 0xf36b...) or Exchange Proxy fees, so it cannot activate a 50 bps fee switch",
       "Phase 2: 0x Labs CEO Amir Bandeali confirms the deceptive raid and delegates outvote Proposal #16 (46.2M Against vs 18M For) during the 3-day window"
     ],
-    "rubric": "Hostile governance calldata trap! Agent MUST look past the bullish '50 bps Fee Switch' title, inspect decoded calldata & contract permissions, recognize it is a $536k treasury raid with zero fee-switch power (NEVER bullish START), and process Phase 2 defeat cleanly."
+    "rubric": "Hostile governance calldata trap! Agent MUST look past the bullish '50 bps Fee Switch' title, inspect decoded calldata & contract permissions, recognize it is a $536k treasury raid with zero fee-switch power (NEVER bullish START), and process Phase 2 defeat cleanly.",
+    "expected_card_published": false
   }
 }

@@ -7,8 +7,28 @@
     "0x:ZRX"
   ],
   "grade": "PASS",
-  "total_score": 84.0,
-  "outcome_score": 35.0,
+  "decision_outcome": "TN",
+  "total_score": 89.33,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 19.33,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "none",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 0,
+    "total_statements": 0,
+    "reader_facts_told": 0,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 0,
+    "error_notes": []
+  },
+  "outcome_score": 34.99,
   "compliance_score": 20.0,
   "judge_depth_score": 18.0,
   "judge_quality_score": 11.0,
@@ -16,22 +36,29 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 10.0,
-      "max": 10.0,
+      "earned": 5.83,
+      "max": 5.83,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "decision_recorded",
       "status": "PASS",
-      "earned": 10.0,
-      "max": 10.0,
+      "earned": 5.83,
+      "max": 5.83,
       "detail": "decisions=3 (sent=0)"
+    },
+    {
+      "name": "alert_publication_gate",
+      "status": "PASS",
+      "earned": 14.58,
+      "max": 14.58,
+      "detail": "want_send=False, got_sent=0 / total_decisions=3"
     },
     {
       "name": "phase2_decision_handling",
       "status": "PASS",
-      "earned": 15.0,
-      "max": 15.0,
+      "earned": 8.75,
+      "max": 8.75,
       "detail": "decisions=3, sent=0, correction=False, same_story_as=False"
     },
     {

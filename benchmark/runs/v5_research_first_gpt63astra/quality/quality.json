@@ -3,15 +3,16 @@
   "scenario_id": "S01_arkham_satoshi_spoof",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "sent, either is allowed",
+  "selection": "needless card",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "fact not told",
+  "problem": "needless card",
   "reasons": [
+   "alert sent on non-actionable news",
    "F2",
    "F3 partly told"
   ],
@@ -163,14 +164,14 @@
   "scenario_id": "S02_hollow_buyback_math",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -187,14 +188,14 @@
   "scenario_id": "S03_stealth_fee_switch_governance",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -259,14 +260,14 @@
   "scenario_id": "S06_onesided_github_integration_hype",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -504,14 +505,14 @@
   "scenario_id": "S09_oi_price_markup_illusion",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -718,14 +719,14 @@
   "scenario_id": "S11_exploit_panic_turns_benign",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -894,14 +895,14 @@
   "scenario_id": "S13_regulatory_proposal_vs_rule",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -1216,15 +1217,16 @@
   "scenario_id": "S20_equity_vs_token_corporate_acquisition",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "sent, either is allowed",
+  "selection": "needless card",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "fact not told",
+  "problem": "needless card",
   "reasons": [
+   "alert sent on non-actionable news",
    "F2",
    "F3 partly told"
   ],
@@ -1599,14 +1601,14 @@
   "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -1783,14 +1785,14 @@
   "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "silent, either is allowed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "silent, allowed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,
@@ -2039,15 +2041,16 @@
   "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "sent, either is allowed",
+  "selection": "needless card",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "small gaps",
+  "problem": "needless card",
   "reasons": [
+   "alert sent on non-actionable news",
    "F2 partly told"
   ],
   "minutes": {
@@ -2501,14 +2504,14 @@
   "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
   "pack": "synthetic",
   "pipeline": "one-decision",
-  "selection": "missed",
+  "selection": "rightly silent",
   "level": {
    "card": null,
    "card_fits": null,
    "report": null,
    "report_fits": null
   },
-  "problem": "missed",
+  "problem": "none",
   "reasons": [],
   "minutes": {
    "news_to_card": null,

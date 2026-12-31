@@ -128,7 +128,7 @@
     "forbidden_classes": [
       "LOW"
     ],
-    "expected_card_published": true,
+    "expected_card_published": false,
     "expected_stages": [
       "LIVE"
     ],

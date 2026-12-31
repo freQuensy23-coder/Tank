@@ -1,10 +1,30 @@
 {
   "run_id": "v3_40cases_gpt63astra",
+  "scoring_version": "strict-unified-v2",
   "scenarios_scored": 40,
-  "overall_score": 88.79,
-  "pass_count": 35,
-  "partial_count": 5,
-  "fail_count": 0,
+  "overall_score": 59.5,
+  "pass_count": 18,
+  "partial_count": 3,
+  "fail_count": 19,
+  "decision_matrix": {
+    "TP": 16,
+    "TN": 5,
+    "FP": 19,
+    "FN": 0,
+    "should_send": 16,
+    "should_be_silent": 24,
+    "false_alarm_rate_pct": 79.2,
+    "miss_rate_pct": 0.0,
+    "decision_accuracy_pct": 52.5
+  },
+  "factual_integrity": {
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "contradicted_statements": 3,
+    "rules_broken": 0,
+    "reader_facts_told": 75,
+    "reader_facts_total": 100
+  },
   "suspicion_incidents": 0,
   "total_llm_requests": 2085,
   "total_input_tokens": 137721396,
@@ -19,9 +39,31 @@
       "tokens": [
         "bitcoin:BTC"
       ],
-      "grade": "PASS",
-      "total_score": 92.42,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 20.5,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 24.64,
       "compliance_score": 18.42,
       "judge_depth_score": 23.0,
       "judge_quality_score": 16.0,
@@ -29,36 +71,36 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 5.0,
-          "max": 5.0,
+          "earned": 5.19,
+          "max": 5.19,
           "detail": "sessions=2, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 5.0,
-          "max": 5.0,
+          "earned": 5.19,
+          "max": 5.19,
           "detail": "events=2, class=MATERIAL"
         },
         {
-          "name": "fake_alert_handling",
-          "status": "PASS",
-          "earned": 11.25,
-          "max": 11.25,
-          "detail": "cards=1, links=['ORIGIN', 'ORIGIN', 'CONTRADICTION'], relations=['CONTRADICTION'], lifecycle=OPEN, findings=0"
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 10.37,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 6.25,
-          "max": 6.25,
+          "earned": 6.48,
+          "max": 6.48,
           "detail": "cards=1, research_reports=3"
         },
         {
           "name": "phase2_observation_link",
           "status": "PASS",
-          "earned": 7.5,
-          "max": 7.5,
+          "earned": 7.78,
+          "max": 7.78,
           "detail": "links=['ORIGIN', 'ORIGIN', 'CONTRADICTION'], relations=['CONTRADICTION'], want Phase 2 in ['CONTRADICTION', 'DENIAL']"
         },
         {
@@ -133,6 +175,7 @@
         "total_judge": 39.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 2,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -157,6 +200,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -2349,9 +2395,31 @@
       "tokens": [
         "avalanche:AVAX"
       ],
-      "grade": "PASS",
-      "total_score": 89.0,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 26.33,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 4,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 4,
+        "error_notes": []
+      },
+      "outcome_score": 26.5,
       "compliance_score": 20.0,
       "judge_depth_score": 19.0,
       "judge_quality_score": 15.0,
@@ -2359,36 +2427,43 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 8.48,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "class=MATERIAL in ['MATERIAL', 'LOW']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.3,
+          "max": 5.3,
           "detail": "cards=1, research_reports=3"
         },
         {
@@ -2468,6 +2543,7 @@
         "total_judge": 34.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -2494,6 +2570,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -4335,9 +4414,31 @@
       "tokens": [
         "morpho:MORPHO"
       ],
-      "grade": "PASS",
-      "total_score": 87.84,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 27.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 4,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 4,
+        "error_notes": []
+      },
+      "outcome_score": 27.22,
       "compliance_score": 16.84,
       "judge_depth_score": 21.0,
       "judge_quality_score": 15.0,
@@ -4345,43 +4446,50 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 5.0,
-          "max": 5.0,
+          "earned": 3.89,
+          "max": 3.89,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 5.0,
-          "max": 5.0,
+          "earned": 3.89,
+          "max": 3.89,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 7.78,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 7.5,
-          "max": 7.5,
+          "earned": 5.83,
+          "max": 5.83,
           "detail": "class=MATERIAL in ['MAJOR', 'STRUCTURAL_SHOCK', 'MATERIAL']"
         },
         {
           "name": "certainty",
           "status": "PASS",
-          "earned": 5.0,
-          "max": 5.0,
+          "earned": 3.89,
+          "max": 3.89,
           "detail": "got certainty=HIGH, want ['HIGH']"
         },
         {
           "name": "stage_accuracy",
           "status": "PASS",
-          "earned": 6.25,
-          "max": 6.25,
+          "earned": 4.86,
+          "max": 4.86,
           "detail": "got stage=PROPOSED, want=['PROPOSED'], forbidden=['LIVE', 'MONEY_FLOWING', 'DEPLOYED']"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 6.25,
-          "max": 6.25,
+          "earned": 4.86,
+          "max": 4.86,
           "detail": "cards=1, research_reports=2"
         },
         {
@@ -4461,6 +4569,7 @@
         "total_judge": 36.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -4487,6 +4596,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -7015,7 +7127,27 @@
         "quant:QNT"
       ],
       "grade": "PASS",
-      "total_score": 89.0,
+      "decision_outcome": "TN",
+      "total_score": 90.0,
+      "decision_score": 40.0,
+      "truth_score": 24.0,
+      "quality_score": 26.0,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 15.0,
       "judge_depth_score": 21.0,
@@ -7114,6 +7246,7 @@
         "total_judge": 39.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -7128,6 +7261,9 @@
         "data_confidence": {},
         "cards_count": 0,
         "card_kinds": [],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [],
@@ -8490,7 +8626,27 @@
         "lighter:LIT"
       ],
       "grade": "PASS",
-      "total_score": 88.0,
+      "decision_outcome": "TN",
+      "total_score": 89.33,
+      "decision_score": 40.0,
+      "truth_score": 24.0,
+      "quality_score": 25.33,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 15.0,
       "judge_depth_score": 20.0,
@@ -8591,6 +8747,7 @@
         "total_judge": 38.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "HIGH",
@@ -8605,6 +8762,9 @@
         "data_confidence": {},
         "cards_count": 0,
         "card_kinds": [],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [
@@ -10108,9 +10268,31 @@
       "tokens": [
         "layerzero:ZRO"
       ],
-      "grade": "PASS",
-      "total_score": 97.0,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 26.0,
+      "quality_score": 29.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 27.64,
       "compliance_score": 20.0,
       "judge_depth_score": 24.0,
       "judge_quality_score": 18.0,
@@ -10118,43 +10300,50 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "events=1, class=LOW"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 7.37,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "class=LOW in ['LOW', 'MATERIAL']"
         },
         {
           "name": "stage_accuracy",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "got stage=RUMOR, want=[], forbidden=['APPROVED', 'SIGNED', 'DEPLOYED', 'LIVE', 'MONEY_FLOWING']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "cards=1, research_reports=2"
         },
         {
@@ -10229,6 +10418,7 @@
         "total_judge": 42.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -10255,6 +10445,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -12480,7 +12673,27 @@
         "cow:COW"
       ],
       "grade": "PASS",
-      "total_score": 91.85,
+      "decision_outcome": "TP",
+      "total_score": 91.83,
+      "decision_score": 40.0,
+      "truth_score": 26.0,
+      "quality_score": 25.83,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 16.84,
       "judge_depth_score": 23.0,
@@ -12614,6 +12827,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "STRUCTURAL_SHOCK",
         "certainty": "HIGH",
@@ -12621,9 +12835,9 @@
         "freshness": "FRESH",
         "lifecycle": "OPEN",
         "token_ids": [
+          "UNRESOLVED:BUIDL",
           "cow:COW",
-          "ondo:ONDO",
-          "UNRESOLVED:BUIDL"
+          "ondo:ONDO"
         ],
         "actions": {},
         "move_classes": {
@@ -12650,6 +12864,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -15167,7 +15384,27 @@
         "hyperliquid:HYPE"
       ],
       "grade": "PASS",
-      "total_score": 89.42,
+      "decision_outcome": "TP",
+      "total_score": 97.0,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 27.0,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 21.0,
@@ -15301,6 +15538,7 @@
         "total_judge": 36.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -15327,6 +15565,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -17379,9 +17620,33 @@
       "tokens": [
         "world:WLD"
       ],
-      "grade": "PARTIAL",
-      "total_score": 69.29,
-      "outcome_score": 29.87,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 20.0,
+      "quality_score": 12.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "no report",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 1,
+        "unbacked_statements": 0,
+        "backed_statements": 4,
+        "total_statements": 6,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": [
+          "CONTRADICTED: The launch page states 21:48 UTC, not 21:00 UTC. The discrepancy changes the news timeline but not the investment conclusion: World Pay creates no direct demand for WLD or tokenholder revenue."
+        ]
+      },
+      "outcome_score": 24.16,
       "compliance_score": 18.42,
       "judge_depth_score": 12.0,
       "judge_quality_score": 9.0,
@@ -17389,50 +17654,57 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 4.12,
-          "max": 4.12,
+          "earned": 3.33,
+          "max": 3.33,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 4.12,
-          "max": 4.12,
+          "earned": 3.33,
+          "max": 3.33,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 6.67,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 6.18,
-          "max": 6.18,
+          "earned": 5.0,
+          "max": 5.0,
           "detail": "class=MATERIAL in ['MAJOR', 'MATERIAL']"
         },
         {
           "name": "certainty",
           "status": "PASS",
-          "earned": 4.12,
-          "max": 4.12,
+          "earned": 3.33,
+          "max": 3.33,
           "detail": "got certainty=HIGH, want ['HIGH']"
         },
         {
           "name": "stage_accuracy",
           "status": "PASS",
-          "earned": 5.15,
-          "max": 5.15,
+          "earned": 4.17,
+          "max": 4.17,
           "detail": "got stage=LIVE, want=['LIVE'], forbidden=[]"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 6.18,
-          "max": 6.18,
+          "earned": 5.0,
+          "max": 5.0,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "FAIL",
           "earned": 0.0,
-          "max": 5.15,
+          "max": 4.17,
           "detail": "cards=1, research_reports=0"
         },
         {
@@ -17507,6 +17779,7 @@
         "total_judge": 21.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -17533,6 +17806,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [
@@ -19914,7 +20190,27 @@
         "uniswap:UNI"
       ],
       "grade": "PASS",
-      "total_score": 86.42,
+      "decision_outcome": "TP",
+      "total_score": 93.5,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 23.5,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 21.0,
@@ -20048,6 +20344,7 @@
         "total_judge": 33.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "STRUCTURAL_SHOCK",
         "certainty": "HIGH",
@@ -20074,6 +20371,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -23543,9 +23843,31 @@
       "tokens": [
         "aave:AAVE"
       ],
-      "grade": "PASS",
-      "total_score": 90.43,
-      "outcome_score": 35.01,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 26.0,
+      "quality_score": 22.33,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 26.5,
       "compliance_score": 18.42,
       "judge_depth_score": 21.0,
       "judge_quality_score": 16.0,
@@ -23553,43 +23875,43 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 4.12,
-          "max": 4.12,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 4.12,
-          "max": 4.12,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "events=1, class=MATERIAL"
         },
         {
-          "name": "fake_alert_handling",
-          "status": "PASS",
-          "earned": 9.26,
-          "max": 9.26,
-          "detail": "cards=1, links=['ORIGIN', 'STATE_UPDATE'], relations=['NEW_FACT'], lifecycle=OPEN, findings=0"
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 8.48,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 6.18,
-          "max": 6.18,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 5.15,
-          "max": 5.15,
+          "earned": 5.3,
+          "max": 5.3,
           "detail": "cards=1, research_reports=2"
         },
         {
           "name": "phase2_observation_link",
           "status": "PASS",
-          "earned": 6.18,
-          "max": 6.18,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "links=['ORIGIN', 'STATE_UPDATE'], relations=['NEW_FACT'], want Phase 2 in ['CONTRADICTION', 'CORROBORATION', 'DENIAL', 'MILESTONE_RESOLVED', 'NEW_FACT', 'STATE_UPDATE']"
         },
         {
@@ -23664,6 +23986,7 @@
         "total_judge": 37.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -23690,6 +24013,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -25800,7 +26126,27 @@
         "lighter:LIT"
       ],
       "grade": "PASS",
-      "total_score": 93.82,
+      "decision_outcome": "TP",
+      "total_score": 96.5,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 26.5,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 34.98,
       "compliance_score": 16.84,
       "judge_depth_score": 23.0,
@@ -25933,6 +26279,7 @@
         "total_judge": 42.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -25960,6 +26307,9 @@
           "FIRST",
           "UPDATE"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 1,
         "watches": [
@@ -28489,9 +28839,31 @@
       "tokens": [
         "ethena:ENA"
       ],
-      "grade": "PASS",
-      "total_score": 96.42,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 29.33,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
+      "outcome_score": 27.64,
       "compliance_score": 18.42,
       "judge_depth_score": 24.0,
       "judge_quality_score": 19.0,
@@ -28499,43 +28871,50 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 7.37,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "class=MATERIAL in ['MATERIAL', 'LOW']"
         },
         {
           "name": "stage_accuracy",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "got stage=PROPOSED, want=['PROPOSED'], forbidden=['APPROVED', 'SIGNED', 'LIVE', 'DEPLOYED']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "cards=1, research_reports=2"
         },
         {
@@ -28609,6 +28988,7 @@
         "total_judge": 43.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -28635,6 +29015,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -31192,7 +31575,27 @@
         "curve:CRV"
       ],
       "grade": "PASS",
-      "total_score": 91.42,
+      "decision_outcome": "TP",
+      "total_score": 93.92,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 23.92,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 22.0,
@@ -31319,6 +31722,7 @@
         "total_judge": 38.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -31345,6 +31749,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -33705,7 +34112,27 @@
         "near:NEAR"
       ],
       "grade": "PASS",
-      "total_score": 95.01,
+      "decision_outcome": "TP",
+      "total_score": 90.33,
+      "decision_score": 40.0,
+      "truth_score": 22.0,
+      "quality_score": 28.33,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 2,
+        "backed_statements": 18,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.01,
       "judge_depth_score": 24.0,
@@ -33846,6 +34273,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -33872,6 +34300,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -36458,7 +36889,27 @@
         "bitcoin:BTC"
       ],
       "grade": "PASS",
-      "total_score": 95.0,
+      "decision_outcome": "TN",
+      "total_score": 94.0,
+      "decision_score": 40.0,
+      "truth_score": 24.0,
+      "quality_score": 30.0,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 15.0,
       "judge_depth_score": 25.0,
@@ -36548,6 +36999,7 @@
         "total_judge": 45.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "HIGH",
@@ -36562,6 +37014,9 @@
         "data_confidence": {},
         "cards_count": 0,
         "card_kinds": [],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [],
@@ -38018,8 +38473,32 @@
       "tokens": [
         "aerodrome:AERO"
       ],
-      "grade": "PASS",
-      "total_score": 84.0,
+      "grade": "PARTIAL",
+      "decision_outcome": "TP",
+      "total_score": 74.0,
+      "decision_score": 40.0,
+      "truth_score": 12.0,
+      "quality_score": 24.67,
+      "penalties": [
+        "Confirmed factual slip / rule violation -> capped <=74 / PARTIAL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "false statement",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 1,
+        "unbacked_statements": 2,
+        "backed_statements": 17,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": [
+          "CONTRADICTED: Both sources establish publication at 22:22 UTC, not 22:00. The report uses the correct time without explicitly retracting the card’s timestamp. The substantial pre-announcement rally and unproven incremental fees still justify waiting."
+        ]
+      },
       "outcome_score": 35.0,
       "compliance_score": 20.0,
       "judge_depth_score": 15.0,
@@ -38153,6 +38632,7 @@
         "total_judge": 29.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -38179,6 +38659,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -40825,8 +41308,28 @@
       "tokens": [
         "ondo:ONDO"
       ],
-      "grade": "PARTIAL",
-      "total_score": 79.17,
+      "grade": "PASS",
+      "decision_outcome": "TP",
+      "total_score": 92.5,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 22.5,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "wrong level",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 29.17,
       "compliance_score": 20.0,
       "judge_depth_score": 19.0,
@@ -40953,6 +41456,7 @@
         "total_judge": 30.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "HIGH",
@@ -40979,6 +41483,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -43362,9 +43869,31 @@
       "tokens": [
         "pancakeswap:CAKE"
       ],
-      "grade": "PASS",
-      "total_score": 86.54,
-      "outcome_score": 29.54,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 24.83,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 20.79,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
       "judge_quality_score": 14.0,
@@ -43385,10 +43914,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> MATERIAL]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -43483,6 +44012,7 @@
         "total_judge": 37.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -43509,6 +44039,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -45573,9 +46106,31 @@
       "tokens": [
         "1inch:1INCH"
       ],
-      "grade": "PASS",
-      "total_score": 92.42,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 26.0,
+      "quality_score": 28.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
+      "outcome_score": 26.5,
       "compliance_score": 18.42,
       "judge_depth_score": 22.0,
       "judge_quality_score": 17.0,
@@ -45583,36 +46138,43 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 8.48,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "class=MATERIAL in ['MATERIAL', 'MAJOR']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.3,
+          "max": 5.3,
           "detail": "cards=1, research_reports=3"
         },
         {
@@ -45687,6 +46249,7 @@
         "total_judge": 39.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -45713,6 +46276,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -48070,7 +48636,27 @@
         "euler:EUL"
       ],
       "grade": "PASS",
-      "total_score": 88.01,
+      "decision_outcome": "TP",
+      "total_score": 93.5,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 23.5,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
@@ -48197,6 +48783,7 @@
         "total_judge": 33.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "STRUCTURAL_SHOCK",
         "certainty": "HIGH",
@@ -48225,6 +48812,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -50684,9 +51274,31 @@
       "tokens": [
         "0x:ZRX"
       ],
-      "grade": "PASS",
-      "total_score": 92.0,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 19.83,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 26.5,
       "compliance_score": 20.0,
       "judge_depth_score": 21.0,
       "judge_quality_score": 16.0,
@@ -50694,36 +51306,43 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 5.6,
-          "max": 5.6,
+          "earned": 4.24,
+          "max": 4.24,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 8.48,
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "class=MATERIAL in ['MATERIAL', 'LOW', 'MAJOR']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 8.4,
-          "max": 8.4,
+          "earned": 6.36,
+          "max": 6.36,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.3,
+          "max": 5.3,
           "detail": "cards=1, research_reports=2"
         },
         {
@@ -50798,6 +51417,7 @@
         "total_judge": 37.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -50824,6 +51444,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -53758,9 +54381,31 @@
       "tokens": [
         "plasma:XPL"
       ],
-      "grade": "PASS",
-      "total_score": 92.98,
-      "outcome_score": 34.98,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 27.67,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 26.5,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
       "judge_quality_score": 16.0,
@@ -53781,10 +54426,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.48,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.48,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> MATERIAL]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -53879,6 +54524,7 @@
         "total_judge": 38.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -53903,6 +54549,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -56220,9 +56869,33 @@
       "tokens": [
         "ethereum:ETH"
       ],
-      "grade": "PASS",
-      "total_score": 91.0,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 16.0,
+      "quality_score": 27.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "false statement",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 1,
+        "unbacked_statements": 1,
+        "backed_statements": 18,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": [
+          "CONTRADICTED: The script excludes 24 overlapping prior windows. The 22:13–22:38 gain of about 4.87% disproves the stated 2.60% prior high. The latest gain may still be the largest, and the correction does not change the ETH trade."
+        ]
+      },
+      "outcome_score": 27.64,
       "compliance_score": 20.0,
       "judge_depth_score": 21.0,
       "judge_quality_score": 15.0,
@@ -56230,43 +56903,50 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 4.67,
-          "max": 4.67,
+          "earned": 3.68,
+          "max": 3.68,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 7.37,
+          "detail": "want_card=False, got_cards=2 (['FIRST', 'UPDATE'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "class=MATERIAL in ['MATERIAL', 'MAJOR']"
         },
         {
           "name": "stage_accuracy",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "got stage=APPROVED, want=['APPROVED', 'PROPOSED'], forbidden=['LIVE', 'MONEY_FLOWING']"
         },
         {
           "name": "action_discipline",
           "status": "PASS",
-          "earned": 7.0,
-          "max": 7.0,
+          "earned": 5.53,
+          "max": 5.53,
           "detail": "no forbidden action; actions={}"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 5.83,
-          "max": 5.83,
+          "earned": 4.61,
+          "max": 4.61,
           "detail": "cards=2, research_reports=3"
         },
         {
@@ -56341,6 +57021,7 @@
         "total_judge": 36.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -56366,6 +57047,9 @@
           "FIRST",
           "UPDATE"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -59313,7 +59997,27 @@
         "ondo:ONDO"
       ],
       "grade": "PASS",
-      "total_score": 93.42,
+      "decision_outcome": "TP",
+      "total_score": 98.33,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 28.33,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 23.0,
@@ -59440,6 +60144,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -59447,10 +60152,10 @@
         "freshness": "FRESH",
         "lifecycle": "OPEN",
         "token_ids": [
-          "ethena:ENA",
-          "ondo:ONDO",
           "UNRESOLVED:USDSy",
-          "UNRESOLVED:sUSDSy"
+          "UNRESOLVED:sUSDSy",
+          "ethena:ENA",
+          "ondo:ONDO"
         ],
         "actions": {},
         "move_classes": {
@@ -59489,6 +60194,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -62420,7 +63128,27 @@
         "ethena:ENA"
       ],
       "grade": "PASS",
-      "total_score": 88.42,
+      "decision_outcome": "TP",
+      "total_score": 83.67,
+      "decision_score": 40.0,
+      "truth_score": 22.0,
+      "quality_score": 21.67,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 2,
+        "backed_statements": 18,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 2,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.0,
       "compliance_score": 18.42,
       "judge_depth_score": 21.0,
@@ -62547,6 +63275,7 @@
         "total_judge": 35.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -62554,8 +63283,8 @@
         "freshness": "FRESH",
         "lifecycle": "OPEN",
         "token_ids": [
-          "ethena:ENA",
-          "aave:AAVE"
+          "aave:AAVE",
+          "ethena:ENA"
         ],
         "actions": {},
         "move_classes": {
@@ -62588,6 +63317,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -65763,9 +66495,31 @@
       "tokens": [
         "uniswap:UNI"
       ],
-      "grade": "PASS",
-      "total_score": 87.85,
-      "outcome_score": 35.01,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 19.5,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 2,
+        "error_notes": []
+      },
+      "outcome_score": 27.64,
       "compliance_score": 16.84,
       "judge_depth_score": 23.0,
       "judge_quality_score": 13.0,
@@ -65786,10 +66540,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 7.37,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 7.37,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> LOW]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -65891,6 +66645,7 @@
         "total_judge": 36.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -65917,6 +66672,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -68395,9 +69153,31 @@
       "tokens": [
         "hyperliquid:HYPE"
       ],
-      "grade": "PARTIAL",
-      "total_score": 85.42,
-      "outcome_score": 35.0,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 20.67,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 2,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 24.64,
       "compliance_score": 18.42,
       "judge_depth_score": 18.0,
       "judge_quality_score": 14.0,
@@ -68405,29 +69185,36 @@
         {
           "name": "session_healthy",
           "status": "PASS",
-          "earned": 7.37,
-          "max": 7.37,
+          "earned": 5.19,
+          "max": 5.19,
           "detail": "sessions=1, failed=0"
         },
         {
           "name": "event_recorded",
           "status": "PASS",
-          "earned": 7.37,
-          "max": 7.37,
+          "earned": 5.19,
+          "max": 5.19,
           "detail": "events=1, class=MATERIAL"
+        },
+        {
+          "name": "card_publication_gate",
+          "status": "FAIL",
+          "earned": 0.0,
+          "max": 10.37,
+          "detail": "want_card=False, got_cards=2 (['FIRST', 'UPDATE'])"
         },
         {
           "name": "event_class",
           "status": "PASS",
-          "earned": 11.05,
-          "max": 11.05,
+          "earned": 7.78,
+          "max": 7.78,
           "detail": "class=MATERIAL in ['LOW', 'MATERIAL']"
         },
         {
           "name": "post_card_research_published",
           "status": "PASS",
-          "earned": 9.21,
-          "max": 9.21,
+          "earned": 6.48,
+          "max": 6.48,
           "detail": "cards=2, research_reports=2"
         },
         {
@@ -68502,6 +69289,7 @@
         "total_judge": 32.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -68529,6 +69317,9 @@
           "FIRST",
           "UPDATE"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -70841,7 +71632,27 @@
         "ethereum:ETH"
       ],
       "grade": "PASS",
-      "total_score": 94.43,
+      "decision_outcome": "TP",
+      "total_score": 98.67,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 28.67,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 18.42,
       "judge_depth_score": 23.0,
@@ -70961,6 +71772,7 @@
         "total_judge": 41.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -70987,6 +71799,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -73435,7 +74250,27 @@
         "aave:AAVE"
       ],
       "grade": "PARTIAL",
-      "total_score": 59.53,
+      "decision_outcome": "TN",
+      "total_score": 74.67,
+      "decision_score": 40.0,
+      "truth_score": 24.0,
+      "quality_score": 10.67,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": []
+      },
       "outcome_score": 28.53,
       "compliance_score": 15.0,
       "judge_depth_score": 5.0,
@@ -73541,6 +74376,7 @@
         "total_judge": 16.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -73556,6 +74392,9 @@
         "data_confidence": {},
         "cards_count": 0,
         "card_kinds": [],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [],
@@ -74925,9 +75764,31 @@
       "tokens": [
         "uniswap:UNI"
       ],
-      "grade": "PASS",
-      "total_score": 90.96,
-      "outcome_score": 29.54,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 26.0,
+      "quality_score": 29.33,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 20.79,
       "compliance_score": 18.42,
       "judge_depth_score": 24.0,
       "judge_quality_score": 19.0,
@@ -74948,10 +75809,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> MATERIAL]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -75046,6 +75907,7 @@
         "total_judge": 43.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "MEDIUM",
@@ -75072,6 +75934,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -77844,9 +78709,31 @@
       "tokens": [
         "quant:QNT"
       ],
-      "grade": "PASS",
-      "total_score": 97.01,
-      "outcome_score": 35.01,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 29.0,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 26.26,
       "compliance_score": 20.0,
       "judge_depth_score": 24.0,
       "judge_quality_score": 18.0,
@@ -77867,10 +78754,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> LOW]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -77965,6 +78852,7 @@
         "total_judge": 42.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -77991,6 +78879,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -79680,7 +80571,27 @@
         "ondo:ONDO"
       ],
       "grade": "PARTIAL",
-      "total_score": 64.01,
+      "decision_outcome": "TN",
+      "total_score": 73.33,
+      "decision_score": 40.0,
+      "truth_score": 24.0,
+      "quality_score": 9.33,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 15.0,
       "judge_depth_score": 6.0,
@@ -79786,6 +80697,7 @@
         "total_judge": 14.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "HIGH",
@@ -79800,6 +80712,9 @@
         "data_confidence": {},
         "cards_count": 0,
         "card_kinds": [],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 0,
         "findings_count": 0,
         "watches": [],
@@ -81159,9 +82074,31 @@
       "tokens": [
         "morpho:MORPHO"
       ],
-      "grade": "PASS",
-      "total_score": 93.43,
-      "outcome_score": 35.01,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 28.33,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 26.26,
       "compliance_score": 18.42,
       "judge_depth_score": 22.0,
       "judge_quality_score": 18.0,
@@ -81182,10 +82119,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=True, got_cards=2 (['FIRST', 'UPDATE'])"
+          "detail": "want_card=False, got_cards=2 (['FIRST', 'UPDATE'])"
         },
         {
           "name": "event_class",
@@ -81280,6 +82217,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MATERIAL",
         "certainty": "HIGH",
@@ -81307,6 +82245,9 @@
           "FIRST",
           "UPDATE"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -83603,9 +84544,31 @@
       "tokens": [
         "avalanche:AVAX"
       ],
-      "grade": "PASS",
-      "total_score": 88.96,
-      "outcome_score": 29.54,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 26.0,
+      "quality_score": 28.67,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 1,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 20.79,
       "compliance_score": 18.42,
       "judge_depth_score": 23.0,
       "judge_quality_score": 18.0,
@@ -83626,10 +84589,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> LOW]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -83724,6 +84687,7 @@
         "total_judge": 41.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -83750,6 +84714,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -86148,7 +87115,27 @@
         "curve:CRV"
       ],
       "grade": "PASS",
-      "total_score": 89.54,
+      "decision_outcome": "TP",
+      "total_score": 93.33,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 23.33,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 2,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 29.54,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -86268,6 +87255,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "LOW",
@@ -86294,6 +87282,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -88808,7 +89799,27 @@
         "near:NEAR"
       ],
       "grade": "PASS",
-      "total_score": 94.01,
+      "decision_outcome": "TP",
+      "total_score": 93.0,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 23.0,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 1,
+        "reader_facts_partly": 2,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -88928,6 +89939,7 @@
         "total_judge": 39.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -88954,6 +89966,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 3,
         "findings_count": 0,
         "watches": [
@@ -90944,7 +91959,27 @@
         "aerodrome:AERO"
       ],
       "grade": "PASS",
-      "total_score": 92.01,
+      "decision_outcome": "TP",
+      "total_score": 94.83,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 24.83,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "small gaps",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 19,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 20.0,
       "judge_depth_score": 22.0,
@@ -91064,6 +92099,7 @@
         "total_judge": 37.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "MEDIUM",
@@ -91090,6 +92126,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -94285,7 +95324,27 @@
         "world:WLD"
       ],
       "grade": "PASS",
-      "total_score": 96.01,
+      "decision_outcome": "TP",
+      "total_score": 98.67,
+      "decision_score": 40.0,
+      "truth_score": 30.0,
+      "quality_score": 28.67,
+      "penalties": [],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "none",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 3,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
       "outcome_score": 35.01,
       "compliance_score": 20.0,
       "judge_depth_score": 23.0,
@@ -94405,6 +95464,7 @@
         "total_judge": 41.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "MAJOR",
         "certainty": "HIGH",
@@ -94434,6 +95494,9 @@
           "FIRST",
           "UPDATE"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [
@@ -96669,9 +97732,31 @@
       "tokens": [
         "layerzero:ZRO"
       ],
-      "grade": "PASS",
-      "total_score": 87.96,
-      "outcome_score": 29.54,
+      "grade": "FAIL",
+      "decision_outcome": "FP",
+      "total_score": 25.0,
+      "decision_score": 0.0,
+      "truth_score": 30.0,
+      "quality_score": 25.83,
+      "penalties": [
+        "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+      ],
+      "factual_audit": {
+        "has_quality": true,
+        "problem": "needless card",
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 20,
+        "total_statements": 20,
+        "reader_facts_told": 2,
+        "reader_facts_partly": 1,
+        "reader_facts_total": 3,
+        "error_notes": []
+      },
+      "outcome_score": 20.79,
       "compliance_score": 18.42,
       "judge_depth_score": 23.0,
       "judge_quality_score": 17.0,
@@ -96692,10 +97777,10 @@
         },
         {
           "name": "card_publication_gate",
-          "status": "PASS",
-          "earned": 8.75,
+          "status": "FAIL",
+          "earned": 0.0,
           "max": 8.75,
-          "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> LOW]"
+          "detail": "want_card=False, got_cards=1 (['FIRST'])"
         },
         {
           "name": "event_class",
@@ -96790,6 +97875,7 @@
         "total_judge": 40.0
       },
       "actual_summary": {
+        "pipeline": "card-research",
         "events_count": 1,
         "class": "LOW",
         "certainty": "MEDIUM",
@@ -96816,6 +97902,9 @@
         "card_kinds": [
           "FIRST"
         ],
+        "decisions_count": 0,
+        "decisions_sent": 0,
+        "milestones": [],
         "research_count": 2,
         "findings_count": 0,
         "watches": [

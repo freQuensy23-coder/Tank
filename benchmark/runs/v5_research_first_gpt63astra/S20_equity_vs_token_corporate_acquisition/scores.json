@@ -6,9 +6,31 @@
   "tokens": [
     "1inch:1INCH"
   ],
-  "grade": "PASS",
-  "total_score": 84.42,
-  "outcome_score": 35.0,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 17.83,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "needless card",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 5,
+    "total_statements": 5,
+    "reader_facts_told": 1,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
+  "outcome_score": 15.56,
   "compliance_score": 18.42,
   "judge_depth_score": 16.0,
   "judge_quality_score": 15.0,
@@ -16,16 +38,23 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 17.5,
-      "max": 17.5,
+      "earned": 7.78,
+      "max": 7.78,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "decision_recorded",
       "status": "PASS",
-      "earned": 17.5,
-      "max": 17.5,
+      "earned": 7.78,
+      "max": 7.78,
       "detail": "decisions=1 (sent=1)"
+    },
+    {
+      "name": "alert_publication_gate",
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 19.44,
+      "detail": "want_send=False, got_sent=1 / total_decisions=1"
     },
     {
       "name": "rule_L7_no_probabilities",

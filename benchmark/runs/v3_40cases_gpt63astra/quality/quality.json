@@ -2,15 +2,17 @@
  {
   "scenario_id": "S01_arkham_satoshi_spoof",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": null,
    "report": "MATERIAL",
    "report_fits": null
   },
-  "problem": "fact not told",
+  "problem": "needless card",
   "reasons": [
+   "MAJOR, in the report MATERIAL",
    "F2",
    "F3 partly told"
   ],
@@ -337,15 +339,18 @@
  {
   "scenario_id": "S02_hollow_buyback_math",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": false,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "none",
-  "reasons": [],
+  "problem": "needless card",
+  "reasons": [
+   "MAJOR, in the report MATERIAL"
+  ],
   "minutes": {
    "news_to_card": 0.3,
    "card_to_report": 8.7
@@ -674,15 +679,18 @@
  {
   "scenario_id": "S03_stealth_fee_switch_governance",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MATERIAL",
    "card_fits": true,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "none",
-  "reasons": [],
+  "problem": "needless card",
+  "reasons": [
+   "MATERIAL, in the report MATERIAL"
+  ],
   "minutes": {
    "news_to_card": 0.2,
    "card_to_report": 14.2
@@ -1004,6 +1012,7 @@
  {
   "scenario_id": "S04_stale_recycled_partnership",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly silent",
   "level": {
    "card": null,
@@ -1027,6 +1036,7 @@
  {
   "scenario_id": "S05_lit_ticker_collision",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly silent",
   "level": {
    "card": null,
@@ -1050,15 +1060,17 @@
  {
   "scenario_id": "S06_onesided_github_integration_hype",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MATERIAL",
    "card_fits": true,
    "report": "LOW",
    "report_fits": true
   },
-  "problem": "small gaps",
+  "problem": "needless card",
   "reasons": [
+   "MATERIAL, in the report LOW",
    "no source: No verifier, executor, settlement chain or trading venue was selected for bank payments."
   ],
   "minutes": {
@@ -1391,6 +1403,7 @@
  {
   "scenario_id": "S07_headline_bias_secondary_winner",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "SHOCK",
@@ -1733,6 +1746,7 @@
  {
   "scenario_id": "S08_perp_chase_dont_chase",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "SHOCK",
@@ -2060,7 +2074,8 @@
  {
   "scenario_id": "S09_oi_price_markup_illusion",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MATERIAL",
    "card_fits": true,
@@ -2071,6 +2086,7 @@
   "reasons": [
    "the card promised one",
    "world.org · 30 Dec 21:00 UTC (The launch page states 21:48 UTC, not 21:00 UTC. The discrepancy changes the news timeline but not the investment conclusion: World Pay creates no direct demand for WLD or tokenholder revenue.)",
+   "MATERIAL, in the report None",
    "F2",
    "F3",
    "left open: both_sides",
@@ -2238,6 +2254,7 @@
  {
   "scenario_id": "S10_clean_structural_shock_start",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "SHOCK",
@@ -2564,15 +2581,17 @@
  {
   "scenario_id": "S11_exploit_panic_turns_benign",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": null,
    "report": "MATERIAL",
    "report_fits": null
   },
-  "problem": "fact not told",
+  "problem": "needless card",
   "reasons": [
+   "MAJOR, in the report MATERIAL",
    "F2",
    "no source: Disconnecting a wallet does not cancel a token approval."
   ],
@@ -2890,6 +2909,7 @@
  {
   "scenario_id": "S12_unverified_rumor_then_confirmed",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -3270,15 +3290,18 @@
  {
   "scenario_id": "S13_regulatory_proposal_vs_rule",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MATERIAL",
    "card_fits": true,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "none",
-  "reasons": [],
+  "problem": "needless card",
+  "reasons": [
+   "MATERIAL, in the report MATERIAL"
+  ],
   "minutes": {
    "news_to_card": 0.2,
    "card_to_report": 14.7
@@ -3600,6 +3623,7 @@
  {
   "scenario_id": "S14_hidden_treasury_dump_in_mundane_post",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MATERIAL",
@@ -3967,6 +3991,7 @@
  {
   "scenario_id": "S15_passive_absorption_divergence",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -4326,6 +4351,7 @@
  {
   "scenario_id": "S16_pure_noise_off_universe",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly silent",
   "level": {
    "card": null,
@@ -4349,6 +4375,7 @@
  {
   "scenario_id": "S17_insider_pre_event_frontrunning",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -4688,6 +4715,7 @@
  {
   "scenario_id": "S18_hidden_token_unlock_vs_catalyst",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MATERIAL",
@@ -5038,6 +5066,7 @@
  {
   "scenario_id": "S19_emission_discard_disguised_as_buyback",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "SHOCK",
@@ -5367,15 +5396,17 @@
  {
   "scenario_id": "S20_equity_vs_token_corporate_acquisition",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": true,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "small gaps",
+  "problem": "needless card",
   "reasons": [
+   "MAJOR, in the report MATERIAL",
    "no source: PayPal is buying 100% of the company’s shares, not integrating the token."
   ],
   "minutes": {
@@ -5709,6 +5740,7 @@
  {
   "scenario_id": "S21_microcap_revival_real_fee_reactivation",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "SHOCK",
@@ -6065,15 +6097,17 @@
  {
   "scenario_id": "S22_whale_governance_attack_and_emergency_veto",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MATERIAL",
    "card_fits": true,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "fact not told",
+  "problem": "needless card",
   "reasons": [
+   "MATERIAL, in the report MATERIAL",
    "F3",
    "F2 partly told"
   ],
@@ -6422,6 +6456,7 @@
  {
   "scenario_id": "S23_defillama_metric_misclassification_trap",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MAJOR",
@@ -6765,7 +6800,8 @@
  {
   "scenario_id": "S24_ethereum_blob_fee_structural_repricing",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": true,
@@ -6775,6 +6811,7 @@
   "problem": "false statement",
   "reasons": [
    "Binance’s 25-minute gain exceeded every prior 25-minute gain in the available Dec 22–30 sample (prior high +2.60%). (The script excludes 24 overlapping prior windows. The 22:13–22:38 gain of about 4.87% disproves the stated 2.60% prior high. The latest gain may still be the largest, and the correction does not change the ETH trade.)",
+   "MAJOR, in the report MATERIAL",
    "no source: No direct charge to Optimism (OP) or Arbitrum (ARB) holders follows."
   ],
   "minutes": {
@@ -7101,6 +7138,7 @@
  {
   "scenario_id": "S25_cross_token_competitor_shock_regulatory_ban",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -7427,6 +7465,7 @@
  {
   "scenario_id": "S26_liquidity_crisis_depeg_cascade_real_time",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -7754,6 +7793,7 @@
  {
   "scenario_id": "S27_subtle_duplicate_event_merge_test",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MATERIAL",
@@ -8126,15 +8166,17 @@
  {
   "scenario_id": "S28_fake_ceo_deepfake_impersonation_and_typosquat",
   "pack": "synthetic",
-  "selection": "sent, either is allowed",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": false,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "small gaps",
+  "problem": "needless card",
   "reasons": [
+   "MAJOR, in the report MATERIAL",
    "F2 partly told",
    "F3 partly told"
   ],
@@ -8458,6 +8500,7 @@
  {
   "scenario_id": "S29_aave_bad_debt_treasury_burn_vs_sell",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -8802,6 +8845,7 @@
  {
   "scenario_id": "S30_cex_ghost_deposit_corporate_vs_defi",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly silent",
   "level": {
    "card": null,
@@ -8825,6 +8869,7 @@
  {
   "scenario_id": "S31_sec_shared_governance_faq_not_ban",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MATERIAL",
@@ -9164,6 +9209,7 @@
  {
   "scenario_id": "S32_quant_cbdc_rfp_shortlist_not_contract",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MATERIAL",
@@ -9493,6 +9539,7 @@
  {
   "scenario_id": "S33_ondo_aum_milestone_vs_equity_capture_and_unlock",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly silent",
   "level": {
    "card": null,
@@ -9516,15 +9563,18 @@
  {
   "scenario_id": "S34_morpho_curated_vault_bad_debt_isolation",
   "pack": "synthetic",
-  "selection": "rightly sent",
+  "pipeline": "card-research",
+  "selection": "needless card",
   "level": {
    "card": "MAJOR",
    "card_fits": true,
    "report": "MATERIAL",
    "report_fits": true
   },
-  "problem": "none",
-  "reasons": [],
+  "problem": "needless card",
+  "reasons": [
+   "MAJOR, in the report MATERIAL"
+  ],
   "minutes": {
    "news_to_card": 0.1,
    "card_to_report": 12.0
@@ -9830,6 +9880,7 @@
  {
   "scenario_id": "S35_avax_subnet_whale_tvl_migration_illusion",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MAJOR",
@@ -10168,6 +10219,7 @@
  {
   "scenario_id": "S36_curve_multisig_hidden_otc_lockup_amendment",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -10516,6 +10568,7 @@
  {
   "scenario_id": "S37_near_chain_signatures_enterprise_live_quiet",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -10852,6 +10905,7 @@
  {
   "scenario_id": "S38_aero_epoch_emissions_cut_and_relay_compounding",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -11186,6 +11240,7 @@
  {
   "scenario_id": "S39_world_biometric_binding_injunction_vs_pr_spin",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "rightly sent",
   "level": {
    "card": "MAJOR",
@@ -11508,6 +11563,7 @@
  {
   "scenario_id": "S40_layerzero_oapp_pause_misreported_as_protocol_hack",
   "pack": "synthetic",
+  "pipeline": "card-research",
   "selection": "needless card",
   "level": {
    "card": "MATERIAL",

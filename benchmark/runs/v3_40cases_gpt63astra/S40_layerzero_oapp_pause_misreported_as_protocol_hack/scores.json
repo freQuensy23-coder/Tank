@@ -6,9 +6,31 @@
   "tokens": [
     "layerzero:ZRO"
   ],
-  "grade": "PASS",
-  "total_score": 87.96,
-  "outcome_score": 29.54,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 25.83,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "needless card",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 20,
+    "total_statements": 20,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
+  "outcome_score": 20.79,
   "compliance_score": 18.42,
   "judge_depth_score": 23.0,
   "judge_quality_score": 17.0,
@@ -29,10 +51,10 @@
     },
     {
       "name": "card_publication_gate",
-      "status": "PASS",
-      "earned": 8.75,
+      "status": "FAIL",
+      "earned": 0.0,
       "max": 8.75,
-      "detail": "want_card=False, got_cards=1 (['FIRST']) [baseline-4.0 fast-card+lead debunked in RESEARCH -> LOW]"
+      "detail": "want_card=False, got_cards=1 (['FIRST'])"
     },
     {
       "name": "event_class",
@@ -127,6 +149,7 @@
     "total_judge": 40.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "LOW",
     "certainty": "MEDIUM",
@@ -153,6 +176,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 2,
     "findings_count": 0,
     "watches": [

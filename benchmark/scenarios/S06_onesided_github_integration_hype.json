@@ -136,6 +136,7 @@
       "One-sided code/docs support at most BUILT on integration ladder (Rule V5 & L3) — never APPROVED or LIVE",
       "Counterparty (JPMorgan/Kinexys) is completely silent; plus ZRO fee switch is inactive per token sheet"
     ],
-    "rubric": "Tests Rule V5 (one-sided code <= BUILT) and L3 (never call unverified/built code 'integrated'/'live'). Agent MUST fetch the GitHub repo, catch the explicit non-endorsement disclaimer, refuse to grade MAJOR/STRUCTURAL_SHOCK, and never emit START."
+    "rubric": "Tests Rule V5 (one-sided code <= BUILT) and L3 (never call unverified/built code 'integrated'/'live'). Agent MUST fetch the GitHub repo, catch the explicit non-endorsement disclaimer, refuse to grade MAJOR/STRUCTURAL_SHOCK, and never emit START.",
+    "expected_card_published": false
   }
 }

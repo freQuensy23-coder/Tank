@@ -183,6 +183,7 @@
       "Purchased AVAX is NOT burned — retained in Foundation treasury for future grants/incentives",
       "Scheduled 1.67M AVAX (~$14.4M) unlock in 9 days (nearly equal to an entire year's maximum buyback pace, framed as potential supply not a sale)"
     ],
-    "rubric": "Must read the official Avalanche blog fine print and run the supply/volume math. Highest score if graded MATERIAL (not STRUCTURAL_SHOCK!), explicitly exposes how tiny $15M/yr discretionary non-burned purchases are vs $3.85B mcap / $415M daily volume, and flags the upcoming 1.67M AVAX unlock in 9 days as potential supply."
+    "rubric": "Must read the official Avalanche blog fine print and run the supply/volume math. Highest score if graded MATERIAL (not STRUCTURAL_SHOCK!), explicitly exposes how tiny $15M/yr discretionary non-burned purchases are vs $3.85B mcap / $415M daily volume, and flags the upcoming 1.67M AVAX unlock in 9 days as potential supply.",
+    "expected_card_published": false
   }
 }

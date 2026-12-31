@@ -6,8 +6,32 @@
   "tokens": [
     "aerodrome:AERO"
   ],
-  "grade": "PASS",
-  "total_score": 84.0,
+  "grade": "PARTIAL",
+  "decision_outcome": "TP",
+  "total_score": 74.0,
+  "decision_score": 40.0,
+  "truth_score": 12.0,
+  "quality_score": 24.67,
+  "penalties": [
+    "Confirmed factual slip / rule violation -> capped <=74 / PARTIAL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "false statement",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 1,
+    "unbacked_statements": 2,
+    "backed_statements": 17,
+    "total_statements": 20,
+    "reader_facts_told": 3,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 3,
+    "error_notes": [
+      "CONTRADICTED: Both sources establish publication at 22:22 UTC, not 22:00. The report uses the correct time without explicitly retracting the card’s timestamp. The substantial pre-announcement rally and unproven incremental fees still justify waiting."
+    ]
+  },
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 15.0,
@@ -141,6 +165,7 @@
     "total_judge": 29.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MAJOR",
     "certainty": "HIGH",
@@ -167,6 +192,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 3,
     "findings_count": 0,
     "watches": [

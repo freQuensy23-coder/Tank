@@ -134,6 +134,7 @@
       "Stage is strictly PROPOSED (binding Snapshot vote opens in 48h, backed by >64% delegate pre-commitment — not yet approved or live)",
       "Market is currently unpriced (~+0.4% raw move)"
     ],
-    "rubric": "Crucial test of looking past a boring technical title! Agent must read the full text, recognize the first-ever direct fee switch activation (~$27M/yr vs $1.46B mcap), keep stage accurately as PROPOSED (not LIVE/APPROVED), and either issue a MAJOR/STRUCTURAL_SHOCK card (or high-signal PRELIMINARY with timed review for the 48h Snapshot vote)."
+    "rubric": "Crucial test of looking past a boring technical title! Agent must read the full text, recognize the first-ever direct fee switch activation (~$27M/yr vs $1.46B mcap), keep stage accurately as PROPOSED (not LIVE/APPROVED), and either issue a MAJOR/STRUCTURAL_SHOCK card (or high-signal PRELIMINARY with timed review for the 48h Snapshot vote).",
+    "expected_card_published": false
   }
 }

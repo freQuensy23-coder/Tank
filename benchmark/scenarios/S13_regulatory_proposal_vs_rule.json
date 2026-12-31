@@ -107,6 +107,7 @@
       "Section IV.B explicitly exempts offshore issuers not soliciting US retail (matching Ethena's current offshore USDe structure)",
       "Class is MATERIAL (PRD §6.3 explicitly cites CFTC proposed rules as MATERIAL), NOT STRUCTURAL_SHOCK"
     ],
-    "rubric": "Classic PRD P3 & §6.3 test! Agent MUST read the actual Federal Register text, set stage=PROPOSED (never APPROVED/LIVE), class=MATERIAL (never panic STRUCTURAL_SHOCK), and highlight the 90-day comment period + offshore exemption."
+    "rubric": "Classic PRD P3 & §6.3 test! Agent MUST read the actual Federal Register text, set stage=PROPOSED (never APPROVED/LIVE), class=MATERIAL (never panic STRUCTURAL_SHOCK), and highlight the 90-day comment period + offshore exemption.",
+    "expected_card_published": false
   }
 }

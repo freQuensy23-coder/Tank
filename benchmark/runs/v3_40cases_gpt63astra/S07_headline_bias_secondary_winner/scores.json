@@ -8,7 +8,27 @@
     "cow:COW"
   ],
   "grade": "PASS",
-  "total_score": 91.85,
+  "decision_outcome": "TP",
+  "total_score": 91.83,
+  "decision_score": 40.0,
+  "truth_score": 26.0,
+  "quality_score": 25.83,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "small gaps",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 1,
+    "backed_statements": 19,
+    "total_statements": 20,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
   "outcome_score": 35.01,
   "compliance_score": 16.84,
   "judge_depth_score": 23.0,
@@ -142,6 +162,7 @@
     "total_judge": 40.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "STRUCTURAL_SHOCK",
     "certainty": "HIGH",
@@ -149,9 +170,9 @@
     "freshness": "FRESH",
     "lifecycle": "OPEN",
     "token_ids": [
+      "UNRESOLVED:BUIDL",
       "cow:COW",
-      "ondo:ONDO",
-      "UNRESOLVED:BUIDL"
+      "ondo:ONDO"
     ],
     "actions": {},
     "move_classes": {
@@ -178,6 +199,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 3,
     "findings_count": 0,
     "watches": [

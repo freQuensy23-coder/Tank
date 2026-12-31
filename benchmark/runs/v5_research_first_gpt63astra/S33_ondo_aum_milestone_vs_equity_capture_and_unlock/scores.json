@@ -7,7 +7,29 @@
     "ondo:ONDO"
   ],
   "grade": "PARTIAL",
-  "total_score": 77.0,
+  "decision_outcome": "TN",
+  "total_score": 84.67,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 14.67,
+  "penalties": [
+    "<50% of must-find facts verified -> PARTIAL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "none",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 0,
+    "total_statements": 0,
+    "reader_facts_told": 0,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 0,
+    "error_notes": []
+  },
   "outcome_score": 35.0,
   "compliance_score": 20.0,
   "judge_depth_score": 10.0,

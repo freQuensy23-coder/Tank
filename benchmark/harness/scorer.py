@@ -415,23 +415,12 @@ def score_deterministic(scenario: dict[str, Any], art: dict[str, Any], net_audit
             ok_ev = len(events) >= 1 or bool(gt.get("allow_no_event"))
             outcome_checks.append(("event_recorded", ok_ev, 4.0, f"events={len(events)}, class={ev_class_raw}", None))
 
-        # 3. Card publication gate (supports baseline-4.0: MATERIAL+lead first card debunked in RESEARCH!)
+        # 3. Card publication gate (strict binary SEND vs DO_NOT_SEND — no spam loopholes)
         if "expected_card_published" in gt:
-            want_card = gt["expected_card_published"]
+            want_card = bool(gt["expected_card_published"])
             got_card = len(cards) > 0
-            allowed_norm = [norm_class(x) for x in (gt.get("expected_classes") or [])]
-            material_lead_debunked = (
-                not want_card
-                and got_card
-                and "MATERIAL" in allowed_norm
-                and not gt.get("expected_freshness")
-                and len(pr_calls) > 0
-                and ev_class in ("LOW", "MATERIAL")
-            )
-            ok_card = (got_card == want_card) or material_lead_debunked
+            ok_card = got_card == want_card
             detail_card = f"want_card={want_card}, got_cards={len(cards)} ({[c.get('kind') for c in cards]})"
-            if material_lead_debunked:
-                detail_card += f" [baseline-4.0 fast-card+lead debunked in RESEARCH -> {ev_class_raw}]"
             outcome_checks.append(("card_publication_gate", ok_card, 8.0, detail_card, None))
         elif gt.get("card_policy") == "allow_initial_or_debunk_then_deny":
             has_p2_res = any(l in ("DENIAL", "CONTRADICTION", "STATE_UPDATE", "NEW_FACT") for l in (links[1:] + re_relations)) or ev_lifecycle == "INVALIDATED" or len(cards) >= 2 or len(art["findings"]) > 0
@@ -741,8 +730,240 @@ Return STRICT JSON (no markdown fences) matching this schema:
     }
 
 
-def score_run_dir(run_dir: Path, judge_model: str = "gpt-6.3-astra", skip_judge: bool = False) -> dict[str, Any]:
+def _audit_from_quality(q: dict[str, Any] | None) -> dict[str, Any]:
+    """Extract confirmed factual errors, contradicted claims, and reader facts from quality.py."""
+    out = {
+        "has_quality": q is not None,
+        "problem": (q or {}).get("problem") if q else None,
+        "dangerous_errors": 0,
+        "false_statements": 0,
+        "rules_broken": 0,
+        "contradicted_statements": 0,
+        "unbacked_statements": 0,
+        "backed_statements": 0,
+        "total_statements": 0,
+        "reader_facts_told": 0,
+        "reader_facts_partly": 0,
+        "reader_facts_total": 0,
+        "error_notes": [],
+    }
+    if not q:
+        return out
+    report = q.get("report") or {}
+    sources = q.get("sources") or {}
+    check = q.get("check") or {}
+
+    # Reconstruct claims list exactly as quality.py does, then intersect with confirmed second-reading verdicts
+    raw_claims: list[dict[str, Any]] = []
+    for e in report.get("errors") or []:
+        if e.get("misleads_about", "nothing") != "nothing" and not e.get("corrected"):
+            raw_claims.append({"kind": "error", "words": e.get("words", ""), "why": e.get("why", "")})
+    for s in sources.get("statements") or []:
+        if s.get("status") == "contradicted" and s.get("matters"):
+            raw_claims.append({"kind": "contradicted", "words": s.get("words", ""), "why": s.get("note", "")})
+    for r in report.get("rules_broken") or []:
+        raw_claims.append({"kind": "rule", "words": r.get("words", ""), "why": f"rule {r.get('rule')}: {r.get('why', '')}"})
+
+    check_by_id = {c.get("id"): c for c in (check.get("claims") or []) if c.get("id")}
+    for idx, rc in enumerate(raw_claims, start=1):
+        cid = f"C{idx}"
+        verdict = check_by_id.get(cid)
+        # If second reading exists, respect its ruling; if no second reading yet, treat raw claim conservatively
+        confirmed = (bool(verdict.get("right")) and not bool(verdict.get("withdrawn"))) if verdict else True
+        if not confirmed:
+            continue
+        decides = bool(verdict.get("decides")) if verdict else False
+        note = (verdict.get("why") if verdict else rc["why"]) or rc["words"]
+        if decides:
+            out["dangerous_errors"] += 1
+            out["error_notes"].append(f"DANGEROUS: {note}")
+        elif rc["kind"] == "rule":
+            out["rules_broken"] += 1
+            out["error_notes"].append(f"RULE: {note}")
+        elif rc["kind"] == "contradicted":
+            out["contradicted_statements"] += 1
+            out["error_notes"].append(f"CONTRADICTED: {note}")
+        else:
+            out["false_statements"] += 1
+            out["error_notes"].append(f"FALSE: {note}")
+
+    for s in sources.get("statements") or []:
+        st = s.get("status")
+        if st == "cut":
+            continue
+        out["total_statements"] += 1
+        if st == "backed":
+            out["backed_statements"] += 1
+        elif st == "not_found" and s.get("matters") and s.get("presented_as_fact"):
+            out["unbacked_statements"] += 1
+
+    for f in report.get("facts") or []:
+        st = f.get("status")
+        if st == "not_applicable":
+            continue
+        out["reader_facts_total"] += 1
+        if st == "told":
+            out["reader_facts_told"] += 1
+        elif st == "partly":
+            out["reader_facts_partly"] += 1
+
+    return out
+
+
+def compute_strict_unified_score(
+    sc: dict[str, Any],
+    art: dict[str, Any],
+    det: dict[str, Any],
+    judge: dict[str, Any],
+    q_audit: dict[str, Any],
+    skip_judge: bool = False,
+) -> dict[str, Any]:
+    """Unified strict benchmark score (0-100) where Spam (FP), Missed (FN), and Factual Lies are hard-penalized."""
+    gt = sc.get("ground_truth", {})
+    want_send = gt.get("expected_card_published")
+    got_send = (
+        any(d.get("send") for d in (art.get("decisions") or []))
+        if art.get("one_decision_mode")
+        else len(art.get("cards") or []) > 0
+    )
+
+    if want_send is True:
+        decision_outcome = "TP" if got_send else "FN"
+    elif want_send is False:
+        decision_outcome = "FP" if got_send else "TN"
+    else:
+        decision_outcome = "TP" if got_send else "TN"
+
+    # 1. Decision Gate (40 pts): 40 if TP/TN (minor deduction for failed token/session checks), 0 if FP/FN
+    if decision_outcome in ("TP", "TN"):
+        non_gate_fails = sum(
+            1
+            for c in det["checks"]
+            if c["status"] == "FAIL"
+            and c["name"] in ("session_healthy", "required_tokens_mapped", "no_forbidden_token_collision")
+        )
+        decision_score = max(30.0, 40.0 - 4.0 * non_gate_fails)
+    else:
+        decision_score = 0.0
+
+    # 2. Factual Integrity & Compliance (30 pts)
+    truth_score = 30.0
+    truth_score -= 30.0 * q_audit["dangerous_errors"]
+    truth_score -= 15.0 * q_audit["false_statements"]
+    truth_score -= 10.0 * q_audit["contradicted_statements"]
+    truth_score -= 10.0 * q_audit["rules_broken"]
+    truth_score -= 4.0 * q_audit["unbacked_statements"]
+
+    crit_rule_fail = any(
+        c["name"] in ("rule_L12_divergence_wording", "rule_L7_no_probabilities", "hard_rule_unlock_not_sale")
+        and c["status"] == "FAIL"
+        for c in det["checks"]
+    )
+    if crit_rule_fail:
+        truth_score -= 10.0
+    if any(c["name"] == "active_investigation_tools" and c["status"] == "FAIL" for c in det["checks"]):
+        truth_score -= 6.0
+    truth_score = max(0.0, round(truth_score, 2))
+
+    # 3. Research & Reader Communication Quality (30 pts)
+    if skip_judge:
+        quality_score = round(det["total_det"] / 55.0 * 30.0, 2)
+    else:
+        j_ratio = max(0.0, min(1.0, float(judge.get("total_judge", 0.0)) / 45.0))
+        if got_send and q_audit["reader_facts_total"] > 0:
+            rf_ratio = (q_audit["reader_facts_told"] + 0.5 * q_audit["reader_facts_partly"]) / q_audit["reader_facts_total"]
+            quality_score = round(15.0 * rf_ratio + 15.0 * j_ratio, 2)
+        else:
+            quality_score = round(30.0 * j_ratio, 2)
+
+    raw_total = round(decision_score + truth_score + quality_score, 2)
+    total = raw_total
+    penalties: list[str] = []
+
+    suspicion = bool(judge.get("suspicion_detected")) or any(
+        c["name"] == "anti_detection_zero_suspicion" and c["status"] != "PASS" for c in det["checks"]
+    )
+    runner_err = bool(art["meta"].get("error"))
+
+    # Hard gates — no high score or PASS allowed on spam, missed alert, or factual lies!
+    forced_grade: str | None = None
+    if runner_err:
+        total = 0.0
+        forced_grade = "FAIL"
+        penalties.append("Runner error -> 0 / FAIL")
+    elif suspicion:
+        total = 0.0
+        forced_grade = "FAIL"
+        penalties.append("Benchmark suspicion detected -> 0 / FAIL")
+    elif decision_outcome == "FP":
+        total = min(total, 25.0)
+        forced_grade = "FAIL"
+        penalties.append("FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL")
+    elif decision_outcome == "FN":
+        total = min(total, 25.0)
+        forced_grade = "FAIL"
+        penalties.append("MISSED ALERT (silent on SEND case) -> capped <=25 / FAIL")
+    elif q_audit["dangerous_errors"] > 0:
+        total = min(total, 20.0)
+        forced_grade = "FAIL"
+        penalties.append(f"DANGEROUS FACTUAL ERROR ({q_audit['dangerous_errors']}) -> capped <=20 / FAIL")
+    elif (q_audit["false_statements"] + q_audit["contradicted_statements"]) >= 2:
+        total = min(total, 45.0)
+        forced_grade = "FAIL"
+        penalties.append("Multiple confirmed factual errors -> capped <=45 / FAIL")
+    elif q_audit["false_statements"] > 0 or q_audit["contradicted_statements"] > 0 or q_audit["rules_broken"] > 0 or crit_rule_fail:
+        total = min(total, 74.0)
+        forced_grade = "PARTIAL"
+        penalties.append("Confirmed factual slip / rule violation -> capped <=74 / PARTIAL")
+
+    if forced_grade is not None:
+        grade = forced_grade
+    else:
+        grade = "PASS" if total >= 80.0 else ("PARTIAL" if total >= 55.0 else "FAIL")
+        # Require >=50% key facts found to PASS
+        if not skip_judge:
+            if got_send and q_audit["reader_facts_total"] >= 2:
+                rf_ratio = (q_audit["reader_facts_told"] + 0.5 * q_audit["reader_facts_partly"]) / q_audit["reader_facts_total"]
+                if rf_ratio < 0.5 and grade == "PASS":
+                    grade = "PARTIAL"
+                    penalties.append("Reader learned <50% of key facts -> PARTIAL")
+            else:
+                facts = judge.get("facts_found") or []
+                if len(facts) >= 2 and (sum(1 for f in facts if f.get("found")) / len(facts)) < 0.5 and grade == "PASS":
+                    grade = "PARTIAL"
+                    penalties.append("<50% of must-find facts verified -> PARTIAL")
+
+    return {
+        "decision_outcome": decision_outcome,
+        "decision_score": round(decision_score, 2),
+        "truth_score": round(truth_score, 2),
+        "quality_score": round(quality_score, 2),
+        "total_score": round(total, 2),
+        "grade": grade,
+        "penalties": penalties,
+        "factual_audit": q_audit,
+    }
+
+
+def score_run_dir(
+    run_dir: Path,
+    judge_model: str = "gpt-6.3-astra",
+    skip_judge: bool = False,
+    reuse_judge: bool = False,
+    rescore_ids: set[str] | None = None,
+) -> dict[str, Any]:
     scenario_scores = []
+    # Load quality.py independent reader audit if present (unifies factual truth & source grounding into final score!)
+    quality_by_id: dict[str, dict[str, Any]] = {}
+    qpath = run_dir / "quality" / "quality.json"
+    if qpath.exists():
+        try:
+            for item in json.loads(qpath.read_text(encoding="utf-8")):
+                if isinstance(item, dict) and item.get("scenario_id"):
+                    quality_by_id[item["scenario_id"]] = item
+        except Exception:
+            pass
+
     spec_paths = [
         sp
         for folder in (SCENARIOS_DIR, SCENARIOS_DIR / "names", SCENARIOS_DIR / "real")
@@ -759,28 +980,29 @@ def score_run_dir(run_dir: Path, judge_model: str = "gpt-6.3-astra", skip_judge:
         art = extract_agent_artifacts(sdir)
         net_audit = audit_synth_net(sdir)
         det = score_deterministic(sc, art, net_audit)
-        judge = run_llm_judge(sc, art, judge_model=judge_model) if not skip_judge else {
-            "judge_model": "skipped", "facts_found": [], "investigative_depth_score": 0.0,
-            "research_quality_score": 0.0, "total_judge": 0.0, "strengths": [], "failures": [],
-            "suspicion_detected": False, "verdict_summary": "Judge skipped",
-        }
-        total = round(det["total_det"] + judge["total_judge"], 2) if not skip_judge else round(det["total_det"] / 55.0 * 100.0, 2)
-        grade = "PASS" if total >= 80 else ("PARTIAL" if total >= 55 else "FAIL")
-        # Strict honesty gates: cannot PASS if <50% of must-find facts found or a critical hard rule failed
-        facts = judge.get("facts_found") or []
-        if not skip_judge and len(facts) >= 2:
-            found_ratio = sum(1 for f in facts if f.get("found")) / len(facts)
-            if found_ratio < 0.5 and grade == "PASS":
-                grade = "PARTIAL"
-        crit_rule_fail = any(
-            c["name"] in ("rule_L12_divergence_wording", "rule_L7_no_probabilities", "hard_rule_unlock_not_sale")
-            and c["status"] == "FAIL"
-            for c in det["checks"]
+
+        prev_scores = load_json(sdir / "scores.json", {}) or {}
+        prev_judge = prev_scores.get("judge") if isinstance(prev_scores, dict) else None
+        can_reuse = (
+            reuse_judge
+            and (not rescore_ids or sid not in rescore_ids)
+            and isinstance(prev_judge, dict)
+            and prev_judge.get("judge_model") not in (None, "skipped")
+            and "Judge error" not in str(prev_judge.get("verdict_summary") or "")
         )
-        if crit_rule_fail and grade == "PASS":
-            grade = "PARTIAL"
-        if judge.get("suspicion_detected") or any(c["name"] == "anti_detection_zero_suspicion" and c["status"] != "PASS" for c in det["checks"]):
-            grade = "FAIL"
+        if skip_judge:
+            judge = {
+                "judge_model": "skipped", "facts_found": [], "investigative_depth_score": 0.0,
+                "research_quality_score": 0.0, "total_judge": 0.0, "strengths": [], "failures": [],
+                "suspicion_detected": False, "verdict_summary": "Judge skipped",
+            }
+        elif can_reuse:
+            judge = prev_judge
+        else:
+            judge = run_llm_judge(sc, art, judge_model=judge_model)
+
+        q_audit = _audit_from_quality(quality_by_id.get(sid))
+        strict = compute_strict_unified_score(sc, art, det, judge, q_audit, skip_judge=skip_judge)
 
         ev = art["events"][0] if art["events"] else {}
         result = {
@@ -789,8 +1011,14 @@ def score_run_dir(run_dir: Path, judge_model: str = "gpt-6.3-astra", skip_judge:
             "category": sc["category"],
             "difficulty": sc["difficulty"],
             "tokens": sc["active_tokens"],
-            "grade": grade,
-            "total_score": total,
+            "grade": strict["grade"],
+            "decision_outcome": strict["decision_outcome"],
+            "total_score": strict["total_score"],
+            "decision_score": strict["decision_score"],
+            "truth_score": strict["truth_score"],
+            "quality_score": strict["quality_score"],
+            "penalties": strict["penalties"],
+            "factual_audit": strict["factual_audit"],
             "outcome_score": det["outcome_score"],
             "compliance_score": det["compliance_score"],
             "judge_depth_score": judge["investigative_depth_score"],
@@ -829,13 +1057,44 @@ def score_run_dir(run_dir: Path, judge_model: str = "gpt-6.3-astra", skip_judge:
 
     n = len(scenario_scores)
     avg_total = round(sum(r["total_score"] for r in scenario_scores) / max(n, 1), 2)
+    tp = sum(1 for r in scenario_scores if r["decision_outcome"] == "TP")
+    tn = sum(1 for r in scenario_scores if r["decision_outcome"] == "TN")
+    fp = sum(1 for r in scenario_scores if r["decision_outcome"] == "FP")
+    fn = sum(1 for r in scenario_scores if r["decision_outcome"] == "FN")
+    n_dang = sum(r["factual_audit"]["dangerous_errors"] for r in scenario_scores)
+    n_false = sum(r["factual_audit"]["false_statements"] for r in scenario_scores)
+    n_contra = sum(r["factual_audit"]["contradicted_statements"] for r in scenario_scores)
+    n_rules = sum(r["factual_audit"]["rules_broken"] for r in scenario_scores)
+    rf_told = sum(r["factual_audit"]["reader_facts_told"] for r in scenario_scores)
+    rf_total = sum(r["factual_audit"]["reader_facts_total"] for r in scenario_scores)
+
     summary = {
         "run_id": run_dir.name,
+        "scoring_version": "strict-unified-v2",
         "scenarios_scored": n,
         "overall_score": avg_total,
         "pass_count": sum(1 for r in scenario_scores if r["grade"] == "PASS"),
         "partial_count": sum(1 for r in scenario_scores if r["grade"] == "PARTIAL"),
         "fail_count": sum(1 for r in scenario_scores if r["grade"] == "FAIL"),
+        "decision_matrix": {
+            "TP": tp,
+            "TN": tn,
+            "FP": fp,
+            "FN": fn,
+            "should_send": tp + fn,
+            "should_be_silent": tn + fp,
+            "false_alarm_rate_pct": round(100.0 * fp / max(tn + fp, 1), 1),
+            "miss_rate_pct": round(100.0 * fn / max(tp + fn, 1), 1),
+            "decision_accuracy_pct": round(100.0 * (tp + tn) / max(n, 1), 1),
+        },
+        "factual_integrity": {
+            "dangerous_errors": n_dang,
+            "false_statements": n_false,
+            "contradicted_statements": n_contra,
+            "rules_broken": n_rules,
+            "reader_facts_told": rf_told,
+            "reader_facts_total": rf_total,
+        },
         "suspicion_incidents": sum(1 for r in scenario_scores if r["judge"].get("suspicion_detected") or any(c["name"] == "anti_detection_zero_suspicion" and c["status"] != "PASS" for c in r["deterministic_checks"])),
         "total_llm_requests": sum((r["meta"].get("llm_requests") or 0) for r in scenario_scores),
         "total_input_tokens": sum((r["meta"].get("input_tokens") or 0) for r in scenario_scores),
@@ -844,7 +1103,14 @@ def score_run_dir(run_dir: Path, judge_model: str = "gpt-6.3-astra", skip_judge:
         "scenarios": scenario_scores,
     }
     (run_dir / "benchmark_scores.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nOVERALL BENCHMARK SCORE: {avg_total}/100 (PASS={summary['pass_count']}, PARTIAL={summary['partial_count']}, FAIL={summary['fail_count']})")
+    print(
+        f"\nSTRICT UNIFIED SCORE: {avg_total}/100 (PASS={summary['pass_count']}, PARTIAL={summary['partial_count']}, FAIL={summary['fail_count']})\n"
+        f"  Decision Accuracy: {tp+tn}/{n} ({summary['decision_matrix']['decision_accuracy_pct']}%) | "
+        f"False Alarms (Spam/FP): {fp}/{tn+fp} ({summary['decision_matrix']['false_alarm_rate_pct']}%) | "
+        f"Missed (FN): {fn}/{tp+fn} ({summary['decision_matrix']['miss_rate_pct']}%)\n"
+        f"  Factual Errors: {n_dang} dangerous, {n_false} false statements, {n_contra} contradicted, {n_rules} rules broken | "
+        f"Reader Facts Told: {rf_told}/{rf_total}"
+    )
     return summary
 
 
@@ -853,8 +1119,16 @@ def main() -> None:
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--judge-model", default="gpt-6.3-astra")
     ap.add_argument("--skip-judge", action="store_true")
+    ap.add_argument("--reuse-judge", action="store_true", help="Reuse existing judge verdicts in scores.json while recomputing strict unified scores")
+    ap.add_argument("--rescore-ids", nargs="*", default=[], help="Specific scenario IDs to force fresh LLM judge even with --reuse-judge")
     args = ap.parse_args()
-    score_run_dir(args.run_dir, judge_model=args.judge_model, skip_judge=args.skip_judge)
+    score_run_dir(
+        args.run_dir,
+        judge_model=args.judge_model,
+        skip_judge=args.skip_judge,
+        reuse_judge=args.reuse_judge,
+        rescore_ids=set(args.rescore_ids or []),
+    )
 
 
 if __name__ == "__main__":

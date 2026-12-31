@@ -7,7 +7,27 @@
     "near:NEAR"
   ],
   "grade": "PASS",
-  "total_score": 95.01,
+  "decision_outcome": "TP",
+  "total_score": 90.33,
+  "decision_score": 40.0,
+  "truth_score": 22.0,
+  "quality_score": 28.33,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "small gaps",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 2,
+    "backed_statements": 18,
+    "total_statements": 20,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 2,
+    "error_notes": []
+  },
   "outcome_score": 35.0,
   "compliance_score": 20.01,
   "judge_depth_score": 24.0,
@@ -148,6 +168,7 @@
     "total_judge": 40.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MAJOR",
     "certainty": "HIGH",
@@ -174,6 +195,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 3,
     "findings_count": 0,
     "watches": [

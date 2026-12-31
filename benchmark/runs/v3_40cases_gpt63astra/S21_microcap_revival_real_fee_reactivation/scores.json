@@ -7,7 +7,27 @@
     "euler:EUL"
   ],
   "grade": "PASS",
-  "total_score": 88.01,
+  "decision_outcome": "TP",
+  "total_score": 93.5,
+  "decision_score": 40.0,
+  "truth_score": 30.0,
+  "quality_score": 23.5,
+  "penalties": [],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "small gaps",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 20,
+    "total_statements": 20,
+    "reader_facts_told": 2,
+    "reader_facts_partly": 1,
+    "reader_facts_total": 3,
+    "error_notes": []
+  },
   "outcome_score": 35.01,
   "compliance_score": 20.0,
   "judge_depth_score": 22.0,
@@ -134,6 +154,7 @@
     "total_judge": 33.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "STRUCTURAL_SHOCK",
     "certainty": "HIGH",
@@ -162,6 +183,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 3,
     "findings_count": 0,
     "watches": [

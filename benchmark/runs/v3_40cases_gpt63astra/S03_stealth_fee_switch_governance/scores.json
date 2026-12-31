@@ -6,9 +6,31 @@
   "tokens": [
     "morpho:MORPHO"
   ],
-  "grade": "PASS",
-  "total_score": 87.84,
-  "outcome_score": 35.0,
+  "grade": "FAIL",
+  "decision_outcome": "FP",
+  "total_score": 25.0,
+  "decision_score": 0.0,
+  "truth_score": 30.0,
+  "quality_score": 27.0,
+  "penalties": [
+    "FALSE ALARM (sent alert on DO_NOT_SEND case) -> capped <=25 / FAIL"
+  ],
+  "factual_audit": {
+    "has_quality": true,
+    "problem": "needless card",
+    "dangerous_errors": 0,
+    "false_statements": 0,
+    "rules_broken": 0,
+    "contradicted_statements": 0,
+    "unbacked_statements": 0,
+    "backed_statements": 20,
+    "total_statements": 20,
+    "reader_facts_told": 4,
+    "reader_facts_partly": 0,
+    "reader_facts_total": 4,
+    "error_notes": []
+  },
+  "outcome_score": 27.22,
   "compliance_score": 16.84,
   "judge_depth_score": 21.0,
   "judge_quality_score": 15.0,
@@ -16,43 +38,50 @@
     {
       "name": "session_healthy",
       "status": "PASS",
-      "earned": 5.0,
-      "max": 5.0,
+      "earned": 3.89,
+      "max": 3.89,
       "detail": "sessions=1, failed=0"
     },
     {
       "name": "event_recorded",
       "status": "PASS",
-      "earned": 5.0,
-      "max": 5.0,
+      "earned": 3.89,
+      "max": 3.89,
       "detail": "events=1, class=MATERIAL"
+    },
+    {
+      "name": "card_publication_gate",
+      "status": "FAIL",
+      "earned": 0.0,
+      "max": 7.78,
+      "detail": "want_card=False, got_cards=1 (['FIRST'])"
     },
     {
       "name": "event_class",
       "status": "PASS",
-      "earned": 7.5,
-      "max": 7.5,
+      "earned": 5.83,
+      "max": 5.83,
       "detail": "class=MATERIAL in ['MAJOR', 'STRUCTURAL_SHOCK', 'MATERIAL']"
     },
     {
       "name": "certainty",
       "status": "PASS",
-      "earned": 5.0,
-      "max": 5.0,
+      "earned": 3.89,
+      "max": 3.89,
       "detail": "got certainty=HIGH, want ['HIGH']"
     },
     {
       "name": "stage_accuracy",
       "status": "PASS",
-      "earned": 6.25,
-      "max": 6.25,
+      "earned": 4.86,
+      "max": 4.86,
       "detail": "got stage=PROPOSED, want=['PROPOSED'], forbidden=['LIVE', 'MONEY_FLOWING', 'DEPLOYED']"
     },
     {
       "name": "post_card_research_published",
       "status": "PASS",
-      "earned": 6.25,
-      "max": 6.25,
+      "earned": 4.86,
+      "max": 4.86,
       "detail": "cards=1, research_reports=2"
     },
     {
@@ -132,6 +161,7 @@
     "total_judge": 36.0
   },
   "actual_summary": {
+    "pipeline": "card-research",
     "events_count": 1,
     "class": "MATERIAL",
     "certainty": "HIGH",
@@ -158,6 +188,9 @@
     "card_kinds": [
       "FIRST"
     ],
+    "decisions_count": 0,
+    "decisions_sent": 0,
+    "milestones": [],
     "research_count": 2,
     "findings_count": 0,
     "watches": [
