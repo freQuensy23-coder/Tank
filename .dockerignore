@@ -3,6 +3,8 @@
 !go.sum
 !internal/
 !internal/**
+!pkg/
+!pkg/**
 !cmd/
 !cmd/**
 !config/
