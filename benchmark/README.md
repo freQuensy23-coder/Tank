@@ -50,18 +50,23 @@ A case of the pack `real` runs on the real internet of today, so everything late
 
 Token sheets of Tank were written on 10 November. `sheets_as_of.py` takes the later lines out for older cases.
 
-## Core Reuse (Default — Zero Flags Required)
+## Reusable Core Library (`pkg/tank`) — Pure Go Import, Zero Overlays
 
-Core reuse is the **default and only mode** of the benchmark. No flags, patches, or code copying are needed:
+Production (`cmd/tank/main.go`), offline benchmarks (`benchmark/cmd/tank-bench/main.go`), and fast multi-domain e2e tests (`pkg/tank/tank_test.go`) all directly import the **exact same production Tank core** via `import "github.com/freQuensy23-coder/Tank/pkg/tank"` — with zero Go `-overlay`, zero source-patching, and zero reflection.
+
+Every capability is injected cleanly via `tank.Spec`:
+- **Model & LLM:** `Model` (any `model_id`, natively supported by `codexgw`) or custom `LLM` (`tank.NewScriptedLLM(...)` / any provider)
+- **Web:** `WebSearch` & `WebFetch` (real Firecrawl or `tank.NewMemoryWeb(...)`)
+- **Sandbox & Tools:** real Docker sandbox (`DisableBrowser: true` natively supported) or zero-Docker `tank.NewMemorySandbox(...)`
+- **Delivery Sink:** real Telegram in prod, or `tank.NewMemorySink()` in tests/benchmarks
+- **Classifier & Clock:** real Decision-1 or `tank.AcceptAllClassifier()`, real or `tank.NewShiftedClock(...)`
+- **Domain & Prompts:** `Prompt`, `PromptNote`, `Overrides`, or `Domain: &tank.DomainSpec{...}` for **any asset class** (crypto, US equities like `nasdaq:NVDA` benchmarked against `SPY`, crude oil futures like `ice:BRENT` in `RAW` mode)
+
+To run the benchmark against the surrounding Tank checkout (zero flags required):
 
 ```bash
-# Inside any Tank checkout / branch / worktree:
 python3 benchmark/harness/runner.py
 ```
-
-By default, `harness/build_tank.py` automatically discovers the surrounding Tank core (`TANK_BENCH_REPO` → current working directory / parents → enclosing repo `benchmark/..` → nested `tank/`), compiles Tank's real Go core directly via `go build -mod=readonly -overlay ... ./cmd/tank` without modifying a single file in Tank, caches the binary in `bin/cache/` keyed by `(HEAD SHA + working-tree diff)`, applies all migrations from `<tank-dir>/internal/store/migrations/*.sql`, dynamically dumps all operational `tank.*` tables, and auto-detects both `baseline-4.0` (`cards` + `RESEARCH`) and `baseline-5.0-one-decision` (`decisions` + `milestones` + `ALERT`) pipelines across `runner.py`, `quality.py`, `scorer.py`, and `site_gen.py`.
-
-To benchmark a *different* checkout without `cd`-ing into it, you can optionally pass `--tank-dir /path/to/other-tank`.
 
 ## Run
 

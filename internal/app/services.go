@@ -31,7 +31,7 @@ import (
 )
 
 type Services struct {
-	Gateway  *codexgw.Gateway
+	Gateway  contracts.ModelGateway
 	Supply   *supply.Reader
 	Sources  *sources.Service
 	Receiver *inbox.Receiver
@@ -40,7 +40,7 @@ type Services struct {
 	Sessions *session.Service
 	Sender   *outbox.Sender
 	Timer    *timer.Timer
-	Sandbox  *sandbox.Sandbox
+	Sandbox  contracts.Sandbox
 
 	truth *truth.Service
 }
@@ -66,7 +66,10 @@ func (a *App) opsCards(chats Chats) (*opscard.Cards, *sources.Policy, error) {
 }
 
 func (a *App) Sandbox() (*sandbox.Sandbox, error) {
-	return sandbox.New(sandbox.Deps{Gen: a.Gen, Clock: a.Clock, Log: a.Log, Name: a.SandboxName})
+	return sandbox.New(sandbox.Deps{
+		Gen: a.Gen, Clock: a.Clock, Log: a.Log, Name: a.SandboxName,
+		DisableBrowser: a.Capabilities.DisableBrowser,
+	})
 }
 
 func (a *App) Gateway() (*codexgw.Gateway, error) {
@@ -119,13 +122,20 @@ func (a *App) web(capture contracts.Capture, transport http.RoundTripper) (*webs
 }
 
 func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, err error) {
-	client, err := a.Telegram()
-	if err != nil {
-		return nil, err
+	caps := a.Capabilities
+	client := caps.Telegram
+	if client == nil {
+		if client, err = a.Telegram(); err != nil {
+			return nil, err
+		}
 	}
-	chats, err := a.Chats(ctx, client)
-	if err != nil {
-		return nil, err
+	var chats Chats
+	if a.FixedChats != nil {
+		chats = *a.FixedChats
+	} else {
+		if chats, err = a.Chats(ctx, client); err != nil {
+			return nil, err
+		}
 	}
 	s := &Services{}
 	defer func() {
@@ -133,9 +143,11 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 			err = errors.Join(err, s.Close(context.WithoutCancel(ctx)))
 		}
 	}()
-	capture, err := a.CaptureClient()
-	if err != nil {
-		return nil, err
+	capture := caps.Capture
+	if capture == nil {
+		if capture, err = a.CaptureClient(); err != nil {
+			return nil, err
+		}
 	}
 	cards, policy, err := a.opsCards(chats)
 	if err != nil {
@@ -159,24 +171,43 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 	if err != nil {
 		return nil, err
 	}
-	if s.Gateway, err = a.Gateway(); err != nil {
+	if caps.Model == nil {
+		if caps.ModelGateway != nil {
+			s.Gateway = caps.ModelGateway
+		} else if s.Gateway, err = a.Gateway(); err != nil {
+			return nil, err
+		}
+	}
+	if caps.Sandbox != nil {
+		s.Sandbox = caps.Sandbox
+	} else if s.Sandbox, err = a.Sandbox(); err != nil {
 		return nil, err
 	}
-	if s.Sandbox, err = a.Sandbox(); err != nil {
-		return nil, err
+	classifier := caps.Classifier
+	if classifier == nil {
+		if classifier, err = decision1.New(decision1.Deps{Gen: a.Gen, Transport: a.Transport}); err != nil {
+			return nil, err
+		}
 	}
-	classifier, err := decision1.New(decision1.Deps{Gen: a.Gen, Transport: a.Transport})
-	if err != nil {
-		return nil, err
-	}
-	search, pages, err := a.web(capture, a.Transport)
-	if err != nil {
-		return nil, err
+	search, pages := caps.Searcher, caps.PageFetcher
+	if search == nil || pages == nil {
+		defaultSearch, defaultPages, err := a.web(capture, a.Transport)
+		if err != nil {
+			return nil, err
+		}
+		if search == nil {
+			search = defaultSearch
+		}
+		if pages == nil {
+			pages = defaultPages
+		}
 	}
 	w := &world{
 		gen: a.Gen, store: a.Store, clickhouse: a.ClickHouse, clock: a.Clock, ids: a.IDs, log: a.Log, secrets: a.Secrets,
 		lost: lost, chats: chats, capture: capture, classifier: classifier, searcher: search, pages: pages, telegram: client,
-		opsCards: cards, notices: notices, outbox: box, answers: letters, files: letters, sandbox: s.Sandbox, gateway: s.Gateway,
+		opsCards: cards, notices: notices, outbox: box, answers: letters, files: letters,
+		sandbox: s.Sandbox, gateway: s.Gateway, model: caps.Model, prompts: caps.Prompts, note: caps.PromptNote,
+		extraToolSets: caps.ExtraToolSets, tools: caps.WrapTools,
 		steps: func(m *market.Service, sessions *session.Service) []workloop.Step {
 			return append(append(m.Steps(), notices.Steps()...), sessions.Steps()...)
 		},
@@ -188,20 +219,26 @@ func (a *App) Services(ctx context.Context, lost <-chan struct{}) (_ *Services, 
 	items.pipeline = p.pipeline
 	s.Pipeline, s.Sessions, s.Sender, s.Timer, s.truth = p.pipeline, p.sessions, p.sender, p.timer, p.truth
 	budgets := ratebudget.New(a.Clock)
-	if s.Sources, err = a.sources(sources.Deps{
-		Budgets: budgets, Lost: lost, SourcePolicy: policy, OpsCards: cards, Notices: notices, Wake: s.Pipeline.Wake,
-	}); err != nil {
-		return nil, err
+	if !caps.DisableSources {
+		if s.Sources, err = a.sources(sources.Deps{
+			Budgets: budgets, Lost: lost, SourcePolicy: policy, OpsCards: cards, Notices: notices, Wake: s.Pipeline.Wake,
+		}); err != nil {
+			return nil, err
+		}
 	}
-	if s.Supply, err = supply.New(supply.Deps{
-		Store: a.Store, Gen: a.Gen, Clock: a.Clock, Log: a.Log, Budgets: budgets, Transport: a.Transport,
-	}); err != nil {
-		return nil, err
+	if !caps.DisableSupply {
+		if s.Supply, err = supply.New(supply.Deps{
+			Store: a.Store, Gen: a.Gen, Clock: a.Clock, Log: a.Log, Budgets: budgets, Transport: a.Transport,
+		}); err != nil {
+			return nil, err
+		}
 	}
 	if s.Handler, err = inbox.NewHandler(inbox.HandlerDeps{Inbox: letters, Sessions: s.Sessions, Lost: lost}); err != nil {
 		return nil, err
 	}
-	s.Receiver, err = inbox.NewReceiver(inbox.ReceiverDeps{Inbox: letters, TokenSheets: p.sheets, Stored: s.Handler.Wake})
+	if !caps.DisableTelegramPolling {
+		s.Receiver, err = inbox.NewReceiver(inbox.ReceiverDeps{Inbox: letters, TokenSheets: p.sheets, Stored: s.Handler.Wake})
+	}
 	return s, err
 }
 

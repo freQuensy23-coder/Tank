@@ -44,6 +44,7 @@ type EventAnchor struct {
 
 type Snapshot struct {
 	TokenID         string
+	BenchmarkSymbol string
 	Cutoff          time.Time
 	Assembled       time.Time
 	Anchor          *EventAnchor
@@ -60,7 +61,8 @@ type Snapshot struct {
 
 func ParseSnapshot(r record.Record) (Snapshot, error) {
 	s := Snapshot{
-		TokenID: record.Str(r, "token_id"), Assembled: AsOfAll(), Direction: r["expected_direction"],
+		TokenID: record.Str(r, "token_id"), BenchmarkSymbol: record.Str(r, "benchmark_symbol"),
+		Assembled: AsOfAll(), Direction: r["expected_direction"],
 		CaptureMetadata: record.Map(r, "capture_metadata"), Raw: r,
 	}
 	var err error

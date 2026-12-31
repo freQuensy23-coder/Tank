@@ -127,7 +127,7 @@ func (r *rehearsal) services(ctx context.Context, on *dryrun.World) (_ *dryrun.S
 	}, nil
 }
 
-func removeSessions(ctx context.Context, box *sandbox.Sandbox, sessions []string) error {
+func removeSessions(ctx context.Context, box contracts.Sandbox, sessions []string) error {
 	if box == nil {
 		return nil
 	}

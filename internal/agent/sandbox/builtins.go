@@ -70,6 +70,9 @@ func (s *Sandbox) Builtins() []contracts.BuiltinTool {
 		if s.replay && d.Name == webFetch {
 			continue
 		}
+		if s.disableBrowser && strings.HasPrefix(d.Name, "browser_") {
+			continue
+		}
 		tools = append(tools, contracts.BuiltinTool{
 			Schema: contracts.ToolSchema{Name: d.Name, Description: d.Description, Parameters: d.Parameters},
 			Run:    safely(run[d.Name], required(d.Parameters)),

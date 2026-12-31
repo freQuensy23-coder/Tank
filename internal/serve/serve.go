@@ -20,7 +20,7 @@ var (
 )
 
 func Run(ctx context.Context, a *app.App) (err error) {
-	if err := Validate(a.Gen); err != nil {
+	if err := ValidateFor(a.Gen, a.Capabilities.Telegram != nil); err != nil {
 		return err
 	}
 	if err := a.Open(ctx); err != nil {
@@ -49,8 +49,10 @@ func Run(ctx context.Context, a *app.App) (err error) {
 		return err
 	}
 	defer func() { err = errors.Join(err, services.Close(context.WithoutCancel(ctx))) }()
-	if err := services.Gateway.Preflight(ctx); err != nil {
-		return err
+	if services.Gateway != nil {
+		if err := services.Gateway.Preflight(ctx); err != nil {
+			return err
+		}
 	}
 	return perform(ctx, a, services, lock.Lost())
 }
@@ -61,11 +63,25 @@ func perform(ctx context.Context, a *app.App, s *app.Services, lost <-chan struc
 	log := a.Log.With(redact.LoggerKey, "tank.serve")
 	died := make(chan string, 1)
 	log.Info("Tank is starting", "build", a.Gen.CodeVersion(), "config", a.Gen.ConfigVersion())
-	supporting := start(all, a.Log, died, member{"model gateway", s.Gateway.Run}, member{"supply", s.Supply.Run})
+	var supportMembers []member
+	if s.Gateway != nil {
+		supportMembers = append(supportMembers, member{"model gateway", s.Gateway.Run})
+	}
+	if s.Supply != nil {
+		supportMembers = append(supportMembers, member{"supply", s.Supply.Run})
+	}
+	supporting := start(all, a.Log, died, supportMembers...)
 	working := start(all, a.Log, died, member{"pipeline", s.Pipeline.Run}, member{"telegram questions", s.Handler.Run},
 		member{"sessions", s.Sessions.Run}, member{"telegram sender", s.Sender.Run})
-	taking := start(all, a.Log, died, member{"sources", s.Sources.Run}, member{"timer", s.Timer.Run},
-		member{"telegram updates", s.Receiver.Run})
+	var takeMembers []member
+	if s.Sources != nil {
+		takeMembers = append(takeMembers, member{"sources", s.Sources.Run})
+	}
+	takeMembers = append(takeMembers, member{"timer", s.Timer.Run})
+	if s.Receiver != nil {
+		takeMembers = append(takeMembers, member{"telegram updates", s.Receiver.Run})
+	}
+	taking := start(all, a.Log, died, takeMembers...)
 	var result error
 	select {
 	case <-ctx.Done():

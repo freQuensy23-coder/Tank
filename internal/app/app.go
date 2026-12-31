@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/freQuensy23-coder/Tank/internal/agent/loop"
 	"github.com/freQuensy23-coder/Tank/internal/captureclient"
 	"github.com/freQuensy23-coder/Tank/internal/clickhouse"
 	"github.com/freQuensy23-coder/Tank/internal/clock"
@@ -23,6 +24,27 @@ const (
 	mostConnections   = 16
 )
 
+// Capabilities configures pluggable dependencies for Tank's core runtime.
+// Every field is optional: nil fields fall back to production adapters.
+type Capabilities struct {
+	Model                  loop.Model
+	ModelGateway           contracts.ModelGateway
+	Sandbox                contracts.Sandbox
+	DisableBrowser         bool
+	Searcher               contracts.Searcher
+	PageFetcher            contracts.PageFetcher
+	Classifier             contracts.Classifier
+	Telegram               contracts.TelegramClient
+	Capture                contracts.Capture
+	Prompts                contracts.Prompts
+	PromptNote             string
+	ExtraToolSets          []contracts.ToolSet
+	WrapTools              func(contracts.ToolSet) contracts.ToolSet
+	DisableSources         bool
+	DisableSupply          bool
+	DisableTelegramPolling bool
+}
+
 type Options struct {
 	Environment    config.Source
 	DotEnv         string
@@ -32,6 +54,9 @@ type Options struct {
 	Capture        captureclient.Deps
 	MarketDatabase string
 	SandboxName    string
+	Generation     *config.Generation
+	FixedChats     *Chats
+	Capabilities   Capabilities
 }
 
 type App struct {
@@ -56,6 +81,11 @@ func Load(o Options) (*App, error) {
 	}
 	a := &App{Options: o, Secrets: redact.NewSet(), IDs: clock.SystemIDs{Clock: o.Clock}}
 	a.Log = slog.New(redact.NewHandler(o.Stderr, a.Secrets, slog.LevelInfo))
+	if o.Generation != nil {
+		a.Gen = o.Generation
+		a.Secrets.Add(o.Generation.Settings().Secrets()...)
+		return a, nil
+	}
 	var dotenv config.Source
 	if o.DotEnv != "" {
 		var err error

@@ -241,6 +241,47 @@ def ensure_tank_child(tank_dir: Path | None = None, force: bool = False) -> Tank
             patches_applied=patches,
         )
 
+    # Fast, pure-import path: when the Tank checkout includes `benchmark/cmd/tank-bench`
+    # (which directly imports production `pkg/tank`), compile with plain `go build` — ZERO overlay, ZERO patches!
+    native_cmd = tank_dir / "benchmark" / "cmd" / "tank-bench" / "main.go"
+    go_bin = _find_go()
+    tmp_out = CACHE_DIR / f".tmp-{out_bin.name}-{os.getpid()}"
+    if native_cmd.exists():
+        cmd = [go_bin, "build", "-mod=readonly", "-o", str(tmp_out), "./benchmark/cmd/tank-bench"]
+        res = subprocess.run(cmd, cwd=str(tank_dir), capture_output=True, text=True)
+        if res.returncode != 0:
+            tmp_out.unlink(missing_ok=True)
+            raise RuntimeError(
+                f"go build ./benchmark/cmd/tank-bench failed for {tank_dir}:\nCMD: {' '.join(cmd)}\nSTDOUT: {res.stdout}\nSTDERR: {res.stderr}"
+            )
+        os.replace(tmp_out, out_bin)
+        os.chmod(out_bin, 0o755)
+        meta_path.write_text(
+            json.dumps(
+                {
+                    "tank_dir": str(tank_dir),
+                    "sha": sha,
+                    "branch": branch,
+                    "dirty": dirty,
+                    "prompt_version": prompt_version,
+                    "patches_applied": [],
+                    "build_mode": "pure-go-import",
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return TankBuild(
+            tank_dir=tank_dir,
+            binary=out_bin,
+            sha=sha,
+            branch=branch,
+            dirty=dirty,
+            prompt_version=prompt_version,
+            cached=False,
+            patches_applied=[],
+        )
+
     patches_applied: list[str] = []
     with tempfile.TemporaryDirectory(prefix="tank-overlay-") as tmp:
         tmp_dir = Path(tmp)

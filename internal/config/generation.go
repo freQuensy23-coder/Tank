@@ -32,7 +32,7 @@ type AgentSettings struct {
 	CompactionTokens int
 }
 
-func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
+func NewGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
 	captured := make(map[string][]byte, len(files))
 	for name, content := range files {
 		clean, err := configName(name)
@@ -42,6 +42,29 @@ func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeV
 		captured[clean] = slices.Clone(content)
 	}
 	return newGeneration(s, captured, configVersion, codeVersion)
+}
+
+func NewTestGeneration(s Settings, files map[string][]byte, configVersion, codeVersion string) (*Generation, error) {
+	return NewGeneration(s, files, configVersion, codeVersion)
+}
+
+func (g *Generation) WithOverrides(s Settings, overrides map[string][]byte) (*Generation, error) {
+	files := make(map[string][]byte, len(g.captured)+len(overrides))
+	for name, content := range g.captured {
+		files[name] = slices.Clone(content)
+	}
+	for name, content := range overrides {
+		clean, err := configName(name)
+		if err != nil {
+			return nil, err
+		}
+		if content == nil {
+			delete(files, clean)
+		} else {
+			files[clean] = slices.Clone(content)
+		}
+	}
+	return newGeneration(s, files, "", g.codeVersion)
 }
 
 func newGeneration(s Settings, captured map[string][]byte, configVersion, codeVersion string) (*Generation, error) {

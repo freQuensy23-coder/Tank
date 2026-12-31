@@ -74,13 +74,31 @@ func NewRegistry(s Snapshot) Registry {
 	ofSymbol := func(symbol string) string {
 		return chosen(func(tokenID string) bool { return symbols[tokenID] == symbol })
 	}
+	benchSym := pytext.Upper(strings.TrimSpace(s.BenchmarkSymbol))
+	if benchSym == "" {
+		benchSym = "BTC"
+	}
+	isRawBench := benchSym == "RAW"
+	benchInstr := ""
+	if !isRawBench {
+		benchInstr = ofSymbol(benchSym)
+	}
 	r := Registry{
-		TokenID: s.TokenID, Symbol: symbols[s.TokenID], BTC: ofSymbol("BTC"), ETH: ofSymbol("ETH"),
-		Benchmark: symbols[s.TokenID] == "BTC",
+		TokenID: s.TokenID, Symbol: symbols[s.TokenID], BTC: benchInstr, ETH: ofSymbol("ETH"),
+		Benchmark: isRawBench || symbols[s.TokenID] == benchSym,
 	}
 	for id := range spot {
 		if owners[id] == s.TokenID {
 			r.Candidates = append(r.Candidates, id)
+		}
+	}
+	if len(r.Candidates) == 0 {
+		// Support futures-only instruments (e.g. commodity contracts like ice:BRENT with Market="FUTURES")
+		// without changing crypto behavior for PERP_LINEAR-only snapshots.
+		for _, i := range s.Instruments {
+			if i.TokenID == s.TokenID && i.InstrumentID != "" && i.Market == "FUTURES" {
+				r.Candidates = append(r.Candidates, i.InstrumentID)
+			}
 		}
 	}
 	slices.Sort(r.Candidates)

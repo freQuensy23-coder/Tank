@@ -186,7 +186,7 @@ func (g *Gateway) answer(ctx context.Context, body io.Reader) (*reply, error) {
 	if err != nil {
 		return nil, err
 	}
-	translated, err := translate(original)
+	translated, err := translateFor(original, g.allowedModel)
 	if err != nil {
 		return nil, err
 	}
