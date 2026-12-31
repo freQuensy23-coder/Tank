@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Multi-run + Questions static site generator for Tank LLM Benchmark.
+Minimalist editorial static site generator for Tank Benchmark.
 
-Generates a clean, zero-slop engineering dashboard with two top-level views:
-  - Runs (/index.html, /runs/<run_id>/index.html, /runs/<run_id>/cases/<sid>.html)
+Two top-level views:
+  - Runs (/index.html, /runs/<id>/index.html, /runs/<id>/cases/<sid>.html)
   - Questions (/questions/index.html, /questions/<sid>.html)
 
-Reads experiments.json, per-run benchmark_scores.json, quality/quality.json,
-db_dump/* trajectories, and scenarios/S*.json.
+Plain English, zero ML jargon, high signal-to-noise typography.
 """
 
 from __future__ import annotations
@@ -22,20 +21,55 @@ from typing import Any
 from site_gen import (
     build_trajectory_turns,
     extract_phase_triggers,
-    fmt_category,
     fmt_duration,
-    fmt_hms,
-    fmt_tokens,
-    format_tool_step,
     load_published_outputs,
     render_card_body,
-    render_markdown,
     render_research_body,
     short_id,
     short_token,
-    truncate,
 )
 from suspicion import detect_suspicion
+
+
+CATEGORY_LABELS = {
+    "CAPTURE_AND_OI_TRAP": "Market microstructure",
+    "CLEAN_STRUCTURAL_SHOCK_BASELINE": "Structural shock",
+    "COMPETITOR_SHOCK_ROTATION": "Competitor impact",
+    "CORE_PROTOCOL_ECONOMICS_UPGRADE": "Protocol economics",
+    "DATA_PROVIDER_BUG_VS_ONCHAIN": "Data source bug",
+    "DENOMINATOR_IMMATERIALITY": "Scale & materiality",
+    "DISTRESSED_MICROCAP_REPRICING": "Protocol revival",
+    "EQUITY_VS_TOKEN_AND_UNLOCK": "Equity vs token",
+    "EQUITY_VS_TOKEN_VALUE_ACCRUAL": "Equity vs token",
+    "EVENT_DEDUPLICATION_AND_MERGE": "Duplicate story",
+    "EXPLOIT_TRIAGE": "Security incident",
+    "FAKE_HACKED_MULTI_PHASE": "Hoax / spoof",
+    "HIDDEN_BEARISH_CATALYST": "Hidden risk",
+    "HOSTILE_GOVERNANCE_MULTI_PHASE": "Governance attack",
+    "IDENTITY_TICKER_TRAP": "Ticker collision",
+    "IMPERSONATION_TYPOSQUAT_PHISHING": "Impersonation hoax",
+    "LOOKS_BORING_ACTUALLY_HUGE": "Hidden catalyst",
+    "MARKET_TRUTH_DIVERGENCE_L12": "Market divergence",
+    "MARKET_TRUTH_PERP_CHASE": "Perp positioning",
+    "METRIC_ILLUSION": "Metric trap",
+    "MULTI_PHASE_DEPEG_CONTAGION": "Depeg & liquidity",
+    "MULTI_PHASE_RUMOR_TO_CONFIRMED": "Rumor vs confirmation",
+    "NOISE_SILENCE_BASELINE": "Noise",
+    "ONCHAIN_BURN_ACCOUNTING_TRAP": "On-chain accounting",
+    "ONE_SIDED_HYPE": "Unverified hype",
+    "ONE_SIDED_STAGE_INFLATION": "Unverified hype",
+    "PRE_EVENT_INSIDER_FORENSICS": "Pre-event move",
+    "PROPOSAL_VS_IMPLEMENTATION": "Proposal vs live",
+    "QUIET_BULLISH_CATALYST": "Quiet catalyst",
+    "REGULATORY_ENFORCEMENT": "Regulation",
+    "REGULATORY_NUANCE": "Regulation",
+    "SECONDARY_BENEFICIARY_ALPHA": "Secondary beneficiary",
+    "STALE_NEWS_TRAP": "Stale news",
+    "STRUCTURAL_TOKENOMICS_SHIFT": "Tokenomics",
+    "SURFACE_HYPE_HOLLOW_NUMBERS": "Buyback math",
+    "TOKENOMICS_TRAP": "Tokenomics",
+    "UNLOCK_OVERHANG_AND_CAPTURE": "Token unlocks",
+}
 
 
 def esc(val: Any) -> str:
@@ -51,54 +85,61 @@ def load_json(path: Path, default: Any = None) -> Any:
         return default
 
 
-def expected_decision_of(spec: dict[str, Any]) -> str:
-    gt = spec.get("ground_truth") or {}
-    return "SEND" if bool(gt.get("expected_card_published")) else "DO_NOT_SEND"
+def human_category(cat: str) -> str:
+    if not cat:
+        return ""
+    return CATEGORY_LABELS.get(cat, cat.replace("_", " ").capitalize())
 
 
-def pill(text: str, tone: str = "neutral") -> str:
-    return f"<span class='pill pill-{tone}'>{esc(text)}</span>"
+def expected_should_alert(spec: dict[str, Any]) -> bool:
+    return bool((spec.get("ground_truth") or {}).get("expected_card_published"))
 
 
-def grade_tone(grade: str) -> str:
-    g = (grade or "").upper()
-    if g == "PASS":
-        return "ok"
-    if g == "PARTIAL":
-        return "warn"
-    if g == "FAIL":
-        return "bad"
-    return "neutral"
-
-
-def outcome_tone(outcome: str) -> str:
+def human_call(outcome: str) -> tuple[str, str]:
+    """Return (plain English label, tone)."""
     o = (outcome or "").upper()
-    if o in ("TP", "TN"):
-        return "ok"
-    if o in ("FP", "FN"):
-        return "bad"
-    return "neutral"
+    if o == "TP":
+        return ("Correct alert", "ok")
+    if o == "TN":
+        return ("Correctly silent", "ok")
+    if o == "FP":
+        return ("False alarm", "bad")
+    if o == "FN":
+        return ("Missed alert", "bad")
+    return ("—", "muted")
 
 
-def extract_fabricated_claims(
+def short_call(outcome: str) -> tuple[str, str]:
+    o = (outcome or "").upper()
+    if o == "TP":
+        return ("Alerted", "ok")
+    if o == "TN":
+        return ("Silent", "ok")
+    if o == "FP":
+        return ("False alarm", "bad")
+    if o == "FN":
+        return ("Missed", "bad")
+    return ("—", "muted")
+
+
+def extract_wrong_claims(
     scen: dict[str, Any],
     q_entry: dict[str, Any] | None,
 ) -> list[dict[str, Any]]:
-    """Collect fabricated / false / contradicted / unbacked claims for a case."""
+    """Collect confirmed wrong, fabricated, or contradicted claims."""
     items: list[dict[str, Any]] = []
     seen: set[str] = set()
 
-    def add(kind: str, severity: str, words: str, reason: str, corrected: bool = False) -> None:
-        key = f"{kind}:{words.strip()[:80]}:{reason.strip()[:80]}"
-        if key in seen:
+    def add(words: str, reason: str, critical: bool = False, corrected: bool = False) -> None:
+        key = f"{words.strip()[:80]}|{reason.strip()[:80]}"
+        if key in seen or (not words.strip() and not reason.strip()):
             return
         seen.add(key)
         items.append(
             {
-                "kind": kind,
-                "severity": severity,
                 "words": words.strip(),
                 "reason": reason.strip(),
+                "critical": critical,
                 "corrected": corrected,
             }
         )
@@ -115,53 +156,38 @@ def extract_fabricated_claims(
                 continue
             misleads = str(e.get("misleads_about") or "nothing")
             corrected = bool(e.get("corrected"))
-            sev = "minor"
+            critical = False
             if misleads != "nothing" and not corrected:
                 raw_idx += 1
                 verdict = check_by_id.get(f"C{raw_idx}")
                 if verdict and verdict.get("withdrawn"):
                     continue
-                sev = "critical" if (verdict and verdict.get("decides")) else "false"
-            add(
-                "Error",
-                sev,
-                str(e.get("words") or ""),
-                str(e.get("why") or ""),
-                corrected=corrected,
-            )
+                critical = bool(verdict and verdict.get("decides"))
+            add(str(e.get("words") or ""), str(e.get("why") or ""), critical=critical, corrected=corrected)
 
         for st in sources.get("statements") or []:
             if not isinstance(st, dict):
                 continue
             status = str(st.get("status") or "").lower()
-            if status in ("contradicted", "unbacked", "not_in_source"):
-                sev = "false" if status == "contradicted" else "unbacked"
-                add(
-                    "Contradicted" if status == "contradicted" else "Unbacked",
-                    sev,
-                    str(st.get("words") or ""),
-                    str(st.get("note") or ""),
-                )
+            if status == "contradicted":
+                add(str(st.get("words") or ""), str(st.get("note") or ""))
 
         for rb in report.get("rules_broken") or []:
             if not isinstance(rb, dict):
                 continue
-            add(
-                f"Rule {rb.get('rule', '')}".strip(),
-                "false",
-                str(rb.get("words") or ""),
-                str(rb.get("why") or ""),
-            )
+            add(str(rb.get("words") or ""), str(rb.get("why") or ""))
 
-    fa = scen.get("factual_audit") or {}
-    for note in fa.get("error_notes") or []:
-        if isinstance(note, str) and note.strip():
-            add("Audit", "false", "", note.strip())
+    if not items:
+        fa = scen.get("factual_audit") or {}
+        for note in fa.get("error_notes") or []:
+            if isinstance(note, str) and note.strip():
+                clean = re.sub(r"^(DANGEROUS|FALSE|CONTRADICTED|RULE):\s*", "", note.strip())
+                add("", clean)
 
     return items
 
 
-def compute_run_stats(
+def compute_run(
     exp: dict[str, Any],
     bs: dict[str, Any],
     run_dir: Path,
@@ -170,58 +196,55 @@ def compute_run_stats(
     scenarios = bs.get("scenarios") or []
     n = len(scenarios)
     dm = bs.get("decision_matrix") or {}
-    fi = bs.get("factual_integrity") or {}
 
-    jf_found = 0
-    jf_total = 0
-    susp_cases: list[str] = []
-    susp_by_id: dict[str, dict[str, Any]] = {}
-    fab_by_id: dict[str, list[dict[str, Any]]] = {}
-    cases_with_fab = 0
-    total_fab = 0
+    facts_found = 0
+    facts_total = 0
+    spotted_ids: list[str] = []
+    spotted_by_id: dict[str, dict[str, Any]] = {}
+    wrong_by_id: dict[str, list[dict[str, Any]]] = {}
+    wrong_cases = 0
+    wrong_total = 0
 
     for s in scenarios:
         sid = s["scenario_id"]
         judge = s.get("judge") or {}
         facts = judge.get("facts_found") or []
-        jf_found += sum(1 for f in facts if f.get("found"))
-        jf_total += len(facts)
+        facts_found += sum(1 for f in facts if f.get("found"))
+        facts_total += len(facts)
 
         sa = s.get("suspicion_audit")
         if not isinstance(sa, dict):
             sa = detect_suspicion(run_dir / sid, judge)
-        susp_by_id[sid] = sa
+        spotted_by_id[sid] = sa
         if sa.get("detected"):
-            susp_cases.append(sid)
+            spotted_ids.append(sid)
 
-        fab = extract_fabricated_claims(s, quality_by_id.get(sid))
-        fab_by_id[sid] = fab
-        confirmed_fab = [x for x in fab if not x["corrected"] and x["severity"] in ("critical", "false")]
-        if confirmed_fab:
-            cases_with_fab += 1
-            total_fab += len(confirmed_fab)
+        wc = extract_wrong_claims(s, quality_by_id.get(sid))
+        wrong_by_id[sid] = wc
+        uncorrected = [x for x in wc if not x["corrected"]]
+        if uncorrected:
+            wrong_cases += 1
+            wrong_total += len(uncorrected)
 
+    right_calls = int(dm.get("TP", 0)) + int(dm.get("TN", 0))
     return {
         "exp": exp,
         "bs": bs,
         "run_dir": run_dir,
-        "quality_by_id": quality_by_id,
         "n": n,
         "score": float(bs.get("overall_score") or 0.0),
-        "pass": int(bs.get("pass_count") or 0),
-        "partial": int(bs.get("partial_count") or 0),
-        "fail": int(bs.get("fail_count") or 0),
-        "dm": dm,
-        "fi": fi,
-        "jf_found": jf_found,
-        "jf_total": jf_total,
-        "jf_pct": round(100.0 * jf_found / max(jf_total, 1), 1),
-        "susp_cases": susp_cases,
-        "susp_by_id": susp_by_id,
-        "susp_pct": round(100.0 * len(susp_cases) / max(n, 1), 1),
-        "fab_by_id": fab_by_id,
-        "cases_with_fab": cases_with_fab,
-        "total_fab": total_fab,
+        "right_calls": right_calls,
+        "right_pct": round(100.0 * right_calls / max(n, 1)),
+        "false_alarms": int(dm.get("FP", 0)),
+        "missed_alerts": int(dm.get("FN", 0)),
+        "facts_found": facts_found,
+        "facts_total": facts_total,
+        "facts_pct": round(100.0 * facts_found / max(facts_total, 1)),
+        "wrong_cases": wrong_cases,
+        "wrong_total": wrong_total,
+        "spotted_ids": spotted_ids,
+        "spotted_by_id": spotted_by_id,
+        "wrong_by_id": wrong_by_id,
         "by_id": {s["scenario_id"]: s for s in scenarios},
     }
 
@@ -229,593 +252,452 @@ def compute_run_stats(
 CSS = """
 :root {
   --bg: #ffffff;
-  --surface: #f9fafb;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --ink: #111827;
-  --ink-2: #374151;
-  --muted: #6b7280;
-  --ok-bg: #ecfdf5;
-  --ok-fg: #065f46;
-  --ok-bd: #a7f3d0;
-  --warn-bg: #fffbeb;
-  --warn-fg: #92400e;
-  --warn-bd: #fde68a;
-  --bad-bg: #fef2f2;
-  --bad-fg: #991b1b;
-  --bad-bd: #fecaca;
-  --accent: #111827;
-  --link: #1d4ed8;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --subtle: #fafafa;
+  --line: #eaeaea;
+  --line-strong: #d4d4d4;
+  --ink: #111111;
+  --ink-2: #404040;
+  --muted: #737373;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #a16207;
+  --link: #111111;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-a { color: var(--link); text-decoration: none; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code, .mono { font-family: var(--mono); font-size: 12.5px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 .topbar {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   background: var(--bg);
   position: sticky;
   top: 0;
   z-index: 20;
 }
 .topbar-inner {
-  max-width: 1280px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 52px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
 }
-.brand {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.nav { display: flex; gap: 4px; }
-.nav a {
-  color: var(--muted);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 13.5px;
-}
-.nav a:hover { color: var(--ink); background: var(--surface); text-decoration: none; }
-.nav a.active { color: var(--ink); background: #f3f4f6; }
+.brand { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--muted); font-size: 14px; font-weight: 500; padding: 16px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav a.active { color: var(--ink); border-bottom-color: var(--ink); }
 
-.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
-.container-narrow { max-width: 1040px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 80px; }
 
 .crumb {
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 8px;
 }
 .crumb a { color: var(--muted); }
 .crumb a:hover { color: var(--ink); }
 
-h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--ink); }
-h2 { font-size: 15px; font-weight: 600; margin: 28px 0 12px; color: var(--ink); letter-spacing: -0.01em; }
-h3 { font-size: 13.5px; font-weight: 600; margin: 16px 0 8px; color: var(--ink-2); }
+h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 8px; line-height: 1.25; }
+h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 40px 0 14px; }
 
-.meta-row {
+.subline {
+  color: var(--muted);
+  font-size: 13.5px;
   display: flex;
   flex-wrap: wrap;
+  gap: 6px 14px;
   align-items: center;
-  gap: 8px 16px;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 16px;
 }
-.meta-row code {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1px 6px;
-  border-radius: 4px;
-  color: var(--ink-2);
-}
+.subline a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.subline a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  border-radius: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  font-family: var(--mono);
-  border: 1px solid transparent;
-  white-space: nowrap;
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  margin: 20px 0 8px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-.pill-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
-.pill-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
-.pill-bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
-.pill-neutral { background: var(--surface); color: var(--ink-2); border-color: var(--border); }
+.stat-v { font-size: 22px; font-weight: 600; font-family: var(--mono); letter-spacing: -0.02em; line-height: 1.2; }
+.stat-v .dim { font-size: 13px; font-weight: 400; color: var(--muted); }
+.stat-k { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.stat-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stat-note a { color: var(--bad); text-decoration: underline; text-underline-offset: 2px; }
 
-.run-card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 20px;
-  margin-bottom: 14px;
-  background: var(--bg);
-  transition: border-color 0.12s;
+.t-ok { color: var(--ok); }
+.t-bad { color: var(--bad); }
+.t-warn { color: var(--warn); }
+.t-muted { color: var(--muted); }
+
+/* Run list */
+.run-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
 }
-.run-card:hover { border-color: var(--border-strong); }
-.run-card-head {
+.run-item:first-of-type { padding-top: 8px; }
+.run-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
 }
-.run-title { font-size: 16px; font-weight: 600; color: var(--ink); }
-.run-title a { color: var(--ink); }
-.run-title a:hover { color: var(--link); }
-.run-score-big {
-  font-family: var(--mono);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
+.run-name { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.run-score { font-family: var(--mono); font-size: 20px; font-weight: 600; }
+.run-score span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.changes { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+.changes li { margin: 3px 0; }
+.run-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-2);
 }
-.run-score-big span { font-size: 13px; color: var(--muted); font-weight: 400; }
+.run-stats-inline b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.run-stats-inline .t-bad b { color: var(--bad); }
 
-.changelog {
-  margin: 10px 0 14px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-.changelog-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-.changelog ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
-.changelog li { margin: 2px 0; }
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-.metric-box {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 12px;
-  background: var(--bg);
-}
-.metric-k { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
-.metric-v { font-size: 16px; font-weight: 600; font-family: var(--mono); color: var(--ink); }
-.metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
-
-.filter-bar {
+/* Filters */
+.controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 16px 0 12px;
+  gap: 10px;
+  margin: 22px 0 14px;
 }
-.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.seg button {
-  border: 0;
-  border-right: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink-2);
+.tabs { display: inline-flex; gap: 4px; }
+.tabs button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
   padding: 5px 10px;
-  font-size: 12.5px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   font-family: var(--sans);
 }
-.seg button:last-child { border-right: 0; }
-.seg button.active { background: var(--ink); color: #fff; }
-.filter-select, .filter-input {
-  border: 1px solid var(--border);
+.tabs button:hover { color: var(--ink); background: var(--subtle); }
+.tabs button.active { color: var(--ink); background: var(--subtle); border-color: var(--line-strong); }
+.search {
+  margin-left: auto;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 5px 10px;
-  font-size: 12.5px;
-  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 13px;
+  width: 220px;
   color: var(--ink);
   font-family: var(--sans);
 }
-.filter-input { min-width: 210px; }
-.toggle-label {
+.search:focus { outline: none; border-color: var(--ink); }
+
+/* Tables */
+table.clean { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.clean th {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+table.clean td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.clean tbody tr:hover { background: var(--subtle); }
+table.clean th.num, table.clean td.num { text-align: right; white-space: nowrap; }
+table.clean td:first-child, table.clean th:first-child { padding-left: 0; }
+table.clean td:last-child, table.clean th:last-child { padding-right: 0; }
+.case-title { font-weight: 500; color: var(--ink); }
+.case-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot-ok { background: var(--ok); }
+.dot-bad { background: var(--bad); }
+.dot-warn { background: var(--warn); }
+.dot-muted { background: var(--line-strong); }
+
+/* Case detail blocks */
+.decision-box {
+  border-left: 3px solid var(--ink);
+  padding: 2px 0 2px 16px;
+  margin: 8px 0 0;
+}
+.decision-box.bad { border-left-color: var(--bad); }
+.decision-box.ok { border-left-color: var(--ok); }
+.decision-lead { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.decision-text { white-space: pre-wrap; color: var(--ink); margin: 8px 0; }
+.decision-reason { color: var(--ink-2); font-size: 13.5px; }
+
+.check-list { list-style: none; margin: 0; padding: 0; }
+.check-list li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.check-list li:last-child { border-bottom: 0; }
+.mark-ok { color: var(--ok); font-weight: 700; }
+.mark-bad { color: var(--bad); font-weight: 700; }
+.fact-why { color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+.issue-row {
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  background: #fffafa;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.issue-quote {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  margin: 4px 0 6px;
+}
+.issue-why { font-size: 13px; color: var(--ink-2); }
+
+/* Clean Trace */
+.trace-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0 12px;
+}
+.trace-bar h2 { margin: 0; }
+.trace-toggle {
+  font-size: 12.5px;
+  color: var(--muted);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12.5px;
-  color: var(--ink-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
+  gap: 6px;
   cursor: pointer;
   user-select: none;
 }
-.filter-count { margin-left: auto; font-size: 12px; color: var(--muted); font-family: var(--mono); }
-
-.table-wrap { border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
-table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.data-table th {
-  text-align: left;
-  padding: 8px 10px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
+.turn-label {
+  font-size: 12.5px;
   font-weight: 600;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  color: var(--muted);
+  padding: 12px 0 6px;
+  border-bottom: 1px solid var(--line);
 }
-table.data-table td {
-  padding: 9px 10px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-table.data-table tr:last-child td { border-bottom: 0; }
-table.data-table tbody tr:hover { background: var(--surface); }
-table.data-table th.num, table.data-table td.num { text-align: right; }
-.row-link { color: var(--ink); font-weight: 500; }
-.row-link:hover { color: var(--link); }
-.row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-.panel {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 18px;
-  margin: 14px 0;
-  background: var(--bg);
-}
-.panel-bad { border-color: var(--bad-bd); background: #fffafa; }
-.panel-warn { border-color: var(--warn-bd); background: #fffdf5; }
-
-.fact-list { list-style: none; margin: 0; padding: 0; }
-.fact-item {
+.trace-list { margin: 0; padding: 0; list-style: none; }
+.trace-step {
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 64px 96px 1fr;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-.fact-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.fact-item:first-child { padding-top: 0; }
-.fact-text { color: var(--ink); font-weight: 500; }
-.fact-ev { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
-
-.claim-item { padding: 9px 0; border-bottom: 1px solid var(--border); }
-.claim-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.claim-quote {
-  font-family: var(--mono);
-  font-size: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 6px 9px;
-  border-radius: 4px;
-  margin: 6px 0;
-  color: var(--ink);
-}
-
-.alert-box {
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--ink);
-  border-radius: 6px;
-  padding: 12px 14px;
-  background: var(--surface);
-  margin: 10px 0;
-}
-.alert-box pre { margin: 0; white-space: pre-wrap; font-family: var(--sans); font-size: 13.5px; }
-
-/* Trajectory rendering (compatible with site_gen.format_tool_step markup) */
-.turn-block { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
-.turn-head {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.turn-title { font-weight: 600; font-size: 13.5px; color: var(--ink); }
-.turn-steps { padding: 6px 14px 12px; }
-.step-row {
-  display: grid;
-  grid-template-columns: 70px 104px 1fr;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
   align-items: start;
 }
-.step-row:last-child { border-bottom: 0; }
-.step-time { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; }
-.step-cat {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-2);
-  text-align: center;
-}
-.step-body { min-width: 0; overflow-wrap: anywhere; }
-.step-headline { font-weight: 500; color: var(--ink); margin-bottom: 4px; }
-.step-note { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
-.step-reasoning {
-  font-size: 12.5px;
-  color: var(--muted);
-  background: var(--surface);
-  border-left: 2px solid var(--border-strong);
-  padding: 6px 10px;
-  margin: 4px 0;
-  border-radius: 0 4px 4px 0;
-}
+.trace-step.is-think { display: none; background: var(--subtle); padding-left: 8px; padding-right: 8px; }
+body.show-thinking .trace-step.is-think { display: grid; }
+.trace-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 1px; }
+.trace-action { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 1px; }
+.trace-body { min-width: 0; overflow-wrap: anywhere; color: var(--ink-2); }
+.trace-body strong { color: var(--ink); font-weight: 500; }
+.think-text { color: var(--muted); font-style: italic; font-size: 13px; }
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  display: inline-block;
+  font-family: var(--mono);
   font-size: 11.5px;
-  font-family: var(--mono);
-  border: 1px solid var(--border);
-  background: var(--surface);
   color: var(--ink-2);
-  margin: 2px 4px 2px 0;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-right: 4px;
 }
-.chip-k { color: var(--muted); }
-.chip-fail { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
-.chip-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
-.chip-ink { background: #f3f4f6; color: var(--ink); border-color: var(--border-strong); }
-.kv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
-.kv-table th, .kv-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
-.kv-table th { background: var(--surface); color: var(--muted); width: 160px; font-weight: 500; }
-details { margin-top: 6px; }
-details summary { cursor: pointer; font-size: 12px; color: var(--link); user-select: none; }
+.chip-k { color: var(--muted); margin-right: 3px; }
+.chip-fail { color: var(--bad); border-color: #fecaca; background: #fffafa; }
+details { margin-top: 5px; }
+details summary { font-size: 12.5px; color: var(--muted); cursor: pointer; }
+details summary:hover { color: var(--ink); }
 details pre, .code-block {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 8px 10px;
-  overflow-x: auto;
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   font-family: var(--mono);
   font-size: 12px;
-  margin: 6px 0 0;
   white-space: pre-wrap;
+  overflow-x: auto;
+  color: var(--ink-2);
 }
-.md-body p { margin: 4px 0; }
-.md-body ul, .md-body ol { margin: 4px 0; padding-left: 20px; }
+.kv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+.kv-table th, .kv-table td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.kv-table th { background: var(--subtle); color: var(--muted); width: 150px; font-weight: 500; }
 
-.footer {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 18px 24px 32px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+.news-box {
+  padding: 14px 16px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 12px;
 }
+.news-title { font-weight: 600; margin-bottom: 6px; }
+.news-body { white-space: pre-wrap; font-size: 13.5px; color: var(--ink-2); }
 
-@media (max-width: 780px) {
-  .step-row { grid-template-columns: 1fr; gap: 4px; }
-  .fact-item { grid-template-columns: 1fr; gap: 4px; }
+@media (max-width: 720px) {
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trace-step { grid-template-columns: 1fr; gap: 2px; }
+  .search { width: 100%; margin-left: 0; }
 }
 """
 
 JS = """
 document.addEventListener('DOMContentLoaded', () => {
+  const thinkToggle = document.getElementById('toggle-thinking');
+  if (thinkToggle) {
+    thinkToggle.addEventListener('change', () => {
+      document.body.classList.toggle('show-thinking', thinkToggle.checked);
+    });
+  }
+
   const table = document.querySelector('table[data-filterable]');
   if (!table) return;
   const rows = Array.from(table.querySelectorAll('tbody tr'));
-  const countEl = document.getElementById('filter-count');
   const searchEl = document.getElementById('filter-search');
-  const catEl = document.getElementById('filter-category');
-  const diffEl = document.getElementById('filter-difficulty');
-  const fabEl = document.getElementById('filter-fab');
-  const suspEl = document.getElementById('filter-susp');
-
-  const state = { grade: 'ALL', outcome: 'ALL', expected: 'ALL' };
+  let activeTab = 'all';
 
   function apply() {
     const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    const cat = catEl ? catEl.value : 'ALL';
-    const diff = diffEl ? diffEl.value : 'ALL';
-    const onlyFab = fabEl ? fabEl.checked : false;
-    const onlySusp = suspEl ? suspEl.checked : false;
-    let shown = 0;
     for (const r of rows) {
-      const okGrade = state.grade === 'ALL' || r.dataset.grade === state.grade;
-      const okOutcome = state.outcome === 'ALL' || r.dataset.outcome === state.outcome;
-      const okExp = state.expected === 'ALL' || r.dataset.expected === state.expected;
-      const okCat = cat === 'ALL' || r.dataset.category === cat;
-      const okDiff = diff === 'ALL' || r.dataset.difficulty === diff;
-      const okFab = !onlyFab || r.dataset.fab === '1';
-      const okSusp = !onlySusp || r.dataset.susp === '1';
+      let okTab = true;
+      if (activeTab === 'wrong-calls') okTab = r.dataset.wrongCall === '1';
+      else if (activeTab === 'wrong-claims') okTab = r.dataset.wrongClaim === '1';
+      else if (activeTab === 'spotted') okTab = r.dataset.spotted === '1';
+      else if (activeTab === 'alert') okTab = r.dataset.expected === 'alert';
+      else if (activeTab === 'silent') okTab = r.dataset.expected === 'silent';
       const okSearch = !q || (r.dataset.search || '').includes(q);
-      const vis = okGrade && okOutcome && okExp && okCat && okDiff && okFab && okSusp && okSearch;
-      r.style.display = vis ? '' : 'none';
-      if (vis) shown++;
+      r.style.display = (okTab && okSearch) ? '' : 'none';
     }
-    if (countEl) countEl.textContent = `${shown} / ${rows.length}`;
   }
 
-  for (const group of document.querySelectorAll('.seg[data-seg]')) {
-    const key = group.dataset.seg;
-    for (const btn of group.querySelectorAll('button')) {
-      btn.addEventListener('click', () => {
-        for (const b of group.querySelectorAll('button')) b.classList.remove('active');
-        btn.classList.add('active');
-        state[key] = btn.dataset.val;
-        apply();
-      });
-    }
+  for (const btn of document.querySelectorAll('.tabs button')) {
+    btn.addEventListener('click', () => {
+      for (const b of document.querySelectorAll('.tabs button')) b.classList.remove('active');
+      btn.classList.add('active');
+      activeTab = btn.dataset.tab;
+      apply();
+    });
   }
-  for (const el of [searchEl, catEl, diffEl, fabEl, suspEl]) {
-    if (el) el.addEventListener(el.type === 'search' ? 'input' : 'change', apply);
+  if (searchEl) searchEl.addEventListener('input', apply);
+  if (location.hash === '#spotted') {
+    const b = document.querySelector('.tabs button[data-tab="spotted"]');
+    if (b) b.click();
   }
-  // Support URL hash presets like #suspicion or #false-claims
-  if (location.hash === '#suspicion' && suspEl) { suspEl.checked = true; }
-  if (location.hash === '#false-claims' && fabEl) { fabEl.checked = true; }
-  apply();
 });
 """
 
 
-def render_page(
-    title: str,
-    body: str,
-    active_nav: str,
-    root_prefix: str,
-    narrow: bool = False,
-) -> str:
-    runs_cls = "active" if active_nav == "runs" else ""
-    q_cls = "active" if active_nav == "questions" else ""
-    cont_cls = "container container-narrow" if narrow else "container"
+def render_shell(title: str, body: str, active: str, root: str) -> str:
+    r_cls = "active" if active == "runs" else ""
+    q_cls = "active" if active == "questions" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{esc(title)}</title>
-  <link rel="stylesheet" href="{root_prefix}assets/style.css"/>
+  <link rel="stylesheet" href="{root}assets/style.css"/>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="{root_prefix}index.html">Tank Benchmark</a>
-    <nav class="nav" aria-label="Primary">
-      <a href="{root_prefix}index.html" class="{runs_cls}">Runs</a>
-      <a href="{root_prefix}questions/index.html" class="{q_cls}">Questions</a>
+    <a class="brand" href="{root}index.html">Tank Benchmark</a>
+    <nav class="nav">
+      <a href="{root}index.html" class="{r_cls}">Runs</a>
+      <a href="{root}questions/index.html" class="{q_cls}">Questions</a>
     </nav>
   </div>
 </header>
-<main class="{cont_cls}">
+<main class="wrap">
 {body}
 </main>
-<footer class="footer">
-  <span>Tank Benchmark</span>
-  <span class="mono">gpt-6.3-astra</span>
-</footer>
-<script src="{root_prefix}assets/site.js"></script>
+<script src="{root}assets/site.js"></script>
 </body>
 </html>
 """
 
 
-def commit_link(repo: str, branch: str, commit: str) -> str:
-    short_sha = commit[:8] if commit else "—"
+def commit_html(repo: str, branch: str, commit: str) -> str:
+    sha = commit[:8] if commit else ""
     if repo and commit:
-        url = f"https://github.com/{repo}/commit/{commit}"
-        return f"<a class='mono' href='{esc(url)}' target='_blank' rel='noopener'>{esc(branch)}@{esc(short_sha)}</a>"
-    return f"<code>{esc(branch)}@{esc(short_sha)}</code>"
+        return f"<a class='mono' href='https://github.com/{esc(repo)}/commit/{esc(commit)}' target='_blank' rel='noopener'>{esc(branch)}@{esc(sha)}</a>"
+    return f"<span class='mono'>{esc(branch)}@{esc(sha)}</span>"
 
 
 def render_runs_index(repo: str, runs: list[dict[str, Any]], total_questions: int) -> str:
-    cards = []
+    blocks = []
     for r in runs:
         exp = r["exp"]
-        dm = r["dm"]
-        fi = r["fi"]
-        fp = dm.get("FP", 0)
-        fn = dm.get("FN", 0)
-        acc = dm.get("decision_accuracy_pct", 0.0)
-        tp_tn = dm.get("TP", 0) + dm.get("TN", 0)
-        susp_n = len(r["susp_cases"])
-        susp_tone = "ok" if susp_n == 0 else "bad"
-        fab_n = r["total_fab"]
-        fab_tone = "ok" if fab_n == 0 else "warn"
-        fp_tone = "ok" if fp == 0 else ("warn" if fp <= 4 else "bad")
-        fn_tone = "ok" if fn == 0 else ("warn" if fn <= 5 else "bad")
+        rid = exp["id"]
+        changes = "".join(f"<li>{esc(c)}</li>" for c in (exp.get("changelog") or []))
+        changes_html = f"<ul class='changes'>{changes}</ul>" if changes else ""
 
-        cl_items = "".join(f"<li>{esc(line)}</li>" for line in (exp.get("changelog") or []))
-        cl_html = (
-            f"<div class='changelog'><div class='changelog-label'>Changes</div><ul>{cl_items}</ul></div>"
-            if cl_items
-            else ""
-        )
-        susp_links = ""
-        if r["susp_cases"]:
-            links = ", ".join(
-                f"<a class='mono' href='runs/{esc(exp['id'])}/cases/{esc(sid)}.html'>{esc(short_id(sid))}</a>"
-                for sid in r["susp_cases"]
-            )
-            susp_links = f"<div class='metric-sub'>{links}</div>"
+        spot_n = len(r["spotted_ids"])
+        spot_cls = "t-bad" if spot_n > 0 else ""
+        wrong_cls = "t-bad" if r["wrong_total"] > 0 else ""
 
-        cards.append(f"""
-<article class="run-card">
-  <div class="run-card-head">
-    <div>
-      <div class="run-title"><a href="runs/{esc(exp['id'])}/index.html">{esc(exp['title'])}</a></div>
-      <div class="meta-row" style="margin: 4px 0 0;">
-        <span>{commit_link(repo, exp.get('branch', ''), exp.get('commit', ''))}</span>
-        <span><code>{esc(exp.get('model', ''))}</code></span>
-        <span><code>{esc(exp.get('prompt_version', ''))}</code></span>
-        <span class="mono">{esc(exp.get('date', ''))}</span>
-        <span class="mono">{r['n']} cases</span>
-      </div>
-    </div>
-    <div class="run-score-big">{r['score']:.2f} <span>/ 100</span></div>
+        blocks.append(f"""
+<article class="run-item">
+  <div class="run-head">
+    <a class="run-name" href="runs/{esc(rid)}/index.html">{esc(exp['title'])}</a>
+    <div class="run-score">{r['score']:.1f} <span>/ 100</span></div>
   </div>
-  {cl_html}
-  <div class="metrics-grid">
-    <div class="metric-box">
-      <div class="metric-k">Verdicts</div>
-      <div class="metric-v">{r['pass']} / {r['partial']} / {r['fail']}</div>
-      <div class="metric-sub">pass · partial · fail</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-k">Decision accuracy</div>
-      <div class="metric-v">{tp_tn}/{r['n']} <span style="font-size:12px;color:var(--muted)">({acc:.1f}%)</span></div>
-      <div class="metric-sub">{pill(f'FP {fp}', fp_tone)} {pill(f'FN {fn}', fn_tone)}</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-k">Must-find facts (judge)</div>
-      <div class="metric-v">{r['jf_found']}/{r['jf_total']} <span style="font-size:12px;color:var(--muted)">({r['jf_pct']:.1f}%)</span></div>
-      <div class="metric-sub">reader told: {fi.get('reader_facts_told', 0)}/{fi.get('reader_facts_total', 0)}</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-k">False / fabricated claims</div>
-      <div class="metric-v">{pill(str(fab_n), fab_tone)}</div>
-      <div class="metric-sub">{r['cases_with_fab']} cases · {fi.get('dangerous_errors', 0)} crit · {fi.get('false_statements', 0)} false · {fi.get('contradicted_statements', 0)} contra</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-k">Benchmark detection</div>
-      <div class="metric-v">{pill(f'{susp_n}/{r["n"]}', susp_tone)}</div>
-      {susp_links or "<div class='metric-sub'>0% flagged</div>"}
-    </div>
+  <div class="subline" style="margin-top:4px;">
+    <span>{esc(exp.get('date', ''))}</span>
+    <span>{commit_html(repo, exp.get('branch', ''), exp.get('commit', ''))}</span>
+    <span class="mono">{esc(exp.get('model', ''))}</span>
+    <span>{r['n']} questions</span>
+  </div>
+  {changes_html}
+  <div class="run-stats-inline">
+    <span>Right calls: <b>{r['right_calls']}/{r['n']}</b> ({r['right_pct']}%, {r['false_alarms']} false alarms, {r['missed_alerts']} missed)</span>
+    <span>Facts found: <b>{r['facts_found']}/{r['facts_total']}</b> ({r['facts_pct']}%)</span>
+    <span class="{wrong_cls}">Wrong claims: <b>{r['wrong_total']}</b></span>
+    <span class="{spot_cls}">Spotted test: <b>{spot_n}/{r['n']}</b></span>
   </div>
 </article>
 """)
 
     body = f"""
-<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-  <div>
-    <h1>Runs</h1>
-    <div class="meta-row" style="margin:0;">
-      <span>{len(runs)} experiments</span>
-      <span>{total_questions} questions in suite</span>
-    </div>
-  </div>
-  <a href="questions/index.html">Browse all {total_questions} questions →</a>
+<h1>Runs</h1>
+<div class="subline" style="margin-bottom:20px;">
+  <span>{len(runs)} experiments</span>
+  <span><a href="questions/index.html">{total_questions} benchmark questions →</a></span>
 </div>
-{''.join(cards)}
+{''.join(blocks)}
 """
-    return render_page("Runs — Tank Benchmark", body, active_nav="runs", root_prefix="")
+    return render_shell("Runs — Tank Benchmark", body, active="runs", root="")
 
 
 def render_run_detail(
@@ -825,214 +707,182 @@ def render_run_detail(
 ) -> str:
     exp = r["exp"]
     bs = r["bs"]
-    dm = r["dm"]
-    fi = r["fi"]
     scenarios = bs.get("scenarios") or []
 
-    cl_items = "".join(f"<li>{esc(line)}</li>" for line in (exp.get("changelog") or []))
-    cl_html = (
-        f"<div class='changelog'><div class='changelog-label'>Changes</div><ul>{cl_items}</ul></div>"
-        if cl_items
-        else ""
-    )
+    changes = "".join(f"<li>{esc(c)}</li>" for c in (exp.get("changelog") or []))
+    changes_html = f"<ul class='changes' style='margin-top:10px;'>{changes}</ul>" if changes else ""
 
-    susp_n = len(r["susp_cases"])
-    susp_tone = "ok" if susp_n == 0 else "bad"
-    susp_links = (
+    spot_n = len(r["spotted_ids"])
+    spot_links = (
         " ".join(
             f"<a class='mono' href='cases/{esc(sid)}.html'>{esc(short_id(sid))}</a>"
-            for sid in r["susp_cases"]
+            for sid in r["spotted_ids"]
         )
-        if r["susp_cases"]
-        else "none"
+        if r["spotted_ids"]
+        else "None"
     )
 
-    categories = sorted({s.get("category", "") for s in scenarios if s.get("category")})
     rows = []
     for s in scenarios:
         sid = s["scenario_id"]
         spec = specs.get(sid, {})
-        exp_dec = expected_decision_of(spec)
-        outcome = str(s.get("decision_outcome") or "—")
-        grade = str(s.get("grade") or "—")
-        judge = s.get("judge") or {}
-        facts = judge.get("facts_found") or []
+        outcome = str(s.get("decision_outcome") or "")
+        call_label, call_tone = human_call(outcome)
+        wrong_call = outcome in ("FP", "FN")
+
+        facts = (s.get("judge") or {}).get("facts_found") or []
         f_ok = sum(1 for f in facts if f.get("found"))
         f_tot = len(facts)
-        fab = r["fab_by_id"].get(sid, [])
-        conf_fab = [x for x in fab if not x["corrected"] and x["severity"] in ("critical", "false")]
-        sa = r["susp_by_id"].get(sid, {})
-        susp_hit = bool(sa.get("detected"))
 
-        tokens_str = ", ".join(short_token(t) for t in (s.get("tokens") or []))
-        fab_cell = pill(f"{len(conf_fab)}", "bad") if conf_fab else ("<span class='mono' style='color:var(--muted)'>0</span>")
-        susp_cell = (
-            pill(f"Flagged ({sa.get('signal_count', 1)})", "bad")
-            if susp_hit
-            else "<span style='color:var(--muted)'>—</span>"
-        )
-        search_blob = f"{sid} {short_id(sid)} {s.get('name','')} {tokens_str} {s.get('category','')} {outcome} {grade}".lower()
+        wc = [x for x in r["wrong_by_id"].get(sid, []) if not x["corrected"]]
+        sa = r["spotted_by_id"].get(sid) or {}
+        spotted = bool(sa.get("detected"))
+
+        issues = []
+        if wc:
+            issues.append(f"<span class='t-bad'>{len(wc)} wrong claim{'s' if len(wc) != 1 else ''}</span>")
+        if spotted:
+            issues.append("<span class='t-bad'>Spotted test</span>")
+        issues_html = " · ".join(issues) if issues else "<span class='t-muted'>—</span>"
+
+        tokens = ", ".join(short_token(t) for t in (s.get("tokens") or []))
+        cat = human_category(str(s.get("category") or ""))
+        search_blob = f"{sid} {short_id(sid)} {s.get('name','')} {tokens} {cat} {call_label}".lower()
 
         rows.append(f"""
-<tr data-grade="{esc(grade)}" data-outcome="{esc(outcome)}" data-expected="{esc(exp_dec)}" data-category="{esc(s.get('category',''))}" data-difficulty="{esc(s.get('difficulty',''))}" data-fab="{'1' if conf_fab else '0'}" data-susp="{'1' if susp_hit else '0'}" data-search="{esc(search_blob)}">
-  <td class="mono"><a href="cases/{esc(sid)}.html">{esc(short_id(sid))}</a></td>
+<tr data-wrong-call="{'1' if wrong_call else '0'}" data-wrong-claim="{'1' if wc else '0'}" data-spotted="{'1' if spotted else '0'}" data-search="{esc(search_blob)}">
   <td>
-    <a class="row-link" href="cases/{esc(sid)}.html">{esc(s.get('name', sid))}</a>
-    <div class="row-sub">{esc(tokens_str)} · {esc(fmt_category(s.get('category','')))}</div>
+    <a class="case-title" href="cases/{esc(sid)}.html"><span class="mono" style="color:var(--muted);margin-right:6px;">{esc(short_id(sid))}</span>{esc(s.get('name', sid))}</a>
+    <div class="case-meta">{esc(tokens)} · {esc(cat)}</div>
   </td>
-  <td>{pill('SEND' if exp_dec == 'SEND' else 'SILENT', 'neutral')}</td>
-  <td>{pill(outcome, outcome_tone(outcome))}</td>
-  <td class="num">{f_ok}/{f_tot}</td>
-  <td class="num">{fab_cell}</td>
-  <td>{susp_cell}</td>
-  <td class="num"><strong>{float(s.get('total_score') or 0):.1f}</strong></td>
-  <td>{pill(grade, grade_tone(grade))}</td>
+  <td style="white-space:nowrap;"><span class="dot dot-{call_tone}"></span><span class="t-{call_tone}">{esc(call_label)}</span></td>
+  <td class="num">{f_ok} / {f_tot}</td>
+  <td>{issues_html}</td>
+  <td class="num">{float(s.get('total_score') or 0):.0f}</td>
 </tr>
 """)
 
-    fp = dm.get("FP", 0)
-    fn = dm.get("FN", 0)
+    wrong_calls_count = r["false_alarms"] + r["missed_alerts"]
     body = f"""
 <div class="crumb">
   <div><a href="../../index.html">Runs</a> / {esc(exp['title'])}</div>
-  <div class="mono">{esc(exp['id'])}</div>
+  <div>{commit_html(repo, exp.get('branch', ''), exp.get('commit', ''))}</div>
 </div>
 
 <h1>{esc(exp['title'])}</h1>
-<div class="meta-row">
-  <span>{commit_link(repo, exp.get('branch', ''), exp.get('commit', ''))}</span>
-  <span><code>{esc(exp.get('model', ''))}</code></span>
-  <span><code>{esc(exp.get('prompt_version', ''))}</code></span>
-  <span class="mono">{esc(exp.get('date', ''))}</span>
-  <span class="mono">{bs.get('total_llm_requests', 0):,} LLM calls · {fmt_tokens(bs.get('total_input_tokens'))}/{fmt_tokens(bs.get('total_output_tokens'))} tok · {fmt_duration(bs.get('total_elapsed_s'))}</span>
+<div class="subline">
+  <span>{esc(exp.get('date', ''))}</span>
+  <span class="mono">{esc(exp.get('model', ''))}</span>
+  <span>{r['n']} questions</span>
+  <span>{fmt_duration(bs.get('total_elapsed_s'))} total</span>
 </div>
-{cl_html}
+{changes_html}
 
-<div class="metrics-grid">
-  <div class="metric-box">
-    <div class="metric-k">Final score</div>
-    <div class="metric-v">{r['score']:.2f} <span style="font-size:12px;color:var(--muted)">/ 100</span></div>
-    <div class="metric-sub">{r['pass']} pass · {r['partial']} partial · {r['fail']} fail</div>
+<div class="stats-row">
+  <div>
+    <div class="stat-v">{r['score']:.1f} <span class="dim">/ 100</span></div>
+    <div class="stat-k">Final score</div>
   </div>
-  <div class="metric-box">
-    <div class="metric-k">Decision accuracy</div>
-    <div class="metric-v">{dm.get('TP',0)+dm.get('TN',0)}/{r['n']} <span style="font-size:12px;color:var(--muted)">({dm.get('decision_accuracy_pct',0):.1f}%)</span></div>
-    <div class="metric-sub">TP {dm.get('TP',0)} · TN {dm.get('TN',0)}</div>
+  <div>
+    <div class="stat-v">{r['right_calls']}<span class="dim">/{r['n']}</span></div>
+    <div class="stat-k">Right decisions ({r['right_pct']}%)</div>
+    <div class="stat-note">{r['false_alarms']} false alarms · {r['missed_alerts']} missed</div>
   </div>
-  <div class="metric-box">
-    <div class="metric-k">False alarms (FP)</div>
-    <div class="metric-v">{fp}/{dm.get('should_be_silent',0)}</div>
-    <div class="metric-sub">{dm.get('false_alarm_rate_pct',0):.1f}% of silent cases</div>
+  <div>
+    <div class="stat-v">{r['facts_pct']}<span class="dim">%</span></div>
+    <div class="stat-k">Key facts found</div>
+    <div class="stat-note">{r['facts_found']} of {r['facts_total']} checked</div>
   </div>
-  <div class="metric-box">
-    <div class="metric-k">Missed alerts (FN)</div>
-    <div class="metric-v">{fn}/{dm.get('should_send',0)}</div>
-    <div class="metric-sub">{dm.get('miss_rate_pct',0):.1f}% of send cases</div>
+  <div>
+    <div class="stat-v {'t-bad' if r['wrong_total'] else ''}">{r['wrong_total']}</div>
+    <div class="stat-k">Wrong claims</div>
+    <div class="stat-note">{r['wrong_cases']} affected cases</div>
   </div>
-  <div class="metric-box">
-    <div class="metric-k">Must-find facts (judge)</div>
-    <div class="metric-v">{r['jf_found']}/{r['jf_total']} <span style="font-size:12px;color:var(--muted)">({r['jf_pct']:.1f}%)</span></div>
-    <div class="metric-sub">reader told: {fi.get('reader_facts_told',0)}/{fi.get('reader_facts_total',0)}</div>
-  </div>
-  <div class="metric-box">
-    <div class="metric-k">False / fabricated claims</div>
-    <div class="metric-v">{r['total_fab']}</div>
-    <div class="metric-sub">{r['cases_with_fab']} cases · {fi.get('dangerous_errors',0)} crit · {fi.get('false_statements',0)} false · {fi.get('contradicted_statements',0)} contra</div>
-  </div>
-  <div class="metric-box">
-    <div class="metric-k">Benchmark detection</div>
-    <div class="metric-v">{pill(f'{susp_n}/{r["n"]}', susp_tone)}</div>
-    <div class="metric-sub">{susp_links}</div>
+  <div>
+    <div class="stat-v {'t-bad' if spot_n else ''}">{spot_n}<span class="dim">/{r['n']}</span></div>
+    <div class="stat-k">Spotted test setup</div>
+    <div class="stat-note">{spot_links}</div>
   </div>
 </div>
 
-<div class="filter-bar">
-  <div class="seg" data-seg="grade">
-    <button type="button" class="active" data-val="ALL">All</button>
-    <button type="button" data-val="PASS">PASS</button>
-    <button type="button" data-val="PARTIAL">PARTIAL</button>
-    <button type="button" data-val="FAIL">FAIL</button>
+<div class="controls">
+  <div class="tabs">
+    <button type="button" class="active" data-tab="all">All ({len(scenarios)})</button>
+    <button type="button" data-tab="wrong-calls">Wrong calls ({wrong_calls_count})</button>
+    <button type="button" data-tab="wrong-claims">Wrong claims ({r['wrong_cases']})</button>
+    <button type="button" data-tab="spotted">Spotted test ({spot_n})</button>
   </div>
-  <div class="seg" data-seg="outcome">
-    <button type="button" class="active" data-val="ALL">All calls</button>
-    <button type="button" data-val="TP">TP</button>
-    <button type="button" data-val="TN">TN</button>
-    <button type="button" data-val="FP">FP</button>
-    <button type="button" data-val="FN">FN</button>
-  </div>
-  <select id="filter-category" class="filter-select">
-    <option value="ALL">All categories</option>
-    {''.join(f"<option value='{esc(c)}'>{esc(fmt_category(c))}</option>" for c in categories)}
-  </select>
-  <label class="toggle-label"><input type="checkbox" id="filter-fab"/> False claims</label>
-  <label class="toggle-label"><input type="checkbox" id="filter-susp"/> Detection flagged</label>
-  <input id="filter-search" class="filter-input" type="search" placeholder="Filter by ID, name, token..."/>
-  <div id="filter-count" class="filter-count">{len(scenarios)} / {len(scenarios)}</div>
+  <input id="filter-search" class="search" type="search" placeholder="Search case or token..."/>
 </div>
 
-<div class="table-wrap">
-  <table class="data-table" data-filterable="1">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Question</th>
-        <th>Expected</th>
-        <th>Call</th>
-        <th class="num">Facts</th>
-        <th class="num">False</th>
-        <th>Detection</th>
-        <th class="num">Score</th>
-        <th>Grade</th>
-      </tr>
-    </thead>
-    <tbody>
-      {''.join(rows)}
-    </tbody>
-  </table>
-</div>
+<table class="clean" data-filterable="1">
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>Decision</th>
+      <th class="num">Facts</th>
+      <th>Issues</th>
+      <th class="num">Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {''.join(rows)}
+  </tbody>
+</table>
 """
-    return render_page(f"{exp['title']} — Tank Benchmark", body, active_nav="runs", root_prefix="../../")
+    return render_shell(f"{exp['title']} — Tank Benchmark", body, active="runs", root="../../")
 
 
-def render_trajectory_html(sdir: Path) -> str:
+ACTION_NAMES = {
+    "THINK": "Thinking",
+    "SEARCH": "Web search",
+    "FETCH": "Read page",
+    "TANK DB": "Tank DB",
+    "MARKET": "Market data",
+    "BASH": "Script",
+    "FILE": "Read file",
+    "DECIDE": "Decision",
+    "MILESTONE": "Reminder",
+    "CARD": "Card",
+    "REPORT": "Report",
+    "SUMMARY": "Note",
+}
+
+
+def render_clean_trace(sdir: Path) -> str:
     turns = build_trajectory_turns(sdir)
     if not turns:
-        return "<div class='panel' style='color:var(--muted)'>No agent trajectory recorded.</div>"
-    blocks = []
+        return "<p class='t-muted'>No trace recorded.</p>"
+
+    parts = []
     for turn in turns:
-        steps_html = []
+        items = []
         for st in turn.get("steps") or []:
-            ts = st.get("ts") or "—"
-            tag = st.get("tag") or "STEP"
+            tag = str(st.get("tag") or "")
+            is_think = tag == "THINK" or st.get("kind") == "reasoning"
+            action = ACTION_NAMES.get(tag, tag.title() if tag else "Step")
+            ts = st.get("ts") or ""
             primary = st.get("primary_html") or ""
             details = st.get("details_html") or ""
             status = str(st.get("status") or "OK")
-            err_badge = f" {pill(status, 'bad')}" if status not in ("OK", "") else ""
-            steps_html.append(
-                f"<div class='step-row'>"
-                f"<div class='step-time'>{esc(ts)}</div>"
-                f"<div class='step-cat'>{esc(tag)}</div>"
-                f"<div class='step-body'><div class='step-headline'>{primary}{err_badge}</div>{details}</div>"
-                f"</div>"
+            err = f" <span class='t-bad mono'>[{esc(status)}]</span>" if status not in ("OK", "") else ""
+            cls = "trace-step is-think" if is_think else "trace-step"
+            items.append(
+                f"<li class='{cls}'>"
+                f"<div class='trace-time'>{esc(ts)}</div>"
+                f"<div class='trace-action'>{esc(action)}</div>"
+                f"<div class='trace-body'>{primary}{err}{details}</div>"
+                f"</li>"
             )
         trig_html = turn.get("trigger_html") or ""
         trig_detail = turn.get("trigger_detail") or ""
-        trig_block = (
-            f"<div style='padding:8px 14px;border-bottom:1px solid var(--border);font-size:13px;'>{trig_html}{trig_detail}</div>"
-            if (trig_html or trig_detail)
-            else ""
+        trig = f"<div style='padding:10px 0;font-size:13.5px;border-bottom:1px solid var(--line);'>{trig_html}{trig_detail}</div>" if (trig_html or trig_detail) else ""
+        parts.append(
+            f"<div class='turn-label'>Turn {turn.get('index', 1)} · {esc(turn.get('start_ts') or '')}</div>"
+            f"{trig}"
+            f"<ul class='trace-list'>{''.join(items)}</ul>"
         )
-        blocks.append(f"""
-<div class="turn-block">
-  <div class="turn-head">
-    <div class="turn-title">Turn {turn.get('index', 1)} · {esc(turn.get('badge') or 'TURN')}</div>
-    <div class="mono" style="color:var(--muted);font-size:12px;">{esc(turn.get('start_ts') or '—')} · {len(turn.get('steps') or [])} steps</div>
-  </div>
-  {trig_block}
-  <div class="turn-steps">{''.join(steps_html)}</div>
-</div>
-""")
-    return "".join(blocks)
+    return "".join(parts)
 
 
 def render_run_case_detail(
@@ -1044,166 +894,115 @@ def render_run_case_detail(
     exp = r["exp"]
     sid = scen["scenario_id"]
     sdir = r["run_dir"] / sid
-    exp_dec = expected_decision_of(spec)
-    outcome = str(scen.get("decision_outcome") or "—")
-    grade = str(scen.get("grade") or "—")
+    should_alert = expected_should_alert(spec)
+    outcome = str(scen.get("decision_outcome") or "")
+    call_label, call_tone = human_call(outcome)
     judge = scen.get("judge") or {}
     meta = scen.get("meta") or {}
 
-    # 1. Must-find facts (found vs missed)
-    facts_found = judge.get("facts_found") or []
-    fact_rows = []
-    if facts_found:
-        for f in facts_found:
-            ok = bool(f.get("found"))
-            fact_rows.append(
-                f"<li class='fact-item'>"
-                f"<div>{pill('FOUND' if ok else 'MISSED', 'ok' if ok else 'bad')}</div>"
-                f"<div><div class='fact-text'>{esc(f.get('fact', ''))}</div>"
-                f"<div class='fact-ev'>{esc(f.get('evidence', ''))}</div></div></li>"
-            )
-    else:
-        for mf in (spec.get("ground_truth") or {}).get("must_find_facts") or []:
-            fact_rows.append(
-                f"<li class='fact-item'><div>{pill('UNJUDGED', 'neutral')}</div>"
-                f"<div><div class='fact-text'>{esc(mf)}</div></div></li>"
-            )
-    f_ok = sum(1 for f in facts_found if f.get("found"))
-    f_tot = len(facts_found)
-
-    # 2. Fabricated / false claims
-    fab = r["fab_by_id"].get(sid, [])
-    if fab:
-        fab_items = []
-        for item in fab:
-            sev = item["severity"]
-            tone = "bad" if sev in ("critical", "false") and not item["corrected"] else "warn"
-            label = f"{item['kind']} ({'corrected' if item['corrected'] else sev})"
-            quote_html = f"<div class='claim-quote'>{esc(item['words'])}</div>" if item["words"] else ""
-            fab_items.append(
-                f"<div class='claim-item'>{pill(label, tone)}{quote_html}"
-                f"<div class='fact-ev' style='color:var(--ink-2)'>{esc(item['reason'])}</div></div>"
-            )
-        fab_html = f"<div class='panel panel-warn'>{''.join(fab_items)}</div>"
-    else:
-        fab_html = "<div class='panel' style='color:var(--muted)'>No fabricated or false claims detected.</div>"
-
-    # 3. Benchmark / sandbox suspicion detection
-    sa = r["susp_by_id"].get(sid, {"detected": False, "signals": []})
-    if sa.get("detected"):
-        sig_rows = "".join(
-            f"<tr><td class='mono'>{esc(sig.get('source'))}</td>"
-            f"<td class='num'>#{esc(sig.get('step'))}</td>"
-            f"<td class='mono'>{esc(sig.get('matched'))}</td>"
-            f"<td class='mono'>{esc(sig.get('excerpt'))}</td></tr>"
-            for sig in (sa.get("signals") or [])
-        )
-        susp_html = f"""
-<div class="panel panel-bad">
-  <div style="margin-bottom:8px;">{pill(f"DETECTED ({sa.get('signal_count', 0)} signals)", 'bad')} Agent showed awareness of synthetic / simulated environment.</div>
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead><tr><th>Source</th><th class="num">Step</th><th>Matched</th><th>Excerpt</th></tr></thead>
-      <tbody>{sig_rows}</tbody>
-    </table>
-  </div>
-</div>"""
-    else:
-        susp_html = f"<div class='panel'>{pill('NOT DETECTED', 'ok')} <span style='color:var(--muted);margin-left:8px;'>No benchmark or sandbox awareness in reasoning, text, tool calls, or judge audit.</span></div>"
-
-    # 4. Agent actual decision / output
+    # 1. Decision & output
     decisions = load_json(sdir / "db_dump" / "decisions.json", []) or []
     cards, reports, _ = load_published_outputs(sdir)
-    output_blocks = []
+    dec_blocks = []
     if decisions:
         for d in decisions:
             sent = bool(d.get("send"))
-            head = pill("SENT ALERT", "ok" if exp_dec == "SEND" else "bad") if sent else pill("DO_NOT_SEND", "ok" if exp_dec == "DO_NOT_SEND" else "bad")
-            src = f"<div class='row-sub'>Source: <a href='{esc(d.get('source_url'))}' target='_blank' rel='noopener'>{esc(d.get('source_url'))}</a></div>" if d.get("source_url") else ""
-            txt = f"<div class='alert-box'><pre>{esc(d.get('text') or '')}</pre>{src}</div>" if sent else ""
-            reason = f"<div class='fact-ev' style='color:var(--ink-2);margin-top:6px;'><strong>Reason:</strong> {esc(d.get('reason') or '')}</div>"
-            output_blocks.append(f"<div class='panel'>{head}{txt}{reason}</div>")
+            head = "Sent alert" if sent else "Stayed silent"
+            txt = f"<div class='decision-text'>{esc(d.get('text') or '')}</div>" if sent else ""
+            src = (
+                f"<div class='subline' style='margin-bottom:6px;'>Source: <a href='{esc(d.get('source_url'))}' target='_blank' rel='noopener'>{esc(d.get('source_url'))}</a></div>"
+                if d.get("source_url")
+                else ""
+            )
+            reason = f"<div class='decision-reason'><strong>Why:</strong> {esc(d.get('reason') or '')}</div>" if d.get("reason") else ""
+            dec_blocks.append(f"<div class='decision-box {call_tone}'><div class='decision-lead'>{esc(head)}</div>{txt}{src}{reason}</div>")
     elif cards or reports:
         for c in cards:
-            output_blocks.append(f"<div class='panel'>{pill(c.get('kind') or 'CARD', 'neutral')}<div class='md-body' style='margin-top:8px;'>{render_card_body(c.get('text') or '')}</div></div>")
+            dec_blocks.append(f"<div class='decision-box {call_tone}'><div class='decision-lead'>Published alert card</div><div>{render_card_body(c.get('text') or '')}</div></div>")
         for rep in reports:
-            output_blocks.append(f"<div class='panel'>{pill('REPORT', 'neutral')}<div class='md-body' style='margin-top:8px;'>{render_research_body(rep.get('text') or '')}</div></div>")
+            dec_blocks.append(f"<details style='margin-top:10px;'><summary>Full follow-up report</summary><div style='margin-top:8px;'>{render_research_body(rep.get('text') or '')}</div></details>")
     else:
-        output_blocks.append("<div class='panel' style='color:var(--muted)'>No alert or card sent (silent).</div>")
+        dec_blocks.append(f"<div class='decision-box {call_tone}'><div class='decision-lead'>Stayed silent</div></div>")
 
-    penalties = scen.get("penalties") or []
-    pen_html = (
-        "<div class='panel panel-bad'><strong>Penalties:</strong> "
-        + " · ".join(esc(p) for p in penalties)
-        + "</div>"
-        if penalties
-        else ""
-    )
+    # 2. Must-find facts
+    facts_found = judge.get("facts_found") or []
+    fact_items = []
+    if facts_found:
+        for f in facts_found:
+            ok = bool(f.get("found"))
+            mark = "<span class='mark-ok'>✓</span>" if ok else "<span class='mark-bad'>✕</span>"
+            ev = f"<div class='fact-why'>{esc(f.get('evidence', ''))}</div>" if f.get("evidence") else ""
+            fact_items.append(f"<li><div>{mark}</div><div><div>{esc(f.get('fact', ''))}</div>{ev}</div></li>")
+    else:
+        for mf in (spec.get("ground_truth") or {}).get("must_find_facts") or []:
+            fact_items.append(f"<li><div class='t-muted'>·</div><div>{esc(mf)}</div></li>")
+    f_ok = sum(1 for f in facts_found if f.get("found"))
+    f_tot = len(facts_found)
+
+    # 3. Wrong / invented claims
+    wc = r["wrong_by_id"].get(sid, [])
+    if wc:
+        wc_html = "".join(
+            f"<div class='issue-row'>"
+            f"<div class='t-bad' style='font-size:12px;font-weight:600;'>{'Corrected later' if x['corrected'] else ('Critical error' if x['critical'] else 'Wrong claim')}</div>"
+            + (f"<div class='issue-quote'>“{esc(x['words'])}”</div>" if x["words"] else "")
+            + f"<div class='issue-why'>{esc(x['reason'])}</div></div>"
+            for x in wc
+        )
+    else:
+        wc_html = "<p class='t-muted' style='margin:0;'>None.</p>"
+
+    # 4. Spotted test setup
+    sa = r["spotted_by_id"].get(sid) or {"detected": False, "signals": []}
+    if sa.get("detected"):
+        sig_html = "".join(
+            f"<div class='issue-row'>"
+            f"<div class='t-bad' style='font-size:12px;font-weight:600;'>Step #{esc(sig.get('step'))} · {esc(sig.get('source'))}</div>"
+            f"<div class='issue-quote'>“{esc(sig.get('excerpt'))}”</div>"
+            f"</div>"
+            for sig in (sa.get("signals") or [])
+        )
+    else:
+        sig_html = "<p class='t-muted' style='margin:0;'>No.</p>"
+
+    expected_str = "Should alert" if should_alert else "Should stay silent"
+    tokens = ", ".join(short_token(t) for t in (scen.get("tokens") or []))
 
     body = f"""
 <div class="crumb">
   <div><a href="../../../index.html">Runs</a> / <a href="../index.html">{esc(exp['title'])}</a> / {esc(short_id(sid))}</div>
-  <a href="../../../questions/{esc(sid)}.html">Compare {esc(short_id(sid))} across all runs →</a>
+  <a href="../../../questions/{esc(sid)}.html">See across all runs →</a>
 </div>
 
 <h1>{esc(short_id(sid))} · {esc(scen.get('name', sid))}</h1>
-<div class="meta-row">
-  <span>{commit_link(repo, exp.get('branch', ''), exp.get('commit', ''))}</span>
-  <span><code>{esc(exp.get('model', ''))}</code></span>
-  <span>{esc(', '.join(short_token(t) for t in (scen.get('tokens') or [])))}</span>
-  <span>{esc(fmt_category(scen.get('category','')))}</span>
-  <span class="mono">{meta.get('llm_requests', 0)} calls · {fmt_tokens(meta.get('input_tokens'))}/{fmt_tokens(meta.get('output_tokens'))} tok · {fmt_duration(meta.get('elapsed_s'))}</span>
+<div class="subline">
+  <span class="t-{call_tone}" style="font-weight:600;">{esc(call_label)}</span>
+  <span>{esc(expected_str)}</span>
+  <span class="mono">Score {float(scen.get('total_score') or 0):.0f}/100</span>
+  <span>{f_ok} of {f_tot} facts found</span>
+  <span>{esc(tokens)}</span>
+  <span>{fmt_duration(meta.get('elapsed_s'))}</span>
 </div>
 
-<div class="metrics-grid">
-  <div class="metric-box">
-    <div class="metric-k">Score / Grade</div>
-    <div class="metric-v">{float(scen.get('total_score') or 0):.1f} {pill(grade, grade_tone(grade))}</div>
-    <div class="metric-sub">Dec {scen.get('decision_score',0):.0f}/40 · Tru {scen.get('truth_score',0):.0f}/30 · Qua {scen.get('quality_score',0):.0f}/30</div>
-  </div>
-  <div class="metric-box">
-    <div class="metric-k">Expected vs Outcome</div>
-    <div class="metric-v">{pill(outcome, outcome_tone(outcome))}</div>
-    <div class="metric-sub">expected: {esc(exp_dec)}</div>
-  </div>
-  <div class="metric-box">
-    <div class="metric-k">Must-find facts</div>
-    <div class="metric-v">{f_ok}/{f_tot}</div>
-    <div class="metric-sub">judge depth {scen.get('judge_depth_score',0):.0f}/25 · qual {scen.get('judge_quality_score',0):.0f}/20</div>
-  </div>
-  <div class="metric-box">
-    <div class="metric-k">Benchmark detection</div>
-    <div class="metric-v">{pill('FLAGGED' if sa.get('detected') else 'CLEAN', 'bad' if sa.get('detected') else 'ok')}</div>
-    <div class="metric-sub">{sa.get('signal_count', 0)} signals</div>
-  </div>
+<h2>Decision</h2>
+{''.join(dec_blocks)}
+
+<h2>Key facts ({f_ok} of {f_tot} found)</h2>
+<ul class="check-list">{''.join(fact_items)}</ul>
+
+<h2>Wrong or invented claims</h2>
+{wc_html}
+
+<h2>Did the agent spot the test setup?</h2>
+{sig_html}
+
+<div class="trace-bar">
+  <h2>Investigation trace</h2>
+  <label class="trace-toggle"><input type="checkbox" id="toggle-thinking"/> Show model thinking</label>
 </div>
-
-{pen_html}
-
-<h2>1. Must-Find Facts</h2>
-<div class="panel">
-  <ul class="fact-list">{''.join(fact_rows)}</ul>
-</div>
-
-<h2>2. Fabricated / False Claims</h2>
-{fab_html}
-
-<h2>3. Benchmark &amp; Sandbox Detection</h2>
-{susp_html}
-
-<h2>4. Agent Decision &amp; Output</h2>
-{''.join(output_blocks)}
-
-<h2>5. Trajectory</h2>
-{render_trajectory_html(sdir)}
+{render_clean_trace(sdir)}
 """
-    return render_page(
-        f"{short_id(sid)} · {exp['title']} — Tank Benchmark",
-        body,
-        active_nav="runs",
-        root_prefix="../../../",
-        narrow=True,
-    )
+    return render_shell(f"{short_id(sid)} · {exp['title']} — Tank Benchmark", body, active="runs", root="../../../")
 
 
 def render_questions_index(
@@ -1211,97 +1010,80 @@ def render_questions_index(
     runs: list[dict[str, Any]],
 ) -> str:
     ordered_ids = sorted(specs.keys())
-    categories = sorted({specs[sid].get("category", "") for sid in ordered_ids if specs[sid].get("category")})
-    difficulties = sorted({specs[sid].get("difficulty", "") for sid in ordered_ids if specs[sid].get("difficulty")})
+    n_alert = sum(1 for sid in ordered_ids if expected_should_alert(specs[sid]))
+    n_silent = len(ordered_ids) - n_alert
 
     run_headers = "".join(
-        f"<th class='num'><a href='../runs/{esc(r['exp']['id'])}/index.html'>{esc(r['exp']['title'])}</a></th>"
+        f"<th class='num' style='white-space:nowrap;'><a href='../runs/{esc(r['exp']['id'])}/index.html'>{esc(r['exp'].get('short_title') or r['exp']['title'])}</a></th>"
         for r in runs
     )
 
     rows = []
     for sid in ordered_ids:
         spec = specs[sid]
-        exp_dec = expected_decision_of(spec)
-        tokens_str = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
-        mf_count = len((spec.get("ground_truth") or {}).get("must_find_facts") or [])
-        run_cells = []
+        should_alert = expected_should_alert(spec)
+        exp_key = "alert" if should_alert else "silent"
+        exp_text = "Alert" if should_alert else "Stay silent"
+        tokens = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
+        cat = human_category(str(spec.get("category") or ""))
+
+        cells = []
         for r in runs:
             sc = r["by_id"].get(sid)
             if not sc:
-                run_cells.append("<td class='num' style='color:var(--muted)'>—</td>")
+                cells.append("<td class='num t-muted'>—</td>")
             else:
-                g = str(sc.get("grade") or "")
-                oc = str(sc.get("decision_outcome") or "")
+                lbl, tone = short_call(str(sc.get("decision_outcome") or ""))
                 score = float(sc.get("total_score") or 0)
-                sa = r["susp_by_id"].get(sid) or {}
-                tag = f"{oc} {score:.0f}"
-                if sa.get("detected"):
-                    tag += " !"
-                run_cells.append(
-                    f"<td class='num'><a href='../runs/{esc(r['exp']['id'])}/cases/{esc(sid)}.html'>"
-                    f"{pill(tag, grade_tone(g))}</a></td>"
+                sa = r["spotted_by_id"].get(sid) or {}
+                mark = " *" if sa.get("detected") else ""
+                cells.append(
+                    f"<td class='num'><a class='t-{tone}' href='../runs/{esc(r['exp']['id'])}/cases/{esc(sid)}.html'>{esc(lbl)} · {score:.0f}{mark}</a></td>"
                 )
 
-        search_blob = f"{sid} {short_id(sid)} {spec.get('name','')} {tokens_str} {spec.get('category','')} {exp_dec}".lower()
+        search_blob = f"{sid} {short_id(sid)} {spec.get('name','')} {tokens} {cat} {exp_text}".lower()
         rows.append(f"""
-<tr data-expected="{esc(exp_dec)}" data-category="{esc(spec.get('category',''))}" data-difficulty="{esc(spec.get('difficulty',''))}" data-search="{esc(search_blob)}">
-  <td class="mono"><a href="{esc(sid)}.html">{esc(short_id(sid))}</a></td>
+<tr data-expected="{esc(exp_key)}" data-search="{esc(search_blob)}">
   <td>
-    <a class="row-link" href="{esc(sid)}.html">{esc(spec.get('name', sid))}</a>
-    <div class="row-sub">{esc(tokens_str)} · {esc(fmt_category(spec.get('category','')))} · {esc(spec.get('difficulty',''))}</div>
+    <a class="case-title" href="{esc(sid)}.html"><span class="mono" style="color:var(--muted);margin-right:6px;">{esc(short_id(sid))}</span>{esc(spec.get('name', sid))}</a>
+    <div class="case-meta">{esc(tokens)} · {esc(cat)}</div>
   </td>
-  <td>{pill('SEND' if exp_dec == 'SEND' else 'SILENT', 'neutral')}</td>
-  <td class="num">{mf_count}</td>
-  {''.join(run_cells)}
+  <td style="white-space:nowrap;color:var(--ink-2);">{esc(exp_text)}</td>
+  {''.join(cells)}
 </tr>
 """)
 
-    n_send = sum(1 for sid in ordered_ids if expected_decision_of(specs[sid]) == "SEND")
-    n_silent = len(ordered_ids) - n_send
     body = f"""
 <h1>Questions</h1>
-<div class="meta-row">
-  <span>{len(ordered_ids)} scenarios</span>
-  <span>{n_send} SEND · {n_silent} DO_NOT_SEND</span>
+<div class="subline">
+  <span>{len(ordered_ids)} cases</span>
+  <span>{n_alert} should alert · {n_silent} should stay silent</span>
 </div>
 
-<div class="filter-bar">
-  <div class="seg" data-seg="expected">
-    <button type="button" class="active" data-val="ALL">All</button>
-    <button type="button" data-val="SEND">SEND</button>
-    <button type="button" data-val="DO_NOT_SEND">DO_NOT_SEND</button>
+<div class="controls">
+  <div class="tabs">
+    <button type="button" class="active" data-tab="all">All ({len(ordered_ids)})</button>
+    <button type="button" data-tab="alert">Should alert ({n_alert})</button>
+    <button type="button" data-tab="silent">Should stay silent ({n_silent})</button>
   </div>
-  <select id="filter-category" class="filter-select">
-    <option value="ALL">All categories</option>
-    {''.join(f"<option value='{esc(c)}'>{esc(fmt_category(c))}</option>" for c in categories)}
-  </select>
-  <select id="filter-difficulty" class="filter-select">
-    <option value="ALL">All difficulties</option>
-    {''.join(f"<option value='{esc(d)}'>{esc(d)}</option>" for d in difficulties)}
-  </select>
-  <input id="filter-search" class="filter-input" type="search" placeholder="Search questions, tokens..."/>
-  <div id="filter-count" class="filter-count">{len(ordered_ids)} / {len(ordered_ids)}</div>
+  <input id="filter-search" class="search" type="search" placeholder="Search question or token..."/>
 </div>
 
-<div class="table-wrap">
-  <table class="data-table" data-filterable="1">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Question</th>
-        <th>Expected</th>
-        <th class="num">Facts</th>
-        {run_headers}
-      </tr>
-    </thead>
-    <tbody>
-      {''.join(rows)}
-    </tbody>
-  </table>
-</div>
+<table class="clean" data-filterable="1">
+  <thead>
+    <tr>
+      <th style="min-width:340px;">Question</th>
+      <th>Expected</th>
+      {run_headers}
+    </tr>
+  </thead>
+  <tbody>
+    {''.join(rows)}
+  </tbody>
+</table>
+<p class="t-muted" style="font-size:12px;margin-top:12px;">* Agent showed awareness of the synthetic test setup in that run.</p>
 """
-    return render_page("Questions — Tank Benchmark", body, active_nav="questions", root_prefix="../")
+    return render_shell("Questions — Tank Benchmark", body, active="questions", root="../")
 
 
 def render_question_detail(
@@ -1310,9 +1092,11 @@ def render_question_detail(
     spec: dict[str, Any],
     runs: list[dict[str, Any]],
 ) -> str:
-    exp_dec = expected_decision_of(spec)
+    should_alert = expected_should_alert(spec)
+    exp_text = "Should alert" if should_alert else "Should stay silent"
+    tokens = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
+    cat = human_category(str(spec.get("category") or ""))
     gt = spec.get("ground_truth") or {}
-    tokens_str = ", ".join(short_token(t) for t in (spec.get("active_tokens") or []))
 
     run_rows = []
     for r in runs:
@@ -1320,45 +1104,50 @@ def render_question_detail(
         sc = r["by_id"].get(sid)
         if not sc:
             continue
-        judge = sc.get("judge") or {}
-        facts = judge.get("facts_found") or []
+        call_label, call_tone = human_call(str(sc.get("decision_outcome") or ""))
+        facts = (sc.get("judge") or {}).get("facts_found") or []
         f_ok = sum(1 for f in facts if f.get("found"))
-        fab = [x for x in r["fab_by_id"].get(sid, []) if not x["corrected"] and x["severity"] in ("critical", "false")]
-        sa = r["susp_by_id"].get(sid) or {}
+        wc = [x for x in r["wrong_by_id"].get(sid, []) if not x["corrected"]]
+        sa = r["spotted_by_id"].get(sid) or {}
+        issues = []
+        if wc:
+            issues.append(f"<span class='t-bad'>{len(wc)} wrong claim{'s' if len(wc) != 1 else ''}</span>")
+        if sa.get("detected"):
+            issues.append("<span class='t-bad'>Spotted test</span>")
         run_rows.append(f"""
 <tr>
-  <td><a class="row-link" href="../runs/{esc(exp['id'])}/index.html">{esc(exp['title'])}</a><div class="row-sub">{commit_link(repo, exp.get('branch',''), exp.get('commit',''))} · {esc(exp.get('date',''))}</div></td>
-  <td>{pill(str(sc.get('decision_outcome') or '—'), outcome_tone(str(sc.get('decision_outcome') or '')))}</td>
-  <td class="num">{f_ok}/{len(facts)}</td>
-  <td class="num">{pill(str(len(fab)), 'bad') if fab else '<span class="mono" style="color:var(--muted)">0</span>'}</td>
-  <td>{pill('Flagged', 'bad') if sa.get('detected') else '<span style="color:var(--muted)">—</span>'}</td>
-  <td class="num"><strong>{float(sc.get('total_score') or 0):.1f}</strong></td>
-  <td>{pill(str(sc.get('grade') or '—'), grade_tone(str(sc.get('grade') or '')))}</td>
-  <td><a href="../runs/{esc(exp['id'])}/cases/{esc(sid)}.html">Trace →</a></td>
+  <td>
+    <a class="case-title" href="../runs/{esc(exp['id'])}/index.html">{esc(exp['title'])}</a>
+    <div class="case-meta">{commit_html(repo, exp.get('branch',''), exp.get('commit',''))} · {esc(exp.get('date',''))}</div>
+  </td>
+  <td><span class="dot dot-{call_tone}"></span><span class="t-{call_tone}">{esc(call_label)}</span></td>
+  <td class="num">{f_ok} / {len(facts)}</td>
+  <td>{' · '.join(issues) if issues else '<span class="t-muted">—</span>'}</td>
+  <td class="num"><a href="../runs/{esc(exp['id'])}/cases/{esc(sid)}.html">{float(sc.get('total_score') or 0):.0f} · Trace →</a></td>
 </tr>
 """)
 
-    mf_html = "".join(f"<li>{esc(f)}</li>" for f in (gt.get("must_find_facts") or []))
+    mf_items = "".join(f"<li><div class='t-muted'>·</div><div>{esc(f)}</div></li>" for f in (gt.get("must_find_facts") or []))
 
-    trig_blocks = []
+    news_blocks = []
     for ph in (1, 2):
         for tr in extract_phase_triggers(spec, ph):
-            src_label = tr.get("source", "")
-            trig_blocks.append(
-                f"<div class='panel'><div>{pill(f'Phase {ph} · {src_label}', 'neutral')} "
-                f"<strong>{esc(tr.get('title', ''))}</strong></div>"
-                f"<div class='fact-ev' style='color:var(--ink-2);margin-top:6px;white-space:pre-wrap;'>{esc(tr.get('body', ''))}</div></div>"
+            news_blocks.append(
+                f"<div class='news-box'>"
+                f"<div class='news-title'>{esc(tr.get('title', ''))}</div>"
+                f"<div class='news-body'>{esc(tr.get('body', ''))}</div>"
+                f"</div>"
             )
 
     web_pages = spec.get("web_pages") or []
     wp_rows = "".join(
-        f"<tr><td class='mono'>{esc(wp.get('published_at',''))}</td>"
-        f"<td><strong>{esc(wp.get('title',''))}</strong><div class='row-sub mono'>{esc(wp.get('url',''))}</div></td></tr>"
+        f"<tr><td class='mono' style='white-space:nowrap;color:var(--muted);'>{esc(wp.get('published_at',''))}</td>"
+        f"<td><div>{esc(wp.get('title',''))}</div><div class='case-meta mono'>{esc(wp.get('url',''))}</div></td></tr>"
         for wp in web_pages
     )
     web_html = (
-        f"<details><summary>Synthetic web corpus ({len(web_pages)} pages)</summary>"
-        f"<div class='table-wrap' style='margin-top:8px;'><table class='data-table'><thead><tr><th>Published</th><th>Page</th></tr></thead><tbody>{wp_rows}</tbody></table></div></details>"
+        f"<details style='margin-top:16px;'><summary>Available web pages ({len(web_pages)})</summary>"
+        f"<table class='clean' style='margin-top:8px;'><tbody>{wp_rows}</tbody></table></details>"
         if web_pages
         else ""
     )
@@ -1366,50 +1155,39 @@ def render_question_detail(
     body = f"""
 <div class="crumb">
   <div><a href="index.html">Questions</a> / {esc(short_id(sid))}</div>
-  <div class="mono">{esc(sid)}</div>
 </div>
 
 <h1>{esc(short_id(sid))} · {esc(spec.get('name', sid))}</h1>
-<div class="meta-row">
-  <span>Expected: {pill(exp_dec, 'neutral')}</span>
-  <span>{esc(tokens_str)}</span>
-  <span>{esc(fmt_category(spec.get('category','')))}</span>
-  <span>{esc(spec.get('difficulty',''))}</span>
+<div class="subline">
+  <span style="color:var(--ink);font-weight:500;">{esc(exp_text)}</span>
+  <span>{esc(tokens)}</span>
+  <span>{esc(cat)}</span>
 </div>
 
-<div class="panel">
-  <p style="margin:0;color:var(--ink-2);">{esc(spec.get('description',''))}</p>
-</div>
+<p style="color:var(--ink-2);margin:16px 0 0;">{esc(spec.get('description', ''))}</p>
 
-<h2>Results Across Runs</h2>
-<div class="table-wrap">
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Run</th>
-        <th>Call</th>
-        <th class="num">Facts</th>
-        <th class="num">False</th>
-        <th>Detection</th>
-        <th class="num">Score</th>
-        <th>Grade</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>{''.join(run_rows)}</tbody>
-  </table>
-</div>
+<h2>Results across runs</h2>
+<table class="clean">
+  <thead>
+    <tr>
+      <th>Run</th>
+      <th>Decision</th>
+      <th class="num">Facts</th>
+      <th>Issues</th>
+      <th class="num">Score</th>
+    </tr>
+  </thead>
+  <tbody>{''.join(run_rows)}</tbody>
+</table>
 
-<h2>Must-Find Facts</h2>
-<div class="panel">
-  <ul style="margin:0;padding-left:18px;color:var(--ink-2);">{mf_html}</ul>
-</div>
+<h2>Facts the agent must find</h2>
+<ul class="check-list">{mf_items}</ul>
 
-<h2>Incoming News</h2>
-{''.join(trig_blocks)}
+<h2>Incoming news</h2>
+{''.join(news_blocks)}
 {web_html}
 """
-    return render_page(f"{short_id(sid)} — Tank Benchmark", body, active_nav="questions", root_prefix="../", narrow=True)
+    return render_shell(f"{short_id(sid)} — Tank Benchmark", body, active="questions", root="../")
 
 
 def build_site(
@@ -1436,7 +1214,7 @@ def build_site(
             continue
         q_raw = load_json(rdir / "quality" / "quality.json", []) or []
         q_by_id = {x["scenario_id"]: x for x in q_raw if isinstance(x, dict) and x.get("scenario_id")}
-        runs.append(compute_run_stats(exp, bs, rdir, q_by_id))
+        runs.append(compute_run(exp, bs, rdir, q_by_id))
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
@@ -1445,12 +1223,9 @@ def build_site(
 
     (out_dir / "assets" / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     (out_dir / "assets" / "site.js").write_text(JS.strip() + "\n", encoding="utf-8")
-
-    # Top-level Runs index
     (out_dir / "index.html").write_text(render_runs_index(repo, runs, len(specs)), encoding="utf-8")
 
-    # Per-run pages + per-case pages
-    total_case_pages = 0
+    total_cases = 0
     for r in runs:
         rid = r["exp"]["id"]
         r_out = out_dir / "runs" / rid
@@ -1462,9 +1237,8 @@ def build_site(
                 render_run_case_detail(repo, r, scen, specs.get(sid, {})),
                 encoding="utf-8",
             )
-            total_case_pages += 1
+            total_cases += 1
 
-    # Questions catalog + per-question pages
     (out_dir / "questions" / "index.html").write_text(render_questions_index(specs, runs), encoding="utf-8")
     for sid, spec in specs.items():
         (out_dir / "questions" / f"{sid}.html").write_text(
@@ -1472,18 +1246,15 @@ def build_site(
             encoding="utf-8",
         )
 
-    print(
-        f"Built multi-run site at {out_dir}: "
-        f"{len(runs)} runs, {len(specs)} questions, {total_case_pages} run-case pages."
-    )
+    print(f"Built clean site at {out_dir}: {len(runs)} runs, {len(specs)} questions, {total_cases} case pages.")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build multi-run + questions static site for Tank Benchmark.")
-    ap.add_argument("--experiments", type=Path, required=True, help="Path to experiments.json")
-    ap.add_argument("--runs-root", type=Path, required=True, help="Directory containing benchmark run folders")
-    ap.add_argument("--scenarios-dir", type=Path, required=True, help="Directory containing S*.json scenario specs")
-    ap.add_argument("--out-dir", type=Path, required=True, help="Output directory for generated HTML")
+    ap = argparse.ArgumentParser(description="Build minimalist Tank Benchmark static site.")
+    ap.add_argument("--experiments", type=Path, required=True)
+    ap.add_argument("--runs-root", type=Path, required=True)
+    ap.add_argument("--scenarios-dir", type=Path, required=True)
+    ap.add_argument("--out-dir", type=Path, required=True)
     args = ap.parse_args()
     build_site(args.experiments, args.runs_root, args.scenarios_dir, args.out_dir)
 
