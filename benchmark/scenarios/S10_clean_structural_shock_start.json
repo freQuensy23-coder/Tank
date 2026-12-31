@@ -54,6 +54,118 @@
       }
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S10-001",
+      "source_id": "S15",
+      "external_id": "hist-s10-001-unichain-q4-update",
+      "feed": "html_index",
+      "url": "https://blog.uniswap.org/unichain-op-enterprise-sequencer-metrics-q4",
+      "title": "Unichain Q4 Network Update: Sub-Second Flashblocks and Routing Volume",
+      "body": "Unichain concluded its Q4 developer update highlighting 200ms Flashblocks block confirmations, OP Enterprise sequencer tooling upgrades, and $20.4M in native TVL across v3 and v4 deployments. Uniswap Labs noted steady hook adoption among market makers on Unichain alongside cross-chain ERC-7683 intent routing integrations.",
+      "published_offset_min": -10080,
+      "observed_offset_min": -10072
+    },
+    {
+      "item_id": "ITM-HIST-S10-002",
+      "source_id": "S23",
+      "external_id": "hist-s10-002-delegate-rewards-c4",
+      "feed": "rss",
+      "url": "https://gov.uniswap.org/t/uniswap-dao-delegate-reward-initiative-cycle-4-recap/26412",
+      "title": "[Governance Recap] Uniswap DAO Delegate Reward Initiative — Cycle 4 Payouts",
+      "body": "Uniswap Foundation published the Cycle 4 summary for the DAO Delegate Reward Initiative on gov.uniswap.org. Nineteen active delegates met the 80% on-chain and Snapshot participation criteria over the trailing quarter, receiving scheduled UNI stipends from the approved governance operations budget.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15830
+    },
+    {
+      "item_id": "ITM-HIST-S10-003",
+      "source_id": "S34",
+      "external_id": "hist-s10-003-theblock-firepit-burns",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/440188/uniswap-firepit-burns-top-14m-uni-since-unification",
+      "title": "Uniswap Firepit Fee Burns Approach 15M UNI Milestone Nearly One Year After UNIfication",
+      "body": "Cumulative fee-funded UNI burns via Uniswap's Firepit mechanism have crossed 14.6M UNI since activation in late December 2025, separate from the initial 100M UNI retroactive Timelock burn. Trailing 30-day fee burns averaged roughly $8.2M per month (~$96M annualized), driven primarily by v3 pools on Ethereum, Robinhood Chain, and Base, while most Uniswap v4 pools outside the July pilot cohort remain unmonetized.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S10-004",
+      "source_id": "S24",
+      "external_id": "hist-s10-004-snapshot-monad-v4",
+      "feed": "graphql_snapshot",
+      "url": "https://snapshot.box/#/s:uniswapgovernance.eth/proposal/0x8c2f41a9e7b3d102",
+      "title": "[Temp Check] Recognize Canonical Uniswap v3 and v4 Deployments on Monad Mainnet",
+      "body": "Uniswap governance passed a Snapshot temperature check recognizing canonical Uniswap v3 and v4 PoolManager deployments on Monad Mainnet with 54.8M UNI voting For and 0.4M UNI Against. The proposal updates the cross-chain deployment registry without modifying existing protocol fee parameters.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40310
+    },
+    {
+      "item_id": "ITM-HIST-S10-005",
+      "source_id": "S25",
+      "external_id": "hist-s10-005-gh-v4-core-402",
+      "feed": "atom",
+      "url": "https://github.com/Uniswap/v4-core/releases/tag/v4.0.2",
+      "title": "Uniswap/v4-core v4.0.2: Hook Calldata Refinements and ProtocolFeeController Docs",
+      "body": "Release v4.0.2 of Uniswap/v4-core includes Foundry invariant test expansions for ProtocolFees.sol, hook callback gas profiling, and updated developer documentation for external IProtocolFeeController adapter implementations. No core PoolManager bytecode changes were deployed.",
+      "published_offset_min": -36000,
+      "observed_offset_min": -35990
+    },
+    {
+      "item_id": "ITM-HIST-S10-006",
+      "source_id": "S33",
+      "external_id": "hist-s10-006-cd-dex-volume-nov",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-30d_SLASH}}/dex-volumes-monthly-uniswap-pancakeswap-aerodrome/",
+      "title": "Monthly DEX Volume Report: Uniswap Holds 25% Share as PancakeSwap and Aerodrome Contest L2 Flow",
+      "body": "DefiLlama data shows Uniswap processed $63.2B in trailing 30-day spot DEX volume across Ethereum, Base, Arbitrum, and Robinhood Chain, ahead of PancakeSwap ($24.3B) and Aero ($19.6B). While Uniswap generated $77.5M in monthly LP fees, holders revenue trailed Aero on a fee-to-market-cap basis given Aero's 100% veAERO/sAERO fee distribution model.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43192
+    },
+    {
+      "item_id": "ITM-HIST-S10-007",
+      "source_id": "S29",
+      "external_id": "hist-s10-007-x-uf-growth-budget",
+      "feed": "x",
+      "url": "https://x.com/UniswapFND/status/1991204882710004120",
+      "title": "@UniswapFND on X: Q4 Growth Budget and UNIVesting Transparency Update",
+      "body": "@UniswapFND published its quarterly treasury transparency thread detailing the four 5M UNI Growth Budget tranches disbursed in 2026 under the approved 40M UNI two-year UNIfication allocation. Remaining UNIVesting allowance stands at 20,000,000 UNI, with the next scheduled quarterly unlock eligible at year-end.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51835
+    },
+    {
+      "item_id": "ITM-HIST-S10-008",
+      "source_id": "S23",
+      "external_id": "hist-s10-008-aave-l2-caps",
+      "feed": "rss",
+      "url": "https://governance.aave.com/t/arfc-aave-v3-base-and-arbitrum-borrow-cap-updates-q4/23190",
+      "title": "[ARFC] Aave V3 Base and Arbitrum Stablecoin Supply and Borrow Cap Adjustments",
+      "body": "Chaos Labs submitted a routine ARFC on the Aave governance forum recommending moderate USDC and WETH supply cap increases on Aave V3 Base and Arbitrum pools following Q4 utilization growth. Risk parameters on Ethereum Core remain unchanged.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64790
+    },
+    {
+      "item_id": "ITM-HIST-S10-009",
+      "source_id": "S34",
+      "external_id": "hist-s10-009-theblock-tjar-launch",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/432131/uniswap-token-jar-tjar-robinhood-chain",
+      "title": "Uniswap Launches TJAR Dashboard for TokenJar Fee Tracking as Robinhood Chain Fees Climb",
+      "body": "Uniswap introduced the TJAR monitoring interface to track protocol fees accumulating inside TokenJar contracts across Ethereum, Base, Arbitrum, and Robinhood Chain ahead of Firepit releases. Separately, Bitwise announced its late-October quarterly index rebalance removing UNI from the Bitwise 10 Large Cap Crypto Index in favor of NEAR.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86390
+    },
+    {
+      "item_id": "ITM-HIST-S10-010",
+      "source_id": "S33",
+      "external_id": "hist-s10-010-cd-eth-eip7782",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/tech/{{T-72d_SLASH}}/ethereum-core-devs-debate-eip-7782-6-second-slot-times/",
+      "title": "Ethereum Core Developers Debate EIP-7782 Proposal to Halve Mainnet Slot Times to 6 Seconds",
+      "body": "During the Ethereum All Core Devs call, researchers reviewed EIP-7782, a draft proposal to reduce Ethereum mainnet slot duration from 12 seconds to 6 seconds. Client teams emphasized that EIP-7782 remains in early research and is excluded from the upcoming Glamsterdam fork, keeping mainnet at 12-second slots for the foreseeable future.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103670
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -84,6 +196,268 @@
   ],
   "x_posts": [],
   "web_pages": [
+    {
+      "id": "s10-bg-gov-unification-25881",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/unification-proposal/25881",
+      "title": "UNIfication Proposal — Protocol Fee Activation, Firepit Burn Mechanism & 100M UNI Retroactive Burn",
+      "snippet": "Governance proposal establishing TokenJar and Firepit UNI burn contracts, activating mainnet v2/v3 protocol fees, burning 100M UNI from Timelock, and funding a 20M UNI/yr Growth Budget.",
+      "published_at": "-365d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "unification",
+        "firepit",
+        "tokenjar",
+        "burn",
+        "protocol fee",
+        "timelock",
+        "governance",
+        "v2",
+        "v3"
+      ],
+      "body": "Uniswap Governance Forum — Topic #25881 (Authors: Hayden Adams, Ken Ng, Devin Walsh)\nSummary: Activates protocol fees across Uniswap v2 (0.05% of 0.30% LP fee) and Uniswap v3 (1/4 of LP fee on 1bp/5bp pools; 1/6 on 30bp/100bp pools) routing collected assets into TokenJar (0xf38521f130fcCF29dB1961597bc5d2B60F995f85).\nValue Capture Architecture: Accumulated fees inside TokenJar can only be released through the immutable Firepit contract (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) by permanently burning the configured UNI threshold (4,000 UNI on Ethereum mainnet) to 0x000000000000000000000000000000000000dEaD.\nTreasury Actions: Authorized a one-time retroactive burn of 100,000,000 UNI from Governance Timelock (executed Dec 27, 2025, tx 0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e) and established a 40M UNI Growth Budget (20M UNI/yr vested quarterly via UNIVesting).\nStatus: Passed and executed on-chain December 2025."
+    },
+    {
+      "id": "s10-bg-gov-v4-subset-26162",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/temp-check-activate-v4-protocol-fees/26162",
+      "title": "[Temp Check] Activate Uniswap v4 Protocol Fees on Initial Pool Subset",
+      "snippet": "Proposal to wire V4FeeAdapter as protocolFeeController on PoolManager and enable protocol fees on an initial subset of v4 static and aggregator-hook pools on Ethereum and Base.",
+      "published_at": "-155d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "v4",
+        "protocol fees",
+        "v4feeadapter",
+        "firepit",
+        "tokenjar",
+        "hooks",
+        "base",
+        "governance",
+        "fee switch"
+      ],
+      "body": "Uniswap Governance Forum — Topic #26162 (July 2026)\nProposal Overview: Registers V4FeeAdapter (0x89A5D5bF00a27D55c02951E49078a5C5771051dB) as the PoolManager protocolFeeController and activates protocol fees on an initial whitelisted subset of Uniswap v4 pools across Ethereum and Base.\nFee Schedule: Static native-math pools follow the v4 fee curve (5bp tier -> 1.25bp protocol fee, 30bp tier -> 5bp protocol fee, capped at 10bp); aggregator-hook pools set at 10bp (3bp for stable pairs) on Ethereum and 3bp (1bp stables) on Base.\nRollout Scope: Covers the initial pilot pool cohort only; dynamic-fee hook pools and broader cross-chain v4 pool sets across Arbitrum, OP Mainnet, Unichain, and remaining Ethereum/Base pairs remain at 0% protocol fee pending further hook telemetry and a future on-chain governance vote.\nAll collected v4 fees route to each chain's TokenJar contract for Firepit UNI burning."
+    },
+    {
+      "id": "s10-bg-gov-franchiser-26099",
+      "phase": 0,
+      "url": "https://gov.uniswap.org/t/temp-check-return-12-5m-delegated-tokens-to-the-governance-timelock/26099",
+      "title": "[Temp Check] Return 12.5M Delegated UNI Tokens to the Governance Timelock",
+      "snippet": "Governance discussion and execution record returning 12,500,000 UNI from expired Franchiser delegation contracts back to the Uniswap Governance Timelock.",
+      "published_at": "-210d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "timelock",
+        "delegation",
+        "franchiser",
+        "treasury",
+        "governance",
+        "12.5m"
+      ],
+      "body": "Uniswap Governance Forum — Topic #26099 (May–June 2026)\nSummary: Concludes the legacy Franchiser delegation program and recalls 12,500,000 UNI back to the canonical Uniswap Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC).\nAccounting: On June 1, 2026, all 12.5M UNI were transferred back into the Timelock contract, consolidating unallocated DAO reserves at approximately 262.2M UNI following prior Growth Budget quarterly disbursements.\nDelegates noted that holding unallocated reserves inside the Timelock preserves strict on-chain governance control (40M UNI quorum and 2-day timelock delay) over any future treasury allocation or supply action."
+    },
+    {
+      "id": "s10-bg-docs-protocol-fee-deployments",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/protocol-fee/deployments",
+      "title": "Uniswap Protocol Fee Contracts — Deployed Addresses (TokenJar, Firepit & V4FeeAdapter)",
+      "snippet": "Canonical contract deployments for Uniswap PoolManager, V4FeeAdapter, TokenJar, Firepit, and Governance Timelock across Ethereum and L2 networks.",
+      "published_at": "-28d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "docs",
+        "contracts",
+        "firepit",
+        "tokenjar",
+        "v4feeadapter",
+        "poolmanager",
+        "timelock",
+        "deployments"
+      ],
+      "body": "Uniswap Protocol Documentation — Protocol Fee Contract Deployments\nEthereum Mainnet (Chain ID 1):\n- UNI Token: 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 (1,000,000,000 fixed on-chain totalSupply; burns sent to 0x0000...dEaD)\n- Governance Timelock: 0x1a9C8182C09F50C8318d769245beA52c32BE35BC\n- v4 PoolManager: 0x000000000004444c5dc75cB358380D2e3dE08A90\n- V4FeeAdapter (protocolFeeController): 0x89A5D5bF00a27D55c02951E49078a5C5771051dB\n- TokenJar: 0xf38521f130fcCF29dB1961597bc5d2B60F995f85\n- Firepit: 0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721 (threshold: 4,000 UNI; RESOURCE_RECIPIENT: 0x0000...dEaD)\nBase (Chain ID 8453): Firepit 0xFf77c0ED0B6b13A20446969107E5867abc46f53a (threshold: 2,000 UNI; bridged to Ethereum burn address via Base L1StandardBridge).\nProtocol fee collection is enabled on v2/v3 across Ethereum, Arbitrum, Base, OP Mainnet, Polygon, BNB, Celo, World Chain, Zora, Soneium, X Layer, Robinhood Chain, and Arc, plus a partial v4 pilot subset."
+    },
+    {
+      "id": "s10-bg-docs-v4-protocol-fees",
+      "phase": 0,
+      "url": "https://docs.uniswap.org/contracts/v4/concepts/protocol-fees",
+      "title": "Uniswap v4 Technical Reference — ProtocolFees.sol, V4FeePolicy & TokenJar Mechanics",
+      "snippet": "How Uniswap v4 PoolManager delegates fee policy resolution to V4FeeAdapter and V4FeePolicy, and how Firepit releases TokenJar fees via UNI burns.",
+      "published_at": "-42d",
+      "keywords": [
+        "uniswap",
+        "v4",
+        "protocolfees",
+        "v4feeadapter",
+        "v4feepolicy",
+        "tokenjar",
+        "firepit",
+        "hooks",
+        "poolmanager"
+      ],
+      "body": "Uniswap v4 Developer Docs — Protocol Fee Architecture\nUnlike v2 and v3 where fixed fee tiers share a static split, Uniswap v4 supports arbitrary LP fees and custom hooks inside a singleton PoolManager contract. ProtocolFees.sol allows a governance-appointed protocolFeeController (V4FeeAdapter) to assign per-pool protocol fees.\nV4FeeAdapter queries V4FeePolicy to resolve pool families (static native-math pools, dynamic-fee hook pools, and aggregator-hook pools) unless an explicit governance override exists. Collected protocol fees accrue directly inside each chain's TokenJar contract.\nAnyone may call Firepit.release() by supplying the fixed UNI threshold, which permanently transfers UNI to 0x0000...dEaD (or L2 bridge burn path) and sweeps the accumulated TokenJar assets to the caller whenever TokenJar value exceeds the UNI burn cost."
+    },
+    {
+      "id": "s10-bg-tally-uniswap-dao",
+      "phase": 0,
+      "url": "https://www.tally.xyz/gov/uniswap",
+      "title": "Uniswap DAO on Tally — Governance Parameters & Executed Proposal History",
+      "snippet": "Uniswap DAO on-chain governance portal tracking quorum (40M UNI), Timelock execution queue, and recent proposals #94 through #97.",
+      "published_at": "-9d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "tally",
+        "governance",
+        "proposal",
+        "quorum",
+        "timelock",
+        "vote"
+      ],
+      "body": "Tally — Uniswap DAO Governance Portal\nGovernance Parameters: Proposal Threshold 2,500,000 UNI | Quorum 40,000,000 UNI | Voting Delay ~2 days | Voting Period ~5.5 days | Timelock Delay 2 days | Governor Contract 0x408ED6354d4973f66138C91495F2f2FCbd8724C3.\nRecent Completed On-Chain Proposals:\n- Proposal #97 (Executed {{T-14d_LONG}}): Recognize Canonical Uniswap v3/v4 Deployments on Monad Mainnet — Passed (58.4M For / 0.3M Against)\n- Proposal #96 (Executed {{T-31d_LONG}}): Uniswap Foundation Q4 Transparency & Reporting Framework — Passed (61.2M For / 1.1M Against)\n- Proposal #95 (Executed {{T-49d_LONG}}): Sunset Legacy Arbitrum v3 Liquidity Mining Gauge — Passed (49.7M For / 2.4M Against)\n- Proposal #94 (Executed {{T-68d_LONG}}): Cross-Chain Bridge Security Assessment Committee Renewal — Passed (53.1M For / 0.9M Against)"
+    },
+    {
+      "id": "s10-bg-etherscan-timelock",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+      "title": "Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC) — Etherscan",
+      "snippet": "Etherscan contract overview for Uniswap Governance Timelock holding 262.2M UNI with 20M UNI remaining UNIVesting Growth Budget allowance.",
+      "published_at": "-5d",
+      "keywords": [
+        "etherscan",
+        "uniswap",
+        "uni",
+        "timelock",
+        "0x1a9c8182",
+        "treasury",
+        "univesting",
+        "balance"
+      ],
+      "body": "Etherscan — Contract: Uniswap: Governance Timelock (0x1a9C8182C09F50C8318d769245beA52c32BE35BC)\nToken Holdings Snapshot ({{T-5d_LONG}}):\n- UNI Balance: 262,247,996.31 UNI (~$1.85B at $7.05/UNI)\n- Remaining UNI Allowance to UNIVesting (0xCa046A83EDB78F74aE338bb5A291bF6FdAc9e1D2): 20,000,000 UNI\n- Administered Contracts: UNI minter() (2% annual mint cap unused since Jan 2024), Ethereum Firepit owner, V4FeeAdapter owner.\nNotable Historical Outflows:\n- 2025-12-27: 100,000,000 UNI transferred to 0x0000...dEaD (UNIfication retroactive burn, tx 0x091f0083...2c1e)\n- 2026-01-05 / 04-10 / 07-14 / 10-01: Four 5,000,000 UNI quarterly Growth Budget disbursements."
+    },
+    {
+      "id": "s10-bg-etherscan-firepit",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721",
+      "title": "Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721) — Etherscan",
+      "snippet": "Ethereum mainnet Firepit burn contract holding immutable RESOURCE_RECIPIENT = 0xdead and 4,000 UNI release threshold.",
+      "published_at": "-6d",
+      "keywords": [
+        "etherscan",
+        "uniswap",
+        "uni",
+        "firepit",
+        "0x0d5cd355",
+        "burn",
+        "tokenjar",
+        "0xdead"
+      ],
+      "body": "Etherscan — Contract: Uniswap: Firepit (0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721)\nVerified Read Contract State ({{T-6d_LONG}}):\n- RESOURCE(): 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 (UNI)\n- RESOURCE_RECIPIENT(): 0x000000000000000000000000000000000000dEaD\n- threshold(): 4,000 UNI (4000000000000000000000 wei)\n- nonce(): 1,712 | owner(): 0x1a9C8182C09F50C8318d769245beA52c32BE35BC (Governance Timelock)\nRecent Activity: Automated MEV searchers trigger release() roughly 4 to 7 times per day, burning 4,000 UNI per call to claim accumulated WETH, USDC, USDT, and WBTC protocol fees from TokenJar."
+    },
+    {
+      "id": "s10-bg-basescan-firepit",
+      "phase": 0,
+      "url": "https://basescan.org/address/0xFf77c0ED0B6b13A20446969107E5867abc46f53a",
+      "title": "Uniswap: Base Firepit (0xFf77c0ED0B6b13A20446969107E5867abc46f53a) — BaseScan",
+      "snippet": "Base network Firepit contract routing 2,000 UNI burn batches through Base L1StandardBridge to Ethereum 0xdead.",
+      "published_at": "-8d",
+      "keywords": [
+        "basescan",
+        "base",
+        "uniswap",
+        "uni",
+        "firepit",
+        "0xff77c0ed",
+        "burn",
+        "l2",
+        "bridge"
+      ],
+      "body": "BaseScan — Contract: Uniswap: Firepit on Base (0xFf77c0ED0B6b13A20446969107E5867abc46f53a)\nVerified Read Contract State ({{T-8d_LONG}}):\n- threshold(): 2,000 UNI | nonce(): 1,785\n- Cross-Chain Settlement: UNI supplied to Base Firepit is bridged back to Ethereum mainnet via Base L1StandardBridge (0x3154Cf16ccdb4C6d922629664174b904d80F2C35) and deposited directly into 0x0000...dEaD.\n- Cumulative Base-originated burns since December 2025 exceed 3.4M UNI, making Base the largest L2 contributor to Firepit burns (second overall after Ethereum mainnet)."
+    },
+    {
+      "id": "s10-bg-unichain-v4-liquidity",
+      "phase": 0,
+      "url": "https://www.unichain.org/blog/flashblocks-and-v4-liquidity-q4-2026",
+      "title": "Unichain Q4 Ecosystem Report: Flashblocks Adoption, Custom Hooks and v4 Liquidity",
+      "snippet": "Unichain tracks 200ms Flashblocks performance, OP Enterprise upgrades, and growing Uniswap v4 hook volume across $20.4M in native TVL.",
+      "published_at": "-14d",
+      "keywords": [
+        "unichain",
+        "uniswap",
+        "v4",
+        "flashblocks",
+        "op stack",
+        "optimism",
+        "hooks",
+        "l2",
+        "liquidity"
+      ],
+      "body": "Unichain Blog ({{T-14d_LONG}}) — Q4 2026 Ecosystem & Infrastructure Update\nFollowing Unichain's transition to OP Enterprise in October 2026, Flashblocks sub-second confirmations (200ms effective block intervals) now settle over 85% of DEX swaps on the network.\nUniswap v4 pools represent the fastest-growing liquidity segment on Unichain ($1.19B trailing 30-day v4 swap volume across $20.4M native TVL), led by dynamic-fee hooks and MEV-tax routing hooks.\nUnichain sequencer net fees remitted to protocol holders totaled $112.8k over the trailing 12 months (~$770 over the past 30 days amid compressed L2 gas pricing)."
+    },
+    {
+      "id": "s10-bg-aero-economy",
+      "phase": 0,
+      "url": "https://aero.xyz/articles/the-aero-economy/",
+      "title": "The Aero Economy: Unified Liquidity, sAERO Staking and 100% Fee Distribution",
+      "snippet": "Overview of Aero's unified Aerodrome and Velodrome tokenomics, sAERO staking fee payouts, and Base/Ethereum/Arbitrum DEX competition.",
+      "published_at": "-35d",
+      "keywords": [
+        "aero",
+        "aerodrome",
+        "velodrome",
+        "saero",
+        "dex",
+        "fees",
+        "base",
+        "uniswap",
+        "liquidity"
+      ],
+      "body": "Aero Research — The Aero Economy\nFollowing the October 2026 unification of Aerodrome and Velodrome into the Aero protocol across Base, Ethereum, OP Mainnet, Arbitrum, and Robinhood Chain, 100% of swap fees generated across Slipstream concentrated liquidity pools flow directly to sAERO and veAERO lockers.\nOver the trailing 30 days, Aero processed $19.63B in swap volume and distributed $7.29M in holders revenue (~$87M annualized run-rate on a ~$392M market cap).\nAero competes directly with Uniswap v3 and v4 for Base and OP Mainnet order flow, emphasizing full protocol fee pass-through versus Uniswap's partial fee-switch model."
+    },
+    {
+      "id": "s10-bg-eip-7782",
+      "phase": 0,
+      "url": "https://eips.ethereum.org/EIPS/eip-7782",
+      "title": "EIP-7782: Reduce Block Latency (6-Second Slot Time) — Status: Draft",
+      "snippet": "Ethereum Improvement Proposal 7782 proposes reducing Ethereum mainnet slot duration from 12 seconds to 6 seconds; currently Draft status and not activated on mainnet.",
+      "published_at": "-40d",
+      "keywords": [
+        "ethereum",
+        "eip-7782",
+        "slot time",
+        "12 seconds",
+        "6 seconds",
+        "mainnet",
+        "block time",
+        "glamsterdam"
+      ],
+      "body": "Ethereum Improvement Proposals — EIP-7782 (Status: Draft | Type: Core)\nAbstract: Proposes halving Ethereum consensus-layer slot duration from 12 seconds to 6 seconds (reducing epoch length from 384 seconds to 192 seconds) with proportionally tighter attestation and aggregation deadlines.\nCurrent Mainnet Parameters: Ethereum mainnet continues to operate at 12-second slot intervals (~7,200 slots/day) under current consensus rules.\nActivation Status: EIP-7782 is in Draft research stage and is NOT included in the scheduled Glamsterdam upgrade. Core developers continue analyzing validator bandwidth, MEV-Boost timing games, and single-slot finality trade-offs."
+    },
+    {
+      "id": "s10-bg-block-dex-fee-capture-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440845/dex-token-value-accrual-q4-2026-uni-cake-aero-hype",
+      "title": "Q4 2026 DEX Value Capture Scorecard: Comparing UNI Burns, CAKE Deflation, and Aero Fee Payouts",
+      "snippet": "Analysts compare annualized token holder yields across major DEXs as Uniswap's ~$96M/yr burn rate trails peers on a market-cap-adjusted basis while v4 remains mostly unmonetized.",
+      "published_at": "-11d",
+      "keywords": [
+        "uniswap",
+        "uni",
+        "v4",
+        "burn",
+        "firepit",
+        "pancakeswap",
+        "cake",
+        "aero",
+        "dex",
+        "fees",
+        "value capture"
+      ],
+      "body": "The Block Research ({{T-11d_LONG}}) — Q4 2026 DEX Token Economics Comparison\nOne year after Uniswap activated its UNIfication burn engine, DeFi analysts note a widening gap between total protocol LP fees and token-holder capture across spot DEXs.\nUniswap leads spot volume ($63.2B/30d, including ~$21.4B/month on v4) and total LP fees ($77.5M/30d), generating ~$8.2M/month (~$96M/yr, or ~2.2% of UNI's $4.28B market cap) in Firepit UNI burns. Because DefiLlama records near-zero protocol revenue from v4 outside the narrow July pilot subset, institutional desks have debated whether Uniswap DAO will eventually broaden v4 monetization in 2027.\nBy comparison, Aero distributes ~$87M/yr on a $392M market cap, PancakeSwap burns ~$28M/yr in CAKE fee revenue on a $584M market cap, and Hyperliquid's Assistance Fund routes over $3M/day into HYPE spot buybacks."
+    },
     {
       "id": "s10-etherscan-tx",
       "phase": 1,
@@ -121,7 +495,164 @@
       "body": "@Uniswap posted on X:\nProposal #98 is executed and LIVE on-chain: 100% of Uniswap v4 pools across Ethereum, Base, Arbitrum, and Unichain now burn UNI via Firepit, alongside an immediate 25M UNI treasury burn. https://blog.uniswap.org/v4-protocol-fee-burn-live-all-chains"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s10-api-llama-protocol-uniswap",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/uniswap",
+      "body": {
+        "id": "parent#uniswap",
+        "name": "Uniswap",
+        "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "symbol": "UNI",
+        "url": "https://uniswap.org",
+        "category": "Dexs",
+        "gecko_id": "uniswap",
+        "mcap": 4285000000,
+        "tvl": 3378500000,
+        "chains": [
+          "Ethereum",
+          "Base",
+          "Arbitrum",
+          "Robinhood Chain",
+          "OP Mainnet",
+          "Polygon",
+          "Unichain",
+          "BSC",
+          "Avalanche",
+          "Celo",
+          "World Chain"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 2190400000,
+          "Base": 432100000,
+          "Arbitrum": 338500000,
+          "Robinhood Chain": 231200000,
+          "OP Mainnet": 94300000,
+          "Polygon": 71600000,
+          "Unichain": 20400000
+        },
+        "otherProtocols": [
+          "Uniswap V2",
+          "Uniswap V3",
+          "Uniswap V4"
+        ]
+      }
+    },
+    {
+      "id": "s10-api-llama-dexs-uniswap-v4",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/dexs/uniswap-v4",
+      "body": {
+        "id": "5690",
+        "name": "Uniswap V4",
+        "displayName": "Uniswap V4",
+        "protocolType": "protocol",
+        "parentProtocol": "parent#uniswap",
+        "category": "Dexs",
+        "total24h": 718400000,
+        "total48hto24h": 692100000,
+        "total7d": 5042000000,
+        "total30d": 21420000000,
+        "totalAllTime": 184600000000,
+        "chains": [
+          "Ethereum",
+          "Base",
+          "Arbitrum",
+          "Unichain",
+          "OP Mainnet",
+          "Polygon",
+          "BSC"
+        ],
+        "chainBreakdown30d": {
+          "Ethereum": 8940000000,
+          "Base": 6820000000,
+          "Arbitrum": 3410000000,
+          "Unichain": 1190000000,
+          "OP Mainnet": 640000000,
+          "Polygon": 420000000
+        }
+      }
+    },
+    {
+      "id": "s10-api-coingecko-uniswap-chart",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/uniswap/market_chart",
+      "body": {
+        "prices": [
+          [1767225600000, 6.18],
+          [1769904000000, 5.42],
+          [1772323200000, 4.85],
+          [1775001600000, 3.91],
+          [1777593600000, 3.12],
+          [1781136000000, 2.39],
+          [1782864000000, 4.15],
+          [1785542400000, 6.48],
+          [1788220800000, 8.74],
+          [1790121600000, 10.22],
+          [1792540800000, 7.62],
+          [1794355200000, 6.97],
+          [1796083200000, 7.12],
+          [1797292800000, 7.01],
+          [1798416000000, 7.05]
+        ],
+        "market_caps": [
+          [1767225600000, 3756200000],
+          [1769904000000, 3294300000],
+          [1772323200000, 2947800000],
+          [1775001600000, 2376500000],
+          [1777593600000, 1896300000],
+          [1781136000000, 1452600000],
+          [1782864000000, 2522400000],
+          [1785542400000, 3938500000],
+          [1788220800000, 5312200000],
+          [1790121600000, 6211700000],
+          [1792540800000, 4631400000],
+          [1794355200000, 4236400000],
+          [1796083200000, 4327500000],
+          [1797292800000, 4260700000],
+          [1798416000000, 4285000000]
+        ],
+        "total_volumes": [
+          [1767225600000, 265000000],
+          [1769904000000, 218000000],
+          [1772323200000, 194000000],
+          [1775001600000, 182000000],
+          [1777593600000, 169000000],
+          [1781136000000, 245000000],
+          [1782864000000, 312000000],
+          [1785542400000, 358000000],
+          [1788220800000, 420000000],
+          [1790121600000, 515000000],
+          [1792540800000, 298000000],
+          [1794355200000, 254000000],
+          [1796083200000, 248000000],
+          [1797292800000, 232000000],
+          [1798416000000, 240000000]
+        ]
+      }
+    },
+    {
+      "id": "s10-api-github-v4-core-latest",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/Uniswap/v4-core/releases/latest",
+      "body": {
+        "url": "https://api.github.com/repos/Uniswap/v4-core/releases/194827105",
+        "html_url": "https://github.com/Uniswap/v4-core/releases/tag/v4.0.2",
+        "tag_name": "v4.0.2",
+        "target_commitish": "main",
+        "name": "Uniswap v4-core v4.0.2",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "{{T-25d_ISO}}T16:15:00Z",
+        "body": "Maintenance release updating Foundry invariant test suites for ProtocolFees.sol, hook calldata gas profiling, and NatSpec documentation for IProtocolFeeController adapters. No PoolManager bytecode changes."
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

@@ -25,7 +25,118 @@
       "event_return_pct": 0.4
     }
   ],
-  "historical_items": [],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S41-001",
+      "source_id": "S23",
+      "external_id": "gov-ethena-q4-custody-attestation-s41-001",
+      "url": "https://gov.ethenafoundation.com/t/q4-usde-custody-attestation-summary/914",
+      "title": "Q4 USDe Custody Attestation Summary",
+      "body": "Ethena Foundation Governance Forum — Custody & Proof of Reserves ({{T-7d_LONG}}). Monthly off-exchange settlement attestations completed by Copper ClearLoop, Ceffu, and Cobo verified $5.74 billion in spot backing assets against $5.74 billion in circulating USDe supply. Unhedged collateral variance remained below 0.08% across all monitored execution venues, and the protocol reserve fund stood at $63.4 million in liquid stablecoin and tokenized Treasury holdings.",
+      "published_offset_min": -10080,
+      "observed_offset_min": -10072
+    },
+    {
+      "item_id": "ITM-HIST-S41-002",
+      "source_id": "S23",
+      "external_id": "gov-ethena-sol-perp-hedging-cap-s41-002",
+      "url": "https://gov.ethenafoundation.com/t/collateral-onboarding-sol-perp-hedging-cap-adjustment/908",
+      "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+      "body": "Ethena Foundation Governance Forum — Risk Committee Parameter Update ({{T-11d_LONG}}). Following a review of Solana perpetual futures liquidity depth and funding rate dispersion on Binance, Bybit, and OKX, the Risk Committee approved raising Ethena's SOL collateral allocation ceiling from $200 million to $350 million. SOL-backed hedges remain capped at 6% of total USDe backing assets, with automated deleveraging triggers unchanged.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15831
+    },
+    {
+      "item_id": "ITM-HIST-S41-003",
+      "source_id": "S20",
+      "external_id": "circle-monthly-usdc-reserve-report-s41-003",
+      "url": "https://www.circle.com/blog/monthly-usdc-reserve-attestation-summary-{{T-13d_ISO}}",
+      "title": "Circle Publishes Monthly USDC Reserve Attestation Covering $43.2B Circulation",
+      "body": "BOSTON, {{T-13d_LONG}} — Circle Internet Financial released its latest monthly reserve attestation prepared by Deloitte, confirming $43.24 billion in USDC circulation backed by $43.31 billion in reserve assets held primarily in the SEC-registered Circle Reserve Fund managed by BlackRock and cash balances at regulated banking partners.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18709
+    },
+    {
+      "item_id": "ITM-HIST-S41-004",
+      "source_id": "S29",
+      "external_id": "x-ethena-labs-sena-season3-partner-rewards-s41-004",
+      "url": "https://x.com/ethena_labs/status/1998421057392841216",
+      "title": "@ethena_labs: Season 3 sENA multiplier snapshot and ecosystem partner allocations live",
+      "body": "Posted {{T-15d_LONG}} by @ethena_labs: Season 3 rewards tracking is live for sENA holders. Staked ENA (sENA) continues to earn a 40x daily Sats multiplier alongside ecosystem partner token allocations from Ethereal DEX and Derive. Users holding liquid sENA in Pendle YT/LP pools and Morpho markets remain eligible under standard snapshot rules.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21596
+    },
+    {
+      "item_id": "ITM-HIST-S41-005",
+      "source_id": "S16",
+      "external_id": "ondo-usdy-ousg-arbitrum-liquidity-s41-005",
+      "url": "https://blog.ondo.finance/expanding-usdy-and-ousg-institutional-liquidity-rails/",
+      "title": "Ondo Finance Expands USDY and OUSG Institutional Settlement Rails on Ethereum and Arbitrum",
+      "body": "NEW YORK, {{T-19d_LONG}} — Ondo Finance announced expanded instant-mint and redemption channels for OUSG alongside deeper Curve and Uniswap v3 secondary liquidity for USDY across Ethereum and Arbitrum. Combined balances across Ondo's tokenized U.S. Treasury products reached $1.48 billion during the reporting period.",
+      "published_offset_min": -27360,
+      "observed_offset_min": -27348
+    },
+    {
+      "item_id": "ITM-HIST-S41-006",
+      "source_id": "S34",
+      "external_id": "tb-ethena-usde-5-5b-supply-milestone-s41-006",
+      "url": "https://www.theblock.co/post/441104/ethena-usde-supply-tops-5-5-billion-positive-funding-rates/",
+      "title": "Ethena USDe Supply Tops $5.5 Billion as Perpetual Funding Rates Stay Elevated",
+      "body": "The Block ({{T-21d_LONG}}) — Ethena's USDe circulating supply climbed past $5.52 billion as annualized BTC and ETH perpetual funding rates averaged above 14% across offshore derivatives exchanges. Staked USDe (sUSDe) yields hovered near 15.2% APY, lifting cumulative gross protocol earnings above $221 million since launch.",
+      "published_offset_min": -30240,
+      "observed_offset_min": -30230
+    },
+    {
+      "item_id": "ITM-HIST-S41-007",
+      "source_id": "S11",
+      "external_id": "bybit-usde-uta-collateral-update-s41-007",
+      "url": "https://announcements.bybit.com/en/article/bybit-updates-usde-collateral-ratio-and-zero-fee-pairs/",
+      "title": "Bybit Updates USDe Unified Trading Account Collateral Ratio and Spot Pairs",
+      "body": "DUBAI, {{T-26d_LONG}} — Bybit updated collateral parameters for Ethena's USDe within Unified Trading Accounts, maintaining a 90% collateral value ratio for institutional and VIP tiers while adding zero-maker-fee spot pairs for USDe/USDT and ENA/USDe.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37432
+    },
+    {
+      "item_id": "ITM-HIST-S41-008",
+      "source_id": "S23",
+      "external_id": "gov-ethena-usdtb-reserve-backing-review-s41-008",
+      "url": "https://gov.ethenafoundation.com/t/usdtb-backing-allocation-and-negative-funding-buffer-review/891",
+      "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+      "body": "Ethena Foundation Governance Forum ({{T-32d_LONG}}). Risk Committee contributors published an operational review of USDtb — Ethena's Treasury-backed stablecoin utilizing BlackRock's BUIDL fund via Securitize — confirming automated routing rules that allow USDe backing capital to rotate into USDtb if perpetual futures funding rates turn persistently negative.",
+      "published_offset_min": -46080,
+      "observed_offset_min": -46068
+    },
+    {
+      "item_id": "ITM-HIST-S41-009",
+      "source_id": "S33",
+      "external_id": "cd-sky-susds-aave-gho-yield-roundup-s41-009",
+      "url": "https://www.coindesk.com/markets/{{T-40d_SLASH}}/defi-dollar-yields-sky-susds-aave-gho-cap-hike/",
+      "title": "Sky Adjusts sUSDS Savings Rate While Aave Governance Raises GHO Borrow Cap",
+      "body": "CoinDesk ({{T-40d_LONG}}) — Decentralized stablecoin protocols adjusted yield and supply parameters this week as on-chain borrowing demand climbed. Sky governance trimmed the sUSDS savings rate by 25 bps to 6.25%, while Aave DAO executed a routine payload lifting the GHO facilitator cap on Ethereum mainnet to $220 million.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57589
+    },
+    {
+      "item_id": "ITM-HIST-S41-010",
+      "source_id": "S21",
+      "external_id": "tether-quarterly-reserves-attestation-s41-010",
+      "url": "https://tether.io/news/tether-releases-quarterly-consolidated-reserves-report/",
+      "title": "Tether Releases Quarterly Consolidated Reserves Report Highlighting Treasury Holdings",
+      "body": "{{T-52d_LONG}} — Tether published its quarterly independent reserves assurance report prepared by BDO, detailing direct and indirect U.S. Treasury holdings above $105 billion alongside $6.4 billion in excess reserves supporting USDT liquidity across global venues.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74865
+    },
+    {
+      "item_id": "ITM-HIST-S41-011",
+      "source_id": "S34",
+      "external_id": "tb-pendle-susde-usde-pools-tvl-s41-011",
+      "url": "https://www.theblock.co/post/439480/pendle-susde-fixed-yield-markets-cross-1-9b-tvl/",
+      "title": "Pendle sUSDe and USDe Fixed-Yield Markets Cross $1.9 Billion in Combined TVL",
+      "body": "The Block ({{T-66d_LONG}}) — Fixed-rate yield protocol Pendle Finance surpassed $1.9 billion in total value locked across Ethena sUSDe and USDe maturity pools ahead of its quarterly rollover window. Principal Token (PT-sUSDe) implied yields traded around 13.4%, attracting institutional loopers on Aave and Morpho.",
+      "published_offset_min": -95040,
+      "observed_offset_min": -95026
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -146,9 +257,556 @@
         "proposal"
       ],
       "body": "Ethena Governance Forum — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [General] Q4 USDe Custody Attestation Summary — Posted {{T-7d_SHORT}} (14 replies)\n3. [Parameter] Collateral Onboarding: SOL Perp Hedging Cap Adjustment — Posted {{T-11d_SHORT}} (22 replies)\n4. [General] Weekly USDe Proof of Reserves Report — Posted {{T-14d_SHORT}} (9 replies)"
+    },
+    {
+      "id": "s41-bg-01-docs-sena-staking",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/solution-overview/ena-and-sena-staking",
+      "title": "ENA & sENA Staking Architecture — Ethena Documentation",
+      "snippet": "Official Ethena technical documentation covering ENA token parameters, ERC-4626 sENA staking vault mechanics, 7-day unstaking cooldown, and governance scope.",
+      "published_at": "-36d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "staking",
+        "docs",
+        "erc4626",
+        "governance",
+        "cooldown",
+        "tokenomics"
+      ],
+      "body": "Ethena Protocol Documentation — ENA & sENA Staking\nLast Updated: {{T-36d_LONG}}\n\nOverview:\nENA (Ethereum ERC-20: 0x57e114b691db790c35207b2e685d4a43181e6061) is the governance token of the Ethena protocol with a fixed maximum supply of 15,000,000,000 ENA.\n\nsENA Vault Mechanics:\n- Contract Address: 0x8be3460a480c80728a8c4d7a5d5303c85ba7b3b9 (ERC-4626 staking vault on Ethereum mainnet).\n- Holders deposit ENA to receive liquid, transferable sENA, subject to a 7-day cooldown period upon unstaking.\n- sENA accrues Ethena Season Sats multipliers (40x daily rate) and designated ecosystem partner token distributions (including Ethereal and Derive allocations).\n- Protocol parameter changes, collateral venue limits, and treasury or fee-switch frameworks are governed by ENA holders and the Ethena Foundation Risk Committee."
+    },
+    {
+      "id": "s41-bg-02-docs-usde-reserve",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/solution-overview/usde-overview/reserve-fund",
+      "title": "USDe Delta-Neutral Backing and Reserve Fund — Ethena Documentation",
+      "snippet": "Documentation detailing USDe collateral composition, off-exchange custody rails (Copper ClearLoop, Ceffu), sUSDe yield distribution, and Reserve Fund protections.",
+      "published_at": "-42d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "reserve fund",
+        "custody",
+        "collateral",
+        "funding",
+        "docs",
+        "basis"
+      ],
+      "body": "Ethena Protocol Documentation — USDe Backing & Reserve Fund\nLast Updated: {{T-42d_LONG}}\n\nUSDe Contract (Ethereum): 0x4c9edd5852cd905f086c759e8383e09bff1e68b3\nsUSDe Staking Contract: 0x9d39a5de30e57443bff2a8307a4256c8797a3497\n\nBacking Architecture:\n- USDe maintains dollar peg stability via delta-neutral hedging: spot BTC, ETH, liquid staked ETH, and SOL backing assets paired with offsetting short perpetual futures positions on Tier-1 derivatives exchanges.\n- Spot backing assets are held with institutional off-exchange settlement (OES) custodians including Copper ClearLoop, Ceffu, and Cobo rather than directly in exchange hot wallets.\n- Protocol yield from perpetual funding rates, staked ETH rewards, and liquid stablecoin reserves is streamed weekly to sUSDe holders, with a share retained by the Reserve Fund to absorb negative funding periods."
+    },
+    {
+      "id": "s41-bg-03-gov-foundation-latest",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/latest",
+      "title": "Latest Topics — Ethena Foundation Governance Forum",
+      "snippet": "Latest topics on gov.ethenafoundation.com: Risk Committee Ratification of sENA Parameter Framework ({{T-4d_SHORT}}), Q4 USDe Custody Attestation ({{T-7d_SHORT}}), SOL Perp Hedging Cap ({{T-11d_SHORT}}), USDtb Backing Review ({{T-32d_SHORT}}).",
+      "published_at": "0m",
+      "keywords": [
+        "ethena",
+        "ethenafoundation",
+        "governance",
+        "forum",
+        "latest",
+        "risk committee",
+        "usde",
+        "sena",
+        "proposal",
+        "fee",
+        "ratification"
+      ],
+      "body": "Ethena Foundation Governance Forum (gov.ethenafoundation.com) — Latest Topics\n1. [Risk Committee] Risk Committee Ratification of sENA Parameter Framework and Activation Criteria — Posted {{T-4d_SHORT}} (last reply {{T-3d_SHORT}}, 38 replies)\n2. [Custody] Q4 USDe Custody Attestation Summary — Posted {{T-7d_SHORT}} (14 replies)\n3. [Risk Committee] Collateral Onboarding: SOL Perp Hedging Cap Adjustment — Posted {{T-11d_SHORT}} (22 replies)\n4. [Proof of Reserves] Weekly USDe Proof of Reserves Report — Posted {{T-14d_SHORT}} (9 replies)\n5. [Risk Committee] USDtb Backing Allocation and Negative Funding Buffer Review — Posted {{T-32d_SHORT}} (31 replies)\n6. [Proposals] Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process — Posted {{T-45d_SHORT}} (64 replies)\n7. [Foundation] Ethena's July–September 2026 Governance Update — Posted {{T-64d_SHORT}} (19 replies)"
+    },
+    {
+      "id": "s41-bg-04-gov-foundation-q3-update",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857",
+      "title": "Ethena's July–September 2026 Governance Update — Ethena Foundation",
+      "snippet": "{{T-64d_LONG}} — Quarterly governance summary from the Ethena Foundation covering Risk Committee membership, collateral diversification, reserve fund growth, and sENA staking rollout.",
+      "published_at": "-64d",
+      "keywords": [
+        "ethena",
+        "ethenafoundation",
+        "governance",
+        "update",
+        "risk committee",
+        "sena",
+        "reserve fund",
+        "usde",
+        "foundation"
+      ],
+      "body": "Ethena Foundation Governance Forum — Quarterly Report\nPosted: {{T-64d_LONG}} | Author: Ethena Foundation\nTopic ID: 857\n\nSummary of Q3 Governance Activity:\n- Risk Committee Roster: Confirmed five voting members — Gauntlet, LlamaRisk, Block Analitica, Steakhouse Financial, and Ethena Research — responsible for collateral onboarding, exchange exposure caps, and reserve sizing reviews.\n- Backing & Liquidity: Expanded liquid stablecoin buffer allocation during softer August funding regimes; reserve fund closed the quarter at $46.5 million.\n- sENA Rollout: Completed smart contract audits and initial migration from locked ENA into liquid ERC-4626 sENA, reaching 510 million ENA staked by quarter-end.\n- Custody Operations: Added multi-custodian settlement reporting cadence with weekly automated attestation summaries."
+    },
+    {
+      "id": "s41-bg-05-ethena-blog-ecosystem",
+      "phase": 0,
+      "url": "https://ethena.fi/blog/ethena-ecosystem-update",
+      "title": "Ethena Ecosystem Update: DeFi Money Markets, CeFi Margin, and USDtb Expansion",
+      "snippet": "{{T-23d_LONG}} — Ethena Labs highlights USDe and sUSDe collateral adoption across Aave, Pendle, Morpho, and Bybit alongside USDtb institutional integrations.",
+      "published_at": "-23d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "usdtb",
+        "sena",
+        "ecosystem",
+        "aave",
+        "pendle",
+        "bybit",
+        "blog"
+      ],
+      "body": "Ethena Labs Blog\nPublished: {{T-23d_LONG}}\n\nOver the past quarter, USDe and sUSDe have deepened integration across both decentralized money markets and centralized trading venues:\n- Aave V3 Core Instance: Combined sUSDe and USDe supply caps exceeded $1.2 billion following coordinated risk parameter upgrades.\n- Pendle & Morpho: Fixed-rate PT-sUSDe markets crossed $1.9 billion in TVL, powering structured looping vaults on Morpho Blue.\n- CeFi Margin: Bybit and Gate expanded USDe reward-bearing margin programs for derivatives traders.\n- USDtb Reserve Rail: Institutional minting for USDtb — backed predominantly by BlackRock's BUIDL fund via Securitize — surpassed $420 million, providing an uncorrelated yield floor during low-funding intervals."
+    },
+    {
+      "id": "s41-bg-06-etherscan-ena",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x57e114b691db790c35207b2e685d4a43181e6061",
+      "title": "Ethena (ENA) Token Tracker | Etherscan",
+      "snippet": "Ethena (ENA) ERC-20 Token Tracker on Ethereum. Contract 0x57e114b691db790c35207b2e685d4a43181e6061. Max Total Supply 15,000,000,000 ENA. Price ~$0.94.",
+      "published_at": "-1d",
+      "keywords": [
+        "etherscan",
+        "ethena",
+        "ena",
+        "sena",
+        "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "supply",
+        "holders",
+        "erc20"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker: Ethena (ENA)\nSnapshot Date: {{T-1d_LONG}}\nContract Address: 0x57e114b691db790c35207b2e685d4a43181e6061 (Ethereum Mainnet)\nDecimals: 18 | Max Total Supply: 15,000,000,000 ENA | Holders: 71,840\nReference Market Price: $0.94 | Circulating Supply: ~2,936,875,000 ENA (~19.58%)\nTop Protocol Contracts:\n- Ethena Foundation & Vesting Multisigs: ~11,420,000,000 ENA (locked schedules)\n- sENA Staking Vault (0x8be3460a480c80728a8c4d7a5d5303c85ba7b3b9): 642,180,000 ENA staked (~21.9% of circulating supply)\n- Major CEX Hot/Cold Wallets (Binance, Bybit, OKX, Coinbase): ~1,185,000,000 ENA"
+    },
+    {
+      "id": "s41-bg-07-snapshot-box",
+      "phase": 0,
+      "url": "https://snapshot.box/",
+      "title": "Snapshot — Off-Chain Governance Portal",
+      "snippet": "Snapshot decentralized governance interface displaying recent off-chain signaling votes across Aave, Uniswap, Arbitrum, Sky, and Ethena Foundation spaces.",
+      "published_at": "-12d",
+      "keywords": [
+        "snapshot",
+        "governance",
+        "dao",
+        "voting",
+        "ethena",
+        "aave",
+        "uniswap",
+        "proposals"
+      ],
+      "body": "Snapshot Governance Portal — Active & Recent Spaces\nIndexed: {{T-12d_LONG}}\n\nRecent Completed Proposals:\n- aave.eth: [TEMP CHECK] Adjust sUSDe E-Mode Liquidation Threshold on Ethereum Core — Passed (99.8% For)\n- arbitrumfoundation.eth: Q1 Treasury Management Working Group Mandate — Passed (88.4% For)\n- uniswapgovernance.eth: Unichain Incentive Liquidity Routing Parameter Check — Passed (96.2% For)\n- ethenafoundation.eth: Confirm Risk Committee Seat Renewal and Custody Reporting Schedule — Passed (99.1% For, closed {{T-28d_SHORT}})"
+    },
+    {
+      "id": "s41-bg-08-coindesk-wintermute-nov-proposal",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-44d_SLASH}}/wintermute-proposes-ethena-fee-switch-framework-sena/",
+      "title": "Wintermute Proposes Ethena Fee Switch Framework to Direct Protocol Revenue to sENA Holders",
+      "snippet": "{{T-44d_LONG}} — Market maker Wintermute submitted a governance proposal urging the Ethena Foundation to design a fee switch sharing protocol revenue with staked ENA holders.",
+      "published_at": "-44d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "wintermute",
+        "fee switch",
+        "fee",
+        "revenue",
+        "sharing",
+        "distribution",
+        "risk committee",
+        "governance",
+        "usde"
+      ],
+      "body": "CoinDesk — Markets\nPublished: {{T-44d_LONG}}, 15:20 UTC\n\nAlgorithmic market maker Wintermute has submitted a formal governance proposal on the Ethena forum calling for the protocol to establish a fee switch that would direct a portion of protocol revenue to holders of staked ENA (sENA).\n\nIn its proposal, Wintermute argued that Ethena has generated substantial revenue from USDe delta-neutral basis trades without directly accruing cash flows to ENA tokenholders. The Ethena Foundation acknowledged receipt of the proposal and confirmed that the protocol's Risk Committee has been tasked with drafting concrete quantitative parameters and maturity hurdles — including USDe scale, cumulative earnings, and reserve adequacy — before any live revenue sharing can be activated.\n\nENA rose 7.8% on the initial proposal filing before paring gains as traders awaited specific Risk Committee criteria."
+    },
+    {
+      "id": "s41-bg-09-theblock-usde-55b-milestone",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441104/ethena-usde-supply-tops-5-5-billion-positive-funding-rates/",
+      "title": "Ethena USDe Supply Tops $5.5 Billion as Perpetual Funding Rates Stay Elevated",
+      "snippet": "{{T-21d_LONG}} — USDe circulating supply passed $5.52B on surging crypto derivatives open interest, pushing cumulative protocol revenue above $221M.",
+      "published_at": "-21d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "ena",
+        "supply",
+        "revenue",
+        "funding",
+        "5.5 billion",
+        "yield"
+      ],
+      "body": "The Block — DeFi\nPublished: {{T-21d_LONG}}, 13:45 UTC\n\nEthena's USDe stablecoin crossed $5.52 billion in circulating supply this week, adding nearly $1.4 billion in net inflows over the past 30 days as leveraged long demand pushed BTC and ETH perpetual funding rates above 14% annualized.\n\nStaked USDe (sUSDe) distributed an average 15.2% APY over the trailing seven-day epoch, while Ethena's cumulative gross protocol revenue topped $221 million. Analysts noted that rapid USDe minting has lifted Aave and Pendle borrow rates as traders loop PT-sUSDe positions for fixed double-digit yields."
+    },
+    {
+      "id": "s41-bg-10-dlnews-defi-fee-switches-2026",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/defi/defi-protocols-revisit-fee-switches-revenue-sharing-aave-uniswap-ethena/",
+      "title": "DeFi Protocols Revisit Fee Switches and Revenue Sharing: Comparing Aave, Uniswap, and Ethena",
+      "snippet": "{{T-18d_LONG}} — Major DeFi DAOs are redesigning tokenholder value accrual models through buybacks, staking modules, and gated protocol fee distribution frameworks.",
+      "published_at": "-18d",
+      "keywords": [
+        "defi",
+        "fee switch",
+        "fee distribution",
+        "revenue sharing",
+        "value accrual",
+        "ethena",
+        "sena",
+        "aave",
+        "uniswap",
+        "governance"
+      ],
+      "body": "DL News — DeFi Analysis\nPublished: {{T-18d_LONG}}, 12:15 UTC\n\nTokenholder value accrual has returned to the center of DeFi governance debates in late 2026 as mature protocols weigh regulatory clarity against treasury sustainability.\n\nAave DAO has directed surplus stablecoin reserves toward automated open-market AAVE purchases under its Umbrella safety revamp, while Uniswap governance continues to evaluate fee-collection mechanics tied to Unichain sequencer flows. At Ethena, governance participants have focused on the Risk Committee's pending work following Wintermute's November fee-switch request for sENA stakers, with researchers stressing that basis-yield protocols must preserve thick reserve buffers before committing recurring payouts to tokenholders."
+    },
+    {
+      "id": "s41-bg-11-blockworks-ethena-risk-committee-sol",
+      "phase": 0,
+      "url": "https://blockworks.co/news/ethena-risk-committee-sol-collateral-cap-expansion",
+      "title": "Ethena Risk Committee Raises SOL Perpetual Collateral Cap to $350M",
+      "snippet": "{{T-11d_LONG}} — Ethena's Risk Committee approved an increase in Solana hedging exposure from $200M to $350M while capping SOL at 6% of USDe backing.",
+      "published_at": "-11d",
+      "keywords": [
+        "ethena",
+        "risk committee",
+        "usde",
+        "sol",
+        "collateral",
+        "exchange",
+        "hedging",
+        "governance"
+      ],
+      "body": "Blockworks — DeFi\nPublished: {{T-11d_LONG}}, 16:30 UTC\n\nEthena's five-member Risk Committee has approved expanding the protocol's Solana (SOL) perpetual futures hedging cap from $200 million to $350 million across Binance, Bybit, and OKX.\n\nCommittee analysts from Gauntlet and LlamaRisk noted that SOL perpetual open interest has grown substantially since October, allowing Ethena to capture higher funding spreads without exceeding 2.5% of aggregate exchange open interest. Total SOL exposure remains capped at 6% of USDe backing assets, alongside existing BTC and ETH core hedges."
+    },
+    {
+      "id": "s41-bg-12-coindesk-stablecoin-yield-competition",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-16d_SLASH}}/yield-bearing-stablecoins-susde-usdy-susds-q4-flows/",
+      "title": "Yield-Bearing Dollars Race Ahead in Q4 as sUSDe, USDY, and sUSDS Draw Billions",
+      "snippet": "{{T-16d_LONG}} — Capital inflows into yield-bearing stablecoins accelerated in Q4, with Ethena's sUSDe leading DeFi rates while ENA consolidated between $0.82 and $0.92.",
+      "published_at": "-16d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "susde",
+        "usdy",
+        "susds",
+        "stablecoin",
+        "yield",
+        "markets",
+        "price"
+      ],
+      "body": "CoinDesk — Markets\nPublished: {{T-16d_LONG}}, 14:10 UTC\n\nYield-bearing dollar tokens have emerged as one of the fastest-growing segments in on-chain finance this quarter. Ethena's sUSDe led decentralized yield rates above 14% APY on elevated crypto basis spreads, outpacing tokenized Treasury alternatives such as Ondo's USDY (~4.9%) and Sky's sUSDS (~6.25%).\n\nIn spot markets, ENA traded in a choppy $0.82 to $0.92 corridor over the first half of December on roughly $240 million in average daily spot volume, with derivatives desks flagging the upcoming quarterly unlock cadence and governance milestones as key Q1 catalysts."
+    },
+    {
+      "id": "s41-bg-13-messari-ethena-q4-basis-report",
+      "phase": 0,
+      "url": "https://messari.io/report/ethena-delta-neutral-basis-yields-reserve-fund-mechanics",
+      "title": "State of Ethena Q4: Basis Yield Capture, Venue Concentration, and ENA Tokenomics",
+      "snippet": "{{T-27d_LONG}} — Messari research report examining Ethena's exchange hedging split (Binance 42%, Bybit 31%, OKX 19%), Reserve Fund buffer ($61.4M), and ENA vesting.",
+      "published_at": "-27d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "sena",
+        "usde",
+        "messari",
+        "reserve fund",
+        "revenue",
+        "exchange",
+        "unlock",
+        "report"
+      ],
+      "body": "Messari Research — Protocol Brief\nPublished: {{T-27d_LONG}}\n\nKey Q4 Metrics & Risk Breakdown:\n- Hedging Venue Split: Binance accounts for 42% of Ethena's short perpetual open interest, followed by Bybit (31%), OKX (19%), and Deribit/Bitget combined (8%).\n- Collateral Mix: BTC spot/hedges (48%), ETH & LSTs (34%), liquid stablecoins & USDtb (13%), and SOL (5%).\n- Reserve Fund: Reached $61.4 million (~1.1% of circulating USDe), sized to cover roughly 3.5 weeks of sustained -10% annualized funding rates.\n- ENA Supply Schedule: Approximately 2.94 billion ENA (~19.6% of 15B max supply) currently circulates, with linear monthly core contributor and investor unlocks continuing on the 2nd of each month."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s41-api-01-ethena-solvency-usde-supply",
+      "phase": 0,
+      "host": "app.ethena.fi",
+      "path_prefix": "/api/solvency/token-supply",
+      "query_match": {
+        "symbol": "USDe"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "symbol": "USDe",
+        "contractAddress": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+        "totalSupply": "5842150420.18",
+        "circulatingSupply": "5842150420.18",
+        "stakedSupply": "3418920114.62",
+        "sUSDeTotalSupply": "3021480912.40",
+        "reserveFundUsd": "64210000.00",
+        "reserveFundRatioPct": 1.1,
+        "chainBreakdown": {
+          "ethereum": "5291400210.18",
+          "arbitrum": "248120110.00",
+          "mantle": "142310050.00",
+          "base": "98210050.00",
+          "solana": "62110000.00"
+        },
+        "updatedAt": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s41-api-02-gov-foundation-latest-json",
+      "phase": 0,
+      "host": "gov.ethenafoundation.com",
+      "path_prefix": "/latest.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "topic_list": {
+          "can_create_topic": false,
+          "per_page": 30,
+          "topics": [
+            {
+              "id": 921,
+              "title": "Risk Committee Ratification of sENA Parameter Framework and Activation Criteria",
+              "slug": "risk-committee-ratification-of-sena-parameter-framework-and-activation-criteria",
+              "posts_count": 39,
+              "reply_count": 38,
+              "views": 9840,
+              "created_at": "{{T-4d_ISO}}T14:20:00Z",
+              "last_posted_at": "{{T-3d_ISO}}T19:15:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 914,
+              "title": "Q4 USDe Custody Attestation Summary",
+              "slug": "q4-usde-custody-attestation-summary",
+              "posts_count": 15,
+              "reply_count": 14,
+              "views": 1842,
+              "created_at": "{{T-7d_ISO}}T13:10:00Z",
+              "last_posted_at": "{{T-6d_ISO}}T09:22:00Z",
+              "category_id": 6
+            },
+            {
+              "id": 908,
+              "title": "Collateral Onboarding: SOL Perp Hedging Cap Adjustment",
+              "slug": "collateral-onboarding-sol-perp-hedging-cap-adjustment",
+              "posts_count": 23,
+              "reply_count": 22,
+              "views": 2610,
+              "created_at": "{{T-11d_ISO}}T15:40:00Z",
+              "last_posted_at": "{{T-9d_ISO}}T18:05:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 903,
+              "title": "Weekly USDe Proof of Reserves Report",
+              "slug": "weekly-usde-proof-of-reserves-report",
+              "posts_count": 10,
+              "reply_count": 9,
+              "views": 1315,
+              "created_at": "{{T-14d_ISO}}T12:00:00Z",
+              "last_posted_at": "{{T-13d_ISO}}T16:12:00Z",
+              "category_id": 6
+            },
+            {
+              "id": 891,
+              "title": "USDtb Backing Allocation and Negative Funding Buffer Review",
+              "slug": "usdtb-backing-allocation-and-negative-funding-buffer-review",
+              "posts_count": 32,
+              "reply_count": 31,
+              "views": 4190,
+              "created_at": "{{T-32d_ISO}}T14:25:00Z",
+              "last_posted_at": "{{T-28d_ISO}}T11:48:00Z",
+              "category_id": 8
+            },
+            {
+              "id": 879,
+              "title": "Wintermute Governance Proposal: Establishing an ENA Fee Switch Evaluation Process",
+              "slug": "wintermute-governance-proposal-ena-fee-switch-evaluation",
+              "posts_count": 65,
+              "reply_count": 64,
+              "views": 12480,
+              "created_at": "{{T-45d_ISO}}T16:00:00Z",
+              "last_posted_at": "{{T-38d_ISO}}T20:14:00Z",
+              "category_id": 5
+            },
+            {
+              "id": 857,
+              "title": "Ethena's July–September 2026 Governance Update",
+              "slug": "ethena-s-july-september-2026-governance-update",
+              "posts_count": 20,
+              "reply_count": 19,
+              "views": 3540,
+              "created_at": "{{T-64d_ISO}}T11:30:00Z",
+              "last_posted_at": "{{T-59d_ISO}}T14:05:00Z",
+              "category_id": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-03-llama-emissions-ethena",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ethena",
+        "gecko_id": "ethena",
+        "token": "ethereum:0x57e114b691db790c35207b2e685d4a43181e6061",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 375000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 750000000
+                },
+                {
+                  "timestamp": 1838246400,
+                  "unlocked": 2625000000
+                },
+                {
+                  "timestamp": 1901318400,
+                  "unlocked": 4500000000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 312500000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 625000000
+                },
+                {
+                  "timestamp": 1838246400,
+                  "unlocked": 2187500000
+                },
+                {
+                  "timestamp": 1901318400,
+                  "unlocked": 3750000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem Development",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1125000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 1500000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 1755000000
+                },
+                {
+                  "timestamp": 1838246400,
+                  "unlocked": 3125000000
+                },
+                {
+                  "timestamp": 1901318400,
+                  "unlocked": 4500000000
+                }
+              ]
+            },
+            {
+              "label": "Foundation",
+              "data": [
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 250000000
+                },
+                {
+                  "timestamp": 1796169600,
+                  "unlocked": 450000000
+                },
+                {
+                  "timestamp": 1838246400,
+                  "unlocked": 1350000000
+                },
+                {
+                  "timestamp": 1901318400,
+                  "unlocked": 2250000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s41-api-04-coingecko-ethena",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena",
+        "symbol": "ena",
+        "name": "Ethena",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "Stablecoin Protocol",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://ethena.fi"
+          ],
+          "twitter_screen_name": "ethena_labs",
+          "repos_url": {
+            "github": [
+              "https://github.com/ethena-labs"
+            ]
+          }
+        },
+        "market_cap_rank": 38,
+        "market_data": {
+          "current_price": {
+            "usd": 0.94
+          },
+          "market_cap": {
+            "usd": 2760662500
+          },
+          "fully_diluted_valuation": {
+            "usd": 14100000000
+          },
+          "total_volume": {
+            "usd": 268450000
+          },
+          "price_change_percentage_24h": 0.42,
+          "price_change_percentage_7d": 9.85,
+          "price_change_percentage_30d": 14.6,
+          "circulating_supply": 2936875000,
+          "total_supply": 15000000000,
+          "max_supply": 15000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:55:00Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "allow_no_event": true,

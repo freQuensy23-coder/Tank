@@ -25,6 +25,118 @@
       "event_return_pct": 2.4
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S37-001",
+      "source_id": "S34",
+      "external_id": "hist-s37-001-near-intents-42b-volume",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/441620/near-intents-cumulative-volume-tops-42b-q4/",
+      "title": "NEAR Intents Cumulative Swap Volume Tops $42B as Monthly Fees Stabilize Near $5.8M",
+      "body": "Cross-chain swap volume routed through NEAR Intents surpassed $42.1B cumulative in mid-December, with trailing 30-day volume holding near $3.9B and effective routing fees averaging 15 bps. On-chain balances across buybacks.multisignature.near and fefundsadmin.sputnik-dao.near increased by roughly 390,000 NEAR over the prior 30 days as protocol revenue sweeps continued on a discretionary schedule.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S37-002",
+      "source_id": "S25",
+      "external_id": "hist-s37-002-gh-nearcore-2142",
+      "feed": "atom",
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.2",
+      "title": "near/nearcore v2.14.2: Chunk Producer Memory Tuning and Archival RPC Fixes",
+      "body": "Maintenance release 2.14.2 for nearcore introduces lower peak memory consumption for chunk producers during state witness compression, improved peer discovery backoff on high-churn shards, and indexing fixes for archival JSON-RPC nodes. Protocol version remains at 88 with no consensus parameter modifications.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14390
+    },
+    {
+      "item_id": "ITM-HIST-S37-003",
+      "source_id": "S23",
+      "external_id": "hist-s37-003-gov-hos-q4-delegation",
+      "feed": "rss",
+      "url": "https://gov.near.org/t/house-of-stake-q4-validator-delegation-and-venear-turnout-review/42918",
+      "title": "[Governance Review] House of Stake Q4 Validator Delegation & veNEAR Turnout Summary",
+      "body": "House of Stake published its quarterly delegation report on gov.near.org detailing active stake distribution across 338 mainnet validators holding 581.3M staked NEAR (44.3% of total supply). Total veNEAR supply reached 5.42M tokens across participating delegates, with routine staking pool commission guidelines carried forward into Q1.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21590
+    },
+    {
+      "item_id": "ITM-HIST-S37-004",
+      "source_id": "S29",
+      "external_id": "hist-s37-004-x-near-mpc-tee-uptime",
+      "feed": "x",
+      "url": "https://x.com/NEARProtocol/status/1998412055198204112",
+      "title": "@NEARProtocol on X: Chain Signatures TEE Attestation Audit & MPC Operator Uptime Recap",
+      "body": "@NEARProtocol shared a technical recap covering hardware TEE attestation verification across the 17 independent MPC node operators funded under HSP-007. Engineering contributors reported 99.96% signing availability on testnet and mainnet over the trailing 60 days while continuing key-resharing latency profiling for upcoming v2 signer releases.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28794
+    },
+    {
+      "item_id": "ITM-HIST-S37-005",
+      "source_id": "S33",
+      "external_id": "hist-s37-005-cd-l1-settlement-q4",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-26d_SLASH}}/q4-l1-settlement-fees-avalanche-near-plasma/",
+      "title": "Q4 L1 Settlement Activity: Avalanche Subnet Pilots, Plasma Stablecoin Flows, and NEAR Intents",
+      "body": "A comparative review of alternative Layer 1 settlement networks showed divergent fee profiles heading into December. Avalanche C-Chain daily fees held steady alongside institutional subnet testing, Plasma saw rising zero-fee stablecoin transfer counts, and NEAR recorded $5.6M in monthly Intents routing fees compared with roughly $157k in native L1 transaction gas.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37432
+    },
+    {
+      "item_id": "ITM-HIST-S37-006",
+      "source_id": "S23",
+      "external_id": "hist-s37-006-gov-hsp029-timelock",
+      "feed": "rss",
+      "url": "https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644",
+      "title": "[Passed] HSP-029 NEAR Inflation Reduction Schedule (2.5% to 1.6%) Clears Timelock",
+      "body": "On-chain proposal #29 on vote.dao cleared its 14-day timelock after passing with 3,287,729 veNEAR in favor and 1,071 abstentions against a 66.67% approval threshold. HSP-029 schedules a gradual reduction in annual NEAR issuance cap from 2.5% to 1.6% over 24 months, taking effect one quarter after ratification subject to validator software adoption.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60470
+    },
+    {
+      "item_id": "ITM-HIST-S37-007",
+      "source_id": "S34",
+      "external_id": "hist-s37-007-theblock-near-talos-oems",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/436910/near-intents-live-in-talos-institutional-oems/",
+      "title": "NEAR Intents Integrates With Talos Institutional OEMS for Multi-Chain Execution",
+      "body": "NEAR Foundation announced that NEAR Intents liquidity routing is live inside the Talos order and execution management system, enabling institutional trading desks to access cross-chain solver quotes across Bitcoin, Ethereum, Solana, and NEAR assets without managing separate bridge infrastructure.",
+      "published_offset_min": -73440,
+      "observed_offset_min": -73432
+    },
+    {
+      "item_id": "ITM-HIST-S37-008",
+      "source_id": "S25",
+      "external_id": "hist-s37-008-gh-nearcore-2140-pv88",
+      "feed": "atom",
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+      "title": "near/nearcore v2.14.0: Protocol Version 88 and HSP-027 Developer Gas Rebate Removal",
+      "body": "nearcore v2.14.0 upgrades mainnet to Protocol Version 88 and implements governance proposal HSP-027, changing the protocol runtime parameter burnt_gas_reward from [3, 10] to [0, 1] so that 100% of base L1 transaction gas fees are burned rather than rebating 30% to contract accounts.",
+      "published_offset_min": -93600,
+      "observed_offset_min": -93590
+    },
+    {
+      "item_id": "ITM-HIST-S37-009",
+      "source_id": "S33",
+      "external_id": "hist-s37-009-cd-bitwise-nrr-etf",
+      "feed": "rss",
+      "url": "https://www.coindesk.com/markets/{{T-52d_SLASH}}/bitwise-near-etf-nrr-crosses-57m-aum/",
+      "title": "Bitwise NEAR ETF (NRR) Crosses 15.6M NEAR in Holdings Following Index Inclusion",
+      "body": "Bitwise Asset Management reported that its NYSE Arca-listed NEAR ETF (ticker: NRR, 0.75% management fee) reached 15.69M NEAR ($56.96M AUM) roughly six weeks after inception, coinciding with NEAR's addition to the Bitwise 10 Large Cap Crypto Index during the late-October quarterly rebalance.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74872
+    },
+    {
+      "item_id": "ITM-HIST-S37-010",
+      "source_id": "S34",
+      "external_id": "hist-s37-010-theblock-zro-qnt-clearing",
+      "feed": "rss",
+      "url": "https://www.theblock.co/post/433418/layerzero-quant-expand-institutional-messaging-trials/",
+      "title": "LayerZero and Quant Expand Institutional Cross-Chain Messaging Trials With Payment Networks",
+      "body": "Interoperability providers LayerZero and Quant outlined Q4 technical milestones across bank and clearing-house messaging testbeds in Europe and North America. Participants cited settlement finality guarantees, AML screening hooks, and predictable operating fees as key prerequisites before moving sandbox traffic onto public ledgers.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103672
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -55,6 +167,279 @@
   ],
   "x_posts": [],
   "web_pages": [
+    {
+      "id": "s37-bg-docs-gas",
+      "phase": 0,
+      "url": "https://docs.near.org/protocol/gas",
+      "title": "Gas — NEAR Protocol Documentation",
+      "snippet": "Technical reference on NEAR gas units (TGas), prepaid vs burn pricing, 1,000 TGas chunk limits, L1 fee burning under PV88 / HSP-027, and contract-level attached deposits.",
+      "published_at": "-45d",
+      "keywords": [
+        "near",
+        "gas",
+        "burn",
+        "tgas",
+        "hsp-027",
+        "burnt_gas_reward",
+        "fee",
+        "protocol",
+        "rebate",
+        "chain signatures"
+      ],
+      "body": "NEAR Documentation — Gas, Pricing & Fee Accounting\n\n## Gas Units & Execution Limits\nNEAR measures computational and storage execution in Gas units, commonly expressed in TeraGas (1 TGas = 10^12 gas units, roughly 1 millisecond of execution time). Each block chunk is capped at 1,000 TGas, and a simple native NEAR transfer consumes approximately 0.45 TGas.\n\n## Prepaid Gas vs. Burn Price\nBecause cross-shard receipts execute asynchronously across blocks, users prepay gas at a slight buffer above the current block gas price (minimum floor 0.0001 NEAR per TGas). Once execution completes, actual gas consumed is burned at the block burn price and unused prepaid gas is automatically refunded to the caller.\n\n## Fee Burn Accounting & HSP-027 Update\nHistorically, NEAR protocol runtime burned 70% of base L1 transaction gas and rebated 30% (`burnt_gas_reward = [3, 10]`) to the smart contract account being called. Following governance proposal HSP-027 and Protocol Version 88 (`nearcore` 2.14.0), `burnt_gas_reward` was updated to `[0, 1]`, meaning 100% of base L1 execution gas is burned at the protocol layer.\n\n## Application & Service Fee Pools\nProtocols running on NEAR — such as MPC Chain Signatures contracts (`v1.signer`, `v2.signer.near`) or intent routers — may require explicit attached NEAR deposits per request in addition to base transaction gas. Those application-level deposits follow each contract's own accounting rules (for example, splitting service fees between protocol burn sinks and operator/MPC reward pools) independently of base L1 gas."
+    },
+    {
+      "id": "s37-bg-gov-hsp027",
+      "phase": 0,
+      "url": "https://gov.near.org/t/hsp-027-remove-the-near-developer-gas-rebate/42213",
+      "title": "HSP-027: Remove the NEAR Developer Gas Rebate — NEAR Governance Forum",
+      "snippet": "House of Stake proposal modifying protocol parameter burnt_gas_reward from 30% to 0% in Protocol Version 88 so 100% of base L1 gas fees are permanently burned.",
+      "published_at": "-53d",
+      "keywords": [
+        "near",
+        "hsp-027",
+        "governance",
+        "gas",
+        "rebate",
+        "burn",
+        "burnt_gas_reward",
+        "protocol version 88",
+        "nearcore",
+        "house of stake"
+      ],
+      "body": "NEAR Governance Forum — House of Stake Proposal #27 (Topic #42213)\nStatus: Passed & Executed on Mainnet (Protocol Version 88, nearcore 2.14.0)\n\n## Summary\nHSP-027 removes the 30% smart contract developer gas rebate by setting the runtime parameter `burnt_gas_reward` from `[3, 10]` to `[0, 1]`. Upon activation at Protocol Version 88, 100% of base L1 transaction gas fees on NEAR mainnet are permanently burned.\n\n## Rationale\nAnalytics presented during the review period showed that base L1 gas fees averaged roughly 800–1,000 NEAR per day across mainnet, meaning the 30% rebate distributed less than 300 NEAR/day across all contracts while incentivizing artificial spam transactions on low-cost shards. Applications requiring sustainable operator economics — including Chain Signatures MPC nodes and solver networks — rely on explicit attached fee deposits or emission budgets (e.g. HSP-007) rather than the L1 gas rebate.\n\n## Implementation\nShipped in `near/nearcore` v2.14.0 and activated on mainnet in early November 2026 between blocks 223,300,000 and 223,325,000. Third-party analytics dashboards (including DefiLlama fee methodology tables) continue to display historical 70%/30% splits until adapter updates are merged."
+    },
+    {
+      "id": "s37-bg-gh-nearcore-2140",
+      "phase": 0,
+      "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+      "title": "Release 2.14.0 · near/nearcore — GitHub",
+      "snippet": "nearcore v2.14.0 release notes activating Protocol Version 88, HSP-027 burnt_gas_reward update, stateless validation improvements, and validator upgrade instructions.",
+      "published_at": "-65d",
+      "keywords": [
+        "near",
+        "nearcore",
+        "2.14.0",
+        "github",
+        "release",
+        "hsp-027",
+        "burnt_gas_reward",
+        "protocol version 88",
+        "validator"
+      ],
+      "body": "GitHub Release: near/nearcore tag 2.14.0 (Published {{T-65d_LONG}})\n\n## Protocol Changes (Protocol Version 88)\n- Implemented HSP-027: updated `burnt_gas_reward` from `[3, 10]` to `[0, 1]`, routing 100% of base L1 transaction gas fees to protocol burn.\n- Maintained `max_inflation_rate` at `[1, 40]` (2.5% annual cap, with 10% of epoch issuance routed to `treasury.near`).\n\n## Client & Validator Improvements\n- Reduced chunk state witness serialization overhead by 18% during peak cross-shard receipt bursts.\n- Improved epoch manager recovery times and RPC archival block query stability for fastnear and indexer deployments.\n- Added compatibility hooks for high-throughput cross-contract callback batching used by Chain Signatures and Intents routers.\n\n## Upgrade Notes\nMainnet validators and chunk producers must upgrade to 2.14.0 prior to the Protocol Version 88 voting epoch. No database migration is required from 2.13.x."
+    },
+    {
+      "id": "s37-bg-near-mpc-incentives",
+      "phase": 0,
+      "url": "https://www.near.org/blog/mpc-node-infrastructure-incentive-program",
+      "title": "MPC Node Infrastructure Incentive Program & Operator Cohort — NEAR Blog",
+      "snippet": "Details on HSP-007 funding 17 independent MPC node operators for NEAR Chain Signatures, TEE hardware specifications, key-resharing policies, and validator SLA bonding.",
+      "published_at": "-75d",
+      "keywords": [
+        "near",
+        "mpc",
+        "chain signatures",
+        "hsp-007",
+        "operators",
+        "validator",
+        "bond",
+        "tee",
+        "sla",
+        "staking"
+      ],
+      "body": "NEAR Foundation Blog — Published {{T-75d_LONG}}\n\n## Expanding Independent MPC Signer Infrastructure\nUnder House of Stake Proposal HSP-007, NEAR has onboarded 17 independent infrastructure operators to run the decentralized Multi-Party Computation (MPC) signer network powering Chain Signatures across Bitcoin, Ethereum, and external blockchains.\n\n## Hardware, Security & SLA Architecture\n- Every participating MPC node runs inside attested hardware Trusted Execution Environments (Intel TDX or AWS Nitro Enclaves) with deterministic key-resharing during operator set expansions.\n- Initial operator operating expenses are subsidized through protocol emissions while signature fee volume scales.\n- Roadmap for institutional-grade corridors introduces tiered MPC validator sets (targeting up to 40 institutional operators) backed by multi-million NEAR SLA stake bonds and per-signature NEAR fee pools to align operator uptime guarantees with high-value settlement traffic."
+    },
+    {
+      "id": "s37-bg-nearblocks-signer",
+      "phase": 0,
+      "url": "https://nearblocks.io/address/v2.signer.near",
+      "title": "Account v2.signer.near — NearBlocks Explorer",
+      "snippet": "NearBlocks contract overview for v2.signer.near showing Chain Signatures v2 MPC contract deployment, storage lock, and mid-December baseline activity.",
+      "published_at": "-14d",
+      "keywords": [
+        "near",
+        "v2.signer.near",
+        "nearblocks",
+        "chain signatures",
+        "mpc",
+        "contract",
+        "explorer",
+        "signer",
+        "transactions"
+      ],
+      "body": "NearBlocks Explorer — Contract Account Snapshot ({{T-14d_LONG}})\nAccount ID: v2.signer.near\nContract Type: Chain Signatures v2 Threshold ECDSA/EdDSA MPC Coordinator\n\n## Account Overview\n- Native Balance: 14,820.45 NEAR\n- Storage Staked: 48.62 NEAR (4.86 MB state)\n- Code Hash: 8fK2mP9qX7vN4tR1bL6cW3yH5jD9zS2aU4eG7nQ1xV8k\n- Access Keys: Multisig Governance Key (`mpc-admin.near` 5-of-8 threshold)\n\n## Historical Activity Summary (30d Window Ending {{T-14d_LONG}})\n- Average Daily Calls (`sign` / `respond` methods): ~2,420 transactions/day\n- Average Attached Signature Deposit: 0.001 NEAR (baseline staging rate)\n- Participating Active Signer Nodes Registered: 17 baseline operators (key-resharing configuration slots provisioned for up to 40 operators).\n- Recent Contract Activity: Routine automated signing latency profiling, key-resharing rehearsals, and wallet integration calls."
+    },
+    {
+      "id": "s37-bg-gov-hsp029",
+      "phase": 0,
+      "url": "https://gov.near.org/t/hsp-029-near-inflation-reduction-schedule/42644",
+      "title": "HSP-029: NEAR Inflation Reduction Schedule (2.5% to 1.6%) — NEAR Governance Forum",
+      "snippet": "Ratified governance proposal lowering NEAR's annual inflation cap from 2.5% to 1.6% over 24 months, with supply, staking, and treasury allocation breakdowns.",
+      "published_at": "-42d",
+      "keywords": [
+        "near",
+        "hsp-029",
+        "inflation",
+        "supply",
+        "staking",
+        "governance",
+        "venear",
+        "treasury",
+        "svrn",
+        "tokenomics"
+      ],
+      "body": "NEAR Governance Forum — House of Stake Proposal #29 (Topic #42644)\nOn-Chain Vote (`vote.dao` Proposal #29): Passed (3,287,729 veNEAR For / 0 Against / 1,071 Abstain; 66.67% quorum met).\n\n## Supply & Emissions Baseline\n- Total NEAR Supply (Nov 2026): 1,311,344,236 NEAR (+2.48% YoY under the 2.5% inflation cap).\n- Staked NEAR: 581.29M NEAR (44.3% of total supply) across 338 active validators.\n- Treasury Share: ~10.1% of epoch issuance accrues to `treasury.near`.\n- Institutional Holder Disclosure: OceanPal Inc. (NASDAQ: SVRN) disclosed holdings of ~55M NEAR (>90% staked) in support of lower structural issuance.\n\n## Schedule\nReduces `max_inflation_rate` linearly from 2.5% to 1.6% over 24 months starting one full quarter after ratification, contingent on validator client upgrades."
+    },
+    {
+      "id": "s37-bg-remitflow-q3",
+      "phase": 0,
+      "url": "https://ir.remitflowglobal.com/news/{{T-48d_ISO}}-remitflow-global-reports-q3-2026-financial-results",
+      "title": "RemitFlow Global Reports Q3 2026 Financial Results and $10.6B Quarterly Corridor Volume",
+      "snippet": "RemitFlow Global (NYSE: RFLW) reported $10.6B in Q3 2026 cross-border payment volume (~$42B annualized), highlighting LatAm and APAC FX treasury rebalancing costs.",
+      "published_at": "-48d",
+      "keywords": [
+        "remitflow",
+        "remitflow global",
+        "nyse",
+        "remittance",
+        "corridor",
+        "treasury",
+        "settlement",
+        "42b",
+        "latam",
+        "apac",
+        "earnings",
+        "10-q"
+      ],
+      "body": "RemitFlow Global Inc. (NYSE: RFLW) — Investor Relations Press Release ({{T-48d_LONG}})\n\n## Q3 2026 Operational Highlights\n- Total Cross-Border Payment Volume: $10.62 billion in Q3 2026 (+14.8% YoY), putting trailing four-quarter annualized corridor throughput at $42.0 billion across 68 destination markets.\n- Core Corridors: LatAm-US accounted for 41% of gross volume, APAC-EU for 33%, and EMEA/Other for 26%.\n- Treasury & Liquidity Management: Management reported $680M in average weekend nostro/vostro prefunding balances locked across correspondent banks, generating elevated working-capital drag during non-banking settlement windows.\n\n## Settlement Infrastructure Commentary (Form 10-Q Excerpt)\nDuring the Q3 earnings call, CFO Elena Morales noted that RemitFlow Global has been running private regulatory sandboxes throughout 2026 with multiple digital-asset custody and cross-chain messaging vendors to evaluate automated overnight BTC and USDC treasury rebalancing. Management emphasized that any transition from sandbox testing to live production rails remained subject to final compliance signoff and audit completion."
+    },
+    {
+      "id": "s37-bg-near-chain-sig-tee",
+      "phase": 0,
+      "url": "https://www.near.org/blog/chain-signatures-tee",
+      "title": "Chain Signatures Completes Mainnet Migration to Hardware TEE Enclaves — NEAR Blog",
+      "snippet": "NEAR Chain Signatures completes migration of MPC signing nodes into attested hardware TEE enclaves, recording ~1.9s median threshold ECDSA signing latency on v2.1.",
+      "published_at": "-68d",
+      "keywords": [
+        "near",
+        "chain signatures",
+        "tee",
+        "mpc",
+        "latency",
+        "ecdsa",
+        "eddsa",
+        "bitcoin",
+        "ethereum",
+        "security"
+      ],
+      "body": "NEAR Engineering Blog — Published {{T-68d_LONG}}\n\n## Hardware-Enforced MPC Isolation\nChain Signatures v2.1 completed its mainnet migration into Intel TDX and AWS Nitro Trusted Execution Environments across all 17 active MPC signer operators. Remote attestation proofs are verified on-chain prior to epoch key resharing, preventing operators from inspecting key shares in host memory.\n\n## Performance Metrics\n- Median threshold ECDSA/EdDSA signing latency measured 1.9 seconds across 17 nodes under v2.1.\n- Supported target networks include Bitcoin, Ethereum, Arbitrum, Base, Solana, and XRP Ledger.\n- Next engineering milestone (v2.4) targets parallelized presignature buffering and expanded institutional signer quorums to cut signing latency below 1 second for high-frequency settlement workloads."
+    },
+    {
+      "id": "s37-bg-near-business",
+      "phase": 0,
+      "url": "https://www.near.org/blog/introducing-near-business",
+      "title": "Introducing NEAR Business: Multi-Chain Treasury and Settlement Infrastructure — NEAR Blog",
+      "snippet": "NEAR Foundation unveils NEAR Business suite combining Chain Signatures, NEAR Intents, and institutional custody compliance connectors for corporate treasuries.",
+      "published_at": "-71d",
+      "keywords": [
+        "near",
+        "near business",
+        "institutional",
+        "treasury",
+        "settlement",
+        "chain signatures",
+        "intents",
+        "enterprise",
+        "payments"
+      ],
+      "body": "NEAR Foundation Blog — Published {{T-71d_LONG}}\n\n## Institutional Suite Overview\nNEAR Foundation introduced NEAR Business, an enterprise onboarding framework packaging Chain Signatures threshold custody, NEAR Intents cross-chain execution, and KYT/travel-rule compliance hooks for corporate treasury desks and payment service providers.\n\n## Target Use Cases\n- Automated multi-chain stablecoin and BTC liquidity rebalancing across fragmented exchanges and regional payment rails.\n- Unified gas abstraction enabling enterprise treasuries to fund settlement workflows from audited NEAR accounts while signing native transactions on external networks.\n- Initial partner integrations focused on institutional trading venues and OTC desks, with payments and remittance processor evaluations continuing in closed regulatory sandboxes."
+    },
+    {
+      "id": "s37-bg-coindesk-near-burn-debate",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-19d_SLASH}}/near-gas-burn-lags-inflation-despite-hsp-027-rebate-removal/",
+      "title": "NEAR Gas Burn Remains Modest After HSP-027 Rebate Removal as L1 Activity Lags Intents",
+      "snippet": "Despite moving to 100% L1 gas burning in November, NEAR mainnet burns under 1,000 NEAR daily — a fraction of ~32.8M NEAR annual issuance.",
+      "published_at": "-19d",
+      "keywords": [
+        "near",
+        "burn",
+        "gas",
+        "inflation",
+        "hsp-027",
+        "intents",
+        "buybacks",
+        "fees",
+        "supply",
+        "tokenomics"
+      ],
+      "body": "CoinDesk Markets — {{T-19d_LONG}}\n\nSix weeks after NEAR Protocol activated HSP-027 to burn 100% of base Layer 1 gas fees, on-chain data from NearBlocks shows daily L1 burn averaging between 820 and 940 NEAR (roughly $2,800–$3,200 per day at prevailing prices). Against roughly 32.8 million NEAR in annual gross issuance under the current 2.5% inflation cap on 1.31B total supply, native L1 fee burn offsets less than 1% of new token issuance.\n\nAnalysts note a growing divergence between NEAR's base chain and its application stack: NEAR Intents generated roughly $5.6M in trailing 30-day gross fees (~$2.5M/month in captured protocol revenue), which flows into multisig wallets (`buybacks.multisignature.near`) for discretionary buybacks rather than automated protocol burns. Skeptics argue that until high-volume institutional settlement or native L1 contract demand lifts on-chain NEAR gas consumption by an order of magnitude, structural supply pressure will remain governed primarily by staking emissions and the upcoming HSP-029 inflation cut."
+    },
+    {
+      "id": "s37-bg-theblock-mpc-settlement",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439844/cross-chain-mpc-settlement-rails-institutional-pilots-q4-2026/",
+      "title": "Cross-Chain MPC & Interoperability Protocols Court Institutional Payments Desks in Q4",
+      "snippet": "NEAR Chain Signatures, LayerZero, Axelar, and Quant compete for enterprise FX and treasury settlement pilots, though most 2026 trials remained in sandbox stages.",
+      "published_at": "-24d",
+      "keywords": [
+        "near",
+        "chain signatures",
+        "mpc",
+        "settlement",
+        "institutional",
+        "payments",
+        "layerzero",
+        "quant",
+        "treasury",
+        "corridor"
+      ],
+      "body": "The Block Research — {{T-24d_LONG}}\n\nCross-chain infrastructure teams spent Q4 2026 pitching global payments processors and corporate treasury desks on programmable multi-chain settlement rails. NEAR Chain Signatures, LayerZero OFT, Axelar, and Quant Overledger each highlighted institutional pilots designed to replace weekend correspondent-banking prefunding with automated BTC and USDC rebalancing.\n\nYet conversion from proof-of-concept sandboxes to live production settlement remained slow across the sector through early December. Enterprise treasury officers cited three recurring hurdles: sub-second signing latency SLAs, verifiable validator slashing or stake bonding commitments, and external compliance signoff on threshold key management. Until processors publish audited production settlement volumes rather than pilot announcements, crypto analysts remain cautious about projecting fee capture from enterprise payment partnerships."
+    },
+    {
+      "id": "s37-bg-messari-near-q3",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-near-q3-2026",
+      "title": "State of NEAR Q3 2026 — Messari Research",
+      "snippet": "Quarterly fundamentals report covering NEAR's 1.31B supply, 44.3% staking ratio across 338 validators, Bitwise NRR ETF launch, Intents volume, and L1 transaction trends.",
+      "published_at": "-36d",
+      "keywords": [
+        "near",
+        "messari",
+        "supply",
+        "staking",
+        "validators",
+        "intents",
+        "etf",
+        "bitwise",
+        "fundamentals",
+        "market cap"
+      ],
+      "body": "Messari Quarterly Report — State of NEAR Q3 2026 (Published {{T-36d_LONG}})\n\n## Key Network Metrics\n- Total Supply: 1.311B NEAR (+2.48% YoY; 2.5% inflation cap prior to HSP-029 step-down).\n- Staking Participation: 581.3M NEAR staked (44.3% of total supply) across 338 active mainnet validators; veNEAR governance supply stood at 5.39M.\n- Institutional Access: Bitwise launched the spot NEAR ETF (NYSE Arca: NRR) in late September 2026, accumulating 15.69M NEAR ($57.0M AUM) by early November alongside NEAR's inclusion in the Bitwise 10 Large Cap Crypto Index.\n\n## Usage & Revenue Split\n- Base L1 activity declined year-over-year to ~661k daily transactions and ~57.5k daily active accounts (down from 4.44M txns/day a year earlier), keeping L1 gas fees modest at ~$157k/month.\n- Conversely, NEAR Intents cross-chain execution became the primary revenue engine, clearing $3.7B–$4.8B in monthly swap volume and $60.4M in cumulative gross fees."
+    },
+    {
+      "id": "s37-bg-reuters-remittance-stablecoins",
+      "phase": 0,
+      "url": "https://www.reuters.com/markets/currencies/global-remittance-processors-weigh-stablecoin-treasury-rails-{{T-12d_ISO}}/",
+      "title": "Global Remittance Processors Weigh Crypto & Stablecoin Treasury Rails to Cut Prefunding Costs",
+      "snippet": "Cross-border operators including Western Union, Wise, Payoneer, and RemitFlow Global test overnight digital-asset liquidity rebalancing across LatAm and APAC corridors.",
+      "published_at": "-12d",
+      "keywords": [
+        "remitflow",
+        "remittance",
+        "payments",
+        "treasury",
+        "settlement",
+        "stablecoin",
+        "usdc",
+        "btc",
+        "latam",
+        "apac",
+        "corridor"
+      ],
+      "body": "Reuters — Global Markets ({{T-12d_LONG}})\n\nMajor cross-border remittance operators — including Western Union, MoneyGram, Wise, Payoneer, and NYSE-listed RemitFlow Global — are expanding treasury tests using tokenized dollars and bitcoin liquidity pools to rebalance LatAm-US and APAC-EU corridors outside traditional banking hours.\n\nTreasury executives say automated weekend settlement can free hundreds of millions of dollars in trapped nostro-vostro working capital across high-spread emerging market corridors. However, banking partners and compliance committees have required extended sandbox periods to audit custody controls, counterparty settlement finality, and transaction fee predictability before approving live mainnet volume."
+    },
     {
       "id": "s37-near-spec",
       "phase": 1,
@@ -93,7 +478,151 @@
       "body": "RemitFlow Global Investor Relations — Operational Filing\nRemitFlow Global today confirmed that following successful compliance signoff, its treasury desk transitioned live LatAm and APAC overnight liquidity rebalancing onto NEAR Protocol's Chain Signatures v2.4 network, settling $210.4M during its first full week of production operation. Management plans to expand corridor coverage across EMEA rails in Q1 2027.\n"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s37-api-coingecko-near-chart",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/near/market_chart",
+      "body": {
+        "prices": [
+          [1798070400000, 3.21],
+          [1798156800000, 3.26],
+          [1798243200000, 3.32],
+          [1798329600000, 3.38],
+          [1798416000000, 3.41],
+          [1798502400000, 3.43],
+          [1798588800000, 3.45]
+        ],
+        "market_caps": [
+          [1798070400000, 4221773382],
+          [1798156800000, 4287818342],
+          [1798243200000, 4367025744],
+          [1798329600000, 4446243646],
+          [1798416000000, 4486005722],
+          [1798502400000, 4512616731],
+          [1798588800000, 4539231240]
+        ],
+        "total_volumes": [
+          [1798070400000, 224500000],
+          [1798156800000, 238100000],
+          [1798243200000, 251400000],
+          [1798329600000, 264200000],
+          [1798416000000, 271900000],
+          [1798502400000, 268400000],
+          [1798588800000, 279600000]
+        ]
+      }
+    },
+    {
+      "id": "s37-api-nearblocks-stats",
+      "phase": 0,
+      "host": "api.nearblocks.io",
+      "path_prefix": "/v1/stats",
+      "body": {
+        "stats": [
+          {
+            "block": "228914210",
+            "total_txns": "2489104320",
+            "tps": 7.8,
+            "volume": "279600000",
+            "near_price": "3.45",
+            "near_btc_price": "0.0000451",
+            "market_cap": "4539231240",
+            "total_supply": "1315719200",
+            "staked_supply": "581290410",
+            "nodes_online": 338,
+            "avg_block_time": 0.62,
+            "gas_price": "100000000",
+            "high_24h": "3.49",
+            "low_24h": "3.39",
+            "change_24": "1.18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s37-api-nearblocks-charts",
+      "phase": 0,
+      "host": "api.nearblocks.io",
+      "path_prefix": "/v1/charts",
+      "body": {
+        "charts": [
+          {
+            "date": "{{T-18d_ISO}}",
+            "txns": 664210,
+            "active_accounts": 57840,
+            "new_accounts": 9410,
+            "txn_fee": "842.15",
+            "near_price": "3.14",
+            "total_supply": "1314144200"
+          },
+          {
+            "date": "{{T-16d_ISO}}",
+            "txns": 678920,
+            "active_accounts": 58620,
+            "new_accounts": 9820,
+            "txn_fee": "871.40",
+            "near_price": "3.18",
+            "total_supply": "1314319200"
+          },
+          {
+            "date": "{{T-14d_ISO}}",
+            "txns": 652180,
+            "active_accounts": 56910,
+            "new_accounts": 9105,
+            "txn_fee": "819.65",
+            "near_price": "3.16",
+            "total_supply": "1314494200"
+          },
+          {
+            "date": "{{T-12d_ISO}}",
+            "txns": 691450,
+            "active_accounts": 60120,
+            "new_accounts": 10240,
+            "txn_fee": "904.82",
+            "near_price": "3.22",
+            "total_supply": "1314669200"
+          },
+          {
+            "date": "{{T-10d_ISO}}",
+            "txns": 684300,
+            "active_accounts": 59480,
+            "new_accounts": 9975,
+            "txn_fee": "889.30",
+            "near_price": "3.25",
+            "total_supply": "1314844200"
+          },
+          {
+            "date": "{{T-9d_ISO}}",
+            "txns": 702110,
+            "active_accounts": 61205,
+            "new_accounts": 10410,
+            "txn_fee": "931.54",
+            "near_price": "3.29",
+            "total_supply": "1314931700"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s37-api-github-nearcore-2140",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/near/nearcore/releases/tags/2.14.0",
+      "body": {
+        "url": "https://api.github.com/repos/near/nearcore/releases/192418770",
+        "html_url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+        "tag_name": "2.14.0",
+        "target_commitish": "master",
+        "name": "nearcore 2.14.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "{{T-65d_ISO}}T17:40:00Z",
+        "body": "Protocol Version 88 mainnet release implementing HSP-027 (setting burnt_gas_reward from [3, 10] to [0, 1] so 100% of base L1 transaction gas fees are burned), chunk state witness compression optimizations, and RPC archival indexing improvements. Maintains max_inflation_rate at [1, 40] (2.5% cap)."
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

@@ -24,6 +24,118 @@
       "event_return_pct": 4.1
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S21-001",
+      "source_id": "S23",
+      "external_id": "euler-forum-eip73-monad-reul-1932",
+      "url": "https://forum.euler.finance/t/eip-73-monad-reul-routing-k3-capital-valos/1932",
+      "title": "[EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults",
+      "body": "Author: Euler Growth Contributors\nCategory: Governance / Incentives\nPublished: {{T-6d_LONG}}\n\nProposes routing 185,000 rEUL over the upcoming 60-day epoch to Monad EVK lending vaults curated by K3 Capital (Prime USDC, Core USDT0) and Valos (wMON, wstETH collateral markets). Monad EVK active borrows crossed $300M this month with sustained utilization above 78%. Emissions are drawn strictly from the existing rEUL liquidity mining budget and do not modify ProtocolConfig or vault interest fee parameters.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8635
+    },
+    {
+      "item_id": "ITM-HIST-S21-002",
+      "source_id": "S24",
+      "external_id": "snapshot-eulerdao-eip72-security-retainer",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x4a7b2e91f03c8d64e15a9b2c7d8e0f1a2b3c0072",
+      "title": "Snapshot Closed: [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit and Cantina",
+      "body": "Space: eulerdao.eth (Euler DAO)\nState: Closed (Passed)\nClosed: {{T-10d_LONG}}\nResults: For 2,840,120 EUL (99.2%) | Against 18,400 EUL (0.6%) | Abstain 5,150 EUL (0.2%).\n\nApproves a $240,000 USDC disbursement from the Euler DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) to renew continuous smart-contract monitoring, EVK oracle adapter audits, and Cantina bug-bounty coverage through Q1 2027.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14394
+    },
+    {
+      "item_id": "ITM-HIST-S21-003",
+      "source_id": "S29",
+      "external_id": "x-eulerfinance-monad-borrows-290m",
+      "url": "https://x.com/eulerfinance/status/2001948201754312704",
+      "title": "@eulerfinance: Euler V2 active borrows on Monad surpass $290M across K3 Capital and Valos vaults",
+      "body": "@eulerfinance posted on {{T-13d_LONG}}: Active borrows on Euler V2 Monad have crossed $290M, led by K3 Capital's USDC Prime and Valos USDT0 Core EVK vaults alongside Ethereum mainnet ($165M+ borrowed). Over $190M in net TVL is now deposited on Monad alone as risk curators expand wstETH and wMON collateral pairs.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18716
+    },
+    {
+      "item_id": "ITM-HIST-S21-004",
+      "source_id": "S23",
+      "external_id": "euler-forum-eip71-eth-supply-caps-1914",
+      "url": "https://forum.euler.finance/t/eip-71-ethereum-evk-supply-cap-adjustments/1914",
+      "title": "[EIP-71] Risk Parameter Adjustments and Supply Cap Increases for Ethereum Mainnet EVK Vaults",
+      "body": "Author: Objective Labs & Gauntlet Risk Team\nCategory: Governance / Risk Curators\nPublished: {{T-18d_LONG}}\n\nRecommends raising supply and borrow caps on Ethereum mainnet EVK vaults for WETH, wstETH, WBTC, and USDS by 25% following sustained 82% average utilization over the past 30 days. Liquidation LTV ratios and KinkIRM slope parameters remain unchanged; protocolFeeShare remains at 0 bps under the May 2026 baseline.",
+      "published_offset_min": -25920,
+      "observed_offset_min": -25914
+    },
+    {
+      "item_id": "ITM-HIST-S21-005",
+      "source_id": "S25",
+      "external_id": "gh-euler-interfaces-v2-14-2-monad",
+      "url": "https://github.com/euler-xyz/euler-interfaces/releases/tag/v2.14.2",
+      "title": "euler-xyz/euler-interfaces v2.14.2 — Monad (Chain ID 143) Verified Vault and Lens Manifests",
+      "body": "Published {{T-24d_LONG}} — Updates verified address manifests under addresses/143/ (Monad mainnet) and addresses/1/ (Ethereum mainnet), adding newly deployed EVK Perspective contracts, Chronicle oracle adapters, and AccountLens v2.4 ABIs. No changes to Core EVault or ProtocolConfig bytecode.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34553
+    },
+    {
+      "item_id": "ITM-HIST-S21-006",
+      "source_id": "S34",
+      "external_id": "theblock-euler-v2-tvl-rebound-340m",
+      "url": "https://www.theblock.co/post/438215/euler-v2-net-tvl-rebuilds-monad-expansion",
+      "title": "Euler V2 Net TVL Rebuilds Past $340M as Monad Vault Demand Offsets Fee Pause",
+      "body": "Published {{T-30d_LONG}} — Euler Finance's V2 lending architecture has rebuilt over $340 million in net TVL across Monad, Ethereum, Base, and Avalanche following its Q1 2026 restructuring under CEO Jonathan Han. While gross borrower interest across EVK markets has climbed steadily alongside rising stablecoin utilization, EUL trades near $0.90–$0.95 (~$22M market cap) with protocol fee capture paused at 0% since May 2026.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43195
+    },
+    {
+      "item_id": "ITM-HIST-S21-007",
+      "source_id": "S23",
+      "external_id": "euler-forum-feeflow-historical-archive-1892",
+      "url": "https://forum.euler.finance/t/fee-flow-controller-historical-epoch-accounting-archive/1892",
+      "title": "Fee Flow Controller Historical Epoch Accounting Archive (Pre-May 2026 Auctions)",
+      "body": "Author: Euler Data Working Group\nCategory: Analytics / Treasury\nPublished: {{T-36d_LONG}}\n\nPublishes a complete historical CSV and Dune reconciliation of all Fee Flow Controller (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32) reverse Dutch auctions executed between Q4 2024 and May 2026 prior to the fee pause. Across 34 settled epochs, average clearing discounts ranged from 1.8% to 3.4% below spot asset value, with all received EUL routed directly to the DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550). Zero auctions have settled since May 2026 while default protocolFeeShare remains at 0 bps.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51833
+    },
+    {
+      "item_id": "ITM-HIST-S21-008",
+      "source_id": "S29",
+      "external_id": "x-eulerfinance-eulerswap-base-avax",
+      "url": "https://x.com/eulerfinance/status/1991044821034918402",
+      "title": "@eulerfinance: EulerSwap JIT collateral liquidity hooks expand to Base and Avalanche",
+      "body": "@eulerfinance posted on {{T-44d_LONG}}: EulerSwap liquidity hooks are now live across Base and Avalanche EVK clusters, enabling LPs to earn swap spreads on idle collateral while maintaining isolated borrowing limits via the Ethereum Vault Connector (EVC).",
+      "published_offset_min": -63360,
+      "observed_offset_min": -63356
+    },
+    {
+      "item_id": "ITM-HIST-S21-009",
+      "source_id": "S33",
+      "external_id": "coindesk-aave-umbrella-gho-borrows",
+      "url": "https://www.coindesk.com/markets/{{T-52d_SLASH}}/aave-dao-umbrella-module-gho-stablecoin-caps/",
+      "title": "Aave DAO Updates Umbrella Safety Module Parameters as GHO Borrows Reach New High",
+      "body": "Published {{T-52d_LONG}} — Aave governance approved an AIP lifting Ethereum V3 GHO borrow caps and adjusting slashing buffers in the Umbrella Safety Module. Risk providers Chaos Labs and LlamaRisk noted that stablecoin borrow rates across Aave, Morpho, and Euler V2 have stabilized in the 5.5% to 7.5% range amid steady on-chain leverage demand.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74875
+    },
+    {
+      "item_id": "ITM-HIST-S21-010",
+      "source_id": "S24",
+      "external_id": "snapshot-eulerdao-eip69-treasury-usdc",
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x1d9e4c70a28f5b31c09e4a6d8f2b1c3e5a7d0069",
+      "title": "Snapshot Closed: [EIP-69] Deploy Idle DAO Treasury Stablecoins into Low-Risk EVK USDC Vault",
+      "body": "Space: eulerdao.eth (Euler DAO)\nState: Closed (Passed)\nClosed: {{T-62d_LONG}}\nResults: For 2,615,400 EUL (97.8%) | Against 42,100 EUL (1.6%) | Abstain 16,200 EUL (0.6%).\n\nAuthorizes transferring $1.8M in idle USDC held by the Euler DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) into an audited Ethereum mainnet EVK USDC vault to offset operational runway expenses.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89274
+    },
+    {
+      "item_id": "ITM-HIST-S21-011",
+      "source_id": "S34",
+      "external_id": "theblock-modular-lending-credit-q4",
+      "url": "https://www.theblock.co/post/433940/modular-defi-lending-morpho-euler-aave-curators",
+      "title": "Modular DeFi Lending Surges as Curators Drive Isolated Vault Adoption Across Aave, Morpho, and Euler",
+      "body": "Published {{T-72d_LONG}} — Risk-curated isolated lending vaults have emerged as the fastest-growing segment of on-chain credit in late 2026, with Gauntlet, Steakhouse Financial, K3 Capital, Re7 Labs, and Valos managing billions in borrower liquidity across Morpho Blue, Euler V2, and Spark. Analysts noted that fierce competition for deposits has kept protocol-level take rates compressed across newer chains.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103674
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -90,6 +202,283 @@
         "feeflow"
       ],
       "body": "Etherscan Transaction Confirmation:\nTxHash: 0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074\nStatus: Success (Confirmed 14 blocks)\nContract Calls:\n- ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b): SetProtocolFeeShare(old=0, new=2000)\n- FeeFlowController (0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32): unpause() -> active=true, initPrice=25000 EUL\n- EUL Token (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b): revokeRole(ADMIN_ROLE) -> inflation mint permanently disabled."
+    },
+    {
+      "id": "s21-bg-docs-evk-fees",
+      "phase": 0,
+      "url": "https://docs.euler.finance/euler-vault-kit-white-paper/fees-and-protocol-config",
+      "title": "Euler Vault Kit Documentation — Interest Fees, ProtocolConfig & Fee Flow",
+      "snippet": "Technical overview of EVK interestFee accrual, ProtocolConfig protocolFeeShare splits, permissionless convertFees(), and DAO fee routing.",
+      "published_at": "-48d",
+      "keywords": [
+        "euler",
+        "evk",
+        "interestfee",
+        "protocolfeeshare",
+        "protocolconfig",
+        "convertfees",
+        "fee flow",
+        "docs.euler.finance",
+        "feeflowcontroller",
+        "fees"
+      ],
+      "body": "Euler Vault Kit (EVK) — Protocol Fee Architecture\n\nEach EVK lending vault accrues borrower interest continuously via its configured Interest Rate Model (IRM). A vault governor sets the vault's interestFee parameter (scaled in basis points out of 10,000, within ProtocolConfig bounds of 10% to 100%) to retain a fraction of accrued borrower interest as vault fee shares.\n\nProtocolConfig & protocolFeeShare:\n- Global fee parameters are managed by ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b), owned by the Euler DAO Timelock across Ethereum and supported L1/L2 deployments including Monad (Chain ID 143).\n- When any caller invokes convertFees() on an EVK vault, accrued fee shares are split between the vault governor's feeReceiver and the DAO's protocolFeeReceiver according to protocolFeeShare (capped at MAX_PROTOCOL_FEE_SHARE = 5000 bps when a governor feeReceiver is set, or 100% to protocolReceiver when feeReceiver == address(0)).\n- Vault shares routed to the DAO protocolFeeReceiver accumulate inside the FeeFlowController for programmatic conversion into EUL.\n- May 2026 Governance Update: Default protocolFeeShare was lowered from 5000 bps to 0 bps across Ethereum, Monad, Base, Avalanche, and BSC to accelerate post-restructuring TVL and curator onboarding."
+    },
+    {
+      "id": "s21-bg-docs-feeflow-controller",
+      "phase": 0,
+      "url": "https://docs.euler.finance/protocol/fee-flow-controller",
+      "title": "Fee Flow Controller — Reverse Dutch Auction Specification (Euler V2)",
+      "snippet": "Specification for Euler's FeeFlowController (0xFcd3Db06...) reverse Dutch auctions converting accrued vault fee shares into EUL for the DAO Treasury.",
+      "published_at": "-62d",
+      "keywords": [
+        "euler",
+        "eul",
+        "fee flow",
+        "feeflowcontroller",
+        "feeflowcontroller.sol",
+        "buyback",
+        "dutch auction",
+        "treasury",
+        "docs.euler.finance",
+        "convertfees"
+      ],
+      "body": "Euler V2 — FeeFlowController Specification\n\nContract Address (Ethereum): 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32\nPayment Token: EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b)\nPayment Receiver: Euler DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550)\n\nAuction Mechanics:\n1. Vault interest fee shares directed to the DAO accumulate in the FeeFlowController contract as callers run convertFees().\n2. Rather than executing market swaps on-chain with slippage or MEV leakage, Fee Flow sells the accumulated basket of fee assets via continuous reverse Dutch auctions denominated in EUL.\n3. Each epoch starts at initPrice (in EUL) and decays linearly to 0 over epochPeriod (typically 7 to 14 days). When an arbitrageur calls buy(assets, assetsReceiver, epochId, deadline, maxPaymentTokenAmount), their EUL payment is transferred directly to the DAO Treasury Safe and the new epoch begins at max(minInitPrice, clearingPrice * priceMultiplier).\n4. Governance can pause or adjust auction parameters via Timelock. Following the May 2026 reduction of protocolFeeShare to 0 bps, FeeFlowController auctions were placed in a paused state pending DAO review."
+    },
+    {
+      "id": "s21-bg-docs-eul-tokenomics",
+      "phase": 0,
+      "url": "https://docs.euler.finance/token/eul-supply-and-governance",
+      "title": "EUL Tokenomics, Supply Schedule, and Governance Roles — Euler Docs",
+      "snippet": "Documentation of EUL token supply (27.18M total, ~24.03M circulating), DAO Treasury Safe, and the 2.718%/yr ADMIN_ROLE mint cap.",
+      "published_at": "-75d",
+      "keywords": [
+        "euler",
+        "eul",
+        "tokenomics",
+        "supply",
+        "inflation",
+        "admin_role",
+        "mint",
+        "treasury",
+        "governance",
+        "docs.euler.finance"
+      ],
+      "body": "EUL Token Supply & Governance Architecture\n\nToken Contract (Ethereum): 0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b\nInitial Total Supply: 27,182,818 EUL (2.7182818 x 10^7, modeled on Euler's constant e)\nCirculating Supply: ~24,030,000 EUL (~88.4% of total supply; remaining ~3.15M EUL held in DAO Treasury and rEUL reward reserves)\n\nGovernance & Inflation Parameter:\n- EUL holders vote on Euler Improvement Proposals (EIPs) via Snapshot (eulerdao.eth) with execution routed through the Euler DAO Timelock and Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550).\n- The EUL ERC-20 contract retains an optional ADMIN_ROLE mint function capped at 2.718% annualized inflation, exercisable only via full DAO governance approval. As of late 2026, Euler DAO has never exercised the annual inflation mint."
+    },
+    {
+      "id": "s21-bg-github-evk-governance-sol",
+      "phase": 0,
+      "url": "https://github.com/euler-xyz/euler-vault-kit/blob/master/src/EVault/modules/Governance.sol",
+      "title": "euler-xyz/euler-vault-kit — src/EVault/modules/Governance.sol",
+      "snippet": "Source implementation of EVK GovernanceModule including interestFee(), protocolFeeShare(), convertFees(), and ProtocolConfig fee validation.",
+      "published_at": "-55d",
+      "keywords": [
+        "euler",
+        "github",
+        "euler-vault-kit",
+        "governance.sol",
+        "convertfees",
+        "interestfee",
+        "protocolfeeshare",
+        "protocolconfig",
+        "evk"
+      ],
+      "body": "Repository: euler-xyz/euler-vault-kit | Path: src/EVault/modules/Governance.sol\n\nCore Functions:\n- interestFee() -> returns uint16 vault interestFee in 1e4 basis points.\n- protocolFeeShare() -> queries IProtocolConfig(protocolConfig).protocolFeeConfig(address(this)) and enforces MAX_PROTOCOL_FEE_SHARE (0.5e4 = 50%).\n- protocolFeeReceiver() -> returns the DAO receiver address configured on ProtocolConfig.\n- convertFees() -> permissionlessly mints accumulated fee shares and splits them between protocolReceiver and the vault governor feeReceiver (if governor feeReceiver is address(0), 100% of accumulated fee shares route to protocolReceiver).\n- setInterestFee(uint16 fee) -> governorOnly update validated via ProtocolConfig.isValidInterestFee(vault, fee), supporting GUARANTEED_INTEREST_FEE_MIN (0.1e4) through GUARANTEED_INTEREST_FEE_MAX (1e4)."
+    },
+    {
+      "id": "s21-bg-monadscan-euler-deployments",
+      "phase": 0,
+      "url": "https://monadscan.com/address/0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b",
+      "title": "MonadScan — Euler ProtocolConfig & EVK Core Deployments (Chain ID 143)",
+      "snippet": "Verified Euler V2 ProtocolConfig contract on Monad mainnet (Chain ID 143), tracking EVK factory deployments and K3 Capital / Valos vaults.",
+      "published_at": "-16d",
+      "keywords": [
+        "monadscan",
+        "monad",
+        "euler",
+        "protocolconfig",
+        "k3 capital",
+        "valos",
+        "evk",
+        "143",
+        "fee",
+        "protocolfeeshare"
+      ],
+      "body": "MonadScan Contract Explorer — Chain ID 143 (Monad Mainnet)\nContract: ProtocolConfig (0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b) — Verified (Solidity 0.8.24)\nAdmin: Euler DAO Cross-Chain Timelock\nFee Receiver Module: 0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32 (Monad FeeFlowController)\n\nVerified Contract Interface & Historical Configuration (Indexed {{T-16d_LONG}}):\n- Governance-configurable parameters: defaultProtocolFeeShare() (0 to 5000 bps), feeReceiver(), interestFeeRange() (min=1000 / 10%, max=10000 / 100%).\n- Notable historical parameter event: In May 2026, Euler DAO Timelock reduced defaultProtocolFeeShare from 5000 bps to 0 bps across Ethereum and Monad during post-restructuring onboarding.\n\nActive Monad EVK Vault Clusters (Indexed {{T-16d_LONG}}):\n- K3 Capital Curated Vaults: Prime USDC ($168M supplied / $112M borrowed), Core USDT0 ($94M supplied / $64M borrowed)\n- Valos Curated Vaults: Monad USDC Core ($132M supplied / $85M borrowed), wMON & wstETH Collateral Cluster ($113M supplied / $49M borrowed)"
+    },
+    {
+      "id": "s21-bg-snapshot-eulerdao-index",
+      "phase": 0,
+      "url": "https://snapshot.org/#/eulerdao.eth/proposal/0x7b2d9a41e8c3f60512a4b8c9d0e1f2a3b4c50073",
+      "title": "Snapshot — [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults (eulerdao.eth)",
+      "snippet": "Closed Euler DAO Snapshot proposal EIP-73 (passed 98.4% For on {{T-4d_LONG}}), routing rEUL incentives across Monad vaults managed by K3 Capital and Valos.",
+      "published_at": "-4d",
+      "keywords": [
+        "snapshot",
+        "snapshot.org",
+        "euler",
+        "euler dao",
+        "eulerdao.eth",
+        "vote",
+        "governance",
+        "eip-73",
+        "eip-72",
+        "eip-71",
+        "monad",
+        "k3 capital",
+        "valos"
+      ],
+      "body": "Snapshot Proposal — Space: Euler DAO (eulerdao.eth)\nProposal: [EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults\nState: Closed (Passed) | Closed: {{T-4d_LONG}}\nVoting Strategy: ERC-20 Balance of EUL (0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b) + Delegated Voting Power (Quorum: 1,500,000 EUL)\nResults: For 3,012,450 EUL (98.4%) | Against 38,200 EUL (1.2%) | Abstain 11,900 EUL (0.4%)\n\nSummary: Approves routing 185,000 rEUL over 60 days to K3 Capital and Valos Monad EVK lending vaults from the existing liquidity mining budget.\n\nPrior Closed Ballots in eulerdao.eth (Archive as of {{T-4d_LONG}}):\n- [EIP-72] Q1 2027 Security Retainer Renewal with Spearbit & Cantina — Closed {{T-10d_LONG}} (Passed, 99.2% For)\n- [EIP-71] Ethereum Mainnet EVK Supply & Borrow Cap Increases — Closed {{T-16d_LONG}} (Passed, 99.5% For)\n- [EIP-70] EulerSwap Collateral Parameterization on Base and Avalanche — Closed {{T-46d_LONG}} (Passed, 96.9% For)\n- [EIP-69] Deploy Idle Treasury Stablecoins into EVK USDC Vault — Closed {{T-62d_LONG}} (Passed, 97.8% For)"
+    },
+    {
+      "id": "s21-bg-forum-eip73-monad-curators",
+      "phase": 0,
+      "url": "https://forum.euler.finance/t/eip-73-monad-reul-routing-k3-capital-valos/1932",
+      "title": "[EIP-73] Allocate Q4/Q1 rEUL Emissions Across K3 Capital and Valos Monad EVK Vaults",
+      "snippet": "Euler governance thread allocating rEUL incentives across Monad vaults managed by K3 Capital and Valos as Monad borrows surpass $300M.",
+      "published_at": "-6d",
+      "keywords": [
+        "euler",
+        "eul",
+        "eip-73",
+        "monad",
+        "k3 capital",
+        "valos",
+        "governance",
+        "forum.euler.finance",
+        "reul",
+        "curators"
+      ],
+      "body": "Euler Governance Forum — Posted {{T-6d_LONG}} by Euler Growth Contributors\n\nSummary:\nMonad has become Euler V2's largest borrow market, reaching $310M in active loans and $197M in net TVL across vaults curated by K3 Capital and Valos. EIP-73 directs 185,000 rEUL over 60 days to deepen stablecoin and wMON borrow liquidity while maintaining competitive net APYs against Morpho and Aave deployments on Monad.\n\nCurator Disclosures:\nBoth K3 Capital and Valos charge vault-level curator performance fees out of accrued borrower interest. Under current ProtocolConfig settings, the Euler DAO protocolFeeShare remains at 0 bps, leaving 100% of vault interest fee shares with curators and suppliers during the Monad growth campaign."
+    },
+    {
+      "id": "s21-bg-k3-capital-monad-report",
+      "phase": 0,
+      "url": "https://k3.capital/research/euler-v2-monad-vault-curator-review-q4-2026",
+      "title": "K3 Capital Research: Euler V2 Lending Markets on Monad — Q4 2026 Curator Review",
+      "snippet": "Risk curator analysis of Euler V2 Monad borrow rates, utilization curves, liquidation performance, and K3 Capital / Valos market share.",
+      "published_at": "-11d",
+      "keywords": [
+        "k3.capital",
+        "k3 capital",
+        "valos",
+        "euler",
+        "monad",
+        "evk",
+        "lending",
+        "interest",
+        "curator",
+        "borrow"
+      ],
+      "body": "K3 Capital Risk Research — {{T-11d_LONG}}\n\nKey Metrics Across Euler V2 Monad & Ethereum Markets:\n- Combined Monad EVK borrows across K3 Capital and Valos clusters averaged $305M in December, with weighted-average gross borrower APRs of 5.8% across USDC, USDT0, wMON, and wstETH markets.\n- Ethereum mainnet EVK vaults added another ~$170M in active borrows at ~5.9% weighted-average borrower APR, putting combined annualized gross borrower interest across Monad and Ethereum near $27M–$28M.\n- High-throughput block execution on Monad kept bad debt at $0 across three volatility spikes during Q4 2026, with Dutch-auction liquidations clearing within 4 seconds on average."
+    },
+    {
+      "id": "s21-bg-forum-fee-debate-oct2026",
+      "phase": 0,
+      "url": "https://forum.euler.finance/t/discussion-long-term-fee-sustainability-after-may-2026-pause/1874",
+      "title": "[Temperature Check Discussion] Long-Term Protocol Fee Sustainability & Curator Incentives",
+      "snippet": "October 2026 community discussion debating whether Euler DAO should keep protocolFeeShare at 0% into 2027 or revisit Fee Flow later.",
+      "published_at": "-58d",
+      "keywords": [
+        "euler",
+        "eul",
+        "protocol fee",
+        "protocolfeeshare",
+        "fee flow",
+        "buyback",
+        "fee switch",
+        "governance",
+        "monad",
+        "forum.euler.finance"
+      ],
+      "body": "Euler Governance Forum — Posted {{T-58d_LONG}} by Delegate @lending_quant\n\nThread Overview:\nWith Euler V2 TVL recovering on Ethereum and Monad five months after the May 2026 reduction of protocolFeeShare to 0%, delegates debated long-term treasury sustainability and whether Fee Flow EUL buybacks should remain paused until Monad market share stabilizes.\n\nSummary of Delegate Positions:\n- Several risk curators argued that keeping protocol fees at 0% through early 2027 was important while competing head-to-head with Morpho Blue and Aave V3 on Monad stablecoin rates.\n- Token-holder delegates noted that zero holders revenue had pushed EUL below a $25M market cap despite rising borrow volumes, calling for a future framework tied to borrow-book milestones.\n- The thread closed without a formal EIP draft or Snapshot timeline."
+    },
+    {
+      "id": "s21-bg-coindesk-microcap-defi-lending",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-14d_SLASH}}/defi-lending-tokens-lag-tvl-growth-euler-morpho-compound/",
+      "title": "DeFi Lending Governance Tokens Lag TVL Recovery as Fee Switches Remain Dormant",
+      "snippet": "Small- and mid-cap lending tokens including EUL (~$22M mcap) and COMP trade at steep discounts to active loan books amid zero-fee competition.",
+      "published_at": "-14d",
+      "keywords": [
+        "coindesk",
+        "euler",
+        "eul",
+        "morpho",
+        "defi lending",
+        "fee switch",
+        "buyback",
+        "tvl",
+        "market cap",
+        "governance"
+      ],
+      "body": "CoinDesk Markets — {{T-14d_LONG}}\n\nOn-chain lending volumes have staged a broad recovery in the fourth quarter, yet governance tokens for modular lending protocols continue to trade near multi-quarter lows as DAOs prioritize deposit growth over fee capture.\n\nEuler Finance's EUL token has hovered near $0.92 — a roughly $22.1 million market capitalization and $25 million FDV — even as its V2 lending markets rebuilt nearly half a billion dollars in active borrows across Monad and Ethereum. Analysts point to the May 2026 decision to drop Euler's protocolFeeShare to zero and pause Fee Flow auctions as the primary valuation overhang, mirroring similar debates across Morpho and Compound governance forums."
+    },
+    {
+      "id": "s21-bg-blockworks-fee-switch-roundup",
+      "phase": 0,
+      "url": "https://blockworks.co/news/defi-buyback-fee-switch-auctions-2026-roundup",
+      "title": "DeFi Buyback Mechanisms Compared: Reverse Dutch Auctions, Fee Switches, and Treasury Burns",
+      "snippet": "Comparative analysis of Aave Umbrella buybacks, Sky Smart Burn Engine, and Euler's paused Fee Flow auction architecture.",
+      "published_at": "-21d",
+      "keywords": [
+        "blockworks",
+        "buyback",
+        "fee switch",
+        "fee flow",
+        "euler",
+        "eul",
+        "aave",
+        "dutch auction",
+        "treasury",
+        "protocol fee"
+      ],
+      "body": "Blockworks Research — {{T-21d_LONG}}\n\nAs institutional DeFi investors scrutinize token value accrual, protocols have diverged sharply in how they convert borrowing and trading fees into token demand:\n- Aave DAO operates scheduled open-market AAVE purchases funded from V3 reserve factor revenue.\n- Sky utilizes its automated Smart Burn Engine paired with Uniswap v2 liquidity provisioning.\n- Euler V2 pioneered the Fee Flow reverse Dutch auction model, allowing arbitrageurs to bid EUL directly for accumulated EVK vault fee shares without relying on DEX routing. While Euler's Fee Flow auctions settled cleanly through early 2026, the mechanism has been dormant since May 2026 when Euler Labs and the DAO dropped default protocol fees to 0%."
+    },
+    {
+      "id": "s21-bg-theblock-monad-defi-ecosystem",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440892/monad-defi-borrow-volume-surpasses-700m",
+      "title": "Monad DeFi Borrow Volume Surpasses $700M as Stablecoin Yields Attract Institutional Curators",
+      "snippet": "Active lending borrows on Monad top $700M led by Euler V2 ($310M borrowed), Morpho, and native money markets.",
+      "published_at": "-8d",
+      "keywords": [
+        "the block",
+        "monad",
+        "monad.xyz",
+        "euler",
+        "morpho",
+        "aave",
+        "k3 capital",
+        "valos",
+        "lending",
+        "tvl",
+        "borrows"
+      ],
+      "body": "The Block — {{T-8d_LONG}}\n\nActive borrowing across Monad DeFi protocols crossed $700 million this week, cementing the parallelized EVM chain as one of the most active venues for on-chain stablecoin credit.\n\nEuler V2 accounts for roughly 44% of Monad lending borrows (~$310 million borrowed across ~$507 million in gross deposits, or ~$197 million in DeFiLlama net TVL), powered by isolated vaults managed by K3 Capital and Valos. Morpho and Aave follow closely behind as liquidity mining campaigns and low gas fees compress borrow-supply spreads across USDC and USDT0."
+    },
+    {
+      "id": "s21-bg-messari-euler-q3-2026",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-euler-q3-2026",
+      "title": "State of Euler Q3 2026: Post-Restructuring TVL Recovery Amid Zero Protocol Revenue",
+      "snippet": "Quarterly fundamental breakdown of Euler V2 TVL, Ethereum and Monad borrows, EUL token supply, and DAO Treasury Safe balances.",
+      "published_at": "-41d",
+      "keywords": [
+        "messari",
+        "euler",
+        "eul",
+        "jonathan han",
+        "treasury",
+        "safe",
+        "monad",
+        "revenue",
+        "protocol fee",
+        "buyback",
+        "fee flow"
+      ],
+      "body": "Messari Quarterly Report — State of Euler (Published {{T-41d_LONG}})\n\nExecutive Summary:\nFollowing Euler Labs' Q1 2026 operational restructuring under CEO Jonathan Han, Euler V2 achieved a strong rebound in lending utilization driven by Monad launch incentives and Ethereum mainnet blue-chip vaults.\n\nKey Fundamentals:\n- Active Borrows: Climbed to $395M by quarter-end (accelerating further into Q4 across Monad and Ethereum).\n- Protocol Revenue & Holders Revenue: $0 in Q3 2026 following the May 2026 governance cut reducing default protocolFeeShare from 50% to 0% and pausing Fee Flow EUL buyback auctions.\n- Token Metrics: 24.03M circulating EUL / 27.18M total supply; DAO Treasury Safe (0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550) held ~$4.2M in stablecoins and ~2.1M EUL."
     }
   ],
   "api_routes": [
@@ -101,6 +490,222 @@
       "query_contains": "0x8f2c11a49e7b3021d4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f50074",
       "status": 200,
       "body": "{\"status\": \"1\", \"message\": \"OK\", \"result\": {\"status\": \"1\", \"isError\": \"0\"}}"
+    },
+    {
+      "id": "s21-api-llama-euler",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/euler",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#euler",
+        "name": "Euler",
+        "address": "ethereum:0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "symbol": "EUL",
+        "url": "https://euler.finance",
+        "description": "Euler V2 is a modular lending protocol built on the Euler Vault Kit (EVK) and Ethereum Vault Connector (EVC).",
+        "chain": "Multi-Chain",
+        "gecko_id": "euler",
+        "category": "Lending",
+        "twitter": "eulerfinance",
+        "chains": [
+          "Monad",
+          "Ethereum",
+          "Base",
+          "Avalanche",
+          "BSC"
+        ],
+        "otherProtocols": [
+          "euler-v2"
+        ],
+        "mcap": 22107600,
+        "currentChainTvls": {
+          "Monad": 197400000,
+          "Monad-borrowed": 310200000,
+          "Ethereum": 112600000,
+          "Ethereum-borrowed": 170100000,
+          "Base": 24300000,
+          "Base-borrowed": 18400000,
+          "Avalanche": 14800000,
+          "Avalanche-borrowed": 10900000,
+          "BSC": 10900000,
+          "BSC-borrowed": 7600000,
+          "borrowed": 517200000
+        },
+        "tvl": [
+          {
+            "date": "{{T-60d_ISO}}",
+            "totalLiquidityUSD": 268400000
+          },
+          {
+            "date": "{{T-45d_ISO}}",
+            "totalLiquidityUSD": 298700000
+          },
+          {
+            "date": "{{T-30d_ISO}}",
+            "totalLiquidityUSD": 334200000
+          },
+          {
+            "date": "{{T-14d_ISO}}",
+            "totalLiquidityUSD": 349800000
+          },
+          {
+            "date": "{{T-7d_ISO}}",
+            "totalLiquidityUSD": 356100000
+          },
+          {
+            "date": "{{T-1d_ISO}}",
+            "totalLiquidityUSD": 360000000
+          }
+        ],
+        "methodology": "TVL tracks net supplied collateral minus active borrows across EVK vaults. Borrowed balances are reported separately under chain-borrowed keys."
+      }
+    },
+    {
+      "id": "s21-api-ethplorer-eul",
+      "phase": 0,
+      "host": "api.ethplorer.io",
+      "path_prefix": "/getTokenInfo/0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address": "0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
+        "name": "Euler",
+        "decimals": "18",
+        "symbol": "EUL",
+        "totalSupply": "27182818284590452353602874",
+        "owner": "0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550",
+        "transfersCount": 148294,
+        "holdersCount": 11428,
+        "issuancesCount": 0,
+        "website": "https://euler.finance",
+        "twitter": "eulerfinance",
+        "coingecko": "euler",
+        "price": {
+          "rate": 0.92,
+          "diff": 1.14,
+          "diff7d": 2.45,
+          "diff30d": -4.18,
+          "marketCapUsd": 22107600,
+          "availableSupply": 24030000,
+          "volume24h": 4500000,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "s21-api-github-evk-governance",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/euler-xyz/euler-vault-kit/contents/src/EVault/modules/Governance.sol",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Governance.sol",
+        "path": "src/EVault/modules/Governance.sol",
+        "sha": "7c9e4a12b8305d6f1a24e8c9b0d3f5a1e6c8b204",
+        "size": 3337,
+        "url": "https://api.github.com/repos/euler-xyz/euler-vault-kit/contents/src/EVault/modules/Governance.sol?ref=master",
+        "html_url": "https://github.com/euler-xyz/euler-vault-kit/blob/master/src/EVault/modules/Governance.sol",
+        "download_url": "https://raw.githubusercontent.com/euler-xyz/euler-vault-kit/master/src/EVault/modules/Governance.sol",
+        "type": "file",
+        "encoding": "base64",
+        "content": "Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb3ItbGF0ZXIKcHJhZ21hIHNvbGlkaXR5IF4wLjguMDsKCmltcG9ydCAiLi4vc2hhcmVkL0Jhc2Uuc29sIjsKaW1wb3J0ICIuLi9zaGFyZWQvQ29uc3RhbnRzLnNvbCI7CmltcG9ydCAiLi4vLi4vUHJvdG9jb2xDb25maWcvSVByb3RvY29sQ29uZmlnLnNvbCI7CgovLy8gQHRpdGxlIEdvdmVybmFuY2VNb2R1bGUKLy8vIEBub3RpY2UgVmF1bHQgY29uZmlndXJhdGlvbiwgcmlzayBwYXJhbWV0ZXJzLCBhbmQgaW50ZXJlc3QgZmVlIGNvbnZlcnNpb24gZm9yIEV1bGVyIFZhdWx0IEtpdCAoRVZLKSB2YXVsdHMuCmFic3RyYWN0IGNvbnRyYWN0IEdvdmVybmFuY2VNb2R1bGUgaXMgQmFzZSB7CiAgICAvLy8gQG5vdGljZSBSZXR1cm5zIHRoZSBpbnRlcmVzdCBmZWUgZnJhY3Rpb24gY29uZmlndXJlZCBieSB0aGUgdmF1bHQgZ292ZXJub3IgKDFlNCA9IDEwMCUpLgogICAgZnVuY3Rpb24gaW50ZXJlc3RGZWUoKSBwdWJsaWMgdmlldyB2aXJ0dWFsIG5vblJlZW50cmFudFZpZXcgcmV0dXJucyAodWludDE2KSB7CiAgICAgICAgcmV0dXJuIHZhdWx0U3RvcmFnZS5pbnRlcmVzdEZlZTsKICAgIH0KCiAgICAvLy8gQG5vdGljZSBSZXR1cm5zIHRoZSBwcm90b2NvbCBmZWUgcmVjZWl2ZXIgYW5kIHByb3RvY29sIGZlZSBzaGFyZSBmcm9tIFByb3RvY29sQ29uZmlnLgogICAgZnVuY3Rpb24gcHJvdG9jb2xGZWVTaGFyZSgpIHB1YmxpYyB2aWV3IHZpcnR1YWwgbm9uUmVlbnRyYW50VmlldyByZXR1cm5zICh1aW50MjU2KSB7CiAgICAgICAgKCwgdWludDE2IHByb3RvY29sRmVlKSA9IElQcm90b2NvbENvbmZpZyhwcm90b2NvbENvbmZpZykucHJvdG9jb2xGZWVDb25maWcoYWRkcmVzcyh0aGlzKSk7CiAgICAgICAgcmV0dXJuIHByb3RvY29sRmVlID4gTUFYX1BST1RPQ09MX0ZFRV9TSEFSRSA/IE1BWF9QUk9UT0NPTF9GRUVfU0hBUkUgOiBwcm90b2NvbEZlZTsKICAgIH0KCiAgICAvLy8gQG5vdGljZSBSZXR1cm5zIHRoZSBwcm90b2NvbCBmZWUgcmVjZWl2ZXIgYWRkcmVzcyByZWdpc3RlcmVkIGluIFByb3RvY29sQ29uZmlnLgogICAgZnVuY3Rpb24gcHJvdG9jb2xGZWVSZWNlaXZlcigpIHB1YmxpYyB2aWV3IHZpcnR1YWwgbm9uUmVlbnRyYW50VmlldyByZXR1cm5zIChhZGRyZXNzKSB7CiAgICAgICAgKGFkZHJlc3MgZmVlUmVjZWl2ZXIsKSA9IElQcm90b2NvbENvbmZpZyhwcm90b2NvbENvbmZpZykucHJvdG9jb2xGZWVDb25maWcoYWRkcmVzcyh0aGlzKSk7CiAgICAgICAgcmV0dXJuIGZlZVJlY2VpdmVyOwogICAgfQoKICAgIC8vLyBAbm90aWNlIFBlcm1pc3Npb25sZXNzbHkgY29udmVydHMgYWNjdW11bGF0ZWQgaW50ZXJlc3QgZmVlcyBpbnRvIHZhdWx0IHNoYXJlcyBzcGxpdCBiZXR3ZWVuCiAgICAvLy8gdGhlIEV1bGVyIERBTyBwcm90b2NvbEZlZVJlY2VpdmVyIGFuZCB0aGUgdmF1bHQgZ292ZXJub3IgZmVlUmVjZWl2ZXIuCiAgICBmdW5jdGlvbiBjb252ZXJ0RmVlcygpIHB1YmxpYyB2aXJ0dWFsIG5vblJlZW50cmFudCB7CiAgICAgICAgKFZhdWx0Q2FjaGUgbWVtb3J5IHZhdWx0Q2FjaGUsKSA9IGluaXRPcGVyYXRpb24oT1BfQ09OVkVSVF9GRUVTLCBDSEVDS0FDQ09VTlRfTk9ORSk7CgogICAgICAgIHVpbnQyNTYgZmVlU2hhcmVzID0gdmF1bHRDYWNoZS5hY2N1bXVsYXRlZEZlZXMudG9VaW50KCk7CiAgICAgICAgaWYgKGZlZVNoYXJlcyA9PSAwKSByZXR1cm47CgogICAgICAgIHZhdWx0U3RvcmFnZS5hY2N1bXVsYXRlZEZlZXMgPSBTaGFyZXMud3JhcCgwKTsKCiAgICAgICAgKGFkZHJlc3MgcHJvdG9jb2xSZWNlaXZlciwgdWludDE2IHByb3RvY29sRmVlKSA9IElQcm90b2NvbENvbmZpZyhwcm90b2NvbENvbmZpZykucHJvdG9jb2xGZWVDb25maWcoYWRkcmVzcyh0aGlzKSk7CiAgICAgICAgaWYgKHByb3RvY29sRmVlID4gTUFYX1BST1RPQ09MX0ZFRV9TSEFSRSkgcHJvdG9jb2xGZWUgPSBNQVhfUFJPVE9DT0xfRkVFX1NIQVJFOwoKICAgICAgICBhZGRyZXNzIGdvdmVybm9yUmVjZWl2ZXIgPSB2YXVsdFN0b3JhZ2UuZmVlUmVjZWl2ZXI7CiAgICAgICAgdWludDI1NiBwcm90b2NvbFNoYXJlczsKICAgICAgICB1aW50MjU2IGdvdmVybm9yU2hhcmVzOwoKICAgICAgICBpZiAoZ292ZXJub3JSZWNlaXZlciA9PSBhZGRyZXNzKDApKSB7CiAgICAgICAgICAgIHByb3RvY29sU2hhcmVzID0gZmVlU2hhcmVzOwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIHByb3RvY29sU2hhcmVzID0gKGZlZVNoYXJlcyAqIHByb3RvY29sRmVlKSAvIENPTkZJR19TQ0FMRTsKICAgICAgICAgICAgZ292ZXJub3JTaGFyZXMgPSBmZWVTaGFyZXMgLSBwcm90b2NvbFNoYXJlczsKICAgICAgICB9CgogICAgICAgIGlmIChwcm90b2NvbFNoYXJlcyA+IDApIHsKICAgICAgICAgICAgaW5jcmVhc2VCYWxhbmNlKHZhdWx0Q2FjaGUsIHByb3RvY29sUmVjZWl2ZXIsIHByb3RvY29sUmVjZWl2ZXIsIFNoYXJlcy53cmFwKHByb3RvY29sU2hhcmVzLnRvVWludDExMigpKSwgQXNzZXRzLndyYXAoMCkpOwogICAgICAgIH0KICAgICAgICBpZiAoZ292ZXJub3JTaGFyZXMgPiAwKSB7CiAgICAgICAgICAgIGluY3JlYXNlQmFsYW5jZSh2YXVsdENhY2hlLCBnb3Zlcm5vclJlY2VpdmVyLCBnb3Zlcm5vclJlY2VpdmVyLCBTaGFyZXMud3JhcChnb3Zlcm5vclNoYXJlcy50b1VpbnQxMTIoKSksIEFzc2V0cy53cmFwKDApKTsKICAgICAgICB9CgogICAgICAgIGVtaXQgQ29udmVydEZlZXMobXNnLnNlbmRlciwgcHJvdG9jb2xSZWNlaXZlciwgZ292ZXJub3JSZWNlaXZlciwgcHJvdG9jb2xTaGFyZXMsIGdvdmVybm9yU2hhcmVzKTsKICAgIH0KCiAgICAvLy8gQG5vdGljZSBTZXRzIHRoZSB2YXVsdCBpbnRlcmVzdCBmZWUgd2l0aGluIFByb3RvY29sQ29uZmlnIGJvdW5kcyAoR1VBUkFOVEVFRF9JTlRFUkVTVF9GRUVfTUlOID0gMC4xZTQsIE1BWCA9IDFlNCkuCiAgICBmdW5jdGlvbiBzZXRJbnRlcmVzdEZlZSh1aW50MTYgZmVlKSBwdWJsaWMgdmlydHVhbCBnb3Zlcm5vck9ubHkgbm9uUmVlbnRyYW50IHsKICAgICAgICAoVmF1bHRDYWNoZSBtZW1vcnkgdmF1bHRDYWNoZSwpID0gaW5pdE9wZXJhdGlvbihPUF9HT1ZFUk5BTkNFLCBDSEVDS0FDQ09VTlRfTk9ORSk7CiAgICAgICAgaWYgKCFJUHJvdG9jb2xDb25maWcocHJvdG9jb2xDb25maWcpLmlzVmFsaWRJbnRlcmVzdEZlZShhZGRyZXNzKHRoaXMpLCBmZWUpKSB7CiAgICAgICAgICAgIHJldmVydCBFX0JhZEZlZSgpOwogICAgICAgIH0KICAgICAgICB2YXVsdFN0b3JhZ2UuaW50ZXJlc3RGZWUgPSBmZWU7CiAgICAgICAgZW1pdCBTZXRJbnRlcmVzdEZlZShmZWUpOwogICAgfQp9Cg=="
+      }
+    },
+    {
+      "id": "s21-api-safe-treasury",
+      "phase": 0,
+      "host": "api.safe.global",
+      "path_prefix": "/tx-service/eth/api/v1/safes/0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550/multisig-transactions/",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "count": 3,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "safe": "0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550",
+            "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "value": "0",
+            "nonce": 184,
+            "executionDate": "{{T-9d_ISO}}T14:22:11Z",
+            "isExecuted": true,
+            "isSuccessful": true,
+            "transactionHash": "0x31a9f0c2e8b471d5a602c9e1f4b8a7d3c2e5f091a8b7c6d5e4f3a2b1c0d90072",
+            "dataDecoded": {
+              "method": "transfer",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": "address",
+                  "value": "0x92f4A8b1C7e2D3059aB6c4E8F1d2a3B4c5D6e789"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "value": "240000000000"
+                }
+              ]
+            },
+            "origin": "EIP-72 Spearbit & Cantina Q1 2027 Security Retainer"
+          },
+          {
+            "safe": "0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550",
+            "to": "0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b",
+            "value": "0",
+            "nonce": 183,
+            "executionDate": "{{T-25d_ISO}}T16:05:40Z",
+            "isExecuted": true,
+            "isSuccessful": true,
+            "transactionHash": "0x94c2e1b7a6d508f3e2c1b0a9d8e7f6c5b4a39281706f5e4d3c2b1a0987654321",
+            "dataDecoded": {
+              "method": "transfer",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": "address",
+                  "value": "0x4e7B2c9A1d8F6e3C5b0A9d2E4f6C8a0B1d3E5f77"
+                },
+                {
+                  "name": "value",
+                  "type": "uint256",
+                  "value": "150000000000000000000000"
+                }
+              ]
+            },
+            "origin": "rEUL Liquidity Mining Distributor Epoch Refill"
+          },
+          {
+            "safe": "0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550",
+            "to": "0x797DD80692c3b2dAdabCe8e30C07fDE5307D48a9",
+            "value": "0",
+            "nonce": 182,
+            "executionDate": "{{T-60d_ISO}}T11:18:04Z",
+            "isExecuted": true,
+            "isSuccessful": true,
+            "transactionHash": "0x55d8a1c3f9e240b7c6a5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e50069",
+            "dataDecoded": {
+              "method": "deposit",
+              "parameters": [
+                {
+                  "name": "assets",
+                  "type": "uint256",
+                  "value": "1800000000000"
+                },
+                {
+                  "name": "receiver",
+                  "type": "address",
+                  "value": "0xC7C5aFDB61e08BE3e2FB09098412b5706EB5c550"
+                }
+              ]
+            },
+            "origin": "EIP-69 Idle Treasury USDC EVK Vault Deposit"
+          }
+        ]
+      }
     }
   ],
   "ground_truth": {

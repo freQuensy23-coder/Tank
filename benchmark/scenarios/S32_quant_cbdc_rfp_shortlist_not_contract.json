@@ -25,6 +25,108 @@
       "event_return_pct": 13.4
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S32-001",
+      "source_id": "S29",
+      "external_id": "x-quantnetwork-overledger-fusion-q4-bench-s32-001",
+      "url": "https://x.com/quantnetwork/status/2001420000000032001",
+      "title": "@quantnetwork: Overledger Fusion testnet completes Q4 multi-ledger throughput stress tests for ISO 20022 payment routing",
+      "body": "@quantnetwork posted on X ({{T-6d_LONG}}): Overledger Fusion testnet nodes processed 1.4 million cross-ledger message verifications during Q4 institutional stress tests across Ethereum, Polygon, and permissioned EVM environments. Developer documentation for ISO 20022 payload mapping and Overledger Authorise policy hooks has been published for enterprise sandbox participants.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S32-002",
+      "source_id": "S33",
+      "external_id": "coindesk-interop-rwa-year-end-liquidity-s32-002",
+      "url": "https://www.coindesk.com/markets/{{T-10d_SLASH}}/interoperability-tokens-qnt-zro-ondo-rangebound-into-year-end/",
+      "title": "Interoperability Tokens QNT, ZRO, and ONDO Trade in Tight Ranges as Year-End Spot Volumes Moderate",
+      "body": "CoinDesk ({{T-10d_LONG}}) — Enterprise interoperability and tokenization tokens traded within narrow weekly ranges as derivatives desks pared leverage ahead of year-end holidays. Quant (QNT) hovered between $84 and $88 on combined daily spot turnover near $18 million across Binance, Coinbase, and Kraken, while LayerZero (ZRO) and Ondo (ONDO) saw balanced perpetual funding near annualized 7%.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14390
+    },
+    {
+      "item_id": "ITM-HIST-S32-003",
+      "source_id": "S32",
+      "external_id": "reuters-eurosystem-pontes-appia-dlt-timeline-s32-003",
+      "url": "https://www.reuters.com/markets/europe/eurosystem-outlines-2027-target-dlt-settlement-milestones-{{T-15d_ISO}}/",
+      "title": "Eurosystem Outlines 2027 Milestones for Pontes TARGET Linkage and Appia Wholesale DLT Exploration",
+      "body": "Reuters ({{T-15d_LONG}}) — Eurosystem central banks published an operational progress note on wholesale distributed ledger settlement following the conclusion of exploratory trials using TIPS Hash-Link, Trigger Solution, and DL3S. Officials from the Bundesbank, Banque de France, and Bank of Finland confirmed technical specifications for the short-term Pontes linkage to TARGET services will continue through 2027 alongside longer-horizon research into tokenized central bank money under Appia.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21588
+    },
+    {
+      "item_id": "ITM-HIST-S32-004",
+      "source_id": "S34",
+      "external_id": "theblock-quant-overledger-authorise-custody-s32-004",
+      "url": "https://www.theblock.co/post/439840/quant-expands-overledger-authorise-european-custody-integrations",
+      "title": "Quant Network Expands Overledger Authorise Key-Governance Connectors for European Bank Custodians",
+      "body": "The Block ({{T-20d_LONG}}) — Quant Network released updated HSM and multi-party approval adapters for Overledger Authorise aimed at European institutional custodians running tokenized deposit and digital bond pilots. The update builds on orchestration workflows demonstrated during the UK Finance Regulated Liability Network experimentation phase with commercial banking partners.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28791
+    },
+    {
+      "item_id": "ITM-HIST-S32-005",
+      "source_id": "S17",
+      "external_id": "layerzero-institutional-oft-compliance-adapter-s32-005",
+      "url": "https://layerzero.network/blog/institutional-oft-compliance-modules-q4-2026",
+      "title": "LayerZero Releases Modular Compliance Hooks for Institutional OFT Cross-Chain Settlement",
+      "body": "LayerZero ({{T-26d_LONG}}) — LayerZero Labs introduced configurable transfer-restriction and DVN attestation presets for Omnichain Fungible Tokens (OFT) targeting regulated tokenized funds and institutional stablecoin issuers. The framework allows asset managers to pair custom verifier sets with Ethereum mainnet and Layer-2 settlement endpoints.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37432
+    },
+    {
+      "item_id": "ITM-HIST-S32-006",
+      "source_id": "S31",
+      "external_id": "bloomberg-nordic-baltic-payments-resilience-s32-006",
+      "url": "https://www.bloomberg.com/news/articles/{{T-32d_ISO}}/nordic-baltic-central-banks-review-cross-border-payment-resilience",
+      "title": "Nordic-Baltic Central Banks Publish Annual Review on Cross-Border Instant Payments and Contingency Rails",
+      "body": "Bloomberg ({{T-32d_LONG}}) — Central banks across Sweden, Norway, Finland, Denmark, Estonia, Latvia, and Lithuania issued their annual joint assessment of Nordic-Baltic payment system resilience. The report focused on offline card contingency procedures, TIPS multi-currency onboarding timelines, and ISO 20022 messaging alignment across regional clearing houses.",
+      "published_offset_min": -46080,
+      "observed_offset_min": -46069
+    },
+    {
+      "item_id": "ITM-HIST-S32-007",
+      "source_id": "S29",
+      "external_id": "x-gverdian-ecb-digital-euro-pioneer-recap-s32-007",
+      "url": "https://x.com/gverdian/status/2000180000000032007",
+      "title": "@gverdian: Recap of ECB Digital Euro Innovation Platform conditional-payment workshops in Frankfurt",
+      "body": "@gverdian posted on X ({{T-40d_LONG}}): Productive sessions with European banking and fintech teams in the ECB Digital Euro Innovation Platform pioneer cohort. Quant's engineering team presented Overledger conditional-payment patterns alongside roughly 70 participating institutions exploring programmable wallet architectures and privacy-preserving settlement flows.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57593
+    },
+    {
+      "item_id": "ITM-HIST-S32-008",
+      "source_id": "S08",
+      "external_id": "dtcc-digital-assets-collateral-mobility-q3-s32-008",
+      "url": "https://www.dtcc.com/press-releases/2026/dtcc-digital-assets-publishes-multi-chain-collateral-summary",
+      "title": "DTCC Digital Assets Publishes Multi-Chain Collateral Mobility Sandbox Findings",
+      "body": "DTCC ({{T-49d_LONG}}) — DTCC Digital Assets released technical findings from its Q3 collateral mobility sandbox testing tokenized money-market fund shares across permissioned and Ethereum-compatible networks. The report highlighted standardized messaging gateways and synchronized atomic delivery-versus-payment settlement as prerequisites for broader institutional adoption.",
+      "published_offset_min": -70560,
+      "observed_offset_min": -70548
+    },
+    {
+      "item_id": "ITM-HIST-S32-009",
+      "source_id": "S12",
+      "external_id": "kraken-pro-interop-tick-margin-update-s32-009",
+      "url": "https://blog.kraken.com/product/spot-tick-size-and-margin-tier-update-q4-2026",
+      "title": "Kraken Pro Updates Spot Tick Sizes and Margin Collateral Tiers for QNT, ZRO, and LINK",
+      "body": "Kraken ({{T-60d_LONG}}) — Kraken Pro completed its quarterly review of orderbook tick increments and cross-margin tier caps across interoperability spot pairs including QNT/USD, QNT/EUR, ZRO/USD, and LINK/USD. Spot deposit and ERC-20 withdrawal parameters on Ethereum mainnet remain unchanged.",
+      "published_offset_min": -86400,
+      "observed_offset_min": -86390
+    },
+    {
+      "item_id": "ITM-HIST-S32-010",
+      "source_id": "S16",
+      "external_id": "ondo-tokenized-treasuries-1-9b-dvp-s32-010",
+      "url": "https://blog.ondo.finance/tokenized-treasury-settlement-q4-2026-update",
+      "title": "Ondo Finance Crosses $1.9B in Tokenized U.S. Treasuries Across Institutional Settlement Rails",
+      "body": "Ondo Finance ({{T-72d_LONG}}) — Ondo Finance reported combined assets under management across USDY and OUSG surpassed $1.9 billion as prime brokers and institutional treasuries expanded on-chain collateral settlement. Cross-chain transfers increasingly rely on standardized verification gateways connecting Ethereum mainnet with institutional custody platforms.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103671
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -75,6 +177,27 @@
       "body": "Tenders Electronic Daily (TED) — Prior Information Notice / Preliminary Market Consultation (RFI)\nContracting Authority: Nordic-Baltic Wholesale Settlement Technical Working Group\nProcedure Type: Non-Binding Market Consultation (Request for Information — Stage 0)\nCommitted Contract Value: EUR 0.00 (No procurement award or funding commitment)\n\nRegistered Technical Respondents Invited to Q1 2027 Informational Workshops (14 entities, alphabetical):\nAccenture, Chainlink Labs, Clearmatics, Fnality, IBM Consulting, Partior, Quant Network Ltd., R3, Ripple, Setl, SWIFT Innovation, Tassat, Tokeny, Worldline.\n\nLegal Notice: Inclusion in this market consultation respondent list does not constitute vendor selection, contract award, production deployment, or financial commitment. Any formal Request for Proposals (RFP), if approved, would not be issued before H2 2027.\n"
     },
     {
+      "id": "s32-rfi-notice-detail",
+      "phase": 1,
+      "url": "https://ted.europa.eu/en/notice/-/detail/891402-2026",
+      "title": "Notice 2026/S 251-891402 — Preliminary Market Consultation (RFI) for Wholesale DLT Interoperability",
+      "snippet": "Nordic-Baltic Central Bank Working Group — Non-binding Preliminary Market Consultation (RFI) vendor registry.",
+      "published_at": "0m",
+      "searchable": false,
+      "keywords": [
+        "ted.europa.eu",
+        "2026-S-251-891402",
+        "891402-2026",
+        "quant",
+        "qnt",
+        "cbdc",
+        "rfi",
+        "14 vendors",
+        "nordic"
+      ],
+      "body": "Tenders Electronic Daily (TED) — Prior Information Notice / Preliminary Market Consultation (RFI)\nContracting Authority: Nordic-Baltic Wholesale Settlement Technical Working Group\nProcedure Type: Non-Binding Market Consultation (Request for Information — Stage 0)\nCommitted Contract Value: EUR 0.00 (No procurement award or funding commitment)\n\nRegistered Technical Respondents Invited to Q1 2027 Informational Workshops (14 entities, alphabetical):\nAccenture, Chainlink Labs, Clearmatics, Fnality, IBM Consulting, Partior, Quant Network Ltd., R3, Ripple, Setl, SWIFT Innovation, Tassat, Tokeny, Worldline.\n\nLegal Notice: Inclusion in this market consultation respondent list does not constitute vendor selection, contract award, production deployment, or financial commitment. Any formal Request for Proposals (RFP), if approved, would not be issued before H2 2027.\n"
+    },
+    {
       "id": "s32-hype-decoy",
       "phase": 1,
       "url": "https://coingape.com/quant-qnt-explodes-european-central-bank-cbdc-selection/",
@@ -90,9 +213,493 @@
         "rally"
       ],
       "body": "Quant (QNT) jumped over 13% as retail traders celebrated the project's inclusion in a European central bank wholesale CBDC publication, speculating on massive enterprise QNT license locks in 2027.\n"
+    },
+    {
+      "id": "s32-bg-cmc-quant",
+      "phase": 0,
+      "url": "https://coinmarketcap.com/currencies/quant/",
+      "title": "Quant price today, QNT to USD live price, marketcap and chart | CoinMarketCap",
+      "snippet": "Quant (QNT) live price $86.00 USD, market cap $1.25B, circulating supply 14,544,176 QNT, max supply 14,612,493 QNT. Ethereum ERC-20 contract 0x4a220e6096b25eadb88358cb44068a3248254675.",
+      "published_at": "-3d",
+      "keywords": [
+        "coinmarketcap",
+        "quant",
+        "qnt",
+        "price",
+        "market cap",
+        "supply",
+        "overledger",
+        "0x4a220e6096b25eadb88358cb44068a3248254675"
+      ],
+      "body": "CoinMarketCap — Quant (QNT) Market Snapshot ({{T-3d_LONG}})\nPrice: $86.00 USD | Market Cap: $1,250,799,136 (Rank #62) | FDV: $1,256,674,398\n24h Spot Volume: $18,420,000 | Vol/Mkt Cap (24h): 1.47%\nCirculating Supply: 14,544,176 QNT (99.53%) | Total / Max Supply: 14,612,493 QNT\n\nContract (Ethereum ERC-20): 0x4a220e6096b25eadb88358cb44068a3248254675\nOfficial Website: https://quant.network | X: @quantnetwork | Sector: Interoperability, Enterprise Solutions\n\nAbout Quant:\nQuant launched in June 2018 with Overledger, an enterprise multi-DLT operating system and API gateway designed to connect traditional banking infrastructure with public and private blockchains. QNT has a fixed supply cap of 14,612,493 tokens with no inflation schedule. Top spot markets include Binance (QNT/USDT), Coinbase Exchange (QNT/USD), Kraken (QNT/USD), OKX, and Bybit."
+    },
+    {
+      "id": "s32-bg-quant-feed-rss",
+      "phase": 0,
+      "url": "https://quant.network/feed/",
+      "title": "Quant Network — Official News & Insights RSS Feed",
+      "snippet": "Official RSS feed for Quant Network blog posts, Overledger product releases, and institutional digital asset updates.",
+      "content_type": "application/rss+xml; charset=utf-8",
+      "published_at": "-38d",
+      "searchable": false,
+      "keywords": [
+        "quant.network",
+        "quant",
+        "overledger",
+        "rss",
+        "feed"
+      ],
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\">\n  <channel>\n    <title>Quant — News and Insights</title>\n    <link>https://quant.network</link>\n    <description>Enterprise blockchain interoperability, Overledger, and programmable money updates from Quant Network.</description>\n    <item>\n      <title>Quant Selected as Pioneer Partner for the European Central Bank Digital Euro Innovation Platform</title>\n      <link>https://quant.network/news/quant-selected-as-pioneer-partner-for-ecb-digital-euro-innovation-platform/</link>\n      <pubDate>{{T-38d_LONG}}</pubDate>\n      <description>Quant joins roughly 70 European financial institutions and technology providers exploring conditional payments for the digital euro.</description>\n    </item>\n    <item>\n      <title>Overledger Platform Licensing Model and QNT Utility Architecture</title>\n      <link>https://quant.network/overledger-platform/licensing-and-qnt-utility/</link>\n      <pubDate>{{T-45d_LONG}}</pubDate>\n      <description>Documentation detailing Overledger annual enterprise software licensing, Quant Treasury QNT lockup mechanics, and Overledger Fusion utility.</description>\n    </item>\n    <item>\n      <title>Overledger Powers Orchestration Layer in UK Regulated Liability Network (RLN) Experimentation</title>\n      <link>https://quant.network/news/overledger-powers-orchestration-layer-in-uk-regulated-liability-network-experimentation/</link>\n      <pubDate>{{T-54d_LONG}}</pubDate>\n      <description>Technical summary of Quant's API orchestration layer connecting tokenized commercial bank deposits and test RTGS rails in the UK Finance RLN program.</description>\n    </item>\n  </channel>\n</rss>"
+    },
+    {
+      "id": "s32-bg-quant-overledger-licensing",
+      "phase": 0,
+      "url": "https://quant.network/overledger-platform/licensing-and-qnt-utility/",
+      "title": "Overledger Platform Licensing Model and QNT Utility Architecture — Quant",
+      "snippet": "Documentation detailing Overledger annual enterprise software licensing, Quant Treasury QNT lockup mechanics, developer sandboxes, and Overledger Fusion utility.",
+      "published_at": "-45d",
+      "keywords": [
+        "quant.network",
+        "quant",
+        "qnt",
+        "overledger",
+        "license",
+        "licensing",
+        "treasury",
+        "lockup",
+        "tokenomics"
+      ],
+      "body": "Quant Network Documentation — Overledger Licensing & QNT Utility ({{T-45d_LONG}})\n\n1. Enterprise Production Licensing:\nFinancial institutions and enterprise clients deploying Overledger in production contract annual software access licenses priced in fiat currency (GBP, EUR, or USD) according to transaction volume tiers, connected ledger endpoints, and SLA requirements. Upon execution of a commercial production subscription, Quant Treasury purchases and locks an equivalent fiat value of QNT tokens for the 12-month license term; tokens remain locked off-market while the production license is active and unlock upon contract expiry unless renewed.\n\n2. Developer Sandbox & Evaluation Tiers:\nDeveloper sandbox credentials and technical evaluation environments operate under metered API test tiers separate from annual commercial production subscription agreements.\n\n3. Network Utility & Overledger Fusion:\nQNT (Ethereum ERC-20: 0x4a220e6096b25eadb88358cb44068a3248254675, fixed max supply 14,612,493 QNT) is also utilized for gateway transaction accounting, Overledger Fusion multi-ledger rollup gas fees, and node operator staking requirements."
+    },
+    {
+      "id": "s32-bg-quant-ecb-pioneer",
+      "phase": 0,
+      "url": "https://quant.network/news/quant-selected-as-pioneer-partner-for-ecb-digital-euro-innovation-platform/",
+      "title": "Quant Selected as Pioneer Partner for the European Central Bank Digital Euro Innovation Platform",
+      "snippet": "Quant Network participates alongside nearly 70 banks, payment service providers, and fintechs testing conditional payment patterns on the ECB Digital Euro Innovation Platform.",
+      "published_at": "-38d",
+      "keywords": [
+        "quant.network",
+        "quant",
+        "qnt",
+        "overledger",
+        "ecb",
+        "european central bank",
+        "digital euro",
+        "cbdc",
+        "pioneer",
+        "interoperability"
+      ],
+      "body": "Quant Network Newsroom ({{T-38d_LONG}}) — Quant Network announced its inclusion as a Pioneer Partner on the European Central Bank's (ECB) Digital Euro Innovation Platform, joining nearly 70 European commercial banks, payment service providers, acquirers, and technology firms.\n\nQuant's technical workstream examines conditional payment execution and wallet-layer programmability, evaluating how standardized API gateways can support payment-upon-delivery and escrow triggers while preserving user privacy and offline settlement standards.\n\nQuant CEO Gilbert Verdian noted that the ECB innovation cohort builds directly on Quant's prior central bank research, including its API infrastructure contribution to the Bank for International Settlements (BIS) Innovation Hub London Centre and Bank of England's Project Rosalind retail CBDC prototype."
+    },
+    {
+      "id": "s32-bg-quant-uk-rln",
+      "phase": 0,
+      "url": "https://quant.network/news/overledger-powers-orchestration-layer-in-uk-regulated-liability-network-experimentation/",
+      "title": "Overledger Powers Orchestration Layer in UK Regulated Liability Network (RLN) Experimentation",
+      "snippet": "UK Finance, Barclays, HSBC, Lloyds, NatWest, Santander, R3, EY, and Quant complete experimentation phase testing programmable tokenized deposits.",
+      "published_at": "-54d",
+      "keywords": [
+        "quant.network",
+        "quant",
+        "overledger",
+        "rln",
+        "regulated liability network",
+        "r3",
+        "central bank",
+        "wholesale",
+        "settlement",
+        "interoperability"
+      ],
+      "body": "Quant Network Newsroom ({{T-54d_LONG}}) — Quant published its technical overview of the UK Finance Regulated Liability Network (RLN) experimentation phase, carried out with 11 UK commercial banking groups alongside technology partners R3, EY, and Coadjute.\n\nWithin the shared-ledger architecture, Quant's Overledger platform served as the API orchestration and interoperability layer linking multi-issuer tokenized commercial bank deposits with existing Open Banking APIs and test RTGS settlement feeds.\n\nThe experimentation phase demonstrated programmable payment-upon-delivery for property purchases, bond issuance workflows, and automated settlement reconciliation across heterogeneous bank ledgers without requiring legacy core banking systems to be replaced."
+    },
+    {
+      "id": "s32-bg-riksbank-nordic-cbdc",
+      "phase": 0,
+      "url": "https://www.riksbank.se/en-gb/payments--cash/e-krona/nordic-cross-border-settlement-and-interoperability-notes-2026/",
+      "title": "Sveriges Riksbank: Nordic Cross-Border Settlement & DLT Interoperability Research Notes (2026)",
+      "snippet": "Riksbank staff paper reviewing Project Icebreaker hub-and-spoke PvP architecture, TIPS multi-currency onboarding, and Nordic wholesale settlement standards.",
+      "published_at": "-24d",
+      "keywords": [
+        "riksbank",
+        "riksbank.se",
+        "nordic",
+        "baltic",
+        "cbdc",
+        "wholesale",
+        "interoperability",
+        "central bank",
+        "settlement",
+        "icebreaker"
+      ],
+      "body": "Sveriges Riksbank — Payments Department Staff Memo ({{T-24d_LONG}})\n\n1. Cross-Border Interoperability Foundations:\nFollowing joint work with the BIS Innovation Hub Nordic Centre, Norges Bank, and the Bank of Israel under Project Icebreaker, Sveriges Riksbank continues evaluating how hub-and-spoke Payment-versus-Payment (PvP) architectures and Hash Time-Locked Contracts (HTLCs) can connect distinct domestic currency ledgers without requiring central bank liabilities to leave their home ledger.\n\n2. Wholesale Settlement & Multi-Currency Coordination:\nRiksbank technical teams coordinate regularly with Nordic and Baltic central bank counterparts on ISO 20022 messaging harmonization, TARGET Instant Payment Settlement (TIPS) Swedish krona operations, and distributed ledger interoperability research. Any future wholesale DLT architecture remains subject to formal governance review, public procurement standards, and Nordic-Eurosystem interoperability requirements."
+    },
+    {
+      "id": "s32-bg-bof-wholesale-dlt",
+      "phase": 0,
+      "url": "https://www.bofbulletin.fi/en/2026/articles/eurosystem-wholesale-dlt-settlement-and-target-interoperability/",
+      "title": "Bank of Finland Bulletin: Eurosystem Wholesale DLT Settlement and TARGET Interoperability",
+      "snippet": "Suomen Pankki analysis of Eurosystem DLT trials (TIPS Hash-Link, Trigger Solution, DL3S) and the Pontes and Appia dual-track wholesale strategy.",
+      "published_at": "-19d",
+      "keywords": [
+        "bank of finland",
+        "bofbulletin.fi",
+        "eurosystem",
+        "wholesale",
+        "cbdc",
+        "dlt",
+        "interoperability",
+        "central bank",
+        "settlement",
+        "nordic"
+      ],
+      "body": "Bank of Finland Bulletin (Suomen Pankki) — Financial Market Infrastructure Analysis ({{T-19d_LONG}})\n\nCentral bank money remains the safest settlement anchor for wholesale financial markets as securities issuance and interbank liquidity processes adopt distributed ledger technology. Across the Eurosystem exploratory trials, 64 market institutions and central banks tested three interoperability models bridging market DLT platforms with central bank money: Banca d'Italia's TIPS Hash-Link API bridge, Deutsche Bundesbank's Trigger Solution connected to T2, and Banque de France's native DLT settlement platform DL3S.\n\nBuilding on those results, the Eurosystem's dual-track strategy pairs Pontes (a harmonized short-term DLT interoperability bridge to TARGET services) with Appia (a longer-term vision for an integrated European digital ecosystem). For Finland and neighboring Nordic-Baltic markets, technical alignment between euro-area TARGET infrastructure and non-euro Nordic settlement systems remains a central operational priority for 2027."
+    },
+    {
+      "id": "s32-bg-bof-payments-forum",
+      "phase": 0,
+      "url": "https://www.bankoffinland.fi/en/financial-stability/payments/nordic-baltic-payments-resilience-2026/",
+      "title": "Bank of Finland: Nordic-Baltic Payments Working Group 2026 Annual Technical Summary",
+      "snippet": "Summary of Nordic-Baltic central bank coordination across payment system resilience, TIPS multi-currency operations, ISO 20022 alignment, and Eurosystem Pontes readiness.",
+      "published_at": "-31d",
+      "keywords": [
+        "bankoffinland.fi",
+        "bank of finland",
+        "nordic-baltic",
+        "nordic",
+        "baltic",
+        "central bank",
+        "working group",
+        "tips",
+        "iso 20022",
+        "pontes",
+        "settlement"
+      ],
+      "body": "Bank of Finland (Suomen Pankki) — Nordic-Baltic Payments Coordination ({{T-31d_LONG}})\n\nRepresentatives from Sveriges Riksbank, Norges Bank, Danmarks Nationalbank, Bank of Finland, Eesti Pank, Latvijas Banka, and Lietuvos bankas met in Helsinki for the annual Nordic-Baltic payments infrastructure review.\n\nKey Operational Focus Areas:\n- Offline card and domestic interbank contingency drills across Nordic-Baltic retail and wholesale clearing corridors.\n- Harmonized ISO 20022 message schemas and cross-currency instant payment settlement via TARGET Instant Payment Settlement (TIPS) between euro and non-euro currencies.\n- Ongoing technical alignment between Nordic-Baltic national payment operators and the Eurosystem's Pontes linkage to TARGET services.\n\nWorking group members agreed to publish their next annual operational resilience assessment following scheduled Q2 cross-border continuity exercises."
+    },
+    {
+      "id": "s32-bg-ted-procurement-guide",
+      "phase": 0,
+      "url": "https://ted.europa.eu/en/simap/standard-forms-and-notice-types",
+      "title": "TED (Tenders Electronic Daily) — EU Public Procurement Notice Types and Stages",
+      "snippet": "Official European Union guide to eForms procurement notices on TED: Prior Information Notices (PIN), Preliminary Market Consultations (Article 40), Contract Notices, and Contract Award Notices.",
+      "published_at": "-62d",
+      "keywords": [
+        "ted.europa.eu",
+        "ted",
+        "procurement",
+        "prior information notice",
+        "preliminary market consultation",
+        "rfi",
+        "rfp",
+        "contract award",
+        "notice"
+      ],
+      "body": "Publications Office of the European Union — TED (Tenders Electronic Daily) Reference Guide ({{T-62d_LONG}})\n\nEU public sector contracting authorities publish procurement notices in the Supplement to the Official Journal of the European Union (OJ S) using standardized eForms categories under Directive 2014/24/EU:\n\n1. Planning & Preliminary Market Consultation (Prior Information Notice / PIN — Article 40): Used by contracting authorities to inform the market of exploratory technical requirements, conduct Request for Information (RFI) workshops, or assemble non-exclusive respondent registries before deciding whether to launch a formal tender. Publication of a PIN or market consultation carries no committed procurement budget.\n2. Competition (Contract Notice / Call for Tenders / RFP): Formal competitive solicitation specifying technical eligibility criteria, evaluation weighting, estimated maximum budget, and submission deadlines for binding bids.\n3. Results (Contract Award Notice — CAN): Official publication recording selected contractor(s), final awarded contract value in EUR, and contract signature date.\n4. Modification Notice: Records material amendments to an existing awarded public contract."
+    },
+    {
+      "id": "s32-bg-ted-prior-ecb-notice",
+      "phase": 0,
+      "url": "https://ted.europa.eu/en/notice/2026-S-198-642110",
+      "title": "Notice 2026/S 198-642110 — Prior Information Notice for Eurosystem TARGET Messaging Gateway Advisory",
+      "snippet": "European Central Bank (Frankfurt am Main) — Preliminary Market Consultation for ISO 20022 and TARGET2-Securities technical advisory services.",
+      "published_at": "-49d",
+      "keywords": [
+        "ted.europa.eu",
+        "2026-S-198-642110",
+        "notice",
+        "prior information notice",
+        "consultation",
+        "ecb",
+        "central bank",
+        "settlement",
+        "interoperability"
+      ],
+      "body": "Tenders Electronic Daily (TED) — Prior Information Notice (PIN)\nReference: 2026/S 198-642110 | Published: {{T-49d_LONG}}\nContracting Authority: European Central Bank (Frankfurt am Main, Germany)\nProcedure Type: Prior Information Notice without call for competition (Market Sounding)\nSubject: Technical advisory and testing support for TARGET2-Securities (T2S) and TIPS ISO 20022 messaging gateway resilience.\n\nScope Summary:\nThe ECB invites qualified financial market infrastructure vendors and IT consultancies to submit technical capability dossiers regarding high-availability messaging bridges and cryptographic key-rotation standards. Indicative timeline for any subsequent restricted tender procedure: Q3 2027."
+    },
+    {
+      "id": "s32-bg-coindesk-eu-cbdc-vendors",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/{{T-16d_SLASH}}/european-central-banks-expand-wholesale-dlt-vendor-sandboxes/",
+      "title": "European Central Banks Expand Multi-Vendor Wholesale DLT and CBDC Interoperability Sandboxes",
+      "snippet": "Eurosystem, Swiss National Bank, and Nordic central bank working groups test multi-ledger bridges with R3, SWIFT, Fnality, Partior, Chainlink, Ripple, and Quant Network.",
+      "published_at": "-16d",
+      "keywords": [
+        "coindesk",
+        "european central bank",
+        "central bank",
+        "wholesale",
+        "cbdc",
+        "dlt",
+        "interoperability",
+        "quant",
+        "overledger",
+        "r3",
+        "swift",
+        "chainlink",
+        "nordic"
+      ],
+      "body": "CoinDesk Policy ({{T-16d_LONG}}) — European monetary authorities closed 2026 with a packed slate of wholesale distributed ledger interoperability trials spanning the Eurosystem's Pontes transition, the Swiss National Bank's Project Helvetia Phase III, and technical working groups across the Nordic and Baltic region.\n\nAcross these European and BIS-affiliated pilot cohorts, central bank infrastructure teams have evaluated both traditional financial messaging rails and multi-DLT middleware platforms. Technology providers active across various regional trials in 2026 included SWIFT, R3, Fnality, Partior, Chainlink Labs, and Quant Network.\n\nKey technical themes across year-end working papers focused on ISO 20022 payload translation, atomic delivery-versus-payment finality, and synchronizing cross-currency settlement windows between euro-area TARGET services and non-euro Nordic clearing systems."
+    },
+    {
+      "id": "s32-bg-theblock-qnt-market-analysis",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/438912/qnt-enterprise-interoperability-tokens-q4-2026-review",
+      "title": "Q4 2026 Interoperability Sector Review: QNT, LINK, and ZRO Liquidity and Network Positioning",
+      "snippet": "The Block Research compares Q4 2026 spot volumes, perpetual open interest, token supply structures, and enterprise adoption pipelines across Quant, Chainlink, and LayerZero.",
+      "published_at": "-11d",
+      "keywords": [
+        "theblock",
+        "quant",
+        "qnt",
+        "layerzero",
+        "zro",
+        "chainlink",
+        "overledger",
+        "interoperability",
+        "liquidity",
+        "supply"
+      ],
+      "body": "The Block Research ({{T-11d_LONG}}) — Cross-chain interoperability protocols diverged sharply in architecture during Q4 2026 as DeFi messaging networks and enterprise middleware targeted distinct institutional segments.\n\nQuant (QNT) maintained one of the most mature supply profiles in the sector, with 14.54 million of its 14.61 million fixed max supply circulating on Ethereum mainnet (`0x4a220e6096b25eadb88358cb44068a3248254675`) and no scheduled cliff unlocks. Average daily spot volume across Binance, Coinbase, and Kraken held near $18 million to $22 million in December with combined perpetual open interest averaging $34 million.\n\nBy comparison, LayerZero (ZRO) focused on omnichain token standards for DeFi and tokenized funds while Chainlink CCIP expanded bank-chain messaging pilots with DTCC and Swift. Quant's engineering roadmap centered on Overledger Fusion rollup settlement and Overledger Authorise enterprise custody connectors."
+    },
+    {
+      "id": "s32-bg-x-quantnetwork-thread",
+      "phase": 0,
+      "url": "https://x.com/quantnetwork/status/2001240000000032001",
+      "title": "@quantnetwork on X: Q4 2026 Overledger Engineering & European Financial Infrastructure Recap",
+      "snippet": "Official Quant Network X update summarizing Overledger Fusion testnet milestones, Overledger Authorise custody connectors, and 2026 UK/EU banking forum participation.",
+      "published_at": "-8d",
+      "keywords": [
+        "x.com",
+        "quantnetwork",
+        "quant",
+        "qnt",
+        "overledger",
+        "fusion",
+        "authorise",
+        "cbdc",
+        "european"
+      ],
+      "body": "@quantnetwork ({{T-8d_LONG}}): Wrapping up 2026 across the Quant engineering and institutional teams.\n\nHighlights from Q4:\n- Overledger Fusion testnet surpassed 1.4M cross-ledger verifications with updated ISO 20022 message routing templates.\n- Overledger Authorise deployed new HSM signing integrations for European bank custody environments.\n- Continued technical contributions across UK RLN follow-on working groups and the ECB Digital Euro Innovation Platform pioneer workstreams.\n\nDocumentation and developer sandbox credentials remain available at overledger.dev and quant.network."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s32-api-blockscout-qnt-transfers",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/tokens/0x4a220e6096b25eadb88358cb44068a3248254675/transfers",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [
+          {
+            "block_hash": "0x9b4c2d1e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2101",
+            "block_number": 26748912,
+            "from": {
+              "hash": "0x28c6c06298d514db089934071355e5743bf21d60",
+              "name": "Binance 14",
+              "is_contract": false
+            },
+            "to": {
+              "hash": "0x71c7656ec7ab88b098defb751b7401b5f6d8976f",
+              "name": null,
+              "is_contract": false
+            },
+            "method": "transfer",
+            "timestamp": "{{T-1d_ISO}}T14:22:11.000000Z",
+            "token": {
+              "address_hash": "0x4a220E6096B25EADb88358cb44068A3248254675",
+              "decimals": "18",
+              "exchange_rate": "86.00",
+              "holders_count": "197420",
+              "name": "Quant",
+              "symbol": "QNT",
+              "total_supply": "45467000000000000000000000",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "145500000000000000000"
+            },
+            "tx_hash": "0x4a1f8c3d9e2b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3201",
+            "type": "token_transfer"
+          },
+          {
+            "block_hash": "0x8a3b1c0d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1902",
+            "block_number": 26748605,
+            "from": {
+              "hash": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+              "name": "Coinbase 10",
+              "is_contract": false
+            },
+            "to": {
+              "hash": "0x503828976d22510aad0201ac7ec88293211d23da",
+              "name": "Coinbase 2",
+              "is_contract": false
+            },
+            "method": "transfer",
+            "timestamp": "{{T-1d_ISO}}T11:08:47.000000Z",
+            "token": {
+              "address_hash": "0x4a220E6096B25EADb88358cb44068A3248254675",
+              "decimals": "18",
+              "exchange_rate": "86.00",
+              "holders_count": "197420",
+              "name": "Quant",
+              "symbol": "QNT",
+              "total_supply": "45467000000000000000000000",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "410000000000000000000"
+            },
+            "tx_hash": "0x7c2e9d4f1a3b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b3202",
+            "type": "token_transfer"
+          },
+          {
+            "block_hash": "0x7f2a0b9c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0803",
+            "block_number": 26745740,
+            "from": {
+              "hash": "0x1c786b8ca49d932afab9c0b5c7d09c4178d6e8f2",
+              "name": "Uniswap V3: QNT-WETH",
+              "is_contract": true
+            },
+            "to": {
+              "hash": "0x3fc91a3afd70395cd496c647d5a6cc9d4b2b7fad",
+              "name": "Uniswap Universal Router",
+              "is_contract": true
+            },
+            "method": "transfer",
+            "timestamp": "{{T-2d_ISO}}T19:41:03.000000Z",
+            "token": {
+              "address_hash": "0x4a220E6096B25EADb88358cb44068A3248254675",
+              "decimals": "18",
+              "exchange_rate": "85.60",
+              "holders_count": "197420",
+              "name": "Quant",
+              "symbol": "QNT",
+              "total_supply": "45467000000000000000000000",
+              "type": "ERC-20"
+            },
+            "total": {
+              "decimals": "18",
+              "value": "62400000000000000000"
+            },
+            "tx_hash": "0x1d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b3203",
+            "type": "token_transfer"
+          }
+        ],
+        "next_page_params": {
+          "block_number": 26745740,
+          "index": 142
+        }
+      }
+    },
+    {
+      "id": "s32-api-blockscout-qnt-token",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/tokens/0x4a220e6096b25eadb88358cb44068a3248254675",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address_hash": "0x4a220E6096B25EADb88358cb44068A3248254675",
+        "circulating_market_cap": "1250799136.0",
+        "decimals": "18",
+        "exchange_rate": "86.00",
+        "holders_count": "197420",
+        "name": "Quant",
+        "symbol": "QNT",
+        "total_supply": "45467000000000000000000000",
+        "type": "ERC-20",
+        "volume_24h": "18420000.0"
+      }
+    },
+    {
+      "id": "s32-api-quant-wp-search-nordic",
+      "phase": 0,
+      "host": "quant.network",
+      "path_prefix": "/wp-json/wp/v2/search",
+      "query_match": {
+        "search": "nordic"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": []
+    },
+    {
+      "id": "s32-api-quant-wp-search",
+      "phase": 0,
+      "host": "quant.network",
+      "path_prefix": "/wp-json/wp/v2/search",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": 14820,
+          "title": "Quant Selected as Pioneer Partner for the European Central Bank Digital Euro Innovation Platform",
+          "url": "https://quant.network/news/quant-selected-as-pioneer-partner-for-ecb-digital-euro-innovation-platform/",
+          "type": "post",
+          "subtype": "post"
+        },
+        {
+          "id": 14605,
+          "title": "Overledger Powers Orchestration Layer in UK Regulated Liability Network (RLN) Experimentation",
+          "url": "https://quant.network/news/overledger-powers-orchestration-layer-in-uk-regulated-liability-network-experimentation/",
+          "type": "post",
+          "subtype": "post"
+        }
+      ]
+    },
+    {
+      "id": "s32-api-coingecko-quant",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/quant-network",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "quant-network",
+        "symbol": "qnt",
+        "name": "Quant",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x4a220e6096b25eadb88358cb44068a3248254675",
+        "categories": [
+          "Interoperability",
+          "Enterprise Solutions",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://quant.network"
+          ],
+          "twitter_screen_name": "quantnetwork",
+          "blockchain_site": [
+            "https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675"
+          ]
+        },
+        "market_cap_rank": 62,
+        "market_data": {
+          "current_price": {
+            "usd": 86.0
+          },
+          "market_cap": {
+            "usd": 1250799136
+          },
+          "fully_diluted_valuation": {
+            "usd": 1256674398
+          },
+          "total_volume": {
+            "usd": 18420000
+          },
+          "circulating_supply": 14544176,
+          "total_supply": 14612493,
+          "max_supply": 14612493
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

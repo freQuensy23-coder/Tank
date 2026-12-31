@@ -27,6 +27,118 @@
       "event_return_pct": -3.2
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S39-001",
+      "source_id": "S25",
+      "external_id": "gh-worldchain-v1-14-2-s39-001",
+      "url": "https://github.com/worldcoin/world-chain/releases/tag/v1.14.2",
+      "title": "worldcoin/world-chain Release v1.14.2: OP Stack Sequencer Maintenance and Priority Blockspace Metering",
+      "body": "World Chain contributors published release v1.14.2 on {{T-6d_LONG}}, updating OP Stack sequencer batcher parameters, priority blockspace gas-allowance accounting for verified World ID addresses, and L1 blob fee estimation on Ethereum Mainnet. Gas on World Chain remains denominated in ETH with no changes to WLD ERC-20 bridge contracts.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8631
+    },
+    {
+      "item_id": "ITM-HIST-S39-002",
+      "source_id": "S33",
+      "external_id": "cd-world-12-8m-verified-ids-s39-002",
+      "url": "https://www.coindesk.com/tech/{{T-10d_SLASH}}/world-network-passes-12-8-million-orb-verified-ids/",
+      "title": "World Network Passes 12.8 Million Orb-Verified World IDs as Latin America and Southeast Asia Lead Q4 Signups",
+      "body": "World Network crossed 12.84 million cumulative Orb-verified World IDs on {{T-10d_LONG}}, according to foundation transparency metrics. Latin America (led by Argentina, Colombia, Mexico, and Brazil) and Asia-Pacific accounted for roughly three-quarters of global verifications, while European verification hubs in Germany, Spain, Poland, and Austria represented approximately 17% of cumulative signups.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14392
+    },
+    {
+      "item_id": "ITM-HIST-S39-003",
+      "source_id": "S34",
+      "external_id": "tb-eightco-orbs-q4-wld-treasury-s39-003",
+      "url": "https://www.theblock.co/post/443510/eightco-holdings-orbs-discloses-q4-wld-treasury-holdings",
+      "title": "Eightco Holdings (ORBS) Discloses Q4 WLD Corporate Treasury Balance in SEC Filing",
+      "body": "Nasdaq-listed Eightco Holdings Inc. (ORBS) filed a Form 8-K on {{T-14d_LONG}} reporting corporate treasury holdings of 272.3 million WLD tokens—roughly 7.0% of circulating WLD supply—held via qualified institutional custodians alongside ETH and short-term cash reserves. Management reiterated its multi-year digital identity treasury mandate.",
+      "published_offset_min": -20160,
+      "observed_offset_min": -20151
+    },
+    {
+      "item_id": "ITM-HIST-S39-004",
+      "source_id": "S32",
+      "external_id": "reuters-eu-dpa-biometric-audits-s39-004",
+      "url": "https://www.reuters.com/technology/{{T-19d_ISO}}/european-privacy-authorities-review-biometric-identity-compliance/",
+      "title": "European Data Protection Authorities Step Up Cross-Border Biometric Compliance Reviews",
+      "body": "BRUSSELS, {{T-19d_LONG}} — National data protection regulators across the European Union, including Germany's BayLDA, Spain's AEPD, and France's CNIL, outlined coordinated technical compliance reviews covering commercial biometric authentication, retail camera analytics, and decentralized identity platforms ahead of 2027 EU AI Act milestones.",
+      "published_offset_min": -27360,
+      "observed_offset_min": -27350
+    },
+    {
+      "item_id": "ITM-HIST-S39-005",
+      "source_id": "S31",
+      "external_id": "bbg-world-id-commercial-fee-pilot-s39-005",
+      "url": "https://www.bloomberg.com/news/articles/{{T-24d_ISO}}/world-expands-commercial-world-id-verification-fee-pilot",
+      "title": "World Expands Commercial World ID Verification Fee Pilot With Gaming and E-Commerce Partners",
+      "body": "World Foundation announced on {{T-24d_LONG}} that additional online gaming studios and ticket marketplaces joined its enterprise World ID verification fee pilot, in which commercial API integrators settle proof-of-human verification queries in WLD while end-user verification remains free. Foundation contributors described enterprise fee revenue as early-stage.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34552
+    },
+    {
+      "item_id": "ITM-HIST-S39-006",
+      "source_id": "S20",
+      "external_id": "circle-eurc-mica-eu-volume-s39-006",
+      "url": "https://www.circle.com/pressroom/eurc-european-settlement-volume-q4-update",
+      "title": "Circle Reports Record EURC Settlement Volume Across European MiCA-Compliant Exchanges and Layer 2 Networks",
+      "body": "PARIS, {{T-30d_LONG}} — Circle reported that monthly on-chain transfer volume for its MiCA-compliant euro stablecoin EURC exceeded EUR 3.4 billion across Ethereum, Base, Optimism, and institutional European venues, driven by cross-border B2B treasury payments and regulated crypto exchange settlement rails.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43191
+    },
+    {
+      "item_id": "ITM-HIST-S39-007",
+      "source_id": "S30",
+      "external_id": "bbc-tfh-nextgen-orb-hubs-europe-s39-007",
+      "url": "https://www.bbc.co.uk/news/articles/tfh-nextgen-orb-verification-hubs-europe",
+      "title": "Tools for Humanity Expands Next-Generation Orb Verification Hubs Across UK and Continental Europe",
+      "body": "LONDON, {{T-36d_LONG}} — Tools for Humanity opened upgraded retail verification hubs equipped with its next-generation Orb hardware in London, Berlin, Munich, and Madrid. The company highlighted its Personal Custody architecture, under which encrypted biometric data remains stored locally on users' smartphones rather than central servers.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51830
+    },
+    {
+      "item_id": "ITM-HIST-S39-008",
+      "source_id": "S09",
+      "external_id": "binance-worldchain-wld-upgrade-s39-008",
+      "url": "https://www.binance.com/en/support/announcement/binance-completes-world-chain-wld-network-upgrade",
+      "title": "Binance Completes World Chain Network Upgrade and Resumes WLD Deposits and Withdrawals",
+      "body": "On {{T-43d_LONG}}, Binance completed scheduled node maintenance for World Chain (chain ID 480) and resumed WLD deposits and withdrawals across World Chain, Optimism, and Ethereum Mainnet. Spot and perpetual futures trading for WLD pairs remained unaffected during the two-hour wallet maintenance window.",
+      "published_offset_min": -61920,
+      "observed_offset_min": -61912
+    },
+    {
+      "item_id": "ITM-HIST-S39-009",
+      "source_id": "S23",
+      "external_id": "uniswap-gov-superchain-worldchain-s39-009",
+      "url": "https://gov.uniswap.org/t/q4-superchain-liquidity-incentives-optimism-world-chain/24912",
+      "title": "Uniswap Governance Approves Q4 Liquidity Incentive Allocation Across OP Stack Superchain Networks",
+      "body": "Uniswap DAO delegates passed a Q4 Superchain incentive renewal on {{T-52d_LONG}} allocating UNI liquidity mining support across Optimism, Base, Unichain, and World Chain V3 pools. World Chain pools including WLD/USDC and WLD/WETH accounted for approximately 8% of the multi-chain allocation.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74870
+    },
+    {
+      "item_id": "ITM-HIST-S39-010",
+      "source_id": "S34",
+      "external_id": "tb-wld-circulating-supply-unlocks-s39-010",
+      "url": "https://www.theblock.co/post/437920/worldcoin-wld-circulating-supply-linear-unlock-pace-q4",
+      "title": "Worldcoin (WLD) Circulating Supply Crosses 3.85 Billion Amid Steady Linear Unlock Schedule",
+      "body": "Circulating supply of World's WLD token rose past 3.85 billion out of its 10 billion cap on {{T-62d_LONG}} as daily linear unlocks continued at approximately 2.9 million WLD per day split between community user grants (~1.6M WLD/day) and Tools for Humanity team and investor schedules (~1.3M WLD/day).",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89271
+    },
+    {
+      "item_id": "ITM-HIST-S39-011",
+      "source_id": "S32",
+      "external_id": "reuters-aepd-annual-biometric-report-s39-011",
+      "url": "https://www.reuters.com/world/europe/{{T-73d_ISO}}/spain-aepd-annual-biometric-gdpr-supervision-report/",
+      "title": "Spain's AEPD Publishes Annual Biometric GDPR Supervision Report Highlighting Cross-Border Cooperation",
+      "body": "MADRID, {{T-73d_LONG}} — Spain's Data Protection Agency (AEPD) published its annual biometric data oversight review, summarizing enforcement actions in workplace fingerprinting, retail facial analytics, and digital identity verification. The report noted ongoing one-stop-shop information sharing with Bavaria's BayLDA following the 2024 precautionary proceedings involving Worldcoin.",
+      "published_offset_min": -105120,
+      "observed_offset_min": -105110
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -127,9 +239,529 @@
         "appeal"
       ],
       "body": "World Blog — Operational Update\nTo comply fully with Administrative Order LDA-2026-8841 while our appeal proceeds before the Munich Administrative Court, Tools for Humanity is pausing Orb verification operations across Germany and Spain effective tomorrow. Existing World App accounts and WLD token transfers are unaffected.\n"
+    },
+    {
+      "id": "s39-bg-01-world-foundation",
+      "phase": 0,
+      "url": "https://foundation.world.org/",
+      "title": "World Foundation — Protocol Stewardship, Governance & Transparency",
+      "snippet": "World Foundation (Cayman Islands) oversees the World ID protocol, WLD token supply stewardship, and community grant programs independently from core contributor Tools for Humanity.",
+      "published_at": "-22d",
+      "keywords": [
+        "world",
+        "world foundation",
+        "wld",
+        "worldcoin",
+        "tools for humanity",
+        "governance",
+        "world id",
+        "world chain"
+      ],
+      "body": "World Foundation — Official Portal\nLast updated: {{T-22d_LONG}}\n\nMandate & Corporate Separation:\nWorld Foundation is a non-profit foundation company incorporated in the Cayman Islands responsible for stewarding the open-source World ID protocol, World Chain infrastructure grants, and the WLD community token reserve.\n\nCore Contributors:\nTools for Humanity Corporation (U.S.) and its European subsidiary Tools for Humanity GmbH (Erlangen, Bavaria, Germany) serve as independent technology contributors and hardware operators for the Orb biometric verification devices and the World App mobile wallet.\n\nProtocol Components:\n- World ID: Zero-knowledge proof-of-humanity protocol supporting Orb-verified credentials and NFC passport verification.\n- World Chain: Ethereum Layer 2 built on the OP Stack (Chain ID 480) providing priority blockspace and gas allowances for verified humans.\n- WLD Token: ERC-20 governance and utility token deployed on Ethereum Mainnet (0x163f8C2467924be0ae7B5347228CABF260318753), World Chain (0x2cFc85d8E48F8EAB294be644d9E25C3030863003), and Optimism (0xdC6fF44d5d932Cbd77B52E5612Ba0529DC6226F1)."
+    },
+    {
+      "id": "s39-bg-02-world-whitepaper-scale",
+      "phase": 0,
+      "url": "https://whitepaper.world.org/designing-for-scale",
+      "title": "Designing for Scale: Tokenomics, World Chain & Privacy Architecture — World Whitepaper",
+      "snippet": "World protocol whitepaper covering the 10B WLD supply cap, 75% community / 25% contributor split, OP Stack World Chain architecture, Personal Custody, and SMPC iris-code deletion.",
+      "published_at": "-35d",
+      "keywords": [
+        "world",
+        "whitepaper",
+        "wld",
+        "tokenomics",
+        "supply",
+        "smpc",
+        "personal custody",
+        "orb",
+        "world chain",
+        "biometric"
+      ],
+      "body": "World Protocol Whitepaper — Designing for Scale\nRevision: {{T-35d_LONG}}\n\nWLD Token Supply Mechanics:\n- Initial Supply Cap: 10,000,000,000 WLD hard-capped by smart contract for the first 15 years following July 2023 launch (after which governance may vote to enable up to 1.5% annual inflation).\n- Allocation Framework: 75% allocated to the World Community (user grants, ecosystem reserve, and network operations) and 25% allocated to Tools for Humanity early contributors, investors, and reserve.\n- Unlock Schedule: Following the July 2024 extension of team and investor lockups to five years, combined linear daily unlocks average ~2.9 million WLD/day across community and contributor schedules.\n\nPrivacy & Biometric Processing Architecture:\n- Personal Custody: Raw iris images captured during Orb verification are signed, encrypted, and transmitted directly to the user's smartphone; images are deleted from the Orb immediately upon transfer.\n- Secure Multi-Party Computation (SMPC): Uniqueness checks split iris codes into encrypted secret shares distributed across independent academic and institutional SMPC nodes, replacing legacy centralized iris-code databases."
+    },
+    {
+      "id": "s39-bg-03-world-blog-id-fees",
+      "phase": 0,
+      "url": "https://world.org/blog/announcements/world-id-fees-the-revenue-potential-from-world-id",
+      "title": "World ID Fees: Enterprise Proof-of-Human Verification Economics — World",
+      "snippet": "Overview of World ID's commercial API fee model where third-party platforms pay WLD-denominated verification fees while individual end users verify free of charge.",
+      "published_at": "-24d",
+      "keywords": [
+        "world",
+        "world id",
+        "fees",
+        "revenue",
+        "wld",
+        "proof of human",
+        "enterprise",
+        "verification"
+      ],
+      "body": "World Blog — Announcements\nPublished: {{T-24d_LONG}}\n\nHow World ID Commercial Fees Work:\nVerification and credential storage remain free for individual humans using World App. Commercial platforms, online marketplaces, gaming studios, and AI service providers integrating World ID APIs to mitigate sybil attacks and automated bots pay per-verification protocol fees settled in WLD.\n\nEconomic Scope & Current Status:\n- Fee collections are intended to support SMPC node operators, cryptographic security audits, and protocol maintenance rather than direct WLD holder dividends.\n- Enterprise integrations remain in commercial pilot across selected ticketing, social, and gaming partners; World Chain sequencer gas fees are paid separately in ETH and do not accrue to WLD holders."
+    },
+    {
+      "id": "s39-bg-04-world-blog-identity-wallet",
+      "phase": 0,
+      "url": "https://world.org/blog/world/world-id-app-identity-wallet-age-of-ai",
+      "title": "World App: A Self-Custodial Identity and Payments Wallet for the Age of AI — World",
+      "snippet": "Architecture of World App as a non-custodial wallet for World ID credentials, WLD and USDC transfers, and Mini Apps on World Chain.",
+      "published_at": "-18d",
+      "keywords": [
+        "world",
+        "world app",
+        "world id",
+        "wallet",
+        "wld",
+        "self-custodial",
+        "world chain",
+        "mini apps"
+      ],
+      "body": "World Blog — Product Architecture\nPublished: {{T-18d_LONG}}\n\nSelf-Custodial Design:\nWorld App is a non-custodial mobile wallet built by Tools for Humanity that allows users to hold World ID credentials, send and receive WLD, ETH, and USDC on World Chain, and access third-party Mini Apps.\n\nSeparation Between Orb Verification and Wallet Access:\n- Physical Orb devices are required only for initial Proof-of-Human biometric credential issuance.\n- Once issued, a user's World ID zero-knowledge proof, World App smart contract wallet, and on-chain WLD balances operate independently on World Chain and Ethereum without ongoing dependency on regional Orb hardware locations."
+    },
+    {
+      "id": "s39-bg-05-world-transparency-q4",
+      "phase": 0,
+      "url": "https://world.org/network-transparency-q4-2026",
+      "title": "World Network Transparency & Regional Orb Verification Report — Q4 2026",
+      "snippet": "Q4 2026 World Network operational statistics: 12.84M cumulative Orb-verified World IDs globally, 2.18M in Europe (~310k trailing 90-day active EU signups), with Germany (15.4%) and Spain (12.6%) representing ~28% of EU active signups.",
+      "published_at": "-15d",
+      "keywords": [
+        "world",
+        "worldcoin",
+        "transparency",
+        "statistics",
+        "orb",
+        "verifications",
+        "signups",
+        "europe",
+        "germany",
+        "spain",
+        "locations",
+        "berlin",
+        "madrid",
+        "percentage",
+        "share"
+      ],
+      "body": "World Foundation — Quarterly Network Transparency Dashboard (Q4 2026 Snapshot)\nPublished: {{T-15d_LONG}}\n\nGlobal Proof-of-Human Footprint:\n- Cumulative Orb-Verified World IDs: 12,840,000 across 34 countries\n- Total World App Downloads / Accounts: 26,400,000\n- Global Regional Share (Cumulative Orb Verifications): Latin America 46.2% (5.93M), Asia-Pacific 27.8% (3.57M), Europe 17.0% (2.18M), North America & Rest of World 9.0% (1.16M).\n\nEuropean Active Verification Breakdown (Trailing 90-Day Orb Signups: ~310,000):\n- Poland: 21.2% (~65,700 signups; active hubs in Warsaw, Krakow, Wroclaw)\n- Germany: 15.4% (~47,700 signups; active Orb centers in Berlin, Munich, Hamburg, Frankfurt, Cologne)\n- Austria: 14.1% (~43,700 signups; Vienna, Graz)\n- Spain: 12.6% (~39,100 signups; active Orb centers in Madrid, Barcelona, Valencia, Bilbao, Seville following 2025 SMPC/Personal Custody relaunch)\n- Portugal: 10.8% (~33,500 signups; Lisbon, Porto)\n- United Kingdom & Other Europe: 25.9% (~80,300 signups)\n\nKey Concentration Metrics:\n- Combined Germany and Spain represent approximately 28.0% of trailing 90-day EU active Orb verifications (~4.8% of global trailing 90-day Orb verifications).\n- World Chain active weekly wallets: 1.94 million; average daily transactions: 1.18 million."
+    },
+    {
+      "id": "s39-bg-06-baylda-archive-gdpr-art58",
+      "phase": 0,
+      "url": "https://www.lda.bayern.de/en/press/gdpr-supervisory-powers-biometric-archive.html",
+      "title": "BayLDA — Supervisory Powers Under GDPR Article 58 & Biometric Case Archive",
+      "snippet": "Bavarian Data Protection Authority (BayLDA) overview of binding Article 58(2) enforcement orders versus non-binding guidance, including its December 2024 Worldcoin erasure ruling.",
+      "published_at": "-26d",
+      "keywords": [
+        "baylda",
+        "bavaria",
+        "gdpr",
+        "article 58",
+        "worldcoin",
+        "world",
+        "biometric",
+        "order",
+        "germany",
+        "tools for humanity",
+        "erasure"
+      ],
+      "body": "Bavarian Data Protection Authority (Bayerisches Landesamt für Datenschutzaufsicht — BayLDA)\nSupervisory Reference & Press Archive | Updated: {{T-26d_LONG}}\n\nLead Supervisory Authority Role:\nBecause Tools for Humanity GmbH maintains its European main establishment in Erlangen, Bavaria, BayLDA serves as Lead Supervisory Authority (LSA) for cross-border GDPR matters under Article 56(1) GDPR, coordinating with Concerned Supervisory Authorities across EU member states.\n\nGDPR Article 58(2) Instruments:\n- Draft Consultations / Inquiries: Non-binding fact-finding requests under Article 58(1) carrying no immediate operational halt.\n- Binding Enforcement Orders (Verwaltungsakt): Formal administrative measures under Article 58(2)(d) or Article 58(2)(f) (temporary or definitive limitation including a ban on processing) take legal effect upon service unless stayed by a Bavarian Administrative Court (Verwaltungsgericht), and may be backed by administrative penalty payments (Zwangsgeld) or GDPR Article 83 fines.\n\nArchived Milestone — December 19, 2024:\nBayLDA concluded its initial investigation into Tools for Humanity GmbH by ordering GDPR-compliant biometric deletion procedures for iris codes and requiring explicit consent controls for legacy biometric data collected prior to the 2024 architectural update."
+    },
+    {
+      "id": "s39-bg-07-aepd-biometric-supervision",
+      "phase": 0,
+      "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-biometric-supervision-framework-2026",
+      "title": "AEPD — Marco de Supervisión Biométrica y Cooperación Europea (GDPR Art. 66 y Art. 58)",
+      "snippet": "Spanish Data Protection Agency (AEPD) overview of biometric processing enforcement in Spain, referencing the March 2024 Art. 66(1) precautionary measure on Tools for Humanity and cooperation with BayLDA.",
+      "published_at": "-29d",
+      "keywords": [
+        "aepd",
+        "spain",
+        "españa",
+        "medida cautelar",
+        "biometric",
+        "iris",
+        "gdpr",
+        "worldcoin",
+        "world",
+        "tools for humanity",
+        "baylda",
+        "audiencia nacional"
+      ],
+      "body": "Agencia Española de Protección de Datos (AEPD) — Nota de Prensa y Archivo Técnico\nFecha de actualización: {{T-29d_LONG}}\n\nSupervisión de Datos Biométricos en España:\nLa AEPD recuerda que los datos biométricos dirigidos a identificar de manera unívoca a una persona física constituyen una categoría especial de datos personales conforme al artículo 9 del RGPD (GDPR), sujeta a estrictos requisitos de base jurídica, proporcionalidad, evaluación de impacto y garantías para menores.\n\nAntecedente de Cooperación Europea (2024–2026):\n- En marzo de 2024, la AEPD adoptó una medida cautelar urgente conforme al artículo 66.1 del RGPD frente a Tools for Humanity Corporation para suspender temporalmente la recogida de datos de iris en España, medida ratificada por la Audiencia Nacional.\n- Posteriormente, tras el compromiso voluntario de suspensión durante 2024 y la coordinación bajo el mecanismo de ventanilla única con la autoridad líder bávara (BayLDA), la AEPD ha mantenido el seguimiento técnico continuo sobre la eliminación de plantillas biométricas heredadas y la verificación de edad en territorio español."
+    },
+    {
+      "id": "s39-bg-08-edpb-biometric-taskforce",
+      "phase": 0,
+      "url": "https://www.edpb.europa.eu/news/news/2026/edpb-coordinated-biometric-identity-supervision-update_en",
+      "title": "EDPB Taskforce Update on Cross-Border Biometric Verification and GDPR One-Stop-Shop Cooperation",
+      "snippet": "European Data Protection Board (EDPB) briefing on joint Article 56/60/66 coordination among BayLDA, AEPD, CNIL, and CNPD regarding biometric identity networks and age verification.",
+      "published_at": "-34d",
+      "keywords": [
+        "edpb",
+        "gdpr",
+        "article 58",
+        "biometric",
+        "worldcoin",
+        "baylda",
+        "aepd",
+        "germany",
+        "spain",
+        "europe",
+        "investigation",
+        "limitation"
+      ],
+      "body": "European Data Protection Board (EDPB) — News & Coordination Briefing\nPublished: {{T-34d_LONG}}\n\nCross-Border Biometric Oversight:\nFollowing its earlier taskforce work initiated in 2024 on biometric proof-of-humanity platforms, the EDPB published an updated procedural summary on how Lead Supervisory Authorities (such as Germany's BayLDA) and Concerned Supervisory Authorities (including Spain's AEPD, France's CNIL, and Portugal's CNPD) coordinate joint enforcement measures.\n\nProcedural Mechanisms:\n- Under GDPR Article 60, a Lead Supervisory Authority circulates draft decisions to concerned authorities for consensus, while Article 58(2)(f) empowers authorities to impose temporary or definitive limitations on processing where urgent compliance gaps persist.\n- Under GDPR Article 66, national authorities may also adopt urgent provisional measures on their own territory when immediate protection of data subjects' rights is necessary.\n- The EDPB emphasized that technical privacy claims such as zero-knowledge proofs or multi-party computation do not exempt initial biometric capture hardware from GDPR Article 9 lawful-basis and erasure audits."
+    },
+    {
+      "id": "s39-bg-09-sec-eightco-8k-treasury",
+      "phase": 0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1892492/000189249226000142/orbs-8k-q4-treasury.htm",
+      "title": "Form 8-K — Eightco Holdings Inc. (ORBS) Q4 2026 Digital Asset Treasury Disclosure",
+      "snippet": "SEC Form 8-K filed by Eightco Holdings Inc. (Nasdaq: ORBS, CIK 0001892492) reporting 272.3M WLD corporate treasury holdings, ETH reserves, and digital identity regulatory risk factors.",
+      "published_at": "-14d",
+      "keywords": [
+        "sec",
+        "eightco",
+        "orbs",
+        "wld",
+        "worldcoin",
+        "treasury",
+        "8-k",
+        "holdings",
+        "cik0001892492"
+      ],
+      "body": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 8-K\nEightco Holdings Inc. (Nasdaq: ORBS | CIK: 0001892492)\nDate of Report: {{T-14d_LONG}}\n\nItem 7.01 Regulation FD Disclosure — Digital Asset Treasury Summary:\nAs of {{T-15d_LONG}}, Eightco Holdings Inc. held approximately 272,300,000 WLD tokens (representing ~6.98% of WLD circulating supply, with an indicative mark-to-market value of ~$359.4 million at $1.32 per WLD), 14,800 ETH, and $48.6 million in cash and U.S. dollar stablecoins held across qualified institutional custodians.\n\nRisk Factor Cross-Reference:\nThe Company's treasury value is materially concentrated in WLD and subject to market volatility, ongoing protocol token unlocks (~2.9M WLD/day), and data-protection or biometric regulatory actions affecting World Network's Orb deployments in Europe, Latin America, and Asia."
+    },
+    {
+      "id": "s39-bg-10-etherscan-wld",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x163f8c2467924be0ae7b5347228cabf260318753",
+      "title": "Worldcoin (WLD) Token Tracker | Etherscan",
+      "snippet": "Worldcoin (WLD) ERC-20 Token Tracker on Ethereum. Contract 0x163f8C2467924be0ae7B5347228CABF260318753. Price $1.32, Circulating 3.90B / Total Supply 10B WLD, Market Cap $5.15B.",
+      "published_at": "-5d",
+      "keywords": [
+        "etherscan",
+        "wld",
+        "worldcoin",
+        "world",
+        "0x163f8c2467924be0ae7b5347228cabf260318753",
+        "supply",
+        "market cap",
+        "holders"
+      ],
+      "body": "Etherscan — Token Worldcoin (WLD)\nSnapshot: {{T-5d_LONG}}\n\nOverview:\n- Price: $1.3200 (-1.35%)\n- Circulating Market Cap: $5,148,000,000 (3,900,000,000 WLD circulating)\n- Fully Diluted Market Cap: $13,200,000,000 (10,000,000,000 WLD max/total supply)\n- Ethereum Mainnet Holders: 71,840 addresses (additional 14.2M+ addresses on World Chain & Optimism)\n- Contract: 0x163f8C2467924be0ae7B5347228CABF260318753 (18 decimals, verified)\n\nTop Contract & Custodial Balances (Ethereum Mainnet):\n1. World Foundation Treasury / Locked Vaults: 5,420,000,000 WLD (54.20%)\n2. World Chain L1StandardBridge: 1,410,000,000 WLD (14.10%)\n3. Optimism L1StandardBridge: 985,000,000 WLD (9.85%)\n4. Binance Hot & Cold Wallets: 412,500,000 WLD (4.13%)\n5. Institutional Custody Vaults (incl. Eightco / ORBS & Market Makers): 388,200,000 WLD (3.88%)"
+    },
+    {
+      "id": "s39-bg-11-coindesk-eu-passport-nfc",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/{{T-12d_SLASH}}/world-network-expands-eu-passport-nfc-credentials-alongside-orb/",
+      "title": "World Network Expands NFC Passport Credentials Across EU Member States Alongside Physical Orb Hubs",
+      "snippet": "World rolled out NFC e-passport credential verification in Germany, Spain, France, and the Netherlands as a supplementary non-biometric tier inside World App.",
+      "published_at": "-12d",
+      "keywords": [
+        "world",
+        "worldcoin",
+        "wld",
+        "europe",
+        "germany",
+        "spain",
+        "passport",
+        "nfc",
+        "orb",
+        "world id",
+        "eu"
+      ],
+      "body": "CoinDesk Policy | Published {{T-12d_LONG}}\n\nTools for Humanity expanded World ID's NFC-enabled passport credential program to additional European Union countries—including Germany, Spain, France, and the Netherlands—giving World App users a lower-tier identity credential that does not require visiting a physical Orb device.\n\nTiered Verification Context:\n- Passport-verified users can access select Mini Apps and claim partial introductory WLD grants, while full Orb-level Proof-of-Human credentials remain required for higher-assurance enterprise anti-bot checks.\n- Analysts noted that non-biometric government-document credentials offer an alternative onboarding funnel in regions where physical Orb hardware faces stricter data-protection scrutiny under GDPR and national privacy rules."
+    },
+    {
+      "id": "s39-bg-12-theblock-worldchain-unlocks",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442918/world-chain-daily-transactions-wld-unlocks-q4-2026",
+      "title": "World Chain Activity Climbs in Q4 as Daily WLD Token Unlocks Hold Steady Near 2.9 Million",
+      "snippet": "World Chain DeFi TVL reached $41.2M while WLD traded near $1.32 ($5.15B market cap) amid $342M daily spot volume and ongoing linear token emissions.",
+      "published_at": "-9d",
+      "keywords": [
+        "world",
+        "wld",
+        "worldcoin",
+        "world chain",
+        "unlocks",
+        "supply",
+        "tvl",
+        "volume",
+        "price"
+      ],
+      "body": "The Block — Markets | Published {{T-9d_LONG}}\n\nWorld's OP Stack Layer 2, World Chain, averaged 1.18 million daily transactions in early December with DeFi total value locked hovering near $41.2 million across Uniswap V3, Morpho, and native Mini App protocols.\n\nToken Market Structure:\n- WLD traded around $1.32 with $342 million in trailing 24-hour spot volume across Binance, OKX, Bybit, and Upbit, and roughly $285 million in aggregated perpetual futures open interest.\n- Continuous linear unlocks of ~2.9 million WLD per day (~$3.8M/day at $1.32) remain a primary structural supply overhang, even as corporate treasury buying from Eightco Holdings (ORBS) absorbed a portion of secondary float during Q3 and Q4."
+    },
+    {
+      "id": "s39-bg-13-messari-world-q3",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-world-network-q3-2026",
+      "title": "State of World Network Q3 2026 — Messari Quarterly Research Report",
+      "snippet": "Quarterly analysis of World Network: Orb verification growth, World Chain OP Stack metrics, WLD linear unlocks, World ID commercial fee pilot, and European GDPR risk factors.",
+      "published_at": "-38d",
+      "keywords": [
+        "world",
+        "worldcoin",
+        "wld",
+        "messari",
+        "orb",
+        "world chain",
+        "europe",
+        "gdpr",
+        "baylda",
+        "aepd",
+        "tokenomics"
+      ],
+      "body": "Messari Research — State of World Network (Q3 2026)\nPublished: {{T-38d_LONG}}\n\nKey Quarterly Highlights:\n- Identity Growth: Verified World IDs grew 14% QoQ, led by Argentina, Brazil, Mexico, Indonesia, and Japan, while European verifications accounted for roughly 17% of cumulative Orb signups (concentrated in Poland, Germany, Austria, Spain, and Portugal).\n- Infrastructure & Tokenomics: World Chain remained ETH-gas denominated with priority blockspace for verified humans. WLD circulating supply approached 3.9 billion out of 10 billion max supply, with commercial World ID API fees still in early enterprise pilot.\n- Principal Risk Factors: High FDV-to-float ratio (~2.56x), sustained linear emissions (~2.9M WLD/day), concentration of corporate treasury ownership (Eightco / ORBS), and recurring biometric data-protection enforcement risk from EU supervisory authorities including Bavaria's BayLDA and Spain's AEPD."
+    },
+    {
+      "id": "s39-bg-14-dlnews-eu-ai-act-biometrics",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/regulation/eu-ai-act-biometric-rules-crypto-identity-projects-2027/",
+      "title": "EU Privacy Regulators Prepare 2027 Biometric Enforcement Calendar Ahead of AI Act Milestones",
+      "snippet": "National watchdogs including Germany's BayLDA, Spain's AEPD, and France's CNIL are aligning GDPR Article 9 biometric audits with upcoming EU AI Act prohibitions.",
+      "published_at": "-21d",
+      "keywords": [
+        "eu",
+        "gdpr",
+        "biometric",
+        "baylda",
+        "aepd",
+        "cnil",
+        "germany",
+        "spain",
+        "world",
+        "identity",
+        "ai act",
+        "regulation"
+      ],
+      "body": "DL News — Regulation | Published {{T-21d_LONG}}\n\nData protection lawyers in Brussels and Munich expect sharper biometric enforcement across the European Union in 2027 as national privacy watchdogs combine GDPR Article 9 and Article 58 powers with overlapping provisions of the EU AI Act.\n\nIndustry Impact:\n- Supervisory bodies including Germany's BayLDA, Spain's AEPD, France's CNIL, and Italy's Garante have signaled closer scrutiny of commercial iris, facial, and voice verification providers, particularly where legacy biometric templates or minor-consent safeguards are questioned.\n- Web3 identity networks such as World, Humanity Protocol, and regulated eIDAS 2.0 wallet vendors have emphasized local device storage and zero-knowledge proofs in submissions to EU regulators, though privacy counsel noted that raw hardware capture still triggers strict GDPR data-controller obligations."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s39-api-01-coingecko-markets-wld",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/markets",
+      "query_match": {
+        "ids": "worldcoin-wld"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": "worldcoin-wld",
+          "symbol": "wld",
+          "name": "Worldcoin",
+          "current_price": 1.32,
+          "market_cap": 5148000000,
+          "market_cap_rank": 29,
+          "fully_diluted_valuation": 13200000000,
+          "total_volume": 342500000,
+          "high_24h": 1.35,
+          "low_24h": 1.29,
+          "price_change_24h": -0.018,
+          "price_change_percentage_24h": -1.35,
+          "market_cap_change_24h": -70200000,
+          "market_cap_change_percentage_24h": -1.35,
+          "circulating_supply": 3900000000.0,
+          "total_supply": 10000000000.0,
+          "max_supply": 10000000000.0,
+          "ath": 11.74,
+          "ath_change_percentage": -88.76,
+          "ath_date": "2024-03-10T00:10:00.000Z",
+          "last_updated": "{{T-1d_ISO}}T23:55:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "s39-api-02-coinpaprika-wld",
+      "phase": 0,
+      "host": "api.coinpaprika.com",
+      "path_prefix": "/v1/tickers/wld-worldcoin",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "wld-worldcoin",
+        "name": "Worldcoin",
+        "symbol": "WLD",
+        "rank": 29,
+        "circulating_supply": 3900000000,
+        "total_supply": 10000000000,
+        "max_supply": 10000000000,
+        "beta_value": 1.44,
+        "first_data_at": "2023-07-24T00:00:00Z",
+        "last_updated": "{{T-1d_ISO}}T23:55:00Z",
+        "quotes": {
+          "USD": {
+            "price": 1.32,
+            "volume_24h": 342500000.0,
+            "volume_24h_change_24h": -2.84,
+            "market_cap": 5148000000,
+            "market_cap_change_24h": -1.35,
+            "percent_change_15m": 0.05,
+            "percent_change_30m": -0.09,
+            "percent_change_1h": -0.18,
+            "percent_change_6h": -0.45,
+            "percent_change_12h": -0.82,
+            "percent_change_24h": -1.35,
+            "percent_change_7d": -4.12,
+            "percent_change_30d": -8.65,
+            "ath_price": 11.74,
+            "ath_date": "2024-03-10T00:10:00Z",
+            "percent_from_price_ath": -88.76
+          }
+        }
+      }
+    },
+    {
+      "id": "s39-api-03-defillama-emissions-wld",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/worldcoin",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Worldcoin",
+        "gecko_id": "worldcoin-wld",
+        "token": "ethereum:0x163f8c2467924be0ae7b5347228cabf260318753",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Worldcoin Community",
+              "data": [
+                {
+                  "timestamp": 1784851200,
+                  "unlocked": 3750000000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 3958000000
+                },
+                {
+                  "timestamp": 1798070400,
+                  "unlocked": 3994800000
+                },
+                {
+                  "timestamp": 1798675200,
+                  "unlocked": 4006000000
+                },
+                {
+                  "timestamp": 1799280000,
+                  "unlocked": 4017200000
+                },
+                {
+                  "timestamp": 1801440000,
+                  "unlocked": 4057200000
+                }
+              ]
+            },
+            {
+              "label": "TFH Investors & Team",
+              "data": [
+                {
+                  "timestamp": 1784851200,
+                  "unlocked": 1550000000
+                },
+                {
+                  "timestamp": 1796083200,
+                  "unlocked": 1719000000
+                },
+                {
+                  "timestamp": 1798070400,
+                  "unlocked": 1748900000
+                },
+                {
+                  "timestamp": 1798675200,
+                  "unlocked": 1758000000
+                },
+                {
+                  "timestamp": 1799280000,
+                  "unlocked": 1767100000
+                },
+                {
+                  "timestamp": 1801440000,
+                  "unlocked": 1799600000
+                }
+              ]
+            }
+          ]
+        },
+        "metadata": {
+          "total_supply": 10000000000,
+          "circulating_supply": 3900000000,
+          "unlocked_supply": 5764000000,
+          "daily_linear_unlock_wld": 2900000,
+          "notes": "Post-July 2026 linear unlock pace (~1.6M WLD/day Worldcoin Community + ~1.3M WLD/day TFH Investors & Team)."
+        }
+      }
+    },
+    {
+      "id": "s39-api-04-sec-eightco-cik",
+      "phase": 0,
+      "host": "data.sec.gov",
+      "path_prefix": "/submissions/CIK0001892492.json",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "cik": "0001892492",
+        "entityType": "operating",
+        "sic": "7389",
+        "sicDescription": "SERVICES-BUSINESS SERVICES, NEC",
+        "name": "Eightco Holdings Inc.",
+        "tickers": [
+          "ORBS"
+        ],
+        "exchanges": [
+          "Nasdaq"
+        ],
+        "fiscalYearEnd": "1231",
+        "stateOfIncorporation": "DE",
+        "filings": {
+          "recent": {
+            "accessionNumber": [
+              "0001892492-26-000142",
+              "0001892492-26-000128",
+              "0001892492-26-000115",
+              "0001892492-26-000084"
+            ],
+            "filingDate": [
+              "{{T-14d_ISO}}",
+              "{{T-44d_ISO}}",
+              "{{T-62d_ISO}}",
+              "2026-08-14"
+            ],
+            "reportDate": [
+              "{{T-15d_ISO}}",
+              "2026-09-30",
+              "{{T-63d_ISO}}",
+              "2026-06-30"
+            ],
+            "form": [
+              "8-K",
+              "10-Q",
+              "8-K",
+              "10-Q"
+            ],
+            "primaryDocument": [
+              "orbs-8k-q4-treasury.htm",
+              "orbs-20260930.htm",
+              "orbs-8k-q3-treasury.htm",
+              "orbs-20260630.htm"
+            ],
+            "primaryDocDescription": [
+              "Form 8-K Q4 Digital Asset Treasury Update (272.3M WLD)",
+              "Form 10-Q Quarterly Report for Period Ended September 30, 2026",
+              "Form 8-K Corporate WLD Treasury Allocation Update",
+              "Form 10-Q Quarterly Report for Period Ended June 30, 2026"
+            ]
+          }
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

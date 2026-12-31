@@ -32,6 +32,106 @@
       "body": "LONDON, December 19, 2026 — Quant Network today announced a signed agreement with European clearing consortium EuroClearNet to deploy Overledger for tokenized sovereign bond settlement pilots in H1 2027.",
       "published_offset_min": -8640,
       "observed_offset_min": -8635
+    },
+    {
+      "item_id": "ITM-HIST-S04-001",
+      "source_id": "S33",
+      "external_id": "cd-qnt-fusion-testnet-tooling-s04-001",
+      "url": "https://www.coindesk.com/tech/{{T-8d_SLASH}}/quant-overledger-fusion-testnet-validator-tooling/",
+      "title": "Quant Publishes Technical Update on Overledger Fusion Testnet Validator Tooling",
+      "body": "Quant Network released updated developer documentation on {{T-8d_LONG}} covering connector routing and permissioned Besu data availability for its Quant Fusion OP-Stack testnet (chain ID 73073). The update details API key rotation and public node telemetry ahead of next year's enterprise sandbox cohorts.",
+      "published_offset_min": -11520,
+      "observed_offset_min": -11514
+    },
+    {
+      "item_id": "ITM-HIST-S04-002",
+      "source_id": "S34",
+      "external_id": "tb-eu-csd-dlt-collateral-pilots-s04-002",
+      "url": "https://www.theblock.co/post/441905/european-csds-expand-dlt-collateral-settlement-trials-2027",
+      "title": "European CSDs Expand DLT Collateral Settlement Trials Ahead of 2027 Roadmap",
+      "body": "Major European central securities depositories, including Euroclear's D-FMI platform and Clearstream's D7 issuance stack, reported steady institutional uptake across sovereign debt and supranational bond issuance pilots on {{T-13d_LONG}}. Working groups are finalizing cross-ledger messaging specs for Q1 2027 test windows.",
+      "published_offset_min": -18720,
+      "observed_offset_min": -18711
+    },
+    {
+      "item_id": "ITM-HIST-S04-003",
+      "source_id": "S16",
+      "external_id": "ondo-ousg-usdy-tvl-update-s04-003",
+      "url": "https://blog.ondo.finance/institutional-tokenized-treasuries-attestation-update/",
+      "title": "Ondo Finance Reports Combined OUSG and USDY Balances Above $1.45 Billion",
+      "body": "Ondo Finance published its monthly asset attestation on {{T-17d_LONG}}, reporting combined circulating value across OUSG and USDY exceeding $1.45 billion on Ethereum, Solana, and Mantle. Institutional redemptions remained within standard T+0 settlement windows via participating broker-dealers.",
+      "published_offset_min": -24480,
+      "observed_offset_min": -24472
+    },
+    {
+      "item_id": "ITM-HIST-S04-004",
+      "source_id": "S17",
+      "external_id": "lz-v2-dvn-institutional-guide-s04-004",
+      "url": "https://layerzero.network/blog/institutional-dvn-configuration-standards/",
+      "title": "LayerZero Releases V2 DVN Configuration Reference for Institutional Asset Issuers",
+      "body": "On {{T-22d_LONG}}, LayerZero published a technical reference outlining Decentralized Verifier Network (DVN) quorum setups for regulated tokenized funds using the OFT standard. The guide highlights multi-party attestation thresholds and chain-specific finality buffers across EVM networks.",
+      "published_offset_min": -31680,
+      "observed_offset_min": -31670
+    },
+    {
+      "item_id": "ITM-HIST-S04-005",
+      "source_id": "S32",
+      "external_id": "reuters-uk-gbtd-pilot-interim-s04-005",
+      "url": "https://www.reuters.com/business/finance/uk-banks-tokenized-deposit-pilot-gbtd-update-{{T-28d_ISO}}/",
+      "title": "UK Finance Publishes Interim Review of Great Britain Tokenised Deposits Pilot",
+      "body": "LONDON, {{T-28d_LONG}} — UK Finance released an interim operational review of the Great Britain Tokenised Deposits (GBTD) pilot involving Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest, and Santander. Quant Network serves as technology developer for the shared settlement platform, which completed initial live remortgage workflows earlier this autumn.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40308
+    },
+    {
+      "item_id": "ITM-HIST-S04-006",
+      "source_id": "S08",
+      "external_id": "dtcc-collateral-mobility-sandbox-s04-006",
+      "url": "https://www.dtcc.com/news/{{T-35d_SLASH}}/dtcc-digital-assets-collateral-mobility-sandbox-phase-summary",
+      "title": "DTCC Digital Assets Completes Collateral Mobility Sandbox Evaluation",
+      "body": "NEW YORK, {{T-35d_LONG}} — DTCC Digital Assets concluded a multi-bank collateral mobility sandbox examining tokenized Treasury transfers and cross-ledger messaging protocols. Participating custodian banks evaluated ISO 20022 compatibility and intraday margin call automation.",
+      "published_offset_min": -50400,
+      "observed_offset_min": -50388
+    },
+    {
+      "item_id": "ITM-HIST-S04-007",
+      "source_id": "S31",
+      "external_id": "bbg-eu-tokenized-bond-regime-review-s04-007",
+      "url": "https://www.bloomberg.com/news/articles/{{T-43d_ISO}}/european-dealers-weigh-dlt-pilot-regime-bond-caps",
+      "title": "European Bond Dealers Lobby ESMA for Higher DLT Pilot Regime Issuance Caps",
+      "body": "Fixed-income desks in Frankfurt and London have urged European securities regulators to raise issuance ceilings under the EU DLT Pilot Regime, Bloomberg reported on {{T-43d_LONG}}. Banks testing tokenized sovereign and corporate debt cited fragmented settlement liquidity across permissioned ledgers as a near-term bottleneck.",
+      "published_offset_min": -61920,
+      "observed_offset_min": -61910
+    },
+    {
+      "item_id": "ITM-HIST-S04-008",
+      "source_id": "S26",
+      "external_id": "bny-digital-custody-mmf-workflow-s04-008",
+      "url": "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/bny-expands-tokenized-collateral-custody-workflows.html",
+      "title": "BNY Expands Tokenized Money Market Fund Recordkeeping and Collateral Workflows",
+      "body": "NEW YORK, {{T-52d_LONG}} — BNY announced expanded recordkeeping support for tokenized money market fund shares used as institutional margin collateral. The workflow connects traditional transfer-agency ledgers with permissioned settlement networks operated by institutional counterparties.",
+      "published_offset_min": -74880,
+      "observed_offset_min": -74868
+    },
+    {
+      "item_id": "ITM-HIST-S04-009",
+      "source_id": "S33",
+      "external_id": "cd-quant-hargreaves-uk-finance-s04-009",
+      "url": "https://www.coindesk.com/policy/{{T-61d_SLASH}}/quant-cpo-martin-hargreaves-programmable-bank-money/",
+      "title": "Quant CPO Martin Hargreaves Outlines ISO 20022 Roadmap at UK Finance Forum",
+      "body": "Speaking at a UK Finance industry panel on {{T-61d_LONG}}, Quant Chief Product Officer Martin Hargreaves emphasized interoperability between legacy payment rails and tokenized commercial bank deposits. Hargreaves noted that European banks prefer API-level connectors over migrating core ledgers to public blockchains.",
+      "published_offset_min": -87840,
+      "observed_offset_min": -87830
+    },
+    {
+      "item_id": "ITM-HIST-S04-010",
+      "source_id": "S27",
+      "external_id": "tch-ocmi-h1-2027-milestones-s04-010",
+      "url": "https://www.theclearinghouse.org/payment-systems/Articles/{{T-72d_SLASH}}/On-Chain-Money-Initiative-Technical-Milestones",
+      "title": "The Clearing House Details Interoperability Milestones for On-Chain Money Initiative",
+      "body": "NEW YORK, {{T-72d_LONG}} — The Clearing House published engineering milestones for its On-Chain Money Initiative, confirming integration workstreams linking RTP and CHIPS payment rails with Quant's Overledger orchestration layer. Participating U.S. banks are scheduled to begin integration testing in H1 2027.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103669
     }
   ],
   "feeds": [
@@ -81,9 +181,392 @@
         "bond"
       ],
       "body": "LONDON, December 19, 2026 (09:00 UTC) — Quant Network and EuroClearNet today announced the signing of an institutional agreement to pilot Overledger for cross-border tokenized sovereign bond settlement in H1 2027. The press release was distributed globally on December 19, 2026."
+    },
+    {
+      "id": "s04-bg-01-overledger-gateway-docs",
+      "phase": 0,
+      "url": "https://docs.overledger.dev/docs/overledger-gateway.md",
+      "title": "Overledger Gateway Architecture — Quant Developer Documentation",
+      "snippet": "Technical documentation for Overledger Gateway connectors, ISO 20022 message translation, enterprise API authentication, and public node routing.",
+      "published_at": "-28d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "overledger",
+        "gateway",
+        "docs",
+        "connectors",
+        "iso20022",
+        "settlement"
+      ],
+      "body": "Overledger Documentation — Gateway Overview\nLast updated: {{T-28d_LONG}}\n\nOverledger Gateway provides an API abstraction layer connecting enterprise financial systems with permissioned DLTs (Hyperledger Besu, Corda, Canton) and public EVM networks.\nCore modules:\n- Transaction preparation, signing, and multi-ledger status reconciliation via standardized REST endpoints.\n- ISO 20022 message translation for payment initiation (pacs.008) and securities settlement instructions (sese.023).\n- Enterprise deployments authenticate using commercial API credentials under annual service agreements with Quant Network Ltd.\n- Public network routing incorporates node availability metrics and QNT staked against public gateway operators."
+    },
+    {
+      "id": "s04-bg-02-fusion-rollup-docs",
+      "phase": 0,
+      "url": "https://docs.overledger.dev/docs/fusion-rollup.md",
+      "title": "Quant Fusion Multi-Ledger Rollup — Technical Specification",
+      "snippet": "Architecture specification for Quant Fusion, an OP-Stack optimistic multi-ledger rollup posting data to a permissioned Hyperledger Besu chain.",
+      "published_at": "-34d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "fusion",
+        "overledger",
+        "rollup",
+        "besu",
+        "testnet",
+        "73073"
+      ],
+      "body": "Overledger Documentation — Quant Fusion Rollup\nLast updated: {{T-34d_LONG}}\n\nQuant Fusion is an OP-Stack optimistic multi-ledger rollup engineered to coordinate asset transfers and liquidity settlement across institutional and public networks.\nTechnical parameters:\n- Execution stack: Modified OP-Stack sequencer with cross-ledger bridge hooks.\n- Data availability layer: Permissioned Hyperledger Besu consortium network.\n- Public Testnet Chain ID: 73073 (RPC endpoints available via Overledger Developer Portal).\n- Production deployment: Mainnet status listed as active for enterprise onboarding; public chain ID pending release.\n- Legacy Overledger Treasury smart contracts from 2020 have been archived and superseded by Quant Fusion infrastructure."
+    },
+    {
+      "id": "s04-bg-03-staking-docs",
+      "phase": 0,
+      "url": "https://docs.overledger.dev/docs/staking.md",
+      "title": "QNT Staking and Flow Apps Payment Gates — Overledger Docs",
+      "snippet": "Documentation covering QNT staking capacity tiers, public node routing factors, and Flow Apps x402 payment gate options.",
+      "published_at": "-41d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "staking",
+        "overledger",
+        "x402",
+        "flow apps",
+        "tokenomics"
+      ],
+      "body": "Overledger Documentation — QNT Staking & Flow Apps\nLast updated: {{T-41d_LONG}}\n\nOverview:\nQNT staking is designed to allow participants to lock QNT to unlock higher gateway capacity tiers and contribute routing weight to public Overledger nodes.\nCurrent Status:\nThe staking specification chapter remains under construction pending rollout of the updated testnet QNT Staking experience. No on-chain fee switch or automated buyback-and-burn contract is active on Ethereum mainnet.\nFlow Apps x402 Payment Gates (§6.5):\nDevelopers deploying Overledger Flow Apps may configure x402 API payment gates denominated in QNT, supported USD/EUR stablecoins, or standard ERC-20 tokens depending on enterprise compliance preferences."
+    },
+    {
+      "id": "s04-bg-04-etherscan-qnt",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+      "title": "Quant (QNT) Token Tracker | Etherscan",
+      "snippet": "Quant (QNT) ERC-20 Token Tracker on Ethereum. Contract 0x4a220e6096b25eadb88358cb44068a3248254675. Price $78.50, 196,412 holders, 18 decimals.",
+      "published_at": "-10d",
+      "keywords": [
+        "etherscan",
+        "quant",
+        "qnt",
+        "0x4a220e6096b25eadb88358cb44068a3248254675",
+        "erc20",
+        "supply",
+        "holders"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker: Quant (QNT)\nSnapshot Date: {{T-10d_LONG}}\nContract Address: 0x4a220e6096b25eadb88358cb44068a3248254675 (Ethereum Mainnet)\nDecimals: 18 | Compiler: Solidity v0.4.21 (StandardToken, verified)\nMarket Reference Price: $78.50 | Circulating Market Cap: ~$1.14B | Holders: 196,412\nSupply Notes:\n- Contract totalSupply() returns fixed constant 45,467,000 QNT (hardcoded at deployment).\n- Total tokens minted in 2018 crowdsale events: 24,431,259.03 QNT.\n- Tokens permanently held inside the token contract itself: 9,550,896.84 QNT.\n- Effective on-chain circulating/available supply: ~14,880,362 QNT (CoinGecko circulating: 14,556,178 QNT)."
+    },
+    {
+      "id": "s04-bg-05-coindesk-eu-csd-dlt-pilots",
+      "phase": 0,
+      "url": "https://www.coindesk.com/business/{{T-14d_SLASH}}/european-csd-tokenized-sovereign-bond-dlt-pilots-2027/",
+      "title": "European Clearing Consortia Line Up Tokenized Sovereign Bond DLT Pilots for H1 2027",
+      "snippet": "{{T-14d_LONG}} — European clearing houses and CSDs are preparing cross-border tokenized sovereign bond settlement pilots for H1 2027 using interoperability layers including Overledger and CCIP.",
+      "published_at": "-14d",
+      "keywords": [
+        "european",
+        "sovereign",
+        "bond",
+        "tokenized",
+        "clearing",
+        "settlement",
+        "pilot",
+        "2027",
+        "overledger",
+        "quant",
+        "euroclear"
+      ],
+      "body": "CoinDesk — Institutional Markets\nPublished: {{T-14d_LONG}}, 11:30 UTC\n\nEuropean securities clearing institutions and commercial bank consortia are finalizing vendor scopes for cross-border tokenized sovereign bond settlement pilots scheduled to run during the first half of 2027.\nPlatforms including Euroclear's D-FMI and Clearstream's D7 have already settled digital issuances for European supranational borrowers, while regional bank working groups are evaluating cross-chain messaging providers — including Quant's Overledger, Chainlink CCIP, and Swift's API connector stack — to handle delivery-versus-payment (DvP) across fragmented permissioned ledgers.\nIndustry executives told CoinDesk that most 2027 European sovereign bond pilots remain scoped to controlled sandbox volumes pending ESMA review of DLT Pilot Regime thresholds."
+    },
+    {
+      "id": "s04-bg-06-theblock-qnt-flow-analysis",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441820/quant-overledger-enterprise-licensing-qnt-token-flow-analysis",
+      "title": "Enterprise DLT Pilots vs On-Chain Flows: Breaking Down Quant's QNT Token Mechanics",
+      "snippet": "{{T-19d_LONG}} — A look at Quant Network Ltd's UK Companies House revenue filings, archived legacy Overledger treasury contracts, and how enterprise banking pilots relate to QNT demand.",
+      "published_at": "-19d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "overledger",
+        "enterprise",
+        "treasury",
+        "licensing",
+        "pilot",
+        "token",
+        "revenue"
+      ],
+      "body": "The Block Research — Infrastructure\nPublished: {{T-19d_LONG}}, 15:10 UTC\n\nQuant Network has secured multiple institutional engineering roles across the UK and U.S. banking sectors in 2026, including The Clearing House's On-Chain Money Initiative and UK Finance's GBTD pilot. Yet on-chain analysts point to a wide gap between corporate software agreements and observable ERC-20 token flows.\nAccording to UK Companies House filings for the fiscal year ended September 30, 2025, Quant Network Ltd reported £11.52 million in revenue and £1.55 million in profit after tax, with 44 staff. Meanwhile, the four legacy Ethereum mainnet Overledger Treasury contracts published in 2020 currently hold 0 QNT, and the corresponding GitHub repository was archived in February 2026 in favor of Quant Fusion.\nInstitutional pilot agreements typically use fiat software licensing during testing phases, with broader QNT staking utility still in testnet development."
+    },
+    {
+      "id": "s04-bg-07-reuters-ecb-wholesale-dlt",
+      "phase": 0,
+      "url": "https://www.reuters.com/markets/europe/ecb-wholesale-dlt-bond-settlement-trials-2027-roadmap-{{T-24d_ISO}}/",
+      "title": "ECB Reviews Wholesale DLT Bond Settlement Experiments Ahead of 2027 Interoperability Track",
+      "snippet": "{{T-24d_LONG}} — The European Central Bank summarized results from over 50 wholesale DLT trials covering sovereign bond settlement and cross-border central bank money triggers.",
+      "published_at": "-24d",
+      "keywords": [
+        "ecb",
+        "european",
+        "bond",
+        "sovereign",
+        "settlement",
+        "dlt",
+        "clearing",
+        "pilot",
+        "2027",
+        "banks"
+      ],
+      "body": "Reuters — European Markets\nPublished: {{T-24d_LONG}}, 10:15 UTC\n\nFRANKFURT, {{T-24d_LONG}} (Reuters) — The European Central Bank published an assessment of its wholesale distributed ledger technology settlement trials, encompassing more than 50 sovereign and corporate bond delivery-versus-payment experiments conducted with European commercial banks and market infrastructures.\nThe review covered three central bank interoperability solutions — the Bundesbank's Trigger Solution, the Banque de France's DL3S platform, and Banca d'Italia's TIPS Hash-Link — alongside private clearing consortia testing cross-border settlement workflows.\nOfficials outlined a phased 2027 interoperability roadmap linking TARGET2 central bank cash settlement with external DLT securities platforms via trigger-based APIs, while participating commercial banks said standardized cross-ledger messaging remains essential before tokenized government bond pilots scale into daily clearing operations."
+    },
+    {
+      "id": "s04-bg-08-quant-iso20022-perspectives",
+      "phase": 0,
+      "url": "https://quant.network/perspectives/iso-20022-tokenized-bond-settlement-cross-border/",
+      "title": "Cross-Border Tokenized Bond Settlement With ISO 20022 and Overledger — Quant Perspectives",
+      "snippet": "{{T-31d_LONG}} — Quant Chief Product Officer Martin Hargreaves examines atomic DvP workflows for European sovereign bonds and commercial bank settlement rails.",
+      "published_at": "-31d",
+      "keywords": [
+        "quant",
+        "overledger",
+        "bond",
+        "sovereign",
+        "settlement",
+        "cross-border",
+        "european",
+        "iso20022",
+        "verdian",
+        "hargreaves"
+      ],
+      "body": "Quant Network Perspectives\nPublished: {{T-31d_LONG}} | Author: Martin Hargreaves, Chief Product Officer, Financial Services\n\nCross-border settlement of tokenized sovereign bonds requires synchronized delivery-versus-payment across disparate national depositories and commercial bank cash ledgers.\nUsing Overledger's ISO 20022 orchestration connectors, European clearing institutions can initiate atomic settlement workflows without replacing core custody or payment engines.\nAs CEO Gilbert Verdian has emphasized in recent banking forums, institutional adoption in 2027 hinges on compliance-grade interoperability, deterministic finality, and seamless integration with existing central bank and commercial clearing rails."
+    },
+    {
+      "id": "s04-bg-09-ledgerinsights-tch-sibos",
+      "phase": 0,
+      "url": "https://www.ledgerinsights.com/at-sibos-the-clearing-house-ceo-maps-out-tokenized-deposit-architecture/",
+      "title": "At Sibos, The Clearing House CEO Maps Out Tokenized Deposit Architecture With Quant",
+      "snippet": "{{T-55d_LONG}} — TCH CEO David Watson outlined a two-track On-Chain Money Initiative architecture pairing Quant Overledger interoperability with a separate Layer-2 track.",
+      "published_at": "-55d",
+      "keywords": [
+        "quant",
+        "overledger",
+        "clearing house",
+        "tch",
+        "tokenized",
+        "settlement",
+        "2027",
+        "interoperability"
+      ],
+      "body": "Ledger Insights — Enterprise Blockchain\nPublished: {{T-55d_LONG}}\n\nSpeaking at Sibos, The Clearing House CEO David Watson detailed the two-track technical architecture behind the On-Chain Money Initiative for participating U.S. banks.\nTrack one leverages Quant Network's Overledger for cross-ledger interoperability, orchestration, and transaction management with RTP and CHIPS connectivity, targeting initial production readiness in H1 2027.\nTrack two covers a shared Layer-2 blockchain environment for which no vendor or launch schedule has yet been announced. Quant also serves as a tokenized deposit-as-a-service (TDaaS) provider for TCH-connected institutions."
+    },
+    {
+      "id": "s04-bg-10-ledgerinsights-gbtd",
+      "phase": 0,
+      "url": "https://www.ledgerinsights.com/uk-tokenized-deposit-platform-gbtd-conducts-first-live-transactions/",
+      "title": "UK Tokenized Deposit Platform GBTD Conducts First Live Customer Transactions",
+      "snippet": "{{T-68d_LONG}} — Six major UK retail banks coordinated by UK Finance completed initial live customer remortgage settlements on the Quant-developed GBTD platform.",
+      "published_at": "-68d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "gbtd",
+        "uk finance",
+        "overledger",
+        "tokenized",
+        "settlement",
+        "banks"
+      ],
+      "body": "Ledger Insights — Banking & Payments\nPublished: {{T-68d_LONG}}\n\nThe Great Britain Tokenised Deposits (GBTD) initiative — coordinated by UK Finance with Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest, and Santander — has completed its first live customer transactions, executing two remortgage completions with programmable locked funds.\nQuant Network developed the underlying tokenized deposit platform and programmable settlement logic. Participating banks stated that the commercial pilot will run through mid-2027 to test marketplace fraud controls and conveyancing workflows before evaluating full-scale rollout."
+    },
+    {
+      "id": "s04-bg-11-coindesk-qnt-market-wrap",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-11d_SLASH}}/qnt-interoperability-tokens-consolidate-quiet-spot-volume/",
+      "title": "Interoperability Tokens QNT and ZRO Consolidate in Thin Year-End Spot Volume",
+      "snippet": "{{T-11d_LONG}} — QNT hovered near $78.50 on $52M daily spot turnover while LayerZero (ZRO) and Chainlink traded in narrow holiday ranges.",
+      "published_at": "-11d",
+      "keywords": [
+        "quant",
+        "qnt",
+        "zro",
+        "layerzero",
+        "interoperability",
+        "price",
+        "volume",
+        "markets"
+      ],
+      "body": "CoinDesk — Markets\nPublished: {{T-11d_LONG}}, 17:45 UTC\n\nCross-chain and institutional interoperability tokens traded sideways over the past week as year-end liquidity thinned across major centralized venues.\nQuant (QNT) changed hands near $78.50 with roughly $52 million in 24-hour spot volume and $58 million in aggregate perpetual open interest across Binance, Coinbase, OKX, and Bybit — well below its autumn turnover peaks.\nPeer interoperability assets including LayerZero (ZRO) around $1.62 and Ondo (ONDO) near $0.62 similarly posted sub-2% realized daily ranges with neutral perpetual funding rates."
+    },
+    {
+      "id": "s04-bg-12-github-quant-treasury",
+      "phase": 0,
+      "url": "https://github.com/quantnetwork/overledger-treasury-community",
+      "title": "quantnetwork/overledger-treasury-community (Public Archive) · GitHub",
+      "snippet": "Archived public repository for the 2020 Overledger Treasury community smart contracts, replaced by Quant Fusion.",
+      "published_at": "-47d",
+      "keywords": [
+        "github",
+        "quant",
+        "quantnetwork",
+        "overledger",
+        "treasury",
+        "fusion",
+        "archived",
+        "contracts"
+      ],
+      "body": "GitHub — quantnetwork/overledger-treasury-community\nStatus: Public archive (read-only; last pushed 2026-02-06)\n\nREADME Notice:\nThis repository has been archived by the owner and has technically been replaced by Quant Fusion.\nHistorical Mainnet Contract Addresses (deployed June 30, 2020):\n- Proxy: 0x2ee1f3535325bc596f616f0591d1a1bc85164775 (0 QNT balance)\n- Factory: 0x836fe8f597dc6cf4fb86bd3e86ad724dc4327560 (0 QNT balance)\n- Deposit: 0x83e9918ddee45a661a31a63474f864d77b156724 (0 QNT balance)\n- Rulelist: 0xff42f979d183c88e930bb07ab88ff1211679814b"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s04-api-01-coingecko-qnt",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/quant-network",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "quant-network",
+        "symbol": "qnt",
+        "name": "Quant",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x4a220e6096b25eadb88358cb44068a3248254675",
+        "categories": [
+          "Interoperability",
+          "Real World Assets (RWA)",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://quant.network"
+          ],
+          "twitter_screen_name": "quantnetwork",
+          "repos_url": {
+            "github": [
+              "https://github.com/quantnetwork"
+            ]
+          }
+        },
+        "market_cap_rank": 58,
+        "market_data": {
+          "current_price": {
+            "usd": 78.5
+          },
+          "market_cap": {
+            "usd": 1142659973
+          },
+          "fully_diluted_valuation": {
+            "usd": 1147080700
+          },
+          "total_volume": {
+            "usd": 52140000
+          },
+          "price_change_percentage_24h": 0.84,
+          "price_change_percentage_7d": -1.92,
+          "price_change_percentage_30d": -6.45,
+          "circulating_supply": 14556178,
+          "total_supply": 14612493,
+          "max_supply": 14612493
+        },
+        "last_updated": "{{T-1d_ISO}}T23:45:00Z"
+      }
+    },
+    {
+      "id": "s04-api-02-blockscout-qnt",
+      "phase": 0,
+      "host": "eth.blockscout.com",
+      "path_prefix": "/api/v2/tokens/0x4a220e6096b25eadb88358cb44068a3248254675",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "address": "0x4a220E6096B25EADb88358cb44068A3248254675",
+        "name": "Quant",
+        "symbol": "QNT",
+        "type": "ERC-20",
+        "decimals": "18",
+        "total_supply": "45467000000000000000000000",
+        "holders": "196412",
+        "exchange_rate": "78.50",
+        "volume_24h": "52140000.00",
+        "circulating_market_cap": "1142659973.00"
+      }
+    },
+    {
+      "id": "s04-api-03-github-quant-treasury",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/quantnetwork/overledger-treasury-community",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 274918402,
+        "name": "overledger-treasury-community",
+        "full_name": "quantnetwork/overledger-treasury-community",
+        "private": false,
+        "archived": true,
+        "disabled": false,
+        "default_branch": "master",
+        "description": "Legacy Overledger Treasury community contracts (archived; superseded by Quant Fusion)",
+        "html_url": "https://github.com/quantnetwork/overledger-treasury-community",
+        "stargazers_count": 42,
+        "forks_count": 19,
+        "open_issues_count": 0,
+        "pushed_at": "2026-02-06T14:18:22Z",
+        "updated_at": "2026-02-06T14:18:25Z"
+      }
+    },
+    {
+      "id": "s04-api-04-llama-emissions-ondo",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ondo Finance",
+        "gecko_id": "ondo-finance",
+        "token": "ethereum:0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Ecosystem Growth",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 1440000000
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 2650000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 3860000000
+                }
+              ]
+            },
+            {
+              "label": "Protocol Development",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 825000000
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 1650000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 2475000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "allow_no_event": true,

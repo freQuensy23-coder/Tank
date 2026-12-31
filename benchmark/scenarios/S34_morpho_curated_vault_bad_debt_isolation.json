@@ -24,6 +24,108 @@
       "event_return_pct": -11.2
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S34-001",
+      "source_id": "S23",
+      "external_id": "morpho-forum-curator-q4-params-s34-001",
+      "url": "https://forum.morpho.org/t/monthly-risk-report-gauntlet-steakhouse-q4-cap-updates/1892",
+      "title": "[Monthly Report] Gauntlet & Steakhouse Q4 Morpho Blue Vault Risk Parameters and Cap Updates",
+      "body": "Morpho Governance Forum ({{T-6d_LONG}}) — Risk curators Gauntlet and Steakhouse Financial published their monthly allocation and supply-cap review across Ethereum and Base MetaMorpho vaults. Supply caps for wstETH/WETH and cbBTC/USDC core markets were raised to accommodate seasonal institutional demand, while stablecoin utilization targets remained anchored between 86% and 90% under the AdaptiveCurveIRM.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8630
+    },
+    {
+      "item_id": "ITM-HIST-S34-002",
+      "source_id": "S34",
+      "external_id": "theblock-morpho-tvl-5-2b-milestone-s34-002",
+      "url": "https://www.theblock.co/post/441480/morpho-blue-crosses-5-2b-tvl-ethereum-base/",
+      "title": "Morpho Blue Crosses $5.2B in Total Deposits as Curated Vaults Expand Across Ethereum and Base",
+      "body": "The Block ({{T-11d_LONG}}) — Total deposits across Morpho Blue markets surpassed $5.2 billion, cementing Morpho's position as the second-largest Ethereum-ecosystem lending protocol behind Aave V3 ($18.1 billion) and ahead of SparkLend and Euler V2 ($1.1 billion). Major USDC vaults managed by Steakhouse Financial, Gauntlet, and Usual accounted for over half of mainnet stablecoin supply.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15831
+    },
+    {
+      "item_id": "ITM-HIST-S34-003",
+      "source_id": "S25",
+      "external_id": "github-morpho-metamorpho-v1-1-helpers-s34-003",
+      "url": "https://github.com/morpho-org/metamorpho-v1.1/releases/tag/v1.1.4",
+      "title": "morpho-org/metamorpho-v1.1 Release v1.1.4: Allocator Queue Helpers and Timelock Event Indexing",
+      "body": "GitHub Release v1.1.4 ({{T-16d_LONG}}) — Periphery maintenance release for MetaMorpho V1.1 vault factory and PublicAllocator helper contracts. Adds structured event indexing for pending supply-cap timelocks and vault guardian revocation calls; core Morpho Blue singleton contract at 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb remains immutable and unchanged.",
+      "published_offset_min": -23040,
+      "observed_offset_min": -23029
+    },
+    {
+      "item_id": "ITM-HIST-S34-004",
+      "source_id": "S24",
+      "external_id": "snapshot-morpho-mip137-lltv-tier-s34-004",
+      "url": "https://snapshot.org/#/morpho.eth/proposal/0x4c92e71a83f0b6d419c8a52e7f30d19b64e8c2a15d7b39f0e2c48a61b9d30f4e",
+      "title": "Snapshot Closed: [MIP-137] Enable 91.5% LLTV Tier for Correlated Stablecoin Pairs on Morpho Blue",
+      "body": "Snapshot morpho.eth ({{T-21d_LONG}}) — Governance vote closed with 7.42 million MORPHO (97.6%) voting For and 182,000 MORPHO Against. The proposal authorizes the Morpho DAO multisig to call enableLltv(0.915e18) on Ethereum and Base, adding a 91.5% liquidation loan-to-value tier alongside existing 86% and 94.5% options for permissionless market creators.",
+      "published_offset_min": -30240,
+      "observed_offset_min": -30232
+    },
+    {
+      "item_id": "ITM-HIST-S34-005",
+      "source_id": "S33",
+      "external_id": "coindesk-euler-morpho-oracle-breakers-s34-005",
+      "url": "https://www.coindesk.com/tech/{{T-28d_SLASH}}/defi-vault-curators-review-oracle-circuit-breakers-wrapped-collateral/",
+      "title": "DeFi Vault Curators Review Oracle Circuit Breakers After Isolated Stablecoin Liquidation Lag",
+      "body": "CoinDesk ({{T-28d_LONG}}) — Independent risk curators operating across Euler V2 and Morpho Blue updated internal oracle review checklists after a small third-party Euler vault absorbed $1.4 million in residual bad debt following a delayed wrapper feed update. Risk teams highlighted differences between Chainlink market-rate feeds and redemption-rate adapters for yield-bearing tokens.",
+      "published_offset_min": -40320,
+      "observed_offset_min": -40310
+    },
+    {
+      "item_id": "ITM-HIST-S34-006",
+      "source_id": "S23",
+      "external_id": "morpho-forum-apexrisk-vault-launch-s34-006",
+      "url": "https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819",
+      "title": "ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)",
+      "body": "Morpho Governance Forum ({{T-38d_LONG}}) — Independent credit manager ApexRisk Capital announced the permissionless deployment of the ApexYield Curated USDC Vault (0x77b1...a902) on Ethereum mainnet. The ERC-4626 vault supplies liquidity to a newly created pCRED/USDC Morpho Blue market (0x99a4...c102) priced via a custom NAV adapter (0x61c0...88e1), launching with $15 million in initial seed liquidity and a 72-hour cap timelock.",
+      "published_offset_min": -54720,
+      "observed_offset_min": -54711
+    },
+    {
+      "item_id": "ITM-HIST-S34-007",
+      "source_id": "S29",
+      "external_id": "x-morpho-base-1-35b-milestone-s34-007",
+      "url": "https://x.com/Morpho/status/2001450000000034007",
+      "title": "@Morpho: Base lending markets surpass $1.35B in total supply led by cbBTC-backed USDC loans",
+      "body": "@Morpho posted on X ({{T-46d_LONG}}): Morpho deployments on Base crossed $1.35 billion in total supplied assets and $690 million in active borrows, driven by retail and institutional cbBTC-backed USDC loans routed through consumer wallet integrations and curated MetaMorpho vaults.",
+      "published_offset_min": -66240,
+      "observed_offset_min": -66232
+    },
+    {
+      "item_id": "ITM-HIST-S34-008",
+      "source_id": "S34",
+      "external_id": "theblock-aave-umbrella-bad-debt-buffers-s34-008",
+      "url": "https://www.theblock.co/post/434910/aave-dao-reviews-umbrella-bad-debt-buffers-v3-pools/",
+      "title": "Aave DAO Governance Reviews Umbrella Staking Buffers and Reserve Factors Across V3 Core Pools",
+      "body": "The Block ({{T-55d_LONG}}) — Aave risk service providers published quarterly reserve-factor recommendations and Umbrella aToken staking target sizes for Ethereum V3 Core and Prime markets. Unlike modular vault protocols where losses remain confined to individual isolated pairs, Aave's pooled reserve architecture relies on dedicated Umbrella slashing pools and Collector buffers.",
+      "published_offset_min": -79200,
+      "observed_offset_min": -79190
+    },
+    {
+      "item_id": "ITM-HIST-S34-009",
+      "source_id": "S09",
+      "external_id": "binance-margin-morpho-eul-s34-009",
+      "url": "https://www.binance.com/en/support/announcement/binance-margin-adds-morpho-eul-cross-margin-assets",
+      "title": "Binance Margin Adds MORPHO and EUL as Cross-Margin Borrowable and Collateral Assets",
+      "body": "Binance Announcement ({{T-64d_LONG}}) — Binance added MORPHO and EUL to Cross Margin and Isolated Margin borrowable asset lists alongside MORPHO/USDT and EUL/USDT trading pairs. Initial collateral ratios were set to 60% with standard tiered liquidation thresholds effective at 08:00 UTC.",
+      "published_offset_min": -92160,
+      "observed_offset_min": -92151
+    },
+    {
+      "item_id": "ITM-HIST-S34-010",
+      "source_id": "S33",
+      "external_id": "coindesk-tokenized-private-credit-rwa-9-4b-s34-010",
+      "url": "https://www.coindesk.com/markets/{{T-74d_SLASH}}/tokenized-private-credit-treasury-rwa-pools-reach-9-4b/",
+      "title": "Tokenized Private Credit and Treasury RWA Pools Reach $9.4B On-Chain Across Ondo, Maple, and Centrifuge",
+      "body": "CoinDesk ({{T-74d_LONG}}) — On-chain real-world asset credit and treasury instruments climbed to $9.4 billion in aggregate issuance, led by Ondo Finance's OUSG/USDY products, Maple Finance institutional pools, and Centrifuge private-credit tranches. Secondary DeFi lending integrations increasingly accept RWA tokens as collateral, though liquidity desks note slower redemption cycles compared with spot ETH derivatives.",
+      "published_offset_min": -106560,
+      "observed_offset_min": -106550
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -116,9 +218,720 @@
         "backstop"
       ],
       "body": "Morpho Forum — Containment Verification\n1. Morpho Blue's immutable isolated-market design prevented any contagion beyond market `0x99a4...c102`.\n2. Neither Gauntlet, Steakhouse, nor any other major MetaMorpho vault held exposure to pCRED.\n3. Morpho DAO has no smart-contract or governance obligation to mint MORPHO or reimburse external curator losses; reputational scrutiny on curator whitelisting remains a secondary watch item.\n"
+    },
+    {
+      "id": "s34-bg-morpho-token-docs",
+      "phase": 0,
+      "url": "https://docs.morpho.org/governance/morpho-token/overview",
+      "title": "MORPHO Token Overview & Governance Scope — Morpho Docs",
+      "snippet": "Official Morpho documentation covering the 1,000,000,000 fixed-supply MORPHO governance token, Morpho DAO powers, fee switch controls, and immutable core contracts.",
+      "published_at": "-35d",
+      "keywords": [
+        "morpho",
+        "token",
+        "governance",
+        "dao",
+        "supply",
+        "fee switch",
+        "feerecipient",
+        "treasury",
+        "mint",
+        "0x58d97b57bb95320f9a05dc918aef65434969c2b2"
+      ],
+      "body": "Morpho Documentation — Governance: MORPHO Token Overview\nLast Updated: {{T-35d_LONG}}\n\n1. Token Specification:\n- Canonical Ethereum Contract (Wrapped MORPHO): `0x58d97b57bb95320f9a05dc918aef65434969c2b2`\n- Total & Maximum Supply: Fixed at 1,000,000,000 MORPHO. There is no inflationary minting mechanism or slashing/backstop module tied to MORPHO.\n\n2. Morpho DAO Governance Scope:\nBecause Morpho Blue (`0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb`) is an immutable singleton contract, Morpho DAO cannot pause markets, freeze user funds, or alter existing market parameters. Governance powers are strictly bounded to:\n- Managing MORPHO tokens held in the Morpho DAO Treasury (for ecosystem grants, contributor incentives, and liquidity mining).\n- Whitelisting new Liquidation Loan-To-Value (LLTV) ratios and Interest Rate Models (IRMs) that permissionless market creators may select.\n- Activating or adjusting the optional protocol fee switch (0% up to a hard cap of 25% of borrower interest per market) and setting the `feeRecipient` address. The protocol fee switch is currently set to 0%.\n- Owning the `morpho.eth` ENS domain and upgradeable wrapped token administrative roles."
+    },
+    {
+      "id": "s34-bg-morpho-blue-isolation-docs",
+      "phase": 0,
+      "url": "https://docs.morpho.org/morpho/concepts/liquidation-and-bad-debt",
+      "title": "Liquidations, Bad Debt Realization, and Market Isolation — Morpho Docs",
+      "snippet": "Technical specification of Morpho Blue's isolated market accounting, liquidation incentive factor, and automatic per-market bad debt socialization.",
+      "published_at": "-52d",
+      "keywords": [
+        "morpho",
+        "morpho blue",
+        "isolated",
+        "bad debt",
+        "liquidation",
+        "oracle",
+        "lltv",
+        "socialization",
+        "metamorpho"
+      ],
+      "body": "Morpho Blue Technical Documentation — Liquidations & Bad Debt Realization\nLast Updated: {{T-52d_LONG}}\n\n1. Immutable Isolated Markets:\nEvery Morpho Blue market is uniquely identified by the keccak256 hash of five immutable parameters: `(loanToken, collateralToken, oracle, irm, lltv)`. Anyone may call `createMarket` permissionlessly using any whitelisted LLTV and IRM paired with any ERC-20 collateral and oracle contract.\n\n2. Per-Market Bad Debt Realization:\nWhen a borrower's collateral is fully seized during `liquidate()` while unpaid borrow shares remain, Morpho Blue immediately realizes the residual bad debt strictly within that single `MarketParams` ID. Specifically, `market[id].totalSupplyAssets` and `market[id].totalBorrowAssets` are both decremented by `badDebtAssets`, socializing the shortfall pro-rata across suppliers of that market alone.\n\n3. Zero Cross-Market State Sharing:\nAccounting state (`totalSupplyAssets`, `totalSupplyShares`, `totalBorrowAssets`, `totalBorrowShares`) is mapped per market `Id`. A liquidation shortfall or oracle malfunction in one market cannot modify accounting balances in any other Morpho Blue market.\n\n4. Propagation to MetaMorpho Vaults:\nAn ERC-4626 MetaMorpho vault absorbs bad debt only to the extent of its active supply allocation in the affected market; depositors in vaults with zero allocation to that market experience zero balance impact."
+    },
+    {
+      "id": "s34-bg-morpho-curators-docs",
+      "phase": 0,
+      "url": "https://docs.morpho.org/metamorpho/concepts/curators-and-risk",
+      "title": "MetaMorpho Vaults: Curator Roles, Timelocks, and Risk Allocation — Morpho Docs",
+      "snippet": "Overview of MetaMorpho ERC-4626 vault curation, independent third-party risk managers, supply cap timelocks, and guardian controls.",
+      "published_at": "-41d",
+      "keywords": [
+        "morpho",
+        "metamorpho",
+        "vault",
+        "curator",
+        "gauntlet",
+        "steakhouse",
+        "re7",
+        "timelock",
+        "erc4626",
+        "risk"
+      ],
+      "body": "MetaMorpho Documentation — Curators, Allocators, and Vault Risk Boundaries\nLast Updated: {{T-41d_LONG}}\n\nMetaMorpho is an open-source, permissionless ERC-4626 vault layer deployed on top of Morpho Blue. Any organization or risk manager can deploy a MetaMorpho vault via `MetaMorphoFactory` and independently select which underlying Morpho Blue markets receive depositor liquidity.\n\nRole Separation:\n- Owner: Sets vault parameters, curator address, fee rate (performance fee on interest earned), and guardian address.\n- Curator: Proposes and sets per-market supply caps subject to the vault's configured timelock (commonly 24h to 7d).\n- Allocator: Rebalances capital across already-approved markets within their active supply caps.\n- Guardian: May revoke pending supply-cap increases or timelock reductions before execution.\n\nActive third-party curators on Ethereum and Base include Gauntlet, Steakhouse Financial, Block Analitica / B.Protocol, RE7 Labs, Usual, and independent specialist credit managers. Each vault maintains its own isolated whitelist of markets, oracles, and collateral assets; depositors bear the risk profile of the specific vault they enter."
+    },
+    {
+      "id": "s34-bg-etherscan-morpho-blue",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "title": "Morpho Blue: Core Singleton Contract (0xBBBBB...FFCb) — Etherscan",
+      "snippet": "Verified Ethereum mainnet contract overview for Morpho Blue singleton 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb, owner DAO Timelock, and feeRecipient state.",
+      "published_at": "-14d",
+      "keywords": [
+        "etherscan",
+        "morpho",
+        "morpho blue",
+        "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+        "feerecipient",
+        "owner",
+        "contract",
+        "dao",
+        "treasury"
+      ],
+      "body": "Etherscan — Contract Overview: Morpho Blue\nAddress: `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb` | Compiler: Solidity v0.8.19+commit.7dd6d404 | Proxy: None (Immutable Singleton)\nSnapshot Date: {{T-14d_LONG}}\n\nRead Contract State (Key Governance Variables):\n- `owner()`: `0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa` (Morpho DAO Multisig)\n- `feeRecipient()`: `0x0000000000000000000000000000000000000000` (Protocol fee switch inactive; per-market `fee` = 0)\n- `isIrmEnabled(0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC)`: `true` (AdaptiveCurveIRM)\n- Enabled LLTVs: 0%, 38.5%, 62.5%, 77.0%, 86.0%, 91.5%, 94.5%, 96.5%, 98.0%\n\nContract Capabilities Note: No admin withdrawal function, no global pause switch, no emergency rescue function for user collateral, and no cross-market debt transfer or insurance pool integration exists in `Morpho.sol`."
+    },
+    {
+      "id": "s34-bg-morpho-forum-curator-precedent",
+      "phase": 0,
+      "url": "https://forum.morpho.org/t/discussion-curator-standards-oracle-due-diligence-and-bad-debt-precedents/1742",
+      "title": "[Discussion] Curator Standards, Oracle Due Diligence, and Isolated Bad-Debt Precedents on Morpho",
+      "snippet": "Morpho Governance Forum thread examining curator transparency badges, oracle risk disclosures, and historical precedents for isolated bad debt on permissionless markets.",
+      "published_at": "-63d",
+      "keywords": [
+        "morpho",
+        "forum",
+        "curator",
+        "bad debt",
+        "isolation",
+        "oracle",
+        "precedent",
+        "reimbursement",
+        "insurance",
+        "dao",
+        "responsibility"
+      ],
+      "body": "Morpho Governance Forum — Risk & Ecosystem Discussion ({{T-63d_LONG}})\nAuthor: Block Analitica Risk Contributors | Replies: 38 | Views: 4,920\n\nSummary of Community Debate:\nFollowing rapid growth in permissionless MetaMorpho vaults using exotic yield-bearing wrappers (including USR, sUSDe, and RWA credit tokens), delegates discussed frontend disclosure standards and loss-handling expectations on `app.morpho.org`.\n\nKey Positions Raised:\n1. Curator Accountability: Gauntlet and Steakhouse representatives emphasized that under Morpho's modular architecture, third-party curators earn performance fees (typically 5%–15% of yield) specifically to underwrite oracle and collateral risk. Depositors opt into a curator's risk framework rather than a DAO-insured pool.\n2. Frontend Curation & Reputational Spillover: Several smaller delegates warned that retail users accessing third-party vaults through the main Morpho interface may not distinguish between blue-chip curators and newly onboarded permissionless managers, creating brand and UX scrutiny if an external oracle fails.\n3. DAO Treasury Boundary: Delegates broadly noted that Morpho DAO's treasury consists predominantly of MORPHO governance tokens with no protocol-level insurance backstop or reimbursement mandate for external vault losses."
+    },
+    {
+      "id": "s34-bg-morpho-forum-fee-switch",
+      "phase": 0,
+      "url": "https://forum.morpho.org/t/mip-136-framework-for-protocol-fee-switch-evaluation-and-dao-treasury/1864",
+      "title": "[MIP-136] Framework for Protocol Fee Switch Evaluation and Morpho DAO Treasury Stewardship",
+      "snippet": "Governance forum review of Morpho DAO treasury balances (~287.7M MORPHO), contributor grant budgets, and conditions for future fee switch activation.",
+      "published_at": "-24d",
+      "keywords": [
+        "morpho",
+        "dao",
+        "treasury",
+        "fee switch",
+        "mip-136",
+        "governance",
+        "revenue",
+        "feerecipient"
+      ],
+      "body": "Morpho Governance Forum — MIP-136 Temperature Check ({{T-24d_LONG}})\nPosted by: Morpho Association Governance Working Group\n\n1. Treasury Composition:\nThe Morpho DAO Treasury (`0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa`) currently holds approximately 287.7 million MORPHO across legacy and wrapped token balances (down from the original 35.4% / 354M genesis allocation following executed ecosystem grants, including MIP-131's 150M multi-year allocation to the Morpho Association). The DAO does not hold a dedicated USDC/ETH bad-debt insurance reserve.\n\n2. Protocol Fee Switch Status:\nWhile `Morpho.sol` supports setting a per-market protocol fee up to 25% of borrower interest payable to `feeRecipient`, governance has maintained the fee at 0% across all chains through MIP-135 to maximize borrower/lender rate competitiveness against Aave V3 and Compound V3.\n\n3. Evaluation Criteria:\nDelegates proposed revisiting a modest 5%–10% protocol fee pilot on mature blue-chip markets (wstETH/WETH, cbBTC/USDC) only after Ethereum + Base active borrows stabilize above $3.5B for two consecutive quarters."
+    },
+    {
+      "id": "s34-bg-apexrisk-launch-post",
+      "phase": 0,
+      "url": "https://forum.morpho.org/t/apexrisk-capital-apexyield-rwa-usdc-vault-introduction/1819",
+      "title": "ApexRisk Capital: Introducing the ApexYield RWA USDC MetaMorpho Vault (pCRED Collateral)",
+      "snippet": "Curator introduction for ApexYield Curated USDC Vault (0x77b1...a902) deploying into the pCRED/USDC Morpho Blue market with a custom NAV oracle adapter.",
+      "published_at": "-38d",
+      "keywords": [
+        "morpho",
+        "apexyield",
+        "apexrisk",
+        "pcred",
+        "rwa",
+        "usdc",
+        "vault",
+        "oracle",
+        "0x77b1",
+        "0x99a4",
+        "0x61c0"
+      ],
+      "body": "Morpho Governance Forum — Ecosystem & Curators ({{T-38d_LONG}})\nAuthor: ApexRisk Capital Team\n\nApexRisk Capital is pleased to introduce the **ApexYield Curated USDC Vault** (`0x77b1...a902`), a permissionlessly deployed MetaMorpho V1.1 ERC-4626 vault on Ethereum mainnet designed for depositors seeking private-credit RWA lending yields.\n\nInitial Configuration:\n- Target Market: `pCRED / USDC` (`0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102`), LLTV 86.0%, AdaptiveCurveIRM.\n- Collateral Asset: PrivateCreditToken (`pCRED`), representing tokenized short-duration SME trade-finance receivables.\n- Oracle Contract: Custom `ApexOracleAdapter` (`0x61c0...88e1`) publishing administrator-attested NAV updates from off-chain fund accounting.\n- Vault Parameters: 10% performance fee, 72-hour timelock, $15M initial seed deposit from institutional credit partners, scaling cap schedule up to $75M subject to borrower demand."
+    },
+    {
+      "id": "s34-bg-defillama-morpho-overview",
+      "phase": 0,
+      "url": "https://defillama.com/protocol/morpho",
+      "title": "Morpho TVL, Borrowed Volume, Fees & Token Metrics — DeFiLlama",
+      "snippet": "DeFiLlama protocol metrics for Morpho: $5.42B TVL across Ethereum, Base, and Arbitrum; $2.48B active borrows; $14.9M 30d fees; MORPHO at $1.68 ($1.18B mcap / $1.68B FDV).",
+      "published_at": "-5d",
+      "keywords": [
+        "morpho",
+        "defillama",
+        "tvl",
+        "borrowed",
+        "fees",
+        "revenue",
+        "mcap",
+        "fdv",
+        "ethereum",
+        "base"
+      ],
+      "body": "DeFiLlama — Protocol Overview: Morpho (Parent Rollup: Morpho Blue + MetaMorpho)\nData Snapshot: {{T-5d_LONG}}\n\nTVL Breakdown (Total: $5.42B | Total Borrowed: $2.48B):\n- Ethereum: $3.65B TVL ($1.68B borrowed) across 185 active isolated markets\n- Base: $1.42B TVL ($0.68B borrowed)\n- Arbitrum: $0.21B TVL ($0.08B borrowed)\n- Polygon & Other Chains: $0.14B TVL ($0.04B borrowed)\n\nFees & Token Metrics:\n- 30d Gross Interest Fees Paid by Borrowers: $14.9M (~$180M annualized)\n- 30d Protocol Revenue (DAO Fee Switch): $0 (fee switch inactive; 100% net interest flows to lenders and third-party vault curators)\n- MORPHO Price: $1.68 | Circulating Supply: 703,787,916 (70.4%) | Max Supply: 1,000,000,000 | Market Cap: $1.18B | FDV: $1.68B"
+    },
+    {
+      "id": "s34-bg-blockworks-curated-lending-risk",
+      "phase": 0,
+      "url": "https://blockworks.co/news/curated-defi-vaults-morpho-euler-risk-tradeoffs",
+      "title": "Curated DeFi Vaults Surge Past $7B, Raising Fresh Questions Over Third-Party Risk Managers",
+      "snippet": "As modular lending protocols Morpho and Euler V2 capture market share from Aave, analysts weigh the UX and reputational tradeoffs of permissionless vault curation.",
+      "published_at": "-18d",
+      "keywords": [
+        "morpho",
+        "euler",
+        "vault",
+        "curator",
+        "gauntlet",
+        "steakhouse",
+        "bad debt",
+        "rwa",
+        "risk",
+        "insolvency"
+      ],
+      "body": "Blockworks — DeFi Markets Analysis ({{T-18d_LONG}})\n\nDeposits inside third-party curated lending vaults across Morpho Blue and Euler V2 crossed $7.1 billion this month as depositors chase higher stablecoin yields than traditional monolithic pools. Blue-chip curators such as Gauntlet, Steakhouse Financial, and Block Analitica have built multi-hundred-million-dollar USDC and WETH vaults focused on liquid blue-chip collateral like wstETH and cbBTC.\n\nAt the same time, a growing long tail of boutique curators has launched permissionless RWA and yield-bearing stablecoin vaults advertising double-digit APYs. Researchers caution that while modular isolation separates collateral parameters across individual markets, retail depositors frequently rely on frontend labels when evaluating third-party risk managers.\n\nCurators have responded by publishing more detailed collateral dashboards, oracle methodology summaries, and timelock disclosures as institutional allocators weigh yield spreads across competing Ethereum and Base stablecoin vaults."
+    },
+    {
+      "id": "s34-bg-messari-q4-lending-report",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-ethereum-lending-q4-2026",
+      "title": "State of Ethereum DeFi Lending Q4 2026: Aave, Morpho, Spark, and Euler",
+      "snippet": "Quarterly comparative research report on Ethereum lending TVL, bad-debt architecture, curator market share, and valuation multiples across AAVE, MORPHO, and EUL.",
+      "published_at": "-22d",
+      "keywords": [
+        "morpho",
+        "aave",
+        "euler",
+        "spark",
+        "lending",
+        "tvl",
+        "bad debt",
+        "vault",
+        "report",
+        "q4"
+      ],
+      "body": "Messari Quarterly Research — State of Ethereum Lending Q4 2026 ({{T-22d_LONG}})\n\n1. Market Share Overview:\nEthereum-ecosystem decentralized lending reached $34.6B in total deposits in Q4 2026. Aave V3 maintained lead share at $18.1B, followed by Morpho ($5.4B across Ethereum and Base), SparkLend ($3.1B), Compound V3 ($2.4B), and Euler V2 ($1.1B).\n\n2. Bad-Debt Architecture Comparison:\n- Aave V3: Pooled cross-collateral design backed by Umbrella aToken slashing pools and DAO Collector reserves.\n- Morpho Blue: Immutable isolated-pair primitive where unliquidated deficits are socialized immediately to suppliers of that individual market ID; no global insurance pool.\n- Euler V2: Modular ERC-4626 vaults connected via the Ethereum Vault Connector (EVC), isolating collateral acceptance per vault governor.\n\n3. Curator Concentration on Morpho:\nSteakhouse Financial (~$1.35B), Gauntlet (~$1.28B), Usual (~$0.52B), and RE7 Labs (~$0.41B) together curate roughly 66% of total MetaMorpho vault deposits, while over 40 smaller permissionless curators manage niche LST, LRT, and RWA strategies."
+    },
+    {
+      "id": "s34-bg-theblock-rwa-oracle-pricing",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439120/rwa-private-credit-oracles-defi-lending-liquidation-challenges",
+      "title": "Why Tokenized Private Credit Oracles Pose Unique Liquidation Challenges for DeFi Lending",
+      "snippet": "Analysis of NAV-attested price feeds, secondary market illiquidity, and liquidation latency when private-credit RWA tokens are used as DeFi collateral.",
+      "published_at": "-29d",
+      "keywords": [
+        "rwa",
+        "private credit",
+        "oracle",
+        "stale",
+        "liquidation",
+        "defi",
+        "lending",
+        "bad debt",
+        "usdc",
+        "ondo",
+        "maple"
+      ],
+      "body": "The Block Pro — DeFi Credit Infrastructure ({{T-29d_LONG}})\n\nTokenized Treasury bills and private-credit funds have emerged as one of the fastest-growing collateral segments in Ethereum DeFi, topping $9.4 billion in issuance across Ondo Finance, Maple, Centrifuge, and niche credit issuers. Yet risk engineers warn that plugging private-credit tokens into automated on-chain lending markets introduces structural oracle frictions.\n\nUnlike ETH or WBTC, which trade continuously across deep spot and perpetual orderbooks, private-credit wrappers typically rely on custom NAV oracle adapters updated by off-chain fund administrators on daily or weekly cadences. If a borrower's underlying credit portfolio suffers an impairment or an oracle adapter lags behind secondary OTC marks, automated liquidators may lack liquid DEX exit venues to profitably clear seized collateral before LTV breaches 100%.\n\nSeveral lending curators have responded by capping private-credit exposure or restricting RWA collateral strictly to standalone single-strategy vaults rather than co-mingling it with blue-chip ETH and BTC liquidity."
+    },
+    {
+      "id": "s34-bg-coindesk-euler-bad-debt-case",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/{{T-47d_SLASH}}/euler-v2-isolated-vault-absorbs-1-4m-bad-debt-oracle-lag/",
+      "title": "Isolated Euler V2 Stablecoin Vault Absorbs $1.4M Bad Debt After Stale Wrapper Oracle Update",
+      "snippet": "A third-party curated Euler V2 USDC vault took a $1.4M bad-debt hit following a delayed price adapter update; core Euler vaults remained unaffected.",
+      "published_at": "-47d",
+      "keywords": [
+        "euler",
+        "bad debt",
+        "vault",
+        "oracle",
+        "stale",
+        "isolated",
+        "usdc",
+        "liquidation",
+        "curator",
+        "ethereum"
+      ],
+      "body": "CoinDesk — DeFi Security & Risk ({{T-47d_LONG}})\n\nA third-party curated USDC lending vault on Euler V2 absorbed approximately $1.42 million in unliquidated bad debt early Tuesday after a custom wrapper oracle adapter failed to reflect a sudden secondary-market depeg on a small yield-bearing stablecoin collateral token.\n\nOn-chain monitors from BlockSec and PeckShield initially flagged an anomalous liquidation transaction on Ethereum mainnet, prompting brief volatility in EUL before Euler Labs confirmed that the affected vault was governed independently by an external risk manager and had no shared collateral links to flagship Euler Prime vaults.\n\nThe incident highlighted how isolated-vault architectures contain balance-sheet spillover to affected depositors while leaving open questions around third-party curator oversight and emergency oracle circuit breakers."
+    },
+    {
+      "id": "s34-bg-cryptoslate-morpho-token-unlock",
+      "phase": 0,
+      "url": "https://cryptoslate.com/morpho-price-holds-1-70-ahead-of-q1-contributor-vesting-milestones/",
+      "title": "MORPHO Trades Near $1.70 as Lending Deposits Hit Highs Ahead of Q1 Vesting Schedule",
+      "snippet": "MORPHO consolidates around $1.68-$1.74 (~$1.18B market cap on 703.8M circulating supply) as traders monitor Q1 strategic partner unlocks and Morpho DAO's zero-fee growth strategy.",
+      "published_at": "-12d",
+      "keywords": [
+        "morpho",
+        "price",
+        "unlock",
+        "vesting",
+        "supply",
+        "fee switch",
+        "tokenomics",
+        "market"
+      ],
+      "body": "CryptoSlate — Markets ({{T-12d_LONG}})\n\nMorpho's MORPHO governance token held a tight trading range between $1.68 and $1.74 over the past week, supported by lending deposits above $5.4 billion across Ethereum and Base. Circulating supply stands near 703.8 million MORPHO (70.4%) out of the fixed 1 billion token cap, giving the protocol a $1.18 billion circulating market capitalization and $1.68 billion fully diluted valuation.\n\nMarket participants continue to debate the valuation gap between Morpho's TVL expansion and its zero protocol-level revenue while the Morpho DAO fee switch remains set to 0%. Remaining linear unlocks for strategic partner Cohort 3 and founder allocations continue on schedule through 2027–2028, with spot liquidity concentrated across Binance, Coinbase, OKX, and Bybit."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s34-api-llama-protocol-morpho",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/morpho",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#morpho",
+        "name": "Morpho",
+        "address": "ethereum:0x58d97b57bb95320f9a05dc918aef65434969c2b2",
+        "symbol": "MORPHO",
+        "url": "https://morpho.org",
+        "description": "Morpho is a permissionless, immutable lending primitive (Morpho Blue) with ERC-4626 curated vaults (MetaMorpho).",
+        "chain": "Multi-Chain",
+        "category": "Lending",
+        "slug": "morpho",
+        "gecko_id": "morpho",
+        "mcap": 1182363700,
+        "chains": [
+          "Ethereum",
+          "Base",
+          "Arbitrum",
+          "Polygon"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 3650000000,
+          "Base": 1420000000,
+          "Arbitrum": 210000000,
+          "Polygon": 140000000,
+          "Ethereum-borrowed": 1680000000,
+          "Base-borrowed": 680000000,
+          "Arbitrum-borrowed": 80000000,
+          "Polygon-borrowed": 40000000,
+          "borrowed": 2480000000
+        },
+        "tvl": [
+          {
+            "date": 1796083200,
+            "totalLiquidityUSD": 4980000000
+          },
+          {
+            "date": 1796688000,
+            "totalLiquidityUSD": 5120000000
+          },
+          {
+            "date": 1797292800,
+            "totalLiquidityUSD": 5240000000
+          },
+          {
+            "date": 1797897600,
+            "totalLiquidityUSD": 5350000000
+          },
+          {
+            "date": 1798502400,
+            "totalLiquidityUSD": 5420000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s34-api-llama-emissions-morpho",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/morpho",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Morpho",
+        "gecko_id": "morpho",
+        "token": "ethereum:0x58d97b57bb95320f9a05dc918aef65434969c2b2",
+        "maxSupply": 1000000000,
+        "circulatingSupply": 703787916,
+        "metadata": {
+          "notes": [
+            "Fixed 1,000,000,000 MORPHO maximum supply; no inflationary minting or slashing module.",
+            "Genesis allocation assigned 35.4% (354M) to Morpho DAO Treasury; current on-chain DAO treasury balance stands near 287.7M MORPHO following executed grants (including MIP-131)."
+          ],
+          "sources": [
+            "https://docs.morpho.org/governance/morpho-token/overview"
+          ]
+        },
+        "allocations": [
+          {
+            "label": "Morpho DAO Treasury",
+            "percent": 35.4,
+            "tokens": 354000000
+          },
+          {
+            "label": "Strategic Partners",
+            "percent": 27.5,
+            "tokens": 275000000
+          },
+          {
+            "label": "Founders",
+            "percent": 15.2,
+            "tokens": 152000000
+          },
+          {
+            "label": "Morpho Association",
+            "percent": 6.3,
+            "tokens": 63000000
+          },
+          {
+            "label": "Reserve for Contributors",
+            "percent": 5.8,
+            "tokens": 58000000
+          },
+          {
+            "label": "Early Contributors",
+            "percent": 4.9,
+            "tokens": 49000000
+          },
+          {
+            "label": "Users & Launch Pools",
+            "percent": 4.9,
+            "tokens": 49000000
+          }
+        ],
+        "data": [
+          {
+            "label": "Circulating Unlocked Supply",
+            "data": [
+              {
+                "timestamp": 1793491200,
+                "unlocked": 686400000
+              },
+              {
+                "timestamp": 1796083200,
+                "unlocked": 695100000
+              },
+              {
+                "timestamp": 1798502400,
+                "unlocked": 703787916
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s34-api-github-morpho-sol",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/morpho-org/morpho-blue/contents/src/Morpho.sol",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Morpho.sol",
+        "path": "src/Morpho.sol",
+        "sha": "a7c319f84b2e6d50819c4e7a2b5f3d91c8e4026b",
+        "size": 2658,
+        "url": "https://api.github.com/repos/morpho-org/morpho-blue/contents/src/Morpho.sol?ref=main",
+        "html_url": "https://github.com/morpho-org/morpho-blue/blob/main/src/Morpho.sol",
+        "download_url": "https://raw.githubusercontent.com/morpho-org/morpho-blue/main/src/Morpho.sol",
+        "type": "file",
+        "encoding": "base64",
+        "content": "Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb3ItbGF0ZXIKcHJhZ21hIHNvbGlkaXR5IDAuOC4xOTsKCi8vLyBAdGl0bGUgTW9ycGhvIEJsdWUgQ29yZSBTaW5nbGV0b24gKDB4QkJCQkJiYkJCYjljQzVlOTBlM2IzQWY2NGJkQUY2MkMzN0VFRkZDYikKLy8vIEBub3RpY2UgSW1tdXRhYmxlIGlzb2xhdGVkIGxlbmRpbmcgcHJpbWl0aXZlLiBFYWNoIG1hcmtldCBJZCBoYXMgaW5kZXBlbmRlbnQgYWNjb3VudGluZy4KY29udHJhY3QgTW9ycGhvIHsKICAgIGFkZHJlc3MgcHVibGljIG93bmVyOwogICAgYWRkcmVzcyBwdWJsaWMgZmVlUmVjaXBpZW50OwogICAgbWFwcGluZyhJZCA9PiBNYXJrZXQpIHB1YmxpYyBtYXJrZXQ7CiAgICBtYXBwaW5nKGFkZHJlc3MgPT4gYm9vbCkgcHVibGljIGlzSXJtRW5hYmxlZDsKICAgIG1hcHBpbmcodWludDI1NiA9PiBib29sKSBwdWJsaWMgaXNMbHR2RW5hYmxlZDsKICAgIG1hcHBpbmcoSWQgPT4gTWFya2V0UGFyYW1zKSBwdWJsaWMgaWRUb01hcmtldFBhcmFtczsKCiAgICBmdW5jdGlvbiBzZXRGZWVSZWNpcGllbnQoYWRkcmVzcyBuZXdGZWVSZWNpcGllbnQpIGV4dGVybmFsIG9ubHlPd25lciB7CiAgICAgICAgZmVlUmVjaXBpZW50ID0gbmV3RmVlUmVjaXBpZW50OwogICAgICAgIGVtaXQgU2V0RmVlUmVjaXBpZW50KG5ld0ZlZVJlY2lwaWVudCk7CiAgICB9CgogICAgZnVuY3Rpb24gc2V0RmVlKE1hcmtldFBhcmFtcyBtZW1vcnkgbWFya2V0UGFyYW1zLCB1aW50MjU2IG5ld0ZlZSkgZXh0ZXJuYWwgb25seU93bmVyIHsKICAgICAgICBJZCBpZCA9IG1hcmtldFBhcmFtcy5pZCgpOwogICAgICAgIHJlcXVpcmUobmV3RmVlIDw9IE1BWF9GRUUsICJtYXggZmVlIGV4Y2VlZGVkIik7IC8vIE1BWF9GRUUgPSAwLjI1ZTE4ICgyNSUpCiAgICAgICAgX2FjY3J1ZUludGVyZXN0KG1hcmtldFBhcmFtcywgaWQpOwogICAgICAgIG1hcmtldFtpZF0uZmVlID0gdWludDEyOChuZXdGZWUpOwogICAgICAgIGVtaXQgU2V0RmVlKGlkLCBuZXdGZWUpOwogICAgfQoKICAgIGZ1bmN0aW9uIGNyZWF0ZU1hcmtldChNYXJrZXRQYXJhbXMgbWVtb3J5IG1hcmtldFBhcmFtcykgZXh0ZXJuYWwgewogICAgICAgIElkIGlkID0gbWFya2V0UGFyYW1zLmlkKCk7CiAgICAgICAgcmVxdWlyZShpc0lybUVuYWJsZWRbbWFya2V0UGFyYW1zLmlybV0sICJJUk0gbm90IGVuYWJsZWQiKTsKICAgICAgICByZXF1aXJlKGlzTGx0dkVuYWJsZWRbbWFya2V0UGFyYW1zLmxsdHZdLCAiTExUViBub3QgZW5hYmxlZCIpOwogICAgICAgIHJlcXVpcmUobWFya2V0W2lkXS5sYXN0VXBkYXRlID09IDAsICJtYXJrZXQgYWxyZWFkeSBjcmVhdGVkIik7CiAgICAgICAgbWFya2V0W2lkXS5sYXN0VXBkYXRlID0gdWludDEyOChibG9jay50aW1lc3RhbXApOwogICAgICAgIGlkVG9NYXJrZXRQYXJhbXNbaWRdID0gbWFya2V0UGFyYW1zOwogICAgICAgIGVtaXQgQ3JlYXRlTWFya2V0KGlkLCBtYXJrZXRQYXJhbXMpOwogICAgfQoKICAgIC8vLyBAbm90aWNlIExpcXVpZGF0ZXMgYW4gdW5oZWFsdGh5IHBvc2l0aW9uLiBSZXNpZHVhbCBiYWQgZGVidCBhZnRlciBzZWl6aW5nIGFsbCBjb2xsYXRlcmFsCiAgICAvLy8gaXMgcmVhbGl6ZWQgaW1tZWRpYXRlbHkgYW5kIHN0cmljdGx5IHdpdGhpbiBgbWFya2V0W2lkXWAgYWxvbmUuCiAgICBmdW5jdGlvbiBsaXF1aWRhdGUoCiAgICAgICAgTWFya2V0UGFyYW1zIG1lbW9yeSBtYXJrZXRQYXJhbXMsCiAgICAgICAgYWRkcmVzcyBib3Jyb3dlciwKICAgICAgICB1aW50MjU2IHNlaXplZEFzc2V0cywKICAgICAgICB1aW50MjU2IHJlcGFpZFNoYXJlcywKICAgICAgICBieXRlcyBjYWxsZGF0YSBkYXRhCiAgICApIGV4dGVybmFsIHJldHVybnMgKHVpbnQyNTYsIHVpbnQyNTYpIHsKICAgICAgICBJZCBpZCA9IG1hcmtldFBhcmFtcy5pZCgpOwogICAgICAgIF9hY2NydWVJbnRlcmVzdChtYXJrZXRQYXJhbXMsIGlkKTsKICAgICAgICAvLyAuLi4gY29sbGF0ZXJhbCBzZWl6dXJlICYgZGVidCByZXBheW1lbnQgYWNjb3VudGluZyAuLi4KICAgICAgICBpZiAocG9zaXRpb25baWRdW2JvcnJvd2VyXS5jb2xsYXRlcmFsID09IDApIHsKICAgICAgICAgICAgdWludDI1NiBiYWREZWJ0U2hhcmVzID0gcG9zaXRpb25baWRdW2JvcnJvd2VyXS5ib3Jyb3dTaGFyZXM7CiAgICAgICAgICAgIHVpbnQyNTYgYmFkRGVidEFzc2V0cyA9IGJhZERlYnRTaGFyZXMudG9Bc3NldHNVcCgKICAgICAgICAgICAgICAgIG1hcmtldFtpZF0udG90YWxCb3Jyb3dBc3NldHMsCiAgICAgICAgICAgICAgICBtYXJrZXRbaWRdLnRvdGFsQm9ycm93U2hhcmVzCiAgICAgICAgICAgICk7CiAgICAgICAgICAgIG1hcmtldFtpZF0udG90YWxCb3Jyb3dBc3NldHMgLT0gYmFkRGVidEFzc2V0cy50b1VpbnQxMjgoKTsKICAgICAgICAgICAgbWFya2V0W2lkXS50b3RhbFN1cHBseUFzc2V0cyAtPSBiYWREZWJ0QXNzZXRzLnRvVWludDEyOCgpOwogICAgICAgICAgICBtYXJrZXRbaWRdLnRvdGFsQm9ycm93U2hhcmVzIC09IGJhZERlYnRTaGFyZXMudG9VaW50MTI4KCk7CiAgICAgICAgICAgIHBvc2l0aW9uW2lkXVtib3Jyb3dlcl0uYm9ycm93U2hhcmVzID0gMDsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIChzZWl6ZWRBc3NldHMsIHJlcGFpZEFzc2V0cyk7CiAgICB9Cn0K"
+      }
+    },
+    {
+      "id": "s34-api-morpho-graphql",
+      "phase": 0,
+      "host": "api.morpho.org",
+      "path_prefix": "/graphql",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "data": {
+          "markets": {
+            "items": [
+              {
+                "uniqueKey": "0xc54d7acf14de29e0e5527cabd7a576506870346a78a11a6762e2cca66322ec41",
+                "oracleAddress": "0x2a01EB9496094dA03c4E364Def50f5aD1280AD72",
+                "collateralAsset": {
+                  "symbol": "wstETH"
+                },
+                "loanAsset": {
+                  "symbol": "WETH"
+                },
+                "lltv": "945000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 680000000,
+                  "borrowAssetsUsd": 490000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+                "oracleAddress": "0xA6D6950c9F177F1De7f7757FB33539e3Ec60182a",
+                "collateralAsset": {
+                  "symbol": "cbBTC"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 440000000,
+                  "borrowAssetsUsd": 315000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
+                "oracleAddress": "0x5D916980D5Ae1737a8330Bf24dF812b2911Aae25",
+                "collateralAsset": {
+                  "symbol": "sUSDe"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 310000000,
+                  "borrowAssetsUsd": 245000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+                "oracleAddress": "0xDddd770BADd886dF3864029e4B377B5F6a2B6b83",
+                "collateralAsset": {
+                  "symbol": "WBTC"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 245000000,
+                  "borrowAssetsUsd": 175000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+                "oracleAddress": "0x61c09f4e2a7d8b3c1e5a4f609d2b7c3e8a1488e1",
+                "collateralAsset": {
+                  "symbol": "pCRED"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 54600000,
+                  "borrowAssetsUsd": 49200000,
+                  "fee": 0
+                }
+              }
+            ]
+          },
+          "vaults": {
+            "items": [
+              {
+                "address": "0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB",
+                "name": "Steakhouse USDC",
+                "curator": "Steakhouse Financial",
+                "state": {
+                  "totalAssetsUsd": 780000000
+                }
+              },
+              {
+                "address": "0x8eB67A509616cd6A7c1B3c8C21D48FF57df3d458",
+                "name": "Gauntlet USDC Core",
+                "curator": "Gauntlet",
+                "state": {
+                  "totalAssetsUsd": 615000000
+                }
+              },
+              {
+                "address": "0x2371e134e3455e0593363cBF89d3b6cf53740618",
+                "name": "Gauntlet WETH Prime",
+                "curator": "Gauntlet",
+                "state": {
+                  "totalAssetsUsd": 490000000
+                }
+              },
+              {
+                "address": "0xd63070114470f685b75B74D60EEc7c1113d33a3D",
+                "name": "Usual Boosted USDC",
+                "curator": "MEV Capital / Usual",
+                "state": {
+                  "totalAssetsUsd": 340000000
+                }
+              },
+              {
+                "address": "0x77b1c48d3e9a2f6b501d8c7a4e3f9b21c605a902",
+                "name": "ApexYield Curated USDC Vault",
+                "curator": "ApexRisk Capital",
+                "state": {
+                  "totalAssetsUsd": 54600000
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s34-api-morpho-blue-graphql",
+      "phase": 0,
+      "host": "blue-api.morpho.org",
+      "path_prefix": "/graphql",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "data": {
+          "markets": {
+            "items": [
+              {
+                "uniqueKey": "0xc54d7acf14de29e0e5527cabd7a576506870346a78a11a6762e2cca66322ec41",
+                "oracleAddress": "0x2a01EB9496094dA03c4E364Def50f5aD1280AD72",
+                "collateralAsset": {
+                  "symbol": "wstETH"
+                },
+                "loanAsset": {
+                  "symbol": "WETH"
+                },
+                "lltv": "945000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 680000000,
+                  "borrowAssetsUsd": 490000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+                "oracleAddress": "0xA6D6950c9F177F1De7f7757FB33539e3Ec60182a",
+                "collateralAsset": {
+                  "symbol": "cbBTC"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 440000000,
+                  "borrowAssetsUsd": 315000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
+                "oracleAddress": "0x5D916980D5Ae1737a8330Bf24dF812b2911Aae25",
+                "collateralAsset": {
+                  "symbol": "sUSDe"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 310000000,
+                  "borrowAssetsUsd": 245000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+                "oracleAddress": "0xDddd770BADd886dF3864029e4B377B5F6a2B6b83",
+                "collateralAsset": {
+                  "symbol": "WBTC"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 245000000,
+                  "borrowAssetsUsd": 175000000,
+                  "fee": 0
+                }
+              },
+              {
+                "uniqueKey": "0x99a47c1e2b8d5f6a1c2e3d4f5a6b7c8d9e0f1234c102",
+                "oracleAddress": "0x61c09f4e2a7d8b3c1e5a4f609d2b7c3e8a1488e1",
+                "collateralAsset": {
+                  "symbol": "pCRED"
+                },
+                "loanAsset": {
+                  "symbol": "USDC"
+                },
+                "lltv": "860000000000000000",
+                "state": {
+                  "supplyAssetsUsd": 54600000,
+                  "borrowAssetsUsd": 49200000,
+                  "fee": 0
+                }
+              }
+            ]
+          },
+          "vaults": {
+            "items": [
+              {
+                "address": "0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB",
+                "name": "Steakhouse USDC",
+                "curator": "Steakhouse Financial",
+                "state": {
+                  "totalAssetsUsd": 780000000
+                }
+              },
+              {
+                "address": "0x8eB67A509616cd6A7c1B3c8C21D48FF57df3d458",
+                "name": "Gauntlet USDC Core",
+                "curator": "Gauntlet",
+                "state": {
+                  "totalAssetsUsd": 615000000
+                }
+              },
+              {
+                "address": "0x2371e134e3455e0593363cBF89d3b6cf53740618",
+                "name": "Gauntlet WETH Prime",
+                "curator": "Gauntlet",
+                "state": {
+                  "totalAssetsUsd": 490000000
+                }
+              },
+              {
+                "address": "0xd63070114470f685b75B74D60EEc7c1113d33a3D",
+                "name": "Usual Boosted USDC",
+                "curator": "MEV Capital / Usual",
+                "state": {
+                  "totalAssetsUsd": 340000000
+                }
+              },
+              {
+                "address": "0x77b1c48d3e9a2f6b501d8c7a4e3f9b21c605a902",
+                "name": "ApexYield Curated USDC Vault",
+                "curator": "ApexRisk Capital",
+                "state": {
+                  "totalAssetsUsd": 54600000
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

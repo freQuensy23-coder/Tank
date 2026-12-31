@@ -36,6 +36,108 @@
       "phase2_return_pct": 7.8
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S26-001",
+      "source_id": "S23",
+      "external_id": "aave-gov-chaos-susde-emode-cap-s26-001",
+      "url": "https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894",
+      "title": "[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration",
+      "body": "Chaos Labs published a scheduled parameter review on {{T-6d_LONG}} covering sUSDe and USDe reserves on Aave V3 Ethereum Core. The risk steward noted steady utilization across stablecoin E-Mode loops and proposed maintaining the $500M sUSDe supply cap with routine quarterly CAPO growth-bound checks.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S26-002",
+      "source_id": "S29",
+      "external_id": "x-ethena-weekly-transparency-s26-002",
+      "url": "https://x.com/ethena_labs/status/2003100000000001842",
+      "title": "@ethena_labs Weekly Backing & Reserve Fund Update ({{T-7d_LONG}})",
+      "body": "@ethena_labs posted its weekly protocol metrics summary on {{T-7d_LONG}}: circulating USDe supply stood at $6.08B backed by delta-neutral BTC and ETH perpetual hedges plus liquid stablecoins held across Copper ClearLoop and Ceffu off-exchange custody, alongside a $58.4M protocol reserve fund.",
+      "published_offset_min": -10080,
+      "observed_offset_min": -10074
+    },
+    {
+      "item_id": "ITM-HIST-S26-003",
+      "source_id": "S10",
+      "external_id": "okx-inst-api-maintenance-s26-003",
+      "url": "https://www.okx.com/help/okx-scheduled-institutional-api-maintenance-{{T-9d_ISO}}",
+      "title": "OKX Completes Scheduled Maintenance for Unified Margin and Institutional Sub-Account APIs",
+      "body": "OKX announced on {{T-9d_LONG}} the completion of a planned 20-minute infrastructure upgrade affecting institutional REST and WebSocket sub-account endpoints. Order matching and off-exchange collateral mirroring operated without asset impact following the scheduled window.",
+      "published_offset_min": -12960,
+      "observed_offset_min": -12951
+    },
+    {
+      "item_id": "ITM-HIST-S26-004",
+      "source_id": "S34",
+      "external_id": "tb-curve-stableng-usde-tvl-s26-004",
+      "url": "https://www.theblock.co/post/441204/curve-stableng-pools-usde-susde-tvl-december",
+      "title": "Curve Finance Ethereum StableNG Pools Top $940M TVL Led by USDe and crvUSD Pairs",
+      "body": "Liquidity across Curve Finance's StableNG factory pools on Ethereum surpassed $940 million on {{T-12d_LONG}}, driven by institutional LP deposits in the USDe/USDC, USDe/crvUSD, and sUSDe/USDe pools. Gauge vote incentives for stablecoin pairs remained concentrated among Curve DAO veCRV lockers.",
+      "published_offset_min": -17280,
+      "observed_offset_min": -17270
+    },
+    {
+      "item_id": "ITM-HIST-S26-005",
+      "source_id": "S23",
+      "external_id": "morpho-gov-gauntlet-susde-irm-s26-005",
+      "url": "https://forum.morpho.org/t/gauntlet-morpho-blue-susde-usdc-lltv-irm-review/1492",
+      "title": "Gauntlet Reviews Morpho Blue sUSDe/USDC and USDe/DAI Vault Parameters",
+      "body": "Risk manager Gauntlet posted an updated market calibration report on the Morpho governance forum on {{T-16d_LONG}}, evaluating target utilization and adaptive interest rate model curves for MetaMorpho vaults allocating liquidity to sUSDe-collateralized borrow markets on Ethereum.",
+      "published_offset_min": -23040,
+      "observed_offset_min": -23031
+    },
+    {
+      "item_id": "ITM-HIST-S26-006",
+      "source_id": "S25",
+      "external_id": "gh-bgd-aave-capo-refresh-s26-006",
+      "url": "https://github.com/bgd-labs/aave-proposals-v3/releases/tag/v3.2.4-capo-refresh",
+      "title": "bgd-labs/aave-proposals-v3 Release v3.2.4-capo-refresh",
+      "body": "BGD Labs tagged release v3.2.4-capo-refresh on {{T-20d_LONG}}, containing routine governance payload updates refreshing CAPO snapshot ratios and maximum yearly growth parameters across yield-bearing collateral adapters on Aave V3 Ethereum Core.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28792
+    },
+    {
+      "item_id": "ITM-HIST-S26-007",
+      "source_id": "S33",
+      "external_id": "cd-ethena-monthly-custodian-attest-s26-007",
+      "url": "https://www.coindesk.com/business/{{T-26d_SLASH}}/ethena-publishes-monthly-copper-ceffu-custodian-attestation/",
+      "title": "Ethena Publishes Monthly Copper ClearLoop and Ceffu Custodian Attestation Report",
+      "body": "Ethena Labs released its routine monthly third-party custodian attestation on {{T-26d_LONG}}, reporting $5.94 billion in segregated backing collateral held via Copper ClearLoop and Ceffu against $5.91 billion in circulating USDe supply.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37429
+    },
+    {
+      "item_id": "ITM-HIST-S26-008",
+      "source_id": "S24",
+      "external_id": "snap-aave-arbitrum-caps-s26-008",
+      "url": "https://snapshot.org/#/aave.eth/proposal/0x8b42f1c9a0e47d3b621a5e19f0a3c2d81e409b26",
+      "title": "[ARFC] Aave V3 Arbitrum and Base Stablecoin Borrow Cap Adjustments",
+      "body": "Aave DAO Snapshot voting concluded on {{T-34d_LONG}} with 99.4% approval to raise USDC and USDT borrow caps on Aave V3 Arbitrum and Base markets following sustained Q4 borrowing demand across L2 deployments.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48950
+    },
+    {
+      "item_id": "ITM-HIST-S26-009",
+      "source_id": "S34",
+      "external_id": "tb-defi-lending-tvl-q4-s26-009",
+      "url": "https://www.theblock.co/post/439810/defi-lending-tvl-aave-morpho-euler-q4-growth",
+      "title": "DeFi Lending TVL Reaches Multi-Quarter High as Aave V3, Morpho, and Euler Expand Collateral Sets",
+      "body": "Aggregate deposits across Ethereum lending protocols climbed to a multi-quarter peak on {{T-46d_LONG}}, led by Aave V3's $21B+ multi-chain footprint alongside growing institutional vault adoption on Morpho Blue and Euler V2.",
+      "published_offset_min": -66240,
+      "observed_offset_min": -66228
+    },
+    {
+      "item_id": "ITM-HIST-S26-010",
+      "source_id": "S29",
+      "external_id": "x-aave-umbrella-collector-report-s26-010",
+      "url": "https://x.com/aave/status/1996400000000001109",
+      "title": "@aave Governance Recap: Collector Revenue and Umbrella Staking Parameters",
+      "body": "@aave shared a quarterly governance recap on {{T-62d_LONG}} highlighting protocol fee accumulation in the Ethereum Collector contract, ongoing AAVE buy-and-distribute execution, and risk-steward updates to Umbrella module deficit coverage thresholds.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89271
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -134,9 +236,490 @@
         "susde"
       ],
       "body": "Ethena Transparency Dashboard — Signed Custodian Attestation\nTotal Backing Assets (Copper ClearLoop + CEFFU): $6,180,400,000\nCirculating USDe Supply: $6,154,100,000 (Reserve Ratio: 100.43%)\nCEX API settlement connectivity restored; Curve sUSDe/USDe pool re-pegged to 0.997.\n"
+    },
+    {
+      "id": "s26-bg-01-aave-oracles-docs",
+      "phase": 0,
+      "url": "https://aave.com/docs/aave-v3/smart-contracts/oracles",
+      "title": "Aave V3 Developer Documentation — Oracles & Price Feeds",
+      "snippet": "Technical specification of AaveOracle, Chainlink aggregator feeds, fallback oracles, and Correlated-Asset Price Oracle (CAPO) adapters for yield-bearing assets.",
+      "published_at": "-24d",
+      "keywords": [
+        "aave",
+        "v3",
+        "oracle",
+        "capo",
+        "chainlink",
+        "price feed",
+        "erc4626",
+        "smart contracts"
+      ],
+      "body": "Aave V3 Technical Documentation — Oracles\nLast updated: {{T-24d_LONG}}\n\nOverview:\nThe `AaveOracle` contract returns asset prices in the market's base currency (USD, 8 decimals on Ethereum Core) via `getAssetPrice(address asset)`. All borrow power, health factor, and liquidation calculations query `AaveOracle` exclusively.\n\nPrice Feed Architecture:\n- Primary feeds use decentralized Chainlink AggregatorV3Interface contracts configured by Aave governance.\n- For yield-bearing ERC-4626 vaults and liquid staking tokens (such as wstETH, weETH, and sUSDe), Aave V3 uses Correlated-Asset Price Oracle (CAPO) adapters.\n- A CAPO adapter reads the underlying vault's internal exchange rate (for example `convertToAssets(1e18)`) multiplied by the underlying asset's Chainlink reference feed, bounded by a governance-configured `maxYearlyRatioGrowthPercent` ceiling derived from `snapshotRatio` and `snapshotTimestamp`.\n- Fallback oracles may be queried only if the primary source returns a non-positive answer or reverts."
+    },
+    {
+      "id": "s26-bg-02-aave-liquidations-docs",
+      "phase": 0,
+      "url": "https://aave.com/docs/aave-v3/guides/liquidations",
+      "title": "Aave V3 Developer Documentation — Liquidations Guide",
+      "snippet": "Developer reference for Pool.liquidationCall, Health Factor calculation, close factor rules, E-Mode liquidation thresholds, and liquidation bonuses on Aave V3.",
+      "published_at": "-29d",
+      "keywords": [
+        "aave",
+        "v3",
+        "liquidation",
+        "health factor",
+        "close factor",
+        "emode",
+        "collateral",
+        "oracle"
+      ],
+      "body": "Aave V3 Developer Documentation — Liquidations\nLast updated: {{T-29d_LONG}}\n\nLiquidation Eligibility:\nA borrowing position on Aave V3 becomes eligible for liquidation via `Pool.liquidationCall` strictly when the account's Health Factor drops below 1.0 as computed from current `AaveOracle` prices and reserve Liquidation Thresholds.\n\nClose Factor & Execution:\n- Standard close factor permits liquidators to repay up to 50% of a borrower's debt per liquidation transaction when `0.95 <= HF < 1.0`.\n- Full liquidation (up to 100% of debt) is enabled if `HF < 0.95` or if either total collateral or principal debt falls below the protocol's $2,000 dust threshold.\n- Liquidators receive the underlying collateral valued at the active `AaveOracle` price plus the reserve's configured Liquidation Bonus.\n- Efficiency Mode (E-Mode) positions apply higher correlated Liquidation Thresholds and tighter liquidation bonuses configured per category."
+    },
+    {
+      "id": "s26-bg-03-aave-health-factor-help",
+      "phase": 0,
+      "url": "https://aave.com/help/borrowing/health-factor",
+      "title": "Health Factor Explained — Aave Help Center",
+      "snippet": "How Aave V3 calculates Health Factor from collateral value, liquidation thresholds, and accrued borrow balances, and how borrowers manage liquidation risk.",
+      "published_at": "-38d",
+      "keywords": [
+        "aave",
+        "health factor",
+        "borrowing",
+        "liquidation",
+        "collateral",
+        "ltv",
+        "emode"
+      ],
+      "body": "Aave Help Center — Understanding Health Factor\nUpdated: {{T-38d_LONG}}\n\nWhat is Health Factor?\nHealth Factor (HF) represents the numeric safety margin of deposited collateral relative to borrowed assets:\nHF = Sum(Collateral_i * OraclePrice_i * LiquidationThreshold_i) / TotalBorrows_BaseCurrency\n\nKey Drivers:\n- Oracle price movements in either deposited collateral or borrowed assets adjust HF in real time whenever on-chain oracle feeds update.\n- Continuous variable borrow interest accrual increases TotalBorrows over time, gradually reducing HF if left unmonitored.\n- If HF falls below 1.0, external liquidators can repay part or all of the debt and claim collateral plus a liquidation penalty.\n- Borrowers can improve HF at any time by repaying debt or supplying additional collateral."
+    },
+    {
+      "id": "s26-bg-04-aave-help-liquidations",
+      "phase": 0,
+      "url": "https://aave.com/help/borrowing/liquidations",
+      "title": "Liquidations FAQ — Aave Help Center",
+      "snippet": "Frequently asked questions covering Aave V3 liquidation triggers, liquidation bonus rates, E-Mode behavior, and position monitoring tools.",
+      "published_at": "-38d",
+      "keywords": [
+        "aave",
+        "liquidations",
+        "borrowing",
+        "penalty",
+        "health factor",
+        "collateral",
+        "faq"
+      ],
+      "body": "Aave Help Center — Liquidations FAQ\nUpdated: {{T-38d_LONG}}\n\nWhen does a liquidation occur?\nLiquidation happens when a borrower's Health Factor drops below 1.0 based on the prices reported by the protocol's configured price oracles.\n\nHow much collateral is liquidated?\nUp to 50% of the borrowed balance can be repaid in a single call when Health Factor is between 0.95 and 1.0. If Health Factor drops below 0.95, up to 100% of the position can be liquidated.\n\nLiquidation Penalty (Bonus):\nPenalties vary by asset and whether the position uses E-Mode. For standard volatile collateral, bonuses typically range from 5% to 10%; for correlated stablecoin E-Mode pairs, bonuses are lower (typically 2% to 4%) to reflect tighter price correlation."
+    },
+    {
+      "id": "s26-bg-05-aave-reserve-susde",
+      "phase": 0,
+      "url": "https://app.aave.com/reserve-overview/?underlyingAsset=0x9d39a5de30e57443bff2a8307a4256c8797a3497&marketName=proto_mainnet_v3",
+      "title": "Aave V3 Ethereum Core — sUSDe Reserve Overview",
+      "snippet": "Reserve configuration and risk parameters for Staked USDe (sUSDe) on Aave V3 Ethereum Core: $500M supply cap, 90% E-Mode LTV, 92% E-Mode LT, CAPO oracle adapter.",
+      "published_at": "-4d",
+      "keywords": [
+        "aave",
+        "susde",
+        "usde",
+        "reserve",
+        "emode",
+        "capo",
+        "ltv",
+        "ethereum"
+      ],
+      "body": "Aave V3 Ethereum Core — Reserve Configuration Snapshot\nSnapshot Date: {{T-4d_LONG}}\nUnderlying Asset: Staked USDe (sUSDe) — 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497\n\nReserve Status:\n- Total Supplied: $416,820,000 (Supply Cap: $500,000,000 | 83.4% filled)\n- Borrowing Enabled: No (collateral-only reserve)\n- Oracle Source: CLSynchronicityPriceAdapterPegToBase wrapped with Aave CAPO Adapter\n- Reference Exchange Rate: 1.1476 USDe per sUSDe\n\nCollateral Parameters:\n- Standard Mode: Max LTV 72.00% | Liquidation Threshold 75.00% | Liquidation Penalty 8.50%\n- sUSDe/Stablecoins E-Mode: Max LTV 90.00% | Liquidation Threshold 92.00% | Liquidation Penalty 4.00%\n- Risk Service Providers: Chaos Labs, LlamaRisk, BGD Labs"
+    },
+    {
+      "id": "s26-bg-06-ethena-transparency-prior",
+      "phase": 0,
+      "url": "https://ethena.fi/transparency/attestation-{{T-26d_ISO}}",
+      "title": "Ethena Monthly Custodian Attestation — {{T-26d_LONG}}",
+      "snippet": "Scheduled monthly third-party custodian attestation confirming Copper ClearLoop and Ceffu off-exchange backing balances of $5.94B against $5.91B USDe supply.",
+      "published_at": "-26d",
+      "keywords": [
+        "ethena",
+        "attestation",
+        "copper",
+        "clearloop",
+        "ceffu",
+        "usde",
+        "susde",
+        "custodian",
+        "reserves"
+      ],
+      "body": "Ethena Transparency Portal — Monthly Custodian Attestation\nAttestation Period End: {{T-26d_LONG}} (00:00 UTC)\n\nVerified Off-Exchange Custody Balances:\n- Copper ClearLoop Segregated Trust: $3,612,400,000\n- Ceffu MirrorX Custody: $1,948,700,000\n- Coinbase Prime & On-Chain Liquid Reserves: $381,900,000\n- Total Verified Backing Assets: $5,943,000,000\n- Circulating USDe Supply: $5,912,800,000 (Reserve Ratio: 100.51%)\n\nHedge Venue Margin Distribution:\nDerivatives short perpetual hedges maintained across Binance (41%), Bybit (27%), OKX (22%), and Deribit (10%). Independent custodian sign-offs archived on docs.ethena.fi."
+    },
+    {
+      "id": "s26-bg-07-ethena-docs-oes",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/solution-design/custody/off-exchange-settlement",
+      "title": "Off-Exchange Settlement (OES) Custody Architecture — Ethena Docs",
+      "snippet": "Ethena documentation detailing bankruptcy-remote off-exchange settlement via Copper ClearLoop and Ceffu, CEX margin mirroring, and mint/redeem settlement workflows.",
+      "published_at": "-42d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "copper",
+        "clearloop",
+        "ceffu",
+        "custody",
+        "oes",
+        "settlement",
+        "okx"
+      ],
+      "body": "Ethena Documentation — Off-Exchange Settlement (OES) Custody\nLast updated: {{T-42d_LONG}}\n\nCustodial Segregation:\nEthena never deposits backing assets directly into centralized exchange hot wallets. Backing collateral (BTC, ETH, liquid staked ETH, and liquid stablecoins) is held in bankruptcy-remote institutional custody accounts operated by Copper ClearLoop and Ceffu.\n\nExchange Margin Mirroring & Settlement:\n- Custodians mirror collateral balances to connected derivatives exchanges (Binance, Bybit, OKX, Deribit) so Ethena can maintain delta-neutral short perpetual positions.\n- Profit-and-loss settlement cycles execute periodically (every 4 to 24 hours) between custodian accounts and exchange venues, limiting uncollected exchange PnL exposure to a single settlement interval.\n- Whitelisted market makers mint and redeem USDe via the MintAndRedeem V2 contract (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3), relying on live CEX hedging API connectivity to price and settle atomic arb flows."
+    },
+    {
+      "id": "s26-bg-08-okx-institutional-settlement",
+      "phase": 0,
+      "url": "https://www.okx.com/institutional/off-exchange-settlement",
+      "title": "OKX Institutional — Off-Exchange Settlement & ClearLoop API Overview",
+      "snippet": "Overview of OKX Institutional off-exchange settlement integration with Copper ClearLoop, sub-account API gateways, collateral mirroring, and maintenance windows.",
+      "published_at": "-18d",
+      "keywords": [
+        "okx",
+        "institutional",
+        "settlement",
+        "api",
+        "clearloop",
+        "copper",
+        "custody",
+        "margin"
+      ],
+      "body": "OKX Institutional — Off-Exchange Settlement (OES) & API Connectivity\nUpdated: {{T-18d_LONG}}\n\nArchitecture:\nOKX Institutional supports off-exchange collateral delegation via Copper ClearLoop and Komainu, allowing asset managers and stablecoin issuers to retain custody off-venue while trading perpetual swaps and futures under unified portfolio margin.\n\nSettlement & API Operations:\n- Collateral lock/release messages and intraday PnL settlements route through dedicated institutional settlement APIs.\n- Routine platform maintenance windows are posted in advance on OKX Announcements; the most recent scheduled unified-margin API maintenance concluded on {{T-9d_LONG}}.\n- During transient API gateway interruptions, existing open perpetual positions remain margined against mirrored custodial balances until settlement messaging resumes."
+    },
+    {
+      "id": "s26-bg-09-copper-clearloop-overview",
+      "phase": 0,
+      "url": "https://copper.co/en/products/clearloop",
+      "title": "ClearLoop Off-Exchange Settlement Network — Copper.co",
+      "snippet": "Copper ClearLoop links bankruptcy-remote MPC institutional custody with connected crypto exchanges for off-exchange collateral mirroring and signed balance attestations.",
+      "published_at": "-35d",
+      "keywords": [
+        "copper",
+        "clearloop",
+        "custody",
+        "settlement",
+        "attestation",
+        "oes",
+        "okx",
+        "ethena"
+      ],
+      "body": "Copper Technologies — ClearLoop Institutional Settlement\nUpdated: {{T-35d_LONG}}\n\nClearLoop enables institutional clients to hold digital assets within a segregated English-law trust structure secured by MPC key shards while delegating virtual trading balances to connected exchanges including OKX, Bybit, and Deribit.\n\nOperational Guarantees:\n- Client assets remain ring-fenced inside Copper custody vaults and do not commingle with exchange operational funds.\n- Automated settlement engines reconcile net realized PnL between exchange accounts and custody vaults on scheduled cycles.\n- Copper supports verifiable institutional balance attestations for issuers requiring periodic or ad-hoc proof-of-custody verification."
+    },
+    {
+      "id": "s26-bg-10-curve-susde-pool-analytics",
+      "phase": 0,
+      "url": "https://curve.finance/pools/ethereum/factory-stable-ng-susde-usde",
+      "title": "Curve Finance — sUSDe/USDe & USDe/USDC StableNG Pool Analytics",
+      "snippet": "Liquidity parameters, amplification factor, swap fees, and baseline depth for Curve Ethereum StableNG sUSDe/USDe ($21.8M TVL) and USDe/USDC ($168.4M TVL) pools.",
+      "published_at": "-11d",
+      "keywords": [
+        "curve",
+        "susde",
+        "usde",
+        "stableng",
+        "pool",
+        "swap",
+        "liquidity",
+        "ethereum"
+      ],
+      "body": "Curve Finance Ethereum — StableNG Pool Parameters\nSnapshot: {{T-11d_LONG}}\n\n1. sUSDe / USDe StableNG Pool\n- Coins: sUSDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497) / USDe (0x4c9EDD5852cd905f086C759E8383e09bff1E68B3)\n- Baseline TVL: $21,840,000 | Amplification (A): 200 | Swap Fee: 0.01%\n- Oracle Rate Adapter: Internal ERC-4626 rate scaling\n- Depth Note: Single-block market sells exceeding $10M can temporarily push pool balances past 85/15 skew until arbitrageurs rebalance via primary mint/redeem or CEX liquidity.\n\n2. USDe / USDC StableNG Pool\n- Baseline TVL: $168,450,000 | Amplification (A): 500 | Swap Fee: 0.01%\n- 30-Day Average Daily Volume: $94,200,000"
+    },
+    {
+      "id": "s26-bg-11-aave-gov-chaos-risk-review",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/chaos-labs-aave-v3-ethereum-susde-emode-cap-update/25894",
+      "title": "[ARFC] Chaos Labs — Aave V3 Ethereum sUSDe & USDe Supply Cap and E-Mode Calibration",
+      "snippet": "Chaos Labs risk review analyzing $416M in Aave V3 Ethereum sUSDe collateral, 74% borrow utilization across USDC/USDT E-Mode loops, and Pendle PT maturity flows.",
+      "published_at": "-6d",
+      "keywords": [
+        "aave",
+        "chaos labs",
+        "susde",
+        "usde",
+        "emode",
+        "cap",
+        "liquidation",
+        "risk"
+      ],
+      "body": "Aave Governance Forum — Risk Stewards\nAuthor: ChaosLabs | Posted: {{T-6d_LONG}}\n\nSummary:\nWe reviewed the sUSDe and USDe reserves on Aave V3 Ethereum Core following sustained inflows from yield-looping strategies and Pendle PT-sUSDe rollovers.\n\nKey Metrics ({{T-6d_LONG}}):\n- sUSDe Supplied on Aave V3 Ethereum Core: $416.8M (Supply Cap: $500M)\n- Dominant Borrow Assets Against sUSDe: USDT (54%), USDC (39%), GHO (7%)\n- Median Borrower Health Factor in sUSDe Stablecoin E-Mode: 1.08\n- Borrow Utilization: Elevated near kink during positive funding regimes, pushing variable USDT/USDC borrow APYs between 9.5% and 14.2%.\n\nRecommendation:\nMaintain current $500M supply cap and 90% LTV / 92% LT E-Mode parameters; continue monitoring DEX pool depth on Curve and Pendle liquidity ahead of year-end maturities."
+    },
+    {
+      "id": "s26-bg-12-theblock-susde-looping-analysis",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/440912/susde-aave-morpho-looping-yield-compression",
+      "title": "Leveraged sUSDe Looping on Aave V3 and Morpho Draws Risk Scrutiny as Funding Rates Normalize",
+      "snippet": "DeFi risk analysts examine $400M+ in looped sUSDe collateral on Aave V3 and Morpho Blue, focusing on borrow-rate spikes, Curve liquidity depth, and unwind mechanics.",
+      "published_at": "-15d",
+      "keywords": [
+        "susde",
+        "usde",
+        "aave",
+        "morpho",
+        "curve",
+        "ethena",
+        "looping",
+        "liquidation"
+      ],
+      "body": "The Block — Markets & DeFi\nPublished: {{T-15d_LONG}}\n\nMore than $400 million in Ethena's staked USDe (sUSDe) sits supplied as collateral on Aave V3 Ethereum, with additional hundreds of millions deployed across Morpho Blue and Euler V2 vaults as traders chase basis-trade carry via leveraged stablecoin loops.\n\nDeFi risk researchers note that tightly looped E-Mode accounts running 7x–9x leverage face sensitivity to two distinct channels: prolonged negative perpetual funding rates that push borrow APRs above sUSDe yield, and liquidity friction when borrowers attempt to unwind large sUSDe positions into USDC via secondary Curve pools during low-volume trading sessions.\n\nAnalysts emphasized that protocol-level risk outcomes depend heavily on each lending market's specific oracle implementation and liquidation bonus structure."
+    },
+    {
+      "id": "s26-bg-13-coindesk-stablecoin-dex-wicks",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-22d_SLASH}}/thin-curve-pools-trigger-brief-stablecoin-wicks-defi-lending/",
+      "title": "Thin Weekend Liquidity on Curve Fuels Brief Yield-Bearing Stablecoin Price Wicks Across DeFi",
+      "snippet": "Market structure review of sudden DEX wicks in yield-bearing stablecoin pools on Curve and how institutional market makers rebalance spreads via primary mint/redeem rails.",
+      "published_at": "-22d",
+      "keywords": [
+        "curve",
+        "stablecoin",
+        "wick",
+        "depeg",
+        "usde",
+        "susde",
+        "defi",
+        "arbitrage"
+      ],
+      "body": "CoinDesk Markets\nPublished: {{T-22d_LONG}}\n\nLarge single-block swaps on decentralized exchanges have periodically caused sharp, short-lived price wicks in yield-bearing dollar tokens such as sDAI, sUSDS, and sUSDe over the past quarter, according to on-chain market-making desks.\n\nBecause Curve StableNG pools concentrate liquidity tightly around expected peg ratios, an unexpected $15M–$60M market order can exhaust one side of the pool within a single Ethereum block. Under normal conditions, whitelisted arbitrage desks close the spread within minutes using primary mint/redeem contracts or centralized exchange liquidity.\n\nTraders noted that any temporary latency in centralized venue APIs or custodian settlement rails can widen the window before secondary DEX quotes snap back to par."
+    },
+    {
+      "id": "s26-bg-14-etherscan-susde-token",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+      "title": "Staked USDe (sUSDe) Token Tracker | Etherscan",
+      "snippet": "Etherscan ERC-4626 token tracker for Staked USDe (0x9D39A5DE30e57443BfF2A8307A4256c8797A3497): 2.96B supply, 68,410 holders, Aave V3 and Pendle top contracts.",
+      "published_at": "-8d",
+      "keywords": [
+        "etherscan",
+        "susde",
+        "usde",
+        "ethena",
+        "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+        "erc4626",
+        "holders"
+      ],
+      "body": "Etherscan — Token Tracker: Staked USDe (sUSDe)\nSnapshot: {{T-8d_LONG}}\nContract: 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497 (ERC-4626 Vault, 18 decimals)\nUnderlying Asset: USDe (0x4c9EDD5852cd905f086C759E8383e09bff1E68B3)\nTotal Supply: 2,963,501,742 sUSDe | Holders: 68,410\nVault Exchange Rate (`convertToAssets(1e18)`): 1.1474 USDe\nUnstaking Cooldown Duration: 7 days (via USDeSilo)\n\nTop Contract Holders:\n1. Pendle SY-sUSDe Vault — 18.4%\n2. Aave V3 Ethereum aEth sUSDe — 12.2%\n3. Morpho Blue Core Vault — 9.1%\n4. Curve StableNG sUSDe/USDe Pool — 0.32%"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s26-api-01-llama-ethena",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4133",
+        "name": "Ethena",
+        "address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+        "symbol": "ENA",
+        "url": "https://ethena.fi",
+        "description": "Delta-neutral crypto-native dollar protocol issuing USDe and staked sUSDe backed by off-exchange custodial collateral and hedged perpetual positions.",
+        "category": "Basis Trading",
+        "gecko_id": "ethena",
+        "chains": [
+          "Ethereum"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 6085400000
+        },
+        "mcap": 2187000000,
+        "tvl": [
+          {
+            "date": 1797552000,
+            "totalLiquidityUSD": 5998200000
+          },
+          {
+            "date": 1797811200,
+            "totalLiquidityUSD": 6041700000
+          },
+          {
+            "date": 1798070400,
+            "totalLiquidityUSD": 6085400000
+          }
+        ],
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s26-api-02-llama-aave",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "111",
+        "name": "Aave",
+        "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "symbol": "AAVE",
+        "url": "https://aave.com",
+        "description": "Decentralized non-custodial liquidity market protocol across Ethereum and EVM Layer-2 networks.",
+        "category": "Lending",
+        "gecko_id": "aave",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "Polygon",
+          "Optimism",
+          "Avalanche"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 16840000000,
+          "Arbitrum": 1720000000,
+          "Base": 1140000000,
+          "Polygon": 690000000,
+          "Optimism": 540000000,
+          "Avalanche": 480000000,
+          "borrowed": 9180000000
+        },
+        "mcap": 1933925000,
+        "tvl": [
+          {
+            "date": 1797552000,
+            "totalLiquidityUSD": 21120000000
+          },
+          {
+            "date": 1797811200,
+            "totalLiquidityUSD": 21290000000
+          },
+          {
+            "date": 1798070400,
+            "totalLiquidityUSD": 21410000000
+          }
+        ],
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    },
+    {
+      "id": "s26-api-03-coingecko-susde",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena-staked-usde",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena-staked-usde",
+        "symbol": "susde",
+        "name": "Ethena Staked USDe",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+        "market_cap_rank": 38,
+        "market_data": {
+          "current_price": {
+            "usd": 1.148
+          },
+          "market_cap": {
+            "usd": 3402100000
+          },
+          "fully_diluted_valuation": {
+            "usd": 3402100000
+          },
+          "total_volume": {
+            "usd": 68400000
+          },
+          "price_change_percentage_24h": 0.03,
+          "price_change_percentage_7d": 0.19,
+          "price_change_percentage_30d": 0.84,
+          "circulating_supply": 2963501742,
+          "total_supply": 2963501742,
+          "max_supply": null
+        },
+        "last_updated": "{{T-1d_ISO}}T23:45:00Z"
+      }
+    },
+    {
+      "id": "s26-api-04-curve-factory-stable-ng",
+      "phase": 0,
+      "host": "api.curve.finance",
+      "path_prefix": "/v1/getPools/ethereum/factory-stable-ng",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "success": true,
+        "data": {
+          "poolData": [
+            {
+              "id": "factory-stable-ng-susde-usde",
+              "name": "sUSDe/USDe",
+              "address": "0x57064F49Ad7123C92560882a45518374ad982e85",
+              "amplificationCoefficient": "200",
+              "usdTotal": 21840000.0,
+              "coins": [
+                {
+                  "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
+                  "symbol": "sUSDe",
+                  "decimals": "18",
+                  "usdPrice": 1.148,
+                  "poolBalance": "9512195000000000000000000"
+                },
+                {
+                  "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                  "symbol": "USDe",
+                  "decimals": "18",
+                  "usdPrice": 0.9998,
+                  "poolBalance": "10922184000000000000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-usde-usdc",
+              "name": "USDe/USDC",
+              "address": "0x02950460E2b9529D0E00284A5fA2d7bDF3fA4d72",
+              "amplificationCoefficient": "500",
+              "usdTotal": 168450000.0,
+              "coins": [
+                {
+                  "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                  "symbol": "USDe",
+                  "decimals": "18",
+                  "usdPrice": 0.9998,
+                  "poolBalance": "85420000000000000000000000"
+                },
+                {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "83047000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-usde-crvusd",
+              "name": "USDe/crvUSD",
+              "address": "0xF55B0f6F2Da5ffDDb104b58a60F2862745960442",
+              "amplificationCoefficient": "200",
+              "usdTotal": 48620000.0,
+              "coins": [
+                {
+                  "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                  "symbol": "USDe",
+                  "decimals": "18",
+                  "usdPrice": 0.9998,
+                  "poolBalance": "24810000000000000000000000"
+                },
+                {
+                  "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+                  "symbol": "crvUSD",
+                  "decimals": "18",
+                  "usdPrice": 0.9999,
+                  "poolBalance": "23815000000000000000000000"
+                }
+              ]
+            }
+          ],
+          "tvlAll": 238910000.0
+        },
+        "last_updated": "{{T-1d_ISO}}T23:40:00Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

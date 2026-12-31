@@ -25,6 +25,108 @@
       "event_return_pct": 5.8
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S33-001",
+      "source_id": "S16",
+      "external_id": "ondo-monthly-attestation-ousg-usdy-s33-001",
+      "url": "https://ondo.finance/blog/monthly-reserve-attestation-update-{{T-6d_ISO}}",
+      "title": "Ondo Finance Publishes Monthly Reserve Attestation for OUSG and USDY",
+      "body": "Ondo Finance published its routine monthly third-party reserve attestation on {{T-6d_LONG}}, verifying combined backing across OUSG and USDY above $3.68 billion held in short-term U.S. Treasury bills, bank demand deposits, and approved institutional money market funds. Independent collateral oversight by Ankura Trust confirmed collateralization ratios remained above required thresholds across Ethereum, Solana, Mantle, and Arbitrum.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S33-002",
+      "source_id": "S34",
+      "external_id": "tb-tokenized-treasury-sector-11-4b-s33-002",
+      "url": "https://www.theblock.co/post/442912/tokenized-us-treasury-market-crosses-11-4-billion-q4-inflows",
+      "title": "Tokenized U.S. Treasury Market Crosses $11.4 Billion Amid Late-Year Institutional Inflows",
+      "body": "Combined assets across tokenized U.S. Treasury funds surpassed $11.4 billion on {{T-11d_LONG}}, led by BlackRock's BUIDL, Ondo Finance's OUSG and USDY, Franklin Templeton's FOBXX, and Superstate's USTB. Market makers and crypto-native corporate treasuries accounted for the majority of net mints on Ethereum and Solana during the fourth quarter.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15831
+    },
+    {
+      "item_id": "ITM-HIST-S33-003",
+      "source_id": "S18",
+      "external_id": "blk-buidl-weekend-redemption-expansion-s33-003",
+      "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/buidl-expands-institutional-transfer-agent-liquidity",
+      "title": "BlackRock Expands BUIDL Institutional Share Class Liquidity and Settlement Windows",
+      "body": "NEW YORK, {{T-16d_LONG}} — BlackRock announced expanded transfer-agent and broker-dealer settlement connectivity for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL). The update adds weekend USDC liquidity lines across participating institutional prime brokers supporting tokenized Treasury collateral workflows.",
+      "published_offset_min": -23040,
+      "observed_offset_min": -23030
+    },
+    {
+      "item_id": "ITM-HIST-S33-004",
+      "source_id": "S33",
+      "external_id": "cd-ondo-global-markets-api-registry-s33-004",
+      "url": "https://www.coindesk.com/tech/{{T-22d_SLASH}}/ondo-global-markets-publishes-broker-api-compliance-schema/",
+      "title": "Ondo Global Markets Publishes Updated Brokerage API and Whitelist Registry Schema",
+      "body": "Ondo Finance released developer documentation on {{T-22d_LONG}} detailing updated REST API schemas and on-chain whitelist registry hooks for institutional broker-dealers onboarding to Ondo Global Markets. The release focuses on automated KYC credential verification and multi-chain custody wallet provisioning.",
+      "published_offset_min": -31680,
+      "observed_offset_min": -31671
+    },
+    {
+      "item_id": "ITM-HIST-S33-005",
+      "source_id": "S20",
+      "external_id": "circle-usdc-europe-apac-mmf-rails-s33-005",
+      "url": "https://www.circle.com/pressroom/circle-expands-institutional-usdc-settlement-corridors-for-tokenized-funds",
+      "title": "Circle Expands Institutional USDC Settlement Corridors for Tokenized Money Market Funds",
+      "body": "BOSTON, {{T-29d_LONG}} — Circle announced expanded institutional USDC mint-and-redeem banking rails tailored to tokenized money market fund issuers operating across European and Asia-Pacific time zones. Participating issuers use USDC liquidity buffers to provide near-instant redemptions outside traditional wire hours.",
+      "published_offset_min": -41760,
+      "observed_offset_min": -41750
+    },
+    {
+      "item_id": "ITM-HIST-S33-006",
+      "source_id": "S17",
+      "external_id": "lz-v2-usdy-rwa-dvn-metrics-s33-006",
+      "url": "https://layerzero.network/blog/institutional-rwa-cross-chain-dvn-report",
+      "title": "LayerZero Publishes Q4 Cross-Chain Verification Metrics for Tokenized RWA Transfers",
+      "body": "On {{T-36d_LONG}}, LayerZero released quarterly telemetry covering cross-chain Decentralized Verifier Network (DVN) message volume for institutional RWA issuers including Ondo USDY bridges across Ethereum, Mantle, Arbitrum, and Solana. Multi-party DVN quorums processed over $920 million in cross-chain RWA transfers with zero settlement halts.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51828
+    },
+    {
+      "item_id": "ITM-HIST-S33-007",
+      "source_id": "S23",
+      "external_id": "aave-gov-temp-check-tbill-oracle-s33-007",
+      "url": "https://governance.aave.com/t/temp-check-tokenized-treasury-collateral-oracle-parameters/19842",
+      "title": "[TEMP CHECK] Standardized NAV Oracle Heartbeat Parameters for Tokenized Treasury Collateral",
+      "body": "Risk contributors on the Aave governance forum posted a temperature check on {{T-45d_LONG}} proposing standardized NAV oracle deviation thresholds and weekend staleness guards for permissioned tokenized U.S. Treasury pools. Delegates discussed liquidation buffer sizing relative to T+0 redemption windows.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64790
+    },
+    {
+      "item_id": "ITM-HIST-S33-008",
+      "source_id": "S19",
+      "external_id": "ft-benji-fobxx-l2-p2p-transfers-s33-008",
+      "url": "https://www.franklintempleton.com/press-releases/franklin-templeton-enables-intraday-l2-benji-transfers",
+      "title": "Franklin Templeton Enables Automated Intraday Peer-to-Peer Benji Transfers on EVM Layer-2s",
+      "body": "SAN MATEO, Calif., {{T-54d_LONG}} — Franklin Templeton introduced automated intraday peer-to-peer wallet transfers for institutional holders of its OnChain U.S. Government Money Fund (FOBXX) via the Benji platform on Arbitrum and Base, reducing settlement friction for on-chain treasury managers.",
+      "published_offset_min": -77760,
+      "observed_offset_min": -77749
+    },
+    {
+      "item_id": "ITM-HIST-S33-009",
+      "source_id": "S31",
+      "external_id": "bbg-short-tbill-yields-eu-treasurers-s33-009",
+      "url": "https://www.bloomberg.com/news/articles/{{T-63d_ISO}}/european-corporate-treasurers-weigh-tokenized-treasury-wrappers",
+      "title": "Short-Dated Treasury Yields Near 4.2% Draw European Corporate Treasurers to Tokenized Cash Funds",
+      "body": "With 3-month U.S. Treasury bill yields holding between 4.1% and 4.3%, European corporate cash managers and digital asset trading firms have increased allocations to regulated tokenized money market wrappers, Bloomberg reported on {{T-63d_LONG}}. Custodians cited compliance onboarding and weekend liquidity as primary selection criteria.",
+      "published_offset_min": -90720,
+      "observed_offset_min": -90710
+    },
+    {
+      "item_id": "ITM-HIST-S33-010",
+      "source_id": "S28",
+      "external_id": "anchorage-tokenized-treasury-custody-s33-010",
+      "url": "https://www.anchorage.com/press-room/anchorage-digital-expands-tokenized-treasury-custody-support",
+      "title": "Anchorage Digital Expands Qualified Custody Support for Tokenized U.S. Treasury Assets",
+      "body": "SAN FRANCISCO, {{T-74d_LONG}} — Anchorage Digital Bank announced expanded qualified custody and collateral tri-party workflows for regulated tokenized Treasury tokens, enabling institutional asset managers to pledge on-chain T-bill shares while maintaining segregated bank-grade custody.",
+      "published_offset_min": -106560,
+      "observed_offset_min": -106548
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -91,9 +193,480 @@
         "vesting"
       ],
       "body": "Tokenomist — Ondo (ONDO) Unlock Tracker\nCurrent Circulating Supply: 3,160,000,000 ONDO (31.6% of 10B total)\nNext Major Cliff Unlock: January 18, 2027 (in 18 days)\nUnlock Size: 1,940,000,000 ONDO (~$1.20B at $0.62, representing 61.4% of current circulating supply)\nBreakdown: Ecosystem Growth (792M ONDO), Protocol Development (825M ONDO), Private Sales (323M ONDO).\n"
+    },
+    {
+      "id": "s33-bg-01-ondo-docs-ousg",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/qualified-access-products/ousg/overview",
+      "title": "OUSG Overview & Product Structure — Ondo Finance Documentation",
+      "snippet": "Technical and legal documentation for Ondo Short-Term US Government Treasuries (OUSG), covering Qualified Purchaser onboarding, instant USDC mint/redeem, and fee terms.",
+      "published_at": "-26d",
+      "keywords": [
+        "ondo",
+        "ousg",
+        "docs",
+        "treasury",
+        "fees",
+        "issuer",
+        "buidl",
+        "whitelist",
+        "aum"
+      ],
+      "body": "Ondo Finance Documentation — OUSG (Ondo Short-Term US Government Treasuries)\nLast updated: {{T-26d_LONG}}\n\nProduct Summary:\nOUSG provides liquid exposure to short-term U.S. Treasuries and institutional money market funds (including BlackRock's BUIDL and direct T-bill portfolios) for verified Qualified Purchasers.\nLegal & Operational Structure:\n- Fund Manager & Administrator: Ondo Finance Inc. (Delaware corporation) and affiliated investment management entities.\n- Compliance Registry (Ethereum Mainnet): 0xcf6958D69d535FD03BD6Df3F4fe6CDcd127D97df (enforces on-chain transfer restrictions to allowlisted institutional addresses).\n- Supported Networks: Ethereum Mainnet, Polygon, Solana, and XRP Ledger; 24/7 instant minting and redemptions via USDC liquidity reserves on Ethereum.\n- Fee Schedule: 0.15% annualized management fee charged at the fund level (plus underlying third-party fund expense ratios where applicable)."
+    },
+    {
+      "id": "s33-bg-02-ondo-docs-usdy",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/general-access-products/usdy/overview",
+      "title": "USDY Overview & Collateral Structure — Ondo Finance Documentation",
+      "snippet": "Documentation for Ondo US Dollar Yield (USDY), a tokenized note secured by short-term US Treasuries and bank deposits for non-US investors.",
+      "published_at": "-32d",
+      "keywords": [
+        "ondo",
+        "usdy",
+        "docs",
+        "treasury",
+        "yield",
+        "ankura",
+        "spv",
+        "fees",
+        "aum"
+      ],
+      "body": "Ondo Finance Documentation — USDY (Ondo US Dollar Yield)\nLast updated: {{T-32d_LONG}}\n\nProduct Summary:\nUSDY is a tokenized note secured by short-term U.S. Treasuries and bank demand deposits, offered exclusively to eligible non-U.S. individual and institutional investors.\nIssuer & Collateral Oversight:\n- Issuer Entity: Ondo USDY LLC, a bankruptcy-remote Delaware LLC structured to ring-fence collateral assets from Ondo Finance Inc. corporate liabilities.\n- Collateral Agent: Ankura Trust Company serves as independent collateral agent and publishes monthly reserve attestations.\n- Multi-Chain Support: Deployed natively or bridged across Ethereum, Solana, Mantle, Arbitrum, Sui, Aptos, and BNB Chain.\n- Yield Mechanics: Monthly APY is set in advance based on prevailing U.S. Treasury yields net of issuer spread (up to 0.35% annualized) retained by Ondo USDY LLC / Ondo Finance Inc."
+    },
+    {
+      "id": "s33-bg-03-ondo-dao-tally",
+      "phase": 0,
+      "url": "https://www.tally.xyz/gov/ondo-dao",
+      "title": "Ondo DAO Governance — Tally",
+      "snippet": "On-chain governance dashboard for Ondo DAO (Governor Bravo). Proposal threshold 100M ONDO, quorum 1M ONDO, 3-day voting period, governing Flux Finance and DAO treasury.",
+      "published_at": "-18d",
+      "keywords": [
+        "ondo",
+        "dao",
+        "tally",
+        "governance",
+        "flux",
+        "quorum",
+        "proposals",
+        "token"
+      ],
+      "body": "Tally — Ondo DAO On-Chain Governance Portal\nSnapshot Date: {{T-18d_LONG}}\n\nGovernance Contract Architecture: Compound Governor Bravo fork on Ethereum Mainnet.\nActive Governance Parameters:\n- Governance Token: ONDO (0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3), 1 ONDO = 1 vote.\n- Proposal Threshold: 100,000,000 ONDO | Quorum: 1,000,000 ONDO | Voting Period: 3 days | Timelock Delay: 1 day.\nScope of On-Chain Control:\nOndo DAO controls smart contract parameters for Flux Finance (lending markets, fToken interest rate models, reserve factors, emergency pause guardians) and manages DAO community treasury grants.\nRecent Executed Proposals:\n- OIP-18 ({{T-34d_SHORT}}): Updated Flux Finance fUSDC kink utilization and base borrow rate curve (Passed, 148.2M FOR).\n- OIP-17 ({{T-61d_SHORT}}): Adjusted OUSG NAV oracle heartbeat tolerance on Flux Finance (Passed, 132.7M FOR)."
+    },
+    {
+      "id": "s33-bg-04-flux-forum-index",
+      "phase": 0,
+      "url": "https://forum.fluxfinance.com/c/governance/5",
+      "title": "Governance — Ondo DAO & Flux Finance Forum",
+      "snippet": "Community discussion threads for Ondo DAO and Flux Finance governance proposals, interest rate updates, oracle configurations, and delegate reports.",
+      "published_at": "-14d",
+      "keywords": [
+        "ondo",
+        "flux",
+        "forum",
+        "governance",
+        "dao",
+        "oip",
+        "delegates",
+        "ousg"
+      ],
+      "body": "Ondo DAO & Flux Finance Governance Forum — Latest Topics\nUpdated: {{T-14d_LONG}}\n\n1. [Delegate Report] Q4 Voting Participation & Flux Market Utilization Summary — Posted {{T-14d_SHORT}} (19 replies, 1.4k views)\n   Summary of Flux Finance TVL (~$68M across fUSDC/fUSDT/fOUSG markets), borrow utilization trends, and active delegate voting weights.\n2. [Discussion] Potential Support for Additional Cross-Chain Bridges for Flux Lending Markets — Posted {{T-27d_SHORT}} (31 replies, 2.2k views)\n   Contributors evaluated LayerZero OFT liquidity routing and risk caps for multi-chain stablecoin lending pools.\n3. [OIP-18] Flux Finance fUSDC Interest Rate Model Calibration — Posted {{T-42d_SHORT}} (24 replies, Executed)\n   Aligned stablecoin borrow rate slopes with prevailing 4.2% T-bill yields to preserve lender utilization.\n4. [OIP-17] Chainlink OUSG Price Feed Heartbeat Update — Posted {{T-68d_SHORT}} (14 replies, Executed)"
+    },
+    {
+      "id": "s33-bg-05-etherscan-ondo",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "title": "Ondo (ONDO) Token Tracker | Etherscan",
+      "snippet": "Ondo (ONDO) ERC-20 Token Tracker on Ethereum. Contract 0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3. Total Supply 10,000,000,000 ONDO, 18 decimals, price $0.62.",
+      "published_at": "-11d",
+      "keywords": [
+        "etherscan",
+        "ondo",
+        "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "erc20",
+        "supply",
+        "holders",
+        "contract"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker: Ondo (ONDO)\nSnapshot Date: {{T-11d_LONG}}\nContract Address: 0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3 (Ethereum Mainnet)\nToken Standard: ERC-20 (ERC20Votes, Burnable, Verified Source) | Decimals: 18\nMax Total Supply: 10,000,000,000 ONDO | Circulating Supply: 3,160,000,000 ONDO (31.6%)\nReference Price: $0.62 | Circulating Market Cap: $1,959,200,000 | Fully Diluted Valuation: $6,200,000,000\nHolders: 168,420 addresses\nTop Holder Distribution:\n- Ondo Foundation & Vesting Escrow Contracts: ~64.2% of total supply (locked under multi-year annual cliff schedules)\n- Major Exchange Cold/Hot Custody (Coinbase, Binance, OKX, Upbit, Bybit): ~18.9% of total supply\n- Ondo DAO Treasury & Ecosystem Multi-Sigs: ~4.1% of total supply"
+    },
+    {
+      "id": "s33-bg-06-defillama-emissions-docs",
+      "phase": 0,
+      "url": "https://docs.llama.fi/api-reference/unlocks-emissions",
+      "title": "Unlocks & Emissions Dataset Endpoints — DeFiLlama Documentation",
+      "snippet": "API reference for DeFiLlama token unlock datasets at defillama-datasets.llama.fi/emissions/{slug}, including allocation bucket schemas and slug conventions.",
+      "published_at": "-52d",
+      "keywords": [
+        "defillama",
+        "emissions",
+        "unlocks",
+        "api",
+        "dataset",
+        "vesting",
+        "ondo-finance",
+        "slug"
+      ],
+      "body": "DeFiLlama Developer Documentation — Unlocks & Emissions API\nLast updated: {{T-52d_LONG}}\n\nDeFiLlama serves structured token unlock and vesting curves via public JSON endpoints at https://defillama-datasets.llama.fi/emissions/{slug}.\nSchema Overview:\n- documentedData.data contains an array of allocation buckets (e.g., Ecosystem Growth, Protocol Development, Private Sales, Community Access Sale).\n- Each bucket lists Unix timestamps and cumulative unlocked token balances; discrete cliff unlocks appear as step-function increases between adjacent timestamps.\n- Protocol slugs in the emissions namespace (such as ondo-finance, ethena, aave, layerzero) are maintained independently from TVL and fees adapter slugs.\n- Data reflects documented vesting schedules and does not measure secondary market selling or OTC lockup extensions."
+    },
+    {
+      "id": "s33-bg-07-coindesk-rwa-treasury-aum-race",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-9d_SLASH}}/tokenized-treasury-aum-competition-blackrock-ondo-franklin/",
+      "title": "Tokenized U.S. Treasury AUM Competition Intensifies as BlackRock, Ondo, and Franklin Vie for Institutional Flows",
+      "snippet": "{{T-9d_LONG}} — Combined tokenized Treasury assets climbed above $11.6B in December as institutional desks weigh BlackRock BUIDL, Ondo OUSG/USDY, and Franklin Templeton FOBXX.",
+      "published_at": "-9d",
+      "keywords": [
+        "ondo",
+        "aum",
+        "ousg",
+        "usdy",
+        "treasury",
+        "tokenized",
+        "blackrock",
+        "buidl",
+        "institutional",
+        "rwa"
+      ],
+      "body": "CoinDesk — Markets\nPublished: {{T-9d_LONG}}, 14:20 UTC\n\nCompetition across tokenized U.S. Treasury products accelerated through the fourth quarter as institutional prime brokers, crypto market makers, and offshore corporate treasuries shifted idle stablecoin balances into yield-bearing T-bill tokens.\nAccording to sector trackers, BlackRock's BUIDL maintained the single-fund lead near $3.8 billion, while Ondo Finance's combined OUSG and USDY balances stood near $3.7 billion across Ethereum, Solana, and Mantle. Franklin Templeton's FOBXX and Superstate's USTB rounded out the top four issuers.\nMarket participants noted that distribution partnerships with regional custodian banks and 24/7 USDC redemption rails have become the primary differentiators for capturing institutional treasury mandates going into 2027."
+    },
+    {
+      "id": "s33-bg-08-theblock-ondo-europe-expansion",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/443210/ondo-finance-european-institutional-custody-mica-strategy",
+      "title": "Ondo Finance Targets European Institutional Custody and Passported Distribution Ahead of 2027",
+      "snippet": "{{T-15d_LONG}} — Ondo Finance outlined plans to broaden European institutional access to tokenized Treasuries and global markets rails through regional bank custody integrations.",
+      "published_at": "-15d",
+      "keywords": [
+        "ondo",
+        "european",
+        "bank",
+        "custody",
+        "institutional",
+        "ousg",
+        "usdy",
+        "mica",
+        "treasury"
+      ],
+      "body": "The Block — Institutional Markets\nPublished: {{T-15d_LONG}}, 16:05 UTC\n\nOndo Finance has stepped up institutional business development across Europe in recent months, focusing on cross-border regulatory passporting and direct connectivity with regulated European digital asset custodians.\nCompany executives speaking at an institutional RWA conference in Zurich highlighted growing demand from European family offices, asset managers, and treasury desks seeking dollar-denominated short-term government bond exposure settled on public blockchains.\nAnalysts noted that onboarding traditional European custodian banks typically involves multi-month legal, compliance, and smart contract whitelisting reviews before client allocations begin moving on-chain."
+    },
+    {
+      "id": "s33-bg-09-rwa-xyz-treasury-dashboard",
+      "phase": 0,
+      "url": "https://app.rwa.xyz/treasuries",
+      "title": "Tokenized U.S. Treasuries Market Overview — RWA.xyz",
+      "snippet": "Sector snapshot showing $11.82B total tokenized US Treasury value across issuers: BlackRock BUIDL ($3.85B), Ondo OUSG + USDY ($3.72B), Franklin FOBXX ($1.15B), Superstate USTB ($790M).",
+      "published_at": "-7d",
+      "keywords": [
+        "rwa",
+        "treasury",
+        "aum",
+        "ondo",
+        "ousg",
+        "usdy",
+        "buidl",
+        "fobxx",
+        "tvl",
+        "yield"
+      ],
+      "body": "RWA.xyz — Tokenized U.S. Treasuries Dashboard Snapshot\nData as of: {{T-7d_LONG}}\n\nTotal Sector Value: $11.82 Billion (+14.6% 30d) | Average Yield to Maturity: 4.18% | Weighted Avg Maturity: 0.14 yrs\nTop Issuers by Circulating Asset Value:\n1. BlackRock USD Institutional Digital Liquidity Fund (BUIDL): $3.85B (Ethereum, Arbitrum, Optimism, Polygon, Solana, Avalanche, Aptos)\n2. Ondo Finance Combined (OUSG $1.94B + USDY $1.78B): $3.72B (Ethereum, Solana, Mantle, Arbitrum, Polygon, Sui)\n3. Franklin OnChain U.S. Government Money Fund (FOBXX): $1.15B (Stellar, Polygon, Arbitrum, Base, Avalanche)\n4. Superstate Short Duration U.S. Government Securities Fund (USTB): $790M (Ethereum)\n5. Hashnote USYC / Circle Institutional: $640M (Ethereum)"
+    },
+    {
+      "id": "s33-bg-10-messari-rwa-token-models",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-tokenized-treasuries-q4-2026",
+      "title": "State of Tokenized Treasuries Q4 2026: Issuer Economics and Protocol Governance — Messari",
+      "snippet": "{{T-38d_LONG}} — Messari quarterly research comparing legal structures, management fee flows, and token governance scopes across Ondo, Maple, Centrifuge, and Sky.",
+      "published_at": "-38d",
+      "keywords": [
+        "messari",
+        "ondo",
+        "rwa",
+        "treasury",
+        "fees",
+        "revenue",
+        "governance",
+        "ousg",
+        "usdy",
+        "tokenomics"
+      ],
+      "body": "Messari Research — State of Tokenized Treasuries (Q4 2026)\nPublished: {{T-38d_LONG}}\n\nAcross the tokenized real-world asset sector, protocol economics diverge sharply between corporate asset-management issuers and on-chain credit protocols.\n- Sky (formerly MakerDAO) routes net surplus from its RWA Treasury portfolio directly into smart-contract surplus buffers and protocol buyback modules.\n- Maple Finance and Centrifuge split origination and management spreads between delegates, treasury reserves, and staked governance mechanisms.\n- Ondo Finance operates regulated investment products (OUSG via Ondo Finance Inc., USDY via Ondo USDY LLC) where fund-level management fees (0.15% on OUSG; up to 0.35% spread on USDY) fund corporate issuer operations and legal compliance, while the ONDO token functions as the governance asset for Ondo DAO and Flux Finance.\nInstitutional investors evaluating RWA tokens frequently track both asset-under-management growth and the contractual relationship between issuer entities and DAO treasuries."
+    },
+    {
+      "id": "s33-bg-11-theblock-q1-token-unlocks-calendar",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/442885/major-crypto-token-unlocks-watch-q1-2027",
+      "title": "Major Crypto Token Unlocks on Traders' Radar Entering Q1 2027",
+      "snippet": "{{T-18d_LONG}} — Market desks review Q1 2027 cliff and linear vesting schedules across Sui, Arbitrum, LayerZero, Ethena, Ondo, and Worldcoin.",
+      "published_at": "-18d",
+      "keywords": [
+        "unlock",
+        "unlocks",
+        "vesting",
+        "cliff",
+        "q1",
+        "2027",
+        "ondo",
+        "ethena",
+        "layerzero",
+        "supply"
+      ],
+      "body": "The Block — Markets\nPublished: {{T-18d_LONG}}, 13:45 UTC\n\nDerivatives desks and liquidity providers are preparing for a heavy slate of scheduled token unlocks across major DeFi, RWA, and Layer-1 ecosystems during the first quarter of 2027.\nRecurring monthly releases continue for Arbitrum (ARB), Sui (SUI), and Aptos (APT), while annual January vesting milestones are approaching for several 2024-vintage token launches including Ondo Finance (ONDO) alongside upcoming ecosystem tranches for Ethena (ENA) and LayerZero (ZRO).\nTrading desks noted that large cliff unlocks often see elevated perpetual futures open interest and OTC block negotiations weeks ahead of the formal smart-contract release date, though realized spot distribution varies widely by holder cohort."
+    },
+    {
+      "id": "s33-bg-12-reuters-eu-banks-tokenized-cash",
+      "phase": 0,
+      "url": "https://www.reuters.com/markets/europe/european-banks-expand-tokenized-treasury-custody-rails-{{T-21d_ISO}}/",
+      "title": "European Banks Expand Digital Custody Rails for Tokenized Money Market and Treasury Funds",
+      "snippet": "{{T-21d_LONG}} — Major European lenders and clearing custodians are integrating tokenized Treasury and money market fund settlement rails under MiCA custody standards.",
+      "published_at": "-21d",
+      "keywords": [
+        "european",
+        "bank",
+        "banks",
+        "custody",
+        "tokenized",
+        "treasury",
+        "aum",
+        "mica",
+        "institutional",
+        "settlement"
+      ],
+      "body": "Reuters — European Financial Markets\nPublished: {{T-21d_LONG}}, 09:30 UTC\n\nFRANKFURT/LONDON, {{T-21d_LONG}} (Reuters) — Several major European commercial banks and securities custodians have accelerated rollouts of institutional digital asset custody rails designed to hold tokenized U.S. Treasury and euro money market fund shares.\nFollowing full implementation of the EU's Markets in Crypto-Assets (MiCA) framework for crypto-asset service providers, bank custody units including Societe Generale-FORGE, Standard Chartered's Zodia Custody, and German regulated custodians have expanded wallet segregation and DvP settlement capabilities for institutional clients.\nBank executives said corporate treasurers increasingly request 24/7 collateral mobility across tokenized short-term government debt funds without moving assets outside regulated banking custody perimeters."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s33-api-01-llama-emissions-ondo",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ondo Finance",
+        "gecko_id": "ondo-finance",
+        "token": "ethereum:0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Community Access Sale",
+              "data": [
+                {
+                  "timestamp": 1705536000,
+                  "unlocked": 200000000
+                },
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 200000000
+                }
+              ]
+            },
+            {
+              "label": "Ecosystem Growth",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 1020000000
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 1812000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 2604000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 3396000000
+                }
+              ]
+            },
+            {
+              "label": "Protocol Development",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 825000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 1650000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 2475000000
+                }
+              ]
+            },
+            {
+              "label": "Private Sales",
+              "data": [
+                {
+                  "timestamp": 1737158400,
+                  "unlocked": 0
+                },
+                {
+                  "timestamp": 1768694400,
+                  "unlocked": 323000000
+                },
+                {
+                  "timestamp": 1800230400,
+                  "unlocked": 646000000
+                },
+                {
+                  "timestamp": 1831766400,
+                  "unlocked": 969000000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s33-api-02-llama-emissions-ethena",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Ethena",
+        "gecko_id": "ethena",
+        "token": "ethereum:0x57e114b691db790c35207b2e685d4a43181e6061",
+        "documentedData": {
+          "data": [
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 1125000000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 2250000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 3375000000
+                }
+              ]
+            },
+            {
+              "label": "Investors",
+              "data": [
+                {
+                  "timestamp": 1743552000,
+                  "unlocked": 937500000
+                },
+                {
+                  "timestamp": 1775088000,
+                  "unlocked": 1875000000
+                },
+                {
+                  "timestamp": 1806624000,
+                  "unlocked": 2812500000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s33-api-03-llama-protocol-ondo",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "2446",
+        "name": "Ondo Finance",
+        "symbol": "ONDO",
+        "category": "RWA",
+        "gecko_id": "ondo-finance",
+        "url": "https://ondo.finance",
+        "chains": [
+          "Ethereum",
+          "Solana",
+          "Mantle",
+          "Arbitrum",
+          "Polygon",
+          "Sui"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 2910000000,
+          "Solana": 460000000,
+          "Mantle": 175000000,
+          "Arbitrum": 92000000,
+          "Polygon": 48000000,
+          "Sui": 35000000
+        },
+        "tvl": [
+          {
+            "date": 1796860800,
+            "totalLiquidityUSD": 3540000000
+          },
+          {
+            "date": 1797465600,
+            "totalLiquidityUSD": 3620000000
+          },
+          {
+            "date": 1798070400,
+            "totalLiquidityUSD": 3720000000
+          }
+        ],
+        "mcap": 1959200000
+      }
+    },
+    {
+      "id": "s33-api-04-coingecko-ondo",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ondo-finance",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ondo-finance",
+        "symbol": "ondo",
+        "name": "Ondo",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+        "categories": [
+          "Real World Assets (RWA)",
+          "Ethereum Ecosystem",
+          "DeFi"
+        ],
+        "market_data": {
+          "current_price": {
+            "usd": 0.62
+          },
+          "market_cap": {
+            "usd": 1959200000
+          },
+          "fully_diluted_valuation": {
+            "usd": 6200000000
+          },
+          "total_volume": {
+            "usd": 148500000
+          },
+          "circulating_supply": 3160000000.0,
+          "total_supply": 10000000000.0,
+          "max_supply": 10000000000.0,
+          "price_change_percentage_24h": 1.14,
+          "price_change_percentage_7d": -2.35
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

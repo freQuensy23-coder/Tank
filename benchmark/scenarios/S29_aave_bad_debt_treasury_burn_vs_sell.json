@@ -31,6 +31,108 @@
       "event_return_pct": -0.4
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S29-001",
+      "source_id": "S23",
+      "external_id": "aave-gov-afc-q4-buyback-report-s29-001",
+      "url": "https://governance.aave.com/t/arfc-aave-finance-committee-q4-2026-treasury-and-buyback-execution-report/26108",
+      "title": "[ARFC] Aave Finance Committee Q4 2026 Treasury & Buyback Execution Report",
+      "body": "Aave Governance Forum ({{T-6d_LONG}}) — TokenLogic and the Aave Finance Committee (AFC) published the scheduled Q4 treasury operations summary. Open-market AAVE purchases averaged $1.0 million per week across CowSwap TWAP and aggregator venues, bringing year-to-date acquisitions into the Ecosystem Reserve to 192,400 AAVE. Collector balances across Ethereum, Arbitrum, Base, and Optimism continued accumulating from V3 reserve factors and GHO borrow interest.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8631
+    },
+    {
+      "item_id": "ITM-HIST-S29-002",
+      "source_id": "S34",
+      "external_id": "theblock-eth-lending-tvl-scorecard-s29-002",
+      "url": "https://www.theblock.co/post/440615/ethereum-defi-lending-tvl-aave-morpho-spark-q4",
+      "title": "Ethereum DeFi Lending TVL Holds Above $34B as Aave V3, Morpho, and Spark Compete on Stablecoin Rates",
+      "body": "The Block ({{T-10d_LONG}}) — Total deposits across Ethereum lending markets held near $34.2 billion over the past week, led by Aave V3 Ethereum Core and Prime instances at $17.9 billion in net deposits and $8.6 billion in active borrows. Morpho Blue curated vaults reached $4.4 billion on mainnet while SparkLend maintained $3.1 billion, with USDC borrow APRs stabilizing between 5.1% and 5.8%.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14392
+    },
+    {
+      "item_id": "ITM-HIST-S29-003",
+      "source_id": "S25",
+      "external_id": "github-aave-v3-origin-v3-3-2-s29-003",
+      "url": "https://github.com/aave-dao/aave-v3-origin/releases/tag/v3.3.2",
+      "title": "aave-dao/aave-v3-origin Release v3.3.2: Reserve Deficit Accounting Views and Liquidation Precision Updates",
+      "body": "GitHub Release v3.3.2 ({{T-15d_LONG}}) — Maintenance release by BGD Labs for aave-v3-origin smart contracts. Updates `Pool.getReserveDeficit` view helpers, standardizes `eliminateReserveDeficit` access checks for Umbrella and governance executor contracts, and trims calldata overhead for Ethereum Core and Layer-2 pool deployments.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21590
+    },
+    {
+      "item_id": "ITM-HIST-S29-004",
+      "source_id": "S24",
+      "external_id": "snapshot-aavedao-emode-wsteth-cbeth-s29-004",
+      "url": "https://snapshot.org/#/aavedao.eth/proposal/0x8b41c92a7f0e4b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a5590",
+      "title": "Snapshot Closed: [ARFC] Adjust E-Mode LTV and Reserve Factors for wstETH and cbETH on Aave V3 Ethereum Core",
+      "body": "Snapshot aavedao.eth ({{T-20d_LONG}}) — Off-chain temperature check closed with 692,400 AAVE (98.4%) voting YAE and 11,250 AAVE voting NAE. The Chaos Labs risk proposal trims borrow-side reserve factors on correlated liquid staking pairs and aligns liquidation thresholds between Ethereum Core and Ethereum Prime instances.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28791
+    },
+    {
+      "item_id": "ITM-HIST-S29-005",
+      "source_id": "S33",
+      "external_id": "coindesk-eth-staking-queue-etf-flows-s29-005",
+      "url": "https://www.coindesk.com/markets/{{T-26d_SLASH}}/ethereum-staking-queue-normalizes-eth-holds-3100/",
+      "title": "Ethereum Staking Queue Normalizes as ETH Holds Near $3,100 Amid Steady Spot ETF Inflows",
+      "body": "CoinDesk ({{T-26d_LONG}}) — Ether traded in a narrow band around $3,100 as validator entry and exit queues balanced below 24 hours on Ethereum mainnet. Spot ETH exchange-traded products logged $214 million in net weekly inflows while Layer-2 blob fee revenue recovered alongside elevated DEX routing volume.",
+      "published_offset_min": -37440,
+      "observed_offset_min": -37430
+    },
+    {
+      "item_id": "ITM-HIST-S29-006",
+      "source_id": "S23",
+      "external_id": "morpho-forum-bad-debt-isolation-lst-s29-006",
+      "url": "https://forum.morpho.org/t/risk-review-bad-debt-isolation-and-curator-caps-across-lst-markets/4182",
+      "title": "Morpho DAO Risk Review: Bad-Debt Isolation and Curator Vault Caps Across Long-Tail LST Markets",
+      "body": "Morpho Governance Forum ({{T-32d_LONG}}) — Risk curators Gauntlet and Steakhouse Financial published a comparative assessment of bad-debt socialization in isolated lending markets versus pooled reserve backstops. The report outlined stricter supply cap tiers and oracle circuit breakers for cross-chain wrapped and restaked ETH assets across Ethereum and Base vaults.",
+      "published_offset_min": -46080,
+      "observed_offset_min": -46070
+    },
+    {
+      "item_id": "ITM-HIST-S29-007",
+      "source_id": "S29",
+      "external_id": "x-aave-gho-supply-245m-umbrella-s29-007",
+      "url": "https://x.com/aave/status/2001800000000029007",
+      "title": "@aave: GHO circulating supply surpasses 245M as cross-chain facilitators expand on Arbitrum and Base",
+      "body": "@aave posted on X ({{T-40d_LONG}}): GHO circulating supply crossed 245 million across Ethereum, Arbitrum, and Base with secondary market peg stability holding within 12 bps of $1.00. Umbrella staking pools for aEthUSDC, aEthUSDT, aEthWETH, and GHO have reached $580M in combined deposits under the upgraded Aavenomics backstop architecture.",
+      "published_offset_min": -57600,
+      "observed_offset_min": -57592
+    },
+    {
+      "item_id": "ITM-HIST-S29-008",
+      "source_id": "S34",
+      "external_id": "theblock-aave-aip-541-service-providers-s29-008",
+      "url": "https://www.theblock.co/post/435210/aave-dao-approves-aip-541-service-provider-budgets-collector",
+      "title": "Aave DAO Approves AIP-541 to Renew Service Provider Streams and Consolidate Collector Stablecoins",
+      "body": "The Block ({{T-49d_LONG}}) — Aave governance passed AIP-541 authorizing six-month budget renewals for core service providers including BGD Labs, Chaos Labs, LlamaRisk, TokenLogic, and the Aave Chan Initiative. Payments are streamed from existing Collector aEthUSDC and aEthUSDT reserves rather than Ecosystem Reserve AAVE allocations.",
+      "published_offset_min": -70560,
+      "observed_offset_min": -70550
+    },
+    {
+      "item_id": "ITM-HIST-S29-009",
+      "source_id": "S12",
+      "external_id": "kraken-margin-haircut-aave-uni-crv-s29-009",
+      "url": "https://blog.kraken.com/product/cross-margin-collateral-schedule-q4-2026",
+      "title": "Kraken Pro Updates Cross-Margin Collateral Haircuts for AAVE, UNI, and CRV",
+      "body": "Kraken ({{T-59d_LONG}}) — Kraken Pro updated cross-margin collateral weights and borrow limits for Ethereum DeFi spot pairs, setting AAVE collateral weight to 75% and adjusting UNI and CRV tier thresholds in line with 30-day orderbook depth. Spot trading and ERC-20 funding rails remain unchanged.",
+      "published_offset_min": -84960,
+      "observed_offset_min": -84950
+    },
+    {
+      "item_id": "ITM-HIST-S29-010",
+      "source_id": "S33",
+      "external_id": "coindesk-defi-risk-stewards-lst-bridge-collateral-s29-010",
+      "url": "https://www.coindesk.com/tech/{{T-71d_SLASH}}/defi-risk-stewards-reassess-cross-chain-lst-bridge-collateral/",
+      "title": "DeFi Risk Stewards Reassess Cross-Chain LST Bridge Collateral Following Spring Restaking Incidents",
+      "body": "CoinDesk ({{T-71d_LONG}}) — Major Ethereum lending protocols including Aave, Euler, Spark, and Compound tightened bridge-wrapped restaking collateral parameters over the second half of 2026. Risk providers expanded automated freeze guardians, exchange-rate CAPO ceilings, and dedicated bad-debt coverage modules across mainnet and rollup deployments.",
+      "published_offset_min": -102240,
+      "observed_offset_min": -102230
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -113,9 +215,602 @@
         "bailout"
       ],
       "body": "AAVE tumbled nearly 8% after social alerts highlighted a $123 million outflow from Aave's treasury to plug bad debt on Ethereum V3. Several leveraged accounts dumped AAVE perpetuals fearing dilution or reduced future buybacks as the DAO absorbs the nine-figure hit.\n"
+    },
+    {
+      "id": "s29-app-aave-gov-565",
+      "phase": 1,
+      "url": "https://app.aave.com/governance/proposal/565",
+      "title": "Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance",
+      "snippet": "Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Transfers 39,639 aEthWETH from Collector to clear V3 Ethereum Core WETH deficit.",
+      "published_at": "0m",
+      "keywords": [
+        "aave",
+        "proposal 565",
+        "aip-565",
+        "governance",
+        "39639",
+        "weth",
+        "collector",
+        "deficit"
+      ],
+      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH (from pre-execution balance of 48,210 aEthWETH) to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Scheduled partner recovery inflows of 8,400 WETH from DeFi United settlement escrow replenish Collector reserves over Q1 2027.\n\nToken & Treasury Accounting:\n- AAVE minted: 0 | AAVE sold or slashed from Safety Module / Ecosystem Reserve: 0\n- Post-execution Collector balances: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
+    },
+    {
+      "id": "s29-app-aave-gov-565-query",
+      "phase": 1,
+      "searchable": false,
+      "url": "https://app.aave.com/governance/proposal",
+      "title": "Aave Governance V3 — Proposal 565: V3 Ethereum Core WETH Deficit Clearance",
+      "snippet": "Executed (Block 26,745,210) — 814,220 AAVE For (99.18%) | Clears 39,639 WETH deficit from Collector aEthWETH reserves.",
+      "published_at": "0m",
+      "keywords": [
+        "aave",
+        "proposal 565",
+        "aip-565",
+        "governance",
+        "weth",
+        "deficit"
+      ],
+      "body": "Aave Governance V3 Portal — Proposal #565\nTitle: AIP-565: V3 Ethereum Core WETH Deficit Clearance\nStatus: Executed | Executor: Short Executor (Level 1) | Execution Block: 26,745,210\nExecution Tx: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\n\nVoting Results:\n- For (YAE): 814,220 AAVE (99.18%)\n- Against (NAE): 6,730 AAVE (0.82%)\n- Quorum: 320,000 AAVE (Reached)\n\nPayload Actions Executed:\n1. Collector (`0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c`) transfers 39,639.00 aEthWETH to DeficitClearanceExecutor.\n2. `Pool.eliminateReserveDeficit(WETH, 39639e18)` executed on Aave V3 Ethereum Core Pool (`0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`), reducing remaining WETH deficit to 0.\n3. Partner recovery contributions from DeFi United settlement escrow (8,400 WETH) replenish the Collector over Q1 2027.\n- AAVE minted: 0 | AAVE sold or slashed: 0 | Remaining Collector reserves: ~8,571 aEthWETH + $67.55M in aEthUSDC/aEthUSDT."
+    },
+    {
+      "id": "s29-blockscout-exec",
+      "phase": 1,
+      "searchable": false,
+      "url": "https://blockscout.com/eth/mainnet/tx/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "title": "Ethereum Mainnet Transaction 0x565a9c12... — Blockscout",
+      "snippet": "Block 26,745,210 | Success | executeProposal(565) on Aave Governance V3 | 39,639.00 aEthWETH transferred from Collector to V3 Pool.",
+      "published_at": "0m",
+      "keywords": [
+        "blockscout",
+        "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+        "aave",
+        "565",
+        "weth",
+        "deficit"
+      ],
+      "body": "Blockscout Ethereum Mainnet — Transaction Details\nTransaction Hash: 0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565\nStatus: Success | Block: 26,745,210\nTo: 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7 (Aave Governance V3)\nMethod: executeProposal(uint256 proposalId = 565)\n\nERC-20 Token Transfers (1):\n- 39,639.00 aEthWETH From 0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c (Aave Collector) To 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (Aave V3 Pool)\n\nDecoded Event Logs:\n- DeficitCovered(asset=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 [WETH], amount=39639000000000000000000, remainingDeficit=0)\n- ProposalExecuted(proposalId=565)\n\nSummary:\n- AAVE (0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9) transfers in tx: 0\n- DEX router swaps in tx: 0"
+    },
+    {
+      "id": "s29-bg-aave-docs-umbrella",
+      "phase": 0,
+      "url": "https://docs.aave.com/developers/core-contracts/umbrella-and-deficit-elimination",
+      "title": "Aave V3.3 Architecture: Umbrella Safety Module & Reserve Deficit Elimination",
+      "snippet": "Technical reference for Pool.getReserveDeficit, eliminateReserveDeficit, and Umbrella aToken slashing pools on Aave V3.3.",
+      "published_at": "-45d",
+      "keywords": [
+        "aave",
+        "v3",
+        "umbrella",
+        "safety module",
+        "deficit",
+        "bad debt",
+        "eliminatereservedeficit",
+        "collector",
+        "stkaave"
+      ],
+      "body": "Aave V3.3 Technical Documentation — Reserve Deficit Accounting & Umbrella\nLast Updated: {{T-45d_LONG}}\n\n1. Deficit Accounting (`Pool.getReserveDeficit(address asset)`):\nStarting in Aave V3.3, uncovered bad debt generated during liquidation shortfalls is isolated in a per-reserve accounting balance (`_reserves[asset].deficit`) rather than silently accruing across borrower indexes.\n\n2. Deficit Elimination (`Pool.eliminateReserveDeficit(address asset, uint256 amount)`):\nAuthorized deficit-offset contracts (including Umbrella StakeToken controllers and DAO-approved DebtClearance executors) may burn held `aTokens` of the affected reserve to reduce `_reserves[asset].deficit` on a 1:1 underlying basis.\n\n3. Legacy Safety Module (`stkAAVE`) vs. Umbrella:\nUnder Aavenomics, active bad-debt slashing migrated from volatile `stkAAVE` / `stkABPT` pools to native `aToken` Umbrella pools (`aEthUSDC`, `aEthUSDT`, `aEthWETH`, `GHO`). Legacy `stkAAVE` slashing cap was reduced to 0% once Umbrella activation milestones cleared governance."
+    },
+    {
+      "id": "s29-bg-aave-gov-portal",
+      "phase": 0,
+      "url": "https://app.aave.com/governance/",
+      "title": "Aave Governance V3 — Proposals Portal & Executor Parameters",
+      "snippet": "Aave Governance V3 on-chain proposal history, voting power thresholds, and recent executed AIPs across Ethereum mainnet.",
+      "published_at": "-4d",
+      "keywords": [
+        "aave",
+        "governance",
+        "proposal",
+        "aip",
+        "executor",
+        "quorum",
+        "dao"
+      ],
+      "body": "Aave Governance V3 — Ethereum Mainnet Portal Snapshot ({{T-4d_LONG}})\nGovernance Core Contract: 0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7\nShort Executor (Level 1 — Risk, Treasury, Collector Actions): 320,000 AAVE quorum | 3-day voting | 24h timelock.\nLong Executor (Level 2 — Core Token / Governance Upgrades): 2,000,000 AAVE quorum | 10-day voting | 7-day timelock.\n\nRecently Executed Proposals:\n- AIP-562 (Executed {{T-8d_SHORT}}): Ethereum Prime wstETH Supply Cap & Borrow Rate Slope Update (741,100 AAVE For)\n- AIP-561 (Executed {{T-14d_SHORT}}): Q4 Aave Finance Committee Buyback Allowance Renewal (802,900 AAVE For)\n- AIP-560 (Executed {{T-19d_SHORT}}): $45M Collector Stablecoin Reallocation for GHO Liquidity & Prime Markets (754,800 AAVE For)\n- AIP-559 (Executed {{T-21d_SHORT}}): Aave V3 Base Reserve Factor & E-Mode Parameter Sync (688,450 AAVE For)\n- AIP-558 (Executed {{T-29d_SHORT}}): GHO Arbitrum Facilitator Bucket Capacity Increase (719,300 AAVE For)"
+    },
+    {
+      "id": "s29-bg-aave-gov-aavenomics-buyback",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/arfc-aavenomics-buyback-program-q4-2026-review/25814",
+      "title": "[ARFC] Aavenomics Buyback & Distribute — Q4 2026 Execution & Collector Buffer Review",
+      "snippet": "TokenLogic and AFC review Q4 open-market AAVE buybacks ($1M/week), cumulative Ecosystem Reserve inflows, and Collector runway buffers.",
+      "published_at": "-11d",
+      "keywords": [
+        "aave",
+        "buybacks",
+        "aavenomics",
+        "collector",
+        "treasury",
+        "revenue",
+        "afc",
+        "tokenlogic",
+        "ecosystem reserve"
+      ],
+      "body": "Aave Governance Forum — Category: Governance / Finance ({{T-11d_LONG}})\nAuthors: TokenLogic, Aave Finance Committee (AFC)\n\nSummary:\nSince initiating automated AAVE open-market buybacks under the Aavenomics Fee Switch framework, the AFC has deployed $1.0M per week from Collector stablecoin reserves into AAVE via CoW Swap TWAP orders.\n\nKey Figures (as of {{T-11d_SHORT}}):\n- Cumulative 2026 AAVE repurchased: 189,500 AAVE (~$47.0M at current spot)\n- Ecosystem Reserve AAVE balance: 312,000 AAVE\n- Collector non-AAVE liquid reserves: 48,210 aEthWETH + $67.55M in aEthUSDC / aEthUSDT\n- Annualized DAO reserve-factor & GHO net revenue run-rate: ~$138M\n\nDelegate Discussion:\nSeveral delegates asked whether any large one-off treasury deployments from the Collector could prompt the AFC to revisit the $1M/week buyback pace in Q1 2027, while TokenLogic noted stablecoin inflows currently cover both service-provider streams and weekly buybacks."
+    },
+    {
+      "id": "s29-bg-aave-gov-arfc-deficit-options",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/temp-check-ethereum-core-weth-deficit-options-collector-vs-umbrella/24910",
+      "title": "[TEMP CHECK] Options for Retiring the V3 Ethereum Core WETH Deficit: Collector Reserves vs. Umbrella & Staggered Offsets",
+      "snippet": "Service providers outline three governance pathways for clearing the tracked 39,639 WETH accounting deficit on Ethereum Core.",
+      "published_at": "-38d",
+      "keywords": [
+        "aave",
+        "weth",
+        "deficit",
+        "39639",
+        "collector",
+        "umbrella",
+        "bad debt",
+        "kelp",
+        "rseth",
+        "ethereum core"
+      ],
+      "body": "Aave Governance Forum — Category: Risk & Treasury ({{T-38d_LONG}})\nAuthors: ACI, Chaos Labs, LlamaRisk\n\nContext:\nFollowing the April 2026 Kelp DAO rsETH bridge incident, Aave V3 Ethereum Core continues to carry a tracked accounting deficit of 39,639 WETH. Active supplier withdrawals remain unaffected due to deep WETH liquidity, but risk stewards recommend retiring the accounting entry before Q1 2027.\n\nPathways Under Evaluation:\n- Option 1 (Full Collector Offset): Transfer accumulated aEthWETH directly from the Aave Collector to clear the deficit in a single transaction, paired with future recovery inflows from partner settlement escrows.\n- Option 2 (Hybrid Umbrella + Revenue Sweep): Trigger partial slashing on Umbrella aEthWETH stakers while sweeping quarterly reserve-factor fees over 4–6 quarters.\n- Option 3 (Deferred Accounting): Retain the tracked deficit on-chain until external bridge recovery litigation and escrow tranches finalize.\n\nNo formal on-chain AIP payload has been submitted; delegates requested finalized legal escrow documentation before moving to ARFC."
+    },
+    {
+      "id": "s29-bg-kelp-rseth-recovery-framework",
+      "phase": 0,
+      "url": "https://kelpdao.xyz/blog/rseth-bridge-recovery-and-settlement-framework-2026",
+      "title": "Kelp DAO: rsETH Bridge Incident Recovery Framework and Ecosystem Escrow Coordination",
+      "snippet": "Kelp DAO outlines post-incident bridge remediation, legal asset recovery tracks, and multi-party escrow coordination with affected DeFi lending protocols.",
+      "published_at": "-54d",
+      "keywords": [
+        "kelp",
+        "kelpdao",
+        "rseth",
+        "bridge",
+        "recovery",
+        "escrow",
+        "weth",
+        "defi united",
+        "aave",
+        "postmortem"
+      ],
+      "body": "Kelp DAO Official Blog — Security & Recovery Update ({{T-54d_LONG}})\n\nFollowing the April 2026 cross-chain bridge compromise affecting rsETH minting pathways, Kelp DAO migrated cross-chain messaging controls to rate-limited guardian signers and initiated coordinated recovery proceedings alongside security partners and DeFi United.\n\nRecovery & Escrow Architecture:\n1. Recovered and committed partner WETH contributions are ring-fenced inside a multi-party settlement escrow administered under the DeFi United security charter.\n2. Disbursements to impacted Ethereum lending protocols are structured in milestone-verified quarterly tranches beginning in Q1 2027, contingent on independent audit sign-off and counterparty release confirmations.\n3. Individual lending DAOs retain independent discretion over how and when to reconcile internal pool deficit accounting prior to final escrow settlement."
+    },
+    {
+      "id": "s29-bg-defiunited-escrow-notice",
+      "phase": 0,
+      "url": "https://defiunited.org/announcements/cross-chain-recovery-escrow-charter-2026",
+      "title": "DeFi United: Cross-Chain Security Recovery Escrow Charter & Q4 2026 Status",
+      "snippet": "Institutional update on DeFi United's multi-protocol WETH recovery escrow structure, multisig signers, and Q1 2027 tranche release prerequisites.",
+      "published_at": "-27d",
+      "keywords": [
+        "defi united",
+        "escrow",
+        "weth",
+        "recovery",
+        "settlement",
+        "rseth",
+        "kelp",
+        "aave",
+        "q1 2027"
+      ],
+      "body": "DeFi United — Official Charter Notice ({{T-27d_LONG}})\n\nDeFi United confirms that the Cross-Chain Security Recovery Escrow established after spring 2026 bridge incidents has completed initial custodial onboarding with three independent institutional signers.\n\nKey Charter Provisions:\n- Committed settlement tranches denominated in WETH are earmarked for affected Ethereum money markets once participating governance bodies submit verified pool deficit attestations.\n- Scheduled tranche releases are slated for Q1 2027 in two milestone windows; exact block-level disbursement dates remain subject to final legal clearance and counterparty signatures.\n- DeFi United does not directly execute governance proposals or balance-sheet transfers on behalf of participating DAOs."
+    },
+    {
+      "id": "s29-bg-blockworks-aave-treasury-q4",
+      "phase": 0,
+      "url": "https://blockworks.co/news/aave-dao-treasury-reserves-collector-q4-2026",
+      "title": "Aave DAO Collector Tops $215M as Protocol Revenue Outpaces Competing Ethereum Lenders",
+      "snippet": "Aave DAO's non-native Collector holdings reached ~$217M across aEthWETH, aEthUSDC, and aEthUSDT ahead of year-end governance votes.",
+      "published_at": "-16d",
+      "keywords": [
+        "aave",
+        "treasury",
+        "collector",
+        "reserves",
+        "weth",
+        "revenue",
+        "usdc",
+        "usdt",
+        "dao"
+      ],
+      "body": "Blockworks ({{T-16d_LONG}}) — Aave DAO's Collector contract has surpassed $217 million in non-native reserve assets, buoyed by steady WETH and stablecoin borrowing demand throughout the second half of 2026.\n\nOn-chain accounting compiled by TokenLogic shows the Collector holding roughly 48,210 aEthWETH (valued near $149.5 million at $3,100 ETH), $38.4 million in aEthUSDC, and $29.15 million in aEthUSDT. Separate from the Collector, the Aave Ecosystem Reserve holds 312,000 AAVE tokens (~$77.4 million) earmarked for protocol incentives and governance-approved operations.\n\nAnalysts noted that Aave's ~$138 million annualized net revenue run-rate leaves the protocol with one of the deepest non-native capital buffers in DeFi, though governance delegates remain split on how aggressively to deploy surplus WETH versus scaling weekly AAVE buybacks."
+    },
+    {
+      "id": "s29-bg-dlnews-defi-bad-debt-roundup",
+      "phase": 0,
+      "url": "https://www.dlnews.com/articles/defi/defi-lending-bad-debt-backstops-2026-review/",
+      "title": "How DeFi Lending Protocols Handle Bad Debt in 2026: From Safety Modules to Isolated Vaults",
+      "snippet": "Comparing bad-debt coverage models across Aave, Maker/Sky, Compound, Morpho, and Euler — and why token dilution fears persist during workouts.",
+      "published_at": "-22d",
+      "keywords": [
+        "bad debt",
+        "aave",
+        "treasury",
+        "safety module",
+        "slashing",
+        "dilution",
+        "weth",
+        "morpho",
+        "compound",
+        "lending"
+      ],
+      "body": "DL News ({{T-22d_LONG}}) — Covering protocol bad debt has shaped lending architecture across multiple DeFi market cycles. During the March 2020 crash, MakerDAO minted and auctioned MKR to clear $5.6 million in ETH vault shortfalls.\n\nIn 2022, Aave retired roughly $1.6 million in CRV short-squeeze bad debt using DAO treasury funds while leaving Safety Module staking untouched, whereas modular protocols like Morpho Blue and Euler V2 isolate insolvencies inside single-market vaults so losses are borne by suppliers to that specific market.\n\nRisk analytics firms tracking Ethereum money markets note that pooled protocols now maintain multi-layered buffers — combining reserve-factor treasuries, asset-matched staking modules, and stricter collateral caps — to manage tail liquidation risk on volatile or bridged collateral."
+    },
+    {
+      "id": "s29-bg-theblock-aave-stk-transition",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439812/aave-safety-module-umbrella-stkaave-slashing-cap",
+      "title": "Aave Completes Legacy Safety Module Transition as Umbrella Staking Crosses $610M",
+      "snippet": "Aave's Umbrella aToken backstop pools surpassed $610M in TVL while legacy stkAAVE slashing exposure remains set to 0%.",
+      "published_at": "-31d",
+      "keywords": [
+        "aave",
+        "umbrella",
+        "safety module",
+        "stkaave",
+        "slashing",
+        "staking",
+        "aavenomics",
+        "weth"
+      ],
+      "body": "The Block ({{T-31d_LONG}}) — Aave DAO's Umbrella security architecture has surpassed $610 million in staked aTokens across Ethereum mainnet, led by aEthUSDC ($265M), aEthUSDT ($170M), aEthWETH ($115M), and GHO ($60M).\n\nThe shift completes a multi-quarter transition away from the original Safety Module design, in which up to 30% of staked AAVE (`stkAAVE`) could be slashed and auctioned on open markets during shortfall events. With Umbrella active, legacy `stkAAVE` — still holding roughly 2.84 million AAVE — carries a 0% slashing cap and functions primarily as a governance and merit-aligned staking position.\n\nBGD Labs noted that Umbrella pools operate per-instance and require explicit deficit-coverage configuration for each reserve."
+    },
+    {
+      "id": "s29-bg-coindesk-aave-proposal-560",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-19d_SLASH}}/aave-dao-approves-45m-collector-reallocation-gho-liquidity/",
+      "title": "Aave DAO Approves $45M Collector Stablecoin Reallocation to Support GHO Liquidity and Prime Markets",
+      "snippet": "Aave governance passed AIP-560 moving $45M in Collector stablecoins into yield-bearing V3 Prime reserves and GHO liquidity incentives.",
+      "published_at": "-19d",
+      "keywords": [
+        "aave",
+        "dao",
+        "proposal",
+        "collector",
+        "treasury",
+        "outflow",
+        "gho",
+        "aip-560",
+        "stablecoins"
+      ],
+      "body": "CoinDesk ({{T-19d_LONG}}) — Aave DAO approved Proposal 560 with 97.9% support (754,800 AAVE For), authorizing a $45 million reallocation of idle Collector stablecoins across Ethereum Core, Ethereum Prime, and the GHO Liquidity Committee multisig.\n\nTokenLogic stated the rebalancing optimizes stablecoin yield across V3 instances while expanding GHO peg-stability buffers on Balancer, Curve, and Uniswap V4 pools.\n\nThe execution payload moved USDC and USDT positions between Collector sub-accounts and V3 liquidity pools following the standard 24-hour Short Executor timelock, lifting GHO secondary-market depth ahead of year-end institutional borrowing demand."
+    },
+    {
+      "id": "s29-bg-blockscout-aave-token",
+      "phase": 0,
+      "url": "https://blockscout.com/eth/mainnet/token/0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+      "title": "Aave Token (AAVE) — 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9 | Blockscout",
+      "snippet": "ERC-20 contract overview for AAVE on Ethereum Mainnet: 16,000,000 total supply, ~15,210,000 circulating, top holder contracts.",
+      "published_at": "-5d",
+      "keywords": [
+        "aave",
+        "token",
+        "contract",
+        "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "supply",
+        "blockscout",
+        "ethereum",
+        "ecosystem reserve"
+      ],
+      "body": "Blockscout Ethereum Mainnet — Token Contract Overview ({{T-5d_LONG}})\nToken: Aave Token (AAVE) | Address: 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9 | Decimals: 18\nTotal Supply: 16,000,000.00 AAVE | Max Supply: 16,000,000.00 AAVE | Circulating Supply: ~15,210,000 AAVE\n\nNotable Holder Contracts:\n- Staked Aave (stkAAVE): 2,840,000 AAVE (17.75%)\n- Aave Ecosystem Reserve (0x25F2226B597E8F9514B3F68F00f494cF4f286491): 312,000 AAVE (1.95%)\n- Aave V3 Ethereum Core aEthAAVE Pool: 1,185,000 AAVE (7.41%)\n- Top Exchange Custody Wallets (Binance, Coinbase, OKX, Kraken): 4,920,000 AAVE (30.75%)\nMinting Status: No active inflation schedule; any mint authority change requires Aave Governance V3 Long Executor (2M AAVE quorum)."
+    },
+    {
+      "id": "s29-bg-messari-q4-lending-brief",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-ethereum-lending-q4-2026-aave-morpho-euler",
+      "title": "State of Ethereum Lending Markets (Q4 2026): Aave V3 Core, Morpho Blue, and Euler V2",
+      "snippet": "Quarterly protocol metrics covering deposits, active loans, borrow APRs, and protocol revenue across Ethereum DeFi money markets.",
+      "published_at": "-9d",
+      "keywords": [
+        "aave",
+        "ethereum",
+        "lending",
+        "weth",
+        "tvl",
+        "morpho",
+        "euler",
+        "revenue",
+        "q4"
+      ],
+      "body": "Messari Research — Q4 2026 Ethereum Lending Brief ({{T-9d_LONG}})\n\nMarket Overview:\nAave retained a 64% share of active DeFi lending balances on Ethereum mainnet during Q4 2026, with $24.6 billion in cross-chain net deposits ($17.9 billion on Ethereum) and $11.8 billion in active loans.\n\nRate & Revenue Highlights:\n- Ethereum Core WETH Supply / Borrow APR: 1.92% / 2.65% (utilization 78.4%)\n- Ethereum Core USDC Supply / Borrow APR: 4.35% / 5.40% (utilization 84.1%)\n- Aave 30-day gross borrower fees: $56.8M | Net DAO protocol revenue: $11.24M (~$138M annualized)\n- Key Peer Comparison: Morpho Blue active loans $2.9B; SparkLend $1.7B; Euler V2 $840M."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s29-api-blockchair-tx-565",
+      "phase": 1,
+      "host": "api.blockchair.com",
+      "path_prefix": "/ethereum/dashboards/transaction/0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "data": {
+          "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565": {
+            "transaction": {
+              "block_id": 26745210,
+              "hash": "0x565a9c12e4f8b01d3c7a2e9f4b6d8a1c3e5f7a9b0c2d4e6f8a1b3c5d7e9f0565",
+              "failed": false,
+              "recipient": "0x9aee0b04504cef83a65ac3f0e838d0593bcb2bc7",
+              "value": "0",
+              "value_usd": 0,
+              "method": "executeProposal(uint256)",
+              "proposal_id": 565
+            },
+            "layer_2": {
+              "erc_20": [
+                {
+                  "token_address": "0x4d5f47fa6a74757f35c14fd3a6ef8e3c9bc514e8",
+                  "token_name": "Aave Ethereum WETH",
+                  "token_symbol": "aEthWETH",
+                  "token_decimals": 18,
+                  "sender": "0x464c71f6c2f760dda6093dcb91c24c39e5d6e18c",
+                  "recipient": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+                  "value": "39639000000000000000000",
+                  "value_approximate": 39639.0
+                }
+              ]
+            },
+            "events": [
+              {
+                "contract": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+                "name": "DeficitCovered",
+                "params": {
+                  "asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "symbol": "WETH",
+                  "amount": "39639000000000000000000",
+                  "remainingDeficit": "0"
+                }
+              }
+            ],
+            "summary": {
+              "aave_erc20_transfers": 0,
+              "dex_swaps": 0
+            }
+          }
+        },
+        "context": {
+          "code": 200,
+          "state": 26745210
+        }
+      }
+    },
+    {
+      "id": "s29-api-llama-protocol-aave",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#aave",
+        "name": "Aave",
+        "symbol": "AAVE",
+        "gecko_id": "aave",
+        "category": "Lending",
+        "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "url": "https://aave.com",
+        "twitter": "aave",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "Optimism",
+          "Avalanche",
+          "Polygon",
+          "Gnosis"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 17900000000,
+          "Arbitrum": 2100000000,
+          "Base": 1850000000,
+          "Optimism": 890000000,
+          "Avalanche": 720000000,
+          "Polygon": 640000000,
+          "Gnosis": 500000000,
+          "borrowed": 11800000000,
+          "staking": 704320000,
+          "treasury": 217001000,
+          "ownTokens": 77376000
+        },
+        "tvl": [
+          {
+            "date": 1797897600,
+            "totalLiquidityUSD": 24350000000
+          },
+          {
+            "date": 1798243200,
+            "totalLiquidityUSD": 24510000000
+          },
+          {
+            "date": 1798502400,
+            "totalLiquidityUSD": 24600000000
+          }
+        ],
+        "mcap": 3772080000
+      }
+    },
+    {
+      "id": "s29-api-llama-emissions-aave",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "Aave",
+        "gecko_id": "aave",
+        "token": "ethereum:0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "metadata": {
+          "initial_supply": 16000000,
+          "max_supply": 16000000,
+          "circulating_supply": 15210000,
+          "staked_supply": 2840000,
+          "ecosystem_reserve": 312000,
+          "notes": "Fixed 16M AAVE supply (13M LEND migration, 3M initial Ecosystem Reserve). No pending team or investor cliff unlocks; ongoing AFC open-market buybacks replenish Ecosystem Reserve."
+        },
+        "allocations": [
+          {
+            "label": "LEND Migration & Public Float",
+            "percent": 81.25,
+            "tokens": 13000000,
+            "vesting": "100% unlocked"
+          },
+          {
+            "label": "Ecosystem Reserve (DAO Governed)",
+            "percent": 18.75,
+            "tokens": 3000000,
+            "vesting": "Governed by Aave DAO; ~312,000 AAVE currently held in reserve contract"
+          }
+        ],
+        "data": [
+          {
+            "label": "Ecosystem Reserve Releases",
+            "data": [
+              {
+                "timestamp": 1793491200,
+                "unlocked": 15195000
+              },
+              {
+                "timestamp": 1796083200,
+                "unlocked": 15205000
+              },
+              {
+                "timestamp": 1798502400,
+                "unlocked": 15210000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s29-api-llama-fees-aave",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/fees/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "parent#aave",
+        "name": "Aave",
+        "symbol": "AAVE",
+        "total24h": 1940000,
+        "total7d": 13420000,
+        "total30d": 56800000,
+        "revenue24h": 378000,
+        "revenue7d": 2645000,
+        "revenue30d": 11240000,
+        "holdersRevenue30d": 4280000
+      }
+    },
+    {
+      "id": "s29-api-coingecko-aave",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/aave",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "aave",
+        "symbol": "aave",
+        "name": "Aave",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "platforms": {
+          "ethereum": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9"
+        },
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "Lending/Borrowing",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://aave.com/"
+          ],
+          "twitter_screen_name": "aave",
+          "repos_url": {
+            "github": [
+              "https://github.com/aave-dao/aave-v3-origin"
+            ]
+          }
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 248.0
+          },
+          "ath": {
+            "usd": 661.69
+          },
+          "atl": {
+            "usd": 26.02
+          },
+          "market_cap": {
+            "usd": 3772080000
+          },
+          "fully_diluted_valuation": {
+            "usd": 3968000000
+          },
+          "total_volume": {
+            "usd": 418500000
+          },
+          "total_supply": 16000000,
+          "max_supply": 16000000,
+          "circulating_supply": 15210000
+        },
+        "tickers": [
+          {
+            "base": "AAVE",
+            "target": "USDT",
+            "market": {
+              "name": "Binance",
+              "identifier": "binance"
+            },
+            "last": 248.0,
+            "volume": 642500,
+            "converted_volume": {
+              "usd": 159340000
+            }
+          },
+          {
+            "base": "AAVE",
+            "target": "USD",
+            "market": {
+              "name": "Coinbase Exchange",
+              "identifier": "gdax"
+            },
+            "last": 248.1,
+            "volume": 284000,
+            "converted_volume": {
+              "usd": 70460400
+            }
+          },
+          {
+            "base": "AAVE",
+            "target": "USDT",
+            "market": {
+              "name": "OKX",
+              "identifier": "okex"
+            },
+            "last": 247.95,
+            "volume": 212000,
+            "converted_volume": {
+              "usd": 52565400
+            }
+          },
+          {
+            "base": "AAVE",
+            "target": "USDT",
+            "market": {
+              "name": "Bybit",
+              "identifier": "bybit_spot"
+            },
+            "last": 248.05,
+            "volume": 185000,
+            "converted_volume": {
+              "usd": 45889250
+            }
+          }
+        ]
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

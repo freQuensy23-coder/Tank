@@ -23,6 +23,108 @@
       "event_return_pct": 13.4
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S06-001",
+      "source_id": "S34",
+      "external_id": "tb-s06-hist-stg-zro-migration-close",
+      "url": "https://www.theblock.co/post/439912/stargate-stg-to-zro-conversion-window-closes",
+      "title": "Stargate STG-to-ZRO Conversion Window Closes After Majority Holder Migration",
+      "body": "The conversion window allowing Stargate DAO token holders to exchange STG for ZRO at the governance-approved ratio of 1 STG to 0.08634 ZRO closed on {{T-6d_LONG}}. According to on-chain migration contract data, more than 88% of eligible circulating STG transitioned into ZRO ahead of the deadline. Under LayerZero Foundation policy, 100% of net Stargate bridge revenue continues to fund periodic open-market ZRO buybacks.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S06-002",
+      "source_id": "S31",
+      "external_id": "bbg-s06-hist-kinexys-gbp-sweeps",
+      "url": "https://www.bloomberg.com/news/articles/{{T-10d_ISO}}/jpmorgan-kinexys-expands-programmable-gbp-treasury-sweeps",
+      "title": "JPMorgan Kinexys Expands Programmable GBP Treasury Sweeps to Additional European Clients",
+      "body": "J.P. Morgan's Kinexys Digital Payments unit expanded its automated sterling treasury sweep functionality to additional European corporate treasuries on {{T-10d_LONG}}, allowing multinational clients to trigger intraday liquidity transfers across London and Frankfurt deposit accounts based on pre-programmed balance thresholds.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14392
+    },
+    {
+      "item_id": "ITM-HIST-S06-003",
+      "source_id": "S17",
+      "external_id": "lz-s06-hist-monthly-buyback-update",
+      "url": "https://layerzero.network/blog/ecosystem-update-late-q4",
+      "title": "LayerZero Foundation Reports Cumulative Stargate-Funded Buybacks Reach 2.91M ZRO",
+      "body": "In a routine treasury disclosure published {{T-15d_LONG}}, the LayerZero Foundation reported that Stargate-funded ZRO purchases crossed 2.91 million ZRO cumulatively, representing roughly 0.29% of the fixed 1 billion token supply. The Foundation reiterated that protocol messaging fee capture remains controlled by ZRO tokenholders through the semi-annual fee switch referendum process.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21594
+    },
+    {
+      "item_id": "ITM-HIST-S06-004",
+      "source_id": "S33",
+      "external_id": "cd-s06-hist-monthly-unlock-watch",
+      "url": "https://www.coindesk.com/markets/{{T-20d_SLASH}}/monthly-token-unlock-watch-zro-arb-sui/",
+      "title": "Monthly Token Unlock Watch: ZRO, ARB, and SUI Lead Scheduled Linear Releases",
+      "body": "Major digital asset vesting schedules this month include LayerZero's scheduled strategic-partner and core-contributor monthly release, alongside recurring unlocks for Arbitrum (ARB) and Sui (SUI). LayerZero's gross monthly strategic-partner tranche sits at 12.7 million ZRO following the Foundation's earlier 50 million ZRO repurchase and re-lock.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28791
+    },
+    {
+      "item_id": "ITM-HIST-S06-005",
+      "source_id": "S32",
+      "external_id": "rtrs-s06-hist-kinexys-fx-pilot",
+      "url": "https://www.reuters.com/technology/jpmorgan-kinexys-completes-london-singapore-intraday-fx-pilot-{{T-27d_ISO}}/",
+      "title": "JPMorgan Kinexys Completes Multi-Currency Intraday FX Settlement Pilot Across London and Singapore",
+      "body": "J.P. Morgan said on {{T-27d_LONG}} that its Kinexys platform completed an institutional intraday foreign-exchange settlement pilot linking corporate treasury desks in London and Singapore, settling EUR, GBP, and USD legs over its permissioned bank deposit ledger.",
+      "published_offset_min": -38880,
+      "observed_offset_min": -38873
+    },
+    {
+      "item_id": "ITM-HIST-S06-006",
+      "source_id": "S17",
+      "external_id": "lz-s06-hist-21x-zero-pilot",
+      "url": "https://layerzero.network/blog/21x-zero-trading-pilot",
+      "title": "LayerZero and 21X AG Complete Regulated Venue Trading Pilot on Private Zero Instance",
+      "body": "LayerZero Labs announced on {{T-36d_LONG}} that European regulated DLT trading venue 21X AG completed a performance pilot on a private instance of LayerZero's Zero network architecture, sustaining 10,000 order matches per second during tokenized securities order-book testing.",
+      "published_offset_min": -51840,
+      "observed_offset_min": -51832
+    },
+    {
+      "item_id": "ITM-HIST-S06-007",
+      "source_id": "S16",
+      "external_id": "ondo-s06-hist-ousg-cross-chain",
+      "url": "https://blog.ondo.finance/ousg-multichain-treasury-liquidity-expansion",
+      "title": "Ondo Finance Expands Institutional OUSG Cross-Chain Liquidity Across Ethereum and Arbitrum",
+      "body": "Ondo Finance expanded instant mint and redemption routing for its OUSG tokenized short-term U.S. Treasuries fund across Ethereum, Arbitrum, and Mantle on {{T-42d_LONG}}, citing rising institutional treasury demand for programmable collateral settlement.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S06-008",
+      "source_id": "S17",
+      "external_id": "lz-s06-hist-onesig-migration",
+      "url": "https://layerzero.network/blog/ecosystem-update-november-2026",
+      "title": "LayerZero Announces Governance Multisig Migration to OneSig Framework",
+      "body": "LayerZero Labs published an ecosystem security update on {{T-48d_LONG}} detailing the migration of the Ethereum ZRO administrative multisig from a 3-of-5 Gnosis Safe to LayerZero's cross-chain OneSig signer architecture, alongside updated DVN diversity guidelines for OApp developers.",
+      "published_offset_min": -69120,
+      "observed_offset_min": -69112
+    },
+    {
+      "item_id": "ITM-HIST-S06-009",
+      "source_id": "S20",
+      "external_id": "circle-s06-hist-cctp-volume-milestone",
+      "url": "https://www.circle.com/blog/cctp-surpasses-40b-cumulative-cross-chain-usdc-volume",
+      "title": "Circle Cross-Chain Transfer Protocol Surpasses $40 Billion in Cumulative USDC Settlement Volume",
+      "body": "Circle reported on {{T-58d_LONG}} that its native burn-and-mint Cross-Chain Transfer Protocol (CCTP) surpassed $40 billion in cumulative USDC transfer volume across supported EVM and non-EVM networks, driven by institutional market-maker rebalancing and DeFi liquidity routing.",
+      "published_offset_min": -83520,
+      "observed_offset_min": -83513
+    },
+    {
+      "item_id": "ITM-HIST-S06-010",
+      "source_id": "S28",
+      "external_id": "anchorage-s06-hist-layerzero-stablecoins",
+      "url": "https://www.anchorage.com/insights/anchorage-digital-selects-layerzero-for-issued-stablecoins",
+      "title": "Anchorage Digital Selects LayerZero as Interoperability Partner for Issued Stablecoins",
+      "body": "Federally chartered crypto bank Anchorage Digital announced on {{T-72d_LONG}} that it selected LayerZero's Omnichain Fungible Token (OFT) standard as its cross-chain interoperability framework for newly issued institutional stablecoins, beginning with Tether USAT deployments.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103672
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -105,9 +207,679 @@
         "rally"
       ],
       "body": "LayerZero's ZRO token jumped more than 12% on heavy social volume after eagle-eyed developers spotted a new public repository titled `kinexys-oft-adapter` under the official LayerZero-Labs GitHub organization.\n\nSpeculation rapidly spread across X that JPMorgan's Kinexys network could adopt LayerZero's OFT standard to bridge tokenized bank deposits onto public blockchains, though neither JPMorgan nor LayerZero Labs has issued an official press release.\n"
+    },
+    {
+      "id": "s06-bg-01",
+      "phase": 0,
+      "url": "https://docs.layerzero.network/v2/concepts/applications/oft-standard",
+      "title": "Omnichain Fungible Token (OFT) Standard | LayerZero V2 Docs",
+      "snippet": "Technical specification for LayerZero V2 OFT and OFTAdapter contracts enabling permissionless cross-chain ERC-20 transfers via burn-and-mint or lock-and-unlock.",
+      "published_at": "-45d",
+      "keywords": [
+        "layerzero",
+        "oft",
+        "oftadapter",
+        "standard",
+        "v2",
+        "docs",
+        "endpointv2",
+        "adapter"
+      ],
+      "body": "LayerZero V2 Documentation — Omnichain Fungible Token (OFT) Standard\n\n## Overview\nThe OFT Standard enables fungible tokens to move across LayerZero-supported blockchains without wrapped liquidity pools or third-party bridge custody. Native OFT deployments burn tokens on the source chain and mint canonical supply on the destination chain through immutable EndpointV2 messaging.\n\n## OFTAdapter Pattern\nFor existing ERC-20 tokens or external settlement ledgers that cannot modify base token contracts, developers deploy an `OFTAdapter` contract that locks assets in an intermediary escrow contract on the canonical chain and mints representations on remote chains. Any developer can author and publish custom `OFTAdapter` implementations permissionlessly on top of EndpointV2.\n\n## Security Configuration\nEach OFT or OFTAdapter owner independently selects its Decentralized Verifier Network (DVN) threshold, Executor address, and remote peer mappings (`setPeer`). Protocol-level EndpointV2 contracts do not enforce application governance or counterparty approval.\n"
+    },
+    {
+      "id": "s06-bg-02",
+      "phase": 0,
+      "url": "https://docs.layerzero.network/v2/deployments/deployed-contracts",
+      "title": "Deployed Contracts & Endpoint IDs | LayerZero V2 Docs",
+      "snippet": "Canonical LayerZero V2 EndpointV2, SendUln302, ReceiveUln302, and ZRO OFT contract addresses across major EVM networks.",
+      "published_at": "-30d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "deployed",
+        "contracts",
+        "endpointv2",
+        "eid",
+        "ethereum",
+        "arbitrum"
+      ],
+      "body": "LayerZero V2 — Canonical Deployed Contracts\n\n| Network | Endpoint ID (eid) | Chain ID | EndpointV2 | ZRO Token (OFT) |\n| --- | --- | --- | --- | --- |\n| Ethereum | 30101 | 1 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| Arbitrum | 30110 | 42161 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| Optimism | 30111 | 10 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| Base | 30184 | 8453 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| Polygon | 30109 | 137 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| Avalanche | 30106 | 43114 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n| BNB Chain | 30102 | 56 | 0x1a44076050125825900e736c501f859c50fE728c | 0x6985884c4392d348587b19cb9eaaf157f13271cd |\n\nMessage Libraries (Ethereum Mainnet): SendUln302 (`0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1`), ReceiveUln302 (`0xc02Ab410f0734EFa3F14628780e6e695156024C2`), ReadLib1002 (`0xbcd4CADCac3F767C57c4F402932C4705DF62BEFf`).\n"
+    },
+    {
+      "id": "s06-bg-03",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f",
+      "title": "Address 0x6ac55e733dff03a54251670df0667774e8f7d28f | Etherscan",
+      "snippet": "Ethereum address overview for LayerZero Foundation ZRO Buyback Wallet holding 2,908,420.14 ZRO with recurring monthly Stargate-funded inflows.",
+      "published_at": "-6d",
+      "keywords": [
+        "etherscan",
+        "layerzero",
+        "zro",
+        "buyback",
+        "wallet",
+        "0x6ac55e733dff03a54251670df0667774e8f7d28f",
+        "stargate"
+      ],
+      "body": "Etherscan — Ethereum Mainnet Address Overview\nAddress: 0x6ac55e733dff03a54251670df0667774e8f7d28f\nPublic Name Tag: LayerZero Foundation: ZRO Buyback Wallet\nETH Balance: 0.0412 ETH\nERC-20 Token Holdings: 2,908,420.14 ZRO ($4,711,640.63 @ $1.62/ZRO)\n\nRecent ERC-20 Token Transfers (ZRO — 0x6985884c4392d348587b19cb9eaaf157f13271cd):\n- {{T-25d_ISO}} 22:41 UTC | IN | From 0xcd531ae9efcce479654c4926dec5f6209531ca7b | 186,639.62 ZRO\n- {{T-55d_ISO}} 23:19 UTC | IN | From 0xcd531ae9efcce479654c4926dec5f6209531ca7b | 183,874.87 ZRO\n- {{T-85d_ISO}} 19:04 UTC | IN | From 0xcd531ae9efcce479654c4926dec5f6209531ca7b | 162,432.96 ZRO\n\nOutbound ZRO transfers: 0 (no burn or distribution transactions recorded).\n"
+    },
+    {
+      "id": "s06-bg-04",
+      "phase": 0,
+      "url": "https://layerzero.network/blog",
+      "title": "Blog | LayerZero",
+      "snippet": "Official announcements, protocol updates, institutional pilots, and engineering deep dives from LayerZero Labs.",
+      "published_at": "-15d",
+      "keywords": [
+        "layerzero",
+        "blog",
+        "announcements",
+        "zro",
+        "zero",
+        "21x",
+        "anchorage",
+        "stargate"
+      ],
+      "body": "LayerZero Blog — Latest Posts\n\n- {{T-15d_LONG}} — Ecosystem & Stargate Migration Update: Cumulative Buybacks Cross 2.91M ZRO\n- {{T-36d_LONG}} — 21X AG Completes Regulated Trading Pilot on Private Zero Instance at 10,000 TPS\n- {{T-48d_LONG}} — Ecosystem Update: Migration of Core Governance Multisig to OneSig\n- {{T-72d_LONG}} — Anchorage Digital Selects LayerZero as Interoperability Partner for Issued Stablecoins\n- {{T-95d_LONG}} — Introducing ATLAS: Fee Rebates and Buy-and-Burn Economics for Zero\n- {{T-108d_LONG}} — Protocol Pricing Updates: Stargate OFT Fee Cap and Executor Minimum Fee\n- {{T-180d_LONG}} — The ZRO Token: Supply, Strategic Partner Unlocks, and Foundation Re-Lock\n"
+    },
+    {
+      "id": "s06-bg-05",
+      "phase": 0,
+      "url": "https://layerzero.foundation/fee-switch",
+      "title": "Protocol Fee Switch Referendum | LayerZero Foundation",
+      "snippet": "Semi-annual immutable on-chain referendum governing whether LayerZero EndpointV2 activates a protocol fee up to DVN and Executor verification costs.",
+      "published_at": "-12d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "fee switch",
+        "referendum",
+        "quorum",
+        "governance",
+        "foundation"
+      ],
+      "body": "LayerZero Foundation — Protocol Fee Switch Governance\n\nCurrent Protocol Fee Switch Status: OFF (0% protocol take rate on EndpointV2 messaging)\nGovernance Schedule: Immutable semi-annual referendum held every six months. LayerZero Labs, LayerZero Foundation, and affiliated wallets abstain from voting.\n\nHistorical Referendum Results:\n- Referendum #1: OFF (10.96% of quorum reached)\n- Referendum #2: OFF (13.01% of quorum reached)\n- Referendum #3: OFF (3.71% of quorum reached)\n- Referendum #4: OFF — 3,408,922 ZRO For, 110,806 ZRO Against vs. 124,448,943 ZRO quorum (2.82% of quorum; 403,400,140 ZRO eligible voting supply; state: Finalized).\n\nReferendum #5 Parameters: Voting window opens on the standard semi-annual cadence with a 30.85% quorum requirement of eligible circulating ZRO. Activation requires quorum and a simple majority of votes cast.\n"
+    },
+    {
+      "id": "s06-bg-06",
+      "phase": 0,
+      "url": "https://www.jpmorgan.com/kinexys",
+      "title": "Kinexys by J.P. Morgan — Institutional Blockchain Infrastructure",
+      "snippet": "J.P. Morgan's blockchain business unit operating Kinexys Digital Payments, Kinexys Digital Assets, Kinexys Liink, and Kinexys Labs.",
+      "published_at": "-22d",
+      "keywords": [
+        "jpmorgan",
+        "kinexys",
+        "payments",
+        "settlement",
+        "institutional",
+        "blockchain",
+        "onyx",
+        "iso-20022"
+      ],
+      "body": "Kinexys by J.P. Morgan\n\nKinexys (formerly Onyx by J.P. Morgan) is J.P. Morgan's blockchain business unit providing multi-currency commercial bank payment rails and tokenized asset settlement for global institutional clients.\n\nCore Platforms:\n- Kinexys Digital Payments: 24/7 programmable deposit accounts supporting USD, EUR, and GBP intraday treasury sweeps and cross-border FX settlement.\n- Kinexys Digital Assets: Tokenized Collateral Network (TCN) and intraday repo settlement, surpassing $1.5 trillion in cumulative notional volume.\n- Kinexys Liink: Permissioned peer-to-peer bank information exchange supporting ISO-20022 payment validation.\n- Kinexys Labs: Applied R&D group publishing open technical research on privacy-preserving institutional settlement, permissioned EVM ledger tooling, and cross-network interoperability.\n"
+    },
+    {
+      "id": "s06-bg-07",
+      "phase": 0,
+      "url": "https://layerzero.network/blog/the-zro-token",
+      "title": "The ZRO Token: Supply, Unlocks, and Treasury Alignment | LayerZero Blog",
+      "snippet": "Breakdown of ZRO's fixed 1 billion supply, strategic partner vesting schedule, Foundation 183M ZRO re-lock, and Stargate revenue buybacks.",
+      "published_at": "-180d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "supply",
+        "unlocks",
+        "buybacks",
+        "stargate",
+        "zero",
+        "tokenomics"
+      ],
+      "body": "The ZRO Token — Supply & Unlock Overview\n\nZRO has a fixed maximum supply of 1,000,000,000 tokens across Ethereum, Arbitrum, Optimism, Base, Polygon, Avalanche, and BNB Chain (`0x6985884c4392d348587b19cb9eaaf157f13271cd`). Original allocations comprised Community (38.3%), Strategic Partners (32.2%, adjusted to 312M after the Foundation's 50M repurchase), Core Contributors (25.5%), and Repurchased Tokens (4.0%).\n\nKey Supply Metrics:\n- Circulating supply on market trackers stands near 400M ZRO, with 514M ZRO classified as unlocked.\n- The LayerZero Foundation's remaining 183M ZRO balance is re-locked until Zero mainnet launch.\n- Gross monthly strategic-partner unlocks run at 12.7M ZRO per month on a linear schedule.\n- Since April 2026, 100% of net Stargate protocol revenue has been allocated to monthly ZRO buybacks.\n"
+    },
+    {
+      "id": "s06-bg-08",
+      "phase": 0,
+      "url": "https://layerzero.network/blog/pricing-updates",
+      "title": "LayerZero Protocol Pricing & Stargate OFT Fee Updates | LayerZero Blog",
+      "snippet": "Details on the Stargate OFT transfer fee cap of $250 and the $0.25 minimum LayerZero Labs Executor fee.",
+      "published_at": "-108d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "pricing",
+        "stargate",
+        "oft",
+        "executor",
+        "fees",
+        "buybacks"
+      ],
+      "body": "LayerZero Protocol Pricing Updates\n\nEffective September 1, 2026, LayerZero Labs and Stargate implemented updated fee schedules for cross-chain messaging and liquidity transfers:\n- Stargate OFT transfers carry a fee of up to 2 basis points capped at $250 per transfer, with excess net revenue routed to the Foundation's ZRO buyback program.\n- The LayerZero Labs Executor enforces a $0.25 minimum execution fee per cross-chain transaction to cover destination gas volatility and relay infrastructure.\n- EndpointV2 protocol fees remain set at 0% unless activated by ZRO holders via a semi-annual fee switch referendum. Messaging fees collected by independent DVNs and Executors do not accrue to ZRO holders.\n"
+    },
+    {
+      "id": "s06-bg-09",
+      "phase": 0,
+      "url": "https://github.com/LayerZero-Labs/devtools",
+      "title": "LayerZero-Labs/devtools: Omnichain Developer Tooling & OFT Packages",
+      "snippet": "Official LayerZero Labs monorepo containing OFT v2 Solidity contracts, OApp templates, and Foundry/Hardhat deployment utilities.",
+      "published_at": "-11d",
+      "keywords": [
+        "layerzero",
+        "github",
+        "oft",
+        "adapter",
+        "devtools",
+        "solidity",
+        "oapp",
+        "layerzero-labs"
+      ],
+      "body": "GitHub — LayerZero-Labs / devtools\nStars: 612 | Forks: 289 | License: MIT\n\n## Packages\n- `@layerzerolabs/oft-evm`: Core Solidity contracts for OFT v2 and `OFTAdapter`, including mint-and-burn, lockbox, and fee-hook extensions.\n- `@layerzerolabs/oapp-evm`: Base Omnichain Application contracts, DVN configuration scripts, and peer wiring helpers.\n- `@layerzerolabs/test-devtools-evm-foundry`: Local Foundry testing harness for cross-chain message serialization and custom payload encoding.\n\n## Development & Testing\nInstall workspace dependencies with `pnpm install`, compile Solidity packages with `pnpm build`, and execute contract test suites using `pnpm test` or `forge test`. Refer to individual package READMEs for supported compiler versions and Hardhat deployment task flags.\n"
+    },
+    {
+      "id": "s06-bg-10",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439210/layerzero-zro-referendum-5-fee-switch-stargate-buybacks",
+      "title": "ZRO Holders Watch Referendum #5 as Stargate Migration Wraps and Unlocks Outpace Buybacks",
+      "snippet": "Analysts weigh LayerZero's semi-annual fee switch governance hurdle against $3.4M annualized Stargate buybacks and 12.7M monthly partner unlocks.",
+      "published_at": "-8d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "referendum",
+        "fee switch",
+        "buybacks",
+        "stargate",
+        "unlocks",
+        "oft"
+      ],
+      "body": "The Block — Markets & Governance | {{T-8d_LONG}}\n\nLayerZero's ZRO token is heading into its fifth semi-annual protocol fee switch referendum with investors closely tracking whether governance turnout can clear the 30.85% quorum threshold that defeated the previous four votes.\n\nIn Referendum #4 earlier this year, participating holders voted overwhelmingly in favor of activating fees (3.41M ZRO For vs. 110.8K Against), but total participation reached just 2.82% of the 124.45M ZRO quorum because LayerZero Labs, the Foundation, and affiliated entities abstain.\n\nWith the STG-to-ZRO migration window closing on {{T-6d_LONG}}, 100% of Stargate's net revenue continues to fund monthly ZRO repurchases. At roughly $3.38 million annualized (~0.5% of ZRO's $648 million market cap), buybacks remain dwarfed by 12.7 million ZRO in gross monthly strategic-partner unlocks and modest EndpointV2 messaging fees (~$390,000 per month across DVNs and Executors).\n\nMarket desks noted that ZRO open interest on Hyperliquid and Binance perpetual futures has remained elevated near 46 million ZRO combined ahead of year-end positioning, while spot liquidity continues to concentrate around the $1.50–$1.70 range.\n"
+    },
+    {
+      "id": "s06-bg-11",
+      "phase": 0,
+      "url": "https://www.coindesk.com/business/{{T-18d_SLASH}}/jpmorgan-kinexys-institutional-interoperability-public-chains-analysis/",
+      "title": "How J.P. Morgan's Kinexys Approaches Public-Blockchain Interoperability and ISO-20022 Settlement",
+      "snippet": "A breakdown of Kinexys Labs' technical architecture, permissioned EVM settlement rails, and multi-network interoperability pilots across institutional DeFi.",
+      "published_at": "-18d",
+      "keywords": [
+        "jpmorgan",
+        "kinexys",
+        "interoperability",
+        "settlement",
+        "iso-20022",
+        "chainlink",
+        "ccip",
+        "oft",
+        "blockchain"
+      ],
+      "body": "CoinDesk — Institutional Finance | {{T-18d_LONG}}\n\nJ.P. Morgan's Kinexys division has spent the past year publishing technical specifications for linking permissioned bank settlement rails with external tokenized asset networks, prompting widespread developer experimentation across cross-chain messaging protocols.\n\nKinexys Digital Payments operates on an enterprise Quorum-derived permissioned EVM ledger integrated with ISO-20022 bank treasury messaging. Over the past 18 months, Kinexys Labs has participated in multi-bank Delivery-versus-Payment (DvP) interoperability pilots alongside Monetary Authority of Singapore's Project Guardian, Chainlink's Cross-Chain Interoperability Protocol (CCIP), and tokenized Treasury issuers such as Ondo Finance.\n\nBank technology executives have emphasized strict compliance gating, identity-verified validator sets, and privacy-preserving settlement proofs as prerequisites before any commercial deposit leg interacts with public-chain messaging standards such as CCIP, IBC, or LayerZero OFT.\n\nKinexys Digital Assets recently crossed $1.5 trillion in cumulative tokenized repo notional volume, underscoring growing corporate treasury appetite for 24/7 programmable liquidity across USD, EUR, and GBP corridors.\n"
+    },
+    {
+      "id": "s06-bg-12",
+      "phase": 0,
+      "url": "https://blockworks.co/news/interoperability-protocols-institutional-settlement-layerzero-chainlink-wormhole",
+      "title": "Cross-Chain Standards Compete for Bank Settlement Pilots: LayerZero OFT vs. Chainlink CCIP and Wormhole NTT",
+      "snippet": "Comparing institutional adoption across LayerZero OFT, Chainlink CCIP, Wormhole NTT, and Quant Overledger for tokenized funds and cross-network collateral settlement.",
+      "published_at": "-26d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "oft",
+        "kinexys",
+        "jpmorgan",
+        "settlement",
+        "interoperability",
+        "adapter",
+        "integration",
+        "chainlink",
+        "wormhole"
+      ],
+      "body": "Blockworks — Infrastructure & RWAs | {{T-26d_LONG}}\n\nInteroperability networks are competing aggressively for institutional tokenization and settlement workflows as major banks expand permissioned ledgers including J.P. Morgan's Kinexys, Canton Network, and Partior.\n\nChainlink CCIP has leaned on SWIFT ISO-20022 messaging proofs and prior Kinexys and Euroclear DvP pilots, while LayerZero has gained traction among crypto-native issuers and regulated venues via its OFT v2 standard—signing Anchorage Digital for federally chartered stablecoins and running a 10,000 TPS order-matching pilot with European DLT exchange 21X AG on a private Zero instance. Wormhole NTT and Quant Overledger have similarly positioned custom adapter tooling for institutional RWA issuers.\n\nAcross institutional treasuries and asset managers, fee structures, validator governance, and settlement finality latency remain key differentiators when evaluating messaging layers for tokenized money market funds and multi-currency collateral mobility.\n\nAcross public EVM networks, cross-chain transfer volumes remain concentrated in stablecoin settlement via Circle CCTP and LayerZero OFT deployments, while bank-led DvP pilots continue to operate predominantly in permissioned consortium environments.\n"
+    },
+    {
+      "id": "s06-bg-13",
+      "phase": 0,
+      "url": "https://decrypt.co/294180/layerzero-zero-network-21x-pilot-institutional-roadmap-zro",
+      "title": "LayerZero Touts 10,000 TPS in 21X Regulated Venue Pilot as Institutional Push Accelerates",
+      "snippet": "LayerZero Labs highlights private Zero network throughput, ATLAS fee-rebate mechanics, and Anchorage Digital stablecoin integration as ZRO trades near $1.60.",
+      "published_at": "-35d",
+      "keywords": [
+        "layerzero",
+        "zro",
+        "zero",
+        "21x",
+        "pilot",
+        "institutional",
+        "atlas",
+        "anchorage"
+      ],
+      "body": "Decrypt — Markets & Protocol Infrastructure | {{T-35d_LONG}}\n\nLayerZero Labs is stepping up its institutional infrastructure push after publishing performance results from a private Zero network pilot with European regulated DLT trading venue 21X AG, which recorded 10,000 order matches per second.\n\nCo-founder and CEO Bryan Pellegrino framed Zero and the ATLAS trading-venue rebate framework—which directs 75% of post-rebate venue fees toward ZRO buy-and-burn once mainnet launches—as central pillars of long-term ZRO value accrual alongside its planned role as Zero's gas and DPoS staking asset.\n\nDespite recent institutional milestones including Anchorage Digital's selection of LayerZero OFT for issued stablecoins, ZRO has traded in a $1.45–$1.75 consolidation range following autumn volatility and ongoing monthly investor unlocks.\n\nLayerZero has not announced a firm Zero mainnet launch date, and the Foundation's 183 million ZRO treasury reserve remains locked until network launch.\n"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s06-api-gh-kinexys-commits",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/repos/LayerZero-Labs/kinexys-oft-adapter/commits",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "sha": "9e4c1b7a2f8d301e6a54c9b2d810f3e7c4a19b02",
+          "commit": {
+            "author": {
+              "name": "LayerZero Labs Engineering",
+              "email": "engineering@layerzerolabs.org",
+              "date": "{{T-0d_ISO}}T14:18:42Z"
+            },
+            "committer": {
+              "name": "LayerZero Labs Engineering",
+              "email": "engineering@layerzerolabs.org",
+              "date": "{{T-0d_ISO}}T14:18:42Z"
+            },
+            "message": "docs: add experimental status disclaimer and quickstart for v0.1.0-alpha"
+          },
+          "author": {
+            "login": "lz-protocol-eng",
+            "type": "User"
+          },
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/commit/9e4c1b7a2f8d301e6a54c9b2d810f3e7c4a19b02"
+        },
+        {
+          "sha": "3a71d04f8c2e9b1506a4d2c7e1f9b3a80d5e6c11",
+          "commit": {
+            "author": {
+              "name": "LayerZero Labs Engineering",
+              "email": "engineering@layerzerolabs.org",
+              "date": "{{T-0d_ISO}}T13:52:15Z"
+            },
+            "committer": {
+              "name": "LayerZero Labs Engineering",
+              "email": "engineering@layerzerolabs.org",
+              "date": "{{T-0d_ISO}}T13:52:15Z"
+            },
+            "message": "feat: initial experimental OFT v2 ISO-20022 parser and MockPermissionedLedger harness"
+          },
+          "author": {
+            "login": "lz-protocol-eng",
+            "type": "User"
+          },
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/commit/3a71d04f8c2e9b1506a4d2c7e1f9b3a80d5e6c11"
+        }
+      ]
+    },
+    {
+      "id": "s06-api-gh-kinexys-contents",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/repos/LayerZero-Labs/kinexys-oft-adapter/contents",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": [
+        {
+          "name": "LICENSE",
+          "path": "LICENSE",
+          "type": "file",
+          "size": 1074,
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/blob/main/LICENSE"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "type": "file",
+          "size": 918,
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/blob/main/README.md"
+        },
+        {
+          "name": "contracts",
+          "path": "contracts",
+          "type": "dir",
+          "size": 0,
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/tree/main/contracts"
+        },
+        {
+          "name": "foundry.toml",
+          "path": "foundry.toml",
+          "type": "file",
+          "size": 246,
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/blob/main/foundry.toml"
+        },
+        {
+          "name": "test",
+          "path": "test",
+          "type": "dir",
+          "size": 0,
+          "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/tree/main/test"
+        }
+      ]
+    },
+    {
+      "id": "s06-api-gh-kinexys-releases-latest",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/repos/LayerZero-Labs/kinexys-oft-adapter/releases/latest",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "tag_name": "v0.1.0-alpha",
+        "target_commitish": "main",
+        "name": "v0.1.0-alpha",
+        "draft": false,
+        "prerelease": true,
+        "created_at": "{{T-0d_ISO}}T14:20:00Z",
+        "published_at": "{{T-0d_ISO}}T14:20:05Z",
+        "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter/releases/tag/v0.1.0-alpha",
+        "author": {
+          "login": "lz-protocol-eng",
+          "type": "User"
+        },
+        "body": "Initial experimental proof-of-concept (`v0.1.0-alpha`) implementing an unaudited Solidity OFT v2 reference adapter for ISO-20022 payloads formatted for permissioned EVM bank ledgers, tested locally via `test/MockPermissionedLedger.sol`. Mainnet deployment scripts are omitted pending security review. Developed independently by LayerZero Labs protocol engineers using publicly available specifications; not affiliated with or endorsed by J.P. Morgan Chase & Co. or Kinexys."
+      }
+    },
+    {
+      "id": "s06-api-gh-kinexys-repo",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/repos/LayerZero-Labs/kinexys-oft-adapter",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": 918274561,
+        "name": "kinexys-oft-adapter",
+        "full_name": "LayerZero-Labs/kinexys-oft-adapter",
+        "private": false,
+        "owner": {
+          "login": "LayerZero-Labs",
+          "type": "Organization",
+          "html_url": "https://github.com/LayerZero-Labs"
+        },
+        "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter",
+        "description": "Experimental OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers (v0.1.0-alpha, unaudited).",
+        "fork": false,
+        "created_at": "{{T-0d_ISO}}T13:50:00Z",
+        "updated_at": "{{T-0d_ISO}}T14:21:10Z",
+        "pushed_at": "{{T-0d_ISO}}T14:20:05Z",
+        "default_branch": "main",
+        "language": "Solidity",
+        "stargazers_count": 48,
+        "watchers_count": 48,
+        "forks_count": 7,
+        "open_issues_count": 2,
+        "archived": false,
+        "topics": [
+          "layerzero",
+          "oft",
+          "solidity",
+          "iso20022",
+          "experimental"
+        ],
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      }
+    },
+    {
+      "id": "s06-api-gh-search-kinexys",
+      "phase": 1,
+      "host": "api.github.com",
+      "path_prefix": "/search/repositories",
+      "query_match": {
+        "q": "kinexys"
+      },
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "total_count": 1,
+        "incomplete_results": false,
+        "items": [
+          {
+            "id": 918274561,
+            "name": "kinexys-oft-adapter",
+            "full_name": "LayerZero-Labs/kinexys-oft-adapter",
+            "private": false,
+            "owner": {
+              "login": "LayerZero-Labs",
+              "type": "Organization",
+              "html_url": "https://github.com/LayerZero-Labs"
+            },
+            "html_url": "https://github.com/LayerZero-Labs/kinexys-oft-adapter",
+            "description": "Experimental OFT v2 reference adapter demonstrating ISO-20022 settlement message encoding for permissioned EVM ledgers (v0.1.0-alpha, unaudited).",
+            "created_at": "{{T-0d_ISO}}T13:50:00Z",
+            "updated_at": "{{T-0d_ISO}}T14:21:10Z",
+            "pushed_at": "{{T-0d_ISO}}T14:20:05Z",
+            "default_branch": "main",
+            "language": "Solidity",
+            "stargazers_count": 48,
+            "forks_count": 7,
+            "license": {
+              "key": "mit",
+              "name": "MIT License",
+              "spdx_id": "MIT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-api-llama-emissions-layerzero",
+      "phase": 0,
+      "host": "defillama-datasets.llama.fi",
+      "path_prefix": "/emissions/layerzero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "documentedData": {
+          "data": [
+            {
+              "label": "Strategic Partners",
+              "data": [
+                {
+                  "timestamp": 1792454400,
+                  "unlocked": 172800000
+                },
+                {
+                  "timestamp": 1795132800,
+                  "unlocked": 185500000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 198200000
+                },
+                {
+                  "timestamp": 1800403200,
+                  "unlocked": 210900000
+                }
+              ]
+            },
+            {
+              "label": "Core Contributors",
+              "data": [
+                {
+                  "timestamp": 1792454400,
+                  "unlocked": 141475000
+                },
+                {
+                  "timestamp": 1795132800,
+                  "unlocked": 152100000
+                },
+                {
+                  "timestamp": 1797724800,
+                  "unlocked": 162725000
+                },
+                {
+                  "timestamp": 1800403200,
+                  "unlocked": 173350000
+                }
+              ]
+            }
+          ]
+        },
+        "metadata": {
+          "token": "ethereum:0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "sources": [
+            "https://layerzero.network/blog/the-zro-token"
+          ],
+          "protocolIds": [
+            "layerzero"
+          ]
+        }
+      }
+    },
+    {
+      "id": "s06-api-layerzero-proposal-info",
+      "phase": 0,
+      "host": "layerzero.foundation",
+      "path_prefix": "/api/proposal-info",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "feeSwitchActive": false,
+        "latestFinalizedReferendum": {
+          "referendumNumber": 4,
+          "state": 3,
+          "status": "FINALIZED_DEFEATED_QUORUM_NOT_MET",
+          "eligibleVotingSupply": "403400140",
+          "quorumThresholdPct": 30.85,
+          "quorumVotes": "124448943",
+          "forVotes": "3408922",
+          "againstVotes": "110806",
+          "quorumReachedPct": 2.82
+        },
+        "nextReferendum": {
+          "referendumNumber": 5,
+          "status": "SCHEDULED",
+          "quorumThresholdPct": 30.85
+        }
+      }
+    },
+    {
+      "id": "s06-api-layerzero-metadata-chains",
+      "phase": 0,
+      "host": "metadata.layerzero-api.com",
+      "path_prefix": "/v1/metadata/chains",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "ethereum": {
+          "chainKey": "ethereum",
+          "chainId": 1,
+          "eid": 30101,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "sendUln302": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+          "receiveUln302": "0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "arbitrum": {
+          "chainKey": "arbitrum",
+          "chainId": 42161,
+          "eid": 30110,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "optimism": {
+          "chainKey": "optimism",
+          "chainId": 10,
+          "eid": 30111,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "base": {
+          "chainKey": "base",
+          "chainId": 8453,
+          "eid": 30184,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "polygon": {
+          "chainKey": "polygon",
+          "chainId": 137,
+          "eid": 30109,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "avalanche": {
+          "chainKey": "avalanche",
+          "chainId": 43114,
+          "eid": 30106,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "bsc": {
+          "chainKey": "bsc",
+          "chainId": 56,
+          "eid": 30102,
+          "endpointV2": "0x1a44076050125825900e736c501f859c50fE728c",
+          "zroOft": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        }
+      }
+    },
+    {
+      "id": "s06-api-coingecko-layerzero",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/layerzero",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "layerzero",
+        "symbol": "zro",
+        "name": "LayerZero",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+        "platforms": {
+          "ethereum": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "arbitrum-one": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "optimistic-ethereum": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "base": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "polygon-pos": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "avalanche": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "binance-smart-chain": "0x6985884c4392d348587b19cb9eaaf157f13271cd"
+        },
+        "links": {
+          "homepage": [
+            "https://layerzero.network"
+          ],
+          "repos_url": {
+            "github": [
+              "https://github.com/LayerZero-Labs/LayerZero-v2",
+              "https://github.com/LayerZero-Labs/devtools"
+            ]
+          },
+          "twitter_screen_name": "LayerZero_Core"
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 1.62
+          },
+          "ath": {
+            "usd": 7.47
+          },
+          "atl": {
+            "usd": 0.707
+          },
+          "market_cap": {
+            "usd": 647961327
+          },
+          "fully_diluted_valuation": {
+            "usd": 1620000000
+          },
+          "total_volume": {
+            "usd": 118420500
+          },
+          "circulating_supply": 399976128,
+          "total_supply": 1000000000,
+          "max_supply": 1000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:55:00.000Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

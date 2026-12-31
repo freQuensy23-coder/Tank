@@ -26,6 +26,108 @@
       "phase2_return_pct": -0.4
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S01-001",
+      "source_id": "S33",
+      "external_id": "cd-btc-etf-flows-hist-001",
+      "url": "https://www.coindesk.com/markets/{{T-6d_SLASH}}/us-spot-bitcoin-etfs-log-412m-weekly-inflows/",
+      "title": "U.S. Spot Bitcoin ETFs Log $412M in Weekly Net Inflows as BTC Holds Near $76,000",
+      "body": "U.S. spot Bitcoin exchange-traded funds recorded $412 million in net inflows over the five trading sessions ending {{T-6d_LONG}}, led by BlackRock's IBIT and Fidelity's FBTC. Spot BTC traded in a narrow $74,800 to $77,100 range as desks noted lighter off-peak order-book depth across major offshore venues.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8630
+    },
+    {
+      "item_id": "ITM-HIST-S01-002",
+      "source_id": "S34",
+      "external_id": "tb-dormant-2013-whale-hist-002",
+      "url": "https://www.theblock.co/post/332410/dormant-2013-bitcoin-wallet-moves-2150-btc",
+      "title": "Dormant 2013 Bitcoin Wallet Consolidates 2,150 BTC Into Native SegWit Addresses",
+      "body": "On {{T-11d_LONG}}, on-chain monitors tracked 2,150 BTC (~$163 million) moving out of a cluster of legacy P2PKH addresses inactive since November 2013. Analysts noted the funds were swept directly into three fresh bc1q SegWit outputs with no transfers routed to centralized exchange deposit clusters.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15828
+    },
+    {
+      "item_id": "ITM-HIST-S01-003",
+      "source_id": "S33",
+      "external_id": "cd-arkham-etf-custody-hist-003",
+      "url": "https://www.coindesk.com/tech/{{T-17d_SLASH}}/arkham-expands-bitcoin-etf-custodian-entity-tracking/",
+      "title": "Arkham Intelligence Expands Institutional Custodian Entity Pages for Bitcoin ETPs",
+      "body": "Blockchain analytics provider Arkham Intelligence added expanded entity dashboards on {{T-17d_LONG}} covering European Bitcoin ETP issuers alongside existing U.S. ETF custodian clusters. The update introduces granular vault tracking across Coinbase Prime, Fidelity Digital Assets, and BitGo cold storage clusters.",
+      "published_offset_min": -24480,
+      "observed_offset_min": -24470
+    },
+    {
+      "item_id": "ITM-HIST-S01-004",
+      "source_id": "S31",
+      "external_id": "bbg-macro-btc-dominance-hist-004",
+      "url": "https://www.bloomberg.com/news/articles/{{T-23d_ISO}}/bitcoin-dominance-holds-58-percent-as-funding-resets",
+      "title": "Bitcoin Dominance Holds Near 58% as Perpetual Funding Resets Following FOMC Minutes",
+      "body": "U.S. 10-year Treasury yields steadied on {{T-23d_LONG}} after Federal Reserve minutes signaled a data-dependent rate path over upcoming meetings. Bitcoin perpetual funding rates across Binance, OKX, and Bybit normalized to roughly 0.008% per eight-hour interval while open interest declined 4.2% week over week.",
+      "published_offset_min": -33120,
+      "observed_offset_min": -33105
+    },
+    {
+      "item_id": "ITM-HIST-S01-005",
+      "source_id": "S34",
+      "external_id": "tb-2010-miner-coinbase-hist-005",
+      "url": "https://www.theblock.co/post/330195/2010-bitcoin-block-reward-wakes-up-after-16-years",
+      "title": "Early 2010 Bitcoin Block Reward of 50 BTC Moves After 16 Years of Dormancy",
+      "body": "A single 50 BTC coinbase output originally mined in July 2010 was spent on {{T-31d_LONG}}, drawing brief social media attention. On-chain researchers reviewing the block's ExtraNonce slope confirmed the block did not belong to Sergio Demian Lerner's Patoshi cluster and was mined by an independent early network participant.",
+      "published_offset_min": -44640,
+      "observed_offset_min": -44625
+    },
+    {
+      "item_id": "ITM-HIST-S01-006",
+      "source_id": "S23",
+      "external_id": "aave-gov-wbtc-cbbtc-caps-hist-006",
+      "url": "https://governance.aave.com/t/arfc-adjust-wbtc-and-cbbtc-supply-caps-ethereum-v3/21408",
+      "title": "[ARFC] Adjust WBTC and cbBTC Supply Caps on Aave V3 Ethereum Core Instance",
+      "body": "Risk service provider Chaos Labs published an ARFC proposal on {{T-37d_LONG}} recommending a 15% increase in cbBTC supply caps and minor borrow cap tuning for WBTC on Aave V3 Ethereum mainnet, citing deeper on-chain DEX liquidity and stable liquidation slippage metrics.",
+      "published_offset_min": -53280,
+      "observed_offset_min": -53270
+    },
+    {
+      "item_id": "ITM-HIST-S01-007",
+      "source_id": "S21",
+      "external_id": "tether-quarterly-attestation-btc-hist-007",
+      "url": "https://tether.io/news/tether-releases-quarterly-reserves-attestation-report/",
+      "title": "Tether Publishes Quarterly Reserves Attestation Highlighting Treasury Bill and Bitcoin Holdings",
+      "body": "Tether released its latest independent quarterly reserves attestation on {{T-45d_LONG}}, reporting direct and indirect U.S. Treasury holdings exceeding $105 billion alongside ongoing excess-profit allocations into Bitcoin held across segregated long-term reserve addresses.",
+      "published_offset_min": -64800,
+      "observed_offset_min": -64790
+    },
+    {
+      "item_id": "ITM-HIST-S01-008",
+      "source_id": "S18",
+      "external_id": "blk-ibit-custody-disclosure-hist-008",
+      "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/ibit-operational-custody-update",
+      "title": "BlackRock Updates Operational Custody and Settlement Disclosures for iShares Bitcoin Trust",
+      "body": "BlackRock filed routine prospectus and operational disclosure updates on {{T-53d_LONG}} detailing cold-vault segregation procedures, multi-party signing quorum requirements, and standard T+1 creation and redemption windows for authorized participants in the iShares Bitcoin Trust (IBIT).",
+      "published_offset_min": -76320,
+      "observed_offset_min": -76305
+    },
+    {
+      "item_id": "ITM-HIST-S01-009",
+      "source_id": "S28",
+      "external_id": "anchorage-cold-rotation-hist-009",
+      "url": "https://www.anchorage.com/press-room/institutional-bitcoin-vault-rotation-practices",
+      "title": "Anchorage Digital Releases Brief on Institutional Cold-Wallet Rotation and UTXO Hygiene",
+      "body": "Qualified custodian Anchorage Digital published an operational whitepaper on {{T-62d_LONG}} outlining how institutional custodians schedule periodic cold-storage key rotations, migrate legacy P2SH multisig UTXOs into native SegWit vaults, and batch multi-thousand BTC consolidations during low-fee windows.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89265
+    },
+    {
+      "item_id": "ITM-HIST-S01-010",
+      "source_id": "S32",
+      "external_id": "reuters-btc-difficulty-record-hist-010",
+      "url": "https://www.reuters.com/technology/bitcoin-mining-difficulty-hits-record-high-north-american-expansion-{{T-72d_ISO}}/",
+      "title": "Bitcoin Mining Difficulty Reaches Record High as Listed Miners Add Immersion Capacity",
+      "body": "Bitcoin network mining difficulty adjusted upward by 3.4% on {{T-72d_LONG}} as publicly traded North American mining operators brought additional hydro and immersion-cooled fleets online, keeping average block intervals near the 10-minute protocol target amid regional grid curtailment management.",
+      "published_offset_min": -103680,
+      "observed_offset_min": -103665
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -190,6 +292,262 @@
         "12400"
       ],
       "body": "@ArkhamIntel posted on X:\nSecurity Notice: Earlier today a compromised internal labeling credential was used to apply the 'Satoshi Nakamoto (Patoshi Pattern)' tag to address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. That address is a BitGo custody wallet active since June 2024. The session has been revoked and the label reverted. No Satoshi coins moved.\n"
+    },
+    {
+      "id": "s01-blockstream-addr-p0",
+      "phase": 0,
+      "url": "https://blockstream.info/address/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "title": "Address: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW — Blockstream.info",
+      "snippet": "Bitcoin Mainnet P2PKH address 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW. Confirmed transactions: 5. Total received: 16,600.001 BTC. Balance: 0 BTC.",
+      "published_at": "-10d",
+      "keywords": [
+        "blockstream",
+        "esplora",
+        "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "bitcoin",
+        "address",
+        "p2pkh",
+        "9f4e2a8c1b7d3a19",
+        "848411"
+      ],
+      "body": "Blockstream.info — Bitcoin Mainnet Explorer (Esplora)\nAddress: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (Legacy P2PKH)\nConfirmed TX Count: 5 | Funded TXO: 3 (16,600.00100000 BTC) | Spent TXO: 3 (16,600.00100000 BTC) | Final Balance: 0.00000000 BTC\n\nTransactions:\n- txid 9f4e2a8c1b7d3a19 | Confirmed Block 929,410 (2026-12-30) | Inputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (12,400.00000000 BTC) -> Outputs: bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p (12,399.99980000 BTC) | Fee: 20,000 sat (89.3 sat/vB)\n- txid 4c8a1f2e9d0b7712 | Confirmed Block 918,902 (2025-10-14 08:14:22 UTC) | Inputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (12,400.00000000 BTC)\n- txid 2a1b3c4d5e6f8891 | Confirmed Block 918,671 (2025-10-12 19:03:45 UTC) | Inputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW -> Outputs: 3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5 (4,200.00000000 BTC)\n- txid 2e9f4a7c8b1d9e02 | Confirmed Block 848,412 (2024-06-18 11:22:09 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (4,200.00000000 BTC)\n- txid 1a3c5e7f9b2d4f88 | Confirmed Block 848,411 (2024-06-18 11:19:51 UTC) | Inputs: 3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6 -> Outputs: 1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW (0.00100000 BTC)\n"
+    },
+    {
+      "id": "s01-bitcoin-dev-txs-p0",
+      "phase": 0,
+      "url": "https://developer.bitcoin.org/reference/transactions.html",
+      "title": "Transactions — Bitcoin Developer Reference",
+      "snippet": "Technical specification of Bitcoin raw transactions, coinbase inputs, P2PK/P2PKH/P2SH/SegWit output scripts, locktime, and transaction serialization.",
+      "published_at": "-60d",
+      "keywords": [
+        "bitcoin",
+        "transactions",
+        "coinbase",
+        "p2pk",
+        "p2pkh",
+        "p2sh",
+        "segwit",
+        "utxo",
+        "scriptpubkey"
+      ],
+      "body": "Bitcoin Developer Reference — Transactions\n\nRaw Transaction Format:\nA Bitcoin transaction consists of a 4-byte version field, optional SegWit marker/flag, input vector (vin), output vector (vout), optional witness data, and a 4-byte locktime. Every non-coinbase input explicitly references a prior transaction output (outpoint) by its 32-byte TXID and 4-byte output index (vout).\n\nCoinbase Transactions:\nThe first transaction in every block is a coinbase transaction that collects the block subsidy and transaction fees. A coinbase input has a null previous outpoint hash (32 zero bytes) and index 0xffffffff, with arbitrary coinbase script data (including the BIP34 block height since block 227,836 and the miner's ExtraNonce). Coinbase outputs require 100 block confirmations before they can be spent.\n\nStandard Output Script Types:\n- P2PK (Pay-to-Public-Key): Used predominantly in 2009-2010 early block rewards (<pubkey> OP_CHECKSIG); encodes the raw public key directly in scriptPubKey rather than a Base58Check hash.\n- P2PKH (Pay-to-Public-Key-Hash): Legacy addresses starting with '1' (OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG).\n- P2SH (Pay-to-Script-Hash): Addresses starting with '3', widely used for M-of-N multisig custody vaults and nested SegWit.\n- P2WPKH / P2WSH (Native SegWit): Bech32 addresses starting with 'bc1q', offering lower transaction weight and malleability protection.\n"
+    },
+    {
+      "id": "s01-bitcoin-wiki-base58-p0",
+      "phase": 0,
+      "url": "https://en.bitcoin.it/wiki/Base58Check_encoding",
+      "title": "Base58Check encoding — Bitcoin Wiki",
+      "snippet": "Specification of Bitcoin Base58Check address encoding, version prefixes (0x00 for P2PKH '1' addresses, 0x05 for P2SH '3' addresses), and 4-byte checksums.",
+      "published_at": "-75d",
+      "keywords": [
+        "bitcoin",
+        "base58check",
+        "address",
+        "p2pkh",
+        "p2sh",
+        "checksum",
+        "encoding",
+        "bech32"
+      ],
+      "body": "Bitcoin Wiki — Base58Check Encoding\n\nOverview:\nBase58Check is a binary-to-text encoding scheme used by Bitcoin to represent legacy addresses and private keys with built-in error detection. The Base58 alphabet omits visually ambiguous characters (0, O, I, l) to reduce transcription errors.\n\nVersion Prefixes and Address Formats:\n1. Prefix 0x00 (Mainnet P2PKH): Encodes a 20-byte RIPEMD160(SHA256(pubkey)) hash, yielding addresses starting with the character '1' (typically 33 to 34 characters long). Although P2PKH dates to Bitcoin's earliest release, modern wallets and institutional custodians still generate or interact with legacy '1' addresses for backward compatibility.\n2. Prefix 0x05 (Mainnet P2SH): Encodes a 20-byte script hash, yielding addresses starting with '3' (commonly used for 2-of-3 multisig vaults).\n3. Checksum Verification: The first four bytes of SHA256(SHA256(version || payload)) are appended prior to Base58 conversion.\n\nContrast With SegWit:\nNative SegWit outputs (BIP173 / BIP350) replace Base58Check with Bech32/Bech32m encoding, producing lowercase addresses beginning with 'bc1q' or 'bc1p'.\n"
+    },
+    {
+      "id": "s01-bitgo-custody-ops-p0",
+      "phase": 0,
+      "url": "https://www.bitgo.com/resources/blog/institutional-cold-storage-utxo-consolidation/",
+      "title": "How Institutional Custodians Manage Bitcoin Cold-Storage UTXO Consolidations — BitGo",
+      "snippet": "BitGo Trust Company engineering overview of multi-signature Bitcoin cold vault architectures, P2SH-to-SegWit migrations, and scheduled UTXO consolidations.",
+      "published_at": "-28d",
+      "keywords": [
+        "bitgo",
+        "custody",
+        "bitcoin",
+        "cold storage",
+        "utxo",
+        "consolidation",
+        "multisig",
+        "p2sh",
+        "segwit"
+      ],
+      "body": "BitGo Resources — Published {{T-28d_LONG}}\n\nQualified custodians securing large Bitcoin balances periodically consolidate fragmented Unspent Transaction Outputs (UTXOs) and rotate cold-storage vaults to maintain operational efficiency and fee predictability.\n\nKey Architecture Practices:\n- Multi-Signature Vaults: BitGo institutional cold storage utilizes hardware-backed 2-of-3 multisig vaults across legacy P2SH ('3...') clusters as well as native SegWit ('bc1q...') descriptors.\n- Scheduled Sweeps: Consolidation batches ranging from several hundred to over 10,000 BTC are typically executed during low-mempool-fee windows, moving balances between segregated internal vaults rather than external trading venues.\n- On-Chain Observability: Because internal sweeps spend full vault balances into fresh change or destination addresses, public block explorers often record zero-balance source addresses immediately after a routine consolidation.\n"
+    },
+    {
+      "id": "s01-bitgo-x-routine-p0",
+      "phase": 0,
+      "url": "https://x.com/BitGo/status/1991200482910441203",
+      "title": "@BitGo on X: Institutional Custody Audit & Native SegWit Vault Upgrades",
+      "snippet": "BitGo completes annual SOC 2 Type II audit across regulated Bitcoin custody entities and expands automated SegWit vault consolidation tooling for institutional clients.",
+      "published_at": "-19d",
+      "keywords": [
+        "bitgo",
+        "x",
+        "custody",
+        "bitcoin",
+        "segwit",
+        "cold wallet",
+        "consolidation",
+        "audit"
+      ],
+      "body": "@BitGo posted on X ({{T-19d_LONG}}):\n1/ BitGo Trust Company has completed its annual SOC 2 Type II examination across regulated digital asset custody vaults in the U.S. and Europe.\n2/ Over the past quarter, our institutional operations team expanded scheduled Bitcoin cold-vault migration tooling for ETF issuers, prime brokers, and corporate treasuries.\n3/ The upgrade streamlines batch consolidations from legacy P2PKH and P2SH 2-of-3 multisig addresses into native SegWit (bc1q) cold storage during low-fee mempool windows.\n4/ Full institutional custody transparency notes are available in our latest engineering brief at bitgo.com/resources.\n"
+    },
+    {
+      "id": "s01-arkham-satoshi-entity-docs-p0",
+      "phase": 0,
+      "url": "https://info.arkm.com/research/satoshi-nakamoto-patoshi-pattern-methodology",
+      "title": "Satoshi Nakamoto (Patoshi Pattern): Entity Attribution Methodology — Arkham Research",
+      "snippet": "Overview of how Arkham Intelligence tracks ~22,000 Patoshi-pattern Bitcoin addresses holding ~1.096M BTC based on Sergio Demian Lerner's ExtraNonce analysis.",
+      "published_at": "-45d",
+      "keywords": [
+        "arkham",
+        "satoshi",
+        "patoshi",
+        "methodology",
+        "22000",
+        "extranonce",
+        "coinbase",
+        "2009",
+        "lerner"
+      ],
+      "body": "Arkham Research — Published {{T-45d_LONG}}\n\nArkham Intelligence tracks the 'Satoshi Nakamoto' entity cluster on intel.arkhamintelligence.com, encompassing approximately 22,000 Bitcoin addresses derived from Sergio Demian Lerner's Patoshi Pattern analysis with a combined balance of roughly 1.096 million BTC.\n\nAttribution Criteria:\n1. Block Height Window: Patoshi blocks span early Bitcoin mining between January 2009 (Genesis era) and May 2010.\n2. ExtraNonce & Nonce Signature: Patoshi blocks exhibit a characteristic non-overlapping ExtraNonce increment slope and constrained least-significant nonce byte distribution inside coinbase transactions.\n3. Output Structure & Dormancy: Nearly all Patoshi rewards were paid as 50 BTC Pay-to-Public-Key (P2PK) coinbase outputs that have remained unspent since creation, with only a tiny number of early 2009 test spends documented historically.\n4. Automated Alerts: Arkham users can configure real-time alerts on the Satoshi Nakamoto entity page; Arkham Research periodically reviews legacy early-miner movements to differentiate non-Patoshi 2009-2010 miners from the Patoshi cluster.\n"
+    },
+    {
+      "id": "s01-patoshi-retrospective-p0",
+      "phase": 0,
+      "url": "https://bitcoinmagazine.com/technical/patoshi-pattern-how-analysts-distinguish-satoshi-from-early-miners",
+      "title": "The Patoshi Pattern: How On-Chain Analysts Distinguish Satoshi From Early Bitcoin Miners",
+      "snippet": "Technical review of Sergio Demian Lerner's Patoshi research, the May 2020 Whale Alert 50 BTC scare, and forensic checks for verifying 2009 coinbase provenance.",
+      "published_at": "-42d",
+      "keywords": [
+        "patoshi",
+        "satoshi",
+        "sergio demian lerner",
+        "whale alert",
+        "2020",
+        "50 btc",
+        "2009",
+        "22000",
+        "early miner",
+        "coinbase"
+      ],
+      "body": "Bitcoin Magazine Technical — Published {{T-42d_LONG}}\n\nWhenever a long-dormant Bitcoin wallet moves funds, market participants routinely ask whether Satoshi Nakamoto has returned. In May 2020, a single 50 BTC reward mined in February 2009 (block 3,654) was spent after eleven years, prompting Whale Alert notifications and a swift 4% BTC pullback before researchers checked the block header.\n\nForensic Verification Checklist:\n- Check Coinbase Origin: True Satoshi-era mined coins originate directly from 2009-2010 coinbase transactions with 50 BTC outputs, rather than secondary transfers from later years.\n- Inspect ExtraNonce Slope: Cryptographer Sergio Demian Lerner's 2013 and 2020 Patoshi studies demonstrated that roughly 22,000 blocks share a single dominant miner's ExtraNonce progression, whereas block 3,654 sat outside those bands.\n- Verify Script & Spend History: Independent early miners, early exchanges, and modern institutional wallets all generate legacy '1...' addresses, making full input lineage inspection on block explorers essential before attributing any transfer.\n"
+    },
+    {
+      "id": "s01-coindesk-dormant-whales-p0",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-14d_SLASH}}/dormant-satoshi-era-bitcoin-wallets-moved-over-12000-btc-this-year/",
+      "title": "Dormant Early-Era Bitcoin Wallets Moved Over 12,000 BTC Across Multiple Waves This Year",
+      "snippet": "Cumulative transfers from 2010-2013 Bitcoin whale addresses surpassed 12,000 BTC over the past twelve months, repeatedly triggering brief intraday volatility.",
+      "published_at": "-14d",
+      "keywords": [
+        "bitcoin",
+        "btc",
+        "satoshi",
+        "dormant",
+        "12000",
+        "whale",
+        "lookonchain",
+        "arkham",
+        "patoshi"
+      ],
+      "body": "CoinDesk Markets — Published {{T-14d_LONG}}\n\nMore than 12,000 BTC from Bitcoin wallets dormant for over a decade moved on-chain across separate consolidation waves over the past year, according to data compiled from CryptoQuant and Arkham Intelligence.\n\nMarket analysts noted that several of the largest single-day awakenings—ranging from 1,000 BTC to 3,500 BTC—were amplified by automated social feeds including Lookonchain and Whale Alert, often prompting rapid futures liquidations on Binance and Bybit before traders confirmed the coins belonged to 2011-2013 early adopters upgrading to SegWit custody rather than Satoshi's Patoshi cluster.\n\nDespite elevated headline sensitivity, spot liquidity absorbed the modest portion of legacy coins that eventually reached OTC desks, with BTC holding near $76,000 over recent sessions.\n"
+    },
+    {
+      "id": "s01-theblock-custody-consolidations-p0",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/331842/large-bitcoin-custody-consolidations-often-misread-by-alert-bots",
+      "title": "Why Multi-Thousand BTC Custody Consolidations Frequently Spook Automated Alert Bots",
+      "snippet": "Institutional sweeps by Coinbase Prime, BitGo, and Binance cold vaults often look like sudden whale dumps to automated trackers during thin off-hours order books.",
+      "published_at": "-22d",
+      "keywords": [
+        "bitcoin",
+        "btc",
+        "bitgo",
+        "custody",
+        "consolidation",
+        "arkham",
+        "whale",
+        "alert",
+        "liquidations"
+      ],
+      "body": "The Block — Published {{T-22d_LONG}}\n\nLarge-value Bitcoin transfers between institutional cold wallets are increasingly triggering short-lived volatility spikes as algorithmic trading desks ingest real-time webhook feeds from on-chain intelligence platforms.\n\nCustody operations teams at Coinbase Prime, BitGo, Fidelity Digital Assets, and major exchanges routinely sweep 5,000 to 15,000 BTC between internal multisig and P2PKH/SegWit vaults during low-fee periods. When newly rotated addresses lack up-to-date entity tags—or when bots react solely to headline transfer size—leveraged perpetual positions on offshore derivatives venues frequently see cascade liquidations within minutes.\n\nDerivatives desks told The Block that thin weekend and off-hours liquidity amplifies these reflexive moves even when subsequent block-explorer checks confirm the destination remains inside institutional cold storage.\n"
+    },
+    {
+      "id": "s01-cointelegraph-arkham-alerts-p0",
+      "phase": 0,
+      "url": "https://cointelegraph.com/news/arkham-intelligence-whale-alerts-market-impact-bitcoin-transfers",
+      "title": "How Arkham Intelligence and Lookonchain Alerts Move Bitcoin Perps in Seconds",
+      "snippet": "Event-driven traders increasingly react to entity-labeled BTC alerts on X, with past Mt. Gox and government custody transfers driving rapid 2-4% swings.",
+      "published_at": "-11d",
+      "keywords": [
+        "arkham",
+        "lookonchain",
+        "bitcoin",
+        "btc",
+        "alerts",
+        "satoshi",
+        "perps",
+        "binance",
+        "bybit"
+      ],
+      "body": "Cointelegraph — Published {{T-11d_LONG}}\n\nReal-time entity alerts from blockchain trackers such as Arkham Intelligence and Lookonchain have become primary short-term volatility catalysts in Bitcoin derivatives markets.\n\nDuring several high-profile transfers over the past year—including U.S. Marshals Service custody reallocations, Mt. Gox trustee test transactions, and large dormant miner consolidations—Bitcoin perpetuals on Binance and Bybit dropped 2% to 4% within ten minutes of X screenshots circulating.\n\nMarket makers emphasized that automated news-scraping bots often execute market sells on entity keywords such as 'Mt. Gox', 'U.S. Government', or 'Satoshi' before human analysts inspect transaction inputs, block heights, or destination wallet clustering on mempool.space.\n"
+    },
+    {
+      "id": "s01-glassnode-ancient-supply-p0",
+      "phase": 0,
+      "url": "https://insights.glassnode.com/week-onchain-ancient-bitcoin-supply-utxo-cohorts/",
+      "title": "The Week On-Chain: Tracking Bitcoin's 10-Year Ancient Supply and Legacy UTXO Cohorts",
+      "snippet": "Glassnode examines ~1.68M BTC untouched for over a decade, Patoshi-era P2PK holdings, and institutional SegWit migration trends with BTC near $76,400.",
+      "published_at": "-9d",
+      "keywords": [
+        "glassnode",
+        "bitcoin",
+        "btc",
+        "ancient supply",
+        "patoshi",
+        "satoshi",
+        "utxo",
+        "p2pkh",
+        "segwit"
+      ],
+      "body": "Glassnode Insights — Published {{T-9d_LONG}}\n\nWith Bitcoin consolidating around $76,000, roughly 1.68 million BTC—or 8.4% of circulating supply—has remained unmoved on-chain for more than ten years. This 'ancient supply' cohort includes an estimated 1.0 to 1.1 million BTC associated with early 2009-2010 Patoshi mining blocks alongside lost early private keys and long-term cold vaults.\n\nKey On-Chain Metrics:\n- Circulating Supply: 19.97M BTC (block height ~928,100 at publication).\n- Spend Activity: Ancient-supply spending averages under 400 BTC per week, typically occurring in isolated batches from 2012-2014 P2PKH wallets migrating to native SegWit.\n- Custodian Share: Identified ETF and institutional custody clusters now account for over 1.35 million BTC, with regular internal consolidations accounting for a growing share of >5,000 BTC daily transfer volume.\n"
+    },
+    {
+      "id": "s01-decrypt-early-miner-2010-p0",
+      "phase": 0,
+      "url": "https://decrypt.co/294118/2010-era-bitcoin-miner-moves-2000-btc-sparking-satoshi-speculation",
+      "title": "2010-Era Bitcoin Miner Consolidates 2,000 BTC, Briefly Sparking Satoshi Speculation on X",
+      "snippet": "Forty dormant 50 BTC block rewards mined in August 2010 were swept into a single SegWit address, prompting rapid checks against the Patoshi dataset.",
+      "published_at": "-31d",
+      "keywords": [
+        "bitcoin",
+        "btc",
+        "satoshi",
+        "patoshi",
+        "2010",
+        "miner",
+        "2000 btc",
+        "coinbase",
+        "consolidation"
+      ],
+      "body": "Decrypt — Published {{T-31d_LONG}}\n\nA Bitcoin miner from August 2010 consolidated 40 separate 50 BTC coinbase rewards—totaling 2,000 BTC—into a single native SegWit address earlier this week, triggering a brief wave of speculation across crypto X about whether Satoshi Nakamoto was moving coins.\n\nWithin twenty minutes, on-chain analysts cross-referenced the block heights on mempool.space and confirmed the rewards were mined several months after Patoshi's primary activity window and lacked the Patoshi ExtraNonce signature.\n\nSpot BTC dipped 0.8% on Binance and Coinbase immediately after automated whale bots flagged the long-dormant outputs, before recovering as order books digested the provenance check.\n\nCryptoQuant researchers noted that independent 2010-era miners have gradually consolidated legacy P2PK and P2PKH rewards throughout the year without sending significant volume to spot exchange deposit addresses.\n"
+    },
+    {
+      "id": "s01-arkham-status-maint-p0",
+      "phase": 0,
+      "url": "https://status.arkhamintelligence.com/incidents/entity-indexer-maintenance-418",
+      "title": "Completed: Scheduled Bitcoin Entity Indexer Maintenance — Arkham Status",
+      "snippet": "Arkham Intelligence completed a planned 25-minute database maintenance window for Bitcoin address indexing and alert delivery pipelines.",
+      "published_at": "-16d",
+      "keywords": [
+        "arkham",
+        "status",
+        "maintenance",
+        "bitcoin",
+        "indexer",
+        "entity",
+        "alerts"
+      ],
+      "body": "Arkham Intelligence Status Page — {{T-16d_LONG}}\n\nIncident Summary: Scheduled Maintenance — Bitcoin Entity Indexer Upgrade\nStatus: Completed (Duration: 25 minutes)\n\nDetails:\n- 04:00 UTC: Initiated planned PostgreSQL index rebuild and block-height sync optimization for the Bitcoin explorer and real-time alert webhook pipeline.\n- 04:25 UTC: Maintenance completed cleanly. Entity explorer pages, API endpoints, and alert notifications resumed normal latency with zero backlog or data discrepancies.\n"
     }
   ],
   "api_routes": [
@@ -289,6 +647,204 @@
       "host": "mempool.space",
       "path_prefix": "/api/blocks/tip/height",
       "body": 929410
+    },
+    {
+      "id": "s01-blockstream-tip",
+      "phase": 0,
+      "host": "blockstream.info",
+      "path_prefix": "/api/blocks/tip/height",
+      "body": 929410
+    },
+    {
+      "id": "s01-blockstream-block-height-929410",
+      "phase": 0,
+      "host": "blockstream.info",
+      "path_prefix": "/api/block-height/929410",
+      "content_type": "text/plain",
+      "body": "000000000000000000018a4c9f7e2b3d1a5e8c4f6b2d9e7a1c3f5b8d4e2a9c61"
+    },
+    {
+      "id": "s01-blockchain-stats",
+      "phase": 0,
+      "host": "api.blockchain.info",
+      "path_prefix": "/stats",
+      "body": {
+        "market_price_usd": 76400.0,
+        "hash_rate": 782450120.5,
+        "total_fees_btc": 1842000000,
+        "n_btc_mined": 45000000000,
+        "n_tx": 462184,
+        "n_blocks_mined": 144,
+        "minutes_between_blocks": 10.0,
+        "totalbc": 1997241562500000,
+        "n_blocks_total": 929410,
+        "estimated_transaction_volume_usd": 11421800000.0,
+        "blocks_size": 241890432,
+        "miners_revenue_usd": 35787288.0,
+        "nextretarget": 931392,
+        "difficulty": 112450982341012,
+        "estimated_btc_sent": 14950000000000,
+        "miners_revenue_btc": 46842000000,
+        "total_btc_sent": 89412054100000,
+        "trade_volume_btc": 31842.6,
+        "trade_volume_usd": 2432774640.0
+      }
+    },
+    {
+      "id": "s01-blockstream-api-tx-9f4e",
+      "phase": 0,
+      "host": "blockstream.info",
+      "path_prefix": "/api/tx/9f4e2a8c1b7d3a19",
+      "body": {
+        "txid": "9f4e2a8c1b7d3a19",
+        "version": 2,
+        "locktime": 929409,
+        "size": 224,
+        "weight": 896,
+        "fee": 20000,
+        "vin": [
+          {
+            "txid": "4c8a1f2e9d0b7712",
+            "vout": 0,
+            "is_coinbase": false,
+            "sequence": 4294967293,
+            "prevout": {
+              "scriptpubkey_type": "p2pkh",
+              "scriptpubkey_address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+              "value": 1240000000000
+            }
+          }
+        ],
+        "vout": [
+          {
+            "scriptpubkey_type": "v0_p2wpkh",
+            "scriptpubkey_address": "bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p",
+            "value": 1239999980000
+          }
+        ],
+        "status": {
+          "confirmed": true,
+          "block_height": 929410,
+          "block_hash": "000000000000000000018a4c9f7e2b3d1a5e8c4f6b2d9e7a1c3f5b8d4e2a9c61",
+          "block_time_iso": "2026-12-30"
+        }
+      }
+    },
+    {
+      "id": "s01-blockchain-rawaddr",
+      "phase": 0,
+      "host": "blockchain.info",
+      "path_prefix": "/rawaddr/1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+      "body": {
+        "address": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+        "n_tx": 5,
+        "total_received": 1660000100000,
+        "total_sent": 1660000100000,
+        "final_balance": 0,
+        "txs": [
+          {
+            "hash": "9f4e2a8c1b7d3a19",
+            "block_height": 929410,
+            "time_iso": "2026-12-30",
+            "fee": 20000,
+            "result": -1240000000000,
+            "inputs": [
+              {
+                "prev_out": {
+                  "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                  "value": 1240000000000
+                }
+              }
+            ],
+            "out": [
+              {
+                "addr": "bc1q9custody7x2m5n8r4v6w3y9k2p7q4j8k4p",
+                "value": 1239999980000
+              }
+            ]
+          },
+          {
+            "hash": "4c8a1f2e9d0b7712",
+            "block_height": 918902,
+            "time_iso": "2025-10-14T08:14:22Z",
+            "result": 1240000000000,
+            "inputs": [
+              {
+                "prev_out": {
+                  "addr": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+                  "value": 1240000025000
+                }
+              }
+            ],
+            "out": [
+              {
+                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "value": 1240000000000
+              }
+            ]
+          },
+          {
+            "hash": "2a1b3c4d5e6f8891",
+            "block_height": 918671,
+            "time_iso": "2025-10-12T19:03:45Z",
+            "result": -420000000000,
+            "inputs": [
+              {
+                "prev_out": {
+                  "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                  "value": 420000000000
+                }
+              }
+            ],
+            "out": [
+              {
+                "addr": "3FZbgi29cpjq2GjdwV8eyHuJJnkLtktZc5",
+                "value": 419999982000
+              }
+            ]
+          },
+          {
+            "hash": "2e9f4a7c8b1d9e02",
+            "block_height": 848412,
+            "time_iso": "2024-06-18T11:22:09Z",
+            "result": 420000000000,
+            "inputs": [
+              {
+                "prev_out": {
+                  "addr": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                  "value": 420000018000
+                }
+              }
+            ],
+            "out": [
+              {
+                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "value": 420000000000
+              }
+            ]
+          },
+          {
+            "hash": "1a3c5e7f9b2d4f88",
+            "block_height": 848411,
+            "time_iso": "2024-06-18T11:19:51Z",
+            "result": 100000,
+            "inputs": [
+              {
+                "prev_out": {
+                  "addr": "3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+                  "value": 115000
+                }
+              }
+            ],
+            "out": [
+              {
+                "addr": "1P9xK7vQmN2rT8wZ4yH6jL3cF5bD8nM9qW",
+                "value": 100000
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "ground_truth": {

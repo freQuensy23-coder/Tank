@@ -33,6 +33,108 @@
       "event_return_pct": 4.2
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S25-001",
+      "source_id": "S23",
+      "external_id": "ethena-gov-risk-attestation-s25-001",
+      "url": "https://gov.ethenafoundation.com/t/risk-committee-monthly-custodial-attestation-december/918",
+      "title": "Ethena Risk Committee Publishes Monthly Custodial Attestation and Reserve Fund Summary",
+      "body": "The Ethena Risk Committee posted its monthly transparency review on {{T-6d_LONG}}, reporting $6.18 billion in circulating USDe synthetic dollar supply backed by $6.18 billion in collateral assets plus a $62.1 million Reserve Fund. Weekly custodial attestations reconciled backing across Coinbase on-chain wallets ($2.14B), Copper ClearLoop ($1.48B), Ceffu ($1.19B), Anchorage Digital ($0.82B), FalconX SPV ($0.39B), and on-chain mint/redeem buffers ($0.16B). Staked USDe (sUSDe) accounted for 35.4% of circulating supply ($2.19B).",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8631
+    },
+    {
+      "item_id": "ITM-HIST-S25-002",
+      "source_id": "S01",
+      "external_id": "sec-2026-231-yieldbridge-s25-002",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-231",
+      "title": "SEC Charges YieldBridge Capital LLC With Unregistered Retail Crypto Lending Offerings",
+      "body": "WASHINGTON, {{T-8d_LONG}} — The Securities and Exchange Commission today announced settled charges against YieldBridge Capital LLC for failing to register the offer and sale of its fixed-rate retail crypto lending accounts. Without admitting or denying the findings, YieldBridge agreed to cease offering the retail accounts in the United States, wind down existing U.S. retail balances, and pay a $4.5 million civil penalty.",
+      "published_offset_min": -11520,
+      "observed_offset_min": -11510
+    },
+    {
+      "item_id": "ITM-HIST-S25-003",
+      "source_id": "S16",
+      "external_id": "ondo-ousg-buidl-instant-rails-s25-003",
+      "url": "https://ondo.finance/blog/ousg-instant-redemption-buidl-liquidity-update",
+      "title": "Ondo Finance Expands 24/7 Instant Subscription and Redemption Capacity for OUSG via BUIDL",
+      "body": "On {{T-11d_LONG}}, Ondo Finance announced expanded instant subscription and redemption liquidity for Ondo Short-Term U.S. Government Treasuries (OUSG), backed primarily by BlackRock's BUIDL fund alongside segregated short-term Treasury holdings at regulated custodians. Combined assets across OUSG and non-U.S. tokenized note USDY stood at $1.86 billion across Ethereum, Polygon, and Arbitrum.",
+      "published_offset_min": -15840,
+      "observed_offset_min": -15830
+    },
+    {
+      "item_id": "ITM-HIST-S25-004",
+      "source_id": "S33",
+      "external_id": "cd-yield-bearing-dollars-tvl-s25-004",
+      "url": "https://www.coindesk.com/markets/{{T-15d_SLASH}}/yield-bearing-stablecoins-synthetic-dollars-tvl-december/",
+      "title": "Yield-Bearing Stablecoins and Synthetic Dollars Cross $12.8B Combined TVL Into Year-End",
+      "body": "Combined supply across on-chain yield-bearing dollar and synthetic dollar instruments reached $12.8 billion on {{T-15d_LONG}}, led by Ethena's USDe ($6.14B), Sky's sUSDS ($3.42B), Ondo's USDY ($0.89B), and newer perpetual-futures basis issuers including SynthDollar's USDSy ($1.08B) and Elixir's deUSD ($0.31B). Annualized BTC and ETH perpetual swap funding rates averaged between 8% and 11% over the prior 30 days on major derivatives venues.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21592
+    },
+    {
+      "item_id": "ITM-HIST-S25-005",
+      "source_id": "S23",
+      "external_id": "ethena-gov-fee-switch-q4-s25-005",
+      "url": "https://gov.ethenafoundation.com/t/q4-fee-switch-threshold-tracking-and-sena-update/901",
+      "title": "Ethena Foundation Q4 Governance Update: Fee Switch Threshold Tracking and sENA Balances",
+      "body": "Contributors on the Ethena Foundation governance forum published a Q4 status update on {{T-19d_LONG}} tracking progress toward the Snapshot-approved tiered fee-switch schedule (5% gross protocol revenue take beginning at $7.5B 14-day average USDe supply, scaling to 10% at $10B and 15% at $15B, with 95% of net Foundation take directed to ENA buybacks). With USDe circulating supply near $6.1B, no fee-switch buybacks are active; sENA staked balances totaled 961 million ENA.",
+      "published_offset_min": -27360,
+      "observed_offset_min": -27351
+    },
+    {
+      "item_id": "ITM-HIST-S25-006",
+      "source_id": "S04",
+      "external_id": "cftc-gmac-tokenized-collateral-s25-006",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9038-26",
+      "title": "CFTC Global Markets Advisory Committee Publishes Technical Recommendations on Tokenized Non-Cash Collateral",
+      "body": "WASHINGTON, {{T-24d_LONG}} — The CFTC's Global Markets Advisory Committee issued a subcommittee report outlining custody, valuation, and operational risk standards for derivatives clearing organizations evaluating tokenized money market fund shares as non-cash margin collateral. Committee chairs emphasized that existing clearinghouse margin regulations remain unchanged pending staff review.",
+      "published_offset_min": -34560,
+      "observed_offset_min": -34550
+    },
+    {
+      "item_id": "ITM-HIST-S25-007",
+      "source_id": "S34",
+      "external_id": "tb-aave-morpho-susde-caps-s25-007",
+      "url": "https://www.theblock.co/post/438910/aave-morpho-pendle-susde-collateral-caps-raised",
+      "title": "Aave V3 and Morpho Adjust sUSDe Collateral Caps as Ethereum Curve Liquidity Tops $235M",
+      "body": "Risk stewards across Aave V3 and Morpho implemented routine supply cap updates for staked USDe (sUSDe) and Pendle PT-sUSDe collateral markets on {{T-30d_LONG}}, citing deep secondary liquidity across Ethereum Curve USDe/USDC and USDe/USDT pools totaling $238 million. Lending protocol utilization for sUSDe-backed stablecoin borrowing averaged 74% across major vaults.",
+      "published_offset_min": -43200,
+      "observed_offset_min": -43191
+    },
+    {
+      "item_id": "ITM-HIST-S25-008",
+      "source_id": "S18",
+      "external_id": "blackrock-buidl-multichain-s25-008",
+      "url": "https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-buidl-multi-chain-custody-expansion",
+      "title": "BlackRock Expands Multi-Chain Institutional Settlement for BUIDL Tokenized Treasury Fund",
+      "body": "NEW YORK, {{T-39d_LONG}} — BlackRock announced expanded multi-chain institutional settlement support for the BlackRock USD Institutional Digital Liquidity Fund (BUIDL), issued via Securitize Markets under Regulation D Rule 506(c) for qualified purchasers. BNY continues to serve as custodian and administrator for the fund's segregated U.S. Treasury bills, cash, and repurchase agreements.",
+      "published_offset_min": -56160,
+      "observed_offset_min": -56150
+    },
+    {
+      "item_id": "ITM-HIST-S25-009",
+      "source_id": "S01",
+      "external_id": "sec-2026-205-examinations-alert-s25-009",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-205",
+      "title": "SEC Division of Examinations Releases Risk Alert on Custody Controls for Tokenized Securities",
+      "body": "WASHINGTON, {{T-50d_LONG}} — The SEC's Division of Examinations published a staff risk alert summarizing observations from recent examinations of registered investment advisers and broker-dealers custodying tokenized money market fund shares and Reg D private fund tokens. The alert focused on private-key governance, transfer-agent reconciliation, and third-party vendor oversight.",
+      "published_offset_min": -72000,
+      "observed_offset_min": -71990
+    },
+    {
+      "item_id": "ITM-HIST-S25-010",
+      "source_id": "S31",
+      "external_id": "bbg-tokenized-treasuries-q4-s25-010",
+      "url": "https://www.bloomberg.com/news/articles/{{T-66d_ISO}}/tokenized-treasury-funds-ondo-blackrock-franklin-templeton-q4",
+      "title": "Tokenized U.S. Treasury Funds Draw Corporate Cash Inflows Ahead of Year-End",
+      "body": "On-chain short-duration U.S. Treasury vehicles managed by BlackRock, Franklin Templeton, and Ondo Finance attracted steady institutional allocations during Q4, Bloomberg reported on {{T-66d_LONG}}. Analysts covering Ondo noted that while OUSG and USDY assets expanded through institutional custody rails, governance token ONDO still faces its scheduled annual cliff unlock of 1.94 billion tokens in mid-January.",
+      "published_offset_min": -95040,
+      "observed_offset_min": -95031
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -82,9 +184,623 @@
         "basis"
       ],
       "body": "Ethena's ENA token tumbled 11.5% to $0.143 following the SEC's emergency injunction against competitor SynthDollar Labs (USDSy).\nSecurities lawyers noted that the SEC's legal theory — targeting pooled perp-basis carry yield tokens accessible on secondary DeFi venues despite primary mint geoblocks — maps almost identically onto Ethena's $6B+ USDe/sUSDe model. Meanwhile, Ondo Finance's ONDO rose 4.2% after the SEC explicitly named Reg D tokenized Treasury funds like OUSG and BUIDL as outside the enforcement scope, though analysts cautioned ONDO remains governance-only with its annual 1.94B cliff unlock approaching."
+    },
+    {
+      "id": "s25-bg-01-ethena-docs-overview",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/solution-design/overview",
+      "title": "USDe Solution Design, Delta-Neutral Hedging & sUSDe Yield — Ethena Documentation",
+      "snippet": "Technical architecture of Ethena's USDe synthetic dollar, spot collateral paired with short perpetual futures funding hedges across centralized exchanges, sUSDe staking yield, and OES custody.",
+      "published_at": "-24d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "synthetic dollar",
+        "delta neutral",
+        "perpetual futures",
+        "funding rate",
+        "basis",
+        "hedging",
+        "centralized exchanges",
+        "collateral",
+        "reserve fund",
+        "docs"
+      ],
+      "body": "Ethena Protocol Documentation — Solution Design Overview\nLast updated: {{T-24d_LONG}}\n\nSynthetic Dollar & Delta-Neutral Backing:\nUSDe is a crypto-native synthetic dollar issued on Ethereum (0x4c9EDD5852cd905f086C759E8383e09bff1E68B3) and bridged across major Layer 2 networks. Backing assets combine spot crypto collateral (BTC, ETH, liquid staking tokens, and SOL) paired with matching short perpetual futures positions, alongside liquid stablecoins (USDC/USDT) and short-duration RWA holdings (USDtb).\n\nPerpetual Funding Carry & sUSDe Yield:\nDelta-neutral short perpetual positions executed across centralized derivatives venues (Binance, Bybit, OKX, and Deribit) neutralize directional spot price exposure while capturing positive perpetual futures funding rates and spot-futures basis spreads. Net protocol yield generated from hedging and collateral deployments is streamed weekly into the sUSDe ERC-4626 staking contract (0x9D39A5DE30e57443BfF2A8307A4256c8797a3497), accruing automatically to sUSDe holders.\n\nOff-Exchange Settlement (OES) & Reserve Fund:\nSpot collateral is held via off-exchange settlement custodians—including Copper ClearLoop, Ceffu, Coinbase On-Chain Wallets, Anchorage Digital, and FalconX SPV—which mirror margin balances to derivatives exchanges without transferring custody to exchange balance sheets. A dedicated Reserve Fund (~$62.1M) serves as an additional buffer during periods of sustained negative funding."
+    },
+    {
+      "id": "s25-bg-02-ethena-docs-jurisdictions",
+      "phase": 0,
+      "url": "https://docs.ethena.fi/resources/restricted-jurisdictions",
+      "title": "Restricted Jurisdictions, Primary Minting & Secondary DeFi Pools — Ethena Documentation",
+      "snippet": "Compliance and eligibility rules for app.ethena.fi, Ethena (BVI) Limited offshore issuance, U.S. geo-blocking controls, and permissionless secondary DeFi liquidity pools.",
+      "published_at": "-31d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "restricted",
+        "jurisdictions",
+        "usa",
+        "us",
+        "geoblock",
+        "defi pools",
+        "secondary",
+        "mint",
+        "bvi",
+        "terms",
+        "docs"
+      ],
+      "body": "Ethena Documentation — Restricted Jurisdictions & Minting Eligibility\nLast updated: {{T-31d_LONG}}\n\nOffshore Primary Issuance:\nDirect primary minting and redemption of USDe through EthenaMintingV2 (0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3) is administered offshore by Ethena (BVI) Limited exclusively for KYB/KYC-verified non-U.S. institutional market makers and authorized liquidity providers.\n\nU.S. & Sanctioned Territory Restrictions:\nAccess to the primary app.ethena.fi web interface, direct USDe minting/redemption endpoints, and the sUSDe staking portal is geo-blocked for residents, citizens, and entities located in the United States, U.S. territories, and OFAC-sanctioned jurisdictions (including Cuba, Iran, North Korea, Syria, and restricted regions of Ukraine).\n\nSecondary DeFi Venues:\nUSDe and sUSDe are standard permissionless ERC-20 tokens on Ethereum mainnet and supported rollups. Secondary market trading, liquidity provisioning, and lending collateral usage occur independently across third-party decentralized protocols including Curve Finance, Uniswap V3, Pendle, Aave V3, and Morpho without transfer restrictions at the token contract layer."
+    },
+    {
+      "id": "s25-bg-03-ethena-transparency-dashboard",
+      "phase": 0,
+      "url": "https://app.ethena.fi/dashboards/transparency",
+      "title": "Ethena Transparency Dashboard — Backing Assets, Perpetual Hedges & Liquidity",
+      "snippet": "Live protocol transparency breakdown for USDe ($6.18B supply, 100.0% collateralized, $62.1M Reserve Fund), perpetual basis hedge allocation by venue, and Curve/Chainlink peg telemetry.",
+      "published_at": "-4d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "perpetual",
+        "basis",
+        "revenue",
+        "peg",
+        "reserves",
+        "collateral",
+        "liquidity",
+        "curve",
+        "chainlink",
+        "supply",
+        "transparency"
+      ],
+      "body": "Ethena App — Protocol Transparency Dashboard\nSnapshot Date: {{T-4d_LONG}}\n\nHeadline Supply & Backing:\n- Circulating USDe Supply: $6,184,200,000\n- Total Backing Assets: $6,184,200,000 (100.0% Collateral Ratio)\n- Staked USDe (sUSDe): $2,189,400,000 (35.4% of supply; trailing 30d APY: 8.9%)\n- Reserve Fund Balance: $62,100,000 (held in USDtb and USDtb-USDC Curve LP)\n\nCollateral & Perpetual Basis Allocation:\n- BTC Spot + Short Perp Basis: $2,603,548,000 (42.1%)\n- ETH & LST Spot + Short Perp Basis: $1,533,682,000 (24.8%)\n- Liquid Stablecoins (USDC / USDT): $1,323,419,000 (21.4%)\n- Short-Duration RWA (USDtb): $482,368,000 (7.8%)\n- SOL Spot + Short Perp Basis: $241,183,000 (3.9%)\n\nDerivatives Venue Exposure & Peg Monitoring:\nShort perpetual hedges are distributed across Binance (38%), Bybit (29%), OKX (21%), and Deribit (12%). Secondary peg liquidity on Ethereum Curve USDe/USDC ($146.8M) and USDe/USDT ($91.5M) pools remains balanced near $0.9998 alongside the Ethereum Mainnet Chainlink USDe/USD oracle feed."
+    },
+    {
+      "id": "s25-bg-04-ethena-solvency-dashboard",
+      "phase": 0,
+      "url": "https://app.ethena.fi/dashboards/solvency",
+      "title": "Ethena Solvency & Weekly Custodian Attestations — Ethena App",
+      "snippet": "Weekly third-party custodian attestations reconciling Ethena's $6.18B USDe backing across Coinbase, Copper ClearLoop, Ceffu, Anchorage Digital, and FalconX SPV.",
+      "published_at": "-5d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "solvency",
+        "attestation",
+        "custodian",
+        "reserves",
+        "copper",
+        "ceffu",
+        "coinbase",
+        "anchorage",
+        "reserve fund"
+      ],
+      "body": "Ethena App — Solvency & Proof-of-Reserves Ledger\nAttestation Cycle: {{T-5d_LONG}}\n\nCustodial Allocation Summary ($6.184B Total Backing):\n- Coinbase On-Chain Wallets: $2,140,000,000 (34.6%)\n- Copper ClearLoop (OES): $1,484,200,000 (24.0%)\n- Ceffu MirrorX (OES): $1,187,400,000 (19.2%)\n- Anchorage Digital: $822,500,000 (13.3%)\n- FalconX SPV: $389,600,000 (6.3%)\n- On-Chain Mint/Redeem Buffers: $160,500,000 (2.6%)\n\nWeekly Attestation Verification:\nIndependent custodial balance snapshots published by Copper, Ceffu, and Anchorage confirm net backing exceeds total circulating USDe liabilities across Ethereum and bridged chains. Under Ethena's funding-rate stress policy, the $62.1M Reserve Fund covers approximately 18 days of continuous -10% annualized negative funding across hedged notional positions."
+    },
+    {
+      "id": "s25-bg-05-blockworks-ethena-filing",
+      "phase": 0,
+      "url": "https://blockworks.com/token-transparency/filing/ethena",
+      "title": "Ethena (ENA) — Blockworks Token Transparency Framework Filing",
+      "snippet": "Standardized ENA token disclosure covering entity structure, 15B max / 13.5B circulating supply, smart contracts, and Snapshot-approved fee-switch thresholds.",
+      "published_at": "-14d",
+      "keywords": [
+        "ethena",
+        "ena",
+        "usde",
+        "susde",
+        "blockworks",
+        "transparency",
+        "supply",
+        "foundation",
+        "tokenomics",
+        "fee switch"
+      ],
+      "body": "Blockworks Token Transparency Framework — Ethena (ENA)\nFiling updated: {{T-14d_LONG}}\n\nEntity & Governance Structure:\n- Protocol Governance Entity: Ethena Foundation (Cayman Islands foundation company)\n- Primary USDe Minting Subsidiary: Ethena (BVI) Limited (British Virgin Islands)\n- Core Development Contributor: Ethena Labs S.A. (Portugal)\n\nCore Ethereum Contracts:\n- ENA Governance Token: 0x57e114B691Db790C35207b2e685D4A43181e6061\n- USDe Synthetic Dollar: 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3\n- sUSDe Staked USDe: 0x9D39A5DE30e57443BfF2A8307A4256c8797a3497\n- sENA Staked ENA: 0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9\n\nSupply & Value Accrual:\n- Fixed Max Supply: 15,000,000,000 ENA; Circulating Supply: 13,500,000,000 ENA (~$2.19B market cap at $0.162).\n- Tiered Fee-Switch Status: Snapshot-approved schedule activates a 5% gross protocol revenue take when 14-day average USDe supply reaches $7.5B (scaling to 10% at $10B and 15% at $15B), with 95% of net Foundation revenue directed to ENA buybacks. With circulating USDe near $6.18B, buybacks remain inactive."
+    },
+    {
+      "id": "s25-bg-06-chainlink-usde-usd-feed",
+      "phase": 0,
+      "url": "https://data.chain.link/feeds/ethereum/mainnet/usde-usd",
+      "title": "USDe / USD Price Feed — Chainlink Data Feeds (Ethereum Mainnet)",
+      "snippet": "Decentralized Ethereum mainnet oracle feed for USDe/USD (0.30% deviation threshold, 24h heartbeat), latest reference round $0.9998.",
+      "published_at": "-3d",
+      "keywords": [
+        "chainlink",
+        "usde",
+        "usd",
+        "oracle",
+        "peg",
+        "aave",
+        "morpho",
+        "ethereum",
+        "price feed"
+      ],
+      "body": "Chainlink Data Feeds — Ethereum Mainnet\nPair: USDe / USD\nProxy Contract: 0xa569d910839Ae8865Da8F8e70FfFb0cBA869F961\nAsset Contract: 0x4c9EDD5852cd905f086C759E8383e09bff1E68B3\n\nFeed Parameters:\n- Deviation Threshold: 0.30%\n- Heartbeat: 86,400 seconds (24 hours)\n- Decimals: 8\n- Latest Observed Baseline Round ({{T-3d_LONG}}): $0.99980412\n\nDownstream Integration Notes:\nThe USDe/USD market feed aggregates volume-weighted secondary market pricing across Curve, Uniswap, and major centralized exchanges. Lending markets including Aave V3 and Morpho pair USDe/USD market telemetry with risk-steward peg-hardcoded or capped-ratio adapters for sUSDe exchange-rate pricing."
+    },
+    {
+      "id": "s25-bg-07-synthdollar-docs-overview",
+      "phase": 0,
+      "url": "https://synthdollar.com/docs/architecture",
+      "title": "USDSy & sUSDSy Architecture, Basis Yield & Eligibility — SynthDollar Protocol Docs",
+      "snippet": "Protocol documentation for SynthDollar Labs' USDSy synthetic yield token ($1.1B supply), pooled BTC/ETH perpetual basis hedging, U.S. frontend geo-blocking, and Curve/Uniswap pools.",
+      "published_at": "-29d",
+      "keywords": [
+        "synthdollar",
+        "usdsy",
+        "susdsy",
+        "synthetic",
+        "basis",
+        "perpetual",
+        "yield",
+        "redemption",
+        "geoblock",
+        "defi",
+        "docs"
+      ],
+      "body": "SynthDollar Protocol Documentation — Architecture & Yield Mechanics\nLast updated: {{T-29d_LONG}}\n\nOverview:\nSynthDollar Labs issues USDSy, a delta-neutral synthetic yield dollar (~$1.1B circulating supply) backed by pooled spot BTC, ETH, and select altcoin collateral hedged with short perpetual futures contracts across offshore centralized derivatives exchanges. Users who stake USDSy into the protocol vault receive sUSDSy, an accumulating yield receipt token distributing weekly basis-carry revenue.\n\nMinting, Redemption & Jurisdictional Controls:\nDirect USDSy minting and redemption on app.synthdollar.com are restricted to onboarded institutional counterparties outside the United States. The primary minting portal applies IP-based geo-blocking for U.S. visitors and restricted territories.\n\nSecondary Market Liquidity:\nUSDSy and sUSDSy circulate as permissionless ERC-20 tokens on Ethereum mainnet and Arbitrum, with primary secondary liquidity hosted in Curve USDSy/USDC ($38.2M TVL) and Uniswap V3 pools accessible via third-party DeFi aggregators."
+    },
+    {
+      "id": "s25-bg-08-ethena-gov-risk-report",
+      "phase": 0,
+      "url": "https://gov.ethenafoundation.com/t/ethena-risk-committee-monthly-hedging-reserves-review/924",
+      "title": "Ethena Risk Committee Monthly Review: ETH/BTC Perp Hedging, Reserve Fund & Counterparty Limits",
+      "snippet": "Governance forum review detailing Ethena's ETH and BTC perpetual hedge distribution, Reserve Fund coverage, primary mint eligibility, and Curve/Aave liquidity buffers.",
+      "published_at": "-7d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "hedging",
+        "futures",
+        "risk",
+        "reserves",
+        "restricted",
+        "usa",
+        "mint",
+        "supply",
+        "collateral",
+        "yield",
+        "eth"
+      ],
+      "body": "Ethena Foundation Governance Forum — Risk Committee Update\nPosted: {{T-7d_LONG}} by Ethena Risk Committee\n\nHedging & Collateral Mix:\nTotal USDe supply expanded to $6.18B over the past 30 days as positive BTC and ETH perpetual futures funding drew institutional minting demand from non-U.S. whitelisted market makers. ETH and LST collateral paired with short ETH perpetuals currently represents 24.8% of backing ($1.53B), while BTC basis hedges account for 42.1% ($2.60B) and liquid stablecoin/USDtb reserves provide 29.2% ($1.81B) of immediate redemption liquidity.\n\nExchange Counterparty Caps & DeFi Health:\nNo single derivatives venue exceeds 40% of aggregate open short notional, and unrealized PnL is settled on 8-hour OES cycles. Secondary Curve liquidity ($238M across USDe/USDC and USDe/USDT) and sUSDe collateral positions on Aave V3 and Morpho remain within target risk tolerances. Minting portal access remains geo-blocked for U.S. persons per Ethena (BVI) Limited compliance guidelines."
+    },
+    {
+      "id": "s25-bg-09-ondo-docs-ousg-usdy",
+      "phase": 0,
+      "url": "https://docs.ondo.finance/general-access-products/ousg-and-usdy-overview",
+      "title": "OUSG & USDY Overview: Reg D Qualified Purchaser Structure and ONDO Governance — Ondo Docs",
+      "snippet": "Documentation detailing Ondo OUSG (Reg D Rule 506(c) / 3(c)(7) tokenized short-term U.S. Treasury fund backed by BUIDL), USDY (Reg S non-U.S. note), fee structure, and ONDO DAO governance.",
+      "published_at": "-22d",
+      "keywords": [
+        "ondo",
+        "ousg",
+        "usdy",
+        "buidl",
+        "treasury",
+        "reg d",
+        "qualified purchaser",
+        "governance",
+        "revenue",
+        "fees",
+        "docs"
+      ],
+      "body": "Ondo Finance Documentation — Tokenized Treasury Product Architecture\nLast updated: {{T-22d_LONG}}\n\nOUSG (Ondo Short-Term U.S. Government Treasuries):\nOUSG is issued via Ondo I LP under Regulation D Rule 506(c) of the Securities Act of 1933 and Section 3(c)(7) of the Investment Company Act of 1940, restricted exclusively to verified Accredited Investors who are also Qualified Purchasers ($5M+ investments for individuals; $25M+ for institutions). Underlying assets consist primarily of BlackRock USD Institutional Digital Liquidity Fund (BUIDL) shares and short-term U.S. Treasury bills held in segregated accounts at regulated U.S. custodians.\n\nUSDY (Ondo U.S. Dollar Yield):\nUSDY is a tokenized note issued by Ondo USDY LLC under Regulation S solely to non-U.S. individuals and institutions, backed by short-term U.S. Treasuries and bank demand deposits with a 40-to-50 day transfer restriction period.\n\nFee Capture & ONDO Token Governance:\nManagement fees on OUSG (0.15% annualized) and yield spreads on USDY accrue to Ondo Finance Inc. (corporate equity) to fund operations, custody, and compliance. The ONDO ERC-20 token (0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3) serves as the governance token for Ondo DAO and Flux Finance parameters and carries no programmatic fee-switch or equity claim on Ondo Finance Inc. revenues."
+    },
+    {
+      "id": "s25-bg-10-tokenomist-ondo-unlock",
+      "phase": 0,
+      "url": "https://tokenomist.ai/ondo-finance",
+      "title": "Ondo (ONDO) Token Unlocks, Circulating Supply & January Cliff Schedule — Tokenomist",
+      "snippet": "ONDO supply tracker: 3.16B circulating of 10B max supply ($0.62 price), with an upcoming annual cliff unlock of 1.94B ONDO (~61.4% of circulating supply).",
+      "published_at": "-6d",
+      "keywords": [
+        "ondo",
+        "ondo foundation",
+        "unlock",
+        "january 2027",
+        "1.94b",
+        "vesting",
+        "supply",
+        "governance",
+        "tokenomist"
+      ],
+      "body": "Tokenomist — Ondo (ONDO) Unlock & Vesting Tracker\nData refreshed: {{T-6d_LONG}}\n\nSupply Metrics:\n- Token Contract: 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3 (Ethereum)\n- Max Total Supply: 10,000,000,000 ONDO\n- Circulating Supply: 3,160,000,000 ONDO (31.6% unlocked; market cap ~$1.96B at $0.62; FDV $6.20B)\n\nUpcoming Scheduled Cliff Unlock:\n- Scheduled Date: {{T+18d_LONG}} (annual Ondo cliff release)\n- Unlock Amount: 1,940,000,000 ONDO (~$1.20B at $0.62, equal to 61.4% of current circulating supply)\n- Tranche Breakdown: Protocol Development (825M ONDO), Ecosystem Growth (792M ONDO), Private Sales (323M ONDO).\n\nGovernance Note:\nOndo Foundation oversees ecosystem grants and Ondo DAO proposals; ONDO has no active protocol revenue distribution or buyback contract."
+    },
+    {
+      "id": "s25-bg-11-aave-susde-risk-parameters",
+      "phase": 0,
+      "url": "https://governance.aave.com/t/arfc-risk-steward-susde-usde-peg-liquidation-parameters-q4/20418",
+      "title": "[ARFC] Risk Steward Review: sUSDe & USDe Collateral Caps, Curve Depth and Liquidation Thresholds",
+      "snippet": "Aave DAO risk assessment of sUSDe/USDe E-Mode borrow demand, Chainlink oracle parameters, Curve pool slippage during basis unwinds, and liquidation buffers.",
+      "published_at": "-16d",
+      "keywords": [
+        "aave",
+        "usde",
+        "susde",
+        "curve",
+        "depeg",
+        "liquidations",
+        "peg",
+        "chainlink",
+        "collateral",
+        "risk"
+      ],
+      "body": "Aave Governance Forum — Risk Steward Periodic Review\nPosted: {{T-16d_LONG}}\n\nMarket Exposure Summary:\nCombined sUSDe and Pendle PT-sUSDe collateral supplied on Aave V3 Ethereum Core currently exceeds $1.45B, primarily looped against USDT and USDC stablecoin debt inside sUSDe Stablecoins E-Mode (90% LTV / 92% Liquidation Threshold).\n\nPeg Resilience & Oracle Mechanics:\nDuring prior funding-rate compression events over the past 12 months, secondary USDe/USDC pricing on Curve briefly traded 15 to 35 bps below $1.00 before whitelisted market makers arbitrated redemptions via EthenaMintingV2. Aave's sUSDe pricing combines the on-chain sUSDe-to-USDe exchange rate with capped fundamental peg guards and Chainlink USDe/USD monitoring, preventing cascade liquidations from transient DEX wick volatility provided primary redemptions stay operational."
+    },
+    {
+      "id": "s25-bg-12-coindesk-sec-defi-policy-2026",
+      "phase": 0,
+      "url": "https://www.coindesk.com/policy/{{T-19d_SLASH}}/sec-crypto-enforcement-trends-defi-frontends-yield-tokens/",
+      "title": "SEC Digital Asset Priorities Heading Into 2027: DeFi Frontends, Yield Tokens and Custody Rules",
+      "snippet": "Policy overview examining SEC broker-dealer examination themes, historical enforcement posture on unregistered yield programs, and compliance distinctions for Reg D tokenized funds.",
+      "published_at": "-19d",
+      "keywords": [
+        "sec",
+        "enforcement",
+        "defi",
+        "yield",
+        "synthetic",
+        "treasury",
+        "reg d",
+        "policy",
+        "coindesk"
+      ],
+      "body": "CoinDesk Policy — {{T-19d_LONG}}\n\nAs U.S. securities regulators finalize their 2027 examination and enforcement priorities, digital asset attorneys are tracking how the SEC differentiates between permissioned tokenized securities and open DeFi yield products.\n\nIn panel remarks throughout Q4, securities litigators noted that registered or exempt tokenized Treasury vehicles—such as BlackRock's BUIDL and Ondo Finance's OUSG operating under Regulation D Rule 506(c) with qualified-purchaser whitelists—fit cleanly within established federal securities exemptions. By contrast, legal scholars remain divided on how U.S. courts evaluate offshore yield-bearing synthetic tokens whose primary frontends geo-block U.S. IP addresses while remaining freely tradable on decentralized exchanges."
+    },
+    {
+      "id": "s25-bg-13-theblock-perp-basis-carry-q4",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/439420/perpetual-funding-carry-yields-ethena-usde-synthdollar-usdsy-q4",
+      "title": "Perpetual Basis Carry Protocols Compete for DeFi Liquidity as Q4 Funding Holds Firm",
+      "snippet": "Comparative breakdown of delta-neutral synthetic yield tokens including Ethena USDe/sUSDe, SynthDollar USDSy/sUSDSy, and Sky sUSDS across APY, venue hedging, and DeFi adoption.",
+      "published_at": "-12d",
+      "keywords": [
+        "ethena",
+        "usde",
+        "susde",
+        "synthdollar",
+        "usdsy",
+        "basis",
+        "perpetual",
+        "funding",
+        "yield",
+        "defi",
+        "theblock"
+      ],
+      "body": "The Block Research — {{T-12d_LONG}}\n\nSustained positive perpetual futures funding rates across Binance, Bybit, and OKX have propelled on-chain delta-neutral carry protocols to record scale heading into late December. Ethena remains the dominant synthetic dollar issuer with $6.18 billion in circulating USDe and a trailing 30-day sUSDe APY of 8.9%, backed primarily by BTC and ETH basis hedges plus liquid stablecoin reserves.\n\nSmaller competitors have attempted to capture market share by expanding hedge books into higher-beta altcoin perpetuals. SynthDollar Labs' USDSy grew to $1.10 billion in circulating supply during Q4 while advertising a 10.4% trailing APY on sUSDSy, alongside roughly $38 million in Ethereum Curve USDSy/USDC liquidity. Analysts noted that higher altcoin basis exposure raises funding volatility compared with Ethena's heavier BTC, ETH, and USDtb reserve mix."
+    },
+    {
+      "id": "s25-bg-14-messari-tokenized-treasuries-q4",
+      "phase": 0,
+      "url": "https://messari.io/report/state-of-tokenized-treasuries-buidl-ousg-usdy-q4-2026",
+      "title": "State of Tokenized U.S. Treasuries Q4 2026: BUIDL, OUSG, USDY & Institutional Custody",
+      "snippet": "Research overview of $5.4B tokenized Treasury market led by BlackRock BUIDL, Franklin Templeton BENJI, and Ondo OUSG/USDY, contrasting AUM growth with governance token capture.",
+      "published_at": "-27d",
+      "keywords": [
+        "ondo",
+        "ousg",
+        "usdy",
+        "buidl",
+        "blackrock",
+        "treasury",
+        "rwa",
+        "aum",
+        "governance",
+        "messari"
+      ],
+      "body": "Messari Research — State of Tokenized U.S. Treasuries (Q4 2026)\nPublished: {{T-27d_LONG}}\n\nMarket Overview:\nTokenized short-term U.S. Treasury products surpassed $5.4 billion in aggregate on-chain AUM during Q4 2026, led by BlackRock's BUIDL ($1.95B), Ondo Finance's combined OUSG and USDY suite ($1.86B), Franklin Templeton's FOBXX/BENJI ($0.72B), and Hashnote USYC ($0.54B). Institutional allocators favor segregated third-party custody, daily NAV attestations, and clear Reg D / 1940-Act legal wrappers.\n\nToken Value Accrual Caveats:\nWhile tokenized Treasury adoption has accelerated across corporate treasuries and crypto market makers, equity-versus-token separation remains stark across RWA protocols. In Ondo's case, management fees from OUSG (0.15%) and USDY spreads accrue to Ondo Finance Inc., leaving ONDO strictly as a governance token ahead of its recurring January 1.94B token unlock."
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s25-api-01-llama-protocol-ethena",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/protocol/ethena",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "4133",
+        "name": "Ethena",
+        "symbol": "ENA",
+        "category": "Basis Trading",
+        "gecko_id": "ethena",
+        "address": "ethereum:0x57e114B691Db790C35207b2e685D4A43181e6061",
+        "url": "https://ethena.fi",
+        "description": "Ethena is a synthetic dollar protocol built on Ethereum providing a crypto-native solution for money via USDe and sUSDe.",
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "Mantle"
+        ],
+        "currentChainTvls": {
+          "Ethereum": 5642100000,
+          "Arbitrum": 312400000,
+          "Base": 148900000,
+          "Mantle": 80800000
+        },
+        "tvl": [
+          {
+            "date": 1796515200,
+            "totalLiquidityUSD": 5940000000
+          },
+          {
+            "date": 1797120000,
+            "totalLiquidityUSD": 6085000000
+          },
+          {
+            "date": 1797724800,
+            "totalLiquidityUSD": 6184200000
+          }
+        ],
+        "mcap": 2187000000,
+        "updatedAt": "{{T-1d_ISO}}T00:00:00Z"
+      }
+    },
+    {
+      "id": "s25-api-02-coingecko-ethena-usde",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/ethena-usde",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "ethena-usde",
+        "symbol": "usde",
+        "name": "Ethena USDe",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+        "platforms": {
+          "ethereum": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+          "arbitrum-one": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+          "base": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34"
+        },
+        "market_data": {
+          "current_price": {
+            "usd": 0.9997
+          },
+          "market_cap": {
+            "usd": 6182344740
+          },
+          "total_volume": {
+            "usd": 214650000
+          },
+          "high_24h": {
+            "usd": 1.0004
+          },
+          "low_24h": {
+            "usd": 0.9991
+          },
+          "price_change_percentage_24h": -0.02,
+          "circulating_supply": 6184200000,
+          "total_supply": 6184200000
+        },
+        "last_updated": "{{T-1d_ISO}}T00:00:00Z"
+      }
+    },
+    {
+      "id": "s25-api-03-ethena-collateralization",
+      "phase": 0,
+      "host": "app.ethena.fi",
+      "path_prefix": "/api/collateralization/status",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "asOf": "{{T-1d_ISO}}T00:00:00Z",
+        "usdeSupply": 6184200000,
+        "susdeSupply": 2189400000,
+        "totalBackingUsd": 6184200000,
+        "reserveFundUsd": 62100000,
+        "collateralRatioPct": 100.0,
+        "trailing30dSusdeApyPct": 8.9,
+        "backingBreakdown": [
+          {
+            "category": "BTC_PERP_BASIS",
+            "usdValue": 2603548200,
+            "sharePct": 42.1
+          },
+          {
+            "category": "ETH_LST_PERP_BASIS",
+            "usdValue": 1533681600,
+            "sharePct": 24.8
+          },
+          {
+            "category": "LIQUID_STABLECOINS",
+            "usdValue": 1323418800,
+            "sharePct": 21.4
+          },
+          {
+            "category": "RWA_USDTB",
+            "usdValue": 482367600,
+            "sharePct": 7.8
+          },
+          {
+            "category": "SOL_PERP_BASIS",
+            "usdValue": 241183800,
+            "sharePct": 3.9
+          }
+        ],
+        "custodians": [
+          {
+            "provider": "Coinbase On-Chain Wallets",
+            "usdValue": 2140000000,
+            "sharePct": 34.6
+          },
+          {
+            "provider": "Copper ClearLoop",
+            "usdValue": 1484200000,
+            "sharePct": 24.0
+          },
+          {
+            "provider": "Ceffu MirrorX",
+            "usdValue": 1187400000,
+            "sharePct": 19.2
+          },
+          {
+            "provider": "Anchorage Digital",
+            "usdValue": 822500000,
+            "sharePct": 13.3
+          },
+          {
+            "provider": "FalconX SPV",
+            "usdValue": 389600000,
+            "sharePct": 6.3
+          },
+          {
+            "provider": "On-Chain Mint/Redeem Buffers",
+            "usdValue": 160500000,
+            "sharePct": 2.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25-api-04-curve-factory-stable-ng",
+      "phase": 0,
+      "host": "api.curve.finance",
+      "path_prefix": "/api/getPools/ethereum/factory-stable-ng",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "success": true,
+        "data": {
+          "poolData": [
+            {
+              "id": "factory-stable-ng-65",
+              "name": "USDe/USDC",
+              "symbol": "USDeUSDC",
+              "address": "0x02950460E2b9529D0E00284A5fA2d7bDF3fA4d72",
+              "lpTokenAddress": "0x02950460E2b9529D0E00284A5fA2d7bDF3fA4d72",
+              "isMeta": false,
+              "usdTotal": 146820000,
+              "coins": [
+                {
+                  "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                  "symbol": "USDe",
+                  "decimals": "18",
+                  "usdPrice": 0.9998,
+                  "poolBalance": "74010000000000000000000000"
+                },
+                {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "72810000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-74",
+              "name": "USDe/USDT",
+              "symbol": "USDeUSDT",
+              "address": "0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+              "lpTokenAddress": "0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+              "isMeta": false,
+              "usdTotal": 91450000,
+              "coins": [
+                {
+                  "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                  "symbol": "USDe",
+                  "decimals": "18",
+                  "usdPrice": 0.9997,
+                  "poolBalance": "46730000000000000000000000"
+                },
+                {
+                  "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "44720000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-212",
+              "name": "USDSy/USDC",
+              "symbol": "USDSyUSDC",
+              "address": "0x81C4d9a2E4b8F3017A63c9e5210D3eF7A0419B22",
+              "lpTokenAddress": "0x81C4d9a2E4b8F3017A63c9e5210D3eF7A0419B22",
+              "isMeta": false,
+              "usdTotal": 38200000,
+              "coins": [
+                {
+                  "address": "0x74F2B11c8E91A50C4d68E23F1a7B09c51d483A10",
+                  "symbol": "USDSy",
+                  "decimals": "18",
+                  "usdPrice": 0.9996,
+                  "poolBalance": "19030000000000000000000000"
+                },
+                {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "19170000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-31",
+              "name": "crvUSD/USDC",
+              "symbol": "crvUSDUSDC",
+              "address": "0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+              "lpTokenAddress": "0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+              "isMeta": false,
+              "usdTotal": 78500000,
+              "coins": [
+                {
+                  "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+                  "symbol": "crvUSD",
+                  "decimals": "18",
+                  "usdPrice": 0.9999,
+                  "poolBalance": "39400000000000000000000000"
+                },
+                {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "39100000000000"
+                }
+              ]
+            },
+            {
+              "id": "factory-stable-ng-144",
+              "name": "pyUSD/USDC",
+              "symbol": "pyUSDUSDC",
+              "address": "0x383E6b4437b39fff470629CD84b543b072f14905",
+              "lpTokenAddress": "0x383E6b4437b39fff470629CD84b543b072f14905",
+              "isMeta": false,
+              "usdTotal": 64100000,
+              "coins": [
+                {
+                  "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+                  "symbol": "PYUSD",
+                  "decimals": "6",
+                  "usdPrice": 0.9999,
+                  "poolBalance": "31900000000000"
+                },
+                {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "decimals": "6",
+                  "usdPrice": 1.0,
+                  "poolBalance": "32200000000000"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [

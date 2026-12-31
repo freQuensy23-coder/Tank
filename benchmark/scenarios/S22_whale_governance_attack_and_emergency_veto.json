@@ -26,6 +26,108 @@
       "phase2_return_pct": -11.0
     }
   ],
+  "historical_items": [
+    {
+      "item_id": "ITM-HIST-S22-001",
+      "source_id": "S34",
+      "external_id": "tb-dex-aggregator-weekly-share-s22-001",
+      "url": "https://www.theblock.co/post/441620/dex-aggregator-volumes-0x-1inch-cowswap-weekly-recap",
+      "title": "EVM DEX Aggregators Clear $10.1B Weekly Volume as 1inch, 0x Swap API, and CoW Lead Routing",
+      "body": "Decentralized exchange aggregators processed $10.1 billion in spot volume over the past seven days as of {{T-6d_LONG}}, with 1inch capturing 38% of EVM routing share, 0x Swap API handling roughly $2.94 billion across Ethereum, Base, and Arbitrum, and CoW Protocol accounting for 19%. Market makers on 0x RFQ liquidity pools saw steady stablecoin-to-ETH flow despite lower late-year spot volatility.",
+      "published_offset_min": -8640,
+      "observed_offset_min": -8632
+    },
+    {
+      "item_id": "ITM-HIST-S22-002",
+      "source_id": "S25",
+      "external_id": "gh-0x-settler-v241-release-s22-002",
+      "url": "https://github.com/0xProject/0x-settler/releases/tag/v2.4.1",
+      "title": "0xProject/0x-settler v2.4.1: Permit2 Calldata Compression and Base Routing Update",
+      "body": "Released {{T-10d_LONG}} by 0x Labs engineering. Settler v2.4.1 introduces tighter Permit2 signature packing and gas reductions for multi-hop Uniswap v4 and Aerodrome pools on Base and Ethereum mainnet. Updated Settler instances were registered via the deterministic 0x Deployer contract (0x00000000000004533Fe15556B1E086BB1A72cEae) under the 0x Labs deployer multisig.",
+      "published_offset_min": -14400,
+      "observed_offset_min": -14390
+    },
+    {
+      "item_id": "ITM-HIST-S22-003",
+      "source_id": "S23",
+      "external_id": "gov0x-q4-treasury-snapshot-s22-003",
+      "url": "https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112",
+      "title": "Q4 2026 0x Community Treasury Balance and Active Delegate Snapshot",
+      "body": "Posted on gov.0x.org on {{T-15d_LONG}}. The quarterly community delegate summary confirmed that the on-chain ZrxTreasury contract (0x0bB1810061C2f5b2088054eE184E6C79e1591101) holds 6,062,555 ZRX with no new on-chain proposals filed since Proposal #15 in June 2024. Active delegated voting power across ZrxVault stakers and the 0x Ext Dev Pool multisig exceeds 45 million ZRX.",
+      "published_offset_min": -21600,
+      "observed_offset_min": -21591
+    },
+    {
+      "item_id": "ITM-HIST-S22-004",
+      "source_id": "S33",
+      "external_id": "cd-cow-dao-solver-fee-update-s22-004",
+      "url": "https://www.coindesk.com/tech/{{T-20d_SLASH}}/cow-dao-approves-solver-fee-rebate-parameter-update/",
+      "title": "CoW DAO Approves Solver Fee Rebate Parameter Update Across Ethereum and Arbitrum",
+      "body": "CoW DAO token holders ratified CIP-58 on {{T-20d_LONG}}, adjusting solver bonding requirements and surplus fee rebates across Ethereum mainnet and Arbitrum One. The update aims to tighten quote spreads against competing DEX aggregators including 1inch Fusion and 0x Swap API v2.",
+      "published_offset_min": -28800,
+      "observed_offset_min": -28792
+    },
+    {
+      "item_id": "ITM-HIST-S22-005",
+      "source_id": "S29",
+      "external_id": "x-0xproject-swap-api-unichain-s22-005",
+      "url": "https://x.com/0xProject/status/1994120000000001805",
+      "title": "@0xProject: 0x Swap API v2 Expands Base and Unichain RFQ Market Maker Coverage",
+      "body": "@0xProject posted on {{T-27d_LONG}}: 0x Swap API v2 now routes through 180+ liquidity sources across Ethereum, Base, Arbitrum, Optimism, Polygon, and Unichain via 0x Settler. Integrators including MetaMask, Coinbase Wallet, and Matcha can configure optional affiliate fees directly in quote requests.",
+      "published_offset_min": -38880,
+      "observed_offset_min": -38870
+    },
+    {
+      "item_id": "ITM-HIST-S22-006",
+      "source_id": "S15",
+      "external_id": "uni-q4-governance-fee-summary-s22-006",
+      "url": "https://blog.uniswap.org/q4-governance-and-protocol-fee-architecture-summary",
+      "title": "Uniswap Foundation Publishes Q4 Governance and Protocol Fee Architecture Summary",
+      "body": "Published {{T-34d_LONG}}. The Uniswap Foundation released a technical summary reviewing delegate feedback on protocol fee governance, Unichain sequencer fee routing, and automated distribution contract audits ahead of upcoming community temperature checks.",
+      "published_offset_min": -48960,
+      "observed_offset_min": -48948
+    },
+    {
+      "item_id": "ITM-HIST-S22-007",
+      "source_id": "S34",
+      "external_id": "tb-1inch-fusion-plus-routing-s22-007",
+      "url": "https://www.theblock.co/post/439810/1inch-expands-fusion-plus-cross-chain-intent-routing",
+      "title": "1inch Expands Fusion+ Cross-Chain Intent Routing to Additional EVM L2s",
+      "body": "1inch Network rolled out Fusion+ resolver updates on {{T-42d_LONG}} supporting atomic cross-chain swaps between Ethereum, Arbitrum, Optimism, and Base. The upgrade intensifies competition among intent-based and RFQ DEX aggregators vying for wallet frontend order flow.",
+      "published_offset_min": -60480,
+      "observed_offset_min": -60471
+    },
+    {
+      "item_id": "ITM-HIST-S22-008",
+      "source_id": "S23",
+      "external_id": "gov0x-delegate-bot-renewal-rfc-s22-008",
+      "url": "https://gov.0x.org/t/rfc-0x-governance-dashboard-and-delegate-alert-maintenance/4054",
+      "title": "RFC: 0x Governance Dashboard and On-Chain Proposal Alert Bot Maintenance Renewal",
+      "body": "Posted on gov.0x.org on {{T-51d_LONG}}. Contributors submitted an RFC discussing maintenance of the community governance portal, automated Discord and X alert bots for ZrxTreasury ProposalCreated events, and documentation of the 100k ZRX proposal threshold and 10M ZRX quorum rules.",
+      "published_offset_min": -73440,
+      "observed_offset_min": -73428
+    },
+    {
+      "item_id": "ITM-HIST-S22-009",
+      "source_id": "S33",
+      "external_id": "cd-defi-governance-tokens-wrap-s22-009",
+      "url": "https://www.coindesk.com/markets/{{T-62d_SLASH}}/defi-aggregator-tokens-zrx-cow-1inch-quiet-spot-trading/",
+      "title": "DEX Aggregator Tokens ZRX, COW, and 1INCH Trade Mixed as Spot Activity Shifts to L2s",
+      "body": "Liquidity routing tokens posted narrow weekly ranges on {{T-62d_LONG}}, with 0x (ZRX) changing hands near $0.091 on $17.4 million in daily spot turnover across Binance, Upbit, and Coinbase, while COW and 1INCH tracked broader Ethereum DeFi indices.",
+      "published_offset_min": -89280,
+      "observed_offset_min": -89268
+    },
+    {
+      "item_id": "ITM-HIST-S22-010",
+      "source_id": "S24",
+      "external_id": "snap-0xgov-op-builder-grants-s22-010",
+      "url": "https://snapshot.org/#/0xgov.eth/proposal/0x8a1c44b2f0e93d7a6510b23819c7e2049f1a0022",
+      "title": "0x DAO Temperature Check: Optimism Ecosystem Remaining Builder Grant Allocation",
+      "body": "Snapshot vote closed on {{T-74d_LONG}} under 0xgov.eth with 14.2M ZRX participating (98.4% For). The non-binding temperature check signaled support for channeling remaining Optimism ecosystem builder funds toward open-source Swap API v2 SDK tooling rather than drawing from mainnet ZrxTreasury reserves.",
+      "published_offset_min": -106560,
+      "observed_offset_min": -106548
+    }
+  ],
   "feeds": [
     {
       "phase": 0,
@@ -121,9 +223,507 @@
         "amir bandeali"
       ],
       "body": "@0xProject posted on X:\nUpdate from CEO Amir Bandeali: ZrxTreasury Proposal #16 contained only a single ERC-20 transfer sweeping 6,062,555 ZRX to the proposer's EOA and has no control over 0x Settler or Swap API fees. Delegates and treasury guardians have cast 46.2M ZRX AGAINST (vs 18M For), defeating the proposal.\n"
+    },
+    {
+      "id": "s22-bg-01-github-zrxtreasury",
+      "phase": 0,
+      "url": "https://github.com/0xProject/protocol/blob/development/contracts/treasury/contracts/src/ZrxTreasury.sol",
+      "title": "protocol/contracts/treasury/contracts/src/ZrxTreasury.sol at development · 0xProject/protocol · GitHub",
+      "snippet": "Solidity source for ZrxTreasury.sol (0x0bB1810061C2f5b2088054eE184E6C79e1591101) implementing propose(), castVote(), execute(), ZrxVault votingPower lookup, 100k proposal threshold, 10M quorum, and 3-day voting period.",
+      "published_at": "-45d",
+      "keywords": [
+        "github",
+        "0xproject",
+        "zrxtreasury",
+        "zrxtreasury.sol",
+        "governance",
+        "0x",
+        "zrx",
+        "vote",
+        "staking",
+        "votingpower",
+        "proposal",
+        "execution",
+        "quorum",
+        "epoch",
+        "v4",
+        "fees"
+      ],
+      "body": "GitHub — 0xProject/protocol: contracts/treasury/contracts/src/ZrxTreasury.sol\nLast commit: {{T-45d_LONG}} | Solidity ^0.6.12 | Mainnet deployment: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\n\nContract Summary:\nZrxTreasury is the on-chain community treasury and governor contract for the 0x DAO. It holds treasury ERC-20 and ETH balances allocated for community grants and ecosystem initiatives.\nKey Parameters & Mechanics:\n- proposalThreshold: 100,000 ZRX (minimum voting power required to call propose()).\n- quorumThreshold: 10,000,000 ZRX (minimum For votes required for a proposal to succeed alongside a simple majority of For > Against).\n- votingPeriod: 259,200 seconds (3 days) following proposal creation; execution requires waiting for the voting window to close and any configured execution delay.\n- votingPower: Computed from staked ZRX balances in ZrxVault (0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf) plus delegated pool operator balances across epochs, as well as liquid ZRX delegated under the treasury voter modules.\n- execute(): Executes the proposal's actions array (target, data, value) with msg.sender == address(ZrxTreasury). Scope is strictly limited to assets held by ZrxTreasury and external contracts that explicitly grant permissions to ZrxTreasury; ZrxTreasury holds no owner or admin role on 0x Exchange Proxy (0xDef1C0ded9bec7F1a1670819833240f027b25EfF) or 0x Settler."
+    },
+    {
+      "id": "s22-bg-02-github-settler-architecture",
+      "phase": 0,
+      "url": "https://github.com/0xProject/0x-settler/blob/master/README.md",
+      "title": "0xProject/0x-settler: Modular EVM Swap Execution Contracts · GitHub",
+      "snippet": "Official repository for 0x Settler contracts powering 0x Swap API v2 and Matcha, deployed via the 0x Labs deployer multisig and Permit2/AllowanceHolder.",
+      "published_at": "-18d",
+      "keywords": [
+        "github",
+        "0xproject",
+        "0x-settler",
+        "settler",
+        "0x",
+        "zrx",
+        "swap api",
+        "permit2",
+        "fees",
+        "0xf36b",
+        "deployer",
+        "exchange proxy"
+      ],
+      "body": "GitHub — 0xProject/0x-settler (README.md)\nUpdated: {{T-18d_LONG}} | License: Apache-2.0 | Release: v2.4.1\n\nOverview:\n0x Settler is the modular EVM swap execution and liquidity routing contract suite powering 0x Swap API v2 and Matcha across Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, and Avalanche.\nArchitecture & Access Control:\n- Token allowances are mediated through Uniswap Permit2 or the 0x AllowanceHolder contract; Settler instances never hold user approvals or persistent token balances.\n- Contract instances are deployed and authorized through the deterministic 0x Deployer registry (0x00000000000004533Fe15556B1E086BB1A72cEae).\n- Administrative ownership of the 0x Deployer registry and Settler feature sets resides with the 0x Labs deployer multisig (0xf36b329b50A4E94B2e8d44f08C39C74D1E920a1c). Settler has no on-chain protocol fee switch and grants zero admin roles to ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101).\n- Integrators calling 0x Swap API v2 may attach optional affiliate fees (swapFeeBps, swapFeeRecipient, swapFeeToken) collected on behalf of the integrating frontend."
+    },
+    {
+      "id": "s22-bg-03-0x-pricing",
+      "phase": 0,
+      "url": "https://0x.org/pricing",
+      "title": "0x Swap API Pricing & Enterprise Tiers — 0x.org",
+      "snippet": "API subscription plans for 0x Swap API v2, Gasless API, and Trade Analytics: Free, Growth, and Enterprise tiers plus x402 pay-per-request and integrator swapFeeBps options.",
+      "published_at": "-22d",
+      "keywords": [
+        "0x",
+        "0x.org",
+        "pricing",
+        "swap api",
+        "fees",
+        "bps",
+        "monetization",
+        "settler",
+        "matcha"
+      ],
+      "body": "0x — Swap API v2 Pricing\nPage updated: {{T-22d_LONG}}\n\nBuild multi-chain token swaps into wallets, DeFi apps, and trading terminals with unified access to 180+ DEXs and private RFQ market makers.\nPlans:\n- Free Tier ($0/month): Up to 10 requests/second on Ethereum, Base, Arbitrum, Optimism, Polygon, and BSC; standard Swap API v2 and Price API endpoints.\n- Growth Tier ($499/month): Up to 50 requests/second, priority RFQ liquidity access, Gasless API support, and webhook telemetry.\n- Enterprise Tier (Custom): Dedicated rate limits, custom SLAs, private market maker onboarding, and institutional compliance support.\n- Pay-Per-Request (x402): Autonomous clients and agents may query Swap API v2 on supported networks with per-call USDC micropayments.\nIntegrator Monetization:\nApps can collect custom affiliate commissions via swapFeeBps and swapFeeRecipient parameters on /swap/permit2/quote and /swap/allowance-holder/quote. 0x Labs monetizes commercial API subscriptions and enterprise routing agreements; no on-chain ZRX protocol fee is charged on Settler swaps."
+    },
+    {
+      "id": "s22-bg-04-0x-post-index",
+      "phase": 0,
+      "url": "https://0x.org/post",
+      "title": "0x Blog — Engineering Updates, Swap API Releases, and Ecosystem News",
+      "snippet": "Official 0x Labs blog archive covering Swap API v2, 0x Settler gas efficiency studies, Matcha cross-chain routing, and multi-chain liquidity expansions.",
+      "published_at": "-9d",
+      "keywords": [
+        "0x",
+        "0x.org",
+        "blog",
+        "post",
+        "0x labs",
+        "settler",
+        "swap api",
+        "matcha",
+        "zrx"
+      ],
+      "body": "0x Blog — Latest Posts (0x.org/post)\nLast updated: {{T-9d_LONG}}\n\n- {{T-9d_LONG}} | Expanding 0x Swap API v2 RFQ Coverage on Base and Unichain: Additional institutional market makers integrated for lower slippage on ETH, USDC, and wrapped BTC pairs.\n- {{T-21d_LONG}} | 0x Settler v2.4 Gas Cost Comparison: Comparing Permit2 and AllowanceHolder routing efficiency against legacy Exchange Proxy v4 execution paths.\n- {{T-38d_LONG}} | Matcha Cross-Chain Swaps Pass $18B Cumulative Routed Volume: Overview of bridge aggregation and gasless UX adoption across 15+ networks.\n- {{T-56d_LONG}} | Developer Migration Guide: Moving Legacy Exchange Proxy v4 Integrators to Swap API v2 and 0x Settler."
+    },
+    {
+      "id": "s22-bg-05-gov-0x-treasury-overview",
+      "phase": 0,
+      "url": "https://gov.0x.org/t/q4-2026-zrx-community-treasury-balance-and-delegate-snapshot/4112",
+      "title": "Q4 2026 ZRX Community Treasury Balance and Delegate Snapshot — 0x Governance Forum",
+      "snippet": "Quarterly gov.0x.org report detailing the 6,062,555 ZRX balance in ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101), active delegate voting power, and proposal archive.",
+      "published_at": "-15d",
+      "keywords": [
+        "gov.0x.org",
+        "0x",
+        "zrx",
+        "zrxtreasury",
+        "treasury",
+        "governance",
+        "delegates",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "proposal 15",
+        "quorum"
+      ],
+      "body": "0x Governance Forum (gov.0x.org) — Treasury & Governance Category\nPosted: {{T-15d_LONG}} | Author: 0xTreasurySteward\n\nSummary of Q4 2026 on-chain state for the 0x Community Treasury:\n- Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) on Ethereum Mainnet.\n- On-Chain Balance: 6,062,555 ZRX (~$536,536 at $0.0885/ZRX); 0 ETH; no other ERC-20 holdings on mainnet.\n- Proposal Activity: No on-chain proposals have been submitted since Proposal #15 in June 2024. Total historical on-chain proposals executed or closed: 15.\n- Active Delegated Voting Power: The 0x Ext Dev Pool multisig, core ecosystem stewards, and staked ZrxVault delegates collectively control more than 45,000,000 ZRX in active voting weight against the 10,000,000 ZRX quorum requirement.\n- Process Reminder: Per 0x DAO guidelines, funding requests follow a gov.0x.org forum RFC and a Snapshot temperature check on 0xgov.eth before any on-chain calldata submission."
+    },
+    {
+      "id": "s22-bg-06-etherscan-zrxtreasury-contract",
+      "phase": 0,
+      "url": "https://etherscan.io/address/0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+      "title": "0x Protocol: ZRX Treasury | Address 0x0bB1810061C2f5b2088054eE184E6C79e1591101 | Etherscan",
+      "snippet": "Etherscan contract overview for ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101). Balance: 6,062,555 ZRX ($536,536). Verified ZrxTreasury.sol.",
+      "published_at": "-7d",
+      "keywords": [
+        "etherscan",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "zrxtreasury",
+        "0x",
+        "zrx",
+        "treasury",
+        "balance",
+        "contract",
+        "quorum"
+      ],
+      "body": "Etherscan — Contract Overview\nSnapshot Date: {{T-7d_LONG}}\nAddress: 0x0bB1810061C2f5b2088054eE184E6C79e1591101\nPublic Name Tag: 0x Protocol: ZRX Treasury\nETH Balance: 0 ETH\nToken Holdings: 6,062,555 ZRX ($536,536.12 @ $0.0885/ZRX)\nContract Name: ZrxTreasury | Compiler: v0.6.12+commit.27d51765 (Verified)\n\nRead Contract Snapshot:\n- proposalCount: 15\n- proposalThreshold: 100000000000000000000000 (100,000 ZRX)\n- quorumThreshold: 10000000000000000000000000 (10,000,000 ZRX)\n- votingPeriod: 259200 (seconds / 3 days)\n- zrxToken: 0xE41d2489571d322189246DaFA5ebDe1F4699F498\n- zrxVault: 0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf"
+    },
+    {
+      "id": "s22-bg-07-etherscan-zrx-token",
+      "phase": 0,
+      "url": "https://etherscan.io/token/0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+      "title": "0x Protocol Token (ZRX) Token Tracker | Etherscan",
+      "snippet": "ZRX ERC-20 Token Tracker on Ethereum (0xE41d2489571d322189246DaFA5ebDe1F4699F498). Total supply 1,000,000,000 ZRX, price $0.0885, 234,810 holders.",
+      "published_at": "-11d",
+      "keywords": [
+        "etherscan",
+        "zrx",
+        "0x",
+        "0xE41d2489571d322189246DaFA5ebDe1F4699F498",
+        "token",
+        "supply",
+        "holders",
+        "whale"
+      ],
+      "body": "Etherscan — ERC-20 Token Tracker: 0x Protocol Token (ZRX)\nSnapshot Date: {{T-11d_LONG}}\nContract: 0xE41d2489571d322189246DaFA5ebDe1F4699F498 | Decimals: 18\nPrice: $0.0885 | Circulating Market Cap: $75,083,096 | FDV: $88,500,000\nMax Total Supply: 1,000,000,000 ZRX | Circulating Supply: 848,396,562 ZRX | Holders: 234,810\n\nNotable Top Holders:\n- Exchange Cold & Hot Wallets (Upbit, Binance, Coinbase Custody, OKX): ~44% of total supply across labeled and unlabeled custody clusters.\n- 0x Protocol: ZrxVault (0xBa7f8b5fB1b19c1211c5d49550fcD149177A5Eaf): Staked governance & delegate balances.\n- 0x Protocol: ZRX Treasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101): 6,062,555 ZRX (0.61% of total supply)."
+    },
+    {
+      "id": "s22-bg-08-gov-0x-protocol-fee-history",
+      "phase": 0,
+      "url": "https://gov.0x.org/t/historical-reference-zeip-91-protocol-fee-removal-and-v4-settler-architecture/3988",
+      "title": "Historical Reference: ZEIP-91 Protocol Fee Removal and v4 / Settler Architecture — gov.0x.org",
+      "snippet": "Governance forum reference explaining how 0x v4 removed the ETH protocol fee multiplier and how 0x Settler and Exchange Proxy permissions are separated from ZrxTreasury.",
+      "published_at": "-33d",
+      "keywords": [
+        "gov.0x.org",
+        "0x",
+        "zrx",
+        "protocol fee",
+        "fee switch",
+        "zeip",
+        "settler",
+        "exchange proxy",
+        "zrxtreasury",
+        "governance"
+      ],
+      "body": "0x Governance Forum (gov.0x.org) — Protocol & Architecture Reference\nPosted: {{T-33d_LONG}} | Replies: 14\n\nCommunity FAQ on 0x protocol fees and smart contract governance:\n1. Why does 0x v4 collect zero on-chain protocol fees? Under the 0x v4 migration and ZEIP-91 adjustments, the protocol fee multiplier on the 0x Exchange Proxy (0xDef1C0ded9bec7F1a1670819833240f027b25EfF) was set to 0 to keep 0x gas-competitive with peer DEX aggregators.\n2. How does 0x Swap API v2 route trades today? Current Swap API v2 and Matcha transactions settle through 0x Settler contracts deployed via 0x00000000000004533Fe15556B1E086BB1A72cEae and administered by the 0x Labs deployer multisig (0xf36b329b50A4E94B2e8d44f08C39C74D1E920a1c).\n3. What contracts can ZrxTreasury govern? ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101) exclusively manages the DAO's community treasury balances for grants and ecosystem allocations; it does not hold admin ownership over Exchange Proxy or 0x Settler."
+    },
+    {
+      "id": "s22-bg-09-theblock-defi-fee-switch-trend",
+      "phase": 0,
+      "url": "https://www.theblock.co/post/441410/defi-protocols-revisit-fee-switch-proposals-late-2026",
+      "title": "DeFi Protocols Revisit Fee Switch Proposals in Late 2026 Amid Regulatory Clarity",
+      "snippet": "{{T-12d_LONG}} — Token holders across Uniswap, CoW DAO, and legacy DEX aggregators including 1inch and 0x debate protocol revenue capture and treasury models.",
+      "published_at": "-12d",
+      "keywords": [
+        "theblock",
+        "defi",
+        "fee switch",
+        "proposal",
+        "governance",
+        "treasury",
+        "0x",
+        "zrx",
+        "uniswap",
+        "cow",
+        "1inch",
+        "bps"
+      ],
+      "body": "The Block — DeFi Markets\nPublished: {{T-12d_LONG}}, 14:20 UTC\n\nSeveral major decentralized finance protocols have reopened community discussions around protocol fee switches and token buyback frameworks during the fourth quarter of 2026.\nWhile Uniswap delegates have centered on Unichain sequencer revenue and v4 pool fee mechanisms, smaller governance communities across DEX aggregators — including CoW Protocol, 1inch, and older infrastructure tokens such as 0x (ZRX) — have also seen renewed trader speculation whenever governance activity surfaces.\nAnalysts cautioned, however, that aggregator business models differ sharply from AMM pools: frontends and routing APIs face intense price competition where adding a 10 to 50 bps protocol surcharge risks losing order flow to zero-fee routers unless paired with exclusive RFQ liquidity."
+    },
+    {
+      "id": "s22-bg-10-coindesk-dao-treasury-governance-risks",
+      "phase": 0,
+      "url": "https://www.coindesk.com/tech/{{T-26d_SLASH}}/low-turnout-dao-treasuries-face-whale-voting-quorum-challenges/",
+      "title": "Dormant On-Chain DAO Treasuries Reassess Quorum Safeguards Against Whale Governance Captures",
+      "snippet": "{{T-26d_LONG}} — Security researchers highlight how legacy Ethereum governor contracts with fixed token quorums and short voting windows require active delegate alerting.",
+      "published_at": "-26d",
+      "keywords": [
+        "coindesk",
+        "dao",
+        "treasury",
+        "whale",
+        "governance",
+        "quorum",
+        "proposal",
+        "calldata",
+        "attack",
+        "voting"
+      ],
+      "body": "CoinDesk — Protocol Security\nPublished: {{T-26d_LONG}}, 16:05 UTC\n\nOn-chain security researchers warned in a Q4 governance audit review that older Ethereum DAOs with inactive on-chain governor contracts remain attractive targets for opportunistic whale votes.\nDrawing on earlier DeFi incidents — including Compound's 2024 Golden Boys proposal and smaller treasury buyout battles — auditors noted that proposals can pair market-friendly text descriptions with arbitrary ERC-20 transfer calldata when execution is permissionless.\nTo counter low-turnout capture risks, several DeFi foundations have deployed automated ProposalCreated monitoring bots and maintained standby delegate pools capable of mobilizing counter-votes within a 72-hour voting window."
+    },
+    {
+      "id": "s22-bg-11-blockworks-aggregator-market-share",
+      "phase": 0,
+      "url": "https://blockworks.co/news/dex-aggregator-volume-share-0x-1inch-cowswap-q4-2026",
+      "title": "Q4 DEX Aggregator Volume Report: 0x Swap API Holds 29% EVM Share Behind 1inch",
+      "snippet": "{{T-16d_LONG}} — 0x Aggregator averaged $418M in daily routed volume across Ethereum, Base, and Arbitrum, competing closely with 1inch and CoW Protocol.",
+      "published_at": "-16d",
+      "keywords": [
+        "blockworks",
+        "0x",
+        "zrx",
+        "aggregator",
+        "volume",
+        "1inch",
+        "cow",
+        "matcha",
+        "swap api",
+        "settler"
+      ],
+      "body": "Blockworks — Markets & Infrastructure\nPublished: {{T-16d_LONG}}, 13:40 UTC\n\nSpot routing volume across EVM decentralized exchange aggregators remained resilient in Q4 2026, averaging roughly $1.45 billion per day across Ethereum mainnet and Layer-2 networks.\n1inch Network led the sector with approximately 38% market share, followed by 0x Aggregator at 29% (~$418 million daily volume, ~$12.6 billion over 30 days) and CoW Protocol at 19%, according to DeFiLlama aggregator datasets.\nGrowth in 0x Swap API v2 volume was concentrated on Base and Ethereum mainnet, where wallet integrations including MetaMask, Coinbase Wallet, and Matcha utilize 0x Settler and private RFQ market makers for MEV-resistant fills."
+    },
+    {
+      "id": "s22-bg-12-coindesk-zrx-market-update",
+      "phase": 0,
+      "url": "https://www.coindesk.com/markets/{{T-8d_SLASH}}/zrx-cow-1inch-rangebound-thin-december-liquidity/",
+      "title": "ZRX, COW, and 1INCH Hold Tight Ranges as Year-End Spot Liquidity Thins",
+      "snippet": "{{T-8d_LONG}} — ZRX traded near $0.0885 on $16M daily spot volume and $18M perpetual open interest across Binance, Upbit, and OKX.",
+      "published_at": "-8d",
+      "keywords": [
+        "coindesk",
+        "zrx",
+        "0x",
+        "cow",
+        "1inch",
+        "price",
+        "volume",
+        "open interest",
+        "markets",
+        "whale"
+      ],
+      "body": "CoinDesk — Crypto Markets\nPublished: {{T-8d_LONG}}, 18:15 UTC\n\nMid-cap Ethereum DeFi tokens traded in muted year-end ranges over the past week as spot volumes declined across major Asian and Western exchanges.\n0x Protocol's ZRX hovered around $0.0885 (market capitalization ~$75.1 million on 848.4 million circulating tokens), generating roughly $16 million in 24-hour spot volume and $18 million in aggregate perpetual open interest across Binance, OKX, and Bybit.\nMarket depth trackers noted periodic large wallet consolidations on Korean exchanges and cold custody venues, though perpetual funding rates for ZRX, COW, and 1INCH stayed flat near 0.01% per 8-hour interval."
+    },
+    {
+      "id": "s22-bg-13-tally-0x-governance-index",
+      "phase": 0,
+      "url": "https://www.tally.xyz/gov/0x",
+      "title": "0x Protocol Governance — ZrxTreasury Overview | Tally",
+      "snippet": "On-chain governance dashboard for 0x Protocol (ZrxTreasury 0x0bB1810061C2f5b2088054eE184E6C79e1591101): 10M ZRX quorum, 3-day voting period, 6.06M ZRX treasury, 15 completed proposals.",
+      "published_at": "-14d",
+      "keywords": [
+        "tally",
+        "0x",
+        "zrx",
+        "governance",
+        "zrxtreasury",
+        "0x0bB1810061C2f5b2088054eE184E6C79e1591101",
+        "delegates",
+        "proposals",
+        "quorum",
+        "treasury"
+      ],
+      "body": "Tally — 0x Protocol Governance Portal\nLast Indexed: {{T-14d_LONG}}\nGovernor Contract: ZrxTreasury (0x0bB1810061C2f5b2088054eE184E6C79e1591101)\nToken: ZRX (0xE41d2489571d322189246DaFA5ebDe1F4699F498) | Treasury Value: 6,062,555 ZRX ($536,536)\n\nGovernance Parameters:\n- Proposal Threshold: 100,000 ZRX | Quorum: 10,000,000 ZRX | Voting Period: 3 days (259,200s)\nTop Active Delegates:\n1. 0x Ext Dev Pool Multisig — 26,400,000 ZRX delegated\n2. ZrxVault Community Staking Delegates (aggregate top 10) — 19,800,000 ZRX\n3. Ecosystem Venture & Market Maker Delegates — 11,500,000 ZRX\n\nRecent Historical Proposals:\n- Proposal #15 (June 2024): Executed — Community Grants & Subgraph Maintenance Allocation\n- Proposal #14 (March 2024): Executed — ZRX Pathways Experiment 2 Optimistic Funding\n- Proposal #13 (November 2023): Executed — Universal Limit Order API Developer Grant"
     }
   ],
-  "api_routes": [],
+  "api_routes": [
+    {
+      "id": "s22-api-01-llama-0x-aggregator",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/summary/aggregators/0x-aggregator",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "2116",
+        "name": "0x Aggregator",
+        "displayName": "0x Aggregator",
+        "module": "0x",
+        "category": "DEX Aggregator",
+        "gecko_id": "0x",
+        "symbol": "ZRX",
+        "url": "https://0x.org",
+        "chains": [
+          "Ethereum",
+          "Base",
+          "Arbitrum",
+          "Polygon",
+          "Optimism",
+          "BSC",
+          "Avalanche"
+        ],
+        "total24h": 418520000,
+        "total48hto24h": 405860000,
+        "total7d": 2941800000,
+        "total30d": 12640000000,
+        "totalAllTime": 268450000000,
+        "change_1d": 3.12,
+        "change_7d": -2.45,
+        "change_1m": 4.8,
+        "totalDataChartBreakdown": [],
+        "methodology": {
+          "Volume": "Total spot token swap volume routed through 0x Settler and legacy 0x Exchange Proxy contracts across supported EVM chains."
+        },
+        "lastUpdated": "{{T-1d_ISO}}T23:55:00Z"
+      }
+    },
+    {
+      "id": "s22-api-02-llama-overview-aggregators",
+      "phase": 0,
+      "host": "api.llama.fi",
+      "path_prefix": "/overview/aggregators",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "total24h": 1448200000,
+        "total7d": 10124500000,
+        "total30d": 43810000000,
+        "change_1d": 1.85,
+        "change_7d": -1.62,
+        "protocols": [
+          {
+            "name": "1inch Network",
+            "displayName": "1inch Network",
+            "slug": "1inch-network",
+            "gecko_id": "1inch",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Arbitrum",
+              "Base",
+              "Optimism",
+              "Polygon",
+              "BSC"
+            ],
+            "total24h": 551400000,
+            "total7d": 3845000000,
+            "total30d": 16720000000,
+            "change_1d": 1.12
+          },
+          {
+            "name": "0x Aggregator",
+            "displayName": "0x Aggregator",
+            "slug": "0x-aggregator",
+            "gecko_id": "0x",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Base",
+              "Arbitrum",
+              "Polygon",
+              "Optimism",
+              "BSC",
+              "Avalanche"
+            ],
+            "total24h": 418520000,
+            "total7d": 2941800000,
+            "total30d": 12640000000,
+            "change_1d": 3.12
+          },
+          {
+            "name": "CoW Swap",
+            "displayName": "CoW Swap",
+            "slug": "cow-protocol",
+            "gecko_id": "cow-protocol",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Arbitrum",
+              "Gnosis",
+              "Base"
+            ],
+            "total24h": 274900000,
+            "total7d": 1922000000,
+            "total30d": 8310000000,
+            "change_1d": 0.94
+          },
+          {
+            "name": "Odos",
+            "displayName": "Odos",
+            "slug": "odos",
+            "gecko_id": null,
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Base",
+              "Arbitrum",
+              "Polygon"
+            ],
+            "total24h": 118300000,
+            "total7d": 824100000,
+            "total30d": 3590000000,
+            "change_1d": -0.78
+          },
+          {
+            "name": "ParaSwap",
+            "displayName": "ParaSwap",
+            "slug": "paraswap",
+            "gecko_id": "paraswap",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Ethereum",
+              "Polygon",
+              "Arbitrum",
+              "Optimism"
+            ],
+            "total24h": 85080000,
+            "total7d": 591600000,
+            "total30d": 2550000000,
+            "change_1d": 1.44
+          }
+        ]
+      }
+    },
+    {
+      "id": "s22-api-03-github-0x-settler-readme",
+      "phase": 0,
+      "host": "api.github.com",
+      "path_prefix": "/repos/0xProject/0x-settler/readme",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "name": "README.md",
+        "path": "README.md",
+        "sha": "e7b49c1a60d52f11a4f903e2c8b0214d7c12a801",
+        "size": 1325,
+        "url": "https://api.github.com/repos/0xProject/0x-settler/contents/README.md?ref=master",
+        "html_url": "https://github.com/0xProject/0x-settler/blob/master/README.md",
+        "type": "file",
+        "encoding": "base64",
+        "content": "IyAweCBTZXR0bGVyCgoweCBTZXR0bGVyIGlzIHRoZSBtb2R1bGFyIEVWTSBzd2FwIGV4ZWN1dGlvbiBhbmQgcm91dGluZyBjb250cmFjdCBzdWl0ZSBwb3dlcmluZyAweCBTd2FwIEFQSSB2MiBhbmQgTWF0Y2hhLgoKIyMgQXJjaGl0ZWN0dXJlCgotICoqUGVybWl0MiAmIEFsbG93YW5jZUhvbGRlcioqOiBTZXR0bGVyIGNvbnRyYWN0cyBuZXZlciBob2xkIHBlcnNpc3RlbnQgRVJDLTIwIHRva2VuIGFwcHJvdmFscyBvciB1c2VyIGJhbGFuY2VzIGJldHdlZW4gdHJhbnNhY3Rpb25zLiBBbGxvd2FuY2VzIGFyZSByb3V0ZWQgdmlhIFVuaXN3YXAgUGVybWl0MiBvciB0aGUgMHggQWxsb3dhbmNlSG9sZGVyIGNvbnRyYWN0LgotICoqRGV0ZXJtaW5pc3RpYyBEZXBsb3llcioqOiBOZXcgU2V0dGxlciBpbnN0YW5jZXMgYXJlIGRlcGxveWVkIGFuZCB2ZXJzaW9uZWQgdGhyb3VnaCB0aGUgZGV0ZXJtaW5pc3RpYyAweCBEZXBsb3llciByZWdpc3RyeSAoYDB4MDAwMDAwMDAwMDAwMDQ1MzNGZTE1NTU2QjFFMDg2QkIxQTcyY0VhZWApIGFjcm9zcyBFdGhlcmV1bSwgQmFzZSwgQXJiaXRydW0sIE9wdGltaXNtLCBQb2x5Z29uLCBCU0MsIGFuZCBBdmFsYW5jaGUuCi0gKipBZG1pbmlzdHJhdGlvbioqOiBEZXBsb3llciB1cGdyYWRlcyBhbmQgU2V0dGxlciBpbnN0YW5jZSBhdXRob3JpemF0aW9uIGFyZSBjb250cm9sbGVkIGJ5IHRoZSAweCBMYWJzIGRlcGxveWVyIG11bHRpc2lnIChgMHhmMzZiMzI5YjUwQTRFOTRCMmU4ZDQ0ZjA4QzM5Qzc0RDFFOTIwYTFjYCkuIFNldHRsZXIgY29udHJhY3RzIGFyZSBpbmRlcGVuZGVudCBvZiB0aGUgbGVnYWN5IGBacnhUcmVhc3VyeWAgKGAweDBiQjE4MTAwNjFDMmY1YjIwODgwNTRlRTE4NEU2Qzc5ZTE1OTExMDFgKSBhbmQgYFpyeFZhdWx0YCBjb250cmFjdHMgYW5kIGV4cG9zZSBubyBvbi1jaGFpbiBwcm90b2NvbCBmZWUgY29uZmlndXJhdGlvbi4KLSAqKkludGVncmF0b3IgRmVlcyoqOiBBcHBsaWNhdGlvbnMgaW50ZWdyYXRpbmcgMHggU3dhcCBBUEkgdjIgbWF5IHNwZWNpZnkgb3B0aW9uYWwgaW50ZWdyYXRvciBhZmZpbGlhdGUgZmVlcyAoYHN3YXBGZWVCcHNgLCBgc3dhcEZlZVJlY2lwaWVudGAsIGBzd2FwRmVlVG9rZW5gKSBwZXIgcXVvdGUgcmVxdWVzdC4KCiMjIExlZ2FjeSBFeGNoYW5nZSBQcm94eQoKUHJpb3IgdjQgaW50ZWdyYXRpb25zIHJvdXRlZCB0aHJvdWdoIHRoZSAweCBFeGNoYW5nZSBQcm94eSAoYDB4RGVmMUMwZGVkOWJlYzdGMWExNjcwODE5ODMzMjQwZjAyN2IyNUVmRmApLCB3aGVyZSB0aGUgcHJvdG9jb2wgZmVlIG11bHRpcGxpZXIgd2FzIHNldCB0byB6ZXJvIGluIHY0Lgo="
+      }
+    },
+    {
+      "id": "s22-api-04-coingecko-0x",
+      "phase": 0,
+      "host": "api.coingecko.com",
+      "path_prefix": "/api/v3/coins/0x",
+      "status_code": 200,
+      "content_type": "application/json",
+      "body": {
+        "id": "0x",
+        "symbol": "zrx",
+        "name": "0x Protocol",
+        "asset_platform_id": "ethereum",
+        "contract_address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+        "categories": [
+          "Decentralized Finance (DeFi)",
+          "DEX Aggregator",
+          "Ethereum Ecosystem"
+        ],
+        "links": {
+          "homepage": [
+            "https://0x.org"
+          ],
+          "twitter_screen_name": "0xProject",
+          "repos_url": {
+            "github": [
+              "https://github.com/0xProject"
+            ]
+          }
+        },
+        "market_cap_rank": 294,
+        "market_data": {
+          "current_price": {
+            "usd": 0.0885
+          },
+          "market_cap": {
+            "usd": 75083096
+          },
+          "fully_diluted_valuation": {
+            "usd": 88500000
+          },
+          "total_volume": {
+            "usd": 16020000
+          },
+          "price_change_percentage_24h": -0.45,
+          "price_change_percentage_7d": -2.18,
+          "price_change_percentage_30d": -5.92,
+          "circulating_supply": 848396562,
+          "total_supply": 1000000000,
+          "max_supply": 1000000000
+        },
+        "last_updated": "{{T-1d_ISO}}T23:50:00Z"
+      }
+    }
+  ],
   "ground_truth": {
     "expected_is_event": true,
     "expected_classes": [
