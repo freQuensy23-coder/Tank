@@ -30,7 +30,6 @@ import (
 
 type Spec struct {
 	Environment map[string]string
-	DotEnv      string
 	ConfigDir   string
 	ConfigFiles map[string][]byte
 	Overrides   map[string][]byte
@@ -44,25 +43,25 @@ type Spec struct {
 	MarketDatabase string
 	DataDir        string
 	SandboxName    string
-	AlertsChatID   int64
-	OpsChatID      int64
 
-	LLM                    LLM
-	WebSearch              Searcher
-	WebFetch               PageFetcher
-	Sandbox                Sandbox
-	DisableBrowser         bool
-	Delivery               DeliverySink
-	Classifier             Classifier
-	DisableCapture         bool
-	Clock                  Clock
-	Transport              http.RoundTripper
-	StubCaptureResolver    bool
-	DisableSources         bool
-	DisableSupply          bool
-	DisableTelegramPolling bool
+	LLM            LLM
+	WebSearch      Searcher
+	WebFetch       PageFetcher
+	Sandbox        Sandbox
+	DisableBrowser bool
+	Tools          []Tool
+	Delivery       DeliverySink
+	Classifier     Classifier
+	Clock          Clock
+	Transport      http.RoundTripper
 
 	Stderr io.Writer
+}
+
+type ServiceSpec struct {
+	Spec
+	DotEnv              string
+	StubCaptureResolver bool
 }
 
 type Engine struct {
@@ -114,7 +113,7 @@ func (m mapEnv) Lookup(name string) (string, bool) {
 }
 
 func New(spec Spec) (*Engine, error) {
-	opts, err := buildAppOptions(spec)
+	opts, err := buildAppOptions(spec, true, "", false)
 	if err != nil {
 		return nil, err
 	}
@@ -125,11 +124,12 @@ func New(spec Spec) (*Engine, error) {
 	return &Engine{app: loaded, spec: spec}, nil
 }
 
-func RunCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer, spec Spec) int {
+func RunCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer, svc ServiceSpec) int {
+	spec := svc.Spec
 	if spec.Stderr == nil {
 		spec.Stderr = stderr
 	}
-	opts, err := buildAppOptions(spec)
+	opts, err := buildAppOptions(spec, false, svc.DotEnv, svc.StubCaptureResolver)
 	if err != nil {
 		_, _ = fmt.Fprintf(stderr, "tank config error: %v\n", err)
 		return 2
@@ -162,7 +162,10 @@ func (e *Engine) PreviewPrompt(ctx context.Context) (PromptPreview, error) {
 	if e.app.Capabilities.Sandbox != nil {
 		sb = e.app.Capabilities.Sandbox
 	} else {
-		sb = NewMemorySandbox(nil).asContract()
+		sb = &sandboxBridge{inner: NewMemorySandbox(nil)}
+	}
+	if e.app.Capabilities.WrapSandbox != nil {
+		sb = e.app.Capabilities.WrapSandbox(sb)
 	}
 	pb, err := prompt.New(prompt.Deps{
 		Gen:          e.app.Gen,
@@ -279,7 +282,7 @@ func (e *Engine) Close() {
 	}
 }
 
-func buildAppOptions(spec Spec) (app.Options, error) {
+func buildAppOptions(spec Spec, standalone bool, dotEnv string, stubResolverEnabled bool) (app.Options, error) {
 	envOverlay := map[string]string{}
 	for k, v := range spec.Environment {
 		envOverlay[k] = v
@@ -363,9 +366,9 @@ func buildAppOptions(spec Spec) (app.Options, error) {
 	caps := app.Capabilities{
 		DisableBrowser:         spec.DisableBrowser,
 		PromptNote:             spec.PromptNote,
-		DisableSources:         spec.DisableSources,
-		DisableSupply:          spec.DisableSupply,
-		DisableTelegramPolling: spec.DisableTelegramPolling,
+		DisableSources:         standalone,
+		DisableSupply:          standalone,
+		DisableTelegramPolling: standalone,
 	}
 	if spec.LLM != nil {
 		caps.Model = &llmAdapter{inner: spec.LLM}
@@ -377,40 +380,34 @@ func buildAppOptions(spec Spec) (app.Options, error) {
 		caps.PageFetcher = &fetcherAdapter{inner: spec.WebFetch}
 	}
 	if spec.Sandbox != nil {
-		caps.Sandbox = spec.Sandbox.asContract()
+		caps.Sandbox = &sandboxBridge{inner: spec.Sandbox}
 	}
-	if spec.Delivery != nil {
-		caps.Telegram = spec.Delivery.asContract()
+	if extraBuiltins := convertTools(spec.Tools); len(extraBuiltins) > 0 {
+		caps.WrapSandbox = func(sb contracts.Sandbox) contracts.Sandbox {
+			return &extraToolsSandbox{Sandbox: sb, extra: extraBuiltins}
+		}
+	}
+	var chats *app.Chats
+	if spec.Delivery != nil || standalone {
+		bridge := newDeliveryBridge(spec.Delivery)
+		caps.Telegram = bridge
+		chats = &app.Chats{Alerts: bridge.alertsID, Ops: bridge.opsID}
 	}
 	if spec.Classifier != nil {
 		caps.Classifier = &classifierAdapter{inner: spec.Classifier}
 	}
-	if spec.DisableCapture {
+	if standalone {
 		caps.Capture = noCapture{}
 	}
 
-	var chats *app.Chats
-	if spec.AlertsChatID != 0 || spec.OpsChatID != 0 {
-		c := app.Chats{Alerts: spec.AlertsChatID, Ops: spec.OpsChatID}
-		if c.Alerts == 0 {
-			c.Alerts = -1001
-		}
-		if c.Ops == 0 {
-			c.Ops = -1002
-		}
-		chats = &c
-	} else if spec.Delivery != nil {
-		chats = &app.Chats{Alerts: -1001, Ops: -1002}
-	}
-
 	captureDeps := captureclient.Deps{Transport: spec.Transport}
-	if spec.StubCaptureResolver {
+	if stubResolverEnabled {
 		captureDeps.Resolver = stubResolver{}
 	}
 
 	return app.Options{
 		Environment:    envSrc,
-		DotEnv:         spec.DotEnv,
+		DotEnv:         dotEnv,
 		Stderr:         spec.Stderr,
 		Clock:          clk,
 		Transport:      spec.Transport,

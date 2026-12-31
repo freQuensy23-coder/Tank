@@ -8,5 +8,5 @@ import (
 )
 
 func main() {
-	os.Exit(tank.RunCLI(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, tank.Spec{DotEnv: ".env"}))
+	os.Exit(tank.RunCLI(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr, tank.ServiceSpec{DotEnv: ".env"}))
 }

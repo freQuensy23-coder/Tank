@@ -25,12 +25,13 @@ type Instrument struct {
 }
 
 type DomainSpec struct {
-	Name           string
-	Assets         []Asset
-	Instruments    []Instrument
-	Prompt         string
-	MinSpotVenues  int
-	HistoryMinDays int
+	Name            string
+	BenchmarkSymbol string
+	Assets          []Asset
+	Instruments     []Instrument
+	Prompt          string
+	MinSpotVenues   int
+	HistoryMinDays  int
 }
 
 func BuildDomainOverrides(spec DomainSpec) (map[string][]byte, error) {
@@ -112,6 +113,9 @@ func BuildDomainOverrides(spec DomainSpec) (map[string][]byte, error) {
 		"qualified_aliases": []any{},
 		"sector_baskets":    baskets,
 		"x_accounts":        []any{},
+	}
+	if spec.BenchmarkSymbol != "" {
+		regDoc["benchmark_symbol"] = spec.BenchmarkSymbol
 	}
 	regYAML, err := yaml.Marshal(regDoc)
 	if err != nil {

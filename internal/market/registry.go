@@ -28,13 +28,14 @@ type sector struct {
 }
 
 type registry struct {
-	tokens      []record.Record
-	byToken     map[string]record.Record
-	instruments []instrument
-	byID        map[string]instrument
-	baskets     []any
-	semantics   []record.Record
-	sectors     []sector
+	tokens          []record.Record
+	byToken         map[string]record.Record
+	instruments     []instrument
+	byID            map[string]instrument
+	baskets         []any
+	semantics       []record.Record
+	sectors         []sector
+	benchmarkSymbol string
 }
 
 func loadRegistry(gen *config.Generation) (*registry, error) {
@@ -49,6 +50,7 @@ func loadRegistry(gen *config.Generation) (*registry, error) {
 	r := &registry{
 		tokens: records(document, "tokens"), byToken: map[string]record.Record{}, byID: map[string]instrument{},
 		baskets: record.List(document, "sector_baskets"), semantics: records(semantics, "metrics"),
+		benchmarkSymbol: strings.TrimSpace(record.Str(document, "benchmark_symbol")),
 	}
 	if r.baskets == nil {
 		r.baskets = []any{}
@@ -219,7 +221,11 @@ func (r *registry) inputs(tokenID string) (inputs record.Record, spot []string) 
 	for _, token := range r.tokens {
 		tokens = append(tokens, record.CloneRecord(token))
 	}
-	return record.Record{
+	out := record.Record{
 		"instruments": listed, "semantics": r.semanticsOf(all), "tokens": tokens, "sector_baskets": record.Clone(r.baskets),
-	}, spot
+	}
+	if r.benchmarkSymbol != "" {
+		out["benchmark_symbol"] = r.benchmarkSymbol
+	}
+	return out, spot
 }
